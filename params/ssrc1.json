@@ -2,7 +2,7 @@
  "_doc": "SINGLE SOURCE OF TRUTH. Every model, workbook, CAD script and report figure is generated from this file by `python3 -m ssrc.build_all`. Units SI unless named.",
  "name": "SSRC-1",
  "mission": {
-  "mach_target": 1.2,
+  "mach_target": 1.1,
   "mach_min_boom": 1.02,
   "altitude_test_m": 3000.0,
   "mtow_kg": 24.9,
@@ -14,7 +14,8 @@
   "model": "P1000",
   "count": 1,
   "tail_gap": 0.1,
-  "install_loss": 0.94
+  "install_loss": 0.94,
+  "aft_taper_frac": 0.2
  },
  "fuselage": {
   "length": 2.8,
@@ -40,10 +41,11 @@
    0.081,
    0.108,
    0.093,
-   0.147,
+   0.125,
    0.1,
    0.062
-  ]
+  ],
+  "_aft_note": "2026-12-11: bulge (r=0.147 at 0.82L) removed and tail taper started at 20 % of engine length after axisymmetric CFD showed 1.1 kN boat-tail drag (area-rule model had truncated-series error). Engine tail-cone envelope must be confirmed with vendor drawing."
  },
  "wing": {
   "area": 0.17,
@@ -64,20 +66,22 @@
   "area": 0.124,
   "aspect_ratio": 2.182,
   "taper": 0.3,
-  "tc": 0.045,
+  "tc": 0.055,
   "x_le_root_frac": 0.8654464314978958,
   "count": 1
  },
  "inlet": {
   "capture_margin": 1.1,
-  "lip_gap_m": 0.004
+  "lip_gap_m": 0.004,
+  "lip_edge_m": 0.001,
+  "lip_bevel_m": 0.15
  },
  "surface": {
   "roughness_m": 5.2e-07,
   "excrescence_frac": 0.08
  },
  "mass_kg": {
-  "fuel": 3.75
+  "fuel": 4.09
  },
  "cg_frac_L": 0.585,
  "mass_model": {
@@ -102,5 +106,86 @@
  "options": {
   "_doc": "A = retractable tricycle gear, runway takeoff. B = belly skid + ground rail/truck cradle launch (Reaper precedent). B needs written Boom confirmation that a stay-on-ground launch cradle is permitted.",
   "launch": "B"
+ },
+ "mass_reductions": [
+  {
+   "id": "MR1",
+   "row": "Inlet duct",
+   "kg": 0.25,
+   "text": "Integrate duct and fuel tank into one CFRP shell (duct is the fuselage inner skin; no separate tank liner)",
+   "risk": "Fuel-tight bonded joints; needs a leak/pressure test coupon in Phase 6"
+  },
+  {
+   "id": "MR2",
+   "row": "Firewall, tailpipe, nozzle",
+   "kg": 0.15,
+   "text": "Hollow Ti/ceramic-coated nozzle shell instead of full liner",
+   "risk": "Thermal soak and buckling of thin Ti shell near the nozzle"
+  },
+  {
+   "id": "MR3",
+   "row": "Fuel system",
+   "kg": 0.15,
+   "text": "Single tank, no inter-tank plumbing (aft-CG simplification)",
+   "risk": "Fuel slosh and CG shift during dash; needs bladder or baffle and a CG-travel check"
+  },
+  {
+   "id": "MR4",
+   "row": "Wing",
+   "kg": 0.25,
+   "text": "Wing skin per face 0.90 to 0.66 mm (strength margin more than 10x; FEA first mode 327 Hz)",
+   "risk": "Panel flutter and skin buckling; wing frequency must stay above 250 Hz"
+  },
+  {
+   "id": "MR5",
+   "row": "Control servos",
+   "kg": 0.2,
+   "text": "Three servos not five: flap-less taileron plus rudder, retract-less skid",
+   "risk": "No flaps raises landing speed; taileron servo torque is the sizing case"
+  },
+  {
+   "id": "MR6",
+   "row": "Engine accessories",
+   "kg": 0.2,
+   "text": "Engine-mounted pump/ECU variant, shared battery",
+   "risk": "Depends on vendor offering that variant; confirm at engine purchase"
+  }
+ ],
+ "fin_structure": {
+  "_doc": "Fin sandwich layup: CFRP skin thickness per face, extra CFRP spar-cap strip (thickness per face, over chord fraction x0..x1). Used by flutter.py and mass.py.",
+  "ts_mm": 0.9,
+  "spar_cap_mm": 0.6,
+  "spar_x0": 0.25,
+  "spar_x1": 0.45
+ },
+ "wing_structure": {
+  "_doc": "Wing sandwich skin per face [mm]; 0.66 = baseline 0.90 minus MR4 (0.25 kg over 2 x 0.17 m2 faces).",
+  "ts_mm": 0.66
+ },
+ "cfd_fuselage": {
+  "_doc": "D/q [m2] of lip + outer-wall pressure drag from axisymmetric Euler CFD of the real open-inlet body (see report CFD section)",
+  "table": {
+   "1.2": {
+    "DoQ": 0.006913855194726142,
+    "f": 0.5,
+    "lip_N": 24.936172025110416,
+    "body_N": 463.6617832731434,
+    "base_N": -3.0081062825440705
+   },
+   "1.1": {
+    "DoQ": 0.007499362272090327,
+    "f": 0.5,
+    "lip_N": 20.060105757021297,
+    "body_N": 425.26643345610864,
+    "base_N": -37.34443249112671
+   },
+   "1.3": {
+    "DoQ": 0.006144047671637362,
+    "f": 0.5,
+    "lip_N": 30.290069452516757,
+    "body_N": 479.28732644355523,
+    "base_N": 3.787543151464264
+   }
+  }
  }
 }

@@ -65,13 +65,12 @@ def build(path=os.path.join(ROOT, "models", "excel", "SSRC1_Design_Workbook.xlsx
     ws.cell(n+2, 1, "CG x [m]"); ws.cell(n+2, 2, f"=D{n+1}/B{n+1}")
     ws.cell(n+3, 1, "MTOW limit [kg]"); c = ws.cell(n+3, 2, P["mission"]["mtow_kg"]); c.font = INP
     ws.cell(n+4, 1, "Margin [kg] (negative = over cap)"); ws.cell(n+4, 2, f"=B{n+3}-B{n+1}")
-    ws.cell(n+6, 1, "Mass-reduction candidates (not yet in baseline)").font = Font(bold=True)
-    cands = [("Integrate duct and fuel tank into one CFRP shell", 0.25), ("Hollow ceramic/Ti nozzle shell instead of full liner", 0.15), ("Aft-CG fuel-system simplification (single tank, no plumbing)", 0.15),
-             ("Wing skin gauge to stiffness/flutter minimum (FEA shows strength margin >10x)", 0.25), ("Servos: 3 instead of 5 (flap-less taileron + rudder)", 0.20), ("Engine accessories: use engine-mounted pump/ECU variant", 0.20)]
+    ws.cell(n+6, 1, "Mass reductions APPLIED in baseline (params mass_reductions)").font = Font(bold=True)
+    cands = [(m["id"]+" "+m["text"], m["kg"]) for m in P["mass_reductions"]]
     for i, (t, v) in enumerate(cands):
         ws.cell(n+7+i, 1, t); c = ws.cell(n+7+i, 2, v); c.font = INP
     ws.cell(n+7+len(cands), 1, "Sum of candidates [kg]"); ws.cell(n+7+len(cands), 2, f"=SUM(B{n+7}:B{n+6+len(cands)})")
-    ws.cell(n+8+len(cands), 1, "Margin if all candidates realised [kg]"); ws.cell(n+8+len(cands), 2, f"=B{n+4}+B{n+7+len(cands)}")
+    ws.cell(n+8+len(cands), 1, "Margin if reductions had NOT been applied [kg]"); ws.cell(n+8+len(cands), 2, f"=B{n+4}-B{n+7+len(cands)}")
     widths(ws, [62, 12, 10, 14, 30])
     # ---- Engines
     ws = wb.create_sheet("Engines"); hdr(ws, 1, ["Engine", "Static thrust [N]", "Mass incl. accessories [kg]", "Dia [m]", "mdot [kg/s]", "SFC [kg/N/h]", "T(M1.2, 3 km) [N]", "N/kg", "Source"])
@@ -138,12 +137,26 @@ def build(path=os.path.join(ROOT, "models", "excel", "SSRC1_Design_Workbook.xlsx
            lambda j: [[k, v.get("criticality"), v.get("load_N"), (v.get("tip_U_mm") or [None]*3)[2] if v.get("tip_U_mm") and abs(v["tip_U_mm"][2]) > 1e-9 else (v.get("tip_U_mm") or [None, None])[1], v.get("vm_max_MPa"), (v.get("freq_Hz") or [None, None])[0], (v.get("freq_Hz") or [None, None])[1]] for k, v in j.items()])
     jsheet("VandV", os.path.join(ROOT, "analysis", "asb_crosscheck.json"), ["Mach", "ASB CD0", "SSRC CD0", "ASB CLa", "SSRC CLa", "ASB Cm_a", "SSRC Cm_a"],
            lambda j: [[r["M"], r["asb_CD0"], r["ssrc_CD0"], r["asb_CLa"], r["ssrc_CLa"], r["asb_Cma"], r["ssrc_Cma"]] for r in j])
+    # ---- CFD (Rev B)
+    import json as _j
+    rb = _j.load(open(os.path.join(ROOT, "analysis", "revB_results.json"))); ff = _j.load(open(os.path.join(ROOT, "analysis", "fin_flutter.json")))
+    ws = wb.create_sheet("CFD_RevB"); hdr(ws, 1, ["Case", "Mesh level", "Force [N]", "Reference [N]", "Note"])
+    for k, v in rb["cone"]["cfd"].items(): ws.append(["10 deg cone M1.2 (second order)", k, v, rb["cone"]["D_TM_N"], "Taylor-Maccoll reference"])
+    for lvl in ("f0.35", "f0.5", "f0.75"): ws.append(["Old aft body, lip+wall", lvl, rb["old_body"]["lip"][lvl]+rb["old_body"]["body"][lvl], rb["equiv_closed"]["arearule_N"], "area-rule fuselage (E=1.1)"])
+    ws.append(["Closed equivalent body (area-rule S(x))", "f0.5", rb["equiv_closed"]["cfd_N"], rb["equiv_closed"]["arearule_N"], "isolates the area-rule solver error"])
+    for lvl in ("f0.35", "f0.5", "f0.75"): ws.append(["Revised aft body, lip+wall", lvl, rb["new_body"]["lip"][lvl]+rb["new_body"]["body"][lvl], None, "adopted; feeds params cfd_fuselage"])
+    for k, v in rb["aft_variants_f035"].items(): ws.append(["Aft variant scan (f0.35)", k, v, None, ""])
+    ws.append([]); ws.append(["Fin (Rev B)", "first bending [Hz]", ff["shell"]["freq_Hz"][0], None, "S8R composite shell"]); ws.append(["Fin", "flutter ratio sea level", ff["screen"]["cases"]["sea level"]["ratio"], 1.15, "NACA TN 4197 screen, knock-down 0.8"])
+    ws.append(["Fin", "flutter ratio 3 km", ff["screen"]["cases"]["3 km"]["ratio"], 1.15, ""]); ws.append(["Fin", "mass [kg]", ff["mass"]["total"], None, ""])
+    ws.append([]); ws.append(["Altitude", "T/D M1.02", "T/D M1.1", "T/D M1.2", "max level Mach"])
+    for h, a in rb["performance"]["by_altitude"].items(): ws.append([int(h), a["TD"]["1.02"], a["TD"]["1.1"], a["TD"]["1.2"], a["maxM"]])
+    widths(ws, [44, 22, 16, 16, 40])
     # ---- Risk (live scoring)
     ws = wb.create_sheet("Risk"); hdr(ws, 1, ["ID", "Risk", "Likelihood (1-5)", "Consequence (1-5)", "Score", "Mitigation", "Owner/Phase"])
-    risks = [("K1", "Thrust-drag margin at M1.2 is thin (model T/D ~1.1) and drag uncertainty is +/-15-25 %", 4, 5, "Commit to M1.1 first; altitude 3-4 km; area-rule refinement; CFD/wind-tunnel; consider afterburner research", "Phase 3"),
-             ("K2", "Mass exceeds 24.9 kg cap (25.5 kg with lean assumptions)", 4, 5, "Mass-reduction list on Mass sheet; weigh parts early; shorten mission", "Phase 4/6"),
+    risks = [("K1", "Rev B: T/D 0.95 at M1.2 and 1.02 at M1.1 (3 km); wing/tail drag unverified, fuselage CFD +/-15 %", 5, 5, "Design point M1.1, test at 4-5 km; 3-D second-order CFD; thrust-rig test; reheat research", "Phase 3"),
+             ("K2", "Mass margin only 0.22 kg (24.68 kg model, 3 % contingency)", 3, 5, "Weigh parts early; reductions already applied; shorten mission", "Phase 4/6"),
              ("K3", "Engine thrust at M>1 and at altitude is cycle-model only (+/-15 %); inlet recovery unproven at this scale", 3, 5, "Engine test with ram-air rig; inlet wind-tunnel; use datasheet-plus-margin", "Phase 3"),
-             ("K4", "Fin/tail flutter and divergence at q ~100 kPa (fin bending 64 Hz at 3.5 % t/c)", 3, 5, "Thicker fin (4.5 %), spar caps, ground vibration test, flutter analysis with unsteady aero", "Phase 4"),
+             ("K4", "Fin/tail flutter and divergence at q ~100 kPa (Rev B fin: 5.5 % t/c, spar caps, 111 Hz; baseline 88 Hz)", 2, 5, "Revised fin adopted; ground vibration test; flutter analysis with unsteady aero", "Phase 4"),
              ("K5", "Low pitch/yaw damping transonic: SAS is mandatory; SAS failure is loss of aircraft", 3, 5, "Dual-redundant IMU, rate-limited SAS, hardware failsafe", "Phase 5"),
              ("K6", "Regulatory: 91.817 supersonic restriction, 55 lb threshold, range access", 4, 5, "Engage range operator and FAA early; design to 24.9 kg", "Phase 5/7"),
              ("K7", "Mach verification uncertainty vs protocol (1.02 indicated unverified)", 3, 4, "Dual air-data + GNSS; calibrate pitot; obtain protocol text from Boom", "Phase 5"),

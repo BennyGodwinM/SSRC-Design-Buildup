@@ -96,8 +96,8 @@
           <xOffset>0.0</xOffset>
           <Dihedral>0.0</Dihedral>
           <Twist>0.0</Twist>
-          <Left_Side_FoilName>naca0004</Left_Side_FoilName>
-          <Right_Side_FoilName>naca0004</Right_Side_FoilName>
+          <Left_Side_FoilName>naca0006</Left_Side_FoilName>
+          <Right_Side_FoilName>naca0006</Right_Side_FoilName>
           <x_number_of_panels>8</x_number_of_panels>
           <y_number_of_panels>8</y_number_of_panels>
         </Section>
@@ -107,8 +107,8 @@
           <xOffset>0.25672499426412454</xOffset>
           <Dihedral>0</Dihedral>
           <Twist>0.0</Twist>
-          <Left_Side_FoilName>naca0004</Left_Side_FoilName>
-          <Right_Side_FoilName>naca0004</Right_Side_FoilName>
+          <Left_Side_FoilName>naca0006</Left_Side_FoilName>
+          <Right_Side_FoilName>naca0006</Right_Side_FoilName>
           <x_number_of_panels>8</x_number_of_panels>
           <y_number_of_panels>8</y_number_of_panels>
         </Section>

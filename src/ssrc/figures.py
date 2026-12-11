@@ -76,7 +76,7 @@ def stability_plots(d, A):
     fig.tight_layout(); fig.savefig(f"{FIG}/stability.png"); plt.close(fig)
 
 def dash_animation(d):
-    s = Sim(d); lg = s.run(h_ref=3000.0, M0=0.8, tend=70)
+    s = Sim(d); lg = s.run(h_ref=3000.0, M0=0.8, tend=70, dash_target=d.p['mission']['mach_target'])
     t, M, h, al, de, gam, Th, Dr = lg[:, 0], lg[:, 1], lg[:, 2], lg[:, 3], lg[:, 4], lg[:, 5], lg[:, 6], lg[:, 7]
     fig, ax = plt.subplots(2, 2, figsize=(10, 6))
     ax[0, 0].plot(t, M, color=C["blue"]); ax[0, 0].axhline(1.02, color=C["red"], ls=":", lw=0.8); ax[0, 0].set_title("Mach (red = 1.02 Boom threshold)")

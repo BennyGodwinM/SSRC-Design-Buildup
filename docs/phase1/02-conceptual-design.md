@@ -1,58 +1,53 @@
-# Phase 1.2: Conceptual design
+# Phase 1.2: Conceptual design (revised for Boom rules)
 
-## Mission profile
-1. Ground run and takeoff (about 250 m), gear up.
-2. Climb and subsonic cruise to the test box at 100 to 300 m.
-3. Accelerate in level flight or a shallow dive to M 1.1 to 1.2, hold 10 to 20 s.
-4. Decelerate, return, descend, land with brake chute.
+Supersedes the first draft. Rocket assist, dive-assist and the 14 kg assumption are gone. Estimates come from `models/excel/phase1_sizing.xlsx` (live formulas; change the Inputs sheet) and `tools/sizing.py`.
 
-## Propulsion options
+## Mission profile (Boom flight)
+1. Takeoff from a paved runway, gear up, climb to the test altitude.
+2. Accelerate in **level or climbing** flight to M1.2 and hold ≥10 s (rules need 5 s at ≥1.0 indicated 1.02). Altitude may not fall by more than 10 m.
+3. Decelerate, turn, repeat on the reciprocal heading, land, turn around the aircraft and fly again the same day.
 
-| Option | Thrust | Pros | Cons | Verdict |
-|---|---|---|---|---|
-| 1 x 220 N turbojet | about 160 N installed at dash | Cheap, simple | Cannot reach M 1.0 | Subsonic trainer only |
-| **2 x 220 N turbojets (side by side or in line)** | about 330 N | Reaches about M 1.2 with a very small wing | Fuel burn, mass, two engines to manage | **Baseline** |
-| 1 x 400 N class turbojet | about 300 N | Single inlet, simpler | Costly, rarer | Alternative |
-| Solid rocket boost | high, short | Gets through transonic quickly | Pyrotechnic regulation, single use | Stretch or fallback |
-| Ducted fan, EDF | low | Safe, cheap | Cannot go supersonic | Rejected |
+## Propulsion options (rockets are banned)
 
-## Configuration trade
-
-| Option | Fit | Notes |
-|---|---|---|
-| **Tailed delta or small trapezoidal wing, slender area-ruled fuselage** | Best | Low wave drag, small area, structural stiffness, flutter margin |
-| Tailless delta | Good | Simple but large trim drag and poor takeoff |
-| Conventional straight wing | Poor | Thick, high wave drag |
-| Swept wing, variable sweep | Overkill | Complexity and mass |
-
-Baseline concept: slender fuselage, thin (3 to 4 percent) sharp-edged wing about 0.07 m², all-moving horizontal tail, twin vertical fins or one fin, twin engines buried and fed by side or chin pitot inlets, retractable tricycle gear.
-
-## First-pass sizing (baseline)
-Output in [sizing-output.txt](sizing-output.txt). Candidate: 14 kg, S = 0.07 m², 2 x 220 N, 100 m altitude.
-
-| Quantity | Value |
+| Option | Fit |
 |---|---|
-| Wing loading | about 200 kg/m² (very high) |
-| Thrust minus drag at M 1.0 / 1.1 / 1.2 / 1.3 | +165 / +85 / +37 / -13 N |
-| Estimated max level Mach | about 1.25 |
-| Dynamic pressure at M 1.2 | about 100 kPa |
-| Stall speed (CLmax 1.2, flaps) | about 180 km/h |
+| 2 x 400 N class turbojets | Possible with a very small wing; poor takeoff margin |
+| **3 x 400 N class turbojets** | **Baseline (Mid tier)**; T/D about 1.5 at M1.2 |
+| 2 x 600 N class turbojets | Same thrust, fewer parts, higher cost |
+| Afterburning small turbojets | Highest thrust per unit of frontal area, fuel-hungry, heat |
+| Ramjet / pulsejet | Rejected: M1.2 start needs an assist, poor reliability |
+| EDF | Rejected: cannot go supersonic |
 
-Takeoff and landing at roughly 200 km/h with a small wing means runway length, tire rating and brake chute are real design drivers. The drag model is crude: CD0 is a placeholder referenced to wing area. Treat these numbers as plus or minus 30 percent. Phase 2 replaces them with slender-body and CFD estimates.
+Engine data are class estimates and must be replaced with datasheet and thrust-vs-Mach data in Phase 3.
 
-## Key risks
+## Configuration
+Slender area-ruled fuselage, thin (3 to 4 percent) sharp-edged wing about 0.14 m², all-moving tail, twin-fin or single fin, buried engines with pitot or chin inlets, retractable tricycle gear. Final layout in Phase 2 through an OpenVSP trade.
+
+## First-pass sizing at M1.2, 25 kg, 100 m, ISA
+
+| Scenario | Installed T (N) | Drag (N) | T/D | Tier |
+|---|---|---|---|---|
+| A: 2 x 400 N, S 0.10 | 599 | 418 | 1.43 | Low |
+| **B: 3 x 400 N, S 0.14** | 899 | 584 | 1.54 | Mid |
+| C: 2 x 600 N, S 0.14 | 899 | 584 | 1.54 | Mid-High |
+| D: 3 x 600 N, S 0.18 | 1348 | 751 | 1.80 | High |
+| E: 2 x 400 N + AB, S 0.12 | 779 | 501 | 1.56 | Mid-High |
+
+Under the same model, a 2 x 400 N aircraft with S = 0.14 m² has T/D of only 1.03 at M1.2, so the engine count and the wing area decide feasibility. Stall speed at 25 kg: about 163 km/h at S = 0.14 and 193 km/h at S = 0.10 (CLmax 1.4). The drag model is a placeholder (±30%) and is replaced by the Phase 2 aero model. Mach 1.02 (the rules) is reachable with large margin in all scenarios; M1.2 is what Benny chose.
+
+## Risks
 
 | Risk | Severity | Mitigation |
 |---|---|---|
-| Transonic drag rise exceeds thrust, so the plane stalls out of the dash | High | Thin wing, area ruling, drag margin of at least 30 percent, option for dive-assisted dash |
-| Flutter and divergence of tail and wing at q of 100 kPa | High | Stiff thin laminates, flutter analysis in Phase 4, ground vibration test, envelope expansion |
-| Control authority and hinge moments through transonic (aerodynamic center shift) | High | All-moving tail, high-torque actuators, autopilot, avionics margin |
-| Link loss at 400 m/s | High | Failsafe, geofence, flight termination, out-of-range program |
-| Regulations: RC speed, airspace and turbine limits, possibly licences or approvals | High | Pick the site early (R10); confirm the national rules before purchases |
-| Range safety, since there is no abort once at speed | High | Remote range, spotters, exclusion zone, written test cards |
-| Engine starts, fuel and heat management | Medium | Proven COTS engines, fire protection, thermal shielding |
-| Aero-heating and materials | Low to medium | Fine at M 1.2, glass or carbon with high-temp resin near the nozzle |
-| Cost and engine availability | Medium | R9 pending |
+| Transonic drag rise makes the level-flight requirement fail: no dive allowed | Critical | 30 percent T/D margin; area rule; thin wing; drag model validated by CFD |
+| Mach measurement uncertainty at the panel's threshold | High | Redundant air data, GPS, calibration plan |
+| Flutter and divergence at q about 100 to 120 kPa | High | Phase 4 aeroelastic analysis, ground vibration test |
+| Control through transonic (pitch trim, hinge moments) | High | All-moving tail, high torque actuators, SAS, altitude hold (B7) |
+| Reciprocal runs need a long straight clear range and an FAA authorization | High | Site selection in Phase 5; US only |
+| Sonic boom over the ground at low altitude | High | Boom assessment and range exclusion zone |
+| Mass: 3 engines, fuel and gear against 25 kg | High | Mass budget (Phase 1.3 goal); target 20 kg empty+fuel margin |
+| Same-day second flight: refuel, repair, turbine reliability | Medium | Quick-service design, spare consumables only |
+| Funding rules (no VC or institutional money) | Medium | Personal/private crowdfunding |
 
 ## Phase 1 result
-A twin micro-turbojet, thin-wing, slender-body aircraft, roughly 14 kg, can plausibly reach about M 1.2. Higher Mach needs afterburners, larger engines or rocket assist.
+Under the Boom rules a **3-engine, 25 kg, thin-wing aircraft at about 0.14 m²** is a plausible baseline that holds M1.2 with about 50 percent thrust margin. Next, Phase 2 builds the aero model and OpenVSP geometry.

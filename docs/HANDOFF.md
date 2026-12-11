@@ -41,3 +41,9 @@ Single JetCat P1000-class turbojet (1100 N static), nose pitot inlet, L = 2.8 m,
 - OpenFOAM M1.2 (first-order, 10 ms, forces via foamToVTK+pyvista in analysis/cfd_results.json): 2164 N vs 345 N area-rule. Upper bound (blunt equivalent nose, first-order, coarse), NOT validation; top open aero risk. Next: sharp-lip open-inlet body, second-order (vanLeer hit FPE), refinement study.
 - Background jobs die when the turn ends: run long jobs in foreground (timeout <= 590 s) and restart from latest time.
 - Not verified: FreeCAD macro, XFLR5/OpenVSP imports, 3D render (no GL).
+
+## Approved next work (Benny, 2026-12-11 14:13 UTC)
+Items 4 and 5 approved; items 1-3 (Mach commitment, Boom query, test range) still open, carry M1.1 as baseline.
+1. Mass reduction: apply the 1.2 kg candidate list (workbook Mass sheet) to reach <=24.9 kg; redesign fin for flutter margin (82 Hz, 57 mm tip at 4.5% tc), re-run FEA.
+2. CFD refinement: sharp-lip open-inlet body (not the blunt inlet-subtracted equivalent), second-order scheme (vanLeer FPE: try smaller CFL/ limiter/ finer mesh), mesh refinement study; compare to 345 N area-rule. Run in foreground chunks (<=590 s), restart from latest time; forces via foamToVTK + pyvista (function-object forces failed in postProcess).
+3. Plan a thrust-rig test (engine thrust/mass flow vs inlet conditions) before engine purchase: write test plan doc in docs/.

@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+cfd/openfoam/*/processor*/
+cfd/openfoam/*/constant/polyMesh/
+cfd/openfoam/*/[0-9]*.[0-9]*/
+cfd/openfoam/*/[1-9]*/
+cfd/openfoam/*/log.*
+cfd/openfoam/*/allrun.out
+cfd/openfoam/*/postProcessing/
+fea/*.frd
+fea/*.12d
+fea/*.cvg
+fea/*.sta
+fea/*.dat
+*.log
+exports/*.af*

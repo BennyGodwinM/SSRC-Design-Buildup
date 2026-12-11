@@ -65,6 +65,13 @@ class Aero:
     def _solve(self, M):
         d = self.d
         v = wave_drag_DoQ(M, d.L, d.x, self.S_net_closed, d.planforms(), nphi=7)
+        tab = d.p.get("cfd_fuselage", {}).get("table", {})
+        if tab:
+            # Fuselage pressure drag from axisymmetric Euler CFD of the real open-inlet body (lip + outer wall). The truncated-series area rule
+            # under-predicts blunt-ended and boat-tailed bodies (4x on the previous aft body), so only the wing/tail increment is taken from it.
+            vf = wave_drag_DoQ(M, d.L, d.x, self.S_net_closed, [], nphi=1)
+            Ms = sorted(float(k) for k in tab); Ds = [tab[str(k) if str(k) in tab else repr(k)]["DoQ"] for k in Ms]
+            return (v-vf)*1.10 + float(np.interp(M, Ms, Ds))
         return v*1.10   # E factor: 10 % for non-ideal pressure recovery/ shock-boundary-layer effects (ASSUMED, +/-)
 
     def _Mcrit(self):

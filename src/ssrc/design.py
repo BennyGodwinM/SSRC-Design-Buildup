@@ -65,14 +65,17 @@ class Design:
         return out
     def r_min(self):
         rd = self.duct_radius(); xe = self.x_eng_face
-        rm = rd + np.where(self.x < xe + 0.45*self.engine.length, 0.004 + 0.010*np.clip(self.x/0.25, 0, 1), 0.006)
+        il = self.p["inlet"]; le = il.get("lip_edge_m", 0.004); bev = max(il.get("lip_bevel_m", 0.0), 1e-6)
+        wall = 0.004 + 0.010*np.clip(self.x/0.25, 0, 1)
+        wall = np.where(self.x < bev, le + (0.004 + 0.010*np.clip(bev/0.25, 0, 1) - le)*self.x/bev + 0.010*(np.clip(self.x/0.25, 0, 1)-np.clip(bev/0.25, 0, 1))*0, wall)   # sharp cowl lip: knife edge le blends linearly to the full wall over the bevel length
+        rm = rd + np.where(self.x < xe + self.p["engine"].get("aft_taper_frac", 0.45)*self.engine.length, wall, 0.006)
         return rm
     def duct_radius(self):
         """Inlet duct inner radius profile: throat at capture size, diffuses linearly to engine-face radius."""
         rc = np.sqrt(self.inlet_capture_area(self.p["mission"]["altitude_test_m"])/np.pi)
         x0, x1 = 0.20, self.x_eng_face - 0.15
         rd = np.where(self.x < x0, rc, np.where(self.x < x1, rc + (self.r_eng_casing-rc)*(self.x-x0)/(x1-x0), self.r_eng_casing))
-        xt = self.x_eng_face + 0.45*self.engine.length      # exhaust cone/tailpipe taper start
+        xt = self.x_eng_face + self.p["engine"].get("aft_taper_frac", 0.45)*self.engine.length      # exhaust cone/tailpipe taper start
         tap = self.r_eng_casing + (self.r_jet-self.r_eng_casing)*np.clip((self.x-xt)/(self.L-xt), 0, 1)
         return np.where(self.x > xt, tap, rd)
     def core_area(self):

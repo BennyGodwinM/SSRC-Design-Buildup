@@ -1,0 +1,374 @@
+<div class="titlepage">
+<div class="nasa">SSRC TECHNICAL REPORT &nbsp;|&nbsp; SSRC-TR-001 &nbsp;|&nbsp; 2026-12-11</div>
+<h1>SSRC-1: Initial Design of a Supersonic Radio-Controlled Aircraft for the Boom Supersonic Prize</h1>
+<p class="sub">Requirements, configuration, propulsion, aerodynamics, mass, stability and control, structures, CFD/FEA verification, risks and decisions</p>
+<p>Prepared for the chief engineer (Benny). Repository: BennyGodwinM/SSRC-Design-Buildup. All numbers in this report are generated from <code>params/ssrc1.json</code> by the models in <code>src/ssrc</code>.</p>
+<table class="doc"><tr><td><b>Report type</b></td><td>Initial design (conceptual + first-pass preliminary), design review draft</td></tr>
+<tr><td><b>Configuration</b></td><td>SSRC-1: single-turbojet, slender area-ruled body, clipped-delta wing, all-moving tail, one fin</td></tr>
+<tr><td><b>Status</b></td><td>Draft for chief-engineer review. Models are first-order (stated uncertainty); several rule interpretations are unverified (Sec. 14).</td></tr></table>
+</div>
+<div class="pb"></div>
+
+## Abstract
+
+This report documents the initial design of SSRC-1, an uncrewed, air-breathing RC aircraft intended to satisfy the Boom Supersonic amateur supersonic prize: true Mach 1.0 or more for 5 s in level or climbing flight on each of two flights in one day, with a maximum takeoff mass of 25 kg including fuel and gear [R1]. The design target set by the chief engineer is Mach 1.2. A parametric model chain (engine cycle, area-rule wave drag, drag/lift buildup, mass, stability and control, mission, nonlinear dash simulation, Monte-Carlo error model) was built around a single parameter file and cross-checked with AeroSandbox, DUST (low-speed), OpenFOAM (Euler, M1.2) and CalculiX FEA.
+
+**Principal findings.** (1) A single JetCat P1000-class engine (1,100 N static, about 1015 N installed at M1.2 and 3,000 m in the cycle model) is the smallest commercially available engine that closes the thrust budget; engines of 300 to 550 N cannot reach Mach 1 at this mass. (2) Under the model, thrust-to-drag at M1.2 and 3,000 m is 1.12 and at M1.1 is 1.24; the maximum level Mach number is 1.32 at 3,000 m and 1.17 with a 15 percent thrust margin. M1.2 is therefore a stretch target with almost no margin, while the prize threshold (M1.02 indicated) has a margin of about 30 percent. (3) Test altitude is a first-order design variable: the same aircraft is predicted to reach M1.18 at sea level and M1.43 at 5,000 m. (4) The first mass roll-up is 25.55 kg against the 24.9 kg cap (gap 0.65 kg); a list of reductions worth 1.2 kg has been identified but not yet realised. (5) The aircraft is statically stable but has low damping (about 0.1) in pitch and yaw at transonic and supersonic speed, so a stability-augmentation system is mandatory. (6) An OpenFOAM Euler run on the closed inlet-subtracted body gives about 2,160 N pressure drag at M1.2 against 345 N from the area-rule model. The run is first-order on a coarse mesh and the equivalent body has a blunt nose, so it is an upper bound and not a validation, but it is unresolved and is the largest open aerodynamic risk (Sec. 12). (7) The regulatory path (14 CFR 91.817 and the 55 lb threshold) and the supersonic range (about 12 km of straight track) are the least resolved risks.
+
+<div class="pb"></div>
+
+## 1. Introduction and scope
+
+The Boom Supersonic prize offers $800,000 to the first verified amateur team to fly an air-breathing RC aircraft of 25 kg or less to Mach 1 twice in one day [R1]. No supersonic RC jet has flown; the verified speed record is 749 km/h (about M0.61) [R6] and recent builds (Reaper, Kingchaser) are subsonic [R7, R8, R9]. This report covers the initial design: requirements, mission, configuration, sizing, first-pass analyses and the plan to verify them. It is the first deliverable of a phased programme (Sec. 15).
+
+**What this report is not.** It is not a validated design. The drag, thrust and derivative models are engineering estimates with stated uncertainty; no wind-tunnel or flight data exist for this configuration. The tools disagree where they should, and those disagreements are reported rather than hidden (Sec. 12).
+
+## 2. Requirements and assumptions
+
+| ID | Requirement | Source | Design response |
+|---|---|---|---|
+| B1 | MTOW <= 25 kg including fuel and gear; only fuel may be shed | [R1] | Mass budget uses 24.9 kg cap (the 55 lb threshold is 24.95 kg) |
+| B2 | Air-breathing only, liquid fuel; no rockets, stored gas, solid propellant | [R1] | Kerosene turbojet |
+| B3 | True M>=1.0 for >=5 s, level/climbing; indicated >=1.02 nominal | [R1] (1.02 unverified) | Design to M1.2, check M1.02 for 5 s |
+| B4 | After M0.8, altitude never >10 m below the running maximum; no dive | [R1] | Altitude-hold autopilot (Sec. 10) |
+| B5 | Reciprocal supersonic headings, 180 +/- 10 deg | [R1] | About 12 km straight track each way (Sec. 8) |
+| B6 | Two flights, one day; no replacement of wing, fuselage, empennage, engine, flight computer | [R1] | Refuel-only turnaround |
+| B7 | Remote pilot with continuous command and abort; autopilot allowed | [R1] | Pilot in loop; SAS and altitude hold as augmentation |
+| B8 | Nothing jettisoned or separated | [R1] | Rail launch cradle stays on the ground (needs written confirmation) |
+| D1 | Target Mach 1.2 (chief engineer) | Benny | Stretch target; committed target M1.1 (Sec. 8) |
+| D2 | Budget a variable with tiers | Benny | Engine/avionics tiers in workbook Engines sheet |
+| D3 | All build methods available (3D print, composites, CNC) | Benny | CFRP sandwich skins, printed Ti nozzle, printed fittings |
+
+
+**Assumptions recorded instead of blocking:** test altitude 3,000 m AGL on a restricted range (needs airspace authority); rail/cradle launch with belly-skid landing; kerosene fuel; dash held 10 s; reserve 10 percent of mission fuel; ISA day. Items the chief engineer must confirm are listed in Sec. 14.
+
+## 3. Approach and model chain
+
+All models read one file, `params/ssrc1.json`; changing a parameter regenerates mass, aerodynamics, stability, performance, simulation, CAD, CFD/FEA/DUST inputs, the Excel workbook, figures and this report. The chain is: engine cycle -> geometry -> area-rule wave drag -> drag/lift buildup -> mass/CG -> stability and control -> performance and mission -> 3-DOF dash simulation -> Monte-Carlo error model. External cross-checks: AeroSandbox AeroBuildup, DUST vortex lattice, OpenFOAM Euler, CalculiX [R32, R33, R34, R35].
+
+| Module | Method | Stated uncertainty |
+|---|---|---|
+| engine.py | Single-spool turbojet cycle calibrated to data-sheet static point; Mach and altitude variation from ram conditions | +/-15 % at M>1 |
+| areaRule.py | Mach-cut equivalent area (fuselage minus inlet capture area, plus wing/tail slices), Ward/Lighthill Fourier wave drag; checked against Sears-Haack to 0.001 % | +/-15-25 % transonic |
+| aero.py | Friction (Raymer compressible flat plate, form factors, roughness cutoff), wave, base, induced; lift slopes | as above |
+| mass.py | Component masses, CG, inertias from areal densities | +/-10 % |
+| stability.py | Component-buildup derivatives vs Mach, trim, hinge moment, linear modes | low-medium confidence |
+| performance.py, sim.py, montecarlo.py | Max level Mach, mission fuel, nonlinear dash with altitude hold, uncertainty propagation | inherits |
+
+
+## 4. Configuration
+
+<figure><img src="../../figures/three_view.png" style="width:100%"/><figcaption>Figure 1. SSRC-1 side and top views (to scale) from the parametric geometry. Engine envelope in orange, CG marked.</figcaption></figure>
+
+
+The configuration was chosen by the physics of the problem. Friction drag is the largest single term at M1.2 and scales with wetted area, so the fuselage is as short and thin as packaging allows; wave drag scales with the square of the *net* cross-section area over the square of length, so the net area is minimised by subtracting the inlet capture streamtube (the air the engine swallows does not push on the body) and by smoothing the area distribution. Resulting choices:
+
+- **Single JetCat P1000-class turbojet, buried aft, nose pitot inlet.** At M1.2 a normal-shock inlet recovers about 0.99 of total pressure [R2] (MIL-E-5008B fit, flagged unverified in the research notes), so no variable geometry is needed. Inlet capture radius is 49 mm; the long duct (diffusing to the 234 mm engine face) doubles as the structural spine and carries annular fuel tanks.
+- **Fuselage length 2.8 m,** radius profile from an area-rule/packaging optimisation with boattail limited to 9 degrees; ends at the nozzle exit.
+- **Clipped-delta wing** 0.17 m², aspect ratio 1.6, leading-edge sweep 59 deg, 4 percent biconvex section. The leading edge stays subsonic at M1.2 (the Mach angle complement is 34 degrees), which keeps wing wave drag low. The wing is sized by thrust, not lift: with a thrust-to-weight of about 4 the aircraft is accelerated by a rail-launch cradle and then by its own thrust.
+- **All-moving tail** 0.112 m² (differential for roll) and **single fin** 0.124 m² (aspect ratio 2.2); both sized from the stability criteria of Sec. 9, then given 4 to 4.5 percent thickness after the first FEA flagged a flexible fin (Sec. 11).
+- **Launch and recovery:** a ground rail or truck cradle (the Reaper team launched from a rail or truck [R7]) and a belly skid with brake chute. This saves about 1.25 kg of landing gear against Option A (retractable gear) but depends on Boom accepting a stay-on-ground cradle (rule B8).
+
+<figure><img src="../../figures/area_distribution.png" style="width:80%"/><figcaption>Figure 2. Fuselage cross-section area, net area used by the wave-drag solver, and total equivalent area including wing and tail (Mach-cut mean at M1.2).</figcaption></figure>
+
+
+**Configuration alternatives considered.** Tailless delta (no arm for control through the large aft shift of the aerodynamic centre); two or three smaller turbojets (same thrust but more frontal area and wetted area, and the 25 kg cap leaves no mass margin); canard (heavier, adds a second lifting surface in the intake flow). A twin-engine side-by-side layout was rejected because frontal area and mass both rise. These trades are scored in the workbook and should be revisited with CFD in Phase 2b.
+
+## 5. Propulsion
+
+Commercial micro-turbojets publish static sea-level data only; no thrust-versus-Mach data exist for any of them [R2, R3, R4, R5]. The cycle model (engine.py) fixes the mechanical speed limit, holds turbine inlet temperature, applies a normal-shock recovery and a 6 percent installation loss, and is calibrated to each data sheet (thrust, mass flow, SFC). It predicts installed thrust rising mildly with Mach because ram pressure raises mass flow, and falling with altitude roughly with density.
+
+| Engine | Static N | Mass kg (with accessories) | Dia mm | Installed N at M1.2, 3 km | N per kg |
+|---|---|---|---|---|---|
+| JetCat P300-PRO | 300 | 3.57 | 130 | 284 | 80 |
+| JetCat P400-PRO-LN | 425 | 4.81 | 150 | 410 | 85 |
+| JetCat P550-PRO-GH | 550 | 5.80 | 175 | 509 | 88 |
+| JetCat P1000-PRO | 1100 | 12.55 | 234 | 1015 | 81 |
+| PBS TJ100 | 1200 | 17.60 | 272 | 1067 | 61 |
+
+
+Single engines below about 1,000 N cannot overcome the predicted drag at M1.0 and this mass. The JetCat P1000 is therefore the baseline; the PBS TJ100 (17.6 kg) exceeds any workable mass budget. Reheat is the most promising route to margin (only a 1993 test on a Sundstrand TJ-90 is documented: 1.57x thrust augmentation, liner failure) [R1]; it is recorded as a research option, not baseline. **Uncertainty:** engine thrust at M>1 and altitude is model-only; the first thing to measure is installed thrust under ram-air loading.
+
+## 6. Aerodynamics
+
+**Method.** Friction uses the Raymer compressible flat-plate coefficient with form factors and a roughness cutoff for a smooth moulded composite surface (k = 0.52 micrometre) [R13, R14, R15]; wave drag uses the Mach-cut area rule above M1.12 and a transonic hump (peak 1.25 times the M1.2 value near M1.1, Korn onset) below it [R11, R12]; base drag uses a base-pressure coefficient of -0.16 on the exposed base area; induced drag uses 1/CL-alpha supersonic with a 20 percent trim/interference allowance. Whitcomb and Holdaway wind-tunnel comparisons suggest budgeting 10 to 20 drag counts of error near M1.0 for such predictions [R16], so the uncertainty carried is +/-15 percent supersonic and +/-25 percent for M0.95 to 1.12.
+
+<figure><img src="../../figures/drag_buildup.png" style="width:75%"/><figcaption>Figure 3. Drag coefficient buildup vs Mach (reference area = wing area).</figcaption></figure>
+
+<figure><img src="../../figures/thrust_drag.png" style="width:100%"/><figcaption>Figure 4. Installed thrust vs drag and T/D at four altitudes. Altitude raises T/D because the cold air improves the engine at a given Mach number, while skin friction falls with Reynolds number.</figcaption></figure>
+
+
+| Mach | Thrust N (3000 m) | Drag N | T/D |
+|---|---|---|---|
+| 0.9 | 859 | 341 | 2.52 |
+| 1.0 | 909 | 664 | 1.37 |
+| 1.1 | 960 | 775 | 1.24 |
+| 1.2 | 1015 | 908 | 1.12 |
+
+
+**Verification and disagreement.** An independent AeroSandbox AeroBuildup run on the same geometry matches this model within 10 percent at M0.3 (CD0 0.052 vs 0.058; CL-alpha 3.74 vs 3.83 per rad) but predicts roughly twice our supersonic zero-lift drag (M1.2: 0.153 vs 0.076) and about half our lift-curve slope. We believe the main reason is that AeroBuildup counts the full fuselage cross-section whereas the area rule here subtracts the inlet capture area; if AeroBuildup were right, M1.2 would be out of reach at 25 kg. This is the single most important aerodynamic open question and is the first item for the inlet-included CFD in Phase 3. The OpenVSP supersonic panel code is documented as not valid in the transonic region [R16], so it is not used for drag.
+
+
+## 7. Mass and balance
+
+<figure><img src="../../figures/mass_budget.png" style="width:80%"/><figcaption>Figure 5. Mass budget by component.</figcaption></figure>
+
+
+| Component | kg | x m |
+|---|---|---|
+| Engine (dry+ECU) | 12.55 | 2.42 |
+| Engine accessories (pump,valves,battery) | 0.50 | 2.17 |
+| Fuselage shell + frames | 1.14 | 1.40 |
+| Inlet duct | 0.57 | 1.00 |
+| Firewall, tailpipe, nozzle (Ti) | 0.80 | 2.60 |
+| Wing (CFRP sandwich, 2 panels + carry-through) | 1.10 | 2.24 |
+| Horizontal tail (all-moving) | 0.67 | 2.58 |
+| Vertical tail | 0.68 | 2.59 |
+| Gear (A) / belly skid (B) | 0.35 | 1.74 |
+| Control servos (tail x2, rudder, flaps, gear) | 0.60 | 2.35 |
+| Avionics (FC, GNSS, air data x2, RC/telem, FTS, battery) | 1.10 | 0.48 |
+| Fuel system (lines, filters, vent) | 0.35 | 1.40 |
+| Recovery chute (brake) + hardware | 0.40 | 2.63 |
+| Fasteners, paint, wiring | 0.35 | 1.54 |
+| Fuel | 3.75 | 1.40 |
+| Contingency | 0.63 | 1.54 |
+| **Total** | **25.55** | CG 2.06 m (74 % L) |
+| Cap | 24.9 | margin -0.65 kg |
+
+
+The engine is 12.5 kg of a 24.9 kg budget, so the entire airframe, fuel, systems and recovery gear must fit in about 12.3 kg. The baseline is already lean (areal densities 0.65 kg/m² shell, 0.55 kg/m² duct; skid instead of gear). It is 0.65 kg over the cap. Six reductions worth 1.2 kg in total are listed in the workbook (integrated duct/tank shell, lighter nozzle liner, single tank, wing skin to stiffness minimum, fewer servos, engine-mounted pump/ECU); realising all would give +0.55 kg margin. FEA shows the wing is overbuilt for strength by more than ten times (Sec. 11), so wing-skin gauge is the largest lever. Mass is a first-order risk and is tracked on the workbook Mass sheet.
+
+## 8. Performance and mission
+
+| Altitude m | Max level Mach (T>D) | With 15 % margin |
+|---|---|---|
+| 0 | 1.18 | 1.04 |
+| 1,000 | 1.22 | 1.09 |
+| 2,000 | 1.27 | 1.13 |
+| 3,000 | 1.32 | 1.17 |
+| 4,000 | 1.37 | 1.21 |
+| 5,000 | 1.43 | 1.25 |
+
+
+Altitude is the cheapest margin: pressure scales thrust and dynamic pressure together, but colder air improves the compressor's corrected operating point and lowers Reynolds-number friction. This is a model prediction and depends on engine behaviour at altitude that has not been measured; it also requires airspace above 400 ft AGL, so a restricted range is mandatory (Sec. 13). Starting and relight limits of the engine at 3,000 m must be confirmed.
+
+| Segment | Time s | Distance km | Fuel kg |
+|---|---|---|---|
+| Start and ground idle on rail (30 s) + start fuel | 30 | 0.0 | 0.34 |
+| Rail launch and transition (6 s, full) | 6 | 0.4 | 0.25 |
+| Climb to test altitude (energy method) | 13 | 2.2 | 0.53 |
+| Level acceleration M0.8 to target | 12 | 4.3 | 0.58 |
+| Supersonic dash (hold) | 10 | 3.9 | 0.46 |
+| Deceleration to M0.8 at idle | 25 | 6.0 | 0.18 |
+| Return leg at M0.6 (T = D) | 51 | 10.0 | 0.39 |
+| Descent, pattern, landing (90 s at idle) | 90 | 6.0 | 0.66 |
+| **Fuel burned** |  |  | **3.39** |
+| **Required with {int(P['mission']['reserve_frac']*100)} % reserve** |  |  | **3.73** |
+| Carried |  |  | 3.75 |
+
+
+The accelerate-and-dash segments need about 8 km of straight track in one direction (plus turn-around and return); the reciprocal-heading rule therefore needs a range of at least 12 km in length. The supersonic dash itself is 10 s (about 4 km), twice the 5 s the rules require.
+
+## 9. Stability and control
+
+**Method.** Component buildup: wing-body lift slope with slender-body carry-over, tail slope with downwash and dynamic-pressure ratio, fuselage Munk moment, aerodynamic-centre shift (0.25 to 0.50 of the mean chord between M0.85 and M1.2 [R17, R19]), vertical-tail effectiveness with a destabilising fuselage term, strip-theory damping, and a 6-DOF linearisation giving short-period, Dutch-roll, roll and spiral modes. Wing position and tail/fin areas were sized from the criteria: static margin at M0.3 >= 5 percent, Cn_beta >= 0.07 per rad at all Mach numbers, tail trim deflection <= 6 degrees; the original arrangement was strongly unstable (static margin -96 percent, Cn_beta -1.2) until the wing was moved aft and the empennage enlarged, which is a direct consequence of the long, thin fuselage with the heavy engine at the tail.
+
+<figure><img src="../../figures/stability.png" style="width:100%"/><figcaption>Figure 6. Static margin, directional stability and 1 g trim vs Mach.</figcaption></figure>
+
+
+| Mach | SM % MAC | Cn_beta | alpha deg | delta deg | SP wn/zeta | DR wn/zeta | Tail hinge N m/half |
+|---|---|---|---|---|---|---|---|
+| 0.2 | 6.7 | 0.08 | 8.15 | -1.05 | 2.0 / 0.24 | 2.3 / 0.47 | -1.7 |
+| 0.5 | 7.9 | 0.14 | 1.87 | -0.28 | 5.4 / 0.22 | 4.3 / 0.21 | -1.7 |
+| 0.8 | 10.3 | 0.29 | 0.72 | -0.14 | 9.9 / 0.20 | 9.5 / 0.04 | -1.9 |
+| 0.95 | 32.0 | 0.47 | 0.48 | -0.32 | 22.9 / 0.13 | 14.4 / 0.02 | -1.9 |
+| 1.05 | 47.7 | 0.80 | 0.37 | -0.39 | 34.2 / 0.12 | 20.9 / 0.01 | -1.1 |
+| 1.2 | 60.9 | 0.98 | 0.28 | -0.39 | 46.9 / 0.11 | 26.5 / 0.01 | 2.0 |
+| 1.3 | 57.7 | 0.65 | 0.25 | -0.34 | 47.8 / 0.11 | 23.2 / 0.01 | 1.8 |
+
+
+**Findings.** (1) Static margin grows from about 5 percent subsonic to about 60 percent supersonic as the aerodynamic centre moves aft; trim needs under 1 degree of tail so control authority is ample, but the large margin means pitch response is stiff and the tail loads the structure at high dynamic pressure. (2) Short-period damping falls to about 0.1 and Dutch-roll damping to about 0.01 to 0.05 at transonic and supersonic speed (the level-1 floor for Dutch roll in MIL-F-8785C is 0.19 [R20]), so **pitch and yaw rate feedback is mandatory** with a dual-redundant IMU and a hardware failsafe; SAS failure should be treated as loss of aircraft. (3) The tail pivot torque is small at trim but the centre of pressure moves from 0.25 to 0.45 of the chord; a pivot at 0.40 chord balances the supersonic load and must be sized for the subsonic arm with a 1.5 to 2 times margin on the servo.
+
+**Verification.** DUST (incompressible vortex lattice, M0.3) gives a wing-alone CL-alpha of 2.17 per rad against 1.90 from this model, a tail CL-alpha (on wing area) of 0.66 against 0.84, and a wing-plus-tail pitching-moment slope about the CG of -2.37 against -2.89 excluding the fuselage term. The model is within 13 to 26 percent of DUST at low speed and slightly over-estimates tail effectiveness. Supersonic derivatives are unverified: AeroSandbox predicts a much smaller lift slope and a destabilising pitching moment at supersonic speed, so the S&C model carries LOW-MEDIUM confidence and a panel/CFD derivative study at M0.9 to 1.3 is required before the control-surface sizing is frozen. Directional stability is the sharpest sensitivity: the fuselage Munk term (-1.0 to -1.9 per rad) is of the same size as the fin contribution.
+
+## 10. Dash simulation and error model
+
+A nonlinear longitudinal (3-DOF) simulation flies the Boom manoeuvre from M0.8 at 3000 m with engine spool lag (0.6 s), an elevator rate limit (150 deg/s), a gain-scheduled pitch damper, an altitude-hold loop (flight-path command) and an integral throttle governor holding Mach 1.2.
+
+<figure><img src="../../figures/dash_timehistory.png" style="width:100%"/><figcaption>Figure 7. Dash time history: Mach, altitude deviation, thrust and drag, and angle of attack / tail deflection.</figcaption></figure>
+
+<figure><img src="../../figures/dash.gif" style="width:70%"/><figcaption>Figure 8. Animation of the dash (ground track vs altitude deviation); the HTML review includes the animated version.</figcaption></figure>
+
+
+In the nominal case the aircraft reaches the target Mach number with a maximum altitude deviation of about 0.3 m (limit 10 m), so the altitude-hold requirement (rule B4) is met in simulation with a very large margin.
+
+**Error model.** The parametric uncertainty model draws a drag factor (lognormal, sigma 12 percent), installed thrust (normal, sigma 6 percent), ISA temperature offset (mean +5 K, sigma 10 K), mass (sigma 2 percent) and a pitching-moment-slope error (sigma 0.12 per rad), runs the full simulation for each draw and scores it against the Boom criteria. Results (N=40 per altitude at 1 and 2 km, N=24 at 3 and 4 km, so the 3 and 4 km probabilities are coarser):
+
+
+| Altitude m | P(M>=1.02 for 5 s, alt. ok) | P(M>=1.18 for 5 s) | Max Mach p10 / p50 / p90 |
+|---|---|---|---|
+| 1000 | 92 % | 28 % | 1.07 / 1.20 / 1.22 |
+| 2000 | 92 % | 22 % | 1.12 / 1.20 / 1.22 |
+| 3000 | 96 % | 46 % | 1.18 / 1.21 / 1.22 |
+| 4000 | 100 % | 42 % | 1.20 / 1.21 / 1.22 |
+
+
+Probability of meeting the prize criterion is high at the design altitude but the probability of holding M1.2 is much lower; this is the quantitative form of the statement that M1.2 is a stretch target. Raising test altitude or adding thrust moves the distribution more than any airframe refinement within the present uncertainty.
+
+## 11. Structures and aeroelasticity (CalculiX)
+
+Lifting surfaces were modelled as homogeneous-solid equivalents of CFRP sandwich (skin 0.9 mm, E = 70 GPa, a T700-class laminate [R23]; normalised, not allowable, values) at limit load 6 g with an ultimate factor 1.5, clamped at the root; the engine-mount frame carries 1.5 times 1.2 times static thrust plus 6 g of engine inertia.
+
+| Model | Criticality | Load N | Tip deflection mm | Equivalent peak von Mises MPa | Modes 1/2 Hz |
+|---|---|---|---|---|---|
+| wing_panel | CRITICAL | 789 | 1.0 | 5.44 | 336 / 850 |
+| htail_panel | CRITICAL | 2199 | 3.8 | 31.12 | 337 / 887 |
+| vtail_fin | CRITICAL | 3896 | 57.2 | 88.6 | 82 / 282 |
+| engine_mount_frame | CRITICAL | - | -0.4 | 29.14 | - |
+
+
+**Reading the results.** The wing is overbuilt for strength (skin stress is a few percent of allowable) and its first mode is above 300 Hz; the all-moving tail is similar. The **fin is the weak element**: at 3.5 percent thickness its first bending mode was 64 Hz and tip deflection under the design side load was 94 mm; at 4.5 percent it is 82 Hz and 57 mm. At a dynamic pressure of 100 to 120 kPa that frequency is low for flutter safety, so the fin needs spar caps, a thicker section or a second smaller fin, a ground vibration test and an unsteady-aerodynamics flutter analysis (piston theory is invalid at M1.2 [R21]; panels need to be flutter-free to 1.5 times the maximum local dynamic pressure). Aero-heating at M1.2 gives a stagnation temperature near 98 C at ISA sea level, above the glass-transition temperature of standard epoxies and of PET-CF (75 C) [R24], so high-Tg resins are required for skins and the engine bay needs a firewall and blanket. Control-surface actuators and hinge stiffness must be verified; flutter-safe mounting was a lesson from the Kingchaser build [R8, R9].
+
+## 12. CFD and independent verification
+
+**DUST (PoliMi, incompressible vortex lattice, M0.3).** Built from source [R33]; wing plus tail at 0, 4 and 8 degrees at 6 chordwise by 12 spanwise elements with a rigid wake. DUST is not valid transonically, so it covers only the low-speed derivatives used in Sec. 9. The first runs diverged when the fin lay in the symmetric wing wake and when the tail was coplanar with the wake; the tail was offset 0.06 m and the fin omitted, after which the runs were stable.
+
+**OpenFOAM (ESI v1912, rhoCentralFoam, Euler, M1.2).** The case is built by `export_openfoam.py` from the CAD of the same parameters: inlet-subtracted equivalent body plus wing and tails at 3000 m ISA conditions, snappyHexMesh (about 257 thousand cells, level 2 to 3, so cell size near the surface 12.5 mm), Kurganov flux, first-order start-up then vanLeer. The inviscid solution gives pressure (wave plus induced) drag only; friction, base and inlet terms come from the engineering model.
+
+
+| Quantity | OpenFOAM Euler | Area-rule solver | Ratio |
+|---|---|---|---|
+| Pressure drag at M1.2, 3,000 m [N] | 2164 | 346 | 6.25 |
+
+Euler (inviscid) rhoCentralFoam, 257k-cell mesh, first-order upwind, impulsive start, run to 10 ms (force change 0.05 percent between 9 and 10 ms, so settled in time). The CFD body is the closed inlet-subtracted equivalent body, whose nose is blunt (radius about 53 mm, about 0.0088 m2 frontal face; a flat-face estimate alone is of the order 600 N at M1.2) and whose base is closed. First-order upwind on this coarse mesh adds numerical dissipation drag. The result is therefore an upper bound and NOT a validation: it is 6 times the area-rule wave drag (345 N), and if real it would make M1.2 unreachable with about 1 kN installed thrust. Second-order (vanLeer) restarts hit floating-point exceptions on this mesh. Required next: sharp-lip open-inlet geometry, second-order scheme, mesh refinement study. Also computed: side force -15 N, vertical force -134 N at alpha 0 (asymmetry of the equivalent body/tail).
+
+
+**Limits.** The surface mesh (12.5 mm) under-resolves the 10 mm thick tail and fin and the sharp leading edges, so numerical error can bias the computed drag; the comparison is a plausibility check of the area-rule solver, not a validation. The inlet is not modelled, so the key question (Sec. 6) is untested.
+
+## 13. Regulatory, range and operations
+
+Findings from the research notes [R36] (not legal advice, to be re-checked against the eCFR text before any filing):
+
+- **55 lb line.** 25 kg is 55.1 lb; under 49 USC 44809 an aircraft of 55 lb or more must meet FAA-approved community-based-organisation standards and fly from an approved fixed site [R28]. The mass cap is therefore set at 24.9 kg.
+- **Part 107** caps groundspeed at 87 kt [R27]; the AMA turbine program caps speeds near 200 mph [R29]; neither framework covers Mach 1.
+- **14 CFR 91.817** bars civil supersonic flight in the US without a special flight authorisation (91.818) requiring an environmental review; XB-1 obtained one for the R-2515 corridors [R26, R30, R31]. Whether this applies to an unmanned RC aircraft is not stated by the FAA; it is treated as applying.
+- **Remote ID** (14 CFR 89.115) [R32] and FCC 15.247 limits for 900 MHz/2.4 GHz links [R33].
+
+**Range.** About 12 km of straight, clear track plus turn-around; line-of-sight is impossible at that distance, so the pilot flies with telemetry/video, a chase aircraft and a hard failsafe (engine kill on link loss, geofence). Candidate sites are restricted-airspace ranges such as the R-2515 high-altitude corridor [R29]; no site has been agreed with any operator.
+
+## 14. Risks, open items and decisions needed
+
+| ID | Risk | L x C | Mitigation |
+|---|---|---|---|
+| K1 | Thrust-drag margin at M1.2 thin (T/D 1.12) and drag uncertain +/-15-25 % | 4x5 | Commit to M1.1; altitude 3-4 km; inlet CFD; reheat research |
+| K2 | Mass over cap by 0.65 kg | 4x5 | Reduction list; weigh parts early |
+| K3 | Engine thrust at M>1 and altitude is model-only | 3x5 | Ram-air engine test; datasheet-plus-margin |
+| K4 | Fin flutter and divergence (82 Hz first bending) | 3x5 | Thicker fin, spar caps, GVT, unsteady flutter analysis |
+| K5 | Low pitch/yaw damping; SAS mandatory | 3x5 | Dual IMU, rate-limited SAS, hardware failsafe |
+| K6 | Regulatory: 91.817, 55 lb threshold, range access | 4x5 | Engage range operator and FAA early |
+| K7 | Boom 1.02 indicated and air-data protocol unverified | 3x4 | Obtain protocol; dual air data + GNSS |
+| K8 | Rail/cradle launch may count as separation (B8) | 3x4 | Written ruling; fallback retractable gear (+1.25 kg) |
+| K9 | Hot-section thermal near fin/nozzle | 3x4 | Ti shield, blanket, thermocouples |
+| K10 | Same-day second flight turnaround | 3x3 | Rehearsed refuel; consumables-only spares |
+| K11 | 12 km track, BVLOS visibility | 4x4 | Telemetry piloting; chase aircraft; restricted range |
+| K12 | Sonic boom overpressure at observers | 2x4 | 3 km AGL; exclusion zone |
+
+
+**Decisions requested from the chief engineer:**
+1. Accept M1.1 as the committed performance target (about 24 percent thrust margin at 3000 m) with M1.2 as a stretch, or authorise reheat research to buy margin.
+2. Authorise a written query to Boom on (a) the indicated Mach 1.02 and air-data protocol and (b) whether a ground-based rail launch cradle is permitted.
+3. Choose the test altitude and range strategy (3 km AGL on a restricted range vs 400 ft recreational limits, which cannot support supersonic flight).
+4. Approve the mass-reduction list and the fin redesign (thicker section vs twin fins).
+5. Approve phase-2b CFD with inlet and a thrust-measurement rig before purchasing the engine.
+
+## 15. Programme plan and recommendations
+
+Phase 2b (configuration lock): inlet-resolved CFD and panel derivatives M0.9 to 1.3; resolve the AeroBuildup-vs-area-rule drag gap; fin/tail configuration. Phase 3 (propulsion): thrust-versus-Mach rig test, inlet design, fuel system. Phase 4 (structures): flutter, ground vibration test, mass reduction. Phase 5 (systems): SAS, air-data redundancy, flight termination, range and FAA plan. Phase 6 (per-component design): drawings, BOM, build method per part. Phase 7 (test): ground runs, subsonic envelope expansion, supersonic build-up with go/no-go criteria.
+
+## 16. Reproducibility
+
+Repository layout: `params/` (single source), `src/ssrc/` (models and generators), `cad/` (STEP/STL), `exports/` (OpenVSP script, XFLR5 XML, AVL), `cfd/openfoam` and `cfd/dust` (cases), `fea/` (CalculiX decks), `models/excel/` (workbook), `figures/`, `docs/` (report, research, handoff). One command, `python3 -m ssrc.build_all`, regenerates everything except the long OpenFOAM run. FreeCAD: the macro `freecad/ssrc1_build.FCMacro` reads the same parameters (not executed in the generating environment, where FreeCAD was unavailable); the CadQuery STEP files are the verified geometry. XFLR5 and AVL files were generated by AeroSandbox exporters and were not opened in those programs.
+
+## References
+
+
+- **R1** Boom Supersonic, Prize rules (public page). <https://boomsupersonic.com/prize>
+
+- **R2** JetCat PRO engine table 2024. <https://www.jetcat.de/jetcat/2024/2025/JetCat%20PROEngines%202024.pdf>
+
+- **R3** JetCat P550-PRO data sheet. <https://www.jetcat.de/jetcat/anleitungen/P550-PRO-Datasheet.pdf>
+
+- **R4** JetCat P1000-PRO data sheet. <https://hepf.com/mediafiles/downloads/JetCat/DataSheet-P1000-PRO-Versions_V1.2.pdf>
+
+- **R5** PBS TJ100 (Wikipedia summary of manufacturer data). <https://en.wikipedia.org/wiki/PBS_TJ100>
+
+- **R6** Guinness World Records, RC jet speed record (Herbrich 2017). <https://www.guinnessworldrecords.com/news/2018/3/video-german-pilot-builds-jet-powered-model-rc-plane-that-can>
+
+- **R7** Tom's Hardware, Reaper jet drone. <https://www.tomshardware.com/tech-industry/drones/college-student-unofficially-breaks-world-record-for-fastest-jet-powered-drone-with-491-mph-aircraft-built-in-his-dorm-reaper-aims-to-grab-the-usd800-000-boom-prize>
+
+- **R8** DroneXL, Kingchaser. <https://dronexl.co/2026/10/03/mach-initiative-kingchaser-rc-jet-465-mph-record/>
+
+- **R9** Hackaday, 3D-printed transonic RC jet. <https://hackaday.com/2026/10/05/ambition-thy-name-is-a-3d-printed-transonic-r-c-jet/>
+
+- **R10** Project BreaCH. <https://project-breach-718.pages.dev/>
+
+- **R11** Sears-Haack body (Wikipedia). <https://en.wikipedia.org/wiki/Sears%E2%80%93Haack_body>
+
+- **R12** AeroSandbox transonic module (Raymer/Mason blend, Korn). <https://aerosandbox.readthedocs.io/en/master/_modules/aerosandbox/library/aerodynamics/transonic.html>
+
+- **R13** Mason, Configuration aerodynamics: supersonic notes. <https://archive.aoe.vt.edu/mason/Mason_f/ConfigAeroSupersonicNotes.pdf>
+
+- **R14** Mason, Appendix D (skin friction, Van Driest). <https://archive.aoe.vt.edu/mason/Mason_f/CAtxtAppD5.pdf>
+
+- **R15** AeroToolbox, skin friction. <https://aerotoolbox.com/skin-friction/>
+
+- **R16** OpenVSP forum: VSPAERO supersonic limits. <https://groups.google.com/g/openvsp/c/OuT8P7ZLGUg>
+
+- **R17** Mach tuck (Wikipedia). <https://en.wikipedia.org/wiki/Mach_tuck>
+
+- **R18** Griffin & Grandhi, AIAA 2023-3231 (trim, directional stability trends). <https://labs.engineering.asu.edu/aircraft-design/wp-content/uploads/sites/115/2023/05/AIAA-2023-3231-TGriffinG>
+
+- **R19** NASA CR-96008 (Teper, derivative trends, inertias). <https://jsbsim.sourceforge.net/NASA_CR-96008.pdf>
+
+- **R20** NASA CR-112323 (BQM-34E study). <https://ntrs.nasa.gov/api/citations/19730015330/downloads/19730015330.pdf>
+
+- **R21** NASA CR-1796 (MIL-F-8785C limits). <https://ntrs.nasa.gov/api/citations/19860021266/downloads/19860021266.pdf>
+
+- **R22** NASA SP-8004 (panel flutter). <https://ntrs.nasa.gov/api/citations/19730003205/downloads/19730003205.pdf>
+
+- **R23** NASA SciTech 2023 (AGARD 445.6 benchmark). <https://ntrs.nasa.gov/api/citations/20220017734/downloads/SciTech_2023_agard.pdf>
+
+- **R24** Toray T700S data sheet. <https://www.toraycma.com/wp-content/uploads/T700S-Data-Sheet.pdf>
+
+- **R25** Bambu PET-CF data sheet. <https://cdn.shopify.com/s/files/1/0224/5205/files/Bambu_PET-CF_Technical_Data_Sheet.pdf>
+
+- **R26** 14 CFR 91.817 (civil supersonic flight). <https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-91/subpart-I>
+
+- **R27** 14 CFR 107.51 (operating limits, 87 kt). <https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-B/section-107.51>
+
+- **R28** 49 USC 44809 (recreational exception). <https://www.law.cornell.edu/uscode/text/49/44809>
+
+- **R29** AMA Document 520-A (turbine). <https://WWW.MODELAIRCRAFT.ORG/system/files/documents/520-A.pdf>
+
+- **R30** R-2515 Handbook (Edwards AFB). <https://www.edwards.af.mil/Portals/50/R2515_Handbook_250725_.pdf>
+
+- **R31** CompositesWorld, XB-1 supersonic authorization. <https://compositesworld.com/news/xb-1-supersonic-jet-authorized-for-flights-exceeding-mach-1>
+
+- **R32** 14 CFR 89.115 (Remote ID). <https://www.law.cornell.edu/cfr/text/14/89.115>
+
+- **R33** 47 CFR 15.247 (ISM links). <https://www.law.cornell.edu/cfr/text/47/15.247>
+
+- **R34** OpenFOAM v1912 (ESI) and rhoCentralFoam. <https://www.openfoam.com>
+
+- **R35** DUST (Politecnico di Milano) source. <https://public.gitlab.polimi.it/DAER/dust>
+
+- **R36** CalculiX (via Wikipedia). <https://en.wikipedia.org/wiki/Calculix>
+
+- **R37** AeroSandbox (Sharpe). <https://github.com/peterdsharpe/AeroSandbox>
+
+- **R38** CadQuery. <https://github.com/CadQuery/cadquery>
+
+- **R39** Research synthesis for this project (internal). `docs/research/references-report.md`
+
+
+*Equations not backed by a retrieved source (Raymer wave-drag blend, DATCOM derivative formulas, normal-shock recovery) are standard textbook forms and are flagged as unverified in docs/research; they should be checked against the primary texts before the design is frozen.*

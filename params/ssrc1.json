@@ -1,0 +1,106 @@
+{
+ "_doc": "SINGLE SOURCE OF TRUTH. Every model, workbook, CAD script and report figure is generated from this file by `python3 -m ssrc.build_all`. Units SI unless named.",
+ "name": "SSRC-1",
+ "mission": {
+  "mach_target": 1.2,
+  "mach_min_boom": 1.02,
+  "altitude_test_m": 3000.0,
+  "mtow_kg": 24.9,
+  "dash_s": 10.0,
+  "return_leg_km": 10.0,
+  "reserve_frac": 0.1
+ },
+ "engine": {
+  "model": "P1000",
+  "count": 1,
+  "tail_gap": 0.1,
+  "install_loss": 0.94
+ },
+ "fuselage": {
+  "length": 2.8,
+  "nose_x": [
+   0.0,
+   0.03,
+   0.1,
+   0.2,
+   0.35,
+   0.5,
+   0.62,
+   0.72,
+   0.82,
+   0.92,
+   1.0
+  ],
+  "nose_r": [
+   0.04,
+   0.04,
+   0.06,
+   0.066,
+   0.068,
+   0.081,
+   0.108,
+   0.093,
+   0.147,
+   0.1,
+   0.062
+  ]
+ },
+ "wing": {
+  "area": 0.17,
+  "aspect_ratio": 1.6,
+  "taper": 0.2,
+  "tc": 0.04,
+  "x_le_root_frac": 0.712,
+  "mac_x_ref": 0.0
+ },
+ "htail": {
+  "area": 0.112,
+  "aspect_ratio": 1.8,
+  "taper": 0.3,
+  "tc": 0.04,
+  "x_le_root_frac": 0.8593715242939948
+ },
+ "vtail": {
+  "area": 0.124,
+  "aspect_ratio": 2.182,
+  "taper": 0.3,
+  "tc": 0.045,
+  "x_le_root_frac": 0.8654464314978958,
+  "count": 1
+ },
+ "inlet": {
+  "capture_margin": 1.1,
+  "lip_gap_m": 0.004
+ },
+ "surface": {
+  "roughness_m": 5.2e-07,
+  "excrescence_frac": 0.08
+ },
+ "mass_kg": {
+  "fuel": 3.75
+ },
+ "cg_frac_L": 0.585,
+ "mass_model": {
+  "_doc": "Areal densities and lumped masses. ASSUMED unless noted; replace with weighed samples in Phase 6.",
+  "fuselage_shell_kg_m2": 0.65,
+  "duct_kg_m2": 0.55,
+  "wing_kg_m2_planform": 6.5,
+  "htail_kg_m2_planform": 6.0,
+  "vtail_kg_m2_planform": 5.5,
+  "engine_accessories_kg": 0.5,
+  "firewall_nozzle_kg": 0.8,
+  "fuel_system_kg": 0.35,
+  "parachute_kg": 0.4,
+  "fasteners_paint_kg": 0.35,
+  "gear_kg": 1.6,
+  "servos_kg": 0.6,
+  "avionics_kg": 1.1,
+  "contingency_frac": 0.03,
+  "gear_kg_A": 1.6,
+  "gear_kg_B": 0.35
+ },
+ "options": {
+  "_doc": "A = retractable tricycle gear, runway takeoff. B = belly skid + ground rail/truck cradle launch (Reaper precedent). B needs written Boom confirmation that a stay-on-ground launch cradle is permitted.",
+  "launch": "B"
+ }
+}

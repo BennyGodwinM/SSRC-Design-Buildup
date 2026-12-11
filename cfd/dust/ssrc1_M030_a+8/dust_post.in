@@ -1,0 +1,22 @@
+basename = Postprocessing/post
+data_basename = Output/run
+analysis = {
+type = integral_loads
+name = loads_wing
+start_res = 1
+end_res = 30
+step_res = 1
+format = dat
+component = wing
+reference_tag = CG
+}
+analysis = {
+type = integral_loads
+name = loads_htail
+start_res = 1
+end_res = 30
+step_res = 1
+format = dat
+component = htail
+reference_tag = CG
+}

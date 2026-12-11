@@ -1,0 +1,23 @@
+/*--------------------------------*- C++ -*----------------------------------*/
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class dictionary;
+    object snappyHexMeshDict;
+}
+
+castellatedMesh true; snap true; addLayers false;
+geometry { aircraft.stl { type triSurfaceMesh; name aircraft; } }
+castellatedMeshControls {
+ maxLocalCells 1500000; maxGlobalCells 2500000; minRefinementCells 0; maxLoadUnbalance 0.2; nCellsBetweenLevels 3;
+ features ();
+ refinementSurfaces { aircraft { level (2 3); } }
+ resolveFeatureAngle 25;
+ refinementRegions { aircraft { mode distance; levels ((0.04 3) (0.15 2) (0.5 1)); } }
+ locationInMesh (-0.863 0.317 0.273); allowFreeStandingZoneFaces true;
+}
+snapControls { nSmoothPatch 3; tolerance 2.0; nSolveIter 40; nRelaxIter 6; nFeatureSnapIter 10; implicitFeatureSnap false; explicitFeatureSnap false; multiRegionFeatureSnap false; }
+addLayersControls { layers {} relativeSizes true; expansionRatio 1.2; finalLayerThickness 0.3; minThickness 0.1; nGrow 0; featureAngle 60; nRelaxIter 3; nSmoothSurfaceNormals 1; nSmoothNormals 3; nSmoothThickness 10; maxFaceThicknessRatio 0.5; maxThicknessToMedialRatio 0.3; minMedianAxisAngle 90; nBufferCellsNoExtrude 0; nLayerIter 50; }
+meshQualityControls { maxNonOrtho 65; maxBoundarySkewness 20; maxInternalSkewness 4; maxConcave 80; minVol 1e-13; minTetQuality -1e30; minArea -1; minTwist 0.02; minDeterminant 0.001; minFaceWeight 0.02; minVolRatio 0.01; minTriangleTwist -1; nSmoothScale 4; errorReduction 0.75; }
+mergeTolerance 1e-6; debug 0;

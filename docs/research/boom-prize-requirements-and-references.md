@@ -32,7 +32,7 @@ Research input for the phased design buildup. Compiled 2026-12-11 from public pa
 
 | Vehicle | Data | Confidence |
 |---|---|---|
-| **Reaper** (Mach Initiative-adjacent student build) | About 5 kg (11 lb), JetCat 250 N, titanium 3D-printed nozzle, carbon shell, 491 mph (790 km/h) unofficial, about M0.64 at sea level. Rail or truck launch. Climb to about 2,000 m in under 20 s. | News report, unofficial speed |
+| **Reaper** (college student build) | About 5 kg (11 lb), JetCat 250 N, titanium 3D-printed nozzle, carbon shell, 491 mph (790 km/h) unofficial, about M0.64 at sea level. Rail or truck launch. Climb to about 2,000 m in under 20 s. | News report, unofficial speed |
 | **Kingchaser** (Mach Initiative) | 9 kg fueled, 300 N, PETG/PPS-CF airframe, elevons, 3 L fuel. Targets the 465 mph Guinness record (Herbrich, 2017). Reached 273 mph on maiden flight, runway-limited. | News report |
 | **Project BreaCH** | Target M1.1 at 1,500 m, 44 kg gross, 2 x 550 N turbines plus afterburners, delta wing. Note 44 kg **exceeds the 25 kg prize cap**. Claims not validated. | Project self-description |
 | **ShockWave Industries** | Self-described 25 kg supersonic effort. Site could not be fetched. | **[gap]** |

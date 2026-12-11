@@ -13,7 +13,7 @@
 
 This report documents the initial design of SSRC-1, an uncrewed, air-breathing RC aircraft intended to satisfy the Boom Supersonic amateur supersonic prize: true Mach 1.0 or more for 5 s in level or climbing flight on each of two flights in one day, with a maximum takeoff mass of 25 kg including fuel and gear [R1]. The design target set by the chief engineer is Mach 1.2. A parametric model chain (engine cycle, area-rule wave drag, drag/lift buildup, mass, stability and control, mission, nonlinear dash simulation, Monte-Carlo error model) was built around a single parameter file and cross-checked with AeroSandbox, DUST (low-speed), OpenFOAM (Euler, M1.2) and CalculiX FEA.
 
-**Principal findings.** (1) A single JetCat P1000-class engine (1,100 N static, about 1015 N installed at M1.2 and 3,000 m in the cycle model) is the smallest commercially available engine that closes the thrust budget; engines of 300 to 550 N cannot reach Mach 1 at this mass. (2) Under the model, thrust-to-drag at M1.2 and 3,000 m is 1.12 and at M1.1 is 1.24; the maximum level Mach number is 1.32 at 3,000 m and 1.17 with a 15 percent thrust margin. M1.2 is therefore a stretch target with almost no margin, while the prize threshold (M1.02 indicated) has a margin of about 30 percent. (3) Test altitude is a first-order design variable: the same aircraft is predicted to reach M1.18 at sea level and M1.43 at 5,000 m. (4) The first mass roll-up is 25.55 kg against the 24.9 kg cap (gap 0.65 kg); a list of reductions worth 1.2 kg has been identified but not yet realised. (5) The aircraft is statically stable but has low damping (about 0.1) in pitch and yaw at transonic and supersonic speed, so a stability-augmentation system is mandatory. (6) The regulatory path (14 CFR 91.817 and the 55 lb threshold) and the supersonic range (about 12 km of straight track) are the least resolved risks.
+**Principal findings.** (1) A single JetCat P1000-class engine (1,100 N static, about 1015 N installed at M1.2 and 3,000 m in the cycle model) is the smallest commercially available engine that closes the thrust budget; engines of 300 to 550 N cannot reach Mach 1 at this mass. (2) Under the model, thrust-to-drag at M1.2 and 3,000 m is 1.12 and at M1.1 is 1.24; the maximum level Mach number is 1.32 at 3,000 m and 1.17 with a 15 percent thrust margin. M1.2 is therefore a stretch target with almost no margin, while the prize threshold (M1.02 indicated) has a margin of about 30 percent. (3) Test altitude is a first-order design variable: the same aircraft is predicted to reach M1.18 at sea level and M1.43 at 5,000 m. (4) The first mass roll-up is 25.55 kg against the 24.9 kg cap (gap 0.65 kg); a list of reductions worth 1.2 kg has been identified but not yet realised. (5) The aircraft is statically stable but has low damping (about 0.1) in pitch and yaw at transonic and supersonic speed, so a stability-augmentation system is mandatory. (6) An OpenFOAM Euler run on the closed inlet-subtracted body gives about 2,160 N pressure drag at M1.2 against 345 N from the area-rule model. The run is first-order on a coarse mesh and the equivalent body has a blunt nose, so it is an upper bound and not a validation, but it is unresolved and is the largest open aerodynamic risk (Sec. 12). (7) The regulatory path (14 CFR 91.817 and the 55 lb threshold) and the supersonic range (about 12 km of straight track) are the least resolved risks.
 
 <div class="pb"></div>
 
@@ -202,15 +202,15 @@ A nonlinear longitudinal (3-DOF) simulation flies the Boom manoeuvre from M0.8 a
 
 In the nominal case the aircraft reaches the target Mach number with a maximum altitude deviation of about 0.3 m (limit 10 m), so the altitude-hold requirement (rule B4) is met in simulation with a very large margin.
 
-**Error model.** The parametric uncertainty model draws a drag factor (lognormal, sigma 12 percent), installed thrust (normal, sigma 6 percent), ISA temperature offset (mean +5 K, sigma 10 K), mass (sigma 2 percent) and a pitching-moment-slope error (sigma 0.12 per rad), runs the full simulation for each draw and scores it against the Boom criteria. Results (N=40 per altitude):
+**Error model.** The parametric uncertainty model draws a drag factor (lognormal, sigma 12 percent), installed thrust (normal, sigma 6 percent), ISA temperature offset (mean +5 K, sigma 10 K), mass (sigma 2 percent) and a pitching-moment-slope error (sigma 0.12 per rad), runs the full simulation for each draw and scores it against the Boom criteria. Results (N=40 per altitude at 1 and 2 km, N=24 at 3 and 4 km, so the 3 and 4 km probabilities are coarser):
 
 
 | Altitude m | P(M>=1.02 for 5 s, alt. ok) | P(M>=1.18 for 5 s) | Max Mach p10 / p50 / p90 |
 |---|---|---|---|
 | 1000 | 92 % | 28 % | 1.07 / 1.20 / 1.22 |
 | 2000 | 92 % | 22 % | 1.12 / 1.20 / 1.22 |
-| 3000 | 95 % | 32 % | 1.17 / 1.21 / 1.22 |
-| 4000 | 98 % | 32 % | 1.20 / 1.21 / 1.22 |
+| 3000 | 96 % | 46 % | 1.18 / 1.21 / 1.22 |
+| 4000 | 100 % | 42 % | 1.20 / 1.21 / 1.22 |
 
 
 Probability of meeting the prize criterion is high at the design altitude but the probability of holding M1.2 is much lower; this is the quantitative form of the statement that M1.2 is a stretch target. Raising test altitude or adding thrust moves the distribution more than any airframe refinement within the present uncertainty.
@@ -235,10 +235,15 @@ Lifting surfaces were modelled as homogeneous-solid equivalents of CFRP sandwich
 
 **OpenFOAM (ESI v1912, rhoCentralFoam, Euler, M1.2).** The case is built by `export_openfoam.py` from the CAD of the same parameters: inlet-subtracted equivalent body plus wing and tails at 3000 m ISA conditions, snappyHexMesh (about 257 thousand cells, level 2 to 3, so cell size near the surface 12.5 mm), Kurganov flux, first-order start-up then vanLeer. The inviscid solution gives pressure (wave plus induced) drag only; friction, base and inlet terms come from the engineering model.
 
-*(OpenFOAM result pending at the time of writing; see the review HTML and repository for the final figure.)*
+
+| Quantity | OpenFOAM Euler | Area-rule solver | Ratio |
+|---|---|---|---|
+| Pressure drag at M1.2, 3,000 m [N] | 2164 | 346 | 6.25 |
+
+Euler (inviscid) rhoCentralFoam, 257k-cell mesh, first-order upwind, impulsive start, run to 10 ms (force change 0.05 percent between 9 and 10 ms, so settled in time). The CFD body is the closed inlet-subtracted equivalent body, whose nose is blunt (radius about 53 mm, about 0.0088 m2 frontal face; a flat-face estimate alone is of the order 600 N at M1.2) and whose base is closed. First-order upwind on this coarse mesh adds numerical dissipation drag. The result is therefore an upper bound and NOT a validation: it is 6 times the area-rule wave drag (345 N), and if real it would make M1.2 unreachable with about 1 kN installed thrust. Second-order (vanLeer) restarts hit floating-point exceptions on this mesh. Required next: sharp-lip open-inlet geometry, second-order scheme, mesh refinement study. Also computed: side force -15 N, vertical force -134 N at alpha 0 (asymmetry of the equivalent body/tail).
 
 
-**Limits.** The surface mesh (12.5 mm) under-resolves the 10 mm thick tail and fin and the sharp leading edges, so numerical dissipation lowers the computed wave drag; the comparison is a plausibility check of the area-rule solver, not a validation. The inlet is not modelled, so the key question (Sec. 6) is untested.
+**Limits.** The surface mesh (12.5 mm) under-resolves the 10 mm thick tail and fin and the sharp leading edges, so numerical error can bias the computed drag; the comparison is a plausibility check of the area-rule solver, not a validation. The inlet is not modelled, so the key question (Sec. 6) is untested.
 
 ## 13. Regulatory, range and operations
 

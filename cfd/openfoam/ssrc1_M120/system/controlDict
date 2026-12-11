@@ -7,6 +7,6 @@ FoamFile
     object controlDict;
 }
 
-application rhoCentralFoam; startFrom latestTime; startTime 0; stopAt endTime; endTime 0.018;
-deltaT 1e-7; adjustTimeStep yes; maxCo 0.3; maxDeltaT 5e-6; writeControl adjustableRunTime; writeInterval 0.006; purgeWrite 2;
+application rhoCentralFoam; startFrom latestTime; startTime 0; stopAt endTime; endTime 0.0105;
+deltaT 1e-7; adjustTimeStep yes; maxCo 0.2; maxDeltaT 5e-6; writeControl adjustableRunTime; writeInterval 0.001; purgeWrite 2;
 writeFormat binary; writePrecision 8; writeCompression off; timeFormat general; timePrecision 6; runTimeModifiable true;

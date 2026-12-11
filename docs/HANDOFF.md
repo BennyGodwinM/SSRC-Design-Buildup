@@ -35,3 +35,9 @@ Single JetCat P1000-class turbojet (1100 N static), nose pitot inlet, L = 2.8 m,
 2. Phase 4: flutter analysis with unsteady aero, GVT plan, mass reduction to close -0.65 kg.
 3. Phase 5: SAS design, air-data redundancy, range/FAA plan.
 4. Phase 6: per-component drawings, BOM; Phase 7 test cards.
+
+## Update 2026-12-11 ~10:20 UTC
+- Done: report PDF (docs/report), deck (docs/deck), HTML review (docs/review, artifact published), workbook rebuilt, MC merged (1-2 km N=40, 3-4 km N=24), docs/MODEL_MAP.md.
+- OpenFOAM M1.2 (first-order, 10 ms, forces via foamToVTK+pyvista in analysis/cfd_results.json): 2164 N vs 345 N area-rule. Upper bound (blunt equivalent nose, first-order, coarse), NOT validation; top open aero risk. Next: sharp-lip open-inlet body, second-order (vanLeer hit FPE), refinement study.
+- Background jobs die when the turn ends: run long jobs in foreground (timeout <= 590 s) and restart from latest time.
+- Not verified: FreeCAD macro, XFLR5/OpenVSP imports, 3D render (no GL).

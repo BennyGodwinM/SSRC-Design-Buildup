@@ -1,0 +1,7 @@
+{
+  "file-series-version" : "1.0",
+  "files" : [
+    { "name" : "ssrc1_M120_7886.vtm", "time" : 0.009 },
+    { "name" : "ssrc1_M120_8762.vtm", "time" : 0.01 }
+  ]
+}

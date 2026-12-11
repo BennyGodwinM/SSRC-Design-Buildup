@@ -16,11 +16,14 @@ def run(n=60, h=3000.0, seed=1, target=1.2, p=None):
     return np.array(out)
 
 if __name__ == "__main__":
+    import os, ast
+    alts = [float(a) for a in os.environ.get('ALTS','1000,2000,3000,4000').split(',')]
+    out_path = os.environ.get('OUT','analysis/montecarlo.json')
     res = {}
-    for h in (1000.0, 2000.0, 3000.0, 4000.0):
+    for h in alts:
         r = run(n=int(sys.argv[1]) if len(sys.argv) > 1 else 40, h=h)
         ok = (r[:, 4] >= 5.0) & (r[:, 5] <= 10.0)
         ok12 = (r[:, 6] >= 5.0) & (r[:, 5] <= 10.0)
         res[int(h)] = dict(P_boom=float(ok.mean()), P_M120=float(ok12.mean()), Mmax_p10=float(np.percentile(r[:, 3], 10)), Mmax_p50=float(np.median(r[:, 3])), Mmax_p90=float(np.percentile(r[:, 3], 90)))
         print(h, res[int(h)])
-    json.dump(res, open("analysis/montecarlo.json", "w"), indent=1)
+    json.dump(res, open(out_path, "w"), indent=1)

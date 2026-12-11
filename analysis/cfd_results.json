@@ -1,0 +1,11 @@
+{
+ "D_cfd": 2164.1,
+ "D_model": 346.4,
+ "ratio": 6.247401847575058,
+ "Fz_N": -134.3,
+ "Fy_N": -15.1,
+ "t_ms": 10.0,
+ "cells": 256555,
+ "scheme": "first-order upwind",
+ "note": "Euler (inviscid) rhoCentralFoam, 257k-cell mesh, first-order upwind, impulsive start, run to 10 ms (force change 0.05 percent between 9 and 10 ms, so settled in time). The CFD body is the closed inlet-subtracted equivalent body, whose nose is blunt (radius about 53 mm, about 0.0088 m2 frontal face; a flat-face estimate alone is of the order 600 N at M1.2) and whose base is closed. First-order upwind on this coarse mesh adds numerical dissipation drag. The result is therefore an upper bound and NOT a validation: it is 6 times the area-rule wave drag (345 N), and if real it would make M1.2 unreachable with about 1 kN installed thrust. Second-order (vanLeer) restarts hit floating-point exceptions on this mesh. Required next: sharp-lip open-inlet geometry, second-order scheme, mesh refinement study. Also computed: side force -15 N, vertical force -134 N at alpha 0 (asymmetry of the equivalent body/tail)."
+}

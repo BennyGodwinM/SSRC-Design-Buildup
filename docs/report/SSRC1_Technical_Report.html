@@ -21,7 +21,7 @@ table.doc td { border-bottom: 1px solid #ccc }
 
 <h2>Abstract</h2>
 <p>This report documents the initial design of SSRC-1, an uncrewed, air-breathing RC aircraft intended to satisfy the Boom Supersonic amateur supersonic prize: true Mach 1.0 or more for 5 s in level or climbing flight on each of two flights in one day, with a maximum takeoff mass of 25 kg including fuel and gear [R1]. The design target set by the chief engineer is Mach 1.2. A parametric model chain (engine cycle, area-rule wave drag, drag/lift buildup, mass, stability and control, mission, nonlinear dash simulation, Monte-Carlo error model) was built around a single parameter file and cross-checked with AeroSandbox, DUST (low-speed), OpenFOAM (Euler, M1.2) and CalculiX FEA.</p>
-<p><strong>Principal findings.</strong> (1) A single JetCat P1000-class engine (1,100 N static, about 1015 N installed at M1.2 and 3,000 m in the cycle model) is the smallest commercially available engine that closes the thrust budget; engines of 300 to 550 N cannot reach Mach 1 at this mass. (2) Under the model, thrust-to-drag at M1.2 and 3,000 m is 1.12 and at M1.1 is 1.24; the maximum level Mach number is 1.32 at 3,000 m and 1.17 with a 15 percent thrust margin. M1.2 is therefore a stretch target with almost no margin, while the prize threshold (M1.02 indicated) has a margin of about 30 percent. (3) Test altitude is a first-order design variable: the same aircraft is predicted to reach M1.18 at sea level and M1.43 at 5,000 m. (4) The first mass roll-up is 25.55 kg against the 24.9 kg cap (gap 0.65 kg); a list of reductions worth 1.2 kg has been identified but not yet realised. (5) The aircraft is statically stable but has low damping (about 0.1) in pitch and yaw at transonic and supersonic speed, so a stability-augmentation system is mandatory. (6) The regulatory path (14 CFR 91.817 and the 55 lb threshold) and the supersonic range (about 12 km of straight track) are the least resolved risks.</p>
+<p><strong>Principal findings.</strong> (1) A single JetCat P1000-class engine (1,100 N static, about 1015 N installed at M1.2 and 3,000 m in the cycle model) is the smallest commercially available engine that closes the thrust budget; engines of 300 to 550 N cannot reach Mach 1 at this mass. (2) Under the model, thrust-to-drag at M1.2 and 3,000 m is 1.12 and at M1.1 is 1.24; the maximum level Mach number is 1.32 at 3,000 m and 1.17 with a 15 percent thrust margin. M1.2 is therefore a stretch target with almost no margin, while the prize threshold (M1.02 indicated) has a margin of about 30 percent. (3) Test altitude is a first-order design variable: the same aircraft is predicted to reach M1.18 at sea level and M1.43 at 5,000 m. (4) The first mass roll-up is 25.55 kg against the 24.9 kg cap (gap 0.65 kg); a list of reductions worth 1.2 kg has been identified but not yet realised. (5) The aircraft is statically stable but has low damping (about 0.1) in pitch and yaw at transonic and supersonic speed, so a stability-augmentation system is mandatory. (6) An OpenFOAM Euler run on the closed inlet-subtracted body gives about 2,160 N pressure drag at M1.2 against 345 N from the area-rule model. The run is first-order on a coarse mesh and the equivalent body has a blunt nose, so it is an upper bound and not a validation, but it is unresolved and is the largest open aerodynamic risk (Sec. 12). (7) The regulatory path (14 CFR 91.817 and the 55 lb threshold) and the supersonic range (about 12 km of straight track) are the least resolved risks.</p>
 <div class="pb"></div>
 
 <h2>1. Introduction and scope</h2>
@@ -590,7 +590,7 @@ table.doc td { border-bottom: 1px solid #ccc }
 <figure><img src="../../figures/dash.gif" style="width:70%"/><figcaption>Figure 8. Animation of the dash (ground track vs altitude deviation); the HTML review includes the animated version.</figcaption></figure>
 
 <p>In the nominal case the aircraft reaches the target Mach number with a maximum altitude deviation of about 0.3 m (limit 10 m), so the altitude-hold requirement (rule B4) is met in simulation with a very large margin.</p>
-<p><strong>Error model.</strong> The parametric uncertainty model draws a drag factor (lognormal, sigma 12 percent), installed thrust (normal, sigma 6 percent), ISA temperature offset (mean +5 K, sigma 10 K), mass (sigma 2 percent) and a pitching-moment-slope error (sigma 0.12 per rad), runs the full simulation for each draw and scores it against the Boom criteria. Results (N=40 per altitude):</p>
+<p><strong>Error model.</strong> The parametric uncertainty model draws a drag factor (lognormal, sigma 12 percent), installed thrust (normal, sigma 6 percent), ISA temperature offset (mean +5 K, sigma 10 K), mass (sigma 2 percent) and a pitching-moment-slope error (sigma 0.12 per rad), runs the full simulation for each draw and scores it against the Boom criteria. Results (N=40 per altitude at 1 and 2 km, N=24 at 3 and 4 km, so the 3 and 4 km probabilities are coarser):</p>
 <table>
 <thead>
 <tr>
@@ -615,14 +615,14 @@ table.doc td { border-bottom: 1px solid #ccc }
 </tr>
 <tr>
 <td>3000</td>
-<td>95 %</td>
-<td>32 %</td>
-<td>1.17 / 1.21 / 1.22</td>
+<td>96 %</td>
+<td>46 %</td>
+<td>1.18 / 1.21 / 1.22</td>
 </tr>
 <tr>
 <td>4000</td>
-<td>98 %</td>
-<td>32 %</td>
+<td>100 %</td>
+<td>42 %</td>
 <td>1.20 / 1.21 / 1.22</td>
 </tr>
 </tbody>
@@ -680,8 +680,26 @@ table.doc td { border-bottom: 1px solid #ccc }
 <h2>12. CFD and independent verification</h2>
 <p><strong>DUST (PoliMi, incompressible vortex lattice, M0.3).</strong> Built from source [R33]; wing plus tail at 0, 4 and 8 degrees at 6 chordwise by 12 spanwise elements with a rigid wake. DUST is not valid transonically, so it covers only the low-speed derivatives used in Sec. 9. The first runs diverged when the fin lay in the symmetric wing wake and when the tail was coplanar with the wake; the tail was offset 0.06 m and the fin omitted, after which the runs were stable.</p>
 <p><strong>OpenFOAM (ESI v1912, rhoCentralFoam, Euler, M1.2).</strong> The case is built by <code>export_openfoam.py</code> from the CAD of the same parameters: inlet-subtracted equivalent body plus wing and tails at 3000 m ISA conditions, snappyHexMesh (about 257 thousand cells, level 2 to 3, so cell size near the surface 12.5 mm), Kurganov flux, first-order start-up then vanLeer. The inviscid solution gives pressure (wave plus induced) drag only; friction, base and inlet terms come from the engineering model.</p>
-<p><em>(OpenFOAM result pending at the time of writing; see the review HTML and repository for the final figure.)</em></p>
-<p><strong>Limits.</strong> The surface mesh (12.5 mm) under-resolves the 10 mm thick tail and fin and the sharp leading edges, so numerical dissipation lowers the computed wave drag; the comparison is a plausibility check of the area-rule solver, not a validation. The inlet is not modelled, so the key question (Sec. 6) is untested.</p>
+<table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>OpenFOAM Euler</th>
+<th>Area-rule solver</th>
+<th>Ratio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pressure drag at M1.2, 3,000 m [N]</td>
+<td>2164</td>
+<td>346</td>
+<td>6.25</td>
+</tr>
+</tbody>
+</table>
+<p>Euler (inviscid) rhoCentralFoam, 257k-cell mesh, first-order upwind, impulsive start, run to 10 ms (force change 0.05 percent between 9 and 10 ms, so settled in time). The CFD body is the closed inlet-subtracted equivalent body, whose nose is blunt (radius about 53 mm, about 0.0088 m2 frontal face; a flat-face estimate alone is of the order 600 N at M1.2) and whose base is closed. First-order upwind on this coarse mesh adds numerical dissipation drag. The result is therefore an upper bound and NOT a validation: it is 6 times the area-rule wave drag (345 N), and if real it would make M1.2 unreachable with about 1 kN installed thrust. Second-order (vanLeer) restarts hit floating-point exceptions on this mesh. Required next: sharp-lip open-inlet geometry, second-order scheme, mesh refinement study. Also computed: side force -15 N, vertical force -134 N at alpha 0 (asymmetry of the equivalent body/tail).</p>
+<p><strong>Limits.</strong> The surface mesh (12.5 mm) under-resolves the 10 mm thick tail and fin and the sharp leading edges, so numerical error can bias the computed drag; the comparison is a plausibility check of the area-rule solver, not a validation. The inlet is not modelled, so the key question (Sec. 6) is untested.</p>
 <h2>13. Regulatory, range and operations</h2>
 <p>Findings from the research notes [R36] (not legal advice, to be re-checked against the eCFR text before any filing):</p>
 <ul>

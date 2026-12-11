@@ -18,7 +18,7 @@
     <wing>
       <Name>Main Wing</Name>
       <Type>MAINWING</Type>
-      <Position>1.9936645849155517,0.0,0.0</Position>
+      <Position>1.9935999999999998,0.0,0.0</Position>
       <Tilt_angle>0.0</Tilt_angle>
       <Symetric>True</Symetric>
       <isFin>false</isFin>
@@ -38,7 +38,7 @@
         <Section>
           <y_position>0.260768096208106</y_position>
           <Chord>0.10865337342004414</Chord>
-          <xOffset>0.43461349368017665</xOffset>
+          <xOffset>0.43461349368017643</xOffset>
           <Dihedral>0</Dihedral>
           <Twist>0.0</Twist>
           <Left_Side_FoilName>naca0004</Left_Side_FoilName>
@@ -51,7 +51,7 @@
     <wing>
       <Name>Horizontal Tail</Name>
       <Type>ELEVATOR</Type>
-      <Position>2.4057607269719554,0.0,0.0</Position>
+      <Position>2.4062402680231854,0.0,0.0</Position>
       <Tilt_angle>0.0</Tilt_angle>
       <Symetric>True</Symetric>
       <isFin>false</isFin>
@@ -59,7 +59,7 @@
       <Sections>
         <Section>
           <y_position>0.0</y_position>
-          <Chord>0.3842392730280447</Chord>
+          <Chord>0.3837597319768145</Chord>
           <xOffset>0.0</xOffset>
           <Dihedral>0.0</Dihedral>
           <Twist>0.0</Twist>
@@ -69,9 +69,9 @@
           <y_number_of_panels>8</y_number_of_panels>
         </Section>
         <Section>
-          <y_position>0.2247799747214062</y_position>
-          <Chord>0.11527178190841342</Chord>
-          <xOffset>0.26896749111963114</xOffset>
+          <y_position>0.22449944320643647</y_position>
+          <Chord>0.11512791959304434</Chord>
+          <xOffset>0.2686318123837701</xOffset>
           <Dihedral>0</Dihedral>
           <Twist>0.0</Twist>
           <Left_Side_FoilName>naca0004</Left_Side_FoilName>
@@ -84,7 +84,7 @@
     <wing>
       <Name>Vertical Tail</Name>
       <Type>FIN</Type>
-      <Position>2.423725388181849,0.0,0.0</Position>
+      <Position>2.423250008194108,0.0,0.0</Position>
       <Tilt_angle>0.0</Tilt_angle>
       <Symetric>true</Symetric>
       <isFin>true</isFin>
@@ -92,7 +92,7 @@
       <Sections>
         <Section>
           <y_position>0.0</y_position>
-          <Chord>0.36627461181815085</Chord>
+          <Chord>0.3667499918058921</Chord>
           <xOffset>0.0</xOffset>
           <Dihedral>0.0</Dihedral>
           <Twist>0.0</Twist>
@@ -102,9 +102,9 @@
           <y_number_of_panels>8</y_number_of_panels>
         </Section>
         <Section>
-          <y_position>0.5195180852055167</y_position>
-          <Chord>0.10988238354544526</Chord>
-          <xOffset>0.2563922282727056</xOffset>
+          <y_position>0.5201615133782967</y_position>
+          <Chord>0.11002499754176762</Chord>
+          <xOffset>0.25672499426412454</xOffset>
           <Dihedral>0</Dihedral>
           <Twist>0.0</Twist>
           <Left_Side_FoilName>naca0004</Left_Side_FoilName>

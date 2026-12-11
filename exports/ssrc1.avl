@@ -6,7 +6,7 @@ SSRC-1
 #Sref    Cref    Bref
 0.17 0.3742505084468187 0.521536192416212
 #Xref    Yref    Zref
-2.062073554718038 0.0 0.0
+2.0583190246527048 0.0 0.0
 # CDp
 0
 #===============================================================================
@@ -25,7 +25,7 @@ CDCL
 #--------------------------------------------------
 SECTION
 #Xle    Yle    Zle     Chord   Ainc  [Nspanwise   Sspace]
-1.9936646 0 0 0.54326687 0
+1.9936 0 0 0.54326687 0
 
 AFIL
 /home/user/SSRC-Design-Buildup/exports/ssrc1.avl.af0
@@ -40,7 +40,7 @@ CDCL
 #--------------------------------------------------
 SECTION
 #Xle    Yle    Zle     Chord   Ainc  [Nspanwise   Sspace]
-2.4282781 0.2607681 0 0.10865337 0
+2.4282135 0.2607681 0 0.10865337 0
 
 AFIL
 /home/user/SSRC-Design-Buildup/exports/ssrc1.avl.af1
@@ -68,7 +68,7 @@ CDCL
 #--------------------------------------------------
 SECTION
 #Xle    Yle    Zle     Chord   Ainc  [Nspanwise   Sspace]
-2.4057607 0 0 0.38423927 0
+2.4062403 0 0 0.38375973 0
 
 AFIL
 /home/user/SSRC-Design-Buildup/exports/ssrc1.avl.af2
@@ -83,7 +83,7 @@ CDCL
 #--------------------------------------------------
 SECTION
 #Xle    Yle    Zle     Chord   Ainc  [Nspanwise   Sspace]
-2.6747282 0.22477997 0 0.11527178 0
+2.6748721 0.22449944 0 0.11512792 0
 
 AFIL
 /home/user/SSRC-Design-Buildup/exports/ssrc1.avl.af3
@@ -108,7 +108,7 @@ CDCL
 #--------------------------------------------------
 SECTION
 #Xle    Yle    Zle     Chord   Ainc  [Nspanwise   Sspace]
-2.4237254 0 0 0.36627461 0
+2.42325 0 0 0.36674999 0
 
 AFIL
 /home/user/SSRC-Design-Buildup/exports/ssrc1.avl.af4
@@ -123,7 +123,7 @@ CDCL
 #--------------------------------------------------
 SECTION
 #Xle    Yle    Zle     Chord   Ainc  [Nspanwise   Sspace]
-2.6801176 0 0.51951809 0.10988238 0
+2.679975 0 0.52016151 0.110025 0
 
 AFIL
 /home/user/SSRC-Design-Buildup/exports/ssrc1.avl.af5

@@ -91,10 +91,13 @@ def frame_deck(name, d, case_dir):
         for i in range(12): el.append((eid, ring_ids[k][i], ring_ids[k+1][i])); eid += 1
     F_th = 1.5*e.thrust_sl*1.2; W = 1.5*e.mass*G0*6.0
     out = ["*NODE"]+[f"{n[0]}, {n[1]:.5f}, {n[2]:.5f}, {n[3]:.5f}" for n in nodes]
-    out += ["*ELEMENT, TYPE=B31, ELSET=EALL"]+[f"{x[0]}, {x[1]}, {x[2]}" for x in el]
+    nring = 12*len(ring_ids)
+    out += ["*ELEMENT, TYPE=B31, ELSET=RING"]+[f"{x[0]}, {x[1]}, {x[2]}" for x in el[:nring]]
+    out += ["*ELEMENT, TYPE=B31, ELSET=LONG"]+[f"{x[0]}, {x[1]}, {x[2]}" for x in el[nring:]]
+    out += ["*ELSET, ELSET=EALL", "RING", "LONG"]
     out += ["*NSET, NSET=FIX"]+[", ".join(map(str, ring_ids[-1]))]
     out += ["*NSET, NSET=LOADN"]+[", ".join(map(str, ring_ids[0]))]
-    out += ["*MATERIAL, NAME=CF", "*ELASTIC", "60.0e9, 0.3", "*DENSITY", "1600.0", "*BEAM SECTION, ELSET=EALL, MATERIAL=CF, SECTION=RECT", "0.010, 0.0035", "1.0, 0.0, 0.0",
+    out += ["*MATERIAL, NAME=CF", "*ELASTIC", "60.0e9, 0.3", "*DENSITY", "1600.0", "*BEAM SECTION, ELSET=RING, MATERIAL=CF, SECTION=RECT", "0.010, 0.0035", "1.0, 0.0, 0.0", "*BEAM SECTION, ELSET=LONG, MATERIAL=CF, SECTION=RECT", "0.010, 0.0035", "0.0, 0.0, 1.0",
             "*BOUNDARY", "FIX, 1, 6", "*STEP", "*STATIC", "*CLOAD"]
     for n in ring_ids[0]: out.append(f"{n}, 1, {F_th/12:.2f}"); out.append(f"{n}, 3, {-W/12:.2f}")
     out += ["*NODE PRINT, NSET=LOADN", "U", "*EL PRINT, ELSET=EALL", "S", "*END STEP"]

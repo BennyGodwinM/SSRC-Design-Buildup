@@ -1,0 +1,9 @@
+comp_name = wing
+geo_file = wing.in
+ref_tag = wingRef
+
+comp_name = htail
+geo_file = htail.in
+ref_tag = htailRef
+
+file_name = geo_input.h5

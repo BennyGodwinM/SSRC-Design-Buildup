@@ -16,7 +16,7 @@ void main()
         CutXSec( wid, 1 );
 
         //==== Set Overall Wing Options and First Section ====//
-        SetParmVal( wid, "X_Rel_Location", "XForm", 1.9936645849155517 );
+        SetParmVal( wid, "X_Rel_Location", "XForm", 1.9935999999999998 );
         SetParmVal( wid, "Y_Rel_Location", "XForm", 0.0 );
         SetParmVal( wid, "Z_Rel_Location", "XForm", 0.0 );
         SetParmVal( wid, "Twist", "XSec_0", 0.0 );
@@ -31,7 +31,7 @@ void main()
         SetParmVal( wid, "Root_Chord", "XSec_1", 0.5432668671002207 );
         SetParmVal( wid, "Tip_Chord", "XSec_1", 0.10865337342004414 );
         SetParmVal( wid, "Span", "XSec_1", 0.260768096208106);
-        SetParmVal( wid, "Sweep", "XSec_1", 59.03624346792648 );
+        SetParmVal( wid, "Sweep", "XSec_1", 59.03624346792647 );
         SetParmVal( wid, "Sweep_Location", "XSec_1", 0.0 );
         SetParmVal( wid, "Twist", "XSec_1", 0.0 );
         SetParmVal( wid, "Twist_Location", "XSec_1", 0.0 );
@@ -86,7 +86,7 @@ void main()
         CutXSec( wid, 1 );
 
         //==== Set Overall Wing Options and First Section ====//
-        SetParmVal( wid, "X_Rel_Location", "XForm", 2.4057607269719554 );
+        SetParmVal( wid, "X_Rel_Location", "XForm", 2.4062402680231854 );
         SetParmVal( wid, "Y_Rel_Location", "XForm", 0.0 );
         SetParmVal( wid, "Z_Rel_Location", "XForm", 0.0 );
         SetParmVal( wid, "Twist", "XSec_0", 0.0 );
@@ -98,10 +98,10 @@ void main()
 
         //==== Set Wing Section Options ====//
         // ASB Section 0, VSP Section 1 (ASB XSecs 0 to 1)
-        SetParmVal( wid, "Root_Chord", "XSec_1", 0.3842392730280447 );
-        SetParmVal( wid, "Tip_Chord", "XSec_1", 0.11527178190841342 );
-        SetParmVal( wid, "Span", "XSec_1", 0.2247799747214062);
-        SetParmVal( wid, "Sweep", "XSec_1", 50.11401383139511 );
+        SetParmVal( wid, "Root_Chord", "XSec_1", 0.3837597319768145 );
+        SetParmVal( wid, "Tip_Chord", "XSec_1", 0.11512791959304434 );
+        SetParmVal( wid, "Span", "XSec_1", 0.22449944320643647);
+        SetParmVal( wid, "Sweep", "XSec_1", 50.114013831395134 );
         SetParmVal( wid, "Sweep_Location", "XSec_1", 0.0 );
         SetParmVal( wid, "Twist", "XSec_1", 0.0 );
         SetParmVal( wid, "Twist_Location", "XSec_1", 0.0 );
@@ -156,7 +156,7 @@ void main()
         CutXSec( wid, 1 );
 
         //==== Set Overall Wing Options and First Section ====//
-        SetParmVal( wid, "X_Rel_Location", "XForm", 2.423725388181849 );
+        SetParmVal( wid, "X_Rel_Location", "XForm", 2.423250008194108 );
         SetParmVal( wid, "Y_Rel_Location", "XForm", 0.0 );
         SetParmVal( wid, "Z_Rel_Location", "XForm", 0.0 );
         SetParmVal( wid, "Twist", "XSec_0", 0.0 );
@@ -168,10 +168,10 @@ void main()
 
         //==== Set Wing Section Options ====//
         // ASB Section 0, VSP Section 1 (ASB XSecs 0 to 1)
-        SetParmVal( wid, "Root_Chord", "XSec_1", 0.36627461181815085 );
-        SetParmVal( wid, "Tip_Chord", "XSec_1", 0.10988238354544526 );
-        SetParmVal( wid, "Span", "XSec_1", 0.5195180852055167);
-        SetParmVal( wid, "Sweep", "XSec_1", 26.26723075817802 );
+        SetParmVal( wid, "Root_Chord", "XSec_1", 0.3667499918058921 );
+        SetParmVal( wid, "Tip_Chord", "XSec_1", 0.11002499754176762 );
+        SetParmVal( wid, "Span", "XSec_1", 0.5201615133782967);
+        SetParmVal( wid, "Sweep", "XSec_1", 26.268579026638097 );
         SetParmVal( wid, "Sweep_Location", "XSec_1", 0.0 );
         SetParmVal( wid, "Twist", "XSec_1", 0.0 );
         SetParmVal( wid, "Twist_Location", "XSec_1", 0.0 );
@@ -492,8 +492,8 @@ void main()
             string xsec_surf = GetXSecSurf( fid, 0 );
             xsec_surf = GetXSecSurf( fid, 0 );
             string xsec = GetXSec( xsec_surf, 0 );
-            SetParmVal( fid, "Super_Width", "XSecCurve_0", 0.12609743730355186 );
-            SetParmVal( fid, "Super_Height", "XSecCurve_0", 0.12609743730355186 );
+            SetParmVal( fid, "Super_Width", "XSecCurve_0", 0.10609743730355187 );
+            SetParmVal( fid, "Super_Height", "XSecCurve_0", 0.10609743730355187 );
             SetParmVal( fid, "Super_M", "XSecCurve_0", 2.0 );
             SetParmVal( fid, "Super_N", "XSecCurve_0", 2.0 );
             Update();
@@ -502,8 +502,8 @@ void main()
             string xsec_surf = GetXSecSurf( fid, 1 );
             xsec_surf = GetXSecSurf( fid, 1 );
             string xsec = GetXSec( xsec_surf, 1 );
-            SetParmVal( fid, "Super_Width", "XSecCurve_1", 0.12609743730355186 );
-            SetParmVal( fid, "Super_Height", "XSecCurve_1", 0.12609743730355186 );
+            SetParmVal( fid, "Super_Width", "XSecCurve_1", 0.11927390789178716 );
+            SetParmVal( fid, "Super_Height", "XSecCurve_1", 0.11927390789178716 );
             SetParmVal( fid, "Super_M", "XSecCurve_1", 2.0 );
             SetParmVal( fid, "Super_N", "XSecCurve_1", 2.0 );
             Update();

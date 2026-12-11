@@ -1,0 +1,37 @@
+# -*- coding: utf-8 -*-
+# SSRC-1 parametric FreeCAD macro. Reads params/ssrc1.json (single source of truth) and builds fuselage loft, wing, tails.
+# NOT executed in the generating environment (FreeCAD unavailable there); the CadQuery STEP files in cad/ are the verified geometry.
+# Run: FreeCAD -> Macro -> Execute (set PARAMS below), or `freecadcmd ssrc1_build.FCMacro`.
+import json, math, os
+import FreeCAD as App, Part
+PARAMS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "params", "ssrc1.json")
+P = json.load(open(PARAMS))
+doc = App.newDocument("SSRC1")
+L = P["fuselage"]["length"]; fx = P["fuselage"]["nose_x"]; fr = P["fuselage"]["nose_r"]
+V = App.Vector
+def r_at(x):
+    for i in range(len(fx)-1):
+        if fx[i]*L <= x <= fx[i+1]*L:
+            t = (x-fx[i]*L)/((fx[i+1]-fx[i])*L); return fr[i]+(fr[i+1]-fr[i])*t
+    return fr[-1]
+wires = [Part.Wire(Part.makeCircle(max(r_at(x), 1e-3), V(x, 0, 0), V(1, 0, 0))) for x in [L*i/27 for i in range(28)]]
+fus = Part.makeLoft(wires, True); Part.show(fus).Label = "Fuselage_OML"
+
+def surface(name, S, AR, taper, tc, x_le, vertical=False):
+    span = math.sqrt(AR*S); cr = 2*S/(span*(1+taper)); ct = taper*cr; semi = span/2 if not vertical else span
+    sweep = math.atan((cr-ct)/semi)
+    def sec(x0, y, c):
+        pts = []
+        for i in range(17):
+            xi = i/16; h = 2*tc*c*xi*(1-xi); pts.append(V(x0+c*xi, y if not vertical else h, h if not vertical else y))
+        for i in range(15, 0, -1):
+            xi = i/16; h = 2*tc*c*xi*(1-xi); pts.append(V(x0+c*xi, y if not vertical else -h, -h if not vertical else y))
+        pts.append(pts[0]); return Part.Wire(Part.makePolygon(pts))
+    solid = Part.makeLoft([sec(x_le, 0.0, cr), sec(x_le+math.tan(sweep)*semi, semi, ct)], True)
+    if not vertical: solid = solid.fuse(solid.mirror(V(0, 0, 0), V(0, 1, 0)))
+    Part.show(solid).Label = name
+w, h, v = P["wing"], P["htail"], P["vtail"]
+surface("Wing", w["area"], w["aspect_ratio"], w["taper"], w["tc"], w["x_le_root_frac"]*L)
+surface("HTail", h["area"], h["aspect_ratio"], h["taper"], h["tc"], h["x_le_root_frac"]*L)
+surface("VTail", v["area"], v["aspect_ratio"], v["taper"], v["tc"], v["x_le_root_frac"]*L, vertical=True)
+doc.recompute()

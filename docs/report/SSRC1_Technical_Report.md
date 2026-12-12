@@ -1,5 +1,5 @@
 <div class="titlepage">
-<div class="nasa">SSRC TECHNICAL REPORT &nbsp;|&nbsp; SSRC-TR-001 &nbsp;|&nbsp; 2026-12-11</div>
+<div class="nasa">SSRC TECHNICAL REPORT &nbsp;|&nbsp; SSRC-TR-001 &nbsp;|&nbsp; 2026-12-12</div>
 <h1>SSRC-1: Initial Design of a Supersonic Radio-Controlled Aircraft for the Boom Supersonic Prize</h1>
 <p class="sub">Requirements, configuration, propulsion, aerodynamics, mass, stability and control, structures, CFD/FEA verification, risks and decisions</p>
 <p>Prepared for the chief engineer (Benny). Repository: BennyGodwinM/SSRC-Design-Buildup. All numbers in this report are generated from <code>params/ssrc1.json</code> by the models in <code>src/ssrc</code>.</p>
@@ -13,7 +13,7 @@
 
 This report documents the initial design of SSRC-1, an uncrewed, air-breathing RC aircraft intended to satisfy the Boom Supersonic amateur supersonic prize: true Mach 1.0 or more for 5 s in level or climbing flight on each of two flights in one day, with a maximum takeoff mass of 25 kg including fuel and gear [R1]. The design target set by the chief engineer is Mach 1.1. A parametric model chain (engine cycle, area-rule wave drag, drag/lift buildup, mass, stability and control, mission, nonlinear dash simulation, Monte-Carlo error model) was built around a single parameter file and cross-checked with AeroSandbox, DUST (low-speed), OpenFOAM (Euler, M1.2) and CalculiX FEA.
 
-**Principal findings.** (1) A single JetCat P1000-class engine (1,100 N static, about 1015 N installed at M1.2 and 3,000 m in the cycle model) is the smallest commercially available engine that closes the thrust budget; engines of 300 to 550 N cannot reach Mach 1 at this mass. (2) Under the model, thrust-to-drag at M1.2 and 3,000 m is 0.94 and at M1.1 is 1.02; the maximum level Mach number is 1.11 at 3,000 m and 0.99 with a 15 percent thrust margin. With the CFD-corrected drag of Revision B, M1.2 is not reachable at 3 km (see B4), while the prize threshold (M1.02 indicated) has a margin of about 6 percent. (3) Test altitude is a first-order design variable: the same aircraft is predicted to reach M0.99 at sea level and M1.27 at 5,000 m. (4) After applying the six mass reductions the roll-up is 24.68 kg against the 24.9 kg cap (margin 0.22 kg; the first roll-up was 25.55 kg). (5) The aircraft is statically stable but has low damping (about 0.1) in pitch and yaw at transonic and supersonic speed, so a stability-augmentation system is mandatory. (6) **Revision B (Sec. B3):** axisymmetric second-order CFD resolved the earlier 2,160 N versus 345 N discrepancy: the area-rule solver's truncated Fourier series under-predicted the aft boat-tail drag by about 4 times. With CFD-based fuselage drag the maximum level Mach at 3 km falls to 1.11, M1.2 needs about 5 km and M1.1 is a 1.8 percent pass at 3 km (Sec. B4); a reshaped aft body halves the fuselage drag. (7) The regulatory path (14 CFR 91.817 and the 55 lb threshold) and the supersonic range (about 12 km of straight track) are the least resolved risks.
+**Principal findings.** (1) A single JetCat P1000-class engine (1,100 N static, about 1015 N installed at M1.2 and 3,000 m in the cycle model) is the smallest commercially available engine that closes the thrust budget; engines of 300 to 550 N cannot reach Mach 1 at this mass. (2) Under the model, thrust-to-drag at M1.2 and 3,000 m is 0.80 and at M1.1 is 0.82; the maximum level Mach number is 0.99 at 3,000 m and 0.98 with a 15 percent thrust margin. With the CFD-corrected drag of Revision B, M1.2 is not reachable at 3 km (see B4), while the prize threshold (M1.02 indicated) has a margin of about -15 percent. (3) Test altitude is a first-order design variable: the same aircraft is predicted to reach M0.98 at sea level and M0.99 at 5,000 m. (4) After applying the six mass reductions the roll-up is 24.68 kg against the 24.9 kg cap (margin 0.22 kg; the first roll-up was 25.55 kg). (5) The aircraft is statically stable but has low damping (about 0.1) in pitch and yaw at transonic and supersonic speed, so a stability-augmentation system is mandatory. (6) **Revision B (Sec. B3):** axisymmetric second-order CFD resolved the earlier 2,160 N versus 345 N discrepancy: the area-rule solver's truncated Fourier series under-predicted the aft boat-tail drag by about 4 times. With CFD-based fuselage drag the maximum level Mach at 3 km falls to 1.11, M1.2 needs about 5 km and M1.1 is a 1.8 percent pass at 3 km (Sec. B4); a reshaped aft body halves the fuselage drag. (7) The regulatory path (14 CFR 91.817 and the 55 lb threshold) and the supersonic range (about 12 km of straight track) are the least resolved risks.
 
 <div class="pb"></div>
 
@@ -82,6 +82,22 @@ Thrust-to-drag with the corrected fuselage drag, mass 24.68 kg, mid-mission mass
 | 5 | 1.193 | 1.111 | 1.031 | 1.27 | 1.05 |
 
 At 3 km the earlier figures (T/D 1.24 at M1.1, 1.12 at M1.2, maximum Mach 1.32) fall to 1.018, 0.945 and 1.11. **M1.2 is not reachable at 3 km and needs about 5 km** (T/D 1.03 there, still no margin). M1.1 is a bare pass at 3 km (1.8 percent) and comfortable only from about 5 km. The prize threshold (M1.02 indicated) has a 9 percent excess thrust margin at 3 km and 19 percent at 5 km. **Recommendation: commit to the prize threshold with a 15 percent thrust margin by testing at 4 to 5 km altitude, treat M1.1 as the design point and M1.2 as out of reach for this engine unless the wing and tail drag, the aft body and the engine thrust (rig test) all come in better than modelled.** The mission fuel is now sized for M1.1.
+
+
+### B5. Three-dimensional CFD: wing, tail and fin drag (2026-12-12) - this reverses part of B4
+
+A second-order 3-D Euler run (rhoCentralFoam, 254 thousand cells, 12.5 mm surface cells, M1.1, 3 km; sharp closed body with the area-rule area distribution plus wing, tail and fin) settled to 731 N pressure drag (changes under 0.1 percent over the last 0.5 ms). The axisymmetric run of the same body alone gives 450 N, so wings, tails, fin and interference add **282 N**, against 27 N from the area-rule model. A hand check with the swept-wing normal-Mach rule supports the size: the wing (mid-chord sweep 51 degrees) and tail (42 degrees) have subsonic normal Mach number at M1.1 and add almost nothing, but the **fin (14 degrees mid-chord sweep, 5.5 percent thick) gives about 320 N** from a biconvex section. The fin is therefore the dominant lifting-surface drag, and its thickness increase in B2 costs about 100 N at M1.1, not the "less than 1 N" the old model said.
+
+`aero.py` now takes this increment from the CFD (`cfd_wing_tail` in params, scaled with 1/beta). Result with the same mass and engine:
+
+| Altitude [km] | T/D M1.02 | T/D M1.1 | T/D M1.2 | Max level Mach |
+|---|---|---|---|---|
+| 3 | 0.876 | 0.818 | 0.797 | 0.99 |
+| 4 | 0.916 | 0.856 | 0.833 | 0.99 |
+| 5 | 0.958 | 0.895 | 0.871 | 0.99 |
+| 6 | 1.002 | 0.936 | 0.911 | 1.02 |
+
+**This means the present SSRC-1 cannot reach M1.02 below about 6 km.** Caveats: the mesh is coarse (tips of the 4 percent wing are under-resolved, so some of the increment may be numerical dissipation; a refinement study is the first check), and only M1.1 was run. The cause is understood and fixable in the design: sweep the fin so that its normal Mach number is subsonic (mid-chord sweep above about 25 degrees at M1.1, 34 degrees at M1.2) and re-check thickness for flutter; a fin with 55 degrees leading-edge sweep and a similar area removes most of the 320 N in linear theory. This needs a Cn_beta and flutter re-sizing, so it is not yet in the baseline. The Monte-Carlo (analysis/montecarlo.json, 3 to 5 km, 73 to 93 percent prize success) was run before this correction and is stale again.
 
 **Open items after Revision B:** three-dimensional second-order CFD for wing, tail and interference drag; additive-drag bookkeeping with a converged duct; engine tail-cone envelope; thrust-rig test (docs/thrust_rig_test_plan.md); ground vibration test and unsteady flutter analysis; Benny's decisions on Mach commitment, Boom query and test range remain open.
 
@@ -172,9 +188,9 @@ Single engines below about 1,000 N cannot overcome the predicted drag at M1.0 an
 | Mach | Thrust N (3000 m) | Drag N | T/D |
 |---|---|---|---|
 | 0.9 | 859 | 334 | 2.57 |
-| 1.0 | 909 | 811 | 1.12 |
-| 1.1 | 960 | 943 | 1.02 |
-| 1.2 | 1015 | 1074 | 0.94 |
+| 1.0 | 909 | 1013 | 0.90 |
+| 1.1 | 960 | 1174 | 0.82 |
+| 1.2 | 1015 | 1273 | 0.80 |
 
 
 **Verification and disagreement.** An independent AeroSandbox AeroBuildup run on the same geometry matches this model within 10 percent at M0.3 (CD0 0.051 vs 0.056; CL-alpha 3.74 vs 3.83 per rad) but predicts roughly twice our supersonic zero-lift drag (M1.2: 0.156 vs 0.089) and about half our lift-curve slope. We believe the main reason is that AeroBuildup counts the full fuselage cross-section whereas the area rule here subtracts the inlet capture area; if AeroBuildup were right, M1.2 would be out of reach at 25 kg. This is the single most important aerodynamic open question and is the first item for the inlet-included CFD in Phase 3. The OpenVSP supersonic panel code is documented as not valid in the transonic region [R16], so it is not used for drag.
@@ -213,12 +229,12 @@ The engine is 12.5 kg of a 24.9 kg budget, so the entire airframe, fuel, systems
 
 | Altitude m | Max level Mach (T>D) | With 15 % margin |
 |---|---|---|
-| 0 | 0.99 | 0.99 |
-| 1,000 | 1.02 | 0.99 |
-| 2,000 | 1.07 | 0.99 |
-| 3,000 | 1.11 | 0.99 |
-| 4,000 | 1.17 | 1.01 |
-| 5,000 | 1.27 | 1.05 |
+| 0 | 0.98 | 0.98 |
+| 1,000 | 0.99 | 0.98 |
+| 2,000 | 0.99 | 0.98 |
+| 3,000 | 0.99 | 0.98 |
+| 4,000 | 0.99 | 0.99 |
+| 5,000 | 0.99 | 0.99 |
 
 
 Altitude is the cheapest margin: pressure scales thrust and dynamic pressure together, but colder air improves the compressor's corrected operating point and lowers Reynolds-number friction. This is a model prediction and depends on engine behaviour at altitude that has not been measured; it also requires airspace above 400 ft AGL, so a restricted range is mandatory (Sec. 13). Starting and relight limits of the engine at 3,000 m must be confirmed.
@@ -228,17 +244,17 @@ Altitude is the cheapest margin: pressure scales thrust and dynamic pressure tog
 | Start and ground idle on rail (30 s) + start fuel | 30 | 0.0 | 0.34 |
 | Rail launch and transition (6 s, full) | 6 | 0.4 | 0.25 |
 | Climb to test altitude (energy method) | 13 | 2.2 | 0.51 |
-| Level acceleration M0.8 to target | 20 | 6.8 | 0.92 |
-| Supersonic dash (hold) | 10 | 3.6 | 0.47 |
+| Level acceleration M0.8 to target | 400 | 130.7 | 17.91 |
+| Supersonic dash (hold) | 10 | 3.6 | 0.48 |
 | Deceleration to M0.8 at idle | 25 | 6.0 | 0.18 |
 | Return leg at M0.6 (T = D) | 51 | 10.0 | 0.38 |
 | Descent, pattern, landing (90 s at idle) | 90 | 6.0 | 0.66 |
-| **Fuel burned** |  |  | **3.72** |
-| **Required with {int(P['mission']['reserve_frac']*100)} % reserve** |  |  | **4.09** |
+| **Fuel burned** |  |  | **20.71** |
+| **Required with {int(P['mission']['reserve_frac']*100)} % reserve** |  |  | **22.78** |
 | Carried |  |  | 4.09 |
 
 
-The accelerate-and-dash segments need about 10 km of straight track in one direction (plus turn-around and return); the reciprocal-heading rule therefore needs a range of at least 12 km in length. The supersonic dash itself is 10 s (about 4 km), twice the 5 s the rules require.
+The accelerate-and-dash segments need about 134 km of straight track in one direction (plus turn-around and return); the reciprocal-heading rule therefore needs a range of at least 12 km in length. The supersonic dash itself is 10 s (about 4 km), twice the 5 s the rules require.
 
 ## 9. Stability and control
 
@@ -278,10 +294,9 @@ In the nominal case the aircraft reaches the target Mach number with a maximum a
 
 | Altitude m | P(M>=1.02 for 5 s, alt. ok) | P(M>=1.18 for 5 s) | Max Mach p10 / p50 / p90 |
 |---|---|---|---|
-| 1000 | 92 % | 28 % | 1.07 / 1.20 / 1.22 |
-| 2000 | 92 % | 22 % | 1.12 / 1.20 / 1.22 |
-| 3000 | 96 % | 46 % | 1.18 / 1.21 / 1.22 |
-| 4000 | 100 % | 42 % | 1.20 / 1.21 / 1.22 |
+| 3000 | 73 % | 30 % | 1.00 / 1.10 / 1.11 |
+| 4000 | 90 % | 30 % | 1.03 / 1.10 / 1.12 |
+| 5000 | 93 % | 37 % | 1.09 / 1.11 / 1.12 |
 
 
 Probability of meeting the prize criterion is high at the design altitude but the probability of holding M1.2 is much lower; this is the quantitative form of the statement that M1.2 is a stretch target. Raising test altitude or adding thrust moves the distribution more than any airframe refinement within the present uncertainty.
@@ -331,7 +346,7 @@ Findings from the research notes [R36] (not legal advice, to be re-checked again
 
 | ID | Risk | L x C | Mitigation |
 |---|---|---|---|
-| K1 | Thrust-drag margin at M1.2 thin (T/D 0.94) and drag uncertain +/-15-25 % | 4x5 | Commit to M1.1; altitude 3-4 km; inlet CFD; reheat research |
+| K1 | Thrust-drag margin at M1.2 thin (T/D 0.80) and drag uncertain +/-15-25 % | 4x5 | Commit to M1.1; altitude 3-4 km; inlet CFD; reheat research |
 | K2 | Mass margin only 0.22 kg (Rev B, model value, contingency 3 %) | 3x5 | Weigh parts early; keep reduction list in reserve |
 | K3 | Engine thrust at M>1 and altitude is model-only | 3x5 | Ram-air engine test; datasheet-plus-margin |
 | K4 | Fin flutter and divergence (revised fin 111 Hz first bending, screen ratio 1.44; baseline 88 Hz) | 2x5 | Revised fin adopted (Rev B); GVT and unsteady flutter analysis still required |
@@ -346,7 +361,7 @@ Findings from the research notes [R36] (not legal advice, to be re-checked again
 
 
 **Decisions requested from the chief engineer:**
-1. Accept M1.1 as the committed performance target (about 2 percent thrust margin at 3000 m) with M1.2 as a stretch, or authorise reheat research to buy margin.
+1. Accept M1.1 as the committed performance target (about -18 percent thrust margin at 3000 m) with M1.2 as a stretch, or authorise reheat research to buy margin.
 2. Authorise a written query to Boom on (a) the indicated Mach 1.02 and air-data protocol and (b) whether a ground-based rail launch cradle is permitted.
 3. Choose the test altitude and range strategy (3 km AGL on a restricted range vs 400 ft recreational limits, which cannot support supersonic flight).
 4. Approve the mass-reduction list and the fin redesign (thicker section vs twin fins).

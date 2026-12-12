@@ -187,5 +187,12 @@
     "base_N": 3.787543151464264
    }
   }
+ },
+ "cfd_wing_tail": {
+  "_doc": "Wing+tail+fin+interference pressure drag increment from 3-D second-order Euler CFD at M1.1, 3 km (254k cells, 12.5 mm surface cells: coarse, thin tips unresolved) minus axisymmetric CFD of the same closed body. Scaled with 1/beta to other Mach numbers (linear-theory assumption).",
+  "M": 1.1,
+  "DoQ": 0.004742184058532425,
+  "F3d_N": 731.3,
+  "F_body_axi_N": 449.7
  }
 }

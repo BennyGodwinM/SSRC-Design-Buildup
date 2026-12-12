@@ -8,6 +8,20 @@ def section(fig):
     rows = "\n".join(f"| {m['id']} | {m['text']} | {m['kg']:.2f} | {m['risk']} |" for m in mr)
     sc = ff["screen"]["cases"]; sh = ff["shell"]
     alt_rows = "\n".join(f"| {int(h)/1000:.0f} | {a['TD']['1.02']:.3f} | {a['TD']['1.1']:.3f} | {a['TD']['1.2']:.3f} | {a['maxM']:.2f} | {a['maxM_m15']:.2f} |" for h, a in alt.items())
+    b5_rows = "\n".join(f"| {int(h)/1000:.0f} | {a['TD']['1.02']:.3f} | {a['TD']['1.1']:.3f} | {a['TD']['1.2']:.3f} | {a['maxM']:.2f} |" for h, a in r["rev_b5"]["alt"].items())
+    B5 = f"""
+### B5. Three-dimensional CFD: wing, tail and fin drag (2026-12-12) - this reverses part of B4
+
+A second-order 3-D Euler run (rhoCentralFoam, 254 thousand cells, 12.5 mm surface cells, M1.1, 3 km; sharp closed body with the area-rule area distribution plus wing, tail and fin) settled to {r['rev_b5']['F3d_N']:.0f} N pressure drag (changes under 0.1 percent over the last 0.5 ms). The axisymmetric run of the same body alone gives {r['rev_b5']['F_axi_N']:.0f} N, so wings, tails, fin and interference add **{r['rev_b5']['increment_N']:.0f} N**, against 27 N from the area-rule model. A hand check with the swept-wing normal-Mach rule supports the size: the wing (mid-chord sweep 51 degrees) and tail (42 degrees) have subsonic normal Mach number at M1.1 and add almost nothing, but the **fin (14 degrees mid-chord sweep, 5.5 percent thick) gives about 320 N** from a biconvex section. The fin is therefore the dominant lifting-surface drag, and its thickness increase in B2 costs about 100 N at M1.1, not the "less than 1 N" the old model said.
+
+`aero.py` now takes this increment from the CFD (`cfd_wing_tail` in params, scaled with 1/beta). Result with the same mass and engine:
+
+| Altitude [km] | T/D M1.02 | T/D M1.1 | T/D M1.2 | Max level Mach |
+|---|---|---|---|---|
+{b5_rows}
+
+**This means the present SSRC-1 cannot reach M1.02 below about 6 km.** Caveats: the mesh is coarse (tips of the 4 percent wing are under-resolved, so some of the increment may be numerical dissipation; a refinement study is the first check), and only M1.1 was run. The cause is understood and fixable in the design: sweep the fin so that its normal Mach number is subsonic (mid-chord sweep above about 25 degrees at M1.1, 34 degrees at M1.2) and re-check thickness for flutter; a fin with 55 degrees leading-edge sweep and a similar area removes most of the 320 N in linear theory. This needs a Cn_beta and flutter re-sizing, so it is not yet in the baseline. The Monte-Carlo (analysis/montecarlo.json, 3 to 5 km, 73 to 93 percent prize success) was run before this correction and is stale again.
+"""
     return f"""
 ## Revision B: closure of the mass, fin and CFD items (2026-12-11)
 
@@ -64,5 +78,6 @@ Thrust-to-drag with the corrected fuselage drag, mass {r['mass']['after']:.2f} k
 
 At 3 km the earlier figures (T/D 1.24 at M1.1, 1.12 at M1.2, maximum Mach 1.32) fall to {perf['new']['TD11']:.3f}, {perf['new']['TD12']:.3f} and {perf['new']['maxM3']:.2f}. **M1.2 is not reachable at 3 km and needs about 5 km** (T/D 1.03 there, still no margin). M1.1 is a bare pass at 3 km (1.8 percent) and comfortable only from about 5 km. The prize threshold (M1.02 indicated) has a 9 percent excess thrust margin at 3 km and 19 percent at 5 km. **Recommendation: commit to the prize threshold with a 15 percent thrust margin by testing at 4 to 5 km altitude, treat M1.1 as the design point and M1.2 as out of reach for this engine unless the wing and tail drag, the aft body and the engine thrust (rig test) all come in better than modelled.** The mission fuel is now sized for M1.1.
 
+{B5}
 **Open items after Revision B:** three-dimensional second-order CFD for wing, tail and interference drag; additive-drag bookkeeping with a converged duct; engine tail-cone envelope; thrust-rig test (docs/thrust_rig_test_plan.md); ground vibration test and unsteady flutter analysis; Benny's decisions on Mach commitment, Boom query and test range remain open.
 """

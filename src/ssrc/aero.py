@@ -71,7 +71,11 @@ class Aero:
             # under-predicts blunt-ended and boat-tailed bodies (4x on the previous aft body), so only the wing/tail increment is taken from it.
             vf = wave_drag_DoQ(M, d.L, d.x, self.S_net_closed, [], nphi=1)
             Ms = sorted(float(k) for k in tab); Ds = [tab[str(k) if str(k) in tab else repr(k)]["DoQ"] for k in Ms]
-            return (v-vf)*1.10 + float(np.interp(M, Ms, Ds))
+            wt = d.p.get("cfd_wing_tail")
+            if wt:   # CFD wing/tail/interference increment, scaled by 1/beta from the CFD Mach number
+                inc = wt["DoQ"]*np.sqrt(wt["M"]**2-1)/np.sqrt(max(M*M-1, 1e-3))
+            else: inc = (v-vf)*1.10
+            return inc + float(np.interp(M, Ms, Ds))
         return v*1.10   # E factor: 10 % for non-ideal pressure recovery/ shock-boundary-layer effects (ASSUMED, +/-)
 
     def _Mcrit(self):

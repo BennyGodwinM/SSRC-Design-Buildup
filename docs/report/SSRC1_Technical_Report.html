@@ -9,7 +9,7 @@ figure { margin: 8pt 0; text-align:center; page-break-inside: avoid } figcaption
 code { font-size: 9pt; background:#f2f4f8; padding: 0 2pt } a { color:#1f3f7f; word-break: break-all }
 table.doc td { border-bottom: 1px solid #ccc }
 </style></head><body><div class="titlepage">
-<div class="nasa">SSRC TECHNICAL REPORT &nbsp;|&nbsp; SSRC-TR-001 &nbsp;|&nbsp; 2026-12-11</div>
+<div class="nasa">SSRC TECHNICAL REPORT &nbsp;|&nbsp; SSRC-TR-001 &nbsp;|&nbsp; 2026-12-12</div>
 <h1>SSRC-1: Initial Design of a Supersonic Radio-Controlled Aircraft for the Boom Supersonic Prize</h1>
 <p class="sub">Requirements, configuration, propulsion, aerodynamics, mass, stability and control, structures, CFD/FEA verification, risks and decisions</p>
 <p>Prepared for the chief engineer (Benny). Repository: BennyGodwinM/SSRC-Design-Buildup. All numbers in this report are generated from <code>params/ssrc1.json</code> by the models in <code>src/ssrc</code>.</p>
@@ -21,7 +21,7 @@ table.doc td { border-bottom: 1px solid #ccc }
 
 <h2>Abstract</h2>
 <p>This report documents the initial design of SSRC-1, an uncrewed, air-breathing RC aircraft intended to satisfy the Boom Supersonic amateur supersonic prize: true Mach 1.0 or more for 5 s in level or climbing flight on each of two flights in one day, with a maximum takeoff mass of 25 kg including fuel and gear [R1]. The design target set by the chief engineer is Mach 1.1. A parametric model chain (engine cycle, area-rule wave drag, drag/lift buildup, mass, stability and control, mission, nonlinear dash simulation, Monte-Carlo error model) was built around a single parameter file and cross-checked with AeroSandbox, DUST (low-speed), OpenFOAM (Euler, M1.2) and CalculiX FEA.</p>
-<p><strong>Principal findings.</strong> (1) A single JetCat P1000-class engine (1,100 N static, about 1015 N installed at M1.2 and 3,000 m in the cycle model) is the smallest commercially available engine that closes the thrust budget; engines of 300 to 550 N cannot reach Mach 1 at this mass. (2) Under the model, thrust-to-drag at M1.2 and 3,000 m is 0.94 and at M1.1 is 1.02; the maximum level Mach number is 1.11 at 3,000 m and 0.99 with a 15 percent thrust margin. With the CFD-corrected drag of Revision B, M1.2 is not reachable at 3 km (see B4), while the prize threshold (M1.02 indicated) has a margin of about 6 percent. (3) Test altitude is a first-order design variable: the same aircraft is predicted to reach M0.99 at sea level and M1.27 at 5,000 m. (4) After applying the six mass reductions the roll-up is 24.68 kg against the 24.9 kg cap (margin 0.22 kg; the first roll-up was 25.55 kg). (5) The aircraft is statically stable but has low damping (about 0.1) in pitch and yaw at transonic and supersonic speed, so a stability-augmentation system is mandatory. (6) <strong>Revision B (Sec. B3):</strong> axisymmetric second-order CFD resolved the earlier 2,160 N versus 345 N discrepancy: the area-rule solver's truncated Fourier series under-predicted the aft boat-tail drag by about 4 times. With CFD-based fuselage drag the maximum level Mach at 3 km falls to 1.11, M1.2 needs about 5 km and M1.1 is a 1.8 percent pass at 3 km (Sec. B4); a reshaped aft body halves the fuselage drag. (7) The regulatory path (14 CFR 91.817 and the 55 lb threshold) and the supersonic range (about 12 km of straight track) are the least resolved risks.</p>
+<p><strong>Principal findings.</strong> (1) A single JetCat P1000-class engine (1,100 N static, about 1015 N installed at M1.2 and 3,000 m in the cycle model) is the smallest commercially available engine that closes the thrust budget; engines of 300 to 550 N cannot reach Mach 1 at this mass. (2) Under the model, thrust-to-drag at M1.2 and 3,000 m is 0.80 and at M1.1 is 0.82; the maximum level Mach number is 0.99 at 3,000 m and 0.98 with a 15 percent thrust margin. With the CFD-corrected drag of Revision B, M1.2 is not reachable at 3 km (see B4), while the prize threshold (M1.02 indicated) has a margin of about -15 percent. (3) Test altitude is a first-order design variable: the same aircraft is predicted to reach M0.98 at sea level and M0.99 at 5,000 m. (4) After applying the six mass reductions the roll-up is 24.68 kg against the 24.9 kg cap (margin 0.22 kg; the first roll-up was 25.55 kg). (5) The aircraft is statically stable but has low damping (about 0.1) in pitch and yaw at transonic and supersonic speed, so a stability-augmentation system is mandatory. (6) <strong>Revision B (Sec. B3):</strong> axisymmetric second-order CFD resolved the earlier 2,160 N versus 345 N discrepancy: the area-rule solver's truncated Fourier series under-predicted the aft boat-tail drag by about 4 times. With CFD-based fuselage drag the maximum level Mach at 3 km falls to 1.11, M1.2 needs about 5 km and M1.1 is a 1.8 percent pass at 3 km (Sec. B4); a reshaped aft body halves the fuselage drag. (7) The regulatory path (14 CFR 91.817 and the 55 lb threshold) and the supersonic range (about 12 km of straight track) are the least resolved risks.</p>
 <div class="pb"></div>
 
 <h2>Revision B: closure of the mass, fin and CFD items (2026-12-11)</h2>
@@ -204,6 +204,51 @@ table.doc td { border-bottom: 1px solid #ccc }
 </tbody>
 </table>
 <p>At 3 km the earlier figures (T/D 1.24 at M1.1, 1.12 at M1.2, maximum Mach 1.32) fall to 1.018, 0.945 and 1.11. <strong>M1.2 is not reachable at 3 km and needs about 5 km</strong> (T/D 1.03 there, still no margin). M1.1 is a bare pass at 3 km (1.8 percent) and comfortable only from about 5 km. The prize threshold (M1.02 indicated) has a 9 percent excess thrust margin at 3 km and 19 percent at 5 km. <strong>Recommendation: commit to the prize threshold with a 15 percent thrust margin by testing at 4 to 5 km altitude, treat M1.1 as the design point and M1.2 as out of reach for this engine unless the wing and tail drag, the aft body and the engine thrust (rig test) all come in better than modelled.</strong> The mission fuel is now sized for M1.1.</p>
+<h3>B5. Three-dimensional CFD: wing, tail and fin drag (2026-12-12) - this reverses part of B4</h3>
+<p>A second-order 3-D Euler run (rhoCentralFoam, 254 thousand cells, 12.5 mm surface cells, M1.1, 3 km; sharp closed body with the area-rule area distribution plus wing, tail and fin) settled to 731 N pressure drag (changes under 0.1 percent over the last 0.5 ms). The axisymmetric run of the same body alone gives 450 N, so wings, tails, fin and interference add <strong>282 N</strong>, against 27 N from the area-rule model. A hand check with the swept-wing normal-Mach rule supports the size: the wing (mid-chord sweep 51 degrees) and tail (42 degrees) have subsonic normal Mach number at M1.1 and add almost nothing, but the <strong>fin (14 degrees mid-chord sweep, 5.5 percent thick) gives about 320 N</strong> from a biconvex section. The fin is therefore the dominant lifting-surface drag, and its thickness increase in B2 costs about 100 N at M1.1, not the "less than 1 N" the old model said.</p>
+<p><code>aero.py</code> now takes this increment from the CFD (<code>cfd_wing_tail</code> in params, scaled with 1/beta). Result with the same mass and engine:</p>
+<table>
+<thead>
+<tr>
+<th>Altitude [km]</th>
+<th>T/D M1.02</th>
+<th>T/D M1.1</th>
+<th>T/D M1.2</th>
+<th>Max level Mach</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>0.876</td>
+<td>0.818</td>
+<td>0.797</td>
+<td>0.99</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0.916</td>
+<td>0.856</td>
+<td>0.833</td>
+<td>0.99</td>
+</tr>
+<tr>
+<td>5</td>
+<td>0.958</td>
+<td>0.895</td>
+<td>0.871</td>
+<td>0.99</td>
+</tr>
+<tr>
+<td>6</td>
+<td>1.002</td>
+<td>0.936</td>
+<td>0.911</td>
+<td>1.02</td>
+</tr>
+</tbody>
+</table>
+<p><strong>This means the present SSRC-1 cannot reach M1.02 below about 6 km.</strong> Caveats: the mesh is coarse (tips of the 4 percent wing are under-resolved, so some of the increment may be numerical dissipation; a refinement study is the first check), and only M1.1 was run. The cause is understood and fixable in the design: sweep the fin so that its normal Mach number is subsonic (mid-chord sweep above about 25 degrees at M1.1, 34 degrees at M1.2) and re-check thickness for flutter; a fin with 55 degrees leading-edge sweep and a similar area removes most of the 320 N in linear theory. This needs a Cn_beta and flutter re-sizing, so it is not yet in the baseline. The Monte-Carlo (analysis/montecarlo.json, 3 to 5 km, 73 to 93 percent prize success) was run before this correction and is stale again.</p>
 <p><strong>Open items after Revision B:</strong> three-dimensional second-order CFD for wing, tail and interference drag; additive-drag bookkeeping with a converged duct; engine tail-cone envelope; thrust-rig test (docs/thrust_rig_test_plan.md); ground vibration test and unsteady flutter analysis; Benny's decisions on Mach commitment, Boom query and test range remain open.</p>
 <div class="pb"></div>
 
@@ -429,20 +474,20 @@ table.doc td { border-bottom: 1px solid #ccc }
 <tr>
 <td>1.0</td>
 <td>909</td>
-<td>811</td>
-<td>1.12</td>
+<td>1013</td>
+<td>0.90</td>
 </tr>
 <tr>
 <td>1.1</td>
 <td>960</td>
-<td>943</td>
-<td>1.02</td>
+<td>1174</td>
+<td>0.82</td>
 </tr>
 <tr>
 <td>1.2</td>
 <td>1015</td>
-<td>1074</td>
-<td>0.94</td>
+<td>1273</td>
+<td>0.80</td>
 </tr>
 </tbody>
 </table>
@@ -564,33 +609,33 @@ table.doc td { border-bottom: 1px solid #ccc }
 <tbody>
 <tr>
 <td>0</td>
-<td>0.99</td>
-<td>0.99</td>
+<td>0.98</td>
+<td>0.98</td>
 </tr>
 <tr>
 <td>1,000</td>
-<td>1.02</td>
 <td>0.99</td>
+<td>0.98</td>
 </tr>
 <tr>
 <td>2,000</td>
-<td>1.07</td>
 <td>0.99</td>
+<td>0.98</td>
 </tr>
 <tr>
 <td>3,000</td>
-<td>1.11</td>
 <td>0.99</td>
+<td>0.98</td>
 </tr>
 <tr>
 <td>4,000</td>
-<td>1.17</td>
-<td>1.01</td>
+<td>0.99</td>
+<td>0.99</td>
 </tr>
 <tr>
 <td>5,000</td>
-<td>1.27</td>
-<td>1.05</td>
+<td>0.99</td>
+<td>0.99</td>
 </tr>
 </tbody>
 </table>
@@ -625,15 +670,15 @@ table.doc td { border-bottom: 1px solid #ccc }
 </tr>
 <tr>
 <td>Level acceleration M0.8 to target</td>
-<td>20</td>
-<td>6.8</td>
-<td>0.92</td>
+<td>400</td>
+<td>130.7</td>
+<td>17.91</td>
 </tr>
 <tr>
 <td>Supersonic dash (hold)</td>
 <td>10</td>
 <td>3.6</td>
-<td>0.47</td>
+<td>0.48</td>
 </tr>
 <tr>
 <td>Deceleration to M0.8 at idle</td>
@@ -657,13 +702,13 @@ table.doc td { border-bottom: 1px solid #ccc }
 <td><strong>Fuel burned</strong></td>
 <td></td>
 <td></td>
-<td><strong>3.72</strong></td>
+<td><strong>20.71</strong></td>
 </tr>
 <tr>
 <td>*<em>Required with {int(P['mission']['reserve_frac']<em>100)} % reserve</em></em></td>
 <td></td>
 <td></td>
-<td><strong>4.09</strong></td>
+<td><strong>22.78</strong></td>
 </tr>
 <tr>
 <td>Carried</td>
@@ -673,7 +718,7 @@ table.doc td { border-bottom: 1px solid #ccc }
 </tr>
 </tbody>
 </table>
-<p>The accelerate-and-dash segments need about 10 km of straight track in one direction (plus turn-around and return); the reciprocal-heading rule therefore needs a range of at least 12 km in length. The supersonic dash itself is 10 s (about 4 km), twice the 5 s the rules require.</p>
+<p>The accelerate-and-dash segments need about 134 km of straight track in one direction (plus turn-around and return); the reciprocal-heading rule therefore needs a range of at least 12 km in length. The supersonic dash itself is 10 s (about 4 km), twice the 5 s the rules require.</p>
 <h2>9. Stability and control</h2>
 <p><strong>Method.</strong> Component buildup: wing-body lift slope with slender-body carry-over, tail slope with downwash and dynamic-pressure ratio, fuselage Munk moment, aerodynamic-centre shift (0.25 to 0.50 of the mean chord between M0.85 and M1.2 [R17, R19]), vertical-tail effectiveness with a destabilising fuselage term, strip-theory damping, and a 6-DOF linearisation giving short-period, Dutch-roll, roll and spiral modes. Wing position and tail/fin areas were sized from the criteria: static margin at M0.3 &gt;= 5 percent, Cn_beta &gt;= 0.07 per rad at all Mach numbers, tail trim deflection &lt;= 6 degrees; the original arrangement was strongly unstable (static margin -96 percent, Cn_beta -1.2) until the wing was moved aft and the empennage enlarged, which is a direct consequence of the long, thin fuselage with the heavy engine at the tail.</p>
 <figure><img src="../../figures/stability.png" style="width:100%"/><figcaption>Figure 6. Static margin, directional stability and 1 g trim vs Mach.</figcaption></figure>
@@ -785,28 +830,22 @@ table.doc td { border-bottom: 1px solid #ccc }
 </thead>
 <tbody>
 <tr>
-<td>1000</td>
-<td>92 %</td>
-<td>28 %</td>
-<td>1.07 / 1.20 / 1.22</td>
-</tr>
-<tr>
-<td>2000</td>
-<td>92 %</td>
-<td>22 %</td>
-<td>1.12 / 1.20 / 1.22</td>
-</tr>
-<tr>
 <td>3000</td>
-<td>96 %</td>
-<td>46 %</td>
-<td>1.18 / 1.21 / 1.22</td>
+<td>73 %</td>
+<td>30 %</td>
+<td>1.00 / 1.10 / 1.11</td>
 </tr>
 <tr>
 <td>4000</td>
-<td>100 %</td>
-<td>42 %</td>
-<td>1.20 / 1.21 / 1.22</td>
+<td>90 %</td>
+<td>30 %</td>
+<td>1.03 / 1.10 / 1.12</td>
+</tr>
+<tr>
+<td>5000</td>
+<td>93 %</td>
+<td>37 %</td>
+<td>1.09 / 1.11 / 1.12</td>
 </tr>
 </tbody>
 </table>
@@ -905,7 +944,7 @@ table.doc td { border-bottom: 1px solid #ccc }
 <tbody>
 <tr>
 <td>K1</td>
-<td>Thrust-drag margin at M1.2 thin (T/D 0.94) and drag uncertain +/-15-25 %</td>
+<td>Thrust-drag margin at M1.2 thin (T/D 0.80) and drag uncertain +/-15-25 %</td>
 <td>4x5</td>
 <td>Commit to M1.1; altitude 3-4 km; inlet CFD; reheat research</td>
 </tr>
@@ -978,7 +1017,7 @@ table.doc td { border-bottom: 1px solid #ccc }
 </tbody>
 </table>
 <p><strong>Decisions requested from the chief engineer:</strong>
-1. Accept M1.1 as the committed performance target (about 2 percent thrust margin at 3000 m) with M1.2 as a stretch, or authorise reheat research to buy margin.
+1. Accept M1.1 as the committed performance target (about -18 percent thrust margin at 3000 m) with M1.2 as a stretch, or authorise reheat research to buy margin.
 2. Authorise a written query to Boom on (a) the indicated Mach 1.02 and air-data protocol and (b) whether a ground-based rail launch cradle is permitted.
 3. Choose the test altitude and range strategy (3 km AGL on a restricted range vs 400 ft recreational limits, which cannot support supersonic flight).
 4. Approve the mass-reduction list and the fin redesign (thicker section vs twin fins).

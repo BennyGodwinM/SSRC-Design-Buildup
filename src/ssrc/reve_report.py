@@ -113,6 +113,15 @@ def build():
         A('<p class="cap">Same mesh and pipeline (12.5 mm cells, second-order Euler). Inviscid; surface-force differences between runs are meaningful, absolute values are not.</p>')
         A('<p><b>The drag advantage the trade study found for layout C (560 N against 619 N) shrinks to 12 N once the fin is sized for the landing Dutch roll (+26 N for 0.09 to 0.11 m²).</b> Rev E is therefore performance-neutral against Rev D, not better; its case rests on the lower approach speed, lower hinge moments and tail-free structure, not on drag.</p>')
     A('<p>Mach 1.1 at 3 km is marginal in both models; the 4 to 5 km test altitude recommended earlier is still the plan. A larger fin and the wing elevon trim cost drag that Rev D did not carry.</p>')
+    mcp = os.path.join(ROOT, "analysis", "revE_mc.json")
+    if os.path.exists(mcp):
+        mc = json.load(open(mcp))
+        A('<h3>Dynamic Monte-Carlo (Rev A to D dash simulation with the canard model)</h3>'+tbl(["Test altitude", "N", "P(M ≥ 1.02 for 5 s, altitude held)", "P(M ≥ 1.08 for 5 s)", "Mach max P10 / P50 / P90"], [[f'{int(h)*FT:,.0f} ft ({int(h)/1000:.0f} km)', v["N"], f'{v["P_boom"]*100:.0f} %', f'{v["P_M108"]*100:.0f} %', f'{v["Mmax_p10"]:.2f} / {v["Mmax_p50"]:.2f} / {v["Mmax_p90"]:.2f}'] for h, v in mc.items()], nums=(1, 2, 3, 4)))
+        A('<p class="cap">Source: reve_sim.py. 3-DOF longitudinal dash from Mach 0.8, altitude-hold autopilot, target Mach 1.1; error model as above plus Cm_α σ 0.12/rad; drag scaled by the CFD ratio 0.981. The autopilot is the simple Rev A to D one (no SAS dynamics, no servo model), so this checks energy and trim, not the SAS. Small N: probabilities are ±10 %.</p>')
+    ap = os.path.join(ROOT, "analysis", "revE_acd.json")
+    if os.path.exists(ap):
+        ac = json.load(open(ap))
+        A(f'<h3>Constraint analysis (Constraint-Optimization, ACD)</h3><p>Same wiring as the trade study. At the actual wing loading, installed static T/W is {ac["tw_act_sl"]:.2f}; the requirement is {ac["req_tw"]["M1.1 at 3 km"]:.2f} for Mach 1.1 at 3 km, a margin of {ac["marg_tw"]["M1.1 at 3 km"]*100:.1f} % (Rev D: −5.9 %, trade layout C: −3.5 %); Mach 1.02 has {ac["marg_tw"]["M1.02 at 3 km"]*100:+.1f} %. The approach-speed wing-loading limit has {ac["marg_ws"]["Approach 100 kt (stall 77 kt)"]*100:.0f} % margin. ACD uses the model drag, not the CFD correction, and the fin growth is why Rev E gives back the trade study\'s advantage.</p>')
     # ---------------- corrections
     A('<h2>8 · Corrections to the earlier lateral model</h2><div class="tag">VERIFIED</div>')
     A('<p>While building the yaw damper two sign errors surfaced in <code>stability.py</code>. Fin side force from yaw rate gives Cn_r = 2 Cy_βv (l_v/b)², negative because Cy_βv < 0; the code carried an extra (−1), making the fin destabilising in yaw. '

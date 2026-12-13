@@ -9,11 +9,12 @@ from .atmos import G0
 
 E_SKIN = 70e9; T_SKIN = 0.9e-3      # CFRP quasi-iso skin pair (ASSUMED T700-class, per research notes: normalized properties, not allowables)
 
-def solid_surface_deck(name, s, mass_kg, load_N, vertical=False, nx=10, ny=8, nz=2, case_dir=None):
+def solid_surface_deck(name, s, mass_kg, load_N, vertical=False, nx=10, ny=8, nz=2, case_dir=None, ts=None):
+    ts = T_SKIN if ts is None else ts
     cr, ct, semi, tc, x0 = s["cr"], s["ct"], s["semi"], s["tc"], s["x_le"]
     tan = np.tan(s["sweep_le"])
     h_mid = 4*tc*0.5*(cr+ct)/2*0.25      # local thickness at mid-semispan, mid-chord (xi(1-xi)=0.25)
-    E_eq = 6*E_SKIN*T_SKIN/max(4*tc*(cr+ct)/2*0.25, 1e-3)
+    E_eq = 6*E_SKIN*ts/max(4*tc*(cr+ct)/2*0.25, 1e-3)
     nodes = {}; nid = 1
     for k in range(nz+1):
         for j in range(ny+1):
@@ -110,12 +111,13 @@ def run_all():
     W = ms["mass"]*G0
     qmax = 1.2e5; cla = 2.5
     jobs = [
-      ("wing_panel", d.wing, mm["wing_kg_m2_planform"]*d.wing["area"], 0.5*0.7*n_lim*ult*W, False, "CRITICAL"),
+      ("wing_panel", d.wing, mm["wing_kg_m2_planform"]*d.wing["area"]-sum(r["kg"] for r in d.p.get("mass_reductions", []) if r["row"] == "Wing"), 0.5*0.7*n_lim*ult*W, False, "CRITICAL"),
       ("htail_panel", d.htail, mm["htail_kg_m2_planform"]*d.htail["area"], ult*qmax*(d.htail["area"]/2)*cla*np.radians(5.0), False, "CRITICAL"),
       ("vtail_fin", d.vtail, mm["vtail_kg_m2_planform"]*d.vtail["area"], ult*qmax*d.vtail["area"]*cla*np.radians(4.0), True, "CRITICAL"),
     ]
     for name, s, m, load, vert, crit in jobs:
-        path, info = solid_surface_deck(name, s, m, load, vertical=vert, case_dir=case)
+        ts_ = d.p.get("wing_structure", {}).get("ts_mm", 0.9)*1e-3 if name == "wing_panel" else None
+        path, info = solid_surface_deck(name, s, m, load, vertical=vert, case_dir=case, ts=ts_)
         r = run_ccx(path); r.update(info); r["criticality"] = crit; r["load_N"] = round(load, 1); res[name] = r
         print(name, {k: v for k, v in r.items() if k not in ("rho",)})
     p, info = frame_deck("engine_mount_frame", d, case); r = run_ccx(p); r.update(info); r["criticality"] = "CRITICAL"; res["engine_mount_frame"] = r; print("engine_mount_frame", r)

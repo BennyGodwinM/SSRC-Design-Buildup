@@ -5,7 +5,7 @@ import numpy as np, json, sys
 from .design import Design, load
 from .sim import Sim, boom_check
 
-def run(n=60, h=3000.0, seed=1, target=1.2, p=None):
+def run(n=60, h=3000.0, seed=1, target=1.1, p=None):
     rng = np.random.default_rng(seed); d = Design(p); out = []
     for i in range(n):
         s = Sim(d, k_drag=float(np.exp(rng.normal(0, 0.12))), k_thrust=float(rng.normal(1, 0.06)), dT_isa=float(rng.normal(5, 10)),

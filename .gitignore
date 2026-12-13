@@ -14,3 +14,4 @@ fea/*.sta
 fea/*.dat
 *.log
 exports/*.af*
+cfd/openfoam/axi_*/

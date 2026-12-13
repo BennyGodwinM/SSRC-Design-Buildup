@@ -1,0 +1,15 @@
+<?xml version='1.0'?>
+<!-- time='0.0205' -->
+<VTKFile type='vtkMultiBlockDataSet' version='1.0' byte_order='LittleEndian' header_type='UInt64'>
+  <vtkMultiBlockDataSet>
+    <DataSet name='internal' file='ssrc1_3d_M110_18785/internal.vtu' />
+    <Block name='boundary'>
+      <DataSet name='aircraft' file='ssrc1_3d_M110_18785/boundary/aircraft.vtp' />
+    </Block>
+  </vtkMultiBlockDataSet>
+  <FieldData>
+    <DataArray type='Float32' Name='TimeValue' NumberOfTuples='1' format='ascii'>
+0.020500001
+    </DataArray>
+  </FieldData>
+</VTKFile>

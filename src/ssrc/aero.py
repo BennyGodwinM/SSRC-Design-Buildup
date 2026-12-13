@@ -65,6 +65,24 @@ class Aero:
     def _solve(self, M):
         d = self.d
         v = wave_drag_DoQ(M, d.L, d.x, self.S_net_closed, d.planforms(), nphi=7)
+        tab = d.p.get("cfd_fuselage", {}).get("table", {})
+        if tab:
+            # Fuselage pressure drag from axisymmetric Euler CFD of the real open-inlet body (lip + outer wall). The truncated-series area rule
+            # under-predicts blunt-ended and boat-tailed bodies (4x on the previous aft body), so only the wing/tail increment is taken from it.
+            vf = wave_drag_DoQ(M, d.L, d.x, self.S_net_closed, [], nphi=1)
+            Ms = sorted(float(k) for k in tab); Ds = [tab[str(k) if str(k) in tab else repr(k)]["DoQ"] for k in Ms]
+            wt = d.p.get("cfd_wing_tail")
+            if wt and "fin_table" in wt:
+                # Component form (Rev C): wing + horizontal tail + body-junction interference from the 3-D CFD at M1.1, scaled with 1/beta (linear theory);
+                # fin from fin-on-cylinder CFD at M1.02/1.1/1.2 (the fin sits near sonic normal Mach, so 1/beta is not valid for it), held flat above M1.2.
+                b11 = np.sqrt(wt["M"]**2-1)
+                other = wt["other_DoQ"]*b11/np.sqrt(max(M*M-1, 1e-3))
+                tab = wt["fin_table"]; Mf = sorted(float(k) for k in tab); Df = [tab[repr(k)] if repr(k) in tab else tab[str(k)] for k in Mf]
+                inc = other + float(np.interp(M, Mf, Df))
+            elif wt:   # CFD wing/tail/interference increment, scaled by 1/beta from the CFD Mach number
+                inc = wt["DoQ"]*np.sqrt(wt["M"]**2-1)/np.sqrt(max(M*M-1, 1e-3))
+            else: inc = (v-vf)*1.10
+            return inc + float(np.interp(M, Ms, Ds))
         return v*1.10   # E factor: 10 % for non-ideal pressure recovery/ shock-boundary-layer effects (ASSUMED, +/-)
 
     def _Mcrit(self):

@@ -1,8 +1,9 @@
 """Mass, CG and inertia roll-up from Design + params['mass_model']. Returns component table (name, kg, x[m], z[m])."""
 import numpy as np
 from .design import Design
+from .flutter import fin_mass
 
-def components(d, fuel_kg=None, fuel_frac=1.0):
+def components(d, fuel_kg=None, fuel_frac=1.0, apply_reductions=True):
     P = d.p; mm = P["mass_model"]; L = d.L
     fuel = (P["mass_kg"]["fuel"] if fuel_kg is None else fuel_kg)*fuel_frac
     e = d.engine
@@ -17,7 +18,7 @@ def components(d, fuel_kg=None, fuel_frac=1.0):
      ("Firewall, tailpipe, nozzle (Ti)", mm["firewall_nozzle_kg"], 0.93*L, 0.0),
      ("Wing (CFRP sandwich, 2 panels + carry-through)", mm["wing_kg_m2_planform"]*d.wing["area"], d.wing["x_le"]+0.45*d.wing["cr"], 0.0),
      ("Horizontal tail (all-moving)", mm["htail_kg_m2_planform"]*d.htail["area"], d.htail["x_le"]+0.45*d.htail["cr"], 0.0),
-     ("Vertical tail", mm["vtail_kg_m2_planform"]*d.vtail["area"], d.vtail["x_le"]+0.45*d.vtail["cr"], 0.15),
+     ("Vertical tail", fin_mass(P)["total"], d.vtail["x_le"]+0.45*d.vtail["cr"], 0.15),
      ("Gear (A) / belly skid (B)", mm["gear_kg_"+P["options"]["launch"]], 0.62*L, -0.12),
      ("Control servos (tail x2, rudder, flaps, gear)", mm["servos_kg"], 0.84*L, 0.0),
      ("Avionics (FC, GNSS, air data x2, RC/telem, FTS, battery)", mm["avionics_kg"], 0.17*L, 0.0),
@@ -26,6 +27,13 @@ def components(d, fuel_kg=None, fuel_frac=1.0):
      ("Fasteners, paint, wiring", mm["fasteners_paint_kg"], 0.55*L, 0.0),
      ("Fuel", fuel, P["mass_model"].get("fuel_x_frac", 0.50)*L, 0.0),
     ]
+    # Applied mass reductions (params["mass_reductions"]), each tied to a component row; MR1 etc. documented in the workbook
+    if apply_reductions:
+        rows = [list(r) for r in rows]
+        for mr in P.get("mass_reductions", []):
+            hit = [r for r in rows if r[0].startswith(mr["row"])]
+            assert hit, mr["row"]; hit[0][1] -= mr["kg"]
+        rows = [tuple(r) for r in rows]
     sub = sum(r[1] for r in rows)
     rows.append(("Contingency", mm["contingency_frac"]*(sub-fuel), 0.55*L, 0.0))
     return rows

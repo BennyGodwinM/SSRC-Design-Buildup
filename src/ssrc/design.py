@@ -9,16 +9,17 @@ PARAMS = os.path.join(ROOT, "params", "ssrc1.json")
 def load(path=PARAMS):
     with open(path) as f: return json.load(f)
 
-def _surface(area, ar, taper, tc, x_le_root, vertical=False, count=1):
+def _surface(area, ar, taper, tc, x_le_root, vertical=False, count=1, sweep_le_deg=None):
     # area is the TOTAL exposed-to-reference area of one wing pair (or one fin)
     span = np.sqrt(ar*area) if not vertical else np.sqrt(ar*area)  # fin: span = height (semi-span form)
     if not vertical:
         cr = 2*area/(span*(1+taper)); ct = taper*cr; semi = span/2
     else:
         cr = 2*area/(span*(1+taper)); ct = taper*cr; semi = span
-    sweep_le = np.arctan((cr-ct)/semi)
+    sweep_le = np.arctan((cr-ct)/semi) if sweep_le_deg is None else np.radians(sweep_le_deg)   # optional free leading-edge sweep (tip shifts aft)
+    sweep_mid = np.arctan(np.tan(sweep_le)-(cr-ct)/(2*semi))   # mid-chord sweep: what sets wave drag of the thickness
     mac = (2/3)*cr*(1+taper+taper**2)/(1+taper)
-    return dict(area=area, ar=ar, taper=taper, tc=tc, span=span, semi=semi, cr=cr, ct=ct, sweep_le=sweep_le, mac=mac, x_le=x_le_root)
+    return dict(area=area, ar=ar, taper=taper, tc=tc, span=span, semi=semi, cr=cr, ct=ct, sweep_le=sweep_le, sweep_mid=sweep_mid, mac=mac, x_le=x_le_root)
 
 class Design:
     def __init__(self, p=None):
@@ -33,7 +34,7 @@ class Design:
         self.r = self._r_knots   # replaced below once engine/duct geometry exists
         self.wing = _surface(P["wing"]["area"], P["wing"]["aspect_ratio"], P["wing"]["taper"], P["wing"]["tc"], P["wing"]["x_le_root_frac"]*self.L)
         self.htail = _surface(P["htail"]["area"], P["htail"]["aspect_ratio"], P["htail"]["taper"], P["htail"]["tc"], P["htail"]["x_le_root_frac"]*self.L)
-        self.vtail = _surface(P["vtail"]["area"], P["vtail"]["aspect_ratio"], P["vtail"]["taper"], P["vtail"]["tc"], P["vtail"]["x_le_root_frac"]*self.L, vertical=True)
+        self.vtail = _surface(P["vtail"]["area"], P["vtail"]["aspect_ratio"], P["vtail"]["taper"], P["vtail"]["tc"], P["vtail"]["x_le_root_frac"]*self.L, vertical=True, sweep_le_deg=P["vtail"].get("sweep_le_deg"))
         self.x_cg = P["cg_frac_L"]*self.L
         # engine envelope
         self.x_eng_face = self.L - P["engine"].get("tail_gap", 0.10) - self.engine.length
@@ -65,14 +66,17 @@ class Design:
         return out
     def r_min(self):
         rd = self.duct_radius(); xe = self.x_eng_face
-        rm = rd + np.where(self.x < xe + 0.45*self.engine.length, 0.004 + 0.010*np.clip(self.x/0.25, 0, 1), 0.006)
+        il = self.p["inlet"]; le = il.get("lip_edge_m", 0.004); bev = max(il.get("lip_bevel_m", 0.0), 1e-6)
+        wall = 0.004 + 0.010*np.clip(self.x/0.25, 0, 1)
+        wall = np.where(self.x < bev, le + (0.004 + 0.010*np.clip(bev/0.25, 0, 1) - le)*self.x/bev + 0.010*(np.clip(self.x/0.25, 0, 1)-np.clip(bev/0.25, 0, 1))*0, wall)   # sharp cowl lip: knife edge le blends linearly to the full wall over the bevel length
+        rm = rd + np.where(self.x < xe + self.p["engine"].get("aft_taper_frac", 0.45)*self.engine.length, wall, 0.006)
         return rm
     def duct_radius(self):
         """Inlet duct inner radius profile: throat at capture size, diffuses linearly to engine-face radius."""
         rc = np.sqrt(self.inlet_capture_area(self.p["mission"]["altitude_test_m"])/np.pi)
         x0, x1 = 0.20, self.x_eng_face - 0.15
         rd = np.where(self.x < x0, rc, np.where(self.x < x1, rc + (self.r_eng_casing-rc)*(self.x-x0)/(x1-x0), self.r_eng_casing))
-        xt = self.x_eng_face + 0.45*self.engine.length      # exhaust cone/tailpipe taper start
+        xt = self.x_eng_face + self.p["engine"].get("aft_taper_frac", 0.45)*self.engine.length      # exhaust cone/tailpipe taper start
         tap = self.r_eng_casing + (self.r_jet-self.r_eng_casing)*np.clip((self.x-xt)/(self.L-xt), 0, 1)
         return np.where(self.x > xt, tap, rd)
     def core_area(self):

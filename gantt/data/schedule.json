@@ -2,7 +2,7 @@
  "meta": {
   "title": "SSRC-1 Program Gantt",
   "subtitle": "Supersonic RC plane for the Boom Supersonic prize (25 kg MTOW, M>=1.0 for 5 s, two flights same day)",
-  "updated": "2026-12-13T09:45Z",
+  "updated": "2026-12-13T11:00Z",
   "status_date": "2026-12-13",
   "repo": "https://github.com/BennyGodwinM/SSRC-Design-Buildup",
   "chief_engineer": "Benny",
@@ -357,7 +357,7 @@
    "name": "Refined full-aircraft 3-D CFD (second order, trimmed fin)",
    "start": "2026-12-13",
    "end": "2026-12-30",
-   "percent": 25,
+   "percent": 50,
    "status": "in-progress",
    "owner": "Claude",
    "deps": [
@@ -365,7 +365,7 @@
    ],
    "pr": [],
    "deliverables": [],
-   "notes": "Rev E 3-D Euler run (12.5 mm cells) in progress; refined-mesh run and viscous check still to do.",
+   "notes": "Rev E 3-D Euler (12.5 mm): 607 N vs Rev D 619 N (fin 110 N, canard 74 N). Refined mesh, viscous check and canard-wake validation still to do.",
    "risks": [
     "R01"
    ]
@@ -397,7 +397,7 @@
    "name": "FEA rerun for all structures (wing moved, new loads)",
    "start": "2026-12-13",
    "end": "2027-01-09",
-   "percent": 15,
+   "percent": 45,
    "status": "in-progress",
    "owner": "Claude",
    "deps": [
@@ -407,7 +407,7 @@
    "deliverables": [
     "src/ssrc/export_fea.py"
    ],
-   "notes": "Fin shell FEA rerun (82 Hz). Wing and canard FEA in the new position still to do.",
+   "notes": "Rev E FEA done (CalculiX, homogeneous equivalents): wing first mode 275 Hz (floor 250 Hz), canard 540 Hz, fin 68 Hz solid / 82 Hz shell, mount frame 29 MPa. Engine cut-out through the wing root not modelled.",
    "risks": [
     "R04"
    ]
@@ -493,10 +493,10 @@
    "id": "T38",
    "group": "g-comp",
    "name": "Six-DOF simulation and Monte-Carlo (current design)",
-   "start": "2027-01-16",
+   "start": "2026-12-13",
    "end": "2027-02-13",
-   "percent": 0,
-   "status": "planned",
+   "percent": 30,
+   "status": "in-progress",
    "owner": "Claude",
    "deps": [
     "T32",
@@ -506,7 +506,7 @@
    "deliverables": [
     "analysis/mc_revD.json"
    ],
-   "notes": "Rev D MC (N=24) exists; rerun for the chosen layout. Rev C: P(pass) 40/53/60 % at 4/5/6 km.",
+   "notes": "Dynamic 3-DOF Monte-Carlo with the canard model done (P pass 82/92/92 % at 3/4/5 km, N=40, simple autopilot). 6-DOF with SAS and servo model still to do.",
    "risks": [
     "R01"
    ]
@@ -775,7 +775,7 @@
    "name": "Rev E: canard-delta configuration, wake, S&C, SAS, report",
    "start": "2026-12-13",
    "end": "2026-12-14",
-   "percent": 70,
+   "percent": 85,
    "status": "in-progress",
    "owner": "Claude (thread: Develop canard-delta Rev E overnight)",
    "deps": [
@@ -786,7 +786,7 @@
     "docs/revE/SSRC1_RevE_Report.html",
     "docs/revE/SSRC1_RevE_Workbook.xlsx"
    ],
-   "notes": "Mass 24.85 kg after MR7. Open: 3-D CFD result, deck, dynamic dash sim with canard model.",
+   "notes": "Mass 24.85 kg after MR7. T/D M1.1 1.06 (3 km), 1.15 (5 km); ACD T/W margin -6.6 %. Report, deck, workbook, FEA, MC, ACD done (docs/revE, PR 12). Open: SAS with servo model, supersonic wake check, thrust rig.",
    "risks": [
     "R09",
     "R10"

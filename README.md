@@ -9,9 +9,9 @@ Design of a 25 kg (55 lb) air-breathing RC aircraft for the Boom Supersonic priz
 ## Status snapshot
 
 <!-- BEGIN GENERATED:status -->
-Status date **2026-12-13** (data updated 2026-12-13T09:45Z). Baseline: SSRC-1 Rev E (canard-delta, layout C): single JetCat P1000-class turbojet (1100 N / 247 lbf static), L 2.8 m (9.2 ft), mass 24.85 kg (54.8 lb) vs 24.9 kg cap (0.05 kg margin), design point M1.1, test altitude 4-5 km (13-16 kft). Rev D (aft layout) kept as fallback.
+Status date **2026-12-13** (data updated 2026-12-13T11:00Z). Baseline: SSRC-1 Rev E (canard-delta, layout C): single JetCat P1000-class turbojet (1100 N / 247 lbf static), L 2.8 m (9.2 ft), mass 24.85 kg (54.8 lb) vs 24.9 kg cap (0.05 kg margin), design point M1.1, test altitude 4-5 km (13-16 kft). Rev D (aft layout) kept as fallback.
 
-- Tasks: **15 of 35 done**, 6 in progress, 1 on hold, 12 planned, 1 cancelled. Mean completion 51 %.
+- Tasks: **15 of 35 done**, 7 in progress, 1 on hold, 11 planned, 1 cancelled. Mean completion 54 %.
 - Next milestone: **2026-12-15 Layout decision by Benny (trade study done; C recommended)**.
 
 **Active now**
@@ -19,12 +19,13 @@ Status date **2026-12-13** (data updated 2026-12-13T09:45Z). Baseline: SSRC-1 Re
 | ID | Task | Status | % | Owner |
 |---|---|---|---|---|
 | T14 | Rev D: body-fitted aft-body CFD, aft-body and fin redesign, engine study | on-hold | 90 | Claude (thread: Cut aft-body drag and study engine thrust) |
-| T31 | Refined full-aircraft 3-D CFD (second order, trimmed fin) | in-progress | 25 | Claude |
+| T31 | Refined full-aircraft 3-D CFD (second order, trimmed fin) | in-progress | 50 | Claude |
 | T32 | S&C model: derivatives, trim, SAS design inputs | in-progress | 60 | Claude |
-| T33 | FEA rerun for all structures (wing moved, new loads) | in-progress | 15 | Claude |
+| T33 | FEA rerun for all structures (wing moved, new loads) | in-progress | 45 | Claude |
 | T34 | Flutter: unsteady analysis and GVT plan | in-progress | 10 | Claude |
+| T38 | Six-DOF simulation and Monte-Carlo (current design) | in-progress | 30 | Claude |
 | T51 | Hourly status updates to Benny | in-progress | 10 | Claude (coordinator) |
-| T15 | Rev E: canard-delta configuration, wake, S&C, SAS, report | in-progress | 70 | Claude (thread: Develop canard-delta Rev E overnight) |
+| T15 | Rev E: canard-delta configuration, wake, S&C, SAS, report | in-progress | 85 | Claude (thread: Develop canard-delta Rev E overnight) |
 
 **Decisions** (latest first)
 
@@ -116,7 +117,7 @@ Interactive version: [Gantt chart](https://bennygodwinm.github.io/SSRC-Design-Bu
 | T12 | 3-D CFD and Monte-Carlo refresh | 2026-12-12 | 2026-12-12 | `██████████` 100 % | done | T11 | #3 |
 | T13 | Rev C: thin unswept fin, fin CFD scan, US units | 2026-12-12 | 2026-12-13 | `██████████` 100 % | done | T12 | #4 |
 | T14 | Rev D: body-fitted aft-body CFD, aft-body and fin redesign, engine study | 2026-12-13 | 2026-12-13 | `█████████░` 90 % | on-hold | T13 | #5 |
-| T15 | Rev E: canard-delta configuration, wake, S&C, SAS, report | 2026-12-13 | 2026-12-14 | `███████░░░` 70 % | in-progress | T23 | - |
+| T15 | Rev E: canard-delta configuration, wake, S&C, SAS, report | 2026-12-13 | 2026-12-14 | `████████░░` 85 % | in-progress | T23 | - |
 
 **Configuration trade study**
 
@@ -132,14 +133,14 @@ Interactive version: [Gantt chart](https://bennygodwinm.github.io/SSRC-Design-Bu
 | ID | Task | Start | End | Progress | Status | Depends on | PRs |
 |---|---|---|---|---|---|---|---|
 | T30 | Rev E: freeze configuration, rebuild parametric models | 2026-12-13 | 2026-12-13 | `██████████` 100 % | done | T23 | - |
-| T31 | Refined full-aircraft 3-D CFD (second order, trimmed fin) | 2026-12-13 | 2026-12-30 | `██░░░░░░░░` 25 % | in-progress | T23 | - |
+| T31 | Refined full-aircraft 3-D CFD (second order, trimmed fin) | 2026-12-13 | 2026-12-30 | `█████░░░░░` 50 % | in-progress | T23 | - |
 | T32 | S&C model: derivatives, trim, SAS design inputs | 2026-12-13 | 2027-01-09 | `██████░░░░` 60 % | in-progress | T30 | - |
-| T33 | FEA rerun for all structures (wing moved, new loads) | 2026-12-13 | 2027-01-09 | `██░░░░░░░░` 15 % | in-progress | T30 | - |
+| T33 | FEA rerun for all structures (wing moved, new loads) | 2026-12-13 | 2027-01-09 | `████░░░░░░` 45 % | in-progress | T30 | - |
 | T34 | Flutter: unsteady analysis and GVT plan | 2026-12-13 | 2027-01-23 | `█░░░░░░░░░` 10 % | in-progress | T33 | - |
 | T35 | Engine installation: tail-cone envelope, heat shield, hot tailpipe | 2026-12-20 | 2027-01-16 | `░░░░░░░░░░` 0 % | planned | T23 | - |
 | T36 | Per-component drawings, interfaces and BOM | 2027-01-09 | 2027-02-20 | `░░░░░░░░░░` 0 % | planned | T32, T33, T35 | - |
 | T37 | Systems: avionics, SAS, air-data redundancy, failsafe, telemetry | 2027-01-16 | 2027-02-27 | `░░░░░░░░░░` 0 % | planned | T32 | - |
-| T38 | Six-DOF simulation and Monte-Carlo (current design) | 2027-01-16 | 2027-02-13 | `░░░░░░░░░░` 0 % | planned | T32, T31 | - |
+| T38 | Six-DOF simulation and Monte-Carlo (current design) | 2026-12-13 | 2027-02-13 | `███░░░░░░░` 30 % | in-progress | T32, T31 | - |
 | T39 | Verify FreeCAD, XFLR5 and OpenVSP model imports | 2026-12-26 | 2027-01-05 | `░░░░░░░░░░` 0 % | planned | T30 | - |
 
 **Test, build and flight**

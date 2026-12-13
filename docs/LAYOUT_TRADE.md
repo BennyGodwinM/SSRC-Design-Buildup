@@ -25,3 +25,13 @@ Candidates: R Rev D (clipped delta + aft tail); A larger trapezoid wing + small 
 Sensitivity: share of 20,000 random-weight trials won: R 43%, A 0%, B 0%, C 30%, D 26%. With the two qualitative scores perturbed by +/-0.2: R 18%, A 0%, B 0%, C 54%, D 28%.
 
 ![scores](../figures/trade_scores.png)
+
+## 3-D CFD on the finalists (Euler, M1.1, 3 km, same 12.5 mm mesh as Rev D)
+
+| Layout | Total drag N (lbf) | Body N | Fin N | Horizontal surface N |
+|---|---|---|---|---|
+| R Rev D | 619 (139) | 426 | 108 | 84 |
+| C canard-delta | 560 (126) | 410 | 84 | 66 |
+| D trapezoid + engine forward | 555 (125) | 387 | 83 | 85 |
+
+Scores above in the first table used model drag. After correcting T/D with the CFD differences (drag_k = model drag of R + CFD_k - CFD_R; 5 km scaled by dynamic-pressure ratio) the totals are R 0.666, A 0.631 (uncorrected), B 0.585 (uncorrected), C 0.725, D 0.693. C wins 58% of random-weight trials, D 18%, R 24%; with the qualitative scores perturbed by ±0.2, C wins 95%. C wins every one-at-a-time weight swing (x0.5, x2). Caveats: C has only 3% static margin at M0.3 and 52% at M1.1 (large aerodynamic-centre shift), canard downwash on the wing is an assumed value, and A and B were not CFD-checked (they trail by 0.03 or more even uncorrected). Inviscid CFD only. Data: analysis/trade_score.json, analysis/cfd3d_runs.json, excel/SSRC1_layout_trade.xlsx (live weights).

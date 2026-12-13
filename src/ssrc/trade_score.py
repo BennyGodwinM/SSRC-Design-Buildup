@@ -5,12 +5,19 @@ A = os.path.join(ROOT, "analysis")
 L = {r["key"]: r for r in json.load(open(os.path.join(A, "layout_trade.json")))}
 ACD = json.load(open(os.path.join(A, "acd_trade.json")))
 keys = [k for k in "RABCD" if k in L and k in ACD]
+# 3-D CFD correction (inviscid Euler, M1.1, 3 km) for finalists: drag_k = model drag of R + (CFD_k - CFD_R); 5 km scaled by q ratio
+CFD = {r["name"]: r["total_N"] for r in json.load(open(os.path.join(A, "cfd3d_runs.json")))}
+CF = {"R": CFD["revD_L3"], "C": CFD["tradeC"], "D": CFD["tradeD"]}
+CORR = {}
+for k in CF:
+    dl = CF[k]-CF["R"]; p = L[k]["perf"]; q5 = p["D_5000_1.1"]/p["D_3000_1.1"]
+    p["3000_1.1c"] = p["T_3000_1.1"]/(L["R"]["perf"]["D_3000_1.1"]+dl); p["5000_1.1c"] = p["T_5000_1.1"]/(L["R"]["perf"]["D_5000_1.1"]+dl*q5); CORR[k] = dl
 QUAL = {"R": (0.6, 0.8), "A": (0.7, 0.6), "B": (0.5, 0.4), "C": (0.35, 0.3), "D": (0.5, 0.5)}
 def m(k):
     r = L[k]; s = r["stab"]; p = r["perf"]
     return {
-     "T/D M1.1, 3 km": (0.12, p["3000_1.1"], 0.95, 1.12),
-     "T/D M1.1, 5 km": (0.06, p["5000_1.1"], 1.05, 1.25),
+     "T/D M1.1, 3 km": (0.12, p.get("3000_1.1c", p["3000_1.1"]), 0.95, 1.12),
+     "T/D M1.1, 5 km": (0.06, p.get("5000_1.1c", p["5000_1.1"]), 1.05, 1.25),
      "Mass margin (kg)": (0.10, r["margin"], 0.0, 0.9),
      "Approach speed (kt)": (0.10, r["landing"]["Vapp_kt"], 110, 85),
      "Pitch authority left at 3 g": (0.12, 1 - abs(s["auth3g"]), 0.0, 1.0),
@@ -40,7 +47,7 @@ for _ in range(5000):
     S2 = S.copy(); S2[-2:] = np.clip(S2[-2:] + rng.uniform(-0.2, 0.2, S2[-2:].shape), 0, 1); q[keys[int(np.argmax(W0 @ S2))]] += 1
 out = dict(keys=keys, names=names, weights=W0.tolist(), scores=S.tolist(), total=dict(zip(keys, tot.tolist())),
            rows={n: dict(w=rows[n]["w"], lo=rows[n]["lo"], hi=rows[n]["hi"], vals=rows[n]["vals"]) for n in names},
-           dirichlet_win_frac={k: wins[k]/N for k in keys}, oat_winner=oat, qual_noise_win={k: q[k]/5000 for k in keys})
+           dirichlet_win_frac={k: wins[k]/N for k in keys}, oat_winner=oat, qual_noise_win={k: q[k]/5000 for k in keys}, cfd_total_N=CF, cfd_delta_vs_R_N=CORR)
 json.dump(out, open(os.path.join(A, "trade_score.json"), "w"), indent=1)
 best = max(out["total"], key=out["total"].get)
 print("total", {k: round(v, 3) for k, v in out["total"].items()}); print("dirichlet", out["dirichlet_win_frac"]); print("qual noise", out["qual_noise_win"])

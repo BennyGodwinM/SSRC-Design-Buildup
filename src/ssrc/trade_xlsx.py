@@ -6,8 +6,8 @@ from openpyxl.utils import get_column_letter as cl
 from .design import ROOT
 d = json.load(open(os.path.join(ROOT, "analysis/trade_score.json"))); ks = d["keys"]; n = len(d["names"])
 wb = Workbook(); ws = wb.active; ws.title = "Scoring"
-inp = PatternFill("solid", fgColor="FFF2CC"); b = Font(bold=True)
-ws["A1"] = "SSRC-1 layout trade: yellow cells are inputs. Score = clip((value-worst)/(best-worst),0,1); total = SUMPRODUCT(weights, scores)/SUM(weights)"; ws["A1"].font = b
+inp = PatternFill("solid", fgColor="EAF1FD"); b = Font(bold=True, name="IBM Plex Sans", color="0B0C0E")
+ws["A1"] = "SSRC-1 layout trade: blue-tinted cells are inputs. Score = clip((value-worst)/(best-worst),0,1); total = SUMPRODUCT(weights, scores)/SUM(weights)"; ws["A1"].font = b
 hdr = ["Criterion", "Weight", "Worst (score 0)", "Best (score 1)"]+[f"Value {k}" for k in ks]+[f"Score {k}" for k in ks]
 for j, h in enumerate(hdr, 1): ws.cell(3, j, h).font = b
 r0 = 4

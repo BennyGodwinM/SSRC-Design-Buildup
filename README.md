@@ -9,9 +9,9 @@ Design of a 25 kg (55 lb) air-breathing RC aircraft for the Boom Supersonic priz
 ## Status snapshot
 
 <!-- BEGIN GENERATED:status -->
-Status date **2026-12-13** (data updated 2026-12-13T08:15Z). Baseline: SSRC-1 Rev D: single JetCat P1000-class turbojet (1100 N / 247 lbf static), L 2.8 m (9.2 ft), mass 24.22 kg (53.4 lb) vs 24.9 kg cap, design point M1.1, test altitude 4-5 km (13-16 kft).
+Status date **2026-12-13** (data updated 2026-12-13T09:45Z). Baseline: SSRC-1 Rev E (canard-delta, layout C): single JetCat P1000-class turbojet (1100 N / 247 lbf static), L 2.8 m (9.2 ft), mass 24.85 kg (54.8 lb) vs 24.9 kg cap (0.05 kg margin), design point M1.1, test altitude 4-5 km (13-16 kft). Rev D (aft layout) kept as fallback.
 
-- Tasks: **13 of 34 done**, 2 in progress, 1 on hold, 17 planned, 1 cancelled. Mean completion 41 %.
+- Tasks: **15 of 35 done**, 6 in progress, 1 on hold, 12 planned, 1 cancelled. Mean completion 51 %.
 - Next milestone: **2026-12-15 Layout decision by Benny (trade study done; C recommended)**.
 
 **Active now**
@@ -19,8 +19,12 @@ Status date **2026-12-13** (data updated 2026-12-13T08:15Z). Baseline: SSRC-1 Re
 | ID | Task | Status | % | Owner |
 |---|---|---|---|---|
 | T14 | Rev D: body-fitted aft-body CFD, aft-body and fin redesign, engine study | on-hold | 90 | Claude (thread: Cut aft-body drag and study engine thrust) |
-| T23 | Benny layout decision (C canard-delta recommended) | in-progress | 0 | Benny |
+| T31 | Refined full-aircraft 3-D CFD (second order, trimmed fin) | in-progress | 25 | Claude |
+| T32 | S&C model: derivatives, trim, SAS design inputs | in-progress | 60 | Claude |
+| T33 | FEA rerun for all structures (wing moved, new loads) | in-progress | 15 | Claude |
+| T34 | Flutter: unsteady analysis and GVT plan | in-progress | 10 | Claude |
 | T51 | Hourly status updates to Benny | in-progress | 10 | Claude (coordinator) |
+| T15 | Rev E: canard-delta configuration, wake, S&C, SAS, report | in-progress | 70 | Claude (thread: Develop canard-delta Rev E overnight) |
 
 **Decisions** (latest first)
 
@@ -28,6 +32,7 @@ Status date **2026-12-13** (data updated 2026-12-13T08:15Z). Baseline: SSRC-1 Re
 - 2026-12-13: Rev D wing/tail layout rejected; layout to be chosen by trade study using Constraint-Optimization repo. PR #5 not merged until layout settled. (Benny)
 - 2026-12-13: Coordinator and threads may merge or close PRs at their discretion. (Benny)
 - 2026-12-13: Trade study complete. Recommended layout C canard-delta (score 0.725 vs R 0.666). Decision PENDING from Benny. PR #5 stays unmerged until settled. (Claude (pending Benny))
+- 2026-12-13: Layout C (canard-delta) adopted as Rev E, following the trade study; Benny asleep, to confirm on waking. (Coordinator (Benny overnight standing order))
 - 2026-12-12: M1.1 is the design point; test at 4-5 km (13-16 kft). M1.2 stays a stretch. (Benny)
 - 2026-12-12: Do not send Boom the M1.02 / rail-launch query. Assume thrust rig approved. 3-D CFD and Monte-Carlo refresh approved. (Benny)
 - 2026-12-11: Target M1.2, budget a variable with options, Boom rules govern, all build methods available. (Benny)
@@ -92,6 +97,7 @@ Interactive version: [Gantt chart](https://bennygodwinm.github.io/SSRC-Design-Bu
 | 2027-03-13 | Engine tests done: thrust margin confirmed or redesign | planned |
 | 2027-05-15 | Airframe ready for flight | planned |
 | 2027-06-30 | Supersonic flight attempt window closes (estimate) | planned |
+| 2026-12-13 | Rev E configuration frozen (canard-delta) | done |
 
 **Requirements and research**
 
@@ -101,7 +107,7 @@ Interactive version: [Gantt chart](https://bennygodwinm.github.io/SSRC-Design-Bu
 | T02 | Boom Prize rules and RC supersonic research | 2026-12-10 | 2026-12-11 | `██████████` 100 % | done | - | #2 |
 | T03 | Boom clarification query (M1.02 indicated, rail launch) | 2026-12-12 | 2026-12-12 | `░░░░░░░░░░` 0 % | cancelled | T02 | - |
 
-**Design revisions (A to D)**
+**Design revisions (A to E)**
 
 | ID | Task | Start | End | Progress | Status | Depends on | PRs |
 |---|---|---|---|---|---|---|---|
@@ -110,6 +116,7 @@ Interactive version: [Gantt chart](https://bennygodwinm.github.io/SSRC-Design-Bu
 | T12 | 3-D CFD and Monte-Carlo refresh | 2026-12-12 | 2026-12-12 | `██████████` 100 % | done | T11 | #3 |
 | T13 | Rev C: thin unswept fin, fin CFD scan, US units | 2026-12-12 | 2026-12-13 | `██████████` 100 % | done | T12 | #4 |
 | T14 | Rev D: body-fitted aft-body CFD, aft-body and fin redesign, engine study | 2026-12-13 | 2026-12-13 | `█████████░` 90 % | on-hold | T13 | #5 |
+| T15 | Rev E: canard-delta configuration, wake, S&C, SAS, report | 2026-12-13 | 2026-12-14 | `███████░░░` 70 % | in-progress | T23 | - |
 
 **Configuration trade study**
 
@@ -118,17 +125,17 @@ Interactive version: [Gantt chart](https://bennygodwinm.github.io/SSRC-Design-Bu
 | T20 | Layout critique and wing/tail alternatives sketch | 2026-12-13 | 2026-12-13 | `██████████` 100 % | done | T14 | #5 |
 | T21 | Trade study setup using BennyGodwinM/Constraint-Optimization | 2026-12-13 | 2026-12-13 | `██████████` 100 % | done | T20 | #7, #9 |
 | T22 | Run trade study, 3-D CFD on finalists, score layouts | 2026-12-13 | 2026-12-13 | `██████████` 100 % | done | T21 | #7, #9 |
-| T23 | Benny layout decision (C canard-delta recommended) | 2026-12-13 | 2026-12-15 | `░░░░░░░░░░` 0 % | in-progress | T22 | - |
+| T23 | Benny layout decision (C canard-delta recommended) | 2026-12-13 | 2026-12-13 | `██████████` 100 % | done | T22 | - |
 
 **Per-component design and analysis**
 
 | ID | Task | Start | End | Progress | Status | Depends on | PRs |
 |---|---|---|---|---|---|---|---|
-| T30 | Rev E: freeze configuration, rebuild parametric models | 2026-12-20 | 2026-12-26 | `░░░░░░░░░░` 0 % | planned | T23 | - |
-| T31 | Refined full-aircraft 3-D CFD (second order, trimmed fin) | 2026-12-20 | 2026-12-30 | `░░░░░░░░░░` 0 % | planned | T23 | - |
-| T32 | S&C model: derivatives, trim, SAS design inputs | 2026-12-26 | 2027-01-09 | `░░░░░░░░░░` 0 % | planned | T30 | - |
-| T33 | FEA rerun for all structures (wing moved, new loads) | 2026-12-26 | 2027-01-09 | `░░░░░░░░░░` 0 % | planned | T30 | - |
-| T34 | Flutter: unsteady analysis and GVT plan | 2027-01-02 | 2027-01-23 | `░░░░░░░░░░` 0 % | planned | T33 | - |
+| T30 | Rev E: freeze configuration, rebuild parametric models | 2026-12-13 | 2026-12-13 | `██████████` 100 % | done | T23 | - |
+| T31 | Refined full-aircraft 3-D CFD (second order, trimmed fin) | 2026-12-13 | 2026-12-30 | `██░░░░░░░░` 25 % | in-progress | T23 | - |
+| T32 | S&C model: derivatives, trim, SAS design inputs | 2026-12-13 | 2027-01-09 | `██████░░░░` 60 % | in-progress | T30 | - |
+| T33 | FEA rerun for all structures (wing moved, new loads) | 2026-12-13 | 2027-01-09 | `██░░░░░░░░` 15 % | in-progress | T30 | - |
+| T34 | Flutter: unsteady analysis and GVT plan | 2026-12-13 | 2027-01-23 | `█░░░░░░░░░` 10 % | in-progress | T33 | - |
 | T35 | Engine installation: tail-cone envelope, heat shield, hot tailpipe | 2026-12-20 | 2027-01-16 | `░░░░░░░░░░` 0 % | planned | T23 | - |
 | T36 | Per-component drawings, interfaces and BOM | 2027-01-09 | 2027-02-20 | `░░░░░░░░░░` 0 % | planned | T32, T33, T35 | - |
 | T37 | Systems: avionics, SAS, air-data redundancy, failsafe, telemetry | 2027-01-16 | 2027-02-27 | `░░░░░░░░░░` 0 % | planned | T32 | - |
@@ -169,6 +176,8 @@ Interactive version: [Gantt chart](https://bennygodwinm.github.io/SSRC-Design-Bu
 | R06 | Configuration churn delays downstream work | medium / medium | Trade study first, single parameter file. |
 | R07 | CAD/CFD tool exports unverified | medium / low | Verify on desktop (T39). |
 | R08 | Layout C low static margin at low Mach | medium / medium | S&C model and SAS design in Rev E (T32); canard downwash CFD check. |
+| R09 | Supersonic pitch dynamics need a fast servo | high / medium | Servo selection with bench frequency response; latency at or below 15 ms; trade a smaller canard. |
+| R10 | Rev E mass margin under 2 oz | high / medium | Weigh samples early; candidate savings in canard hardware, avionics packaging, fuel load. |
 <!-- END GENERATED:schedule -->
 
 ## Pull requests

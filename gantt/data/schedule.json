@@ -2,12 +2,12 @@
  "meta": {
   "title": "SSRC-1 Program Gantt",
   "subtitle": "Supersonic RC plane for the Boom Supersonic prize (25 kg MTOW, M>=1.0 for 5 s, two flights same day)",
-  "updated": "2026-12-13T08:15Z",
+  "updated": "2026-12-13T09:45Z",
   "status_date": "2026-12-13",
   "repo": "https://github.com/BennyGodwinM/SSRC-Design-Buildup",
   "chief_engineer": "Benny",
   "units_note": "US customary with SI in parentheses where quoted in text. Dates after the status date are planning estimates, not commitments.",
-  "baseline": "SSRC-1 Rev D: single JetCat P1000-class turbojet (1100 N / 247 lbf static), L 2.8 m (9.2 ft), mass 24.22 kg (53.4 lb) vs 24.9 kg cap, design point M1.1, test altitude 4-5 km (13-16 kft)."
+  "baseline": "SSRC-1 Rev E (canard-delta, layout C): single JetCat P1000-class turbojet (1100 N / 247 lbf static), L 2.8 m (9.2 ft), mass 24.85 kg (54.8 lb) vs 24.9 kg cap (0.05 kg margin), design point M1.1, test altitude 4-5 km (13-16 kft). Rev D (aft layout) kept as fallback."
  },
  "groups": [
   {
@@ -17,7 +17,7 @@
   },
   {
    "id": "g-rev",
-   "name": "Design revisions (A to D)",
+   "name": "Design revisions (A to E)",
    "color": "#59A14F"
   },
   {
@@ -310,10 +310,10 @@
    "group": "g-trade",
    "name": "Benny layout decision (C canard-delta recommended)",
    "start": "2026-12-13",
-   "end": "2026-12-15",
-   "percent": 0,
-   "status": "in-progress",
-   "owner": "Benny",
+   "end": "2026-12-13",
+   "percent": 100,
+   "status": "done",
+   "owner": "Coordinator (per Benny overnight order)",
    "deps": [
     "T22"
    ],
@@ -321,7 +321,7 @@
    "deliverables": [
     "https://bennygodwinm.github.io/SSRC-Design-Buildup/trade/"
    ],
-   "notes": "Decision pending. Recommendation: layout C. Options: C, D (trapezoid + engine forward), or keep R (Rev D layout, already rejected). Gate for Rev E (T30), engine envelope (T35), engine purchase (T41).",
+   "notes": "Layout C (canard-delta) chosen 2026-12-13 per trade study (0.725 vs D 0.693 vs R 0.666). Benny to review in the morning; reversible until engine purchase (T41).",
    "risks": [
     "R06"
    ]
@@ -330,19 +330,23 @@
    "id": "T30",
    "group": "g-comp",
    "name": "Rev E: freeze configuration, rebuild parametric models",
-   "start": "2026-12-20",
-   "end": "2026-12-26",
-   "percent": 0,
-   "status": "planned",
-   "owner": "Claude",
+   "start": "2026-12-13",
+   "end": "2026-12-13",
+   "percent": 100,
+   "status": "done",
+   "owner": "Claude (thread: Develop canard-delta Rev E overnight)",
    "deps": [
     "T23"
    ],
    "pr": [],
    "deliverables": [
-    "params/ssrc1.json"
+    "params/ssrc1_revE.json",
+    "src/ssrc/reve.py",
+    "cad/revE/",
+    "exports/revE/",
+    "freecad/ssrc1_revE_build.FCMacro"
    ],
-   "notes": "Fold chosen layout and the Rev D aft body into params, rerun build_all, close PR #5 or rebase it onto the chosen layout.",
+   "notes": "Parametric Rev E: canard 0.035 m2, delta 0.25 m2, fin 0.11 m2. STEP, OpenVSP, AVL, XFLR5 and FreeCAD macro generated from the parameter file. FreeCAD/OpenVSP imports still unverified (T39).",
    "risks": [
     "R01"
    ]
@@ -351,17 +355,17 @@
    "id": "T31",
    "group": "g-comp",
    "name": "Refined full-aircraft 3-D CFD (second order, trimmed fin)",
-   "start": "2026-12-20",
+   "start": "2026-12-13",
    "end": "2026-12-30",
-   "percent": 0,
-   "status": "planned",
+   "percent": 25,
+   "status": "in-progress",
    "owner": "Claude",
    "deps": [
     "T23"
    ],
    "pr": [],
    "deliverables": [],
-   "notes": "325k-cell refined mesh ran ~5 h on 4 cores and was killed; plan chunked runs. Verifies the 3-D body drop credited only partly in Rev D.",
+   "notes": "Rev E 3-D Euler run (12.5 mm cells) in progress; refined-mesh run and viscous check still to do.",
    "risks": [
     "R01"
    ]
@@ -370,10 +374,10 @@
    "id": "T32",
    "group": "g-comp",
    "name": "S&C model: derivatives, trim, SAS design inputs",
-   "start": "2026-12-26",
+   "start": "2026-12-13",
    "end": "2027-01-09",
-   "percent": 0,
-   "status": "planned",
+   "percent": 60,
+   "status": "in-progress",
    "owner": "Claude",
    "deps": [
     "T30"
@@ -382,7 +386,7 @@
    "deliverables": [
     "src/ssrc/stability.py"
    ],
-   "notes": "Top-priority model per Benny. Pitch/yaw damping about 0.1 transonic means SAS is mandatory.",
+   "notes": "Done: VLM canard wake (wing lift 0.80x), static margin vs Mach and fuel CG, trim, pitch and yaw SAS first pass, two lateral sign bugs fixed. To do: supersonic wake check, 6-DOF model, servo selection.",
    "risks": [
     "R04"
    ]
@@ -391,10 +395,10 @@
    "id": "T33",
    "group": "g-comp",
    "name": "FEA rerun for all structures (wing moved, new loads)",
-   "start": "2026-12-26",
+   "start": "2026-12-13",
    "end": "2027-01-09",
-   "percent": 0,
-   "status": "planned",
+   "percent": 15,
+   "status": "in-progress",
    "owner": "Claude",
    "deps": [
     "T30"
@@ -403,7 +407,7 @@
    "deliverables": [
     "src/ssrc/export_fea.py"
    ],
-   "notes": "export_fea.run_all was not rerun for the moved wing; only the fin screen was.",
+   "notes": "Fin shell FEA rerun (82 Hz). Wing and canard FEA in the new position still to do.",
    "risks": [
     "R04"
    ]
@@ -412,17 +416,17 @@
    "id": "T34",
    "group": "g-comp",
    "name": "Flutter: unsteady analysis and GVT plan",
-   "start": "2027-01-02",
+   "start": "2026-12-13",
    "end": "2027-01-23",
-   "percent": 0,
-   "status": "planned",
+   "percent": 10,
+   "status": "in-progress",
    "owner": "Claude",
    "deps": [
     "T33"
    ],
    "pr": [],
    "deliverables": [],
-   "notes": "Fin flutter ratio 1.30 to 1.44 is only a NACA TN 4197 screen with 0.8 knock-down.",
+   "notes": "Panel-flutter screens: wing 2.5, canard 4.2, fin 1.30 to 1.44. Unsteady analysis and GVT plan remain.",
    "risks": [
     "R04"
    ]
@@ -764,6 +768,29 @@
    ],
    "notes": "Run python3 gantt/build_readme.py after editing schedule.json; CI fails if README is stale.",
    "risks": []
+  },
+  {
+   "id": "T15",
+   "group": "g-rev",
+   "name": "Rev E: canard-delta configuration, wake, S&C, SAS, report",
+   "start": "2026-12-13",
+   "end": "2026-12-14",
+   "percent": 70,
+   "status": "in-progress",
+   "owner": "Claude (thread: Develop canard-delta Rev E overnight)",
+   "deps": [
+    "T23"
+   ],
+   "pr": [],
+   "deliverables": [
+    "docs/revE/SSRC1_RevE_Report.html",
+    "docs/revE/SSRC1_RevE_Workbook.xlsx"
+   ],
+   "notes": "Mass 24.85 kg after MR7. Open: 3-D CFD result, deck, dynamic dash sim with canard model.",
+   "risks": [
+    "R09",
+    "R10"
+   ]
   }
  ],
  "milestones": [
@@ -839,6 +866,15 @@
    "status": "planned",
    "tasks": [
     "T46"
+   ]
+  },
+  {
+   "id": "M09",
+   "date": "2026-12-13",
+   "name": "Rev E configuration frozen (canard-delta)",
+   "status": "done",
+   "tasks": [
+    "T30"
    ]
   }
  ],
@@ -917,6 +953,16 @@
     "T22",
     "T23"
    ]
+  },
+  {
+   "id": "D09",
+   "date": "2026-12-13",
+   "text": "Layout C (canard-delta) adopted as Rev E, following the trade study; Benny asleep, to confirm on waking.",
+   "by": "Coordinator (Benny overnight standing order)",
+   "tasks": [
+    "T23",
+    "T30"
+   ]
   }
  ],
  "risks": [
@@ -983,6 +1029,22 @@
    "impact": "medium",
    "detail": "Canard-delta has only 3% static margin at M0.3 (52% at M1.1); canard downwash on wing is an assumed value; trade CFD is inviscid.",
    "mitigation": "S&C model and SAS design in Rev E (T32); canard downwash CFD check."
+  },
+  {
+   "id": "R09",
+   "name": "Supersonic pitch dynamics need a fast servo",
+   "likelihood": "high",
+   "impact": "medium",
+   "detail": "Short period near 50 rad/s (8 Hz), damping 0.15; a 60 rad/s servo reaches only 0.28 with 2x gain margin; 24 Hz servo needed for 0.35 to 0.45.",
+   "mitigation": "Servo selection with bench frequency response; latency at or below 15 ms; trade a smaller canard."
+  },
+  {
+   "id": "R10",
+   "name": "Rev E mass margin under 2 oz",
+   "likelihood": "high",
+   "impact": "medium",
+   "detail": "24.85 kg vs 24.9 kg cap after fuel-transfer system, elevons and wing skin cut (MR7).",
+   "mitigation": "Weigh samples early; candidate savings in canard hardware, avionics packaging, fuel load."
   }
  ]
 }

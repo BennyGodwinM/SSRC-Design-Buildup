@@ -9,7 +9,7 @@ BLUE, AMB, TEAL, COR, VIO = "#2F6FEB", "#E0900A", "#139C84", "#D8492F", "#7A63DB
 FT = 3.28084
 plt.rcParams.update({"font.family": "DejaVu Sans", "axes.edgecolor": HAIR, "axes.labelcolor": MUT, "xtick.color": MUT, "ytick.color": MUT, "axes.grid": True, "grid.color": HAIR, "grid.linewidth": 0.6, "axes.spines.top": False, "axes.spines.right": False, "font.size": 9})
 OUT = os.path.join(ROOT, "figures", "revE")
-def foot(fig, t): fig.text(0.01, 0.005, t, fontsize=6.5, color=MUT, family="monospace")
+def foot(fig, t): fig.text(0.01, -0.035, t, fontsize=6.5, color=MUT, family="monospace")
 def save(fig, n): fig.savefig(os.path.join(OUT, n), dpi=170, bbox_inches="tight"); plt.close(fig)
 
 def threeview():

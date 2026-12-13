@@ -4,6 +4,8 @@ from .report_data import collect
 from .design import ROOT
 from .engine import ENGINES
 from .revB_text import section as revB_section
+from .revC_text import section as revC_section
+from .units import to_us_markdown
 
 REFS = [
  ("Boom Supersonic, Prize rules (public page)", "https://boomsupersonic.com/prize"),
@@ -85,6 +87,7 @@ This report documents the initial design of SSRC-1, an uncrewed, air-breathing R
 
 """)
     A(revB_section(fig))
+    A(revC_section(fig))
     A(f"""
 <div class="pb"></div>
 
@@ -312,7 +315,7 @@ table.doc td { border-bottom: 1px solid #ccc }
 
 def render(out_dir=os.path.join(ROOT, "docs", "report")):
     os.makedirs(out_dir, exist_ok=True)
-    text = build()
+    text = to_us_markdown(build())
     open(os.path.join(out_dir, "SSRC1_Technical_Report.md"), "w").write(text)
     html = markdown.markdown(text, extensions=["tables", "fenced_code", "md_in_html"])
     full = f"<!doctype html><html><head><meta charset='utf-8'><title>SSRC-1 Technical Report</title><style>{CSS}</style></head><body>{html}</body></html>"

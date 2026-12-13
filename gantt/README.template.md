@@ -1,0 +1,96 @@
+# SSRC-1: supersonic RC plane design buildup
+
+Design of a 25 kg (55 lb) air-breathing RC aircraft for the Boom Supersonic prize, taken from conceptual design to per-component design, test and flight. Chief engineer: Benny. Units: US customary with SI in parentheses in text; model code is SI.
+
+**Live pages:** [Program Gantt](https://bennygodwinm.github.io/SSRC-Design-Buildup/) · [Layout trade study](https://bennygodwinm.github.io/SSRC-Design-Buildup/trade/) · [Concept wiki](https://bennygodwinm.github.io/SSRC-Design-Buildup/trade/wiki/)
+
+> This README has two kinds of content. The **Status snapshot** and **Schedule** sections are generated from [`gantt/data/schedule.json`](gantt/data/schedule.json) by `python3 gantt/build_readme.py`; do not edit them by hand. Everything else lives in [`gantt/README.template.md`](gantt/README.template.md). See [Keeping this up to date](#keeping-this-up-to-date).
+
+## Status snapshot
+
+<!-- BEGIN GENERATED:status -->
+<!-- END GENERATED:status -->
+
+## Requirements (Boom Supersonic prize)
+
+- Maximum takeoff mass 25 kg (55 lb); modelled cap 24.9 kg (54.9 lb).
+- Air-breathing propulsion; true Mach 1.0 or higher held for 5 s, level or climbing.
+- Two qualifying flights the same day, on reciprocal headings.
+- US persons only. Regulatory path (14 CFR 91.817/818, 55 lb line, range access) is the least resolved risk.
+- Open points not confirmed with Boom: indicated M1.02 measurement protocol and rail/cradle launch legality (decision 2026-12-12: do not query Boom).
+
+Sources: [`docs/research/`](https://github.com/BennyGodwinM/SSRC-Design-Buildup/pull/2) (PR #2), compliance matrix in `docs/phase1/` (PR #1).
+
+## Current design: SSRC-1 Rev D baseline
+
+| Item | Value |
+|---|---|
+| Propulsion | Single JetCat P1000-class turbojet, 1100 N (247 lbf) static |
+| Length | 2.8 m (9.2 ft) |
+| Mass | 24.22 kg (53.4 lb) vs 24.9 kg cap, margin 0.68 kg (1.5 lb) |
+| Design point | M1.1 (decision 2026-12-12); M1.2 is a stretch needing about 5 km |
+| Test altitude | 4 to 5 km (13 to 16 kft) |
+| T/D at M1.1 | 1.04 at 3 km, 1.14 at 5 km (Rev D, 3 km to 6 km: 1.04 / 1.09 / 1.14 / 1.19) |
+| Drag at M1.1, 3 km | 914 N (205 lbf): friction 418 N, body 255 N, wing/tail/fin 219 N |
+| Fin | 0.090 m2 (0.97 ft2), 91 Hz first bending, flutter ratio 1.30 to 1.44 (screen only) |
+
+How we got here: Rev A found T/D marginal at M1.2 and 0.65 kg over the cap. Rev B closed mass and corrected an area-rule solver error (boat-tail drag 4x low) found by CFD. Rev C adopted a thin 4.5 % t/c fin (sweep did not pay). Rev D found that 90 % of aft drag came from closing a shell 14 mm outboard of the engine casing; an 8 mm shell and the engine moved forward cut body drag from 417 N to 235 N.
+
+**Known weak points.** Thrust and EGT are cycle-model only (model static EGT 842 C vs 750 C datasheet limit), so the thrust rig matters. Flutter is a screening estimate. Drag uncertainty is +/-15 to 25 %. FreeCAD, XFLR5 and OpenVSP exports are unverified, and DUST has not been run.
+
+## Layout trade study (decision pending)
+
+Benny rejected the Rev D wing/tail layout and asked for the configuration to be chosen by trade study using [BennyGodwinM/Constraint-Optimization](https://github.com/bennygodwinm/constraint-optimization). Five candidates, 12 weighted criteria, 3-D Euler CFD on the finalists at M1.1, 3 km.
+
+| Layout | Score (CFD-corrected) | 3-D drag, N (lbf) |
+|---|---|---|
+| **C** canard-delta | **0.725** | 560 (126) |
+| D trapezoid + engine 0.5 m forward | 0.693 | 555 (125) |
+| R Rev D clipped delta + aft tail | 0.666 | 619 (139) |
+| A trapezoid + small tail | 0.631 | not run |
+| B tailless delta | 0.585 | not run |
+
+**Recommendation: C.** It wins 58 % of random-weight trials (95 % with the qualitative scores perturbed by +/-0.2) and every one-at-a-time weight swing. Caveats: only 3 % static margin at M0.3 (52 % at M1.1), canard downwash on the wing is assumed, A and B were not CFD-checked, and the CFD is inviscid. **Benny's decision is pending**; it gates Rev E, the engine envelope and the engine purchase. Full report: [/trade/](https://bennygodwinm.github.io/SSRC-Design-Buildup/trade/), data in [`trade/data/`](trade/data/).
+
+## Schedule
+
+<!-- BEGIN GENERATED:schedule -->
+<!-- END GENERATED:schedule -->
+
+## Pull requests
+
+| PR | Content | State |
+|---|---|---|
+| [#1](https://github.com/BennyGodwinM/SSRC-Design-Buildup/pull/1) | Phase 1: requirements, concept, models, report | Open draft (unmerged base of the stack) |
+| [#2](https://github.com/BennyGodwinM/SSRC-Design-Buildup/pull/2) | Boom Prize requirements and references research | Open draft |
+| [#3](https://github.com/BennyGodwinM/SSRC-Design-Buildup/pull/3) | Rev B: mass, fin and CFD closure | Open draft |
+| [#4](https://github.com/BennyGodwinM/SSRC-Design-Buildup/pull/4) | Rev C: thin fin, US units | Merged into the Rev B branch 2026-12-13 |
+| [#5](https://github.com/BennyGodwinM/SSRC-Design-Buildup/pull/5) | Rev D: aft body and engine study | Open draft, on hold until layout settled |
+| [#6](https://github.com/BennyGodwinM/SSRC-Design-Buildup/pull/6), [#8](https://github.com/BennyGodwinM/SSRC-Design-Buildup/pull/8) | Gantt chart and brand restyle | Merged to `main` |
+| [#7](https://github.com/BennyGodwinM/SSRC-Design-Buildup/pull/7), [#9](https://github.com/BennyGodwinM/SSRC-Design-Buildup/pull/9) | Layout trade study report and CFD re-score | Merged to `main` |
+
+`main` currently holds only the Pages sites (`gantt/`, `trade/`). The design package (parametric models, report, CFD/FEA setups) lives on the stacked PR branches until PRs #1 to #5 are merged.
+
+## Deliverables
+
+- Technical report (NTRS style), slide deck, Excel workbook and interactive HTML review per revision: project files `ssrc1/`, `ssrc1b/`, `ssrc1c/`, `ssrc1d/` (Rev A to Rev D).
+- Models and code (on the PR branches): `params/ssrc1.json` is the single source of truth; `src/ssrc/*` holds engine cycle, area rule, aero, mass, stability, performance, simulation, Monte-Carlo, CAD/CFD/FEA exporters. Map in `docs/MODEL_MAP.md`; handoff in `docs/HANDOFF.md`; roadmap in `docs/ROADMAP.md`.
+- Thrust rig test plan: `docs/thrust_rig_test_plan.md`.
+- Layout trade study: [`trade/`](trade/).
+
+## Repository map (on `main`)
+
+| Path | Purpose |
+|---|---|
+| `gantt/` | Gantt page (`index.html`), data (`data/schedule.json`), validator, README generator |
+| `trade/` | Layout trade report and concept wiki (`site/`), generator (`build/`), data (`data/`) |
+| `.github/workflows/pages.yml` | Validates, checks README freshness, deploys Pages |
+
+## Keeping this up to date
+
+1. Edit `gantt/data/schedule.json` (progress, status, dates, decisions, risks, milestones). Set `meta.updated` and `meta.status_date`.
+2. Run `python3 gantt/validate.py && python3 gantt/build_readme.py`.
+3. Commit `schedule.json` and `README.md` together to `main`. The workflow fails if the README does not match the data, then redeploys the Gantt page.
+4. Design numbers, the trade table and the PR table above are hand-written in `gantt/README.template.md`; update them when a revision or decision lands.
+
+Dates after the status date are planning estimates, not commitments.

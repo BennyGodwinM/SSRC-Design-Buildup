@@ -3,23 +3,23 @@ units = "si"
 objective = "takeoff_weight"
 [aero]
 cd0 = 0.06195
-k1 = 0.37732
-cl_max_clean = 1.154
-cl_max_takeoff = 1.154
-cl_max_landing = 1.154
+k1 = 0.31912
+cl_max_clean = 1.162
+cl_max_takeoff = 1.162
+cl_max_landing = 1.162
 [propulsion]
 kind = "turbojet"
 throttle_ratio = 0.9136
 [masses]
 payload = "3.300 kg"
-fixed_fraction = 0.1499
+fixed_fraction = 0.1412
 wing_mass_per_area = 5.096
 engine_specific = 8.729
 fuel_reserve_factor = 1.1
 [[mission]]
 type = "fixed"
 name = "mission fuel fraction (from the SSRC-1 mission roll-up)"
-fraction = 0.8646
+fraction = 0.8633
 [[constraints]]
 name = "M1.1 at 3 km"
 type = "cruise"

@@ -226,8 +226,23 @@
    "tc": 0.04
   },
   "fuel_x_fwd_frac": 0.36,
-  "fuel_x_aft_frac": 0.62,
+  "fuel_x_aft_frac": 0.36,
+  "fuel_policy": "forward",
   "interference_k": 1.0,
   "_doc": "Rev E: canard-delta, chosen by the layout trade (trade/ + analysis/trade_score.json). htail block is a 0.004 m2 placeholder (no tail)."
+ },
+ "cfd_pitch_cal": {
+  "enabled": true,
+  "M_on": [
+   0.9,
+   1.05
+  ],
+  "dx_np_m": -0.3184015939874163,
+  "CLa_scale": 0.7009778796901988,
+  "np_model_m": 2.24133982309503,
+  "np_cfd_m": 1.9229382291076136,
+  "CLa_model": 4.318820222683365,
+  "CLa_cfd": 3.027397442459737,
+  "source": "analysis/revE_cfd_alpha.json:revE_a3 (3-D Euler, M1.1, 3 km, alpha 3 deg); applied at M>=0.9 with smoothstep, held constant above M1.1 (ASSUMED)"
  }
 }

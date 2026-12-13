@@ -25,7 +25,7 @@ class RevESim(Sim):
     def __init__(self, P, k_drag=1.0, **kw):
         R = RevE(P, 1.0); R.set_fuel(1.0, 0.6); d = R.d
         super().__init__(d, k_drag=k_drag, **kw)
-        self.S = CanardStab(P); self.m = R.ms["mass"]*kw.get("mass_scale", 1.0); self.Iyy = R.ms["Iyy"]; self.c = d.wing["mac"]; self.Sref = d.wing["area"]
+        self.S = CanardStab(P); self.m = R.ms["mass"]*kw.get("mass_scale", 1.0); self.Iyy = R.ms["Iyy"]; self.c = d.wing["mac"]; self.Sref = d.wing["area"]; self.alpha_aug = True; self.aug_sm = 0.10; self.kq = 0.10
 
 def run(n=40, h=3000.0, seed=1, target=1.1, k_cfd=0.981):
     P = load_E(); rng = np.random.default_rng(seed); out = []

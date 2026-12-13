@@ -58,10 +58,10 @@ def sas_fig(o):
     foot(fig, "Source: reve_analysis.long_sas / lat_sas. 2nd-order servo 60 rad/s (150 rad/s supersonic), 15 ms latency; first-order stability derivatives (+/-25 %)."); save(fig, "fig_E5_sas.png")
 
 def act_fig(o):
-    r = [x for x in o["sas_long"] if x["M"] == 1.2][0]["closed"]["max_zeta_gm6"]; r2 = [x for x in o["sas_long"] if x["M"] == 1.1 and x["h"] == 3000.0][0]["closed"]["max_zeta_gm6"]
-    fig, ax = plt.subplots(figsize=(6.5, 3.6)); ax.plot([a["wa"]/(2*np.pi) for a in r2], [a["zeta"] for a in r2], "-o", color=BLUE, label="M1.1, 9,840 ft"); ax.plot([a["wa"]/(2*np.pi) for a in r], [a["zeta"] for a in r], "-o", color=AMB, label="M1.2")
+    r = [x for x in o["sas_long"] if x["M"] == 1.2][0]["closed"].get("max_zeta_gm6", []); r2 = [x for x in o["sas_long"] if x["M"] == 1.1 and x["h"] == 3000.0][0]["closed"].get("max_zeta_gm6", [])
+    fig, ax = plt.subplots(figsize=(6.5, 3.6)); (ax.plot([a["wa"]/(2*np.pi) for a in r2], [a["zeta"] for a in r2], "-o", color=BLUE, label="M1.1, 9,840 ft") if r2 else None); (ax.plot([a["wa"]/(2*np.pi) for a in r], [a["zeta"] for a in r], "-o", color=AMB, label="M1.2") if r else None); ax.text(0.5,0.5,"no supersonic point has a stiff stable short period after CFD calibration (see SAS table)",transform=ax.transAxes,ha="center",fontsize=7) if not (r or r2) else None
     ax.set_xlabel("servo bandwidth [Hz]"); ax.set_ylabel("best short-period damping with 2x gain margin"); ax.legend(frameon=False); ax.set_title("FIG E.6  Supersonic pitch damping is servo-limited", loc="left", fontsize=9, color=INK)
-    foot(fig, "Source: reve_analysis.max_damping; 15 ms latency. Open-loop damping is 0.15 to 0.16."); save(fig, "fig_E6_servo.png")
+    foot(fig, "Source: reve_analysis.max_damping; 15 ms latency. M1.1 is statically unstable open loop after the CFD calibration, so only M1.2 is shown; see the SAS table."); save(fig, "fig_E6_servo.png")
 
 def run():
     o = json.load(open(os.path.join(ROOT, "analysis", "revE_results.json"))); os.makedirs(OUT, exist_ok=True)

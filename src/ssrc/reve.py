@@ -10,15 +10,15 @@ from . import vlm
 PARAMS_E = os.path.join(ROOT, "params", "ssrc1_revE.json")
 # --- Rev E design choices (see docs/revE/REVE.md). Fuel tanks: forward (x_fwd) and aft (x_aft) with transfer pump.
 REVE = dict(canard=dict(area=0.035, ar=1.8, taper=0.4, x_le=0.62, tc=0.04), wing=dict(area=0.25, aspect_ratio=1.6, taper=0.10),
-            sm_target_low=0.03, sm_target_landing=0.0, wing_te_clear_m=0.04, fin_area=0.11, fuel_x_fwd_frac=0.36, fuel_x_aft_frac=0.62, interference_k=1.0)
+            sm_target_low=0.03, fuel_policy="forward", sm_target_landing=0.0, wing_te_clear_m=0.04, fin_area=0.11, fuel_x_fwd_frac=0.36, fuel_x_aft_frac=0.62, interference_k=1.0)
 
 def spec_C():
-    s = copy.deepcopy([x for x in SPEC if x["key"] == "C"][0]); s["wing"].update(REVE["wing"]); s["canard"] = dict(REVE["canard"]); s["sm"] = REVE["sm_target_low"]; s["elevon_kg"] = 0.15; s["fuel_transfer_kg"] = 0.25
+    s = copy.deepcopy([x for x in SPEC if x["key"] == "C"][0]); s["wing"].update(REVE["wing"]); s["canard"] = dict(REVE["canard"]); s["sm"] = REVE["sm_target_low"]; s["elevon_kg"] = 0.15; s["fuel_transfer_kg"] = 0.25 if REVE["fuel_policy"] == "transfer" else 0.0
     return s
 
 def build(base=None, write=True):
     base = base or load(); s = spec_C(); L = Layout(base, s); P = L.P
-    P["name"] = "SSRC-1 Rev E (canard-delta)"; P["layout"] = dict(kind="canard", canard=s["canard"], fuel_x_fwd_frac=REVE["fuel_x_fwd_frac"], fuel_x_aft_frac=REVE["fuel_x_aft_frac"], interference_k=REVE["interference_k"],
+    P["name"] = "SSRC-1 Rev E (canard-delta)"; P["layout"] = dict(kind="canard", canard=s["canard"], fuel_x_fwd_frac=REVE["fuel_x_fwd_frac"], fuel_x_aft_frac=(REVE["fuel_x_aft_frac"] if REVE["fuel_policy"] == "transfer" else REVE["fuel_x_fwd_frac"]), fuel_policy=REVE["fuel_policy"], interference_k=REVE["interference_k"],
                                                               _doc="Rev E: canard-delta, chosen by the layout trade (trade/ + analysis/trade_score.json). htail block is a 0.004 m2 placeholder (no tail).")
     # fin: 0.09 -> 0.11 m2 (landing Dutch roll: Cn_beta 0.09 at 15 % fuel is unstable, 0.33 is not); fin CFD table scales with area (drag ~ area x (t/c)^2)
     k = REVE["fin_area"]/P["vtail"]["area"]; P["vtail"]["area"] = REVE["fin_area"]
@@ -85,9 +85,25 @@ class RevE(Layout):
         Cm_a = CLa_wb*(xcg-x_ac)/c+Cm_B+cla_c*arm
         CLa = CLa_wb+cla_c
         D.update(CLa=CLa, Cm_a=Cm_a, Cm_d=cla_c*arm, CLd=cla_c, CLa_c=cla_c, SM=-Cm_a/CLa, x_ac=x_ac, CLa_wb=CLa_wb, f_w=F["f_w"], dx_w=F["dx_w"])
+        # CFD calibration of the supersonic pitch model (params["cfd_pitch_cal"], from reve_cfd_alpha at M1.1): shift the neutral point and scale CLa, faded in over M 0.9 to 1.05
+        cal = self.P.get("cfd_pitch_cal")
+        if cal and cal.get("enabled", True):
+            t = float(np.clip((M-cal["M_on"][0])/(cal["M_on"][1]-cal["M_on"][0]), 0, 1)); g = t*t*(3-2*t)
+            np_m = xcg+D["SM"]*c; np_n = np_m+g*cal["dx_np_m"]; cla_n = D["CLa"]*(1+g*(cal["CLa_scale"]-1))
+            D.update(CLa=cla_n, SM=(np_n-xcg)/c, Cm_a=-((np_n-xcg)/c)*cla_n, cal_g=g)
         D["Cm_q"] = -2*cla_c*arm**2-0.6*(st.VB/(S*c))*0.5-1.0*CLa_wb*(((xcg-x_ac)/c)**2+1/12.0)
         return D
 
+def calibrate(tag="revE_a3"):
+    """Store the M1.1 CFD pitch calibration (neutral-point shift and CLa scale vs the uncalibrated model) in the parameter file."""
+    P = load_E(); P.pop("cfd_pitch_cal", None); row = [x for x in json.load(open(os.path.join(ROOT, "analysis", "revE_cfd_alpha.json"))) if x["tag"] == tag][0]
+    R = RevE(P, 1.0); R.set_fuel(1.0, 0.6); D = R.pitch(1.1, 3000.0); c = R.d.wing["mac"]; xcg = R.ms["x_cg"]
+    np_model = xcg+D["SM"]*c
+    P["cfd_pitch_cal"] = dict(enabled=True, M_on=[0.9, 1.05], dx_np_m=float(row["x_np"]-np_model), CLa_scale=float(row["CLa"]/D["CLa"]), np_model_m=float(np_model), np_cfd_m=float(row["x_np"]),
+                              CLa_model=float(D["CLa"]), CLa_cfd=float(row["CLa"]), source=f"analysis/revE_cfd_alpha.json:{tag} (3-D Euler, M1.1, 3 km, alpha 3 deg); applied at M>=0.9 with smoothstep, held constant above M1.1 (ASSUMED)")
+    json.dump(P, open(PARAMS_E, "w"), indent=1); return P["cfd_pitch_cal"]
+
 if __name__ == "__main__":
     import sys
+    if len(sys.argv) > 1 and sys.argv[1] == "calibrate": print(calibrate())
     if len(sys.argv) > 1 and sys.argv[1] == "build": P = build(); print("wrote", PARAMS_E, "wing x_le %.3f" % (P["wing"]["x_le_root_frac"]*P["fuselage"]["length"]))

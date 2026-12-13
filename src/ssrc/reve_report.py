@@ -87,6 +87,9 @@ def build():
     A('<h3>Pitch (canard) loop</h3>'+tbl(["Point", "State", "SM", "ωsp rad/s", "ζ open", "Kq / Kα [deg per deg/s, deg/deg]", "ζ SAS", "Ms", "Stable gain range"], rows, nums=(2, 3, 5, 6, 7)))
     A('<p class="cap">Loop: second-order servo (ω 60 rad/s, ζ 0.7; 150 rad/s for the supersonic points), 15 ms latency (Padé), rate and angle-of-attack feedback to the canard. Gain range = multiplier on the nominal loop gain over which all closed-loop poles stay stable (actuator and delay included). Ms = peak sensitivity.</p>')
     A(fig("FIG E.6", "Best achievable supersonic damping versus servo bandwidth.", "fig_E6_servo.png"))
+    gs = J("revE_sas_sim.json")
+    A(fig("FIG E.7", "Pitch response to a 2° angle-of-attack gust step with servo dynamics (solid: 400 °/s rate limit, dashed: 150 °/s).", "fig_E7_gust.png"))
+    A('<p>With the servo, delay and rate limit in the loop, a 2° gust needs at most '+f'{max(g["peak_defl_deg"] for g in gs):.1f}° of canard and {max(g["peak_rate_dps"] for g in gs):.0f} °/s, so a 150 °/s rate limit does not bind for gusts of this size; all three cases settle. Larger gusts, nonlinear canard stall and the supersonic wake are not covered.</p>')
     rows = [[f'M{r["M"]}, {r["h"]*FT:,.0f} ft', r["case"], f'{r["open"]["Cn_b"]:.2f}', f'{r["open"]["dr_zeta"]:.2f}', (f'{r["closed"]["Kr"]:.3f}' if r["closed"] else "-"), (f'{r["closed"]["zeta_min"]:.2f}' if r["closed"] else "-"), (f'{r["closed"]["Ms"]:.1f}' if r["closed"] else "-")] for r in o["sas_lat"]]
     A('<h3>Yaw damper (washed-out yaw rate to rudder)</h3>'+tbl(["Point", "State", "Cn_β", "ζ DR open", "Kr deg per deg/s", "ζ min SAS", "Ms"], rows, nums=(2, 3, 4, 5, 6)))
     A('<p>Requirements this sets on hardware: pitch servo at least 100 rad/s (16 Hz) and preferably 150 rad/s (24 Hz) with latency at or below 15 ms; rate gyro bandwidth well above 50 Hz; gains scheduled on dynamic pressure and a transfer-aft logic tied to Mach. '

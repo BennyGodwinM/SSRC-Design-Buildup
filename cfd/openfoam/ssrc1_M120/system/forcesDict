@@ -1,0 +1,3 @@
+FoamFile{version 2.0;format ascii;class dictionary;object forcesDict;}
+type forces;libs ("libforces.so");patches (aircraft);rho rho;rhoInf 0.9091;CofR (2.06 0 0);
+writeControl timeStep;writeInterval 1;

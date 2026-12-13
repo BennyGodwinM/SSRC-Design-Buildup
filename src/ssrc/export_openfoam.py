@@ -11,7 +11,8 @@ def w(path, cls, obj, body):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     open(path, "w").write("/*--------------------------------*- C++ -*----------------------------------*/\n" + HDR % (cls, obj) + "\n" + body + "\n")
 
-def make(M=1.2, h=3000.0, name=None, level=(2, 3), end_time=0.030, d=None, stl=None):
+def make(M=1.2, h=3000.0, name=None, level=(2, 3), end_time=0.030, d=None, stl=None, bbox=None, loc=None, ref_stls=None, ref_levels=None, dx0=0.1, nproc=4):
+    """bbox=(xmin,xmax,ymax,zmax) overrides the domain; ref_stls={name: path} adds distance-refinement geometry with ref_levels={name: ((dist, level), ...)}; dx0 base cell size."""
     d = d or Design()
     name = name or f"ssrc1_M{int(round(M*100)):03d}"
     case = os.path.join(ROOT, "cfd", "openfoam", name)
@@ -20,8 +21,13 @@ def make(M=1.2, h=3000.0, name=None, level=(2, 3), end_time=0.030, d=None, stl=N
     os.makedirs(os.path.join(case, "constant", "triSurface"), exist_ok=True)
     shutil.copy(stl or os.path.join(ROOT, "cad", "ssrc1_cfd_equivalent.stl"), os.path.join(case, "constant", "triSurface", "aircraft.stl"))
     L = d.L
-    xmin, xmax, ymax, zmax = -1.2, L+3.6, 2.2, 2.2
-    nx, ny, nz = int((xmax-xmin)/0.1), int(2*ymax/0.1), int(2*zmax/0.1)
+    xmin, xmax, ymax, zmax = bbox if bbox else (-1.2, L+3.6, 2.2, 2.2)
+    nx, ny, nz = int(round((xmax-xmin)/dx0)), int(round(2*ymax/dx0)), int(round(2*zmax/dx0))
+    ref_stls = ref_stls or {}; ref_levels = ref_levels or {}
+    for k, pth in ref_stls.items(): shutil.copy(pth, os.path.join(case, 'constant', 'triSurface', k+'.stl'))
+    geo_extra = ''.join(f' {k}.stl {{ type triSurfaceMesh; name {k}; }}' for k in ref_stls)
+    reg_extra = ''.join(f' {k} {{ mode distance; levels ({" ".join(f"({dd} {ll})" for dd, ll in ref_levels[k])}); }}' for k in ref_stls)
+    loc = loc or (xmin+0.337, 0.317, 0.273)
     w(f"{case}/system/blockMeshDict", "dictionary", "blockMeshDict", f"""convertToMeters 1;
 vertices ( ({xmin} {-ymax} {-zmax}) ({xmax} {-ymax} {-zmax}) ({xmax} {ymax} {-zmax}) ({xmin} {ymax} {-zmax})
            ({xmin} {-ymax} {zmax}) ({xmax} {-ymax} {zmax}) ({xmax} {ymax} {zmax}) ({xmin} {ymax} {zmax}) );
@@ -35,14 +41,14 @@ boundary (
 mergePatchPairs ();""")
     l0, l1 = level
     w(f"{case}/system/snappyHexMeshDict", "dictionary", "snappyHexMeshDict", f"""castellatedMesh true; snap true; addLayers false;
-geometry {{ aircraft.stl {{ type triSurfaceMesh; name aircraft; }} }}
+geometry {{ aircraft.stl {{ type triSurfaceMesh; name aircraft; }}{geo_extra} }}
 castellatedMeshControls {{
  maxLocalCells 1500000; maxGlobalCells 2500000; minRefinementCells 0; maxLoadUnbalance 0.2; nCellsBetweenLevels 3;
  features ();
  refinementSurfaces {{ aircraft {{ level ({l0} {l1}); }} }}
  resolveFeatureAngle 25;
- refinementRegions {{ aircraft {{ mode distance; levels ((0.04 {l1}) (0.15 {l0}) (0.5 1)); }} }}
- locationInMesh ({xmin+0.337} 0.317 0.273); allowFreeStandingZoneFaces true;
+ refinementRegions {{ aircraft {{ mode distance; levels ((0.04 {l1}) (0.15 {l0}) (0.5 1)); }}{reg_extra} }}
+ locationInMesh ({loc[0]} {loc[1]} {loc[2]}); allowFreeStandingZoneFaces true;
 }}
 snapControls {{ nSmoothPatch 3; tolerance 2.0; nSolveIter 40; nRelaxIter 6; nFeatureSnapIter 10; implicitFeatureSnap false; explicitFeatureSnap false; multiRegionFeatureSnap false; }}
 addLayersControls {{ layers {{}} relativeSizes true; expansionRatio 1.2; finalLayerThickness 0.3; minThickness 0.1; nGrow 0; featureAngle 60; nRelaxIter 3; nSmoothSurfaceNormals 1; nSmoothNormals 3; nSmoothThickness 10; maxFaceThicknessRatio 0.5; maxThicknessToMedialRatio 0.3; minMedianAxisAngle 90; nBufferCellsNoExtrude 0; nLayerIter 50; }}
@@ -66,7 +72,7 @@ snGradSchemes { default corrected; }"""
     w(f"{case}/system/fvSchemes", "dictionary", "fvSchemes", sch.replace("vanLeerV", "upwind").replace("vanLeer", "upwind").replace("reconstruct(U) upwind", "reconstruct(U) upwind"))
     w(f"{case}/system/fvSolution", "dictionary", "fvSolution", """solvers { "(rho|rhoU|rhoE)" { solver diagonal; } U { solver smoothSolver; smoother GaussSeidel; nSweeps 2; tolerance 1e-09; relTol 0; } "(e|h)" { $U; tolerance 1e-10; relTol 0; } }
 PIMPLE { nOuterCorrectors 1; }""")
-    w(f"{case}/system/decomposeParDict", "dictionary", "decomposeParDict", "numberOfSubdomains 4; method simple; simpleCoeffs { n (4 1 1); delta 0.001; }")
+    w(f"{case}/system/decomposeParDict", "dictionary", "decomposeParDict", f"numberOfSubdomains {nproc}; method simple; simpleCoeffs {{ n ({nproc} 1 1); delta 0.001; }}")
     w(f"{case}/constant/thermophysicalProperties", "dictionary", "thermophysicalProperties", """thermoType { type hePsiThermo; mixture pureMixture; transport const; thermo hConst; equationOfState perfectGas; specie specie; energy sensibleInternalEnergy; }
 mixture { specie { nMoles 1; molWeight 28.96; } thermodynamics { Cp 1005; Hf 0; } transport { mu 0; Pr 1; } }""")
     w(f"{case}/constant/turbulenceProperties", "dictionary", "turbulenceProperties", "simulationType laminar;")

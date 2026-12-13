@@ -9,16 +9,17 @@ PARAMS = os.path.join(ROOT, "params", "ssrc1.json")
 def load(path=PARAMS):
     with open(path) as f: return json.load(f)
 
-def _surface(area, ar, taper, tc, x_le_root, vertical=False, count=1):
+def _surface(area, ar, taper, tc, x_le_root, vertical=False, count=1, sweep_le_deg=None):
     # area is the TOTAL exposed-to-reference area of one wing pair (or one fin)
     span = np.sqrt(ar*area) if not vertical else np.sqrt(ar*area)  # fin: span = height (semi-span form)
     if not vertical:
         cr = 2*area/(span*(1+taper)); ct = taper*cr; semi = span/2
     else:
         cr = 2*area/(span*(1+taper)); ct = taper*cr; semi = span
-    sweep_le = np.arctan((cr-ct)/semi)
+    sweep_le = np.arctan((cr-ct)/semi) if sweep_le_deg is None else np.radians(sweep_le_deg)   # optional free leading-edge sweep (tip shifts aft)
+    sweep_mid = np.arctan(np.tan(sweep_le)-(cr-ct)/(2*semi))   # mid-chord sweep: what sets wave drag of the thickness
     mac = (2/3)*cr*(1+taper+taper**2)/(1+taper)
-    return dict(area=area, ar=ar, taper=taper, tc=tc, span=span, semi=semi, cr=cr, ct=ct, sweep_le=sweep_le, mac=mac, x_le=x_le_root)
+    return dict(area=area, ar=ar, taper=taper, tc=tc, span=span, semi=semi, cr=cr, ct=ct, sweep_le=sweep_le, sweep_mid=sweep_mid, mac=mac, x_le=x_le_root)
 
 class Design:
     def __init__(self, p=None):
@@ -33,7 +34,7 @@ class Design:
         self.r = self._r_knots   # replaced below once engine/duct geometry exists
         self.wing = _surface(P["wing"]["area"], P["wing"]["aspect_ratio"], P["wing"]["taper"], P["wing"]["tc"], P["wing"]["x_le_root_frac"]*self.L)
         self.htail = _surface(P["htail"]["area"], P["htail"]["aspect_ratio"], P["htail"]["taper"], P["htail"]["tc"], P["htail"]["x_le_root_frac"]*self.L)
-        self.vtail = _surface(P["vtail"]["area"], P["vtail"]["aspect_ratio"], P["vtail"]["taper"], P["vtail"]["tc"], P["vtail"]["x_le_root_frac"]*self.L, vertical=True)
+        self.vtail = _surface(P["vtail"]["area"], P["vtail"]["aspect_ratio"], P["vtail"]["taper"], P["vtail"]["tc"], P["vtail"]["x_le_root_frac"]*self.L, vertical=True, sweep_le_deg=P["vtail"].get("sweep_le_deg"))
         self.x_cg = P["cg_frac_L"]*self.L
         # engine envelope
         self.x_eng_face = self.L - P["engine"].get("tail_gap", 0.10) - self.engine.length

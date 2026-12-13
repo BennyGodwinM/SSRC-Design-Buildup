@@ -20,7 +20,14 @@ def _cla_surface(M, ar, sweep_le, taper):
         lo, hi = _cla_surface(0.8, ar, sweep_le, taper), _cla_surface(1.2, ar, sweep_le, taper)
         t = (M-0.85)/0.30; return lo+(hi-lo)*(3*t*t-2*t**3)
     beta = np.sqrt(M*M-1); ab = ar*beta
-    return 4/beta*(1-1/(2*ab)) if ab > 1 else min(np.pi*ar/2*(1+0.5*(1-ab)), 4/beta)
+    sup = 4/beta*(1-1/(2*ab)) if ab > 1 else min(np.pi*ar/2*(1+0.5*(1-ab)), 4/beta)
+    mm = beta/max(np.tan(sweep_le), 1e-6)
+    if mm < 1.0:     # subsonic leading edge: the supersonic-edge formula above over-predicts. Delta-wing result (Jones/Lomax) CLa = pi AR/(2 E(k)), k^2 = 1-m^2, m = beta/tan(LE sweep),
+        from scipy.special import ellipe      # blended into the supersonic-edge value over m = 0.8..1 so CLa is continuous when the edge turns sonic
+        dl = float(np.pi*ar/(2*ellipe(1-mm*mm))); w = float(np.clip((mm-0.8)/0.2, 0, 1))
+        lo_ = _cla_surface(0.8, ar, sweep_le, taper)      # low-speed swept value: linear theory keeps CLa at least this high through M=1 for low-aspect-ratio swept surfaces
+        return max(dl, lo_)*(1-w)+sup*w
+    return sup
 
 def _ac_frac(M, sw):
     """Wing aerodynamic centre as fraction of MAC: 0.25 subsonic, ->0.50-0.55 supersonic (flat-plate/delta trend, Mason; Concorde 5.5 % root chord shift)."""

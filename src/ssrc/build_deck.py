@@ -4,20 +4,27 @@ from pptx.util import Inches, Pt
 from pptx.dml.color import RGBColor
 import base64, os
 F="figures/"
+import json, sys
+sys.path.insert(0, "src")
+from ssrc.units import inline
+RC=json.load(open("analysis/revC_results.json")); runs={r["name"]:r for r in json.load(open("analysis/cfd3d_runs.json"))}; pf=RC["performance"]
+td=lambda h,M: pf[str(h)]["TD"][M]
 SL=[
-("SSRC-1: Supersonic RC aircraft, initial design",None,["Boom Supersonic Prize: 25 kg, air-breathing, true M1.0+ for 5 s level","Single JetCat P1000-class turbojet, ~2.8 m, clipped-delta wing, all-moving tail","Prepared for the chief engineer; all numbers generated from params/ssrc1.json"]),
-("Headline findings (Revision B)",None,["CFD refinement corrected the drag model: M1.2 is NOT reachable at 3 km (T/D 0.95); M1.1 passes by 1.8 % at 3 km; prize threshold M1.02 has 9 % margin at 3 km, 19 % at 5 km","Recommend testing at 4 to 5 km and treating M1.1 as the design point; M1.2 stays a stretch only if wing/tail drag, aft body and engine thrust all beat the model","Mass 24.68 kg vs 24.9 kg cap: cap met with 0.22 kg margin after six reductions (3 % contingency is thin)","Fin redesigned (5.5 % t/c, spar caps): 111 Hz first bending, flutter screen ratio 1.44 at sea level"]),
-("Configuration","three_view.png",["Area-ruled fuselage, inlet capture subtracted from area","Wing 0.17 m2 AR 1.6, 4% biconvex; htail 0.112 m2; single fin 0.124 m2"]),
-("Area rule and its correction","area_distribution.png",["Area-rule Fourier solver validated only on Sears-Haack; its truncated series under-predicts boat-tailed bodies about 4x","Fuselage pressure drag now from axisymmetric Euler CFD: 0.49 kN at M1.2 (revised aft body) vs 1.1 kN old body vs 0.28 kN area rule"]),
+("SSRC-1: Supersonic RC aircraft, initial design (Rev C)",None,["Boom Supersonic Prize: 25 kg, air-breathing, true M1.0+ for 5 s level","Single JetCat P1000-class turbojet, ~2.8 m, clipped-delta wing, all-moving tail","All numbers generated from params/ssrc1.json; US customary first, SI in parentheses"]),
+("Headline findings (Revision C)",None,["Fin CFD study: sweeping the fin does NOT pay. Cn_beta floor forces area up (0.159, 0.196, >0.40 m2 at 26, 30, 38 deg); fin drag 151, 176, 330 N vs 127 N","Mesh refinement (12.5 mm to 6 mm cells) changes fin drag only -6 %%: the drag is physical, not dissipation","Adopted thin fin: 4.5 %% t/c, AR 2.4, 0.109 m2, 82 Hz, 0.749 kg: fin drag 143 N to %.0f N in the 3-D run"%runs["revC_L3"]["fin_N"],"T/D at 5 km: %.2f / %.2f / %.2f at M1.02 / 1.1 / 1.2. M1.02 needs ~5 km, M1.1 ~6.5 km: still no margin"%(td(5000,"1.02"),td(5000,"1.1"),td(5000,"1.2")),"Mass %.2f kg vs 24.9 kg cap (margin %.2f kg)"%(RC["mass"],24.9-RC["mass"])]),
+("Fin planform scan (CFD)",None,["Rev B fin 5.5 %% t/c: 127.5 N (12.5 mm cells), 120.3 N (6 mm cells)","Same planform at 4.5 %% t/c: 88 N (-31 %%)","Swept 26 deg: 151 N; 30 deg: 176 N; 38 deg: 330 N, each sized for Cn_beta >= 0.10 at M0.3","Drag follows area x (t/c)^2; sweep only trims drag per area 10 to 20 %","Rev C fin-on-cylinder: 78 / 83 / 87 N at M1.02 / 1.1 / 1.2"]),
+("Configuration","three_view.png",["Area-ruled fuselage, inlet capture subtracted from area","Wing 0.17 m2 AR 1.6, 4% biconvex; htail 0.112 m2; single fin 0.109 m2 AR 2.4, 4.5 %"]),
+("Area rule and its correction","area_distribution.png",["Area-rule solver under-predicts bodies ending with finite slope (4x) and the fin (5.6 N vs ~85 N in CFD)","Fuselage and fin/wing increments now taken from CFD tables in params"]),
 ("Drag buildup","drag_buildup.png",["Friction, wave, induced, base; transonic hump near M1.0"]),
-("Thrust vs drag","thrust_drag.png",["Installed thrust 909/960/1015 N at M1.0/1.1/1.2 (3 km)","With CFD-based drag: max level Mach 1.11 at 3 km (0.99 with 15% margin); 0.99 at sea level, 1.17 at 4 km, 1.27 at 5 km"]),
-("Mass budget","mass_budget.png",["24.68 kg total vs 24.9 kg cap (was 25.55 kg)","Six reductions applied from params; fuel 4.09 kg for M1.1 mission"]),
-("CFD refinement: aft body","cfd_axi.png",["Cone check vs Taylor-Maccoll: 2 % (second order)","Open sharp-lip body, 3 meshes agree to 2 %","Bulge and 10 deg boat-tail removed: 1.1 kN to 0.5 kN","3-D second-order run for wing/tail drag still open"]),
-("Stability and control","stability.png",["Static margin ~5% subsonic, ~60% supersonic; Cn_beta >= 0.05","All-moving tail trims through transonic"]),
-("Dash simulation","dash_timehistory.png",["3-DOF dash with throttle governor and altitude hold: M1.1 target reached at 3 km (Mmax 1.10, 24 s above M1.02); M1.2 target only at 5 km (Mmax 1.20)","Monte-Carlo error model not yet re-run with the corrected drag (stale)"]),
-("Cross-checks and open questions",None,["AeroSandbox AeroBuildup still disagrees supersonically (CD0 ~2x, CLalpha ~0.5x)","Wing and tail wave drag still from the area rule (unverified by CFD)","Additive (spillage) drag +/-170 N not converged","Engine tail-cone envelope for the revised aft body: vendor drawing needed","Thrust-rig test plan: docs/thrust_rig_test_plan.md"]),
-("Decisions for the chief engineer",None,["Commit Mach: M1.1 design point, prize threshold M1.02 with 15 % margin at 4-5 km (recommended); M1.2 only as stretch","Authorise the thrust-rig test before engine purchase","Written query to Boom (indicated-Mach protocol, cradle launch)","Test range with 12 km track and 4-5 km altitude clearance"]),
+("Thrust vs drag","thrust_drag.png",["Installed thrust 909/960/1015 N at M1.0/1.1/1.2 (3 km)","Max level Mach %.2f at 3 km, %.2f at 5 km, %.2f at 6 km"%(pf["3000"]["maxM"],pf["5000"]["maxM"],pf["6000"]["maxM"]),"Aft body is ~600 N of ~860 N pressure drag: biggest remaining lever"]),
+("Mass budget","mass_budget.png",["%.2f kg total vs 24.9 kg cap"%RC["mass"],"Fin +0.02 kg vs Rev B; fuel 4.09 kg (mission not re-closed: M1.1 unreachable at 3 km)"]),
+("CFD refinement: aft body","cfd_axi.png",["Cone check vs Taylor-Maccoll: 2 % (second order)","Open sharp-lip body, 3 meshes agree to 2 %","Bulge and 10 deg boat-tail removed: 1.1 kN to 0.5 kN"]),
+("Stability and control","stability.png",["Cn_beta min %.2f /rad at M0.3 (was 0.164; criterion 0.07)"%RC["cn_beta"]["0.3"],"All-moving tail trims through transonic; SAS mandatory"]),
+("Dash simulation","dash_timehistory.png",["3-DOF dash with throttle governor and altitude hold","Monte-Carlo (N=30, target M1.1): P(prize pass) 40 / 53 / 60 % at 4 / 5 / 6 km"]),
+("Cross-checks and open questions",None,["AeroBuildup still disagrees supersonically (CD0 ~2x, CLalpha ~0.5x)","Body 3-D drag depends strongly on aft tessellation: control run 702 N vs 513 N earlier; aft-body CFD needs a body-fitted study","Additive (spillage) drag +/-170 N not converged","Engine tail-cone envelope: vendor drawing needed","Thrust-rig test plan: docs/thrust_rig_test_plan.md"]),
+("Decisions for the chief engineer",None,["Accept thin Rev C fin (Cn_beta margin 0.164 to 0.10)","Prize threshold now needs ~5 km and has no margin: authorise aft-body redesign and engine-thrust study (reheat, larger engine)","Test range with ~12 km track and 5-6 km altitude clearance"]),
 ]
+SL=[(inline(t),i,[inline(x) for x in bl]) for t,i,bl in SL]
 pr=Presentation(); pr.slide_width=Inches(13.33); pr.slide_height=Inches(7.5)
 for t,img,b in SL:
     s=pr.slides.add_slide(pr.slide_layouts[6])

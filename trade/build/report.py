@@ -24,16 +24,17 @@ def exec_summary():
     kp = '<div class="kpi">' + "".join(f'<div><b>{TOT[k]:.3f}</b><span>{C.SHORT[k]}</span></div>' for k in ("C", "D", "R", "A", "B")) + '</div>'
     return sec("summary", "SECTION 0 · SUMMARY", "What was decided, and why",
      f'''<p class="lede">Benny rejected the Rev D wing and tail layout. This study replaces that choice with a scored comparison of five layouts, so the next configuration follows from numbers and not from preference.</p>
-     <p><span class="pill">REV A</span><span class="pill am">DRAFT</span> Scores are first-order. 3-D CFD on R, C and D was still running when this page was built; its results are not in the scores yet.</p>
+     <p><span class="pill">REV A</span><span class="pill am">DRAFT</span> Scores use first-order models for A and B and 3-D Euler CFD corrections for R, C and D (Section 10).</p>
      {kp}
-     <p>Weighted scores, 0 to 1 (higher is better). Three layouts sit within 0.012 of each other.</p>
+     <p>Weighted scores, 0 to 1 (higher is better). C leads D by 0.032 and R by 0.059. A and B were not CFD-checked and trail by 0.09 or more.</p>
      <ul>
-     <li><b>No layout wins decisively.</b> C canard-delta leads at {TOT["C"]:.3f}, D (engine 0.5 m forward) is at {TOT["D"]:.3f}, and R (Rev D) is at {TOT["R"]:.3f}. A random-weight test gives R 43 %, C 30 %, D 26 % of wins.</li>
-     <li><b>C wins on physics, R on risk.</b> C has the highest thrust-to-drag at M1.1 ({LT["C"]["perf"]["3000_1.1"]:.2f} at 3 km) and the lowest approach speed ({LT["C"]["landing"]["Vapp_kt"]:.0f} kt). Its penalty is a {abs(TS["rows"]["Static-margin miss at M1.1 (pts)"]["vals"]["C"]):.1f}-point static-margin miss and the lowest maturity score (0.30).</li>
+     <li><b>C canard-delta leads</b> at {TOT["C"]:.3f}, then D (engine 0.5 m forward) at {TOT["D"]:.3f} and R (Rev D) at {TOT["R"]:.3f}. C wins {TS["dirichlet_win_frac"]["C"]*100:.0f} % of random-weight trials (R {TS["dirichlet_win_frac"]["R"]*100:.0f} %, D {TS["dirichlet_win_frac"]["D"]*100:.0f} %), {TS["qual_noise_win"]["C"]*100:.0f} % when the two judgement scores move by ±0.2, and every one-at-a-time weight swing.</li>
+     <li><b>CFD supports C.</b> Euler drag at M1.1, 3 km: R {lbf(618.5):.0f} lbf (619 N), C {lbf(560.3):.0f} lbf (560 N), D {lbf(555.4):.0f} lbf (555 N). Corrected thrust-to-drag is {TS["rows"]["T/D M1.1, 3 km"]["vals"]["C"]:.2f} for C and {TS["rows"]["T/D M1.1, 3 km"]["vals"]["D"]:.2f} for D, against {TS["rows"]["T/D M1.1, 3 km"]["vals"]["R"]:.2f} for R.</li>
+     <li><b>C’s risks are real.</b> Static margin is 3 % at M0.3 and 52 % at M1.1 ({abs(TS["rows"]["Static-margin miss at M1.1 (pts)"]["vals"]["C"]):.1f} points over target). Canard downwash on the wing is an assumed value. C has the lowest maturity score (0.30). The CFD is inviscid.</li>
      <li><b>B tailless delta is out.</b> It has the lowest score ({TOT["B"]:.3f}) because the elevons run out of pitch authority and need {inlbf(LT["B"]["stab"]["H3g_Nm"]):.0f} lbf·in ({LT["B"]["stab"]["H3g_Nm"]:.1f} N·m) at 3 g, 6 to 24 times the other layouts.</li>
      <li><b>Every layout is Dutch-roll unstable at M1.1</b> (ζ from −0.028 to −0.053). A stability augmentation system (SAS) is mandatory whichever layout is chosen.</li>
      </ul>
-     {callout("DECISION NEEDED", "Pick the tie-breaker. If maturity and schedule dominate, keep R. If transonic performance dominates, take C or D. The 3-D CFD results should settle C against D before the layout is frozen.")}
+     {callout("DECISION NEEDED", "The study recommends C, pending Benny’s choice. If schedule and known risk outweigh a 0.059 score lead and about 60 N less drag, keep R. D is the conventional-tail fallback.")}
      <p class="mu">Reading guide: Sections 1–4 set up the problem and method. Section 5 derives the equations. Sections 6–8 give results and robustness. Every concept links to the <a href="wiki/index.html">wiki</a>.</p>''')
 
 def why():
@@ -61,7 +62,7 @@ def method():
              ("3", "Evaluate", "Drag with trim drag, thrust at altitude, stability derivatives at M0.3, 0.95, 1.1 and 1.2, flutter, hinge moment, landing."),
              ("4", "Constraint diagram", "Feed CD0, K1, CLmax, masses and thrust lapse to the ACD tool for each layout."),
              ("5", "Score", "Normalise each criterion to 0–1, weight, sum. Test the ranking against random weights."),
-             ("6", "Check with CFD", "3-D CFD on R, C and D replaces the first-order drag where it disagrees.")]
+             ("6", "Check with CFD", "3-D Euler CFD on R, C and D corrects the model thrust-to-drag. A and B stay uncorrected.")]
     t = "<table><tr><th>#</th><th style='text-align:left'>Step</th><th style='text-align:left'>What happens</th></tr>" + "".join(f"<tr><td>{a}</td><td style='text-align:left'>{b}</td><td style='text-align:left'>{c}</td></tr>" for a, b, c in steps) + "</table>"
     return sec("method", "SECTION 3 · METHOD", "Method and fairness rules",
      f'''<p>Each layout gets the same treatment. The trade is only as good as that equality, so the rules are explicit.</p>{tbl(3, t, "Study pipeline.", "Source: LAYOUT_TRADE.md and layout_trade.py in the SSRC-Design-Buildup repository.")}
@@ -176,11 +177,12 @@ def results():
     b.append(fig(7, C.stacked_h(K, NM, W, SC, TOT), "Weighted score built up criterion by criterion. Each bar segment is w × s; colours group the twelve criteria into four families.",
        "Source: trade_score.json. Axis truncated at 0.8."))
     b.append("<h3>7.1 Performance</h3>")
-    ser = {k: [LT[k]["perf"][c] for c in ("3000_1.02", "3000_1.1", "5000_1.02", "5000_1.1")] for k in K}
-    b.append(fig(7, C.grouped_bars(["M1.02|3 km", "M1.1|3 km", "M1.02|5 km", "M1.1|5 km"], ser, "thrust ÷ drag", "T/D", ymin=0.8, ymax=1.35) + C.legend(K),
-       "Thrust-to-drag including trim drag. Above 1.0 the aircraft accelerates.", "Source: layout_trade.json. Drag from the body-CFD table plus friction plus wing/tail increment scaled with Σ S(t/c)². Rev D fuselage numbers; 3-D CFD pending."))
-    b.append("<p>The spread is small: D is 5 % above R at M1.1, 3 km. That is a smaller difference than the model’s uncertainty. At 3 km, M1.1, no layout has more than 10 % excess thrust. Altitude moves T/D far more than layout does (5 km adds 0.09–0.10).</p>")
-    b.append("<p>Why D leads: it uses a separate aft-body CFD table, re-run for an engine 0.5 m (1.6 ft) further forward. The gain comes from that aft-body table, not from the wing.</p>")
+    ser = {k: [LT[k]["perf"]["3000_1.1"], TS["rows"]["T/D M1.1, 3 km"]["vals"][k], LT[k]["perf"]["5000_1.1"], TS["rows"]["T/D M1.1, 5 km"]["vals"][k]] for k in K}
+    b.append(fig(7, C.grouped_bars(["M1.1, 3 km|model", "M1.1, 3 km|CFD-corrected", "M1.1, 5 km|model", "M1.1, 5 km|CFD-corrected"], ser, "thrust ÷ drag", "T/D", ymin=0.8, ymax=1.35) + C.legend(K),
+       "Thrust-to-drag including trim drag, from the model and after the 3-D CFD correction. Above 1.0 the aircraft accelerates. A and B are not CFD-corrected.", "Source: layout_trade.json (model), trade_score.json (corrected). Correction: drag<sub>k</sub> = model drag of R + (CFD<sub>k</sub> − CFD<sub>R</sub>); 5 km scaled by dynamic-pressure ratio. Scores use the corrected values."))
+    tdv = TS["rows"]["T/D M1.1, 3 km"]["vals"]
+    b.append(f"<p>The model alone gave a 5 % spread (D 1.10, R 1.04). The CFD widens it: C ({tdv['C']:.2f}) and D ({tdv['D']:.2f}) are about 7 % above R ({tdv['R']:.2f}), because the CFD finds smaller fin and horizontal-surface drag for them (C −58 N, D −63 N against R). Altitude still matters as much as layout: 5 km adds about 0.10.</p>")
+    b.append("<p>Where the saving comes from: body drag is 426 N for R, 410 N for C and 387 N for D (D’s aft body is shorter because the engine sits 0.5 m forward). Fin drag falls from 108 N (R) to 84 N and 83 N. Details in Section 10.</p>")
     b.append("<h3>7.2 Mass and landing</h3>")
     b.append(fig(7, C.hbars([C.SHORT[k] for k in K], [lb(LT[k]["margin"]) for k in K], "margin under 54.9 lb cap, lb", colors=[C.KC[k] for k in K], fmtf="{:.2f} lb", xmax=2.2),
        "Mass margin under the 24.9 kg cap. D has the least margin (0.76 lb, 0.35 kg).", "Source: layout_trade.json; includes flutter-driven skin additions (none needed)."))
@@ -216,28 +218,41 @@ def sensitivity():
      "<p>Three tests.</p><ol><li><b>Random weights.</b> 20,000 weight vectors from a Dirichlet distribution (concentration 2), centred on the base weights. Count how often each layout wins.</li><li><b>Judgement noise.</b> The two qualitative scores move by ±0.2 (uniform) over 5,000 trials, base weights kept.</li><li><b>One at a time.</b> Each weight doubled or halved, renormalised.</li></ol>" +
      step("Win fraction", r"P_k=\frac{1}{N}\sum_{j=1}^{N}\mathbb{1}\left[k=\arg\max_{k'}\;\mathbf{w}_j\cdot\mathbf{s}_{k'}\right],\qquad \mathbf{w}_j\sim\mathrm{Dirichlet}(2\,\mathbf{1})") +
      fig(8, C.grouped_bars(["random weights|(20,000)", "judgement noise|±0.2 (5,000)"], ser, "share of trials won, %", "wins", ymin=0, ymax=60) + C.legend(K),
-         "Win share by test. R leads under random weights (43 %); C leads once the two judgement scores are free to move (54 %).", "Source: trade_score.json. A and B win under 0.5 % of trials in both tests.") +
-     "<p>Reading: the ranking depends on how much the judgement scores count. R’s lead comes from its maturity (0.8) and integration (0.6) scores. Remove that edge and C moves ahead, because C’s physics scores are the highest. A and B are never competitive. That leaves R, C, D, and the CFD is the evidence that should decide among them.</p>" +
-     tbl(8, t, "Winner under each one-at-a-time weight change (24 cases).", "Base-case winner is C. R and D take over in the cases listed.") +
+         "Win share by test, after the CFD correction. C leads in both: 58 % of random-weight trials and 95 % when the judgement scores move.", "Source: trade_score.json. A and B win under 0.3 % of trials in both tests.") +
+     "<p>Reading: after the CFD correction C’s lead no longer depends on the weights. It wins every one-at-a-time swing, and the qualitative scores that favour R (maturity 0.8, integration 0.6) cannot overturn it unless they dominate. R still takes 24 % of random-weight trials, almost all with a heavy maturity or integration weight. D takes 18 % and A and B under 1 %.</p>" +
+     tbl(8, t, "Winner under each one-at-a-time weight change (24 cases).", "C wins all 24 cases after the CFD correction.") +
      '<p>Try the weights yourself: <a href="wiki/scoring.html">interactive scoring page</a>.</p>')
 
 def reco():
-    return sec("recommendation", "SECTION 9 · READING THE RESULT", "Recommendation and open items",
-     '''<h3>What the study supports</h3><ul>
-     <li><b>Drop A and B.</b> A is dominated by D (same wing, engine moved forward). B fails on authority and hinge load.</li>
-     <li><b>Carry R, C and D to the CFD decision.</b> The score gap is smaller than the model error.</li>
+    t = TS["total"]
+    return sec("recommendation", "SECTION 9 · RECOMMENDATION", "Recommendation and open items",
+     f'''<div class="callout"><b class="k">RECOMMENDATION · PENDING BENNY’S CHOICE</b>Adopt layout C, the canard-delta, as the SSRC-1 configuration. It scores {t["C"]:.3f} against {t["D"]:.3f} for D and {t["R"]:.3f} for R, wins {TS["dirichlet_win_frac"]["C"]*100:.0f} % of random-weight trials, and has the lowest CFD drag ({lbf(560.3):.0f} lbf, 560 N).</div>
+     <h3>What the study supports</h3><ul>
+     <li><b>Drop A and B.</b> A is dominated by D (same wing, engine moved forward). B fails on authority and hinge load. Neither was CFD-checked, and both trail by 0.09 or more.</li>
+     <li><b>C over D and R.</b> C’s lead survives every weight test. D is the conventional-tail fallback (0.693) and R remains the schedule-safe option.</li>
      <li><b>Plan for an SAS on every layout.</b> Dutch roll is unstable in all five. Budget the yaw damper now.</li></ul>
-     <h3>How to choose among R, C and D</h3>
+     <h3>What C costs</h3>
      <div class="tw"><table><tr><th>Layout</th><th style="text-align:left">Choose it if</th><th style="text-align:left">What you accept</th></tr>
-     <tr><td>R</td><td style="text-align:left">Schedule and known risk matter most.</td><td style="text-align:left">Lowest T/D (1.04) and highest approach speed (98.7 kt). Layout Benny already rejected.</td></tr>
-     <tr><td>C</td><td style="text-align:left">Transonic performance and low landing speed matter most.</td><td style="text-align:left">3 % subsonic margin needs a fast SAS; 51.6 % at M1.1 (12 points over). Least mature; canard stall and upwash are assumed.</td></tr>
-     <tr><td>D</td><td style="text-align:left">You want the best T/D (1.10 at 3 km, 1.20 at 5 km) with a conventional layout.</td><td style="text-align:left">Least mass margin (0.76 lb, 0.35 kg). Flutter ratio 1.87. Worst Dutch-roll damping. Hot tailpipe sits close to the tail structure.</td></tr></table></div>
-     <p class="mu">My reading: D is the best single compromise if the CFD confirms its aft-body saving, because it keeps the maturity of a conventional tail. C is worth keeping alive only if the CFD shows the canard’s lift benefit is real. This is a recommendation to check, not a finished decision.</p>
-     <h3>Open items</h3><ul><li>Fold in the 3-D CFD results for R, C and D (Section 10).</li><li>Trace the 10 % gap between the hand constraint check and the ACD output.</li><li>Replace the assumed canard upwash and elevon effectiveness with panel-method or CFD values.</li><li>Re-score with Benny’s own weights. The weights here were set by the study.</li><li>Run a full flutter analysis for the chosen layout; the TN 4197 screen is not enough.</li></ul>''')
+     <tr><td>C</td><td style="text-align:left">Transonic performance and low landing speed matter most.</td><td style="text-align:left">3 % static margin at M0.3 needs a fast, redundant SAS; 51.6 % at M1.1 (12 points over target). Canard downwash on the wing is assumed. Lowest maturity (0.30). Inviscid CFD only.</td></tr>
+     <tr><td>D</td><td style="text-align:left">You want a conventional tail with CFD drag within 5 N of C.</td><td style="text-align:left">Least mass margin (0.76 lb, 0.35 kg). Flutter ratio 1.87. Worst Dutch-roll damping (−0.053).</td></tr>
+     <tr><td>R</td><td style="text-align:left">Schedule and known risk outweigh a 0.059 score gap.</td><td style="text-align:left">58 N (13 lbf) more drag than C, highest approach speed (98.7 kt), and a layout Benny rejected.</td></tr></table></div>
+     <h3>Open items</h3><ul><li><b>Benny’s choice</b> of C, D or R.</li><li>Replace the assumed canard downwash and elevon effectiveness with panel-method or CFD values, and run a viscous CFD on C.</li><li>Check C’s stability across the transonic range: static margin goes from 3 % to 52 %, and the SAS must cover it.</li><li>Trace the 10 % gap between the hand constraint check and the ACD output.</li><li>Run a full flutter analysis for the chosen layout; the TN 4197 screen is not enough.</li><li>Re-score with Benny’s own weights. The weights here were set by the study.</li></ul>''')
 
 def cfd():
+    cf = TS["cfd_total_N"]; rows = [("R Rev D", 618.5, 425.9, 108.3, 84.4), ("C canard-delta", 560.3, 410.5, 83.8, 66.0), ("D trapezoid, engine fwd", 555.4, 387.5, 83.2, 84.7)]
+    t = "<table><tr><th>Layout</th><th>Total</th><th>Body</th><th>Fin</th><th>Horizontal surface</th><th>vs R</th></tr>" + "".join(f"<tr><td>{n}</td><td>{lbf(a):.0f} lbf ({a+0.01:.0f} N)</td><td>{b:.0f} N</td><td>{c:.0f} N</td><td>{d:.0f} N</td><td>{a-618.5:+.0f} N</td></tr>" for n, a, b, c, d in rows) + "</table>"
+    old = {"R": 0.666, "A": 0.631, "B": 0.585, "C": 0.678, "D": 0.671}
+    t2 = "<table><tr><th></th>" + "".join(f"<th>{k}</th>" for k in K) + "</tr><tr><td>Model drag only</td>" + "".join(f"<td>{old[k]:.3f}</td>" for k in K) + "</tr><tr class='tot'><td>CFD-corrected</td>" + "".join(f"<td class='{'best' if k=='C' else ''}'>{TOT[k]:.3f}</td>" for k in K) + "</tr><tr><td>Random-weight wins</td>" + "".join(f"<td>{TS['dirichlet_win_frac'][k]*100:.1f}%</td>" for k in K) + "</tr><tr><td>Wins, judgement ±0.2</td>" + "".join(f"<td>{TS['qual_noise_win'][k]*100:.1f}%</td>" for k in K) + "</tr></table>"
+    svg = C.grouped_bars(["body", "fin", "horizontal|surface"], {"R": [425.9, 108.3, 84.4], "C": [410.5, 83.8, 66.0], "D": [387.5, 83.2, 84.7]}, "drag, N (1 lbf = 4.45 N)", "CFD drag components", ymin=0, ymax=480) + C.legend("RCD")
     return sec("cfd", "SECTION 10 · CFD", "3-D CFD results",
-     '<p><span class="pill am">PENDING</span> 3-D CFD on layouts R, C and D is running in a separate thread. When it lands, this section will show body and wing-tail drag, the T/D change against the first-order model, and re-scored totals.</p>')
+     "<p><span class='pill'>REV A</span>3-D Euler CFD (inviscid) of the three finalists at M1.1, 3 km, on the same 12.5 mm mesh as Rev D. Drag is reported for the body, the fin and the horizontal surface (canard for C, tail for R and D).</p>" +
+     tbl(10, t, "CFD drag at M1.1, 3 km.", "Source: analysis/cfd3d_runs.json (runs revD_L3, tradeC, tradeD). Inviscid, so skin friction is not in these numbers.") +
+     fig(10, svg, "CFD drag by component. C and D cut fin drag by about 25 N (92 lbf per 100 N …)".replace(" (92 lbf per 100 N …)", "") + " and C also cuts horizontal-surface drag by 18 N.", "Source: cfd3d_runs.json.") +
+     "<h3>10.1 How the CFD enters the scores</h3><p>Only the thrust-to-drag criteria change. Each layout’s drag is the model drag of R plus the CFD difference from R:</p>" +
+     step("CFD correction", r"D_k=D_{R,\mathrm{model}}+\left(D_{k,\mathrm{CFD}}-D_{R,\mathrm{CFD}}\right)") +
+     "<p>At 5 km the difference is scaled by the dynamic-pressure ratio. A and B have no CFD and keep their model values. C and D move up, because their CFD drag is 58 N and 63 N below R’s.</p>" +
+     tbl(10, t2, "Weighted scores before and after the CFD correction.", "Source: trade_score.json; earlier scores from the first-order study. Corrected T/D at 3 km: R 1.04, C 1.12, D 1.12.") +
+     "<h3>10.2 Reading the CFD</h3><ul><li>C and D are within 5 N of each other. The CFD cannot separate them; the scores do, through C’s better stability, mass and approach numbers weighed against its risk scores.</li><li>R’s fin and horizontal surface cost 192 N between them. C needs 150 N and D 168 N.</li><li><b>Limits:</b> Euler only (inviscid), one Mach number and altitude, and no CFD for A or B. Static margin and downwash for C are model assumptions.</li></ul>")
 
 def limits():
     src = [("Mattingly, J. D., Heiser, W. H., Pratt, D. T. <i>Aircraft Engine Design</i>, 2nd ed., AIAA, 2002. Constraint analysis; turbojet lapse.", ""),
@@ -250,7 +265,7 @@ def limits():
       ("Benny Godwin M. Constraint-Optimization (ACD). https://github.com/bennygodwinm/constraint-optimization", ""),
       ("SSRC-Design-Buildup repository: layout_trade.py, trade_score.py, acd_trade.py, layout_study.py and their JSON outputs, branch claude/project-thread-men1xh.", "")]
     return sec("limits", "SECTION 11 · LIMITS AND SOURCES", "Assumptions, limitations and sources",
-     '''<h3>Limitations</h3><ul><li>All five layouts use the Rev D fuselage CFD table. C’s wing is 47 % larger and B’s 76 % larger, so wing-body interference is scaled, not computed.</li>
+     '''<h3>Limitations</h3><ul><li>A and B use the Rev D fuselage CFD table with a scaled wing increment, not their own CFD. C’s wing is 47 % larger and B’s 76 % larger, so their wing-body interference is scaled, not computed. R, C and D are CFD-corrected (inviscid).</li>
      <li>Static margin at M1.1 uses the model’s own aerodynamic-centre shift. Slender-body and panel methods disagree by several points near M1.</li>
      <li>Engine thrust versus Mach is a cycle-model prediction; no hobby-turbojet flight data exist at M1.</li>
      <li>The 40 % MAC supersonic margin target is a design choice, not a requirement.</li>
@@ -261,7 +276,7 @@ def build():
     body = f'<div class="tag">SSRC-1 · LAYOUT TRADE STUDY</div><h1>Wing and tail layout: what we chose and why</h1><p class="mu"><span class="pill">REV A</span><span class="pill am">DRAFT</span> <span class="mono">{DATE}</span></p>'
     body += exec_summary() + why() + reqs() + method() + candidates() + equations() + criteria() + results() + sensitivity() + reco() + cfd() + limits()
     toc = [("g", "Report"), ("summary", "0 Summary"), ("why", "1 Background"), ("requirements", "2 Requirements"), ("method", "3 Method"), ("candidates", "4 Candidates"), ("equations", "5 Equations"),
-           ("criteria", "6 Criteria"), ("results", "7 Results"), ("sensitivity", "8 Sensitivity"), ("recommendation", "9 Recommendation"), ("cfd", "10 CFD (pending)"), ("limits", "11 Limits and sources"),
+           ("criteria", "6 Criteria"), ("results", "7 Results"), ("sensitivity", "8 Sensitivity"), ("recommendation", "9 Recommendation"), ("cfd", "10 CFD results"), ("limits", "11 Limits and sources"),
            ("g", "Wiki"), ("wiki/index.html", "Wiki index")]
     toc = [(("../" if False else "") + a, b) for a, b in toc]
     html = page("Layout trade study", body, 0, "report", toc=[t if t[0] != "wiki/index.html" else t for t in toc])

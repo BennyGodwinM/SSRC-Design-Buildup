@@ -63,12 +63,13 @@
   "x_le_root_frac": 0.8593715242939948
  },
  "vtail": {
-  "area": 0.124,
-  "aspect_ratio": 2.182,
+  "area": 0.109,
+  "aspect_ratio": 2.4,
   "taper": 0.3,
-  "tc": 0.055,
-  "x_le_root_frac": 0.8654464314978958,
-  "count": 1
+  "tc": 0.045,
+  "x_le_root_frac": 0.879334140544465,
+  "count": 1,
+  "_doc": "Rev C fin: thin (4.5 % t/c), unswept-family, sized for Cn_beta >= 0.10 and flutter-screen ratio >= 1.30; chosen from the CFD scan (analysis/fin_scan.json, fin_family*.json). Sweeping did not pay."
  },
  "inlet": {
   "capture_margin": 1.1,
@@ -153,7 +154,7 @@
  ],
  "fin_structure": {
   "_doc": "Fin sandwich layup: CFRP skin thickness per face, extra CFRP spar-cap strip (thickness per face, over chord fraction x0..x1). Used by flutter.py and mass.py.",
-  "ts_mm": 0.9,
+  "ts_mm": 1.24,
   "spar_cap_mm": 0.6,
   "spar_x0": 0.25,
   "spar_x1": 0.45

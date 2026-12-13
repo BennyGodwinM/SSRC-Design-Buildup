@@ -61,42 +61,45 @@ def build(path=os.path.join(ROOT, "models", "excel", "SSRC1_Design_Workbook.xlsx
     for i, r in enumerate(rows, start=2):
         ws.cell(i, 1, r[0]); c = ws.cell(i, 2, round(r[1], 3)); c.font = INP; c = ws.cell(i, 3, round(r[2], 3)); c.font = INP; ws.cell(i, 4, f"=B{i}*C{i}")
     n = len(rows)+1
+    ws.cell(1, 6, "Mass [lb]").font = HF; ws.cell(1, 6).fill = HFILL; ws.cell(1, 7, "x [ft]").font = HF; ws.cell(1, 7).fill = HFILL
+    for i in range(2, n+1): ws.cell(i, 6, f"=B{i}*KG2LB"); ws.cell(i, 7, f"=C{i}*M2FT")
     ws.cell(n+1, 1, "TOTAL").font = Font(bold=True); ws.cell(n+1, 2, f"=SUM(B2:B{n})"); ws.cell(n+1, 4, f"=SUM(D2:D{n})")
     ws.cell(n+2, 1, "CG x [m]"); ws.cell(n+2, 2, f"=D{n+1}/B{n+1}")
     ws.cell(n+3, 1, "MTOW limit [kg]"); c = ws.cell(n+3, 2, P["mission"]["mtow_kg"]); c.font = INP
     ws.cell(n+4, 1, "Margin [kg] (negative = over cap)"); ws.cell(n+4, 2, f"=B{n+3}-B{n+1}")
+    ws.cell(n+1, 6, f"=B{n+1}*KG2LB"); ws.cell(n+3, 6, f"=B{n+3}*KG2LB"); ws.cell(n+4, 6, f"=B{n+4}*KG2LB"); ws.cell(n+2, 7, f"=B{n+2}*M2FT")
     ws.cell(n+6, 1, "Mass reductions APPLIED in baseline (params mass_reductions)").font = Font(bold=True)
     cands = [(m["id"]+" "+m["text"], m["kg"]) for m in P["mass_reductions"]]
     for i, (t, v) in enumerate(cands):
         ws.cell(n+7+i, 1, t); c = ws.cell(n+7+i, 2, v); c.font = INP
     ws.cell(n+7+len(cands), 1, "Sum of candidates [kg]"); ws.cell(n+7+len(cands), 2, f"=SUM(B{n+7}:B{n+6+len(cands)})")
     ws.cell(n+8+len(cands), 1, "Margin if reductions had NOT been applied [kg]"); ws.cell(n+8+len(cands), 2, f"=B{n+4}-B{n+7+len(cands)}")
-    widths(ws, [62, 12, 10, 14, 30])
+    widths(ws, [62, 12, 10, 14, 30, 12, 10])
     # ---- Engines
-    ws = wb.create_sheet("Engines"); hdr(ws, 1, ["Engine", "Static thrust [N]", "Mass incl. accessories [kg]", "Dia [m]", "mdot [kg/s]", "SFC [kg/N/h]", "T(M1.2, 3 km) [N]", "N/kg", "Source"])
+    ws = wb.create_sheet("Engines"); hdr(ws, 1, ["Engine", "Static thrust [N]", "Mass incl. accessories [kg]", "Dia [m]", "mdot [kg/s]", "SFC [kg/N/h]", "T(M1.2, 3 km) [N]", "N/kg", "Source", "Static thrust [lbf]", "Mass [lb]", "T(M1.2, 3 km) [lbf]"])
     for k, e in ENGINES.items():
         ws.append([e.name, e.thrust_sl, round(e.mass, 2), e.diameter, e.mdot_sl, e.sfc_sl, round(e.perf(1.2, 3000.0, install=P["engine"]["install_loss"])[0]), None, e.source])
-        r = ws.max_row; ws.cell(r, 8, f"=G{r}/C{r}")
-    widths(ws, [28, 14, 16, 8, 10, 10, 16, 8, 100])
+        r = ws.max_row; ws.cell(r, 8, f"=G{r}/C{r}"); ws.cell(r, 10, f"=B{r}*N2LBF"); ws.cell(r, 11, f"=C{r}*KG2LB"); ws.cell(r, 12, f"=G{r}*N2LBF")
+    widths(ws, [28, 14, 16, 8, 10, 10, 16, 8, 100, 14, 12, 16])
     # ---- Aero
-    ws = wb.create_sheet("Aero"); hdr(ws, 1, ["Mach", "CD friction", "CD wave", "CD base", "CD induced", "CD total", "q [Pa]", "Drag [N]", "Thrust [N]", "T/D"])
+    ws = wb.create_sheet("Aero"); hdr(ws, 1, ["Mach", "CD friction", "CD wave", "CD base", "CD induced", "CD total", "q [Pa]", "Drag [N]", "Thrust [N]", "T/D", "q [psf]", "Drag [lbf]", "Thrust [lbf]"])
     W = (ms["mass"]-0.5*P["mass_kg"]["fuel"])*9.80665; h = P["mission"]["altitude_test_m"]; Tt, pp, rho, a, mu = isa(h)
     for M in [0.3, 0.6, 0.8, 0.9, 0.95, 1.0, 1.05, 1.1, 1.15, 1.2, 1.3, 1.4]:
         D, c, q, CL = A.drag(M, W, h); T = Pf.thrust(M, h)[0]
         ws.append([M, c["fric"], c["wave"], c["base"], c["ind"], None, q, None, round(T, 1), None]); r = ws.max_row
-        ws.cell(r, 6, f"=SUM(B{r}:E{r})"); ws.cell(r, 8, f"=F{r}*G{r}*{d.Sref}"); ws.cell(r, 10, f"=I{r}/H{r}")
+        ws.cell(r, 6, f"=SUM(B{r}:E{r})"); ws.cell(r, 8, f"=F{r}*G{r}*{d.Sref}"); ws.cell(r, 10, f"=I{r}/H{r}"); ws.cell(r, 11, f"=G{r}*PA2PSF"); ws.cell(r, 12, f"=H{r}*N2LBF"); ws.cell(r, 13, f"=I{r}*N2LBF")
     ws.append([]); ws.append([f"Altitude {h:.0f} m ISA, S_ref {d.Sref} m2, weight {W:.0f} N. Wave drag: area-rule Mach-cut solver (+10 % factor); transonic hump per Raymer/Mason style. Uncertainty +/-15 % supersonic, +/-25 % M0.95-1.12."])
-    widths(ws, [8, 12, 12, 12, 12, 12, 12, 12, 12, 10])
+    widths(ws, [8, 12, 12, 12, 12, 12, 12, 12, 12, 10, 10, 12, 12])
     # ---- Performance
-    ws = wb.create_sheet("Performance"); hdr(ws, 1, ["Altitude [m]", "Max level Mach (T>D)", "Max level Mach with 15 % margin", "Note"])
+    ws = wb.create_sheet("Performance"); hdr(ws, 1, ["Altitude [m]", "Max level Mach (T>D)", "Max level Mach with 15 % margin", "Note", "Altitude [ft]"])
     for hh in (0, 1000, 2000, 3000, 4000, 5000):
-        ws.append([hh, round(Pf.max_level_mach(hh), 2), round(Pf.max_level_mach(hh, margin=1.15), 2), "Model prediction; engine altitude benefit is uncertain"])
+        ws.append([hh, round(Pf.max_level_mach(hh), 2), round(Pf.max_level_mach(hh, margin=1.15), 2), "Model prediction; engine altitude benefit is uncertain", f"=A{ws.max_row+1}*M2FT"])
     widths(ws, [14, 22, 30, 60])
     # ---- Mission (live)
-    ws = wb.create_sheet("Mission"); hdr(ws, 1, ["Segment", "Time [s]", "Distance [km]", "Fuel [kg]"])
+    ws = wb.create_sheet("Mission"); hdr(ws, 1, ["Segment", "Time [s]", "Distance [km]", "Fuel [kg]", "Distance [mi]", "Fuel [lb]"])
     fl, tot, req = Pf.mission()
     for i, f in enumerate(fl, start=2):
-        ws.cell(i, 1, f[0]); ws.cell(i, 2, round(f[1], 1)); ws.cell(i, 3, round(f[2], 1)); ws.cell(i, 4, round(f[3], 3))
+        ws.cell(i, 1, f[0]); ws.cell(i, 2, round(f[1], 1)); ws.cell(i, 3, round(f[2], 1)); ws.cell(i, 4, round(f[3], 3)); ws.cell(i, 5, f"=C{i}*KM2MI"); ws.cell(i, 6, f"=D{i}*KG2LB")
     n = len(fl)+1
     ws.cell(n+1, 1, "Fuel burned [kg]"); ws.cell(n+1, 4, f"=SUM(D2:D{n})")
     ws.cell(n+2, 1, "Reserve fraction"); c = ws.cell(n+2, 4, P["mission"]["reserve_frac"]); c.font = INP
@@ -104,7 +107,7 @@ def build(path=os.path.join(ROOT, "models", "excel", "SSRC1_Design_Workbook.xlsx
     ws.cell(n+4, 1, "Fuel carried [kg]"); c = ws.cell(n+4, 4, P["mass_kg"]["fuel"]); c.font = INP
     ws.cell(n+5, 1, "Fuel margin [kg]"); ws.cell(n+5, 4, f"=D{n+4}-D{n+3}")
     ws.cell(n+7, 1, "Straight track needed (accel + dash) [km]"); ws.cell(n+7, 4, f"=C4+C5+C6")
-    widths(ws, [52, 12, 14, 12])
+    widths(ws, [52, 12, 14, 12, 14, 12])
     # ---- S&C
     ws = wb.create_sheet("SandC"); cols = ["Mach", "SM [% MAC]", "CLa", "Cm_a", "Cm_d", "Cm_q", "Cn_b", "Cl_b", "Cl_p", "Cn_r", "trim alpha [deg]", "trim delta [deg]", "SP wn [rad/s]", "SP zeta", "DR wn [rad/s]", "DR zeta", "Tail hinge torque/half [N m]"]
     hdr(ws, 1, cols)
@@ -151,6 +154,29 @@ def build(path=os.path.join(ROOT, "models", "excel", "SSRC1_Design_Workbook.xlsx
     ws.append([]); ws.append(["Altitude", "T/D M1.02", "T/D M1.1", "T/D M1.2", "max level Mach"])
     for h, a in rb["performance"]["by_altitude"].items(): ws.append([int(h), a["TD"]["1.02"], a["TD"]["1.1"], a["TD"]["1.2"], a["maxM"]])
     widths(ws, [44, 22, 16, 16, 40])
+    # ---- CFD Rev C
+    rc_path = os.path.join(ROOT, "analysis", "revC_results.json")
+    ws = wb.create_sheet("CFD_RevC"); hdr(ws, 1, ["Item", "Value", "Unit (US)", "Value (SI)", "Unit (SI)", "Note"])
+    if os.path.exists(rc_path):
+        rc = _j.load(open(rc_path))
+        for r_ in rc["rows"]: ws.append(r_)
+    else: ws.append(["(not yet generated)"])
+    widths(ws, [58, 14, 10, 14, 10, 80])
+    ws = wb.create_sheet("FinScan"); hdr(ws, 1, ["Case", "Mach", "Mesh", "t/c", "Area [m2]", "Area [ft2]", "LE sweep [deg]", "Mid-chord sweep [deg]", "Fin force [N]", "Fin force [lbf]", "Drag / area [N/m2]"])
+    fs = os.path.join(ROOT, "analysis", "fin_scan.json")
+    if os.path.exists(fs):
+        for r_ in _j.load(open(fs)):
+            ws.append([r_["name"], r_.get("M", 1.1), r_.get("level", "L3"), r_["tc"], round(r_["area"], 4), None, round(r_["sweep_le"], 1), r_.get("mid"), round(r_["fin_N"], 1), None, round(r_["fin_N"]/r_["area"], 0)])
+            rr = ws.max_row; ws.cell(rr, 6, f"=E{rr}*M2TOFT2"); ws.cell(rr, 10, f"=I{rr}*N2LBF")
+    widths(ws, [14, 8, 8, 8, 10, 10, 12, 14, 12, 12, 14])
+    # ---- Units (named constants used by the US columns)
+    ws = wb.create_sheet("Units"); hdr(ws, 1, ["Name", "Factor", "Meaning"])
+    from openpyxl.workbook.defined_name import DefinedName
+    for i, (nm, v, txt) in enumerate([("KG2LB", 2.2046226, "lb per kg"), ("N2LBF", 0.2248089, "lbf per N"), ("M2FT", 3.2808399, "ft per m"), ("KM2MI", 0.6213712, "mi per km"),
+                                       ("PA2PSF", 0.02088543, "psf per Pa"), ("M2TOFT2", 10.76391, "ft2 per m2"), ("MPS2KT", 1.9438445, "kt per m/s")], start=2):
+        ws.cell(i, 1, nm); ws.cell(i, 2, v); ws.cell(i, 3, txt)
+        wb.defined_names[nm] = DefinedName(nm, attr_text=f"Units!$B${i}")
+    widths(ws, [12, 14, 30])
     # ---- Risk (live scoring)
     ws = wb.create_sheet("Risk"); hdr(ws, 1, ["ID", "Risk", "Likelihood (1-5)", "Consequence (1-5)", "Score", "Mitigation", "Owner/Phase"])
     risks = [("K1", "Rev B: T/D 0.95 at M1.2 and 1.02 at M1.1 (3 km); wing/tail drag unverified, fuselage CFD +/-15 %", 5, 5, "Design point M1.1, test at 4-5 km; 3-D second-order CFD; thrust-rig test; reheat research", "Phase 3"),

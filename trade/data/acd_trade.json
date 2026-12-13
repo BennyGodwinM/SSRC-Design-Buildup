@@ -1,0 +1,337 @@
+{
+ "R": {
+  "par": {
+   "cd0": 0.09045984435446022,
+   "K1": 0.2538746604855943,
+   "thr": 0.9136426077030435,
+   "payload": 3.3,
+   "fixed": 3.518540621799544,
+   "wing": 0.855,
+   "eng": 12.85,
+   "mass": 24.223540621799543,
+   "mw": 5.029411764705882,
+   "es": 8.72908820448032,
+   "CLm": 1.3,
+   "S": 0.17
+  },
+  "w0_opt": 25.298720306482586,
+  "ws_opt": 1466.0884380880234,
+  "tw_opt": 4.6947153810136335,
+  "sized": {
+   "w0": 25.298720306482586,
+   "payload": 3.3,
+   "fuel": 3.8653914756274754,
+   "wing": 0.8510218212103797,
+   "engine": 13.606402949112812,
+   "fixed": 3.67590406053192,
+   "lift_system": 0.0,
+   "empty": 18.133328830855113,
+   "mission": {
+    "segments": [
+     {
+      "name": "mission fuel fraction (from the SSRC-1 mission roll-up)",
+      "fraction": 0.8611,
+      "l_over_d": null
+     }
+    ],
+    "end_fraction": 0.8611,
+    "fuel_fraction": 0.15279000000000004
+   }
+  },
+  "ws_act": 1397.3634390515908,
+  "tw_act_sl": 4.63056929533364,
+  "req_tw": {
+   "M1.1 at 3 km": 4.904667590109974,
+   "M1.02 at 3 km": 4.273530994310877,
+   "2 g turn M1.1 at 3 km": 4.92316585196252
+  },
+  "lim_ws": {
+   "Approach 100 kt (stall 77 kt)": 1466.0884380880234
+  },
+  "marg_tw": {
+   "M1.1 at 3 km": -0.05588519298005856,
+   "M1.02 at 3 km": 0.08354644005111189,
+   "2 g turn M1.1 at 3 km": -0.059432601993744116
+  },
+  "marg_ws": {
+   "Approach 100 kt (stall 77 kt)": 0.04918190723744509
+  },
+  "min_tw_margin": -0.059432601993744116,
+  "min_ws_margin": 0.04918190723744509,
+  "constraint_names": [
+   "M1.1 at 3 km",
+   "M1.02 at 3 km",
+   "2 g turn M1.1 at 3 km"
+  ],
+  "active": "Approach 100 kt (stall 77 kt)",
+  "acd_stdout": "m, 2 g turn M1.1 at 3 km\n  buildup        payload 3.3 kg | fuel 3.9 kg | wing 0.9 kg | engine 13.6 kg | other 3.7 kg\nwrote /home/user/SSRC-Design-Buildup/trade/acd/R/solution.json\nwrote /home/user/SSRC-Design-Buildup/trade/acd/R/curve.csv\nwrote /home/user/SSRC-Design-Buildup/trade/acd/R/surface.csv\n"
+ },
+ "A": {
+  "par": {
+   "cd0": 0.07656867671706884,
+   "K1": 0.23862576478294706,
+   "thr": 0.9136426077030435,
+   "payload": 3.3,
+   "fixed": 3.3658250167784436,
+   "wing": 1.1891024356348368,
+   "eng": 12.85,
+   "mass": 24.40492745241328,
+   "mw": 5.945512178174184,
+   "es": 8.72908820448032,
+   "CLm": 1.2,
+   "S": 0.2
+  },
+  "w0_opt": 18.922545717411005,
+  "ws_opt": 1353.3124043889445,
+  "tw_opt": 4.3037263921339015,
+  "sized": {
+   "w0": 18.922545717411005,
+   "payload": 3.3,
+   "fuel": 2.868279479845161,
+   "wing": 0.8153180949939458,
+   "engine": 9.32952908814092,
+   "fixed": 2.6094190544309774,
+   "lift_system": 0.0,
+   "empty": 12.754266237565844,
+   "mission": {
+    "segments": [
+     {
+      "name": "mission fuel fraction (from the SSRC-1 mission roll-up)",
+      "fraction": 0.8622,
+      "l_over_d": null
+     }
+    ],
+    "end_fraction": 0.8622,
+    "fuel_fraction": 0.15158000000000005
+   }
+  },
+  "ws_act": 1196.6529090060433,
+  "tw_act_sl": 4.5961531189260025,
+  "req_tw": {
+   "M1.1 at 3 km": 4.846741138024623,
+   "M1.02 at 3 km": 4.2227116022686655,
+   "2 g turn M1.1 at 3 km": 4.861631436589396
+  },
+  "lim_ws": {
+   "Approach 100 kt (stall 77 kt)": 1353.3124043889445
+  },
+  "marg_tw": {
+   "M1.1 at 3 km": -0.05170237319518822,
+   "M1.02 at 3 km": 0.08843642470319413,
+   "2 g turn M1.1 at 3 km": -0.05460683746311212
+  },
+  "marg_ws": {
+   "Approach 100 kt (stall 77 kt)": 0.13091473242063545
+  },
+  "min_tw_margin": -0.05460683746311212,
+  "min_ws_margin": 0.13091473242063545,
+  "constraint_names": [
+   "M1.1 at 3 km",
+   "M1.02 at 3 km",
+   "2 g turn M1.1 at 3 km"
+  ],
+  "active": "Approach 100 kt (stall 77 kt)",
+  "acd_stdout": "km, 2 g turn M1.1 at 3 km\n  buildup        payload 3.3 kg | fuel 2.9 kg | wing 0.8 kg | engine 9.3 kg | other 2.6 kg\nwrote /home/user/SSRC-Design-Buildup/trade/acd/A/solution.json\nwrote /home/user/SSRC-Design-Buildup/trade/acd/A/curve.csv\nwrote /home/user/SSRC-Design-Buildup/trade/acd/A/surface.csv\n"
+ },
+ "B": {
+  "par": {
+   "cd0": 0.05116515110165949,
+   "K1": 0.5432820449363823,
+   "thr": 0.9136426077030435,
+   "payload": 3.3,
+   "fixed": 3.0024506217995457,
+   "wing": 1.348505029504506,
+   "eng": 12.85,
+   "mass": 24.20095565130405,
+   "mw": 4.49501676501502,
+   "es": 8.72908820448032,
+   "CLm": 0.9100629549987672,
+   "S": 0.3
+  },
+  "w0_opt": 13.558707206649519,
+  "ws_opt": 1026.2619066616164,
+  "tw_opt": 3.811614711099097,
+  "sized": {
+   "w0": 13.558707206649519,
+   "payload": 3.3,
+   "fuel": 2.073126331896712,
+   "wing": 0.5823853548169667,
+   "engine": 5.920559955590635,
+   "fixed": 1.6826355643452053,
+   "lift_system": 0.0,
+   "empty": 8.185580874752807,
+   "mission": {
+    "segments": [
+     {
+      "name": "mission fuel fraction (from the SSRC-1 mission roll-up)",
+      "fraction": 0.861,
+      "l_over_d": null
+     }
+    ],
+    "end_fraction": 0.861,
+    "fuel_fraction": 0.15290000000000004
+   }
+  },
+  "ws_act": 791.1010057928695,
+  "tw_act_sl": 4.6348906648043044,
+  "req_tw": {
+   "M1.1 at 3 km": 4.901852152023363,
+   "M1.02 at 3 km": 4.271479484864771,
+   "2 g turn M1.1 at 3 km": 4.924263388483506
+  },
+  "lim_ws": {
+   "Approach 100 kt (stall 77 kt)": 1026.2619066616164
+  },
+  "marg_tw": {
+   "M1.1 at 3 km": -0.0544613503099769,
+   "M1.02 at 3 km": 0.0850785263577214,
+   "2 g turn M1.1 at 3 km": -0.05876467216517378
+  },
+  "marg_ws": {
+   "Approach 100 kt (stall 77 kt)": 0.2972577447718705
+  },
+  "min_tw_margin": -0.05876467216517378,
+  "min_ws_margin": 0.2972577447718705,
+  "constraint_names": [
+   "M1.1 at 3 km",
+   "M1.02 at 3 km",
+   "2 g turn M1.1 at 3 km"
+  ],
+  "active": "Approach 100 kt (stall 77 kt)",
+  "acd_stdout": "    2 g turn M1.1 at 3 km\n  buildup        payload 3.3 kg | fuel 2.1 kg | wing 0.6 kg | engine 5.9 kg | other 1.7 kg\nwrote /home/user/SSRC-Design-Buildup/trade/acd/B/solution.json\nwrote /home/user/SSRC-Design-Buildup/trade/acd/B/curve.csv\nwrote /home/user/SSRC-Design-Buildup/trade/acd/B/surface.csv\n"
+ },
+ "C": {
+  "par": {
+   "cd0": 0.05993015780715681,
+   "K1": 0.3836627160720004,
+   "thr": 0.9136426077030435,
+   "payload": 3.3,
+   "fixed": 3.302700621799544,
+   "wing": 1.2009179231687834,
+   "eng": 12.85,
+   "mass": 24.353618544968327,
+   "mw": 4.803671692675134,
+   "es": 8.72908820448032,
+   "CLm": 1.127734606462702,
+   "S": 0.25
+  },
+  "w0_opt": 12.538604670418938,
+  "ws_opt": 1272.1136601256076,
+  "tw_opt": 3.5986966646920124,
+  "sized": {
+   "w0": 12.538604670418938,
+   "payload": 3.3,
+   "fuel": 1.9047394354833411,
+   "wing": 0.4643516230532617,
+   "engine": 5.169278818573528,
+   "fixed": 1.700234793308808,
+   "lift_system": 0.0,
+   "empty": 7.333865234935598,
+   "mission": {
+    "segments": [
+     {
+      "name": "mission fuel fraction (from the SSRC-1 mission roll-up)",
+      "fraction": 0.8619,
+      "l_over_d": null
+     }
+    ],
+    "end_fraction": 0.8619,
+    "fuel_fraction": 0.15191000000000002
+   }
+  },
+  "ws_act": 955.3096532160546,
+  "tw_act_sl": 4.605836427159904,
+  "req_tw": {
+   "M1.1 at 3 km": 4.753328270969838,
+   "M1.02 at 3 km": 4.1417873703956305,
+   "2 g turn M1.1 at 3 km": 4.772440038423516
+  },
+  "lim_ws": {
+   "Approach 100 kt (stall 77 kt)": 1272.1136601256076
+  },
+  "marg_tw": {
+   "M1.1 at 3 km": -0.031029172697942253,
+   "M1.02 at 3 km": 0.11204077256142364,
+   "2 g turn M1.1 at 3 km": -0.03490952425222016
+  },
+  "marg_ws": {
+   "Approach 100 kt (stall 77 kt)": 0.3316244171123266
+  },
+  "min_tw_margin": -0.03490952425222016,
+  "min_ws_margin": 0.3316244171123266,
+  "constraint_names": [
+   "M1.1 at 3 km",
+   "M1.02 at 3 km",
+   "2 g turn M1.1 at 3 km"
+  ],
+  "active": "Approach 100 kt (stall 77 kt)",
+  "acd_stdout": "    2 g turn M1.1 at 3 km\n  buildup        payload 3.3 kg | fuel 1.9 kg | wing 0.5 kg | engine 5.2 kg | other 1.7 kg\nwrote /home/user/SSRC-Design-Buildup/trade/acd/C/solution.json\nwrote /home/user/SSRC-Design-Buildup/trade/acd/C/curve.csv\nwrote /home/user/SSRC-Design-Buildup/trade/acd/C/surface.csv\n"
+ },
+ "D": {
+  "par": {
+   "cd0": 0.07290456410820878,
+   "K1": 0.23431805411348464,
+   "thr": 0.9087568183570378,
+   "payload": 3.5000000000000004,
+   "fixed": 3.314732618002862,
+   "wing": 1.1891024356348368,
+   "eng": 12.85,
+   "mass": 24.553835053637698,
+   "mw": 5.945512178174184,
+   "es": 8.72908820448032,
+   "CLm": 1.2,
+   "S": 0.2
+  },
+  "w0_opt": 17.84174945222419,
+  "ws_opt": 1353.3124043889445,
+  "tw_opt": 4.146657077851515,
+  "sized": {
+   "w0": 17.84174945222419,
+   "payload": 3.5,
+   "fuel": 2.688751642450186,
+   "wing": 0.7687496910821041,
+   "engine": 8.475611942641635,
+   "fixed": 2.4086361760502655,
+   "lift_system": 0.0,
+   "empty": 11.652997809774003,
+   "mission": {
+    "segments": [
+     {
+      "name": "mission fuel fraction (from the SSRC-1 mission roll-up)",
+      "fraction": 0.863,
+      "l_over_d": null
+     }
+    ],
+    "end_fraction": 0.863,
+    "fuel_fraction": 0.15070000000000003
+   }
+  },
+  "ws_act": 1203.9543326437804,
+  "tw_act_sl": 4.5682795857567715,
+  "req_tw": {
+   "M1.1 at 3 km": 4.640984695218903,
+   "M1.02 at 3 km": 4.040886282092352,
+   "2 g turn M1.1 at 3 km": 4.655869496715942
+  },
+  "lim_ws": {
+   "Approach 100 kt (stall 77 kt)": 1353.3124043889445
+  },
+  "marg_tw": {
+   "M1.1 at 3 km": -0.015665880031242474,
+   "M1.02 at 3 km": 0.13051426515059905,
+   "2 g turn M1.1 at 3 km": -0.018812793404315298
+  },
+  "marg_ws": {
+   "Approach 100 kt (stall 77 kt)": 0.12405626002207804
+  },
+  "min_tw_margin": -0.018812793404315298,
+  "min_ws_margin": 0.12405626002207804,
+  "constraint_names": [
+   "M1.1 at 3 km",
+   "M1.02 at 3 km",
+   "2 g turn M1.1 at 3 km"
+  ],
+  "active": "Approach 100 kt (stall 77 kt)",
+  "acd_stdout": "km, 2 g turn M1.1 at 3 km\n  buildup        payload 3.5 kg | fuel 2.7 kg | wing 0.8 kg | engine 8.5 kg | other 2.4 kg\nwrote /home/user/SSRC-Design-Buildup/trade/acd/D/solution.json\nwrote /home/user/SSRC-Design-Buildup/trade/acd/D/curve.csv\nwrote /home/user/SSRC-Design-Buildup/trade/acd/D/surface.csv\n"
+ }
+}

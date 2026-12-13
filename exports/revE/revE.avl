@@ -1,0 +1,148 @@
+SSRC-1 RevE
+#Mach
+0        ! AeroSandbox note: This is overwritten later to match the current OperatingPoint Mach during the AVL run.
+#IYsym   IZsym   Zsym
+0       0   0
+#Sref    Cref    Bref
+0.25 0.4834887331662397 0.6324555320336759
+#Xref    Yref    Zref
+2.0077223307508354 0.0 0.0
+# CDp
+0
+#===============================================================================
+SURFACE
+Main wing (delta)
+#Nchordwise  Cspace  [Nspanwise   Sspace]
+12   1   12   1
+
+YDUPLICATE
+0
+
+CDCL
+#CL1  CD1  CL2  CD2  CL3  CD3
+0 0 0 0 0 0
+
+#--------------------------------------------------
+SECTION
+#Xle    Yle    Zle     Chord   Ainc  [Nspanwise   Sspace]
+2.0413005 0 0 0.71869947 0
+
+AFIL
+/home/user/SSRC-Design-Buildup/exports/revE/revE.avl.af0
+
+CLAF
+1.0308073751518323  # Computed using rule from avl_doc.txt
+
+CDCL
+#CL1  CD1  CL2  CD2  CL3  CD3
+0 0 0 0 0 0
+
+#--------------------------------------------------
+SECTION
+#Xle    Yle    Zle     Chord   Ainc  [Nspanwise   Sspace]
+2.6881301 0.31622777 0 0.071869947 0
+
+AFIL
+/home/user/SSRC-Design-Buildup/exports/revE/revE.avl.af1
+
+CLAF
+1.0308073751518323  # Computed using rule from avl_doc.txt
+
+CDCL
+#CL1  CD1  CL2  CD2  CL3  CD3
+0 0 0 0 0 0
+
+#===============================================================================
+SURFACE
+Canard
+#Nchordwise  Cspace  [Nspanwise   Sspace]
+12   1   12   1
+
+YDUPLICATE
+0
+
+CDCL
+#CL1  CD1  CL2  CD2  CL3  CD3
+0 0 0 0 0 0
+
+#--------------------------------------------------
+SECTION
+#Xle    Yle    Zle     Chord   Ainc  [Nspanwise   Sspace]
+0.62 0 0 0.19920477 0
+
+AFIL
+/home/user/SSRC-Design-Buildup/exports/revE/revE.avl.af2
+
+CLAF
+1.0308073751518323  # Computed using rule from avl_doc.txt
+
+CDCL
+#CL1  CD1  CL2  CD2  CL3  CD3
+0 0 0 0 0 0
+
+#--------------------------------------------------
+SECTION
+#Xle    Yle    Zle     Chord   Ainc  [Nspanwise   Sspace]
+0.73952286 0.125499 0 0.079681907 0
+
+AFIL
+/home/user/SSRC-Design-Buildup/exports/revE/revE.avl.af3
+
+CLAF
+1.0308073751518323  # Computed using rule from avl_doc.txt
+
+CDCL
+#CL1  CD1  CL2  CD2  CL3  CD3
+0 0 0 0 0 0
+
+#===============================================================================
+SURFACE
+Fin
+#Nchordwise  Cspace  [Nspanwise   Sspace]
+12   1   12   1
+
+CDCL
+#CL1  CD1  CL2  CD2  CL3  CD3
+0 0 0 0 0 0
+
+#--------------------------------------------------
+SECTION
+#Xle    Yle    Zle     Chord   Ainc  [Nspanwise   Sspace]
+2.4606351 0 0 0.32936494 0
+
+AFIL
+/home/user/SSRC-Design-Buildup/exports/revE/revE.avl.af4
+
+CLAF
+1.0308073751518323  # Computed using rule from avl_doc.txt
+
+CDCL
+#CL1  CD1  CL2  CD2  CL3  CD3
+0 0 0 0 0 0
+
+#--------------------------------------------------
+SECTION
+#Xle    Yle    Zle     Chord   Ainc  [Nspanwise   Sspace]
+2.6911905 0 0.5138093 0.098809481 0
+
+AFIL
+/home/user/SSRC-Design-Buildup/exports/revE/revE.avl.af5
+
+CLAF
+1.0308073751518323  # Computed using rule from avl_doc.txt
+
+CDCL
+#CL1  CD1  CL2  CD2  CL3  CD3
+0 0 0 0 0 0
+
+#==================================================
+BODY
+Fuselage
+24 1
+
+BFIL
+/home/user/SSRC-Design-Buildup/exports/revE/revE.avl.fuse0
+
+TRANSLATE
+0 0 0
+

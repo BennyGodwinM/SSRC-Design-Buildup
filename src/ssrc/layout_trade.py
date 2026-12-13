@@ -54,6 +54,8 @@ def mass_rows(d, s):
     if s["kind"] == "canard":
         c = s["canard"]; sc = c["area"]; m = 6.0*sc*(c["ar"]/1.8)**0.5+0.25
         rows.append(["Canard + servo", m, c["x_le"]+0.15, 0.0])
+        if s.get("fuel_transfer_kg"): rows.append(["Fuel transfer: second tank, pump, valve (CG management)", s["fuel_transfer_kg"], 0.5*d.L, 0.0])
+        if s.get("elevon_kg"): rows.append(["Wing elevons: hinges/actuators (roll control, no tail)", s["elevon_kg"], d.wing["x_le"]+0.9*d.wing["cr"], 0.0])
     return rows
 
 def roll(rows, d):
@@ -124,7 +126,7 @@ def flutter(L):
         for tag, hh, MD in (("3 km", 3000.0, 1.3), ("sea level", 0.0, 1.2)):
             p = float(isa(hh)[1])
             def ratio(ts): return martin_Mf(panel_ar, srf["taper"], srf["tc"], KNOCK*sandwich_GE(ts*1e-3, h), p)/MD
-            res[tag] = ratio(TS_BASE[nm])
+            res[tag] = ratio(TS_BASE[nm] if nm != "wing" else L.P.get("wing_structure", {}).get("ts_mm", TS_BASE["wing"]))
         r = min(res.values()); lo, hi = 0.2, 6.0
         for _ in range(40):
             m = 0.5*(lo+hi)
@@ -139,8 +141,8 @@ def flutter(L):
     out["min_ratio"] = min(v["ratio"] for v in out.values()); out["mass_add"] = add
     return out
 
-def evaluate(base, s):
-    L = Layout(base, s); d = L.d; ms = L.ms; P = L.P; fl = flutter(L); fuel = P["mass_kg"]["fuel"]
+def evaluate(base, s, L=None):
+    L = L or Layout(base, s); d = L.d; ms = L.ms; P = L.P; fl = flutter(L); fuel = P["mass_kg"]["fuel"]
     mass = ms["mass"]+fl["mass_add"]; m_mid = mass-0.5*fuel; m_land = mass-0.85*fuel
     A = Aero(d); pf = Perf(d, A); S = d.wing["area"]; res = dict(key=s["key"], name=s["name"], mass=mass, margin=CAP-mass, x_cg=ms["x_cg"], flutter=fl)
     res["geom"] = dict(wing_area=S, span=d.wing["span"], ar=d.wing["ar"], cr=d.wing["cr"], wing_x_le=d.wing["x_le"], htail_area=(d.htail["area"] if s["kind"] == "conv" else 0.0), htail_x_le=d.htail["x_le"],

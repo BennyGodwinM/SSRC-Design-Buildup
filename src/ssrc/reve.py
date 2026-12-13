@@ -1,0 +1,93 @@
+"""Rev E: canard-delta configuration (layout C of the trade study) as a first-class parametric design.
+Single source: params/ssrc1_revE.json (generated here from params/ssrc1.json + REVE spec). Everything downstream (CAD, OpenVSP/AVL/FreeCAD, VLM,
+stability, SAS, workbook) reads it.  Run `python3 -m ssrc.reve build` to (re)generate params + `python3 -m ssrc.reve_analysis` for analyses.
+Layout kind 'canard': main wing = delta carrying lift, small all-moving canard ahead of CG for trim/pitch control, no horizontal tail (0.004 m2 placeholder in Design)."""
+import copy, json, os, numpy as np
+from .design import Design, load, ROOT, _surface
+from .layout_trade import Layout, SPEC, build_params, mass_rows, roll
+from . import vlm
+
+PARAMS_E = os.path.join(ROOT, "params", "ssrc1_revE.json")
+# --- Rev E design choices (see docs/revE/REVE.md). Fuel tanks: forward (x_fwd) and aft (x_aft) with transfer pump.
+REVE = dict(canard=dict(area=0.035, ar=1.8, taper=0.4, x_le=0.62, tc=0.04), wing=dict(area=0.25, aspect_ratio=1.6, taper=0.10),
+            sm_target_low=0.03, sm_target_landing=0.0, wing_te_clear_m=0.04, fin_area=0.11, fuel_x_fwd_frac=0.36, fuel_x_aft_frac=0.62, interference_k=1.0)
+
+def spec_C():
+    s = copy.deepcopy([x for x in SPEC if x["key"] == "C"][0]); s["wing"].update(REVE["wing"]); s["canard"] = dict(REVE["canard"]); s["sm"] = REVE["sm_target_low"]; s["elevon_kg"] = 0.15; s["fuel_transfer_kg"] = 0.25
+    return s
+
+def build(base=None, write=True):
+    base = base or load(); s = spec_C(); L = Layout(base, s); P = L.P
+    P["name"] = "SSRC-1 Rev E (canard-delta)"; P["layout"] = dict(kind="canard", canard=s["canard"], fuel_x_fwd_frac=REVE["fuel_x_fwd_frac"], fuel_x_aft_frac=REVE["fuel_x_aft_frac"], interference_k=REVE["interference_k"],
+                                                              _doc="Rev E: canard-delta, chosen by the layout trade (trade/ + analysis/trade_score.json). htail block is a 0.004 m2 placeholder (no tail).")
+    # fin: 0.09 -> 0.11 m2 (landing Dutch roll: Cn_beta 0.09 at 15 % fuel is unstable, 0.33 is not); fin CFD table scales with area (drag ~ area x (t/c)^2)
+    k = REVE["fin_area"]/P["vtail"]["area"]; P["vtail"]["area"] = REVE["fin_area"]
+    P["cfd_wing_tail"]["fin_table"] = {m: v*k for m, v in P["cfd_wing_tail"]["fin_table"].items()}
+    P["vtail"]["x_le_root_frac"] = float((P["fuselage"]["length"]-Design(P).vtail["cr"]-0.01)/P["fuselage"]["length"])
+    from .fin_family import min_ts
+    P["fin_structure"]["ts_mm"] = float(min_ts(P, P["vtail"]["area"], P["vtail"]["tc"], 1.30, ar=P["vtail"]["aspect_ratio"], taper=P["vtail"]["taper"]))   # fin skin re-solved for flutter ratio 1.30
+    # MR7: wing skin 0.66 -> 0.55 mm per face (flutter screen needs only 0.2 mm; strength margin >10x), -0.088 kg (2 faces x 0.25 m2 x 0.11 mm x 1600 kg/m3)
+    P["mass_reductions"] = list(P["mass_reductions"])+[dict(id="MR7", row="Wing", kg=0.088, text="Rev E: wing skin per face 0.66 to 0.55 mm (flutter screen requires 0.2 mm)", risk="Skin buckling and panel flutter; rerun FEA with the new wing position")]
+    P["wing_structure"]["ts_mm"] = 0.55
+    P = place_wing(P, REVE["sm_target_landing"])
+    if write: json.dump(P, open(PARAMS_E, "w"), indent=1)
+    return P
+
+def place_wing(P, sm_target, aft=0.0, frac=0.15, mode="nominal"):
+    """Bisect wing root LE so that SM(M0.3, sea level) = sm_target in the stated fuel state (default: landing, 15 % fuel in the forward tank = most aft CG at low speed)."""
+    P = copy.deepcopy(P); L0 = P["fuselage"]["length"]; cr = Design(P).wing["cr"]; lo, hi = 0.30*L0, L0-REVE["wing_te_clear_m"]-cr      # wing trailing edge must stay inside the airframe
+    for _ in range(30):
+        m = 0.5*(lo+hi); P["wing"]["x_le_root_frac"] = m/L0; R = RevE(P, aft, mode=mode); R.set_fuel(aft, frac)
+        if R.pitch(0.3, 0.0)["SM"] < sm_target: lo = m
+        else: hi = m
+    P["wing"]["x_le_root_frac"] = 0.5*(lo+hi)/L0; return P
+
+def load_E(): return json.load(open(PARAMS_E))
+
+def canard_surface(P):
+    c = P["layout"]["canard"]; return _surface(c["area"], c["ar"], c["taper"], c.get("tc", 0.04), c["x_le"])
+
+_GCACHE = {}
+
+class RevE(Layout):
+    """Layout with VLM-informed canard/wing interference and a movable fuel CG."""
+    def __init__(self, P, fuel_frac_aft=0.0, mach_ramp=(0.85, 1.20), mode="nominal"):
+        self.s = spec_C(); self.s["canard"] = dict(P["layout"]["canard"]); self.base = P; self.P = copy.deepcopy(P)
+        self.mode = mode; self.ramp = mach_ramp; self.k = P["layout"]["interference_k"]
+        self.set_fuel(fuel_frac_aft)
+        self._if = {}
+    def set_fuel(self, aft, frac=1.0):
+        P = self.P; P["mass_kg"]["fuel"] = self.base["mass_kg"]["fuel"]*frac; lay = P["layout"]; x = (1-aft)*lay["fuel_x_fwd_frac"]+aft*lay["fuel_x_aft_frac"]; P["mass_model"]["fuel_x_frac"] = x
+        self.d = Design(P); self.ms = roll(mass_rows(self.d, self.s), self.d)
+        from .stability import Stab
+        self.st = Stab(self.d, mass_state=self.ms)
+    def vlm_factors(self, M):
+        Mv = min(M, 0.8); key = round(Mv, 2)
+        d = self.d; can = canard_surface(self.P)
+        gk = (round(d.wing["x_le"], 3), round(d.wing["area"], 4), round(d.wing["ar"], 3), round(d.wing["taper"], 3), round(can["area"], 4), round(can["x_le"], 3), round(can["ar"], 3), key)
+        if gk not in _GCACHE: _GCACHE[gk] = vlm.interference(d.wing, can, Mv, self.ms["x_cg"], d.wing["area"], d.wing["mac"])
+        r = _GCACHE[gk]
+        if self.mode == "none": w = 0.0
+        elif self.mode == "full": w = 1.5
+        else: w = self.k
+        lo, hi = self.ramp
+        if self.mode in ("nominal", "full"): ramp = 1.0 if M <= lo else (0.0 if M >= hi else 1-(M-lo)/(hi-lo))     # interference fades supersonically (ASSUMED lower bound)
+        else: ramp = 0.0
+        return dict(f_w=1+w*ramp*(r["eta_w"]-1), dx_w=w*ramp*r["dx_w"], f_c=1+w*ramp*(r["eta_c"]-1), raw=r)
+    def pitch(self, M, h, d=None, st=None, ms=None):
+        D = super().pitch(M, h, d, st, ms); d = d or self.d; st = st or self.st; ms = ms or self.ms
+        F = self.vlm_factors(M); S, c = d.wing["area"], d.wing["mac"]; xcg = ms["x_cg"]
+        Dd = st.derivs(M, h)
+        # replace the assumed +10 % canard upwash with the VLM-based factor; scale wing-body lift slope and shift its AC (downwash/upwash field)
+        CLa_wb = Dd["CLa_wb"]*F["f_w"]; x_ac = Dd["x_ac"]+F["dx_w"]
+        cla_c = D["CLa_c"]/1.1*F["f_c"]; arm = (xcg-(xcg-D["lever"]))/c; arm = D["lever"]/c
+        Cm_B = Dd["Cm_B"]
+        Cm_a = CLa_wb*(xcg-x_ac)/c+Cm_B+cla_c*arm
+        CLa = CLa_wb+cla_c
+        D.update(CLa=CLa, Cm_a=Cm_a, Cm_d=cla_c*arm, CLd=cla_c, CLa_c=cla_c, SM=-Cm_a/CLa, x_ac=x_ac, CLa_wb=CLa_wb, f_w=F["f_w"], dx_w=F["dx_w"])
+        D["Cm_q"] = -2*cla_c*arm**2-0.6*(st.VB/(S*c))*0.5-1.0*CLa_wb*(((xcg-x_ac)/c)**2+1/12.0)
+        return D
+
+if __name__ == "__main__":
+    import sys
+    if len(sys.argv) > 1 and sys.argv[1] == "build": P = build(); print("wrote", PARAMS_E, "wing x_le %.3f" % (P["wing"]["x_le_root_frac"]*P["fuselage"]["length"]))

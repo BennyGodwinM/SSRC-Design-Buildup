@@ -2,7 +2,7 @@ name: Deploy Gantt to GitHub Pages
 on:
   push:
     branches: [main]
-    paths: ["gantt/**", "trade/site/**", ".github/workflows/pages.yml"]
+    paths: ["README.md", "gantt/**", "trade/site/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,6 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 gantt/validate.py
+      - run: python3 gantt/build_readme.py --check
       - uses: actions/configure-pages@v5
         with:
           enablement: true

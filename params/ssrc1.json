@@ -13,9 +13,10 @@
  "engine": {
   "model": "P1000",
   "count": 1,
-  "tail_gap": 0.1,
-  "install_loss": 0.94,
-  "aft_taper_frac": 0.2
+  "tail_gap": 0.3,
+  "install_loss": 0.935,
+  "aft_taper_frac": 0.2,
+  "wall_extra_m": 0.004
  },
  "fuselage": {
   "length": 2.8,
@@ -41,18 +42,18 @@
    0.081,
    0.108,
    0.093,
-   0.125,
-   0.1,
-   0.062
+   0.0,
+   0.0,
+   0.0
   ],
-  "_aft_note": "2026-12-11: bulge (r=0.147 at 0.82L) removed and tail taper started at 20 % of engine length after axisymmetric CFD showed 1.1 kN boat-tail drag (area-rule model had truncated-series error). Engine tail-cone envelope must be confirmed with vendor drawing."
+  "_aft_note": "Rev D 2026-12-13: aft knots (0.82,0.92,1.0 L) set to 0 so the engine envelope (duct + casing + wall, design.r_min) fully defines the aft body: 8 mm radial wall over the engine casing (engine.wall_extra_m 0.004), linear tailpipe fairing over a 0.3 m tail gap. Body-fitted axisymmetric CFD (analysis/aft_study.json): Rev C 417 N -> 235 N at M1.1, 3 km. Engine tail-cone envelope still needs vendor drawing (fr0.45 variant: +40 N)."
  },
  "wing": {
   "area": 0.17,
   "aspect_ratio": 1.6,
   "taper": 0.2,
   "tc": 0.04,
-  "x_le_root_frac": 0.712,
+  "x_le_root_frac": 0.662,
   "mac_x_ref": 0.0
  },
  "htail": {
@@ -63,13 +64,13 @@
   "x_le_root_frac": 0.8593715242939948
  },
  "vtail": {
-  "area": 0.109,
+  "area": 0.09,
   "aspect_ratio": 2.4,
   "taper": 0.3,
   "tc": 0.045,
-  "x_le_root_frac": 0.879334140544465,
+  "x_le_root_frac": 0.8900279300492467,
   "count": 1,
-  "_doc": "Rev C fin: thin (4.5 % t/c), unswept-family, sized for Cn_beta >= 0.10 and flutter-screen ratio >= 1.30; chosen from the CFD scan (analysis/fin_scan.json, fin_family*.json). Sweeping did not pay."
+  "_doc": "Rev D fin: area trimmed 0.109 -> 0.09 m2 (same AR 2.4, t/c 4.5 %) because the forward engine raised Cn_beta(M0.3) from 0.10 to 0.69 (0.35 after the trim, floor 0.10); flutter-screen ratio held at 1.30 by re-solving skin thickness (fin_structure.ts_mm). Fin drag in params.cfd_wing_tail.fin_table scaled with area (drag ~ area x (t/c)^2, Rev C fin CFD)."
  },
  "inlet": {
   "capture_margin": 1.1,
@@ -82,7 +83,7 @@
   "excrescence_frac": 0.08
  },
  "mass_kg": {
-  "fuel": 4.09
+  "fuel": 3.7
  },
  "cg_frac_L": 0.585,
  "mass_model": {
@@ -102,7 +103,9 @@
   "avionics_kg": 1.1,
   "contingency_frac": 0.03,
   "gear_kg_A": 1.6,
-  "gear_kg_B": 0.35
+  "gear_kg_B": 0.35,
+  "tailpipe_kg_per_m": 1.0,
+  "tailpipe_ref_gap_m": 0.1
  },
  "options": {
   "_doc": "A = retractable tricycle gear, runway takeoff. B = belly skid + ground rail/truck cradle launch (Reaper precedent). B needs written Boom confirmation that a stay-on-ground launch cradle is permitted.",
@@ -154,7 +157,7 @@
  ],
  "fin_structure": {
   "_doc": "Fin sandwich layup: CFRP skin thickness per face, extra CFRP spar-cap strip (thickness per face, over chord fraction x0..x1). Used by flutter.py and mass.py.",
-  "ts_mm": 1.24,
+  "ts_mm": 1.120982461329549,
   "spar_cap_mm": 0.6,
   "spar_x0": 0.25,
   "spar_x1": 0.45
@@ -164,39 +167,46 @@
   "ts_mm": 0.66
  },
  "cfd_fuselage": {
-  "_doc": "D/q [m2] of lip + outer-wall pressure drag from axisymmetric Euler CFD of the real open-inlet body (see report CFD section)",
+  "_doc": "Rev D: D/q [m2] of lip + outer-wall pressure drag from axisymmetric Euler CFD (f=0.5 mesh) of the Rev D open-inlet body (8 mm wall, 0.3 m tail gap)",
   "table": {
-   "1.2": {
-    "DoQ": 0.006913855194726142,
-    "f": 0.5,
-    "lip_N": 24.936172025110416,
-    "body_N": 463.6617832731434,
-    "base_N": -3.0081062825440705
-   },
    "1.1": {
-    "DoQ": 0.007499362272090327,
+    "DoQ": 0.004287280530793196,
     "f": 0.5,
-    "lip_N": 20.060105757021297,
-    "body_N": 425.26643345610864,
-    "base_N": -37.34443249112671
+    "lip_N": 19.56895702609761,
+    "body_N": 235.01799745660597,
+    "base_N": 19.774286193414277
+   },
+   "1.2": {
+    "DoQ": 0.0039160164042935245,
+    "f": 0.5,
+    "lip_N": 24.59931923802933,
+    "body_N": 252.14318608833864,
+    "base_N": 23.55533388874708
+   },
+   "1.02": {
+    "DoQ": 0.004349802066386217,
+    "f": 0.5,
+    "lip_N": 15.8849399726577,
+    "body_N": 206.2100247850558,
+    "base_N": 6.599711289472208
    },
    "1.3": {
-    "DoQ": 0.006144047671637362,
+    "DoQ": 0.003468441474778352,
     "f": 0.5,
-    "lip_N": 30.290069452516757,
-    "body_N": 479.28732644355523,
-    "base_N": 3.787543151464264
+    "lip_N": 26.917155934038703,
+    "body_N": 260.74978107468235,
+    "base_N": 20.570384972734356
    }
   }
  },
  "cfd_wing_tail": {
-  "_doc": "Rev C 3-D second-order Euler CFD at M1.1, 3 km (255k cells, 12.5 mm). other_DoQ = horizontal surfaces (74.1 N) + body-junction interference (63.3 N, Rev B run minus axisymmetric body), scaled 1/beta. fin_table = fin-on-cylinder CFD at M1.02/1.1/1.2 scaled by 1.057 (full aircraft / cylinder at M1.1). Mesh-refinement correction not yet applied.",
+  "_doc": "Rev C 3-D second-order Euler CFD at M1.1, 3 km (255k cells, 12.5 mm). other_DoQ = horizontal surfaces (74.1 N) + body-junction interference (63.3 N, Rev B run minus axisymmetric body), scaled 1/beta. fin_table = fin-on-cylinder CFD at M1.02/1.1/1.2 scaled by 1.057 (full aircraft / cylinder at M1.1). Mesh-refinement correction not yet applied. Rev D (2026-12-13): rescaled with the same-pipeline 3-D run revD_L3 (fin 88.1 -> 108.3 N, horizontal surfaces 74.1 -> 84.4 N; body-junction interference term held at 63.3 N). The 3-D body drag fell 273 N (axisymmetric: 182 N); the larger 3-D body drop is NOT credited.",
   "M": 1.1,
-  "other_DoQ": 0.0023130423756964028,
+  "other_DoQ": 0.002485746172874492,
   "fin_table": {
-   "1.02": 0.001622,
-   "1.1": 0.001484,
-   "1.2": 0.001297
+   "1.02": 0.0016457193156234054,
+   "1.1": 0.0015057012727405263,
+   "1.2": 0.0013159666783992335
   }
  }
 }

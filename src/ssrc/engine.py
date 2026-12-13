@@ -34,11 +34,14 @@ class Engine:
     eta_t: float = 0.82
     t4: float = None      # calibrated
     source: str = ""
+    ab_T: float = None    # reheat (afterburner) exit total temperature [K]; None = dry engine
+    ab_eta: float = 0.85  # reheat combustion efficiency (ASSUMED; small flame holders are poor, cf. Wren MW54 afterburner tests)
+    ab_dp: float = 0.05   # cold-flow total-pressure loss of reheat duct + flame holder (ASSUMED)
 
     def __post_init__(self):
         self.t4 = self._calibrate()
 
-    def _cycle(self, T4, M, h, throttle=1.0):
+    def _cycle(self, T4, M, h, throttle=1.0, ab=True):
         T0, p0, rho0, a0, _ = isa(h); T0=float(T0); p0=float(p0); a0=float(a0)
         V0 = M*a0
         Tt2 = T0*(1+0.2*M*M); pt0 = p0*(1+0.2*M*M)**3.5
@@ -63,7 +66,13 @@ class Engine:
         if Tt5 <= 0: return 0.0, 0.0, mdot
         prt = (1 - dT45/(T4t*self.eta_t))**(-GAM_H/(GAM_H-1))
         pt5 = pt4/prt*0.98
-        Tt7, pt7 = Tt5, pt5
+        self._last_Tt5 = Tt5; self._last_pt4 = pt4
+        Tt7, pt7 = Tt5, pt5; fab = 0.0
+        if self.ab_T and ab and throttle >= 0.999 and self.ab_T > Tt5:
+            # reheat: fuel added per kg of core air, hot (Rayleigh-type) loss grows with temperature ratio; variable-area nozzle assumed (choked area opens ~ sqrt(Tt7)*pt5/pt7)
+            fab = (1+f)*CP_H*(self.ab_T-Tt5)/(self.ab_eta*LHV-CP_H*self.ab_T)
+            pt7 = pt5*(1-self.ab_dp-0.04*(self.ab_T/Tt5-1)); Tt7 = self.ab_T
+            f = f + fab                                  # total fuel per kg air for the exit mass flow / fuel bookkeeping
         npr = pt7/p0
         if npr > 1.893:
             Vj = np.sqrt(2*GAM_H*R/(GAM_H+1)*Tt7)
@@ -79,7 +88,7 @@ class Engine:
 
     def _calibrate(self):
         def err(T4):
-            F, mf, md = self._cycle(T4, 0.0, 0.0)
+            F, mf, md = self._cycle(T4, 0.0, 0.0, ab=False)
             return F - self.thrust_sl
         # mass flow is an input at static; scale handled by mdot_sl
         return brentq(err, 900, 1900)
@@ -97,6 +106,11 @@ ENGINES = {
  "P550": Engine("JetCat P550-PRO-GH", 550, 0.93, 4.90+0.9, 0.175, 0.40, 0.144, pr0=3.8, source="JetCat P550-PRO data sheet; accessories ASSUMED"),
  "P1000": Engine("JetCat P1000-PRO", 1100, 1.80, 11.35+1.2, 0.234, 0.55, 0.136, pr0=4.0, source="JetCat P1000-PRO data sheet; accessories, length ASSUMED"),
  "TJ100": Engine("PBS TJ100", 1200, 2.2, 17.6, 0.272, 0.625, 0.116, pr0=4.0, source="PBS TJ100 (Wikipedia 1100-1250 N, 17.6 kg); mdot ASSUMED; exceeds practical mass budget"),
+
+ # ---- Rev D engine study options (analysis/engine_study.json). Reheat modules are ASSUMED designs: no commercial micro-reheat exists.
+ "P1000AB": Engine("JetCat P1000-PRO + reheat module", 1100, 1.80, 11.35+1.2+2.4, 0.234, 0.55+0.45, 0.136, pr0=4.0, ab_T=1450.0, source="P1000 data sheet + ASSUMED 0.45 m, 2.4 kg reheat module with variable nozzle"),
+ "P550AB": Engine("JetCat P550-PRO + reheat module", 550, 0.93, 4.90+0.9+1.8, 0.175, 0.40+0.40, 0.144, pr0=3.8, ab_T=1450.0, source="P550 data sheet + ASSUMED 0.40 m, 1.8 kg reheat module"),
+ "TJ150": Engine("PBS TJ150", 1500, 2.6, 17.1, 0.272, 0.636, 0.116, pr0=4.0, source="PBS TJ150 (1500 N, 17.1 kg, 636 mm, 272 mm: pbs.cz / Wikipedia); mdot, SFC ASSUMED"),
 }
 
 if __name__ == "__main__":

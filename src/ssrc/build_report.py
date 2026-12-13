@@ -5,6 +5,7 @@ from .design import ROOT
 from .engine import ENGINES
 from .revB_text import section as revB_section
 from .revC_text import section as revC_section
+from .revD_text import section as revD_section
 from .units import to_us_markdown
 
 REFS = [
@@ -47,6 +48,10 @@ REFS = [
  ("AeroSandbox (Sharpe)", "https://github.com/peterdsharpe/AeroSandbox"),
  ("CadQuery", "https://github.com/CadQuery/cadquery"),
  ("Research synthesis for this project (internal)", "docs/research/references-report.md"),
+ ("PBS TJ150 (Wikipedia summary of manufacturer data)", "https://en.wikipedia.org/wiki/PBS_TJ150"),
+ ("PBS TJ200 data page", "https://www.pbs.cz/en/aerospace/aircraft-engines/pbs-tj200"),
+ ("Engineering an afterburner for a miniature gas turbine engine (Wren MW54), Aircraft Eng. Aerospace Tech. 2005", "https://www.emeraldinsight.com/doi/abs/10.1108/00022660510585929"),
+ ("Improving the thrust-to-weight ratio of a JetCat P100-RX small turbojet (AIAA, Oklahoma State)", "https://core.ac.uk/download/395415818.pdf"),
 ]
 def R(*ns): return "[" + ", ".join(f"R{n}" for n in ns) + "]"
 
@@ -81,12 +86,13 @@ def build():
 
 This report documents the initial design of SSRC-1, an uncrewed, air-breathing RC aircraft intended to satisfy the Boom Supersonic amateur supersonic prize: true Mach 1.0 or more for 5 s in level or climbing flight on each of two flights in one day, with a maximum takeoff mass of 25 kg including fuel and gear {R(1)}. The design target set by the chief engineer is Mach {P['mission']['mach_target']}. A parametric model chain (engine cycle, area-rule wave drag, drag/lift buildup, mass, stability and control, mission, nonlinear dash simulation, Monte-Carlo error model) was built around a single parameter file and cross-checked with AeroSandbox, DUST (low-speed), OpenFOAM (Euler, M1.2) and CalculiX FEA.
 
-**Principal findings.** (1) A single JetCat P1000-class engine (1,100 N static, about {X['thrust'][1.2]:.0f} N installed at M1.2 and 3,000 m in the cycle model) is the smallest commercially available engine that closes the thrust budget; engines of 300 to 550 N cannot reach Mach 1 at this mass. (2) Under the model, thrust-to-drag at M1.2 and 3,000 m is {td[1.2]:.2f} and at M1.1 is {td[1.1]:.2f}; the maximum level Mach number is {mlm[3000][0]:.2f} at 3,000 m and {mlm[3000][1]:.2f} with a 15 percent thrust margin. With the CFD-corrected drag of Revision B, M1.2 is not reachable at 3 km (see B4), while the prize threshold (M1.02 indicated) has a margin of about {100*(td[1.05]-1):.0f} percent. (3) Test altitude is a first-order design variable: the same aircraft is predicted to reach M{mlm[0][0]:.2f} at sea level and M{mlm[5000][0]:.2f} at 5,000 m. (4) After applying the six mass reductions the roll-up is {X['mass']:.2f} kg against the {mt} kg cap (margin {X['mass_gap']:.2f} kg; the first roll-up was 25.55 kg). (5) The aircraft is statically stable but has low damping (about 0.1) in pitch and yaw at transonic and supersonic speed, so a stability-augmentation system is mandatory. (6) **Revision B (Sec. B3):** axisymmetric second-order CFD resolved the earlier 2,160 N versus 345 N discrepancy: the area-rule solver's truncated Fourier series under-predicted the aft boat-tail drag by about 4 times. With CFD-based fuselage drag the maximum level Mach at 3 km falls to 1.11, M1.2 needs about 5 km and M1.1 is a 1.8 percent pass at 3 km (Sec. B4); a reshaped aft body halves the fuselage drag. (7) The regulatory path (14 CFR 91.817 and the 55 lb threshold) and the supersonic range (about 12 km of straight track) are the least resolved risks.
+**Principal findings.** (Findings 1 to 6 were written for Revisions A and B; Revisions C and D, which precede Section 1, supersede their drag, mass, centre-of-gravity and performance numbers.) (1) A single JetCat P1000-class engine (1,100 N static, about {X['thrust'][1.2]:.0f} N installed at M1.2 and 3,000 m in the cycle model) is the smallest commercially available engine that closes the thrust budget; engines of 300 to 550 N cannot reach Mach 1 at this mass. (2) Under the model, thrust-to-drag at M1.2 and 3,000 m is {td[1.2]:.2f} and at M1.1 is {td[1.1]:.2f}; the maximum level Mach number is {mlm[3000][0]:.2f} at 3,000 m and {mlm[3000][1]:.2f} with a 15 percent thrust margin. With the CFD-corrected drag of Revision B, M1.2 is not reachable at 3 km (see B4), while the prize threshold (M1.02 indicated) has a margin of about {100*(td[1.05]-1):.0f} percent. (3) Test altitude is a first-order design variable: the same aircraft is predicted to reach M{mlm[0][0]:.2f} at sea level and M{mlm[5000][0]:.2f} at 5,000 m. (4) After applying the six mass reductions the roll-up is {X['mass']:.2f} kg against the {mt} kg cap (margin {X['mass_gap']:.2f} kg; the first roll-up was 25.55 kg). (5) The aircraft is statically stable but has low damping (about 0.1) in pitch and yaw at transonic and supersonic speed, so a stability-augmentation system is mandatory. (6) **Revision B (Sec. B3):** axisymmetric second-order CFD resolved the earlier 2,160 N versus 345 N discrepancy: the area-rule solver's truncated Fourier series under-predicted the aft boat-tail drag by about 4 times. With CFD-based fuselage drag the maximum level Mach at 3 km falls to 1.11, M1.2 needs about 5 km and M1.1 is a 1.8 percent pass at 3 km (Sec. B4); a reshaped aft body halves the fuselage drag. (7) **Revision D (Sec. D):** body-fitted CFD showed 90 percent of the aft-body drag is made in the last 0.55 m of the shell; an 8 mm shell over the engine and a 0.2 m longer tailpipe fairing cut the body pressure drag at M1.1 from 417 N to 235 N, lifting T/D at M1.1 and 3 km from 0.86 to 1.04 (1.14 at 5 km); no larger engine or reheat fits the 55 lb cap. (8) The regulatory path (14 CFR 91.817 and the 55 lb threshold) and the supersonic range (about 12 km of straight track) are the least resolved risks.
 
 <div class="pb"></div>
 
 """)
     A(revB_section(fig))
+    A(revD_section(fig, REFS))
     A(revC_section(fig))
     A(f"""
 <div class="pb"></div>

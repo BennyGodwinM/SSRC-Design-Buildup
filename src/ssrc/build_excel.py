@@ -25,7 +25,7 @@ def build(path=os.path.join(ROOT, "models", "excel", "SSRC1_Design_Workbook.xlsx
     ws = wb.active; ws.title = "README"
     for r in [["SSRC-1 design workbook (initial design, Phase 1-2)"], ["Generated from params/ssrc1.json by `python3 -m ssrc.build_all`. Do not hand-edit values on model sheets; edit the JSON and regenerate."],
               ["Blue font = input. Sheets with live formulas: Mass, Mission, Criteria, Risk. Other sheets hold model output tables with provenance."],
-              ["Sheets: Params, Requirements, Mass, Engines, Aero, Performance, Mission, SandC, Criteria, MonteCarlo, FEA, VandV, Risk"],
+              ["Sheets: Params, Requirements, Mass, Engines, Aero, Performance, Mission, SandC, Criteria, MonteCarlo, FEA, VandV, Risk, CFD_RevB/C, AftBody_RevD, Perf_RevD, Engine_RevD"],
               ["Status: first-pass models; uncertainty stated per sheet. See docs/report/SSRC1_Technical_Report.pdf for method and caveats."]]:
         ws.append(r)
     ws["A1"].font = Font(bold=True, size=14); ws.column_dimensions["A"].width = 130
@@ -134,7 +134,7 @@ def build(path=os.path.join(ROOT, "models", "excel", "SSRC1_Design_Workbook.xlsx
             for r in rows_fn(json.load(open(path))): ws.append(r)
         else: ws.append(["(not yet generated)"])
         widths(ws, [24]+[18]*(len(cols)-1)); return ws
-    jsheet("MonteCarlo", os.path.join(ROOT, "analysis", "montecarlo.json"), ["Altitude [m]", "P(Boom: M>=1.02 for 5 s)", "P(M>=1.18 for 5 s)", "Mmax p10", "Mmax p50", "Mmax p90"],
+    jsheet("MonteCarlo", os.path.join(ROOT, "analysis", "mc_revD.json" if os.path.exists(os.path.join(ROOT, "analysis", "mc_revD.json")) else "montecarlo.json"), ["Altitude [m]", "P(Boom: M>=1.02 for 5 s)", "P(M>=1.18 for 5 s)", "Mmax p10", "Mmax p50", "Mmax p90"],
            lambda j: [[k, v["P_boom"], v["P_M120"], v["Mmax_p10"], v["Mmax_p50"], v["Mmax_p90"]] for k, v in j.items()])
     jsheet("FEA", os.path.join(ROOT, "analysis", "fea_results.json"), ["Model", "Criticality", "Load [N]", "Tip U [mm]", "von Mises max [MPa] (equivalent solid)", "Mode 1 [Hz]", "Mode 2 [Hz]"],
            lambda j: [[k, v.get("criticality"), v.get("load_N"), (v.get("tip_U_mm") or [None]*3)[2] if v.get("tip_U_mm") and abs(v["tip_U_mm"][2]) > 1e-9 else (v.get("tip_U_mm") or [None, None])[1], v.get("vm_max_MPa"), (v.get("freq_Hz") or [None, None])[0], (v.get("freq_Hz") or [None, None])[1]] for k, v in j.items()])
@@ -169,6 +169,36 @@ def build(path=os.path.join(ROOT, "models", "excel", "SSRC1_Design_Workbook.xlsx
             ws.append([r_["name"], r_.get("M", 1.1), r_.get("level", "L3"), r_["tc"], round(r_["area"], 4), None, round(r_["sweep_le"], 1), r_.get("mid"), round(r_["fin_N"], 1), None, round(r_["fin_N"]/r_["area"], 0)])
             rr = ws.max_row; ws.cell(rr, 6, f"=E{rr}*M2TOFT2"); ws.cell(rr, 10, f"=I{rr}*N2LBF")
     widths(ws, [14, 8, 8, 8, 10, 10, 12, 14, 12, 12, 14])
+    # ---- Rev D: aft-body study, performance, engines (values with provenance; US columns are live formulas)
+    rd_path = os.path.join(ROOT, "analysis", "revD_results.json")
+    if os.path.exists(rd_path):
+        rd = _j.load(open(rd_path))
+        ws = wb.create_sheet("AftBody_RevD"); hdr(ws, 1, ["Variant key", "Mach", "Mesh f", "Overrides (params)", "Outer wall [N]", "Outer wall [lbf]", "Lip [N]", "Base [N]", "r_max [m]", "r_max [ft]", "Fus. volume [m3]", "Wetted [m2]"])
+        for k, v in rd["aft"].items():
+            ws.append([v["tag"], v["M"], v["f"], _j.dumps(v["over"]) if v.get("over") else "(Rev C params)", round(v["body"], 1), None, round(v["lip"], 1), round(v["base"], 1), round(v["rmax"], 4), None, round(v["Vfus"], 4), round(v["Swet"], 3)])
+            rr = ws.max_row; ws.cell(rr, 6, f"=E{rr}*N2LBF"); ws.cell(rr, 10, f"=I{rr}*M2FT")
+        widths(ws, [16, 7, 8, 70, 14, 14, 10, 10, 10, 10, 14, 12])
+        ws = wb.create_sheet("Perf_RevD"); hdr(ws, 1, ["Config", "Altitude [m]", "Altitude [ft]", "T/D M1.02", "T/D M1.1", "T/D M1.2", "Max level Mach", "Max Mach, 15 % margin", "T M1.1 [N]", "T M1.1 [lbf]", "D M1.1 [N]", "D M1.1 [lbf]"])
+        for cfg in ("revC", "revD"):
+            for h, a in rd[cfg]["perf"].items():
+                ws.append([cfg, int(h), None, a["TD"]["1.02"], a["TD"]["1.1"], a["TD"]["1.2"], a["maxM"], a["maxM_m15"], a["T_N"]["1.1"], None, a["D_N"]["1.1"], None])
+                rr = ws.max_row; ws.cell(rr, 3, f"=B{rr}*M2FT"); ws.cell(rr, 10, f"=I{rr}*N2LBF"); ws.cell(rr, 12, f"=K{rr}*N2LBF")
+        ws.append([]); ws.append(["Drag budget at 3 km, mid-mission mass [N]", "Config", "Mach", "Friction", "Body (CFD)", "Wing/tail/fin", "Base", "Induced", "Total"])
+        for cfg in ("revC", "revD"):
+            for M, b_ in rd[cfg]["bd"].items(): ws.append(["", cfg, M, round(b_["friction"], 1), round(b_["body_cfd"], 1), round(b_["wing_tail_fin"], 1), round(b_["base"], 1), round(b_["induced"], 1), round(b_["total"], 1)])
+        ws.append([]); ws.append(["Stability", "Config", "Mach", "Static margin [%]", "Cn_beta [1/rad]", "Trim tail deflection [deg]"])
+        for cfg in ("revC", "revD"):
+            for M, b_ in rd[cfg]["stab"].items(): ws.append(["", cfg, M, round(b_["SM_pct"], 1), round(b_["Cn_b"], 3), round(b_["delta_deg"], 2)])
+        widths(ws, [34, 12, 12, 12, 12, 12, 14, 18, 12, 12, 12, 12])
+        ws = wb.create_sheet("Engine_RevD"); hdr(ws, 1, ["Option", "Static thrust [N]", "Engine mass [kg]", "Engine mass [lb]", "Aircraft mass [kg]", "Margin to cap [kg]", "Margin [lb]", "Fuel [kg]", "Mission closes", "T/D M1.1 3 km", "T/D M1.1 5 km", "T/D M1.2 3 km", "Source / assumption"])
+        for k, e in rd["engines"].items():
+            if k.startswith("_"): continue
+            ws.append([e["label"], e["thrust_sl"], e["mass_engine"], None, round(e["mass_total"], 2), round(e["margin"], 2), None, e["fuel_kg"], e["mission_closes"], round(e["TD"]["3000_1.1"], 3), round(e["TD"]["5000_1.1"], 3), round(e["TD"]["3000_1.2"], 3), ENGINES[k].source])
+            rr = ws.max_row; ws.cell(rr, 4, f"=C{rr}*KG2LB"); ws.cell(rr, 7, f"=F{rr}*KG2LB")
+        ws.append([]); ws.append(["Sensitivity (baseline, 3 km)", "T/D M1.02", "T/D M1.1", "T/D M1.2"])
+        for n, v in rd["engines"]["_sens_3km"].items(): ws.append([n, round(v["1.02"], 3), round(v["1.1"], 3), round(v["1.2"], 3)])
+        ws.append(["Static exhaust temperature in cycle model [C] (data sheet max 750)", round(rd["engines"]["_egt_static_C"], 0)])
+        widths(ws, [44, 14, 14, 14, 16, 16, 12, 10, 12, 14, 14, 14, 90])
     # ---- Units (named constants used by the US columns)
     ws = wb.create_sheet("Units"); hdr(ws, 1, ["Name", "Factor", "Meaning"])
     from openpyxl.workbook.defined_name import DefinedName
@@ -179,8 +209,8 @@ def build(path=os.path.join(ROOT, "models", "excel", "SSRC1_Design_Workbook.xlsx
     widths(ws, [12, 14, 30])
     # ---- Risk (live scoring)
     ws = wb.create_sheet("Risk"); hdr(ws, 1, ["ID", "Risk", "Likelihood (1-5)", "Consequence (1-5)", "Score", "Mitigation", "Owner/Phase"])
-    risks = [("K1", "Rev B: T/D 0.95 at M1.2 and 1.02 at M1.1 (3 km); wing/tail drag unverified, fuselage CFD +/-15 %", 5, 5, "Design point M1.1, test at 4-5 km; 3-D second-order CFD; thrust-rig test; reheat research", "Phase 3"),
-             ("K2", "Mass margin only 0.22 kg (24.68 kg model, 3 % contingency)", 3, 5, "Weigh parts early; reductions already applied; shorten mission", "Phase 4/6"),
+    risks = [("K1", "Rev D: T/D 1.01 at M1.2 and 1.04 at M1.1 (3 km); 3-D CFD on standard mesh only, thrust +/-15 %, engine EGT in model above data-sheet limit", 5, 5, "Design point M1.1, test at 4-5 km; 3-D second-order CFD; thrust-rig test; reheat research", "Phase 3"),
+             ("K2", "Mass margin only 0.68 kg (24.22 kg model, 3 % contingency); reheat or larger engine would exceed the cap", 3, 5, "Weigh parts early; reductions already applied; shorten mission", "Phase 4/6"),
              ("K3", "Engine thrust at M>1 and at altitude is cycle-model only (+/-15 %); inlet recovery unproven at this scale", 3, 5, "Engine test with ram-air rig; inlet wind-tunnel; use datasheet-plus-margin", "Phase 3"),
              ("K4", "Fin/tail flutter and divergence at q ~100 kPa (Rev B fin: 5.5 % t/c, spar caps, 111 Hz; baseline 88 Hz)", 2, 5, "Revised fin adopted; ground vibration test; flutter analysis with unsteady aero", "Phase 4"),
              ("K5", "Low pitch/yaw damping transonic: SAS is mandatory; SAS failure is loss of aircraft", 3, 5, "Dual-redundant IMU, rate-limited SAS, hardware failsafe", "Phase 5"),

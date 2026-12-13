@@ -13,7 +13,7 @@
 
 This report documents the initial design of SSRC-1, an uncrewed, air-breathing RC aircraft intended to satisfy the Boom Supersonic amateur supersonic prize: true Mach 1.0 or more for 5 s in level or climbing flight on each of two flights in one day, with a maximum takeoff mass of 55.1 lb (25 kg) including fuel and gear [R1]. The design target set by the chief engineer is Mach 1.1. A parametric model chain (engine cycle, area-rule wave drag, drag/lift buildup, mass, stability and control, mission, nonlinear dash simulation, Monte-Carlo error model) was built around a single parameter file and cross-checked with AeroSandbox, DUST (low-speed), OpenFOAM (Euler, M1.2) and CalculiX FEA.
 
-**Principal findings.** (1) A single JetCat P1000-class engine (247 lbf (1,100 N) static, about 228 lbf (1015 N) installed at M1.2 and 9,843 ft (3,000 m) in the cycle model) is the smallest commercially available engine that closes the thrust budget; engines of 67.4 to 124 lbf (300 to 550 N) cannot reach Mach 1 at this mass. (2) Under the model, thrust-to-drag at M1.2 and 9,843 ft (3,000 m) is 0.82 and at M1.1 is 0.86; the maximum level Mach number is 0.99 at 9,843 ft (3,000 m) and 0.99 with a 15 percent thrust margin. With the CFD-corrected drag of Revision B, M1.2 is not reachable at 9,843 ft (3 km) (see B4), while the prize threshold (M1.02 indicated) has a margin of about -11 percent. (3) Test altitude is a first-order design variable: the same aircraft is predicted to reach M0.99 at sea level and M1.02 at 16,404 ft (5,000 m). (4) After applying the six mass reductions the roll-up is 54.5 lb (24.71 kg) against the 54.9 lb (24.9 kg) cap (margin 0.419 lb (0.19 kg); the first roll-up was 56.3 lb (25.55 kg)). (5) The aircraft is statically stable but has low damping (about 0.1) in pitch and yaw at transonic and supersonic speed, so a stability-augmentation system is mandatory. (6) **Revision B (Sec. B3):** axisymmetric second-order CFD resolved the earlier 486 lbf (2,160 N) versus 77.6 lbf (345 N) discrepancy: the area-rule solver's truncated Fourier series under-predicted the aft boat-tail drag by about 4 times. With CFD-based fuselage drag the maximum level Mach at 9,843 ft (3 km) falls to 1.11, M1.2 needs about 16,404 ft (5 km) and M1.1 is a 1.8 percent pass at 9,843 ft (3 km) (Sec. B4); a reshaped aft body halves the fuselage drag. (7) The regulatory path (14 CFR 91.817 and the 55 lb threshold) and the supersonic range (about 7.46 mi (12 km) of straight track) are the least resolved risks.
+**Principal findings.** (Findings 1 to 6 were written for Revisions A and B; Revisions C and D, which precede Section 1, supersede their drag, mass, centre-of-gravity and performance numbers.) (1) A single JetCat P1000-class engine (247 lbf (1,100 N) static, about 227 lbf (1009 N) installed at M1.2 and 9,843 ft (3,000 m) in the cycle model) is the smallest commercially available engine that closes the thrust budget; engines of 67.4 to 124 lbf (300 to 550 N) cannot reach Mach 1 at this mass. (2) Under the model, thrust-to-drag at M1.2 and 9,843 ft (3,000 m) is 1.01 and at M1.1 is 1.04; the maximum level Mach number is 1.21 at 9,843 ft (3,000 m) and 0.99 with a 15 percent thrust margin. With the CFD-corrected drag of Revision B, M1.2 is not reachable at 9,843 ft (3 km) (see B4), while the prize threshold (M1.02 indicated) has a margin of about 9 percent. (3) Test altitude is a first-order design variable: the same aircraft is predicted to reach M1.00 at sea level and M1.39 at 16,404 ft (5,000 m). (4) After applying the six mass reductions the roll-up is 53.4 lb (24.22 kg) against the 54.9 lb (24.9 kg) cap (margin 1.50 lb (0.68 kg); the first roll-up was 56.3 lb (25.55 kg)). (5) The aircraft is statically stable but has low damping (about 0.1) in pitch and yaw at transonic and supersonic speed, so a stability-augmentation system is mandatory. (6) **Revision B (Sec. B3):** axisymmetric second-order CFD resolved the earlier 486 lbf (2,160 N) versus 77.6 lbf (345 N) discrepancy: the area-rule solver's truncated Fourier series under-predicted the aft boat-tail drag by about 4 times. With CFD-based fuselage drag the maximum level Mach at 9,843 ft (3 km) falls to 1.11, M1.2 needs about 16,404 ft (5 km) and M1.1 is a 1.8 percent pass at 9,843 ft (3 km) (Sec. B4); a reshaped aft body halves the fuselage drag. (7) **Revision D (Sec. D):** body-fitted CFD showed 90 percent of the aft-body drag is made in the last 1.80 ft (0.55 m) of the shell; an 0.315 in (8 mm) shell over the engine and a 0.656 ft (0.2 m) longer tailpipe fairing cut the body pressure drag at M1.1 from 93.7 lbf (417 N) to 52.8 lbf (235 N), lifting T/D at M1.1 and 9,843 ft (3 km) from 0.86 to 1.04 (1.14 at 16,404 ft (5 km)); no larger engine or reheat fits the 55 lb cap. (8) The regulatory path (14 CFR 91.817 and the 55 lb threshold) and the supersonic range (about 7.46 mi (12 km) of straight track) are the least resolved risks.
 
 <div class="pb"></div>
 
@@ -25,7 +25,7 @@ Revision B supersedes the corresponding numbers elsewhere in this report where t
 
 ### B1. Mass reduction (cap met, margin small)
 
-The six reductions from the previous workbook are now applied in `params/ssrc1.json` (`mass_reductions`) and flow through `mass.py`, the workbook and the stability model. Total removed 2.65 lb (1.20 kg). The fin gained 0.110 lb (0.05 kg) (spar caps), and fuel rose to 9.02 lb (4.09 kg) because the closed mission fuel changed with the drag correction (B3). Result: **54.4 lb (24.68 kg) against the 54.9 lb (24.9 kg) cap, margin 0.485 lb (0.22 kg)** (previously 56.3 lb (25.55 kg), 1.43 lb (0.65 kg) over). The 3 percent contingency is thin for an unbuilt airframe; the margin is therefore a statement about the model, not about a weighed aircraft.
+The six reductions from the previous workbook are now applied in `params/ssrc1.json` (`mass_reductions`) and flow through `mass.py`, the workbook and the stability model. Total removed 2.65 lb (1.20 kg). The fin gained 0.110 lb (0.05 kg) (spar caps), and fuel rose to 8.16 lb (3.70 kg) because the closed mission fuel changed with the drag correction (B3). Result: **54.4 lb (24.68 kg) against the 54.9 lb (24.9 kg) cap, margin 0.485 lb (0.22 kg)** (previously 56.3 lb (25.55 kg), 1.43 lb (0.65 kg) over). The 3 percent contingency is thin for an unbuilt airframe; the margin is therefore a statement about the model, not about a weighed aircraft.
 
 | ID | Reduction | kg | Main risk |
 |---|---|---|---|
@@ -45,9 +45,9 @@ Method: a CalculiX S8R composite-shell model of the fin (CFRP skins, foam core, 
 | Case | Thickness | Spar cap | First bending | Tip deflection at ultimate side load | Flutter Mach / design Mach (sea level) | Root skin stress at ultimate |
 |---|---|---|---|---|---|---|
 | Baseline | 4.5 % | none | 87.7 Hz | 2.27 in (57.6 mm) | 1.18 | 298 MPa |
-| **Revised (adopted)** | **5.5 %** | **0.0236 in (0.6 mm) over 25 to 45 % chord** | **82 Hz** | **1.81 in (46 mm)** | **1.30** | **157 MPa** |
+| **Revised (adopted)** | **5.5 %** | **0.0236 in (0.6 mm) over 25 to 45 % chord** | **91 Hz** | **1.61 in (41 mm)** | **1.30** | **153 MPa** |
 
-Fin mass 1.65 lb (0.749 kg). At 9,843 ft (3 km) the ratio is 1.45. The thickness increase costs less than 0.225 lbf (1 N) of drag in the engineering model. The root skin stress is a beam estimate and is the next number to check against a laminate allowable. **Limit of this evidence:** TN 4197 is a screening rule; the transonic dip, control-surface and root joint effects need a ground vibration test and an unsteady (doublet-lattice or CFD-coupled) flutter analysis in Phase 4. No flutter-margin claim should be read as a clearance.
+Fin mass 1.29 lb (0.587 kg). At 9,843 ft (3 km) the ratio is 1.44. The thickness increase costs less than 0.225 lbf (1 N) of drag in the engineering model. The root skin stress is a beam estimate and is the next number to check against a laminate allowable. **Limit of this evidence:** TN 4197 is a screening rule; the transonic dip, control-surface and root joint effects need a ground vibration test and an unsteady (doublet-lattice or CFD-coupled) flutter analysis in Phase 4. No flutter-margin claim should be read as a clearance.
 
 ### B3. CFD refinement: the discrepancy is explained, and it was an error in the area-rule model
 
@@ -100,6 +100,147 @@ A second-order 3-D Euler run (rhoCentralFoam, 254 thousand cells, 0.492 in (12.5
 **This means the present SSRC-1 cannot reach M1.02 below about 19,685 ft (6 km).** Caveats: the mesh is coarse (tips of the 4 percent wing are under-resolved, so some of the increment may be numerical dissipation; a refinement study is the first check), and only M1.1 was run. The cause is understood and fixable in the design: sweep the fin so that its normal Mach number is subsonic (mid-chord sweep above about 25 degrees at M1.1, 34 degrees at M1.2) and re-check thickness for flutter; a fin with 55 degrees leading-edge sweep and a similar area removes most of the 71.9 lbf (320 N) in linear theory. This needs a Cn_beta and flutter re-sizing, so it is not yet in the baseline. The Monte-Carlo (analysis/montecarlo.json, 9,843 to 16,404 ft (3 to 5 km), 73 to 93 percent prize success) was run before this correction and is stale again.
 
 **Open items after Revision B:** three-dimensional second-order CFD for wing, tail and interference drag; additive-drag bookkeeping with a converged duct; engine tail-cone envelope; thrust-rig test (docs/thrust_rig_test_plan.md); ground vibration test and unsteady flutter analysis; Benny's decisions on Mach commitment, Boom query and test range remain open.
+
+
+## Revision D: aft-body redesign and engine-thrust study (2026-12-13)
+
+Revision D supersedes the aft-body, fuselage drag, mass, centre-of-gravity and performance numbers of Revision C. **Result: the body pressure drag at M1.1 falls from 97.3 lbf (433 N) to 56.4 lbf (251 N) (lip included) and total drag at M1.1 and 9,800 ft (9,843 ft (3 km)) falls from 252 lbf (1120 N) to 205 lbf (914 N). The thrust-to-drag ratio at M1.1 rises from 0.86 to 1.04 at 9,843 ft (3 km) (1.14 at 16,404 ft (5 km)). M1.1 is now reachable at 9,843 ft (3 km) (a 4 percent pass, thin), the prize threshold (M1.02) has 12 percent margin at 9,843 ft (3 km) and 22 percent at 16,404 ft (5 km), and the M1.2 stretch is marginal at 9,843 ft (3 km) (1.01) and 10 percent at 16,404 ft (5 km).** A full-aircraft 3-D CFD run of the Rev D layout (D4) confirms the reduction (total 194 lbf (861 N) to 139 lbf (619 N) in the same pipeline) but shows the fin and horizontal tail 6.74 lbf (30 N) worse; that is included. No larger engine or reheat module fits within the 55 lb cap (D7).
+
+### D1. Where the Rev C aft-body drag came from
+
+The body-fitted axisymmetric CFD (open sharp-lip inlet, duct, engine-face demand, jet; second-order rhoCentralFoam; verified against Taylor-Maccoll, three meshes within 2 percent; see B3) integrates to the outer-wall pressure drag. Plotting its cumulative value along the body (<figure><img src="../../figures/revD_aftbody.png" style="width:100%"/><figcaption>Figure D1. Body profiles and cumulative outer-wall pressure drag (axisymmetric body-fitted CFD, M1.1, 9,800 ft).</figcaption></figure>
+) shows that the forebody and the cylindrical engine bay cost only about 8.99 lbf (40 N) of the 93.7 lbf (417 N): **84.1 lbf (374 N) (90 percent) is generated in the last 1.80 ft (0.55 m), where the shell closes from 0.430 ft (0.131 m) radius to 0.203 ft (0.062 m).** Two things set that drag: the area being closed (the shell was 0.551 in (14 mm) outboard of the engine casing, so the closure started at radius 0.430 ft (0.131 m) instead of 0.410 ft (0.125 m)) and the length over which it closes (boat-tail drag scales roughly as area change squared over length).
+
+### D2. Aft-body scan (body-fitted CFD, M1.1, 9,800 ft, f = 0.35 mesh, about 100 s per case)
+
+| Variant | Outer-wall drag [lbf (N)] | vs Rev C [%] | Note |
+|---|---|---|---|
+| Rev C aft body (knots + 0.551 in (14 mm) wall) | 93.7 (417) | +0 | Reference |
+| Knot-free: engine envelope alone defines the aft body | 101 (451) | +8 | Isolates the envelope |
+| ... taper exponent 1.5 (fast early closure) | 120 (534) | +28 | Worse |
+| ... taper exponent 0.6 (late closure) | 112 (497) | +19 | Worse |
+| ... wall over engine 0.551 to 0.315 in (14 to 8 mm) | 72.4 (322) | -23 | Largest single lever |
+| ... wall 0.236 in (6 mm) | 68.3 (304) | -27 | Limit of the idea (little clearance) |
+| 0.315 in (8 mm) wall, exponent 1.25 | 77.1 (343) | -18 | Straight taper is best |
+| 0.315 in (8 mm) wall, exponent 0.8 | 74.4 (331) | -21 | Straight taper is best |
+| 0.315 in (8 mm) wall, taper starts at 45 % of engine length | 99.1 (441) | +6 | Envelope risk: engine tail-cone not as tapered as assumed |
+| **Rev D: 0.315 in (8 mm) wall, engine 0.656 ft (0.2 m) forward (tail gap 0.984 ft (0.3 m))** | 52.8 (235) | -44 | Adopted |
+| Rev D with late taper start (45 %) | 61.8 (275) | -34 | Rev D envelope-risk case |
+| Engine 1.31 ft (0.4 m) forward (tail gap 1.64 ft (0.5 m)) | 43.8 (195) | -53 | Needs 0.558 ft (0.17 m) wing shift, high stability margin |
+| Body 1.31 ft (0.4 m) longer, engine unmoved | 40.7 (181) | -57 | Costs 1.31 ft (0.4 m) of shell and tail arm |
+
+<figure><img src="../../figures/revD_aftscan.png" style="width:100%"/><figcaption>Figure D2. Outer-wall pressure drag of the aft-body variants.</figcaption></figure>
+
+
+Reading the scan: (1) wall thickness over the engine is the strongest lever: 0.551 to 0.315 in (14 to 8 mm) radial wall (casing radius 4.61 in (117 mm), so the shell sits at 4.92 in (125 mm)) cuts 29 percent of the knot-free drag (23 percent of the Rev C drag) because the closed area scales with radius squared. (2) A straight conical tailpipe fairing is best; curved closures in either direction cost 3 to 7 percent. (3) Moving the engine forward lengthens the tailpipe fairing and cuts drag a further 27 percent for 0.656 ft (0.2 m). The price is that the tailpipe between the engine nozzle and the exit becomes a 0.984 ft (0.3 m) heat-resistant duct (0.441 lb (0.2 kg) assumed, 0.5 percent thrust loss assumed). (4) **Risk:** if the real engine tail cone does not allow the fairing to start 20 percent into the engine length (the vendor drawing is still missing), a 45 percent start adds 8.99 lbf (40 N) for the Rev D body and 27.0 lbf (120 N) for the 0.315 in (8 mm) shell alone.
+
+### D3. Adopted Rev D configuration
+
+Changes in `params/ssrc1.json`: aft fuselage knots removed so that the engine envelope defines the aft body; radial wall over the engine casing 0.551 to 0.315 in (14 to 8 mm) (`engine.wall_extra_m`); tail gap 0.328 to 0.984 ft (0.1 to 0.3 m) (engine face moves 0.656 ft (0.2 m) forward); wing root leading edge moved 0.459 ft (0.14 m) forward so that the subsonic static margin stays near the Rev C value (it rises from 10 to 15 percent, because the slimmer shell is also less destabilising); installation loss 0.94 to 0.935 for the longer tailpipe; tailpipe mass 1 kg/m for the extra 0.656 ft (0.2 m); fin trimmed from 1.17 to 0.969 ft² (0.109 to 0.090 m2) (see below); fuel closed to 8.16 lb (3.70 kg) for M1.1 (was 9.02 lb (4.09 kg)). Mass 53.4 lb (24.22 kg) (Rev C 54.5 lb (24.71 kg)), margin to the 54.9 lb (24.9 kg) cap 1.50 lb (0.68 kg). Centre of gravity 6.43 ft (1.96 m) (70 % of length; Rev C 6.76 ft (2.06 m)).
+
+| Mach | Static margin [%] Rev C / D | Cn_beta [1/rad] Rev C / D | Trim tail deflection [deg] Rev C / D |
+|---|---|---|---|
+| M0.3 | 10 / 15 | 0.10 / 0.31 | -0.94 / -1.24 |
+| M0.95 | 30 / 35 | 0.47 / 0.67 | -0.32 / -0.31 |
+| M1.1 | 47 / 47 | 0.86 / 1.05 | -0.46 / -0.37 |
+| M1.2 | 53 / 54 | 0.90 / 1.10 | -0.46 / -0.37 |
+
+Moving the engine forward raises the directional stability: Cn_beta at M0.3 would be 0.69 with the Rev C fin, against the 0.10 floor used to size it. **The fin is therefore trimmed from 1.17 to 0.969 ft² (0.109 to 0.090 m2)** (same aspect ratio 2.4, taper 0.3, t/c 4.5 percent; skin re-solved to 0.0441 in (1.12 mm) so the flutter-screen ratio stays at 1.30 at sea level and 1.44 at 9,843 ft (3 km); mass 1.29 lb (0.587 kg) against 1.65 lb (0.747 kg); first bending 91 Hz, 1.61 in (41 mm) tip deflection and 153 MPa root skin stress at the ultimate side load in the CalculiX shell model). Cn_beta at M0.3 stays 0.31, three times the floor. The fin drag is scaled with area from the Rev C fin CFD (drag follows area times (t/c)^2); this scaling was not re-run in CFD.
+
+### D4. CFD drag table for the Rev D body (axisymmetric, f = 0.5 mesh)
+
+| Mach | Lip [lbf (N)] | Outer wall [lbf (N)] | Base [lbf (N)] | D/q [ft² (m2)] |
+|---|---|---|---|---|
+| 1.02 | 3.57 (15.9) | 46.3 (206) | 1.57 (7) | 0.0468 (0.00435) |
+| 1.1 | 4.41 (19.6) | 52.8 (235) | 4.50 (20) | 0.0462 (0.00429) |
+| 1.2 | 5.53 (24.6) | 56.7 (252) | 5.40 (24) | 0.0422 (0.00392) |
+| 1.3 | 6.05 (26.9) | 58.7 (261) | 4.72 (21) | 0.0374 (0.00347) |
+
+`aero.py` takes the fuselage pressure drag from this table (previously M1.1, 1.2, 1.3 only; M1.02 is new, so the table is no longer held flat below M1.1). The wing, tail and fin increments are those of the Rev C 3-D CFD (see C5) scaled with 1/beta and then rescaled with the Rev D 3-D run (D4b).
+
+### D4b. Full-aircraft 3-D CFD check (same pipeline as Rev C: closed equivalent body, 0.492 in (12.5 mm) cells, M1.1, 9,800 ft)
+
+| Component force [lbf (N)] | Rev C (revC_L3) | Rev D (revD_L3, Rev C fin 1.17 ft² (0.109 m2)) | Change |
+|---|---|---|---|
+| Total | 861 | 619 | -242 |
+| Body (closed equivalent) | 699 | 426 | -273 |
+| Fin | 88 | 108 | +20 |
+| Wing and horizontal tail | 74 | 84 | +10 |
+
+The independent 3-D pipeline confirms the aft-body result: the body drops by 61.4 lbf (273 N) (the body-fitted axisymmetric open-inlet CFD gives 40.9 lbf (182 N); the larger 3-D figure is not credited, because the closed equivalent body is sensitive to aft tessellation, see C2) and the total falls 54.4 lbf (242 N). The fin and the horizontal surfaces, however, get worse: the fin by 4.50 lbf (20 N) and the horizontal surfaces by 2.25 lbf (10 N), because the wing moved forward and the shell is slimmer at the fin and tail. Both increments are carried into the drag model (fin table x1.23, horizontal-surface term x1.14; the body-junction interference term is held), and the fin is then trimmed to 0.969 ft² (0.090 m2) as above.
+
+### D5. Drag budget and performance
+
+| Drag at 9,800 ft, mid-mission mass [lbf (N)] | Rev C M1.1 | Rev D M1.1 | Rev D M1.02 | Rev D M1.2 |
+|---|---|---|---|---|
+| Skin friction | 446 | 418 | 367 | 486 |
+| Body pressure drag (CFD, incl. lip) | 445 | 255 | 222 | 277 |
+| Wing, tails, fin and interference (CFD increments) | 207 | 219 | 207 | 214 |
+| Base | 21 | 21 | 18 | 25 |
+| Induced | 1 | 1 | 2 | 1 |
+| **Total** | 1120 | 914 | 815 | 1003 |
+
+Skin friction is now the largest item (46 percent at M1.1), followed by the body pressure drag (28 percent) and the wing/tail/fin set (24 percent). The remaining body pressure drag is mostly the unavoidable closure area (engine casing radius 4.61 in (117 mm) against the 2.20 in (56 mm) nozzle) and the inlet lip.
+
+| Altitude [ft (km)] | T/D M1.02 (Rev C / D) | T/D M1.1 | T/D M1.2 | Max level Mach | Max Mach with 15 % thrust margin (D) |
+|---|---|---|---|---|---|
+| 9,843 (3) | 0.92 / **1.12** | 0.86 / **1.04** | 0.82 / **1.01** | 0.99 / **1.21** | 0.99 |
+| 13,123 (4) | 0.96 / **1.17** | 0.90 / **1.09** | 0.86 / **1.05** | 0.99 / **1.32** | 1.03 |
+| 16,404 (5) | 1.00 / **1.22** | 0.94 / **1.14** | 0.90 / **1.10** | 1.02 / **1.39** | 1.09 |
+| 19,685 (6) | 1.05 / **1.28** | 0.98 / **1.19** | 0.94 / **1.15** | 1.07 / **1.46** | 1.18 |
+| 22,966 (7) | 1.10 / **1.33** | 1.03 / **1.24** | 0.98 / **1.20** | 1.13 / **1.50** | 1.31 |
+
+<figure><img src="../../figures/revD_td_altitude.png" style="width:100%"/><figcaption>Figure D3. Thrust-to-drag versus test altitude, Rev C (dashed) against Rev D (solid).</figcaption></figure>
+
+
+### D6. Monte-Carlo (Rev D, M1.1 design point, N = 24 per altitude)
+
+| Altitude [ft (km)] | P(M>=1.02 for 5 s, altitude held) | Max Mach p10 / p50 / p90 |
+|---|---|---|
+| 9,843 (3) | 83 % | 1.01 / 1.10 / 1.12 |
+| 13,123 (4) | 92 % | 1.06 / 1.10 / 1.12 |
+| 16,404 (5) | 96 % | 1.10 / 1.11 / 1.12 |
+
+Uncertainty terms are unchanged (drag factor sigma 12 percent, thrust sigma 6 percent, ISA offset, mass, Cm_alpha). The error model does not include the systematic risks listed in D8.
+
+### D7. Engine-thrust study: bigger engine and reheat
+
+Options compared at the same airframe drag (Rev D body; for larger-diameter engines the body pressure drag is scaled with frontal area, which is a first-order correction). Mass includes the engine allowance for ECU, pump and valves and the re-closed mission fuel.
+
+| Engine | Static thrust [lbf (N)] | Engine mass [lb (kg)] | Aircraft mass [lb (kg)] | Margin to 54.9 lb (24.9 kg) [lb (kg)] | T/D M1.1 at 9,843 ft (3 km) | T/D M1.1 at 16,404 ft (5 km) | T/D M1.2 at 9,843 ft (3 km) |
+|---|---|---|---|---|---|---|---|
+| Baseline JetCat P1000 (dry) | 247 (1100) | 27.6 (12.5) | 53.4 (24.2) | +0.68 | 1.04 | 1.14 | 1.01 |
+| P1000 + reheat module (1450 K) | 247 (1100) | 32.8 (14.9) | 59.3 (26.9) | -4.48 (-2.03) | 1.28 | 1.39 | 1.25 |
+| PBS TJ100 (270 lbf (1.2 kN)) | 270 (1200) | 38.8 (17.6) | 66.1 (30.0) | -11.2 (-5.07) | 0.89 | 0.98 | 0.85 |
+| PBS TJ150 (337 lbf (1.5 kN)) | 337 (1500) | 37.7 (17.1) | 64.8 (29.4) | -9.94 (-4.51) | 1.13 | 1.23 | 1.08 |
+
+<figure><img src="../../figures/revD_engines.png" style="width:100%"/><figcaption>Figure D4. Engine options: thrust-to-drag at M1.1 against mass margin to the 55 lb cap.</figcaption></figure>
+
+
+- **Larger engines are out.** The PBS TJ100 (247 to 281 lbf (1.1 to 1.25 kN), 38.8 lb (17.6 kg)) [R5] and TJ150 (337 lbf (1.5 kN), 37.7 lb (17.1 kg)) [R40] weigh 11.0 to 13.2 lb (5 to 6 kg) more than the P1000 [R4] and put the aircraft 10.4 to 11.7 lb (4.7 to 5.3 kg) over the cap even with the larger body drag not fully counted; the TJ200 (513 lbf (2.28 kN), 61.7 lb (28 kg)) [R41] is out of the question. Mass flow and SFC of the PBS engines are assumed.
+- **Reheat helps thrust but not mass.** A reheat module (1450 K, 0.85 combustion efficiency, 5 percent cold-flow pressure loss, variable-area nozzle) adds 23 percent to installed thrust at M1.1 (about 264 lbf (1174 N) against 215 lbf (955 N)) and lifts T/D at M1.1 to 1.28 at 9,843 ft (3 km), enough for M1.2 with a 15 percent margin. The assumed 5.29 lb (2.4 kg) and 1.48 ft (0.45 m) module puts the aircraft 4.41 lb (2.0 kg) over the cap. Published small-engine reheat work is discouraging: the Wren MW54 afterburner showed no marked temperature rise because of poor flame quality [R42], and an AFRL-sponsored JetCat P100 study rejected reheat for flame-holding, thermal fatigue, low compressor pressure ratio and weight [R43]. Reheat is therefore recorded as a technology-development option, not a baseline.
+- **Smaller engine with reheat fails.** A P550 with a reheat module (about 16.8 lb (7.6 kg), 10.8 lb (4.9 kg) lighter than the baseline propulsion) reaches only T/D 0.86 at M1.02 and 9,843 ft (3 km) and 0.93 at 16,404 ft (5 km), even after crediting its smaller body (frontal area 0.56 times, body pressure drag scaled), and its mission cannot be closed in the model.
+- **No hot-rodding headroom.** The cycle calibrated to the static thrust has a static exhaust temperature of 842 C, already above the 750 C maximum on the P1000 data sheet [R4]. Either the cycle model under-predicts the turbine temperature drop or the engine is not operated at the model's turbine inlet temperature; this must be settled on the thrust rig (`docs/thrust_rig_test_plan.md`) because it also bounds the thrust at M1.1.
+
+Sensitivity of T/D (baseline engine, 9,843 ft (3 km), mid-mission mass):
+
+| Case | M1.02 | M1.1 | M1.2 |
+|---|---|---|---|
+| T4 -50 K | 1.05 | 0.98 | 0.94 |
+| T4 +50 K (EGT over limit) | 1.19 | 1.11 | 1.07 |
+| installation 0.90 | 1.08 | 1.01 | 0.97 |
+| installation 0.97 | 1.16 | 1.08 | 1.04 |
+
+A 50 K turbine-inlet-temperature loss, or an installation efficiency of 0.90, removes the M1.1 margin at 9,843 ft (3 km). This is why the recommended test altitude stays 13,123 to 16,404 ft (4 to 5 km) even though 9,843 ft (3 km) now closes on paper.
+
+### D8. Open items and caveats
+
+1. The 3-D check (D4b) used the standard 0.492 in (12.5 mm) mesh and the untrimmed 1.17 ft² (0.109 m2) fin; a refined-mesh run (about 5 h on 4 cores) and a run with the trimmed 0.969 ft² (0.090 m2) fin are still to do. The 3-D body drop (61.4 lbf (273 N)) is larger than the axisymmetric one (40.9 lbf (182 N)) and is not credited.
+2. Engine tail-cone envelope and engine radial clearance (0.315 in (8 mm) shell over the casing, 0.157 in (4 mm) shell plus 0.157 in (4 mm) gap assumed) need the vendor drawing and a heat-shield design; if the clearance cannot be 0.315 in (8 mm) the drag rises about 2.25 to 4.50 lbf (10 to 20 N) per mm (3 to 6 percent of the body drag).
+3. The tailpipe thrust loss (0.5 percent) and mass (0.441 lb (0.2 kg)) are assumptions; the thermal design of a 0.984 ft (0.3 m) hot-gas duct inside a composite shell is unresolved.
+4. The CFD is Euler: skin friction is added from correlations, the shell closure is inviscid, and base and jet interference are only partly resolved (base force +4.50 lbf (20 N) at M1.1 in the CFD against the empirical base drag in the model). Body drag from the f = 0.35 (3,200 cells) and f = 0.5 (6,700 cells) meshes agrees within 2 percent (Rev C body 417 and 95.5 lbf (425 N); Rev D body 52.8 lbf (235 N) on both).
+5. M1.02 body drag is taken from a steady run that is close to the sonic transition; treat it to +/- 20 percent.
+6. Next levers: skin friction (94.0 lbf (418 N), the largest term), the wing/tail/fin set (49.2 lbf (219 N)), thrust-rig data for the real thrust at M1.1, and the refined full-aircraft CFD.
 
 
 ## Revision C: fin CFD study and fin redesign (2026-12-13)
@@ -230,7 +371,7 @@ The configuration was chosen by the physics of the problem. Friction drag is the
 - **Single JetCat P1000-class turbojet, buried aft, nose pitot inlet.** At M1.2 a normal-shock inlet recovers about 0.99 of total pressure [R2] (MIL-E-5008B fit, flagged unverified in the research notes), so no variable geometry is needed. Inlet capture radius is 1.93 in (49 mm); the long duct (diffusing to the 9.21 in (234 mm) engine face) doubles as the structural spine and carries annular fuel tanks.
 - **Fuselage length 9.19 ft (2.8 m),** radius profile from an area-rule/packaging optimisation with boattail limited to 9 degrees; ends at the nozzle exit.
 - **Clipped-delta wing** 1.83 ft² (0.17 m²), aspect ratio 1.6, leading-edge sweep 59 deg, 4 percent biconvex section. The leading edge stays subsonic at M1.2 (the Mach angle complement is 34 degrees), which keeps wing wave drag low. The wing is sized by thrust, not lift: with a thrust-to-weight of about 4 the aircraft is accelerated by a rail-launch cradle and then by its own thrust.
-- **All-moving tail** 1.21 ft² (0.112 m²) (differential for roll) and **single fin** 1.17 ft² (0.109 m²) (aspect ratio 2.4); both sized from the stability criteria of Sec. 9, then given 4 to 4.5 percent thickness after the first FEA flagged a flexible fin (Sec. 11).
+- **All-moving tail** 1.21 ft² (0.112 m²) (differential for roll) and **single fin** 0.969 ft² (0.090 m²) (aspect ratio 2.4); both sized from the stability criteria of Sec. 9, then given 4 to 4.5 percent thickness after the first FEA flagged a flexible fin (Sec. 11).
 - **Launch and recovery:** a ground rail or truck cradle (the Reaper team launched from a rail or truck [R7]) and a belly skid with brake chute. This saves about 2.76 lb (1.25 kg) of landing gear against Option A (retractable gear) but depends on Boom accepting a stay-on-ground cradle (rule B8).
 
 <figure><img src="../../figures/area_distribution.png" style="width:80%"/><figcaption>Figure 2. Fuselage cross-section area, net area used by the wave-drag solver, and total equivalent area including wing and tail (Mach-cut mean at M1.2).</figcaption></figure>
@@ -244,11 +385,14 @@ Commercial micro-turbojets publish static sea-level data only; no thrust-versus-
 
 | Engine | Static N | Mass kg (with accessories) | Dia mm | Installed N at M1.2, 9,843 ft (3 km) | N per kg |
 |---|---|---|---|---|---|
-| JetCat P300-PRO | 300 | 3.57 | 130 | 284 | 80 |
-| JetCat P400-PRO-LN | 425 | 4.81 | 150 | 410 | 85 |
-| JetCat P550-PRO-GH | 550 | 5.80 | 175 | 509 | 88 |
-| JetCat P1000-PRO | 1100 | 12.55 | 234 | 1015 | 81 |
-| PBS TJ100 | 1200 | 17.60 | 272 | 1067 | 61 |
+| JetCat P300-PRO | 300 | 3.57 | 130 | 283 | 79 |
+| JetCat P400-PRO-LN | 425 | 4.81 | 150 | 408 | 85 |
+| JetCat P550-PRO-GH | 550 | 5.80 | 175 | 506 | 87 |
+| JetCat P1000-PRO | 1100 | 12.55 | 234 | 1009 | 80 |
+| PBS TJ100 | 1200 | 17.60 | 272 | 1061 | 60 |
+| JetCat P1000-PRO + reheat module | 1100 | 14.95 | 234 | 1259 | 84 |
+| JetCat P550-PRO + reheat module | 550 | 7.60 | 175 | 641 | 84 |
+| PBS TJ150 | 1500 | 17.10 | 272 | 1351 | 79 |
 
 
 Single engines below about 225 lbf (1,000 N) cannot overcome the predicted drag at M1.0 and this mass. The JetCat P1000 is therefore the baseline; the PBS TJ100 (38.8 lb (17.6 kg)) exceeds any workable mass budget. Reheat is the most promising route to margin (only a 1993 test on a Sundstrand TJ-90 is documented: 1.57x thrust augmentation, liner failure) [R1]; it is recorded as a research option, not baseline. **Uncertainty:** engine thrust at M>1 and altitude is model-only; the first thing to measure is installed thrust under ram-air loading.
@@ -264,13 +408,13 @@ Single engines below about 225 lbf (1,000 N) cannot overcome the predicted drag 
 
 | Mach | Thrust N (9,843 ft (3000 m)) | Drag N | T/D |
 |---|---|---|---|
-| 0.9 | 859 | 329 | 2.61 |
-| 1.0 | 909 | 966 | 0.94 |
-| 1.1 | 960 | 1120 | 0.86 |
-| 1.2 | 1015 | 1237 | 0.82 |
+| 0.9 | 855 | 310 | 2.76 |
+| 1.0 | 904 | 787 | 1.15 |
+| 1.1 | 955 | 914 | 1.04 |
+| 1.2 | 1009 | 1003 | 1.01 |
 
 
-**Verification and disagreement.** An independent AeroSandbox AeroBuildup run on the same geometry matches this model within 10 percent at M0.3 (CD0 0.051 vs 0.056; CL-alpha 3.74 vs 3.83 per rad) but predicts roughly twice our supersonic zero-lift drag (M1.2: 0.156 vs 0.089) and about half our lift-curve slope. We believe the main reason is that AeroBuildup counts the full fuselage cross-section whereas the area rule here subtracts the inlet capture area; if AeroBuildup were right, M1.2 would be out of reach at 55.1 lb (25 kg). This is the single most important aerodynamic open question and is the first item for the inlet-included CFD in Phase 3. The OpenVSP supersonic panel code is documented as not valid in the transonic region [R16], so it is not used for drag.
+**Verification and disagreement.** An independent AeroSandbox AeroBuildup run on the same geometry matches this model within 10 percent at M0.3 (CD0 0.049 vs 0.053; CL-alpha 3.74 vs 3.75 per rad) but predicts roughly twice our supersonic zero-lift drag (M1.2: 0.124 vs 0.084) and about half our lift-curve slope. We believe the main reason is that AeroBuildup counts the full fuselage cross-section whereas the area rule here subtracts the inlet capture area; if AeroBuildup were right, M1.2 would be out of reach at 55.1 lb (25 kg). This is the single most important aerodynamic open question and is the first item for the inlet-included CFD in Phase 3. The OpenVSP supersonic panel code is documented as not valid in the transonic region [R16], so it is not used for drag.
 
 
 ## 7. Mass and balance
@@ -280,38 +424,38 @@ Single engines below about 225 lbf (1,000 N) cannot overcome the predicted drag 
 
 | Component | kg | x m |
 |---|---|---|
-| Engine (dry+ECU) | 12.55 | 2.42 |
-| Engine accessories (pump,valves,battery) | 0.30 | 2.17 |
-| Fuselage shell + frames | 1.12 | 1.40 |
-| Inlet duct | 0.32 | 1.00 |
-| Firewall, tailpipe, nozzle (Ti) | 0.65 | 2.60 |
-| Wing (CFRP sandwich, 2 panels + carry-through) | 0.85 | 2.24 |
+| Engine (dry+ECU) | 12.55 | 2.23 |
+| Engine accessories (pump,valves,battery) | 0.30 | 1.98 |
+| Fuselage shell + frames | 1.05 | 1.40 |
+| Inlet duct | 0.26 | 0.90 |
+| Firewall, tailpipe, nozzle (Ti) | 0.85 | 2.60 |
+| Wing (CFRP sandwich, 2 panels + carry-through) | 0.85 | 2.10 |
 | Horizontal tail (all-moving) | 0.67 | 2.58 |
-| Vertical tail | 0.75 | 2.61 |
+| Vertical tail | 0.59 | 2.63 |
 | Gear (A) / belly skid (B) | 0.35 | 1.74 |
 | Control servos (tail x2, rudder, flaps, gear) | 0.40 | 2.35 |
 | Avionics (FC, GNSS, air data x2, RC/telem, FTS, battery) | 1.10 | 0.48 |
 | Fuel system (lines, filters, vent) | 0.20 | 1.40 |
 | Recovery chute (brake) + hardware | 0.40 | 2.63 |
 | Fasteners, paint, wiring | 0.35 | 1.54 |
-| Fuel | 4.09 | 1.40 |
+| Fuel | 3.70 | 1.40 |
 | Contingency | 0.60 | 1.54 |
-| **Total** | **24.71** | CG 6.76 ft (2.06 m) (74 % L) |
-| Cap | 24.9 | margin +0.419 lb (0.19 kg) |
+| **Total** | **24.22** | CG 6.43 ft (1.96 m) (70 % L) |
+| Cap | 24.9 | margin +1.50 lb (0.68 kg) |
 
 
-The engine is 27.6 lb (12.5 kg) of a 54.9 lb (24.9 kg) budget, so the entire airframe, fuel, systems and recovery gear must fit in about 27.1 lb (12.3 kg). The baseline is already lean (areal densities 0.133 lb/ft² (0.65 kg/m²) shell, 0.113 lb/ft² (0.55 kg/m²) duct; skid instead of gear). The first roll-up was 56.3 lb (25.55 kg), 1.43 lb (0.65 kg) over the cap. Six reductions worth 2.65 lb (1.2 kg) in total (integrated duct/tank shell, lighter nozzle liner, single tank, wing skin to stiffness minimum, fewer servos, engine-mounted pump/ECU) are now applied (Sec. B1); the margin is 0.419 lb (0.19 kg). FEA shows the wing is overbuilt for strength by more than ten times (Sec. 11), so wing-skin gauge is the largest lever. Mass is a first-order risk and is tracked on the workbook Mass sheet.
+The engine is 27.6 lb (12.5 kg) of a 54.9 lb (24.9 kg) budget, so the entire airframe, fuel, systems and recovery gear must fit in about 27.1 lb (12.3 kg). The baseline is already lean (areal densities 0.133 lb/ft² (0.65 kg/m²) shell, 0.113 lb/ft² (0.55 kg/m²) duct; skid instead of gear). The first roll-up was 56.3 lb (25.55 kg), 1.43 lb (0.65 kg) over the cap. Six reductions worth 2.65 lb (1.2 kg) in total (integrated duct/tank shell, lighter nozzle liner, single tank, wing skin to stiffness minimum, fewer servos, engine-mounted pump/ECU) are now applied (Sec. B1); the margin is 1.50 lb (0.68 kg). FEA shows the wing is overbuilt for strength by more than ten times (Sec. 11), so wing-skin gauge is the largest lever. Mass is a first-order risk and is tracked on the workbook Mass sheet.
 
 ## 8. Performance and mission
 
 | Altitude m | Max level Mach (T>D) | With 15 % margin |
 |---|---|---|
-| 0 | 0.99 | 0.98 |
-| 1,000 | 0.99 | 0.98 |
-| 2,000 | 0.99 | 0.98 |
-| 3,000 | 0.99 | 0.99 |
-| 4,000 | 0.99 | 0.99 |
-| 5,000 | 1.02 | 0.99 |
+| 0 | 1.00 | 0.99 |
+| 1,000 | 1.04 | 0.99 |
+| 2,000 | 1.09 | 0.99 |
+| 3,000 | 1.21 | 0.99 |
+| 4,000 | 1.32 | 1.03 |
+| 5,000 | 1.39 | 1.09 |
 
 
 Altitude is the cheapest margin: pressure scales thrust and dynamic pressure together, but colder air improves the compressor's corrected operating point and lowers Reynolds-number friction. This is a model prediction and depends on engine behaviour at altitude that has not been measured; it also requires airspace above 400 ft AGL, so a restricted range is mandatory (Sec. 13). Starting and relight limits of the engine at 9,843 ft (3,000 m) must be confirmed.
@@ -320,18 +464,18 @@ Altitude is the cheapest margin: pressure scales thrust and dynamic pressure tog
 |---|---|---|---|
 | Start and ground idle on rail (30 s) + start fuel | 30 | 0.0 | 0.34 |
 | Rail launch and transition (6 s, full) | 6 | 0.4 | 0.25 |
-| Climb to test altitude (energy method) | 13 | 2.1 | 0.51 |
-| Level acceleration M0.8 to target | 400 | 131.0 | 17.93 |
-| Supersonic dash (hold) | 10 | 3.6 | 0.48 |
+| Climb to test altitude (energy method) | 12 | 2.1 | 0.50 |
+| Level acceleration M0.8 to target | 14 | 4.6 | 0.63 |
+| Supersonic dash (hold) | 10 | 3.6 | 0.46 |
 | Deceleration to M0.8 at idle | 25 | 6.0 | 0.18 |
-| Return leg at M0.6 (T = D) | 51 | 10.0 | 0.38 |
+| Return leg at M0.6 (T = D) | 51 | 10.0 | 0.36 |
 | Descent, pattern, landing (90 s at idle) | 90 | 6.0 | 0.66 |
-| **Fuel burned** |  |  | **20.73** |
-| **Required with {int(P['mission']['reserve_frac']*100)} % reserve** |  |  | **22.80** |
-| Carried |  |  | 4.09 |
+| **Fuel burned** |  |  | **3.37** |
+| **Required with {int(P['mission']['reserve_frac']*100)} % reserve** |  |  | **3.70** |
+| Carried |  |  | 3.70 |
 
 
-The accelerate-and-dash segments need about 83.9 mi (135 km) of straight track in one direction (plus turn-around and return); the reciprocal-heading rule therefore needs a range of at least 39,370 ft (12 km) in length. The supersonic dash itself is 10 s (about 13,123 ft (4 km)), twice the 5 s the rules require.
+The accelerate-and-dash segments need about 4.97 mi (8 km) of straight track in one direction (plus turn-around and return); the reciprocal-heading rule therefore needs a range of at least 39,370 ft (12 km) in length. The supersonic dash itself is 10 s (about 13,123 ft (4 km)), twice the 5 s the rules require.
 
 ## 9. Stability and control
 
@@ -342,13 +486,13 @@ The accelerate-and-dash segments need about 83.9 mi (135 km) of straight track i
 
 | Mach | SM % MAC | Cn_beta | alpha deg | delta deg | SP wn/zeta | DR wn/zeta | Tail hinge N m/half |
 |---|---|---|---|---|---|---|---|
-| 0.2 | 9.3 | 0.08 | 8.02 | -1.42 | 2.3 / 0.21 | 2.3 / 0.46 | -1.7 |
-| 0.5 | 10.5 | 0.15 | 1.84 | -0.37 | 6.2 / 0.20 | 4.5 / 0.18 | -1.8 |
-| 0.8 | 12.8 | 0.32 | 0.71 | -0.17 | 11.2 / 0.18 | 10.1 / 0.03 | -1.9 |
-| 0.95 | 29.9 | 0.47 | 0.47 | -0.32 | 22.1 / 0.13 | 14.7 / 0.01 | -1.7 |
-| 1.05 | 41.1 | 0.75 | 0.36 | -0.42 | 31.0 / 0.12 | 20.6 / 0.01 | -0.8 |
-| 1.2 | 52.7 | 0.90 | 0.28 | -0.46 | 42.2 / 0.11 | 25.8 / 0.00 | 1.4 |
-| 1.3 | 51.5 | 0.55 | 0.25 | -0.38 | 44.1 / 0.11 | 21.9 / 0.00 | 1.4 |
+| 0.2 | 14.4 | 0.29 | 8.22 | -1.90 | 3.2 / 0.17 | 2.8 / 0.12 | -1.9 |
+| 0.5 | 15.5 | 0.36 | 1.88 | -0.47 | 8.4 / 0.17 | 7.6 / -0.01 | -1.9 |
+| 0.8 | 17.6 | 0.53 | 0.72 | -0.20 | 14.6 / 0.16 | 14.8 / -0.03 | -2.1 |
+| 0.95 | 34.6 | 0.67 | 0.47 | -0.31 | 26.5 / 0.13 | 19.9 / -0.03 | -1.6 |
+| 1.05 | 42.8 | 0.95 | 0.35 | -0.35 | 35.3 / 0.12 | 26.1 / -0.03 | -0.7 |
+| 1.2 | 53.7 | 1.10 | 0.26 | -0.37 | 47.4 / 0.11 | 32.1 / -0.03 | 1.2 |
+| 1.3 | 53.1 | 0.76 | 0.23 | -0.31 | 49.9 / 0.11 | 28.9 / -0.03 | 1.2 |
 
 
 **Findings.** (1) Static margin grows from about 5 percent subsonic to about 60 percent supersonic as the aerodynamic centre moves aft; trim needs under 1 degree of tail so control authority is ample, but the large margin means pitch response is stiff and the tail loads the structure at high dynamic pressure. (2) Short-period damping falls to about 0.1 and Dutch-roll damping to about 0.01 to 0.05 at transonic and supersonic speed (the level-1 floor for Dutch roll in MIL-F-8785C is 0.19 [R20]), so **pitch and yaw rate feedback is mandatory** with a dual-redundant IMU and a hardware failsafe; SAS failure should be treated as loss of aircraft. (3) The tail pivot torque is small at trim but the centre of pressure moves from 0.25 to 0.45 of the chord; a pivot at 0.40 chord balances the supersonic load and must be sized for the subsonic arm with a 1.5 to 2 times margin on the servo.
@@ -423,8 +567,8 @@ Findings from the research notes [R36] (not legal advice, to be re-checked again
 
 | ID | Risk | L x C | Mitigation |
 |---|---|---|---|
-| K1 | Thrust-drag margin at M1.2 thin (T/D 0.82) and drag uncertain +/-15-25 % | 4x5 | Commit to M1.1; altitude 9,843-13,123 ft (3-4 km); inlet CFD; reheat research |
-| K2 | Mass margin only 0.419 lb (0.19 kg) (Rev B, model value, contingency 3 %) | 3x5 | Weigh parts early; keep reduction list in reserve |
+| K1 | Thrust-drag margin at M1.2 thin (T/D 1.01) and drag uncertain +/-15-25 % | 4x5 | Commit to M1.1; altitude 9,843-13,123 ft (3-4 km); inlet CFD; reheat research |
+| K2 | Mass margin only 1.50 lb (0.68 kg) (Rev B, model value, contingency 3 %) | 3x5 | Weigh parts early; keep reduction list in reserve |
 | K3 | Engine thrust at M>1 and altitude is model-only | 3x5 | Ram-air engine test; datasheet-plus-margin |
 | K4 | Fin flutter and divergence (revised fin 111 Hz first bending, screen ratio 1.44; baseline 88 Hz) | 2x5 | Revised fin adopted (Rev B); GVT and unsteady flutter analysis still required |
 | K5 | Low pitch/yaw damping; SAS mandatory | 3x5 | Dual IMU, rate-limited SAS, hardware failsafe |
@@ -438,7 +582,7 @@ Findings from the research notes [R36] (not legal advice, to be re-checked again
 
 
 **Decisions requested from the chief engineer:**
-1. Accept M1.1 as the committed performance target (about -14 percent thrust margin at 9,843 ft (3000 m)) with M1.2 as a stretch, or authorise reheat research to buy margin.
+1. Accept M1.1 as the committed performance target (about 4 percent thrust margin at 9,843 ft (3000 m)) with M1.2 as a stretch, or authorise reheat research to buy margin.
 2. Authorise a written query to Boom on (a) the indicated Mach 1.02 and air-data protocol and (b) whether a ground-based rail launch cradle is permitted.
 3. Choose the test altitude and range strategy (9,843 ft (3 km) AGL on a restricted range vs 400 ft recreational limits, which cannot support supersonic flight).
 4. Approve the mass-reduction list and the fin redesign (thicker section vs twin fins).
@@ -532,6 +676,14 @@ Repository layout: `params/` (single source), `src/ssrc/` (models and generators
 - **R38** CadQuery. <https://github.com/CadQuery/cadquery>
 
 - **R39** Research synthesis for this project (internal). `docs/research/references-report.md`
+
+- **R40** PBS TJ150 (Wikipedia summary of manufacturer data). <https://en.wikipedia.org/wiki/PBS_TJ150>
+
+- **R41** PBS TJ200 data page. <https://www.pbs.cz/en/aerospace/aircraft-engines/pbs-tj200>
+
+- **R42** Engineering an afterburner for a miniature gas turbine engine (Wren MW54), Aircraft Eng. Aerospace Tech. 2005. <https://www.emeraldinsight.com/doi/abs/10.1108/00022660510585929>
+
+- **R43** Improving the thrust-to-weight ratio of a JetCat P100-RX small turbojet (AIAA, Oklahoma State). <https://core.ac.uk/download/395415818.pdf>
 
 
 *Equations not backed by a retrieved source (Raymer wave-drag blend, DATCOM derivative formulas, normal-shock recovery) are standard textbook forms and are flagged as unverified in docs/research; they should be checked against the primary texts before the design is frozen.*

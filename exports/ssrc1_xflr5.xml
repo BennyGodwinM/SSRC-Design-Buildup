@@ -18,7 +18,7 @@
     <wing>
       <Name>Main Wing</Name>
       <Type>MAINWING</Type>
-      <Position>1.9935999999999998,0.0,0.0</Position>
+      <Position>1.8536,0.0,0.0</Position>
       <Tilt_angle>0.0</Tilt_angle>
       <Symetric>True</Symetric>
       <isFin>false</isFin>
@@ -38,7 +38,7 @@
         <Section>
           <y_position>0.260768096208106</y_position>
           <Chord>0.10865337342004414</Chord>
-          <xOffset>0.43461349368017643</xOffset>
+          <xOffset>0.43461349368017665</xOffset>
           <Dihedral>0</Dihedral>
           <Twist>0.0</Twist>
           <Left_Side_FoilName>naca0004</Left_Side_FoilName>
@@ -84,7 +84,7 @@
     <wing>
       <Name>Vertical Tail</Name>
       <Type>FIN</Type>
-      <Position>2.423250008194108,0.0,0.0</Position>
+      <Position>2.462135593524502,0.0,0.0</Position>
       <Tilt_angle>0.0</Tilt_angle>
       <Symetric>true</Symetric>
       <isFin>true</isFin>
@@ -92,23 +92,23 @@
       <Sections>
         <Section>
           <y_position>0.0</y_position>
-          <Chord>0.3667499918058921</Chord>
+          <Chord>0.327864406475498</Chord>
           <xOffset>0.0</xOffset>
           <Dihedral>0.0</Dihedral>
           <Twist>0.0</Twist>
-          <Left_Side_FoilName>naca0006</Left_Side_FoilName>
-          <Right_Side_FoilName>naca0006</Right_Side_FoilName>
+          <Left_Side_FoilName>naca0004</Left_Side_FoilName>
+          <Right_Side_FoilName>naca0004</Right_Side_FoilName>
           <x_number_of_panels>8</x_number_of_panels>
           <y_number_of_panels>8</y_number_of_panels>
         </Section>
         <Section>
-          <y_position>0.5201615133782967</y_position>
-          <Chord>0.11002499754176762</Chord>
-          <xOffset>0.25672499426412454</xOffset>
+          <y_position>0.5114684741017769</y_position>
+          <Chord>0.0983593219426494</Chord>
+          <xOffset>0.2295050845328488</xOffset>
           <Dihedral>0</Dihedral>
           <Twist>0.0</Twist>
-          <Left_Side_FoilName>naca0006</Left_Side_FoilName>
-          <Right_Side_FoilName>naca0006</Right_Side_FoilName>
+          <Left_Side_FoilName>naca0004</Left_Side_FoilName>
+          <Right_Side_FoilName>naca0004</Right_Side_FoilName>
           <x_number_of_panels>8</x_number_of_panels>
           <y_number_of_panels>8</y_number_of_panels>
         </Section>

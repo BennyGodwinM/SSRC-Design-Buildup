@@ -1,0 +1,28 @@
+{
+  "objectives": [
+    "takeoff_weight",
+    "installed_power"
+  ],
+  "candidates_evaluated": 255,
+  "front": [
+    {
+      "candidate": {
+        "ws": 1353.3124043889445,
+        "loading": 4.146657077851515,
+        "w0": 17.84174945222419,
+        "empty": 11.652997809774003,
+        "fuel": 2.688751642450186,
+        "wing_area": 0.1292885454224864,
+        "installed": 725.5314341944292,
+        "cost": 2741763.589361394,
+        "on_boundary": true
+      },
+      "values": [
+        17.84174945222419,
+        725.5314341944292
+      ],
+      "score": null
+    }
+  ],
+  "best_score": null
+}

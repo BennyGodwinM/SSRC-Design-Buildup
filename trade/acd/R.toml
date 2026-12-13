@@ -1,0 +1,52 @@
+name = "SSRC-1 layout R: R: Rev D (clipped delta + aft tail)"
+units = "si"
+objective = "takeoff_weight"
+[aero]
+cd0 = 0.09046
+k1 = 0.25387
+cl_max_clean = 1.300
+cl_max_takeoff = 1.300
+cl_max_landing = 1.300
+[propulsion]
+kind = "turbojet"
+throttle_ratio = 0.9136
+[masses]
+payload = "3.300 kg"
+fixed_fraction = 0.1453
+wing_mass_per_area = 5.029
+engine_specific = 8.729
+fuel_reserve_factor = 1.1
+[[mission]]
+type = "fixed"
+name = "mission fuel fraction (from the SSRC-1 mission roll-up)"
+fraction = 0.8611
+[[constraints]]
+name = "M1.1 at 3 km"
+type = "cruise"
+altitude = "3000 m"
+mach = 1.1
+beta = 0.9
+[[constraints]]
+name = "M1.02 at 3 km"
+type = "cruise"
+altitude = "3000 m"
+mach = 1.02
+beta = 0.9
+[[constraints]]
+name = "2 g turn M1.1 at 3 km"
+type = "turn"
+altitude = "3000 m"
+mach = 1.1
+n = 2.0
+beta = 0.9
+[[constraints]]
+name = "Approach 100 kt (stall 77 kt)"
+type = "stall"
+altitude = "0 m"
+speed = "76.9 kt"
+beta = 0.85
+[sweep]
+ws_min = "500 Pa"
+ws_max = "3500 Pa"
+n_ws = 120
+n_loading = 80

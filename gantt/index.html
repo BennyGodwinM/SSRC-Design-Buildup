@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SSRC-1 Program Gantt</title>
+<style>
+:root{--bg:#fff;--fg:#1c2128;--mut:#667085;--line:#e4e7ec;--panel:#f6f8fa;--acc:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1318;--fg:#e6e9ee;--mut:#98a2b3;--line:#2a313b;--panel:#171c23;--acc:#6ea0ff}}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+header{padding:14px 20px;border-bottom:1px solid var(--line)}h1{margin:0;font-size:20px}.sub{color:var(--mut);font-size:13px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--line)}
+select,button,input{font:inherit;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:4px 8px}
+button.on{border-color:var(--acc);color:var(--acc)}
+.kpis{display:flex;gap:10px;flex-wrap:wrap;padding:10px 20px}.kpi{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px}.kpi b{font-size:18px;display:block}
+main{display:flex;min-height:60vh}#chart{flex:1;overflow:auto;border-right:1px solid var(--line)}
+aside{width:340px;padding:14px;overflow:auto;max-height:80vh}aside h3{margin:0 0 6px;font-size:15px}
+.tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;border:1px solid var(--line);margin-right:4px}
+.tabs{padding:0 20px;display:flex;gap:6px;margin-top:12px}.tab{padding:10px 20px 20px}table{border-collapse:collapse;width:100%}
+td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top;font-size:13px}th{color:var(--mut)}
+svg text{fill:var(--fg);font-size:12px}svg .mut{fill:var(--mut)}a{color:var(--acc)}
+.legend span{margin-right:12px;font-size:12px}.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}
+@media(max-width:800px){main{flex-direction:column}aside{width:100%}}
+</style></head><body>
+<header><h1 id="title"></h1><div class="sub" id="sub"></div><div class="sub" id="base"></div></header>
+<div class="kpis" id="kpis"></div>
+<div class="bar">
+ Group <select id="fg"></select> Status <select id="fs"></select>
+ Zoom <button id="zo">-</button><button id="zi">+</button>
+ <label><input type="checkbox" id="deps" checked> dependencies</label>
+ <label><input type="checkbox" id="crit"> highlight open risks</label>
+ <span class="legend" id="legend"></span>
+</div>
+<main><div id="chart"></div><aside id="detail"><h3>Click a bar</h3><div class="sub">Details, dependencies, PR links, risks and deliverables appear here.</div></aside></main>
+<div class="tabs" id="tabs"></div><div class="tab" id="tab"></div>
+<script>
+const SC={done:"#59A14F","in-progress":"#2563eb",planned:"#98a2b3","on-hold":"#F28E2B",cancelled:"#c0392b"};
+const DAY=864e5,ROW=26,LW=400,HD=44;let D,px=6,sel=null;
+const d2=s=>new Date(s+"T00:00:00Z").getTime();const fmt=t=>new Date(t).toISOString().slice(0,10);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const repo=()=>D.meta.repo;
+const link=(x)=>/^https?:/.test(x)?x:repo()+"/blob/main/"+x;
+fetch("data/schedule.json?"+Date.now()).then(r=>r.json()).then(j=>{D=j;init()});
+function init(){
+ title.textContent=D.meta.title;sub.textContent=D.meta.subtitle+" | status date "+D.meta.status_date+" | updated "+D.meta.updated;base.textContent="Baseline: "+D.meta.baseline+" "+D.meta.units_note;
+ const T=D.tasks,tot=T.reduce((a,t)=>a+(d2(t.end)-d2(t.start)+DAY),0),dn=T.reduce((a,t)=>a+(d2(t.end)-d2(t.start)+DAY)*t.percent/100,0);
+ const cnt=s=>T.filter(t=>t.status==s).length;
+ kpis.innerHTML=[["Overall (mean task completion)",Math.round(T.reduce((a,t)=>a+t.percent,0)/T.length)+"%"],["Done",cnt("done")+"/"+T.length],["In progress",cnt("in-progress")],["On hold",cnt("on-hold")],["Next milestone",(D.milestones.find(m=>m.status!="done")||{}).name||"-"],["Open risks",D.risks.length]].map(([a,b])=>`<div class="kpi">${a}<b>${esc(b)}</b></div>`).join("");
+ fg.innerHTML='<option value="">all</option>'+D.groups.map(g=>`<option value="${g.id}">${esc(g.name)}</option>`).join("");
+ fs.innerHTML='<option value="">all</option>'+Object.keys(SC).map(s=>`<option>${s}</option>`).join("");
+ legend.innerHTML=Object.entries(SC).map(([k,v])=>`<span><i class="sw" style="background:${v}"></i>${k}</span>`).join("")+'<span>◆ milestone</span><span>┃ today</span>';
+ [fg,fs,deps,crit].forEach(e=>e.onchange=draw);zi.onclick=()=>{px=Math.min(30,px*1.4);draw()};zo.onclick=()=>{px=Math.max(2,px/1.4);draw()};
+ tabsInit();draw();
+}
+function draw(){
+ const g=fg.value,s=fs.value;let rows=[];
+ D.groups.forEach(G=>{if(g&&g!=G.id)return;const ts=D.tasks.filter(t=>t.group==G.id&&(!s||t.status==s));if(!ts.length)return;rows.push({h:G});ts.forEach(t=>rows.push({t,G}))});
+ const all=D.tasks.map(t=>[d2(t.start),d2(t.end)+DAY]).flat().concat(D.milestones.map(m=>d2(m.date)));
+ const t0=Math.min(...all)-3*DAY,t1=Math.max(...all)+7*DAY,X=t=>LW+(t-t0)/DAY*px,W=X(t1)+20,H=HD+rows.length*ROW+10;
+ let o=`<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">`;
+ // month grid
+ for(let d=new Date(t0);d<t1;d.setUTCDate(d.getUTCDate()+1)){const tt=d.getTime();if(d.getUTCDate()==1||tt==t0){o+=`<line x1="${X(tt)}" x2="${X(tt)}" y1="0" y2="${H}" stroke="var(--line)"/><text x="${X(tt)+4}" y="14" class="mut">${d.toISOString().slice(0,7)}</text>`}
+  if(px>=6&&d.getUTCDay()==1)o+=`<text x="${X(tt)+2}" y="34" class="mut" font-size="10">${d.getUTCDate()}</text>`}
+ const pos={};
+ rows.forEach((r,i)=>{const y=HD+i*ROW;
+  if(r.h){o+=`<rect x="0" y="${y}" width="${W}" height="${ROW}" fill="var(--panel)"/><text x="6" y="${y+17}" font-weight="700">${esc(r.h.name)}</text>`;return}
+  const t=r.t,x1=X(d2(t.start)),x2=X(d2(t.end)+DAY),c=SC[t.status],hit=sel==t.id;pos[t.id]={x1,x2,y:y+ROW/2};
+  o+=`<g style="cursor:pointer" onclick="pick('${t.id}')"><text x="6" y="${y+17}" ${hit?'font-weight="700"':''}>${esc(t.id+" "+t.name).slice(0,58)}</text>
+  <rect x="${x1}" y="${y+5}" width="${Math.max(4,x2-x1)}" height="${ROW-10}" rx="3" fill="${c}" opacity=".28" ${hit?'stroke="var(--fg)"':''}/>
+  <rect x="${x1}" y="${y+5}" width="${Math.max(0,(x2-x1)*t.percent/100)}" height="${ROW-10}" rx="3" fill="${c}"/>
+  <text x="${x2+5}" y="${y+17}" class="mut">${t.percent}%</text></g>`});
+ if(deps.checked)rows.forEach(r=>{if(!r.t)return;r.t.deps.forEach(d=>{const a=pos[d],b=pos[r.t.id];if(!a||!b)return;const mx=Math.max(a.x2+6,b.x1-6);o+=`<path d="M${a.x2} ${a.y}H${mx}V${b.y}H${b.x1}" fill="none" stroke="var(--mut)" stroke-width="1" opacity=".6"/><path d="M${b.x1} ${b.y} l-5 -3 v6z" fill="var(--mut)"/>`})});
+ D.milestones.forEach(m=>{const x=X(d2(m.date)+DAY/2);o+=`<g><title>${esc(m.date+" "+m.name)}</title><path d="M${x} 36 l7 7 -7 7 -7 -7z" fill="${m.status=="done"?SC.done:"#E15759"}"/><line x1="${x}" x2="${x}" y1="50" y2="${H}" stroke="#E15759" stroke-dasharray="2 4" opacity=".5"/></g>`});
+ const tx=X(d2(D.meta.status_date)+DAY/2);o+=`<line x1="${tx}" x2="${tx}" y1="0" y2="${H}" stroke="#d62728" stroke-width="2"/><text x="${tx+3}" y="${H-2}" fill="#d62728">today ${D.meta.status_date}</text>`;
+ chart.innerHTML=o+"</svg>";
+}
+function pick(id){sel=id;const t=D.tasks.find(x=>x.id==id),G=D.groups.find(g=>g.id==t.group);
+ const nm=i=>{const x=D.tasks.find(z=>z.id==i);return x?`<a href="#" onclick="pick('${i}');return false">${i} ${esc(x.name)}</a>`:i};
+ const succ=D.tasks.filter(x=>x.deps.includes(id)).map(x=>x.id);
+ const rk=(t.risks||[]).map(r=>D.risks.find(x=>x.id==r)).filter(Boolean).map(r=>`<li><b>${r.id}</b> ${esc(r.name)} (${r.likelihood}/${r.impact})</li>`).join("");
+ const ds=D.decisions.filter(d=>d.tasks.includes(id)).map(d=>`<li>${d.date}: ${esc(d.text)}</li>`).join("");
+ detail.innerHTML=`<h3>${t.id} ${esc(t.name)}</h3><span class="tag" style="border-color:${SC[t.status]};color:${SC[t.status]}">${t.status}</span><span class="tag">${t.percent}%</span><span class="tag">${esc(G.name)}</span>
+ <p>${t.start} to ${t.end}${t.start>D.meta.status_date?" (planned, estimate)":""}</p><p><b>Owner:</b> ${esc(t.owner)}</p><p>${esc(t.notes)}</p>
+ ${t.pr.length?"<p><b>PRs:</b> "+t.pr.map(p=>`<a target=_blank href="${repo()}/pull/${p}">#${p}</a>`).join(", ")+"</p>":""}
+ ${t.deps.length?"<p><b>Depends on:</b><br>"+t.deps.map(nm).join("<br>")+"</p>":""}${succ.length?"<p><b>Blocks:</b><br>"+succ.map(nm).join("<br>")+"</p>":""}
+ ${t.deliverables.length?"<p><b>Deliverables:</b><br>"+t.deliverables.map(x=>`<a target=_blank href="${link(x)}">${esc(x)}</a>`).join("<br>")+"</p>":""}
+ ${rk?"<p><b>Risks</b></p><ul>"+rk+"</ul>":""}${ds?"<p><b>Decisions</b></p><ul>"+ds+"</ul>":""}`;draw()}
+function tabsInit(){const T={Milestones:()=>tbl(["Date","Milestone","Status","Tasks"],D.milestones.map(m=>[m.date,m.name,m.status,m.tasks.join(", ")])),
+ Decisions:()=>tbl(["Date","Decision","By","Tasks"],D.decisions.map(d=>[d.date,d.text,d.by,d.tasks.join(", ")])),
+ Risks:()=>tbl(["ID","Risk","L / I","Detail","Mitigation"],D.risks.map(r=>[r.id,r.name,r.likelihood+" / "+r.impact,r.detail,r.mitigation])),
+ "All tasks":()=>tbl(["ID","Task","Status","%","Start","End","Owner","PRs"],D.tasks.map(t=>[t.id,t.name,t.status,t.percent,t.start,t.end,t.owner,t.pr.map(p=>"#"+p).join(" ")]))};
+ const show=k=>{[...tabs.children].forEach(b=>b.classList.toggle("on",b.textContent==k));tab.innerHTML=T[k]()};
+ Object.keys(T).forEach(k=>{const b=document.createElement("button");b.textContent=k;b.onclick=()=>show(k);tabs.appendChild(b)});show("Milestones")}
+const tbl=(h,r)=>"<table><tr>"+h.map(x=>`<th>${x}</th>`).join("")+"</tr>"+r.map(x=>"<tr>"+x.map(c=>`<td>${esc(c)}</td>`).join("")+"</tr>").join("")+"</table>";
+</script></body></html>

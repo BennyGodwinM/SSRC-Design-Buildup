@@ -1,0 +1,32 @@
+/*--------------------------------*- C++ -*----------------------------------*/
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class dictionary;
+    object setFieldsDict;
+}
+
+defaultFieldValues ( );
+regions (
+  cylinderToCell { p1 (0.0005 0 0); p2 (0.1005 0 0); radius 0.04512; fieldValues ( volScalarFieldValue p 147778.22 volScalarFieldValue T 333.107 volVectorFieldValue U (33.4262 0 0) ); }
+  cylinderToCell { p1 (0.1005 0 0); p2 (0.2005 0 0); radius 0.04512; fieldValues ( volScalarFieldValue p 147778.22 volScalarFieldValue T 333.107 volVectorFieldValue U (33.4262 0 0) ); }
+  cylinderToCell { p1 (0.2005 0 0); p2 (0.3005 0 0); radius 0.04516; fieldValues ( volScalarFieldValue p 147778.22 volScalarFieldValue T 333.107 volVectorFieldValue U (33.4262 0 0) ); }
+  cylinderToCell { p1 (0.3005 0 0); p2 (0.4005 0 0); radius 0.04905; fieldValues ( volScalarFieldValue p 147778.22 volScalarFieldValue T 333.107 volVectorFieldValue U (33.4262 0 0) ); }
+  cylinderToCell { p1 (0.4005 0 0); p2 (0.5005 0 0); radius 0.05296; fieldValues ( volScalarFieldValue p 147778.22 volScalarFieldValue T 333.107 volVectorFieldValue U (33.4262 0 0) ); }
+  cylinderToCell { p1 (0.5005 0 0); p2 (0.6005 0 0); radius 0.05687; fieldValues ( volScalarFieldValue p 147778.22 volScalarFieldValue T 333.107 volVectorFieldValue U (33.4262 0 0) ); }
+  cylinderToCell { p1 (0.6005 0 0); p2 (0.7005 0 0); radius 0.06077; fieldValues ( volScalarFieldValue p 147778.22 volScalarFieldValue T 333.107 volVectorFieldValue U (33.4262 0 0) ); }
+  cylinderToCell { p1 (0.7005 0 0); p2 (0.8005 0 0); radius 0.06468; fieldValues ( volScalarFieldValue p 147778.22 volScalarFieldValue T 333.107 volVectorFieldValue U (33.4262 0 0) ); }
+  cylinderToCell { p1 (0.8005 0 0); p2 (0.9005 0 0); radius 0.06859; fieldValues ( volScalarFieldValue p 147778.22 volScalarFieldValue T 333.107 volVectorFieldValue U (33.4262 0 0) ); }
+  cylinderToCell { p1 (0.9005 0 0); p2 (1.0005 0 0); radius 0.07249; fieldValues ( volScalarFieldValue p 147778.22 volScalarFieldValue T 333.107 volVectorFieldValue U (33.4262 0 0) ); }
+  cylinderToCell { p1 (1.0005 0 0); p2 (1.1005 0 0); radius 0.07640; fieldValues ( volScalarFieldValue p 147778.22 volScalarFieldValue T 333.107 volVectorFieldValue U (33.4262 0 0) ); }
+  cylinderToCell { p1 (1.1005 0 0); p2 (1.2005 0 0); radius 0.08031; fieldValues ( volScalarFieldValue p 147778.22 volScalarFieldValue T 333.107 volVectorFieldValue U (33.4262 0 0) ); }
+  cylinderToCell { p1 (1.2005 0 0); p2 (1.3005 0 0); radius 0.08422; fieldValues ( volScalarFieldValue p 147778.22 volScalarFieldValue T 333.107 volVectorFieldValue U (33.4262 0 0) ); }
+  cylinderToCell { p1 (1.3005 0 0); p2 (1.4005 0 0); radius 0.08812; fieldValues ( volScalarFieldValue p 147778.22 volScalarFieldValue T 333.107 volVectorFieldValue U (33.4262 0 0) ); }
+  cylinderToCell { p1 (1.4005 0 0); p2 (1.5005 0 0); radius 0.09203; fieldValues ( volScalarFieldValue p 147778.22 volScalarFieldValue T 333.107 volVectorFieldValue U (33.4262 0 0) ); }
+  cylinderToCell { p1 (1.5005 0 0); p2 (1.6005 0 0); radius 0.09594; fieldValues ( volScalarFieldValue p 147778.22 volScalarFieldValue T 333.107 volVectorFieldValue U (33.4262 0 0) ); }
+  cylinderToCell { p1 (1.6005 0 0); p2 (1.7005 0 0); radius 0.09985; fieldValues ( volScalarFieldValue p 147778.22 volScalarFieldValue T 333.107 volVectorFieldValue U (33.4262 0 0) ); }
+  cylinderToCell { p1 (1.7005 0 0); p2 (1.8005 0 0); radius 0.10375; fieldValues ( volScalarFieldValue p 147778.22 volScalarFieldValue T 333.107 volVectorFieldValue U (33.4262 0 0) ); }
+  cylinderToCell { p1 (1.8005 0 0); p2 (1.9005 0 0); radius 0.10763; fieldValues ( volScalarFieldValue p 147778.22 volScalarFieldValue T 333.107 volVectorFieldValue U (33.4262 0 0) ); }
+  cylinderToCell { p1 (1.9005 0 0); p2 (1.9450 0 0); radius 0.10764; fieldValues ( volScalarFieldValue p 147778.22 volScalarFieldValue T 333.107 volVectorFieldValue U (33.4262 0 0) ); }
+);

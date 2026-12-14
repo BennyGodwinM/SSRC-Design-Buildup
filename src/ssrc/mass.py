@@ -15,7 +15,7 @@ def components(d, fuel_kg=None, fuel_frac=1.0, apply_reductions=True):
      ("Engine accessories (pump,valves,battery)", mm["engine_accessories_kg"], x_eng-0.25, 0.0),
      ("Fuselage shell + frames", mm["fuselage_shell_kg_m2"]*d.fus_wetted(), 0.50*L, 0.0),
      ("Inlet duct", mm["duct_kg_m2"]*duct_wet, 0.5*duct_len, 0.0),
-     ("Firewall, tailpipe, nozzle (Ti)", mm["firewall_nozzle_kg"], 0.93*L, 0.0),
+     ("Firewall, tailpipe, nozzle (Ti)", mm["firewall_nozzle_kg"]+mm.get("tailpipe_kg_per_m", 0.0)*max(P["engine"].get("tail_gap", 0.1)-mm.get("tailpipe_ref_gap_m", 0.1), 0.0), 0.93*L, 0.0),
      ("Wing (CFRP sandwich, 2 panels + carry-through)", mm["wing_kg_m2_planform"]*d.wing["area"], d.wing["x_le"]+0.45*d.wing["cr"], 0.0),
      ("Horizontal tail (all-moving)", mm["htail_kg_m2_planform"]*d.htail["area"], d.htail["x_le"]+0.45*d.htail["cr"], 0.0),
      ("Vertical tail", fin_mass(P)["total"], d.vtail["x_le"]+0.45*d.vtail["cr"], 0.15),

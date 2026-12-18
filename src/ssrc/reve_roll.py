@@ -5,6 +5,16 @@ from .reve import load_E, RevE
 from .stability import _cla_surface
 from .design import ROOT
 
+def exposed_clda(d, M, cf, y_in=0.12, y_out=None, tau=None):
+    """Cl_delta_a per rad of differential elevon deflection from the EXPOSED panel (inboard y_in buried in the fuselage, wing thread): strip integral of cf*chord(y)*y over y_in..y_out, lift slope of the wing section, flap effectiveness tau."""
+    from .stability import _cla_surface
+    w = d.wing; semi = w["semi"]; cr, ct = w["cr"], w["ct"]; y_out = semi if y_out is None else y_out
+    y = np.linspace(y_in, y_out, 200); c = cr+(ct-cr)*y/semi; area = float(np.trapezoid(cf*c, y)); mom = float(np.trapezoid(cf*c*y, y))
+    tau = (0.5 if M < 0.9 else 0.43) if tau is None else tau; cla = _cla_surface(M, w["ar"], w["sweep_le"], w["taper"])
+    return -cla*tau*(2*mom)/(w["area"]*w["span"])*1.0, area
+
+def de_limit_deg(q_kpa, de_ref=1.9, q_ref=85.8): return min(de_ref*q_ref/q_kpa, 20.0)   # DA 26 hinge-moment limit scales with 1/q (avionics PR #39, wing thread hinge moments for the 38 % panel)
+
 def run():
     P = load_E(); R = RevE(P, 1.0); R.set_fuel(0.0, 0.6); d = R.d; st = R.st; S = d.wing["area"]; b = d.wing["span"]; xcg = R.ms["x_cg"]; vt = d.vtail
     roll = json.load(open(os.path.join(ROOT, "analysis", "revE_results.json")))["roll"]; roll = [r for r in roll if r["M"] in (0.3, 1.1)]
@@ -31,6 +41,16 @@ def run():
     opt("E: tip fins up/down pairs (4 x 0.25 A, AR 0.9)", [surf(0.25*A, 0.9, 0.5*(0.25*A*0.9)**0.5, xt)]*2 + [surf(0.25*A, 0.9, -0.5*(0.25*A*0.9)**0.5, xt)]*2, "net rolling arm about zero; ventral tip fins strike ground (needs dolly launch and belly landing)")
     opt("F: baseline fin, elevon limit 5 deg (servo torque and hinge moment permitting)", [surf(A, vt["ar"], zv, xv)], "needs about 3x elevon torque; check PR #21 servo", de_max_deg=5.0)
     opt("G: tip fins up (D) with elevon limit 5 deg", [surf(0.5*A, 0.9, 0.5*(0.5*A*0.9)**0.5, xt)]*2, "combined", de_max_deg=5.0)
+    # ---- roll sizing with exposed area and servo-limited deflection (updated)
+    sizing = []
+    for (lab, M, h) in (("M1.1 3 km (q 59 kPa)", 1.1, 3000.0), ("M1.1 5 km (q 46 kPa)", 1.1, 5000.0)):
+        T, p, rho, a, mu = __import__("ssrc.atmos", fromlist=["isa"]).isa(h); q = 0.5*float(rho)*(M*float(a))**2/1e3
+        for cf, y_out, nm in ((0.38, None, "38 % chord, exposed"), (0.50, None, "50 % chord, exposed"), (0.38, None, "38 % chord + second servo (2x torque)")):
+            Cld, area = exposed_clda(d, M, cf); lim = de_limit_deg(q)*(2.0 if "second" in nm else 1.0)
+            for fin, Clb in (("single fin", -0.54), ("up/down tip pairs (residual 20 % of single fin)", -0.11)):
+                hold = np.degrees(abs(Cld)*np.radians(lim)/abs(Clb))
+                sizing.append(dict(point=lab, q_kpa=q, panel=nm, area_per_side_m2=area, Cl_da=Cld, de_limit_deg=lim, fin=fin, Cl_b=Clb, beta_hold_deg=hold))
+    out["sizing_exposed"] = sizing
     out["note"] = "CFD check: fin thread sideslip run revE_b3 (M1.1, beta 3 deg, 20 ms unconverged): fin side force -1153 N, Cy_beta_fin -1.48/rad; fin height gives about -0.58/rad rolling coefficient at z 0.25 m. Rolling moment itself was not extracted; only Fy and N. Roll inertia Ixx is 0.30 kg m2, so 1 deg of sideslip gives about 300 rad/s2 of roll acceleration at M1.1."
     json.dump(out, open(os.path.join(ROOT, "analysis", "revE_roll.json"), "w"), indent=1, default=float)
     for r in out["options"]:

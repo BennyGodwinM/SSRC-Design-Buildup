@@ -34,7 +34,28 @@ def _rot(wp, p0, p1, deg):
     return wp.rotate(cq.Vector(*p0).toTuple(), cq.Vector(*p1).toTuple(), deg)
 
 
-def build(canard=0.0, elevon=0.0, aileron=0.0, rudder=0.0, out=None, canard_off=False):
+TIP = dict(y=0.22135943621178655, up_h=0.27796753097668625, dn_h=0.14, cr=0.2393269229172887, ct=0.09573076916691547,
+           sweep_deg=27.320571610636733, x_le=2.424482739859418, tc=0.045, cf=0.32)   # params/tipfins.json (PR #40)
+
+
+def _tipfin(side, up, rudder):
+    t = TIP; h = t["up_h"] if up else t["dn_h"]
+    sf = dict(cr=t["cr"], ct=t["ct"], semi=h, tc=t["tc"], x_le=t["x_le"], sweep_le=math.radians(t["sweep_deg"]))
+    fin = surface_solid(sf, 0, vertical=True)
+    if abs(rudder) > 1e-9:
+        tanle = math.tan(sf["sweep_le"])
+        chord = lambda z: sf["cr"] + (sf["ct"] - sf["cr"]) * z / h
+        xte = lambda z: sf["x_le"] + tanle * z + chord(z)
+        hinge = lambda z: xte(z) - t["cf"] * chord(z)
+        za, zb = 0.12 * h, 1.02 * h
+        pr = cq.Workplane("XZ").polyline([(hinge(za), za), (xte(za) + 0.05, za), (xte(zb) + 0.05, zb), (hinge(zb), zb)]).close().extrude(0.06, both=True)
+        rud = fin.intersect(pr); fin = fin.cut(pr)
+        fin = fin.union(_rot(rud, (hinge(za), 0, za), (hinge(zb), 0, zb), rudder))
+    if not up: fin = fin.mirror("XY")
+    return fin.translate((0, side * t["y"], 0))
+
+
+def build(canard=0.0, elevon=0.0, aileron=0.0, rudder=0.0, out=None, canard_off=False, tipfins=False):
     P = load_E(); d = Design(P); A = Aero(d); can = canard_surface(P); w = d.wing; vt = d.vtail
     body = _body(d, A)
     # ---- wing with elevons
@@ -45,10 +66,11 @@ def build(canard=0.0, elevon=0.0, aileron=0.0, rudder=0.0, out=None, canard_off=
         def xle(y): return w["x_le"] + tanle * y
         def chord(y): return w["cr"] + (w["ct"] - w["cr"]) * y / semi
         def xte(y): return xle(y) + chord(y)
-        ya, yb = ELEVON_Y0 * semi, 1.02 * semi
         def hinge(y): return xte(y) - ELEVON_CF * chord(y)
         big = 0.06
+        spans = [(ELEVON_Y0 * semi, 1.02 * semi)] if not tipfins else [(ELEVON_Y0 * semi, TIP["y"] - 0.012), (TIP["y"] + 0.012, 1.02 * semi)]
         for sgn, dd in ((+1, de_r), (-1, de_l)):
+          for ya, yb in spans:
             poly = [(hinge(ya), sgn * ya), (xte(ya) + 0.05, sgn * ya), (xte(yb) + 0.05, sgn * yb), (hinge(yb), sgn * yb)]
             pr = _prism(poly, -big, big)
             flap = wing.intersect(pr)
@@ -60,7 +82,8 @@ def build(canard=0.0, elevon=0.0, aileron=0.0, rudder=0.0, out=None, canard_off=
             wing = wing.union(flap)
     # ---- fin with rudder
     fin = surface_solid(vt, 0, vertical=True)
-    if abs(rudder) > 1e-9:
+    if tipfins: fin = None
+    elif abs(rudder) > 1e-9:
         semi = vt["semi"]; tanle = math.tan(vt["sweep_le"])
         def xle(z): return vt["x_le"] + tanle * z
         def chord(z): return vt["cr"] + (vt["ct"] - vt["cr"]) * z / semi
@@ -76,7 +99,11 @@ def build(canard=0.0, elevon=0.0, aileron=0.0, rudder=0.0, out=None, canard_off=
     if abs(canard) > 1e-9:
         xp = can["x_le"] + CANARD_PIVOT * can["cr"]
         cn = _rot(cn, (xp, 0, 0), (xp, 1, 0), canard)
-    u = body.union(wing).union(fin)
+    u = body.union(wing)
+    if tipfins:
+        for side in (-1, 1):
+            for up in (True, False): u = u.union(_tipfin(side, up, rudder))
+    else: u = u.union(fin)
     if not canard_off: u = u.union(cn)
     if out:
         cq.exporters.export(u, out, tolerance=0.0010, angularTolerance=0.12)
@@ -88,5 +115,6 @@ def build(canard=0.0, elevon=0.0, aileron=0.0, rudder=0.0, out=None, canard_off=
 
 if __name__ == "__main__":
     kw = {a.split("=")[0]: float(a.split("=")[1]) for a in sys.argv[2:]}
-    if 'canard_off' in kw: kw['canard_off'] = bool(kw['canard_off'])
+    for k in ('canard_off','tipfins'):
+        if k in kw: kw[k] = bool(kw[k])
     build(out=sys.argv[1], **kw)

@@ -80,10 +80,10 @@ def build(P, fuel_kg=None, fuel_frac=1.0):
     allow = legacy_wing-sk-core
     pw = planform(wg, 1); cx, cy, A, Iyy_, Ixx_ = _poly_own(pw, 1.0, "xy")
     # Wing structure from the wing-structure thread (PR #26, wingstruct/out/wing_structure_results.json): 1.002 kg incl. hardware and root frames vs the 1.124 kg legacy wing line.
-    WS = "wing rework PR #43 (wingstruct/out/wing_structure_results.json 'mass', 1.306 kg)"; xr = wg["x_le"]+0.45*wg["cr"]
-    R(_row("S22", "Structure", "Wing panels: skins, spar caps, webs, ribs, foam, 2 pivoting elevon panels per side (12-ply CFRP over Rohacell 71)", 0.60047, "CALC", WS, cx, 0.0, 0.0, "POLY_XY", (A, 0, 0), own=(0.60047*Iyy_, 0.60047*Ixx_)))
+    WS = "wing rework PR #43 (wingstruct/out/wing_structure_results.json 'mass', 1.215 kg)"; xr = wg["x_le"]+0.45*wg["cr"]
+    R(_row("S22", "Structure", "Wing panels: skins, spar caps, webs, ribs, foam, 2 pivoting elevon panels per side (6-ply skin + root-to-fin 0-deg patch, CFRP over Rohacell 71)", 0.49520, "CALC", WS, cx, 0.0, 0.0, "POLY_XY", (A, 0, 0), own=(0.49520*Iyy_, 0.49520*Ixx_)))
     R(_row("S23", "Structure", "Wing root bolts", 0.072, "CALC", WS, xr, 0.0, 0.0, "BOX", (0.30, 0.10, 0.02)))
-    R(_row("S24", "Structure", "Wing root doublers, tip-fin fitting and patch (0.06 kg/wing incl.)", 0.2874, "CALC", WS, xr, 0.0, 0.0, "BOX", (0.35, 0.20, 0.02)))
+    R(_row("S24", "Structure", "Wing root doublers, tip-fin fitting and patch (0.06 kg/wing incl.)", 0.30135, "CALC", WS, xr, 0.0, 0.0, "BOX", (0.35, 0.20, 0.02)))
     R(_row("S33", "Structure", "Wing root frames (in fuselage)", 0.22, "CALC", WS+"; fuselage thread to confirm no overlap with T07", xr, 0.0, 0.0, "CYL", (0.35, 0.115, 0)))
     R(_row("S30", "Structure", "Elevon pivot bearings, hinges, pins, horns and linkage (4 bearings per wing, 2 horns)", 0.126, "CALC", WS+" (replaces the 0.15 kg elevon hardware row)", wg["x_le"]+0.9*wg["cr"], 0, 0, "BOX", (0.05, 0.40, 0.02)))
     # canard
@@ -129,6 +129,7 @@ def build(P, fuel_kg=None, fuel_frac=1.0):
     for i, n, k, st, sr, xx, yy, zz, dm in A:
         R(_row(i, "Systems", n, k, st, sr, xx, yy, zz, "BOX", dm))
     R(_row("Y23", "Systems", "Canard shaft angle sensor", 0.005, "ASSUMED", "avionics PR #21 update (anti-backlash spring dropped)", cs["x_le"]+0.15, 0.0, 0.0, "BOX", (0.02, 0.02, 0.02)))
+    R(_row("Y24", "Systems", "Independent CAN gyros", 0.006, "EST", "avionics PR #39", 0.10, 0.0, 0.0, "BOX", (0.02, 0.02, 0.01)))
     R(_row("Y22", "Systems", "12 V DC-DC for rudder servos", 0.020, "ASSUMED", "avionics PR #21 update", v["x_le"]+0.3*v["cr"], 0.0, 0.0, "BOX", (0.04, 0.03, 0.02)))
     for sgn, sd in ((-1, "L"), (1, "R")):
         R(_row("Y07"+sd, "Systems", "Elevon lead mass balance "+sd+" (balanced-elevon option)", 0.044, "EST", "avionics thread note (PR #21, balanced-elevon option): 2 x 0.044 kg", wg["x_le"]+0.9*wg["cr"]-0.02, sgn*0.25, 0.0, "PT", (0, 0, 0)))

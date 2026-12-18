@@ -400,7 +400,8 @@
   "Allowables ASSUMED (0.7 knock-down); coupon tests",
   "Rudder mass balance and rudder-fin flutter not analysed (fin shell is rudder-locked)",
   "FreeCAD macro (fin/freecad/fin_build.FCMacro) unverified, no FreeCAD binary; CadQuery twin builds",
-  "Two servos add about 0.1 lb over the budget line; integration thread owns the mass roll-up",
+  "Servo mass (0.166 kg) is counted in the avionics BOM, not in the fin structure mass; 70 kgf-cm servos run on 10-15 V and the listing gives no bandwidth or backlash: bench test required (rudder loop needs >= 100 rad/s, backlash < 0.3 deg)",
+  "Rudder travel +-15 deg at the 3:1 horn: hinge geometry checked (4 mm gap, 6.4 mm half-thickness at the hinge: corner clearance 2.2 mm at 15 deg); open-gap drag and hinge fairings not modelled",
   "Shell FE stresses not extracted (CalculiX composite-shell stress output failed); margins are closed-form"
  ]
 }

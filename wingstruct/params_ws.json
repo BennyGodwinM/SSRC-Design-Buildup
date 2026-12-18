@@ -190,7 +190,12 @@
     "x": 2.557,
     "z": -0.06
    },
-   "wing_doubler_kg": 0.04
+   "wing_doubler_kg": 0.06,
+   "fitting": {
+    "n_bolts_per_edge": 4,
+    "bolt_d_mm": 3.0,
+    "Ftu_MPa": 1000.0
+   }
   }
  },
  "loads": {

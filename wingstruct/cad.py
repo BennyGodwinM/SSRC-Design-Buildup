@@ -23,10 +23,13 @@ def build(g=None):
     g = g or WingGeom(); ws = g.ws; y0, y1 = g.y_b, g.semi; body = oml(g, y0, y1); parts = {}
     xi_h = g.xi_h; ev_y0, ev_y1 = g.y_e1, g.y_e2
     # elevon = OML aft of the hinge line between ev_y0 and ev_y1 ; wing = rest
-    hz = cq.Workplane("XY").workplane(offset=-0.05).polyline([(g.pt(ev_y0, xi_h)[0], ev_y0), (g.pt(ev_y1, xi_h)[0], ev_y1), (3.2, ev_y1), (3.2, ev_y0)]).close().extrude(0.1)
-    elevon = body.intersect(hz); wing = body.cut(hz)
+    xs_ = g.xi_s
+    def zone(y0_, y1_): return cq.Workplane("XY").workplane(offset=-0.05).polyline([(g.pt(y0_, xs_)[0], y0_), (g.pt(y1_, xs_)[0], y1_), (3.2, y1_), (3.2, y0_)]).close().extrude(0.1)
+    wing = body.cut(zone(ev_y0, ev_y1))                       # box ends at the slot-front spar (62 % c); the slot region aft of it is open for the panels and the tip-fin root
+    pan = [body.intersect(zone(a_, b_)) for a_, b_ in g.panels]
     tw = ws["layup"]["web"].__len__()*ws["materials"]["cfrp_ud"]["t_ply"]; tr = len(ws["layup"]["rib"])*ws["materials"]["cfrp_ud"]["t_ply"]
-    parts["wing_box_oml"] = wing; parts["elevon"] = elevon
+    parts["wing_box_oml"] = wing
+    for k_, pp in enumerate(pan): parts[f"elevon_panel_{k_}"] = pp
     parts["spar_front"] = body.intersect(slab_x(g, g.xi_f, max(tw, 1.2e-3), y0, y1)); parts["spar_rear"] = body.intersect(slab_x(g, g.xi_r, max(tw, 1.2e-3), y0, y1))
     for k, y in enumerate(g.rib_stations()):
         pl = cq.Workplane("XY").workplane(offset=-0.05).rect(0.001, 0.001).extrude(0.1)
@@ -39,7 +42,7 @@ def build(g=None):
 
 def export(out=os.path.join(HERE, "cad")):
     os.makedirs(out, exist_ok=True); g, parts = build(); asm = cq.Assembly(name="SSRC1_RevE_wing_panel")
-    cols = dict(spar_front=(0.18, 0.44, 0.92), spar_rear=(0.85, 0.29, 0.18), elevon=(0.88, 0.56, 0.04), wing_box_oml=(0.8, 0.82, 0.86))
+    cols = dict(spar_front=(0.18, 0.44, 0.92), spar_rear=(0.85, 0.29, 0.18), elevon_panel_0=(0.88, 0.56, 0.04), elevon_panel_1=(0.88, 0.56, 0.04), wing_box_oml=(0.8, 0.82, 0.86))
     info = {}
     for k, w in parts.items():
         c = cols.get(k.split("_pin")[0] if "pin" in k else k, (0.4, 0.4, 0.45)); asm.add(w, name=k, color=cq.Color(*c)); vol = w.val().Volume() if hasattr(w.val(), "Volume") else 0.0

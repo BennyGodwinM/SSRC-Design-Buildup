@@ -35,6 +35,11 @@ def hand_checks(g, ws, st, fem):
     res.append(dict(item=f"Pivot lug bearing in CFRP ({ev['hinge_pin_d_mm']:.0f} mm pin, {ev['lug_t_mm']:.1f} mm lug)", allow_N=Fbr*dp*tl, applied_N=Rm, MS=Fbr*dp*tl/Rm-1, basis="450 MPa bearing ASSUMED x kd 0.55"))
     arm = st["servo"]["arm"]; Fp = ev["servo_peak_Nm"]*ev["servo_SF"]/arm*1.5; Ap = np.pi*(1.5e-3)**2
     res.append(dict(item=f"Servo pushrod 3 mm (peak {ev['servo_peak_Nm']:.0f} N.m x SF, horn arm {arm*1e3:.0f} mm)", allow_N=250e6*Ap, applied_N=Fp, MS=250e6*Ap/Fp-1, basis="yield screen, 250 MPa ASSUMED"))
+    # tip-fin root fitting: Mx couple reacted as bolt tension between the two slot-edge double ribs; Fy as shear over all fitting bolts
+    tf = ws["structure"]["tipfin"]; ft = tf["fitting"]; dy = g.slot[1]-g.slot[0]; Mx_u = abs(np.array(tf["up"]["M"])[0]+np.array(tf["down"]["M"])[0]); Fy_u = tf["up"]["F"][1]+tf["down"]["F"][1]
+    nb = ft["n_bolts_per_edge"]; Asb = np.pi*(ft["bolt_d_mm"]*1e-3)**2/4; Tb = Mx_u/dy/nb
+    res.append(dict(item=f"Tip-fin root bolts in tension ({nb} M{ft['bolt_d_mm']:.0f} per slot edge, Mx={Mx_u:.0f} N.m over {dy*1e3:.0f} mm)", allow_N=0.75*ft["Ftu_MPa"]*1e6*Asb, applied_N=Tb, MS=0.75*ft["Ftu_MPa"]*1e6*Asb/Tb-1, basis="0.75 Ftu thread factor on stress area; 4 M3 per edge in a 2 mm 7075 angle bonded to the double rib"))
+    Vb = Fy_u/(2*nb); res.append(dict(item=f"Tip-fin root bolts in shear (Fy={Fy_u:.0f} N over {2*nb} bolts)", allow_N=Fsu*Asb, applied_N=Vb, MS=Fsu*Asb/Vb-1, basis="Fsu A286"))
     # panel analytic checks: FE shell stresses in the panel are not credible, so check as spanwise continuous beam between bearings + torsion box
     lam_e = fem.lam["elev"]; ym = 0.5*(g.y_e1+g.y_e2); Lp = g.panel_span(); cm = g.elevon_area()/Lp; ls = Lp/4.0
     h_e = g.th(ym, g.xi_h); w_ = Nev/Lp; M = w_*ls**2/10.0; sig = M/(lam_e.t*h_e*cm)   # two skins, couple arm h

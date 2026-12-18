@@ -37,4 +37,4 @@ Solid hinge/horn model; thermal check at wing root; CFD surface pressures to rep
 - params_ws.json: elevon.slot_m [0.214,0.228], 2 bearings/panel, structure.tipfin (loads, masses, root 10-62 % c). FEM: `pv()`, `fin_loads()`, `fin_masses()`; run_static adds FIN+LC2/LC3/LC8.
 - Result: FIN+LC8 MS ~ -0.01 (upper skin beside slot), FIN+LC3 +0.41, FIN+LC2 +0.27; needs +2 0-deg plies / fin doubler in the FE skin and a root fitting design. Elements within 0.03 m of the fin station and sub-1.5 mm-deep LE/TE skin slivers are excluded from FI.
 - Modal with fin mass: panels 183/194 Hz, wing 1B ~201-229 Hz.
-- CAD (cad.py) still draws one unsplit panel; split it next.
+- CAD split into elevon_panel_0/1 with the slot open; fin patch (4 extra 0-deg plies y 0.19-0.25) in FE; fitting = 4 M3 per slot edge. FIN+LC8 MS +0.55. Mass 1.306 kg, 4 servos.

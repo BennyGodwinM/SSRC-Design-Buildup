@@ -9,7 +9,7 @@ Design of a 25 kg (55 lb) air-breathing RC aircraft for the Boom Supersonic priz
 ## Status snapshot
 
 <!-- BEGIN GENERATED:status -->
-Status date **2026-12-18** (data updated 2026-12-18T17:15Z). Baseline: SSRC-1 Rev E.4 (canard-delta, layout C, up/down tip fin pairs, 5 km / ~50 kPa dash limit): single JetCat P1000-class turbojet (1100 N / 247 lbf static), L 2.8 m (9.2 ft), mass 26.9 kg at full fuel (2.0 kg over the 24.9 kg cap; 24.2 kg with jettisonable dolly + belly skid, 24.0 kg with rail launch), design point M1.1, test altitude 4-5 km (13-16 kft).
+Status date **2026-12-18** (data updated 2026-12-18T17:20Z). Baseline: SSRC-1 Rev E.4 (canard-delta, layout C, up/down tip fin pairs, 5 km / ~50 kPa dash limit): single JetCat P1000-class turbojet (1100 N / 247 lbf static), L 2.8 m (9.2 ft), mass 26.9 kg at full fuel (2.0 kg over the 24.9 kg cap; 24.2 kg with jettisonable dolly + belly skid, 24.0 kg with rail launch), design point M1.1, test altitude 4-5 km (13-16 kft).
 
 - Tasks: **31 of 61 done**, 17 in progress, 1 on hold, 11 planned, 1 cancelled. Mean completion 71 %.
 - Next milestone: **2027-01-16 Configuration frozen, models verified**.
@@ -44,6 +44,7 @@ Status date **2026-12-18** (data updated 2026-12-18T17:15Z). Baseline: SSRC-1 Re
 - 2026-12-18: Open for Benny: manufacturing budget option (recommended Baseline, $74.1k cash / $99k P80, 36 weeks). Needs: engine quote, whether you own an oven, CNC and printer, and which test range. (Claude (pending Benny))
 - 2026-12-18: Decided by integration (PR #12, 1147963): elevon panels are 38% balanced pivoting panels on DA 26, limited to 2.7-3.6 deg; baseline now uses up/down tip fin pairs plus a 5 km / about 50 kPa dash limit (PR #40). (Rev E integration)
 - 2026-12-18: Open for Benny: mass cap cannot close by launch method alone; best case about 25.3-25.5 kg. Options: a rule check or waiver, a hard fuel cut, a re-scope, or accepting over-cap. (Claude (pending Benny))
+- 2026-12-18: Rev E.5: no-rudder baseline adopted; yaw handled by the elevon SAS (bfa9889 on the PR #12 branch). (Rev E integration)
 - 2026-12-13: Rev C fin accepted (Cn_beta 0.10); aft-body redesign and engine-thrust study approved. US customary units in deliverables. (Benny)
 - 2026-12-13: Rev D wing/tail layout rejected; layout to be chosen by trade study using Constraint-Optimization repo. PR #5 not merged until layout settled. (Benny)
 - 2026-12-13: Coordinator and threads may merge or close PRs at their discretion. (Benny)
@@ -234,7 +235,7 @@ Interactive version: [Gantt chart](https://bennygodwinm.github.io/SSRC-Design-Bu
 | R12 | Duct loss lowers thrust-to-drag | high / medium | Short 2.0 in throat (+21 N), rig measurement of engine-face total pressure. |
 | R13 | Static margin calibration (closed) | low / low | Keep SAS robust over the SM family; re-check after the full CFD sweep. |
 | R14 | Tip-fin drag and weak roll hold at dash | medium / medium | Thin fins to 3.5% t/c (CFD check pending), second elevon servo, corrected CFD tip-fin baseline. |
-| R15 | Weak directional stability and no room for rudder servo | high / medium | SAS yaw stiffness, re-check gains and margins; choose a servo-in-wing/fuselage torque tube or differential-elevon yaw (rudder dropped). |
+| R15 | Directional stability and rudder (closed) | low / low | Keep SAS yaw margins in the Rev E.5 chain. |
 | R16 | Canard lift at dash far below the model | medium / medium | Canard run on the winner geometry, re-calibrate aero model, re-run trim and roll. |
 <!-- END GENERATED:schedule -->
 

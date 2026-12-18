@@ -35,12 +35,12 @@ def _rot(wp, p0, p1, deg):
 
 
 TIP = dict(y=0.22135943621178655, up_h=0.27796753097668625, dn_h=0.14, cr=0.2393269229172887, ct=0.09573076916691547,
-           sweep_deg=27.320571610636733, x_le=2.424482739859418, tc=0.045, cf=0.32)   # params/tipfins.json (PR #40)
+           sweep_deg=27.320571610636733, dn_sweep_deg=45.72650276456645, x_le=2.424482739859418, tc=0.045, cf=0.32)   # params/tipfins.json (PR #40)
 
 
 def _tipfin(side, up, rudder):
     t = TIP; h = t["up_h"] if up else t["dn_h"]
-    sf = dict(cr=t["cr"], ct=t["ct"], semi=h, tc=t["tc"], x_le=t["x_le"], sweep_le=math.radians(t["sweep_deg"]))
+    sf = dict(cr=t["cr"], ct=t["ct"], semi=h, tc=t["tc"], x_le=t["x_le"], sweep_le=math.radians(t["sweep_deg"] if up else t["dn_sweep_deg"]))
     fin = surface_solid(sf, 0, vertical=True)
     if abs(rudder) > 1e-9:
         tanle = math.tan(sf["sweep_le"])
@@ -55,7 +55,8 @@ def _tipfin(side, up, rudder):
     return fin.translate((0, side * t["y"], 0))
 
 
-def build(canard=0.0, elevon=0.0, aileron=0.0, rudder=0.0, out=None, canard_off=False, tipfins=False):
+def build(canard=0.0, elevon=0.0, aileron=0.0, rudder=0.0, out=None, canard_off=False, tipfins=False, tipfin_tc=None):
+    if tipfin_tc: TIP["tc"] = tipfin_tc
     P = load_E(); d = Design(P); A = Aero(d); can = canard_surface(P); w = d.wing; vt = d.vtail
     body = _body(d, A)
     # ---- wing with elevons

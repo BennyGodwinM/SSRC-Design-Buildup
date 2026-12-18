@@ -177,10 +177,11 @@ def forces_at(case, t, fs):
     ex = r > rb + 0.004
     lab = np.zeros(len(c), int)                                   # 0 body, 1 canard, 2 wing, 3 fin
     lab[ex & (c[:, 0] < 1.5)] = 1
-    lab[ex & (c[:, 0] >= 1.5) & (c[:, 2] > 0.045)] = 3
-    lab[ex & (c[:, 0] >= 1.5) & (c[:, 2] <= 0.045)] = 2
+    lab[ex & (c[:, 0] >= 1.5) & (c[:, 2] > 0.03)] = 3
+    lab[ex & (c[:, 0] >= 1.5) & (c[:, 2] <= 0.03)] = 2
+    lab[ex & (c[:, 0] >= 1.5) & (c[:, 2] < -0.03)] = 4
     out = {"F": dF.sum(0).tolist(), "M0": np.cross(c, dF).sum(0).tolist(), "comp": {}}
-    for k, nm in enumerate(("body", "canard", "wing", "fin")):
+    for k, nm in enumerate(("body", "canard", "wing", "fin_up", "fin_down")):
         m = lab == k
         out["comp"][nm] = {"F": dF[m].sum(0).tolist(), "M0": np.cross(c[m], dF[m]).sum(0).tolist()}
     out["n_faces"] = int(len(c))

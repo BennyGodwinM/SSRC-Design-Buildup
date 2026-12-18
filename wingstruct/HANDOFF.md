@@ -39,3 +39,4 @@ Solid hinge/horn model; thermal check at wing root; CFD surface pressures to rep
 - Modal with fin mass: panels 183/194 Hz, wing 1B ~201-229 Hz.
 - CAD split into elevon_panel_0/1 with the slot open; fin patch (4 extra 0-deg plies y 0.19-0.25) in FE; fitting = 4 M3 per slot edge. FIN+LC8 MS +0.55. Mass 1.306 kg, 4 servos.
 - 2026-12-18 late: lightest layup search (PR 46 flutter margins 2.1 for 6 plies): skin 6 plies + fin patch (patch_extra 6 zeros, y 0.10-0.25, new FE kind patch_u/l) + doubler 1.625 mm; min MS +0.20 (FIN+LC2), mass 1.215 kg. Trial driver idea: vary layup.skin/patch_extra/tipfin.patch and run run_static.run.
+- Fin variant b (PR 40, 16:00Z): attach 40-62 % c, net Mx 131 N.m; patch_extra now 8 zeros, FIN+LC2/LC8 +0.17, FIN+LC3 +0.35, mass 1.249 kg.

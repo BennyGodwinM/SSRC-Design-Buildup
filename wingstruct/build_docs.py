@@ -24,7 +24,7 @@ t_lam = tbl(["Laminate", "Plies (0 = span)", "Thickness in (mm)", "E1 Msi (GPa)"
 t_mass = tbl(["Item", "lb (kg)"], [[k, f"{v*LB:.3f} ({v:.3f})"] for k, v in (("Two exposed panels: skins, caps, webs, ribs, elevons, foam, bond/paint", mass["panels_kg"]), ("Root bolts and nuts (24)", mass["bolts_kg"]), ("CFRP root doublers", mass["doublers_kg"]), ("Elevon hinge hardware", mass["hinges_kg"]), ("Horn and pushrod", mass["horn_linkage_kg"]), ("Hinge pins", mass["hinge_pins_kg"]), ("Root frame reinforcement (7075, ESTIMATE, fuselage thread to confirm)", mass["root_frames_kg"]), ("**Total wing structure**", mass["total_kg"]), ("Rev E budget, wing line", mass["budget_wing_kg"]), ("Margin to wing budget", mass["budget_wing_kg"]-mass["total_kg"])) ])
 t_sw = tbl(["Skin layup", "Two panels lb (kg)", "Min MS (FE)", "Flutter ratio, SL M1.2", "Wing 1B Hz", "Tip dz LC1 in (mm)"], [[s["name"], f"{s['panel_mass_kg']*LB:.3f} ({s['panel_mass_kg']:.3f})", f"{s['MS_min']:+.2f}", f"{s['flutter_ratio_SL']:.3f}", f"{s['f2_Hz']:.0f}", f"{s['tip_dz_LC1_mm']/25.4:.3f} ({s['tip_dz_LC1_mm']:.2f})"] for s in sw])
 sv = mod["servo_study_Hz"]
-t_mod = tbl(["Mode", "Frequency Hz", "Character"], [["1", f"{mod['freq_Hz'][0]:.0f}", "Elevon rotation on the servo spring (300 N-m/rad, ASSUMED)"], ["2", f"{mod['freq_Hz'][1]:.0f}", "Wing first bending with tip/elevon (283 Hz with servo 100x stiffer)"], ["3", f"{mod['freq_Hz'][2]:.0f}", "Wing second bending / first torsion coupled"], ["4", f"{mod['freq_Hz'][3]:.0f}", "Higher bending-torsion with outboard elevon"]])
+t_mod = tbl(["Mode", "Frequency Hz", "Character"], [["1", f"{mod['freq_Hz'][0]:.0f}", "Pivoting panel rotation on the servo spring (300 N-m/rad, ASSUMED)"], ["2", f"{mod['freq_Hz'][1]:.0f}", f"Wing first bending with panel ({sv['100.0'][0]:.0f} Hz with servo 100x stiffer)"], ["3", f"{mod['freq_Hz'][2]:.0f}", "Wing second bending / first torsion coupled"], ["4", f"{mod['freq_Hz'][3]:.0f}", "Higher bending-torsion with outboard elevon"]])
 t_fl = tbl(["Condition", "Flutter Mach Mf", "Design Mach MD", "Ratio Mf/MD", "Requirement 1.15"], [[k, f"{v['Mf']:.2f}", f"{v['MD']:.1f}", f"{v['ratio']:.3f}", "pass" if v["pass_"] else "FAIL"] for k, v in fl.items() if isinstance(v, dict)])
 mn = min(s["MS_min"] for s in R["fe_summary"] if not s["case"].startswith("LC6")); mh = min(h["MS"] for h in hc)
 gw = R["geometry"]
@@ -36,7 +36,7 @@ Wing planform (Rev E): area {g.w['area']*FT2:.2f} ft2 ({g.w['area']:.3f} m2), sp
 
 ![FIG 1.1]({'figs/fig1_layout.png'})
 
-**FIG 1.1** Structural layout. Front spar at 30 % chord, rear spar and elevon hinge line at 75 % chord, ribs at the root, three hinge stations and the tip.
+**FIG 1.1** Structural layout. Front spar at 30 % chord, slot-front rear spar at 62 % chord, pivot beam and bearing line at 75 % chord, ribs at the root, three bearing stations and the tip. The balanced pivoting panel (38 % chord, outboard 80 % span) sits behind the 62 % spar and its nose rotates inside the slot.
 
 ## 8.W.2 Load cases
 
@@ -60,16 +60,16 @@ Laminate stiffness is computed by classical laminate theory (`laminate.py`): Q-b
 
 {t_lam}
 
-**TBL 3.1** Laminates. Skin: 8 plies, [45/-45/0/0/0/0/-45/45]; caps add two 0-degree plies in the cell bands adjacent to each spar (about 6 % of local chord on each side). Elevon skin and elevon ribs use 6 plies.
+**TBL 3.1** Laminates. Skin: 12 plies, [45/-45/45/-45/0/0/0/0/-45/45/-45/45] (eight +-45 plies are there for torsional stiffness, set by the flutter screen, not strength); caps add four 0-degree plies in the cell bands adjacent to each spar (about 6 % of local chord on each side). Panel skin and panel ribs use 6 plies; rear spar and pivot beam use 10-ply webs and the root-to-tip ribs 8 plies.
 
 ## 8.W.4 Structural arrangement
 
-- **Skins**: 0.039 in (1.00 mm) CFRP on foam, upper and lower. 0-degree plies run spanwise to carry bending.
-- **Spar caps**: local 10-ply skin bands beside the front (30 %c) and rear (75 %c) spar lines.
-- **Spars**: 6-ply web [45/-45/0/0/-45/45] 0.030 in (0.75 mm). Front-spar web depth is 0.63 in (16 mm) at the root and tapers to 0.10 in (2.4 mm) at the tip (the 4 % section is thin; this is the main reason the wing is stiffness-limited rather than strength-limited).
+- **Skins**: 0.059 in (1.50 mm) CFRP on foam, upper and lower. 0-degree plies run spanwise to carry bending.
+- **Spar caps**: local 10-ply skin bands beside the front (30 %c) and slot-front rear (62 %c) spar lines.
+- **Spars**: front spar 6-ply web [45/-45/0/0/-45/45] 0.030 in (0.75 mm); rear spar (62 %c) and pivot beam (75 %c) 10-ply webs 1.25 mm. Front-spar web depth is 0.63 in (16 mm) at the root and tapers to 0.10 in (2.4 mm) at the tip (the 4 % section is thin; this is the main reason the wing is stiffness-limited rather than strength-limited).
 - **Ribs**: 4-ply 0.020 in (0.5 mm) CFRP webs at the root (full chord, bonded to the root fitting), at the three hinge stations (box only) and at the tip.
 - **Foam core**: Rohacell 71 IG-F fills the box and the leading edge; it also stabilises the skins against wrinkling and carries local pressure to the ribs.
-- **Elevon**: {g.ev['chord_frac']*100:.0f} % chord, from {g.y_e1*IN:.2f} in to {g.y_e2*IN:.2f} in span ({g.y_e1*1e3:.0f}-{g.y_e2*1e3:.0f} mm), {g.elevon_area()*FT2:.3f} ft2 ({g.elevon_area():.4f} m2) per side, foam-core CFRP closed box, continuous tape/piano-type hinge along the lower surface at the hinge line, 3 pinned brackets at y = {', '.join(f'{y*IN:.1f}' for y in g.y_hinge)} in. One servo drives the surface through a horn at the middle bracket.
+- **Balanced pivoting panel** (replaces the hinged elevon, Rev E.3): {g.ev['chord_frac']*100:.0f} % chord, from {g.y_e1*IN:.2f} in to {g.y_e2*IN:.2f} in span ({g.y_e1*1e3:.0f}-{g.y_e2*1e3:.0f} mm), {g.elevon_area()*FT2:.3f} ft2 ({g.elevon_area():.4f} m2) per side, foam-core CFRP closed box pivoting about a spanwise axis at 75 % wing chord (34 % of panel chord, nose in the slot), 3 pin bearings in lugs on the pivot beam at y = {', '.join(f'{y*IN:.1f}' for y in g.y_hinge)} in. One servo drives the panel through a horn at the middle bearing. Hinge moment = normal force x arm x mean chord, arm 0.10 c nominal plus 0.07 c centre-of-pressure uncertainty. The exposed panel is only 0.0186 m2 per side because the body covers the inboard 0.12 m.
 - **Wing-fuselage attachment**: each panel ends in a root rib bonded to a CFRP/7075 root fitting and bolted to two fuselage frames: bending couple through two rows of {g.ws['structure']['attach']['n_per_row']} M3 bolts in the upper and lower skin doublers, vertical shear through two M3 pins at the spar lines. The engine is 9.2 in (0.234 m) in diameter and passes between the frames, so the wing does not cross the engine bay: the two panels are independent cantilevers, with no carry-through spar. The roughly 0.22 lb of frame reinforcement is an estimate for the fuselage thread to confirm.
 
 ![FIG 3.1]({'figs/fig3_fields.png'})
@@ -128,11 +128,11 @@ NACA TN 4197 (Martin 1958) screen, the same method as `flutter.py`: V_f/a = sqrt
 
 {t_mass}
 
-**TBL 8.1** Mass roll-up. The 8-ply wing structure including hardware is {mass['total_kg']*LB:.2f} lb ({mass['total_kg']:.2f} kg), {(mass['budget_wing_kg']-mass['total_kg'])*LB:.2f} lb ({mass['budget_wing_kg']-mass['total_kg']:.2f} kg) under the wing line of the Rev E budget ({mass['budget_wing_kg']*LB:.2f} lb); the separate 0.33 lb elevon actuator line is untouched. The Rev E canard-delta is at 24.85 kg against 24.9 kg, so this margin is worth keeping and giving to the integration thread. Foam fill, doubler size and the frame estimate are the soft numbers.
+**TBL 8.1** Mass roll-up. The 12-ply wing structure including hardware is {mass['total_kg']*LB:.2f} lb ({mass['total_kg']:.2f} kg), {(mass['total_kg']-mass['budget_wing_kg'])*LB:.2f} lb ({mass['total_kg']-mass['budget_wing_kg']:.3f} kg) OVER the wing line of the Rev E budget ({mass['budget_wing_kg']*LB:.2f} lb); the separate 0.33 lb elevon actuator line is untouched, and the 0.088 kg mass-balance lead (avionics PR #39) is not counted here. The 0.027 kg excess comes from the eight +-45 skin plies the flutter screen needs (an 8-ply skin is 0.10 kg lighter but screens at ratio 0.99); the integration thread should weigh that against the DLM flutter result, which may allow fewer plies. Foam fill, doubler size and the frame estimate are the soft numbers.
 
 ## 8.W.10 Limitations and open items
 
-1. **Elevon shell stresses not credible** (Sec. 8.W.5); elevon strength is analytic. Next: solid-element hinge bracket and horn with the actual hardware.
+1. **Elevon shell stresses not credible** (Sec. 8.W.5); panel strength is analytic. Next: solid-element hinge bracket and horn with the actual hardware.
 2. **Hot section.** The engine bay is hot (EGT model 842 C against the 750 C data sheet) and the wing roots are adjacent. No thermal analysis or CFRP/epoxy glass-transition check is included. The root fittings and the first 0.2 in of root skin need a heat shield or high-Tg resin; the propulsion thread owns the tail-cone temperatures.
 3. **Buckling.** Skins are foam-supported, so wrinkling is checked analytically (Hoff-Mautner); no linear-buckling FE run was made because the unsupported-shell model would be unrealistically conservative.
 4. **Aerodynamic loads are analytic** (Ackeret/thin-airfoil with a chord-weighted span load), not CFD pressures. The Rev E 3-D CFD at alpha = 3 degrees should supply a surface-pressure map to replace the spanwise assumption.
@@ -146,7 +146,7 @@ NACA TN 4197 (Martin 1958) screen, the same method as `flutter.py`: V_f/a = sqrt
 
 - Fuselage thread: root frame loads above, two frames at x = {g.xle(g.y_b)*IN:.0f} and {(g.xle(g.y_b)+0.75*g.chord(g.y_b))*IN:.0f} in; engine bay heat at the wing root.
 - Rev E integration: wing structure mass {mass['total_kg']:.3f} kg (budget line 1.124 kg), CG at about x = 2.36 m, first bending {mod['freq_Hz'][1]:.0f} Hz.
-- Control systems: elevon servo must deliver 6 N-m stall, hinge-moment cap 4.5 N-m, free-play 0.5 degree acceptable per PR #24 (mass-balance if hinge arm is 0.3 cf); the structure holds a rotational stiffness of 300 N-m/rad at the horn.
+- Control systems: panel hinge moment at +-5 deg, M1.1, 4 km (52 kPa) is about 4.3 N-m nominal and 7.3 N-m with the +0.07 c CP shift, above the 5.0 N-m DA 26 peak (so DA 26 holds about 3 deg at that condition); the structure is checked to the 5 N-m stall, free-play 0.5 degree acceptable per PR #24 (mass-balance if hinge arm is 0.3 cf); the structure holds a rotational stiffness of 300 N-m/rad at the horn.
 - Aero: loads here use CLmax 1.0 and the wing-share 0.80; please supply wing surface pressure at alpha = 3 degrees.
 """
 src = [dict(key="Toray T700S", cite="Toray Composite Materials America, T700S Standard Modulus Carbon Fiber data sheet (4.22.2025): fibre and normalized composite properties.", url="https://www.toraycma.com/wp-content/uploads/T700S-Data-Sheet-4.22.2025.pdf"),
@@ -170,7 +170,7 @@ results = [dict(name="Wing structure mass (incl. hardware, frames)", us=f"{mass[
  dict(name="Flutter ratio Mf/MD at 3 km Mach 1.3", us=f"{fl['3 km']['ratio']:.2f}", si="", source="NACA TN 4197 screen"), dict(name="Skin", us="8 plies, 0.039 in", si="1.0 mm", source="TBL 3.1"),
  dict(name="Elevon hinge-moment cap / servo stall", us=f"{4.5*LBIN:.0f} / {6*LBIN:.0f} lbf-in", si="4.5 / 6.0 N-m", source="params_ws.json (ASSUMED)")]
 chap = dict(id="structures_wing", title="Delta wing structure and FEA (Rev E)", owner="Design Rev E wing structure with FEA", status="draft",
-  abstract=f"The exposed delta-wing panel is an 8-ply T700-class carbon/epoxy skin over Rohacell 71 foam, with spars at 30 and 75 percent chord, five ribs and a 25 percent-chord elevon on a continuous hinge. CalculiX shell FEA at ultimate load shows a minimum margin of {mn:+.2f} over seven load cases, wing first bending at {mod['freq_Hz'][1]:.0f} Hz and a flutter-screen ratio of {fl['sea level']['ratio']:.2f} at sea level Mach 1.2. Structure weighs {mass['total_kg']*LB:.2f} lb ({mass['total_kg']:.2f} kg), {(mass['budget_wing_kg']-mass['total_kg'])*LB:.2f} lb under the Rev E wing budget. Flutter, not strength, sets the skin; the elevon is checked analytically because the shell model is not credible at the hinge.",
+  abstract=f"The exposed delta-wing panel is a 12-ply T700-class carbon/epoxy skin over Rohacell 71 foam, with spars at 30 and 62 percent chord, a 75 percent pivot beam, bearing ribs and a 38 percent-chord balanced pivoting panel on three pin bearings. CalculiX shell FEA at ultimate load shows a minimum margin of {mn:+.2f} over eight load cases, wing first bending at {mod['freq_Hz'][1]:.0f} Hz and a flutter-screen ratio of {fl['sea level']['ratio']:.2f} at sea level Mach 1.2. Structure weighs {mass['total_kg']*LB:.2f} lb ({mass['total_kg']:.2f} kg), {(mass['total_kg']-mass['budget_wing_kg'])*LB:.2f} lb ({mass['total_kg']-mass['budget_wing_kg']:.3f} kg) over the 1.124 kg Rev E wing line (flutter-driven +-45 plies). Flutter, not strength, sets the skin; the panel is checked analytically because the shell model is not credible at the bearings.",
   results=results, tables=[dict(caption="TBL 5.1 Static results at ultimate load", head=["Case", "Min MS", "Governing", "Tip dz (mm)", "Elevon dz (mm)"], rows=[[s["case"], f"{s['MS_min']:+.2f}", s["governing"], f"{s['tip_dz_mm']:.2f}", f"{s['elevon_dz_mm']:.2f}"] for s in R["fe_summary"]]),
    dict(caption="TBL 5.2 Hand checks", head=["Check", "MS", "Basis"], rows=[[h["item"], f"{h['MS']:+.2f}", h["basis"]] for h in hc]), dict(caption="TBL 7.1 Skin layup trade", head=["Layup", "Mass (kg, 2 panels)", "Min MS", "Flutter ratio SL"], rows=[[s["name"], f"{s['panel_mass_kg']:.3f}", f"{s['MS_min']:+.2f}", f"{s['flutter_ratio_SL']:.3f}"] for s in sw])],
   figures=[dict(path="wingstruct/figs/"+f, caption=c, source="wingstruct/figures.py") for f, c in (("fig1_layout.png", "FIG 1.1 Structural layout"), ("fig2_vn.png", "FIG 2.1 V-n diagram"), ("fig3_fields.png", "FIG 3.1 Deflection and failure index, LC2"), ("fig4_trade.png", "FIG 4.1 Skin layup trade"), ("fig5_margins.png", "FIG 5.1 Margins of safety"), ("fig6_modes.png", "FIG 6.1 Mode shapes"))],

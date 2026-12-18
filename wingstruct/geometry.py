@@ -24,9 +24,9 @@ class WingGeom:
         self.semi, self.cr, self.ct, self.x0, self.tc = w["semi"], w["cr"], w["ct"], w["x_le"], w["tc"]
         self.tanL = (self.cr-self.ct)/self.semi          # TE is straight (unswept): x_le+c = const
         self.y_b = s["y_body"]; self.xi_f = s["spar_front_xi"]; self.xi_r = s["spar_rear_xi"]
-        e = s["elevon"]; self.ev = e; self.y_e1 = e["eta_in"]*self.semi; self.y_e2 = e["eta_out"]*self.semi
-        self.xi_h = 1.0-e["chord_frac"]                  # hinge line at 75 % local chord = rear spar
-        assert abs(self.xi_h-self.xi_r) < 1e-9
+        e = s["elevon"]; self.ev = e; self.y_e1 = self.y_b+e["y_in_gap_m"]; self.y_e2 = e["eta_out"]*self.semi
+        self.xi_s = 1.0-e["chord_frac"]; self.xi_h = s["pivot_xi"]   # slot front (panel nose) 62 % c = rear box spar; pivot line 75 % c
+        assert abs(self.xi_s-self.xi_r) < 1e-9
         n = e["n_hinges"]; self.y_hinge = list(np.linspace(self.y_e1+0.012, self.y_e2-0.012, n))
     def chord(self, y): return self.cr-self.tanL*y
     def xle(self, y): return self.x0+self.tanL*y
@@ -54,7 +54,7 @@ class WingGeom:
             res.append(v)
         return res
     def xi_stations(self):
-        return [0, 0.06, 0.12, 0.18, 0.24, 0.30, 0.375, 0.45, 0.525, 0.60, 0.675, 0.75, 0.8125, 0.875, 0.9375, 1.0]
+        return [0, 0.06, 0.12, 0.18, 0.24, 0.30, 0.375, 0.45, 0.535, 0.62, 0.685, 0.75, 0.8125, 0.875, 0.9375, 1.0]
     def rib_stations(self):
         s = self.ws["structure"]; ys = [self.y_b]+list(self.y_hinge)+[self.semi]
         return sorted(set(ys))

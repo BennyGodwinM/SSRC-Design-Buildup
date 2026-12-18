@@ -17,6 +17,7 @@ def run(fem=None, tag="base", cases_out=True, verbose=True):
         name = f"lc{k+1}"; p = fem.write(os.path.join(d, name+".inp"), cloads=cl); fem.run(p); r = fem.parse_static(os.path.join(d, name+".dat"))
         res[c["name"]] = summarize(fem, r, c, g, ult)
         if k == 1: json.dump(dict(U={str(n): v for n, v in fem.U_cache.items()}, fi={str(e): v for e, v in fem.fi_cache.items()}), open(os.path.join(HERE, "out", "lc2_fields.json"), "w"))
+        if verbose: print(c["name"], res[c["name"]]["fi_by_kind"], res[c["name"]]["tip_dz_mm"], res[c["name"]]["elevon_dz_mm"], flush=True)
         # Elevon shell stresses are NOT used: the FE hinge-line reactions zig-zag (+-500 N between adjacent nodes, net 38 N), a shell/rigid-support artefact.
         # Elevon strength comes from the analytic checks in analysis.hand_checks; the coupled model keeps the elevon for stiffness, servo reaction and modes.
         fi = {k2: v for k2, v in res[c["name"]]["fi_by_kind"].items() if not k2.startswith("elev")}; res[c["name"]]["fi_by_kind"] = fi

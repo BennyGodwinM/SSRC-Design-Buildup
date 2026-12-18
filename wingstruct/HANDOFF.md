@@ -25,3 +25,10 @@ Min FE margin +1.80, min hand-check margin +1.71, wing 1B 291 Hz, flutter ratio 
 
 ## Open
 Solid hinge/horn model; thermal check at wing root; CFD surface pressures to replace analytic loads; DLM flutter + GVT; fuselage frames; FreeCAD macro test.
+
+## Rev E.3 pivoting-panel rework (2026-12-18)
+- Baseline now PR #12 @ 6d46dd4: balanced pivoting panel, 38 % chord, y 0.12-0.307 m, pivot 75 % c, 3 bearings, +-5 deg, DA 26 (5 N.m peak).
+- Layout: spars 30 % and 62 % (slot front), pivot beam 75 %, bearing ribs; skin 12 plies [45,-45,45,-45,0,0,0,0,-45,45,-45,45] (flutter screen drives the +-45 plies; 8-ply screens 0.99 at SL M1.2).
+- Results: FE min MS +1.04 (LC5 rib), hand checks min +1.27 (lug bearing), flutter ratio 1.36 SL / 1.51 at 3 km, wing 1B ~229 Hz (panel-on-servo 167 Hz), mass 1.151 kg vs 1.124 kg line (+0.027).
+- Exposed panel is 0.0186 m2/side; roll-model panel area 0.038 m2 is ~2x too large. Hinge moment at +-5 deg M1.1 4 km: 4.3 N.m nominal / 7.3 with CP shift > DA 26 peak.
+- Rerun: `python3 -m wingstruct.analysis --sweep`, then figures, cad, build_docs. Modal sweep takes ~10 min.

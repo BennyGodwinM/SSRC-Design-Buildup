@@ -9,7 +9,7 @@ Design of a 25 kg (55 lb) air-breathing RC aircraft for the Boom Supersonic priz
 ## Status snapshot
 
 <!-- BEGIN GENERATED:status -->
-Status date **2026-12-18** (data updated 2026-12-18T14:00Z). Baseline: SSRC-1 Rev E.4 (canard-delta, layout C, up/down tip fin pairs, 5 km / ~50 kPa dash limit): single JetCat P1000-class turbojet (1100 N / 247 lbf static), L 2.8 m (9.2 ft), mass 26.9 kg at full fuel (2.0 kg over the 24.9 kg cap; 24.2 kg with jettisonable dolly + belly skid, 24.0 kg with rail launch), design point M1.1, test altitude 4-5 km (13-16 kft).
+Status date **2026-12-18** (data updated 2026-12-18T15:05Z). Baseline: SSRC-1 Rev E.4 (canard-delta, layout C, up/down tip fin pairs, 5 km / ~50 kPa dash limit): single JetCat P1000-class turbojet (1100 N / 247 lbf static), L 2.8 m (9.2 ft), mass 26.9 kg at full fuel (2.0 kg over the 24.9 kg cap; 24.2 kg with jettisonable dolly + belly skid, 24.0 kg with rail launch), design point M1.1, test altitude 4-5 km (13-16 kft).
 
 - Tasks: **30 of 61 done**, 18 in progress, 1 on hold, 11 planned, 1 cancelled. Mean completion 71 %.
 - Next milestone: **2027-01-16 Configuration frozen, models verified**.
@@ -36,7 +36,7 @@ Status date **2026-12-18** (data updated 2026-12-18T14:00Z). Baseline: SSRC-1 Re
 | W17 | OpenVSP master model and cross-linked parametric source | in-progress | 95 | Claude (CAD) |
 | W19 | Deliverables: Rev E report, deck, workbook, HTML review | in-progress | 95 | Claude (docs) |
 | W25 | Outboard tip fins vs centre fin: roll authority trade | in-progress | 95 | Claude (fin) |
-| W26 | Rev E.4 integration: tip-fin baseline, dash limit, chapter rebuild | in-progress | 50 | Claude (Rev E integration) |
+| W26 | Rev E.4 integration: tip-fin baseline, dash limit, chapter rebuild | in-progress | 70 | Claude (Rev E integration) |
 
 **Decisions** (latest first)
 
@@ -215,7 +215,7 @@ Interactive version: [Gantt chart](https://bennygodwinm.github.io/SSRC-Design-Bu
 | W23 | Structural joints and hot-zone fittings | 2026-12-18 | 2027-01-16 | `██████████` 100 % | done | W11, W09, W10, W12 | #41 |
 | W24 | Manufacturing plan, costed BOM and schedule | 2026-12-18 | 2026-12-18 | `██████████` 100 % | done | W17 | #33 |
 | W25 | Outboard tip fins vs centre fin: roll authority trade | 2026-12-18 | 2027-01-09 | `██████████` 95 % | in-progress | W12, W02 | #40 |
-| W26 | Rev E.4 integration: tip-fin baseline, dash limit, chapter rebuild | 2026-12-18 | 2026-12-20 | `█████░░░░░` 50 % | in-progress | W25, W15, W09 | #12 |
+| W26 | Rev E.4 integration: tip-fin baseline, dash limit, chapter rebuild | 2026-12-18 | 2026-12-20 | `███████░░░` 70 % | in-progress | W25, W15, W09 | #12 |
 
 **Risks**
 

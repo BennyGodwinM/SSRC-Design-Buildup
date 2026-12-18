@@ -9,9 +9,9 @@ Design of a 25 kg (55 lb) air-breathing RC aircraft for the Boom Supersonic priz
 ## Status snapshot
 
 <!-- BEGIN GENERATED:status -->
-Status date **2026-12-18** (data updated 2026-12-18T11:00Z). Baseline: SSRC-1 Rev E.4 (canard-delta, layout C, up/down tip fin pairs, 5 km / ~50 kPa dash limit): single JetCat P1000-class turbojet (1100 N / 247 lbf static), L 2.8 m (9.2 ft), mass 26.9 kg at full fuel (2.0 kg over the 24.9 kg cap; 24.2 kg with jettisonable dolly + belly skid, 24.0 kg with rail launch), design point M1.1, test altitude 4-5 km (13-16 kft).
+Status date **2026-12-18** (data updated 2026-12-18T12:00Z). Baseline: SSRC-1 Rev E.4 (canard-delta, layout C, up/down tip fin pairs, 5 km / ~50 kPa dash limit): single JetCat P1000-class turbojet (1100 N / 247 lbf static), L 2.8 m (9.2 ft), mass 26.9 kg at full fuel (2.0 kg over the 24.9 kg cap; 24.2 kg with jettisonable dolly + belly skid, 24.0 kg with rail launch), design point M1.1, test altitude 4-5 km (13-16 kft).
 
-- Tasks: **31 of 61 done**, 17 in progress, 1 on hold, 11 planned, 1 cancelled. Mean completion 71 %.
+- Tasks: **30 of 61 done**, 18 in progress, 1 on hold, 11 planned, 1 cancelled. Mean completion 70 %.
 - Next milestone: **2027-01-16 Configuration frozen, models verified**.
 
 **Active now**
@@ -27,7 +27,7 @@ Status date **2026-12-18** (data updated 2026-12-18T11:00Z). Baseline: SSRC-1 Re
 | T51 | Hourly status updates to Benny | in-progress | 10 | Claude (coordinator) |
 | T15 | Rev E: canard-delta configuration, wake, S&C, SAS, report | in-progress | 85 | Claude (thread: Develop canard-delta Rev E overnight) |
 | W01 | Stability and control: derivatives, trim, static margin vs Mach | in-progress | 85 | Claude (Rev E S&C) |
-| W03 | 3-D CFD of Rev E (canard-delta), second order | in-progress | 70 | Claude (CFD) |
+| W03 | 3-D CFD of Rev E (canard-delta), second order | in-progress | 72 | Claude (CFD) |
 | W05 | Parametric aero model: drag polar, lift curve, wake (fast) | in-progress | 85 | Claude (aero) |
 | W07 | Inlet and nozzle: pitot inlet, duct, tail-cone envelope | in-progress | 80 | Claude (propulsion) |
 | W09 | Wing structure: FEA, skins, spars, loads | in-progress | 90 | Claude (structures) |
@@ -35,6 +35,7 @@ Status date **2026-12-18** (data updated 2026-12-18T11:00Z). Baseline: SSRC-1 Re
 | W15 | Avionics: flight computer, air data redundancy, telemetry, failsafe | in-progress | 90 | Claude (systems) |
 | W17 | OpenVSP master model and cross-linked parametric source | in-progress | 95 | Claude (CAD) |
 | W19 | Deliverables: Rev E report, deck, workbook, HTML review | in-progress | 95 | Claude (docs) |
+| W25 | Outboard tip fins vs centre fin: roll authority trade | in-progress | 80 | Claude (fin) |
 | W26 | Rev E.4 integration: tip-fin baseline, dash limit, chapter rebuild | in-progress | 50 | Claude (Rev E integration) |
 
 **Decisions** (latest first)
@@ -191,7 +192,7 @@ Interactive version: [Gantt chart](https://bennygodwinm.github.io/SSRC-Design-Bu
 |---|---|---|---|---|---|---|---|
 | W01 | Stability and control: derivatives, trim, static margin vs Mach | 2026-12-18 | 2027-01-09 | `████████░░` 85 % | in-progress | T30 | #12 |
 | W02 | SAS: pitch SAS and yaw damper design, servo bandwidth | 2026-12-18 | 2027-01-16 | `██████████` 100 % | done | W01 | #38 |
-| W03 | 3-D CFD of Rev E (canard-delta), second order | 2026-12-18 | 2027-01-02 | `███████░░░` 70 % | in-progress | T30 | #34 |
+| W03 | 3-D CFD of Rev E (canard-delta), second order | 2026-12-18 | 2027-01-02 | `███████░░░` 72 % | in-progress | T30 | #34 |
 | W04 | DUST vortex-particle model and results | 2026-12-18 | 2027-01-09 | `██████████` 100 % | done | T30 | #20 |
 | W05 | Parametric aero model: drag polar, lift curve, wake (fast) | 2026-12-18 | 2027-01-02 | `████████░░` 85 % | in-progress | T30 | #30, #45 |
 | W06 | Propulsion: engine model, thrust vs Mach and altitude | 2026-12-18 | 2027-01-09 | `██████████` 100 % | done | T30 | #18 |
@@ -213,7 +214,7 @@ Interactive version: [Gantt chart](https://bennygodwinm.github.io/SSRC-Design-Bu
 | W22 | Flutter verification with doublet-lattice | 2026-12-18 | 2027-01-09 | `██████████` 100 % | done | W13 | #46 |
 | W23 | Structural joints and hot-zone fittings | 2026-12-18 | 2027-01-16 | `██████████` 100 % | done | W11, W09, W10, W12 | #41 |
 | W24 | Manufacturing plan, costed BOM and schedule | 2026-12-18 | 2026-12-18 | `██████████` 100 % | done | W17 | #33 |
-| W25 | Outboard tip fins vs centre fin: roll authority trade | 2026-12-18 | 2027-01-09 | `██████████` 100 % | done | W12, W02 | #40 |
+| W25 | Outboard tip fins vs centre fin: roll authority trade | 2026-12-18 | 2027-01-09 | `████████░░` 80 % | in-progress | W12, W02 | #40 |
 | W26 | Rev E.4 integration: tip-fin baseline, dash limit, chapter rebuild | 2026-12-18 | 2026-12-20 | `█████░░░░░` 50 % | in-progress | W25, W15, W09 | #12 |
 
 **Risks**
@@ -233,6 +234,7 @@ Interactive version: [Gantt chart](https://bennygodwinm.github.io/SSRC-Design-Bu
 | R11 | Flutter needs mass balance weights | medium / medium | Balance weights (44 g/elevon panel, 105 g rudder), doublet-lattice check, GVT (T44). |
 | R12 | Duct loss lowers thrust-to-drag | high / medium | Short 2.0 in throat (+21 N), rig measurement of engine-face total pressure. |
 | R13 | Static margin calibration (closed) | low / low | Keep SAS robust over the SM family; re-check after the full CFD sweep. |
+| R14 | Tip-fin drag and weak roll hold at dash | high / medium | Thin fins to 3.5% t/c (CFD check pending), second elevon servo, corrected CFD tip-fin baseline. |
 <!-- END GENERATED:schedule -->
 
 ## Pull requests

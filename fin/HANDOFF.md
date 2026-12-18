@@ -1,0 +1,4 @@
+# Fin workstream handoff (2026-12-18)
+State: all scripts run; chapter.json written; PR into PR #12 branch. Integration thread: (1) fin area unchanged at 0.11 m2; (2) mass: fin box 0.685 kg vs model 0.756 kg, plus two 83 g servos (+0.1 lb over a one-servo budget); (3) SAS thread: rudder limit 5 deg below 35 kPa, 3 deg above, yaw gain 0.3 deg per deg/s; (4) Flutter/fuselage: root K >= 13 kN m/rad.
+Next: CFD at M1.2 and M0.95 sideslip; deflected-rudder CFD for hinge moments; fin-rudder flutter with free rudder; extract shell stresses; root static test plan.
+Gotchas: CalculiX SPRING1 does not support rotational DOF (installed root = softened first element row, `f_root`); composite shells with >3 layers hit `gen3dnor: increase nk_` (skin+cap merged per element); beta CFD case dir is cfd/openfoam/revE_b3 (git-ignored, regenerate).

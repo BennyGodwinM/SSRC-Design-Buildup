@@ -6,7 +6,7 @@ from . import report, deck, xlsx, site
 def main(argv):
     out = os.path.join(ROOT, "deliver", "site"); os.makedirs(out, exist_ok=True)
     if "--ingest" in argv:
-        from . import ingest; ingest.main(["--prs"])
+        from . import ingest; ingest.main(["--tree"] + (["--prs"] if "--prs" in argv else []))
     chs = load_all(); st = summary_stats(chs)
     build = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     meta = {"date": today(), "build": build, "abstract": "Per-component design of SSRC-1 Rev E, a single-turbojet canard-delta RC aircraft for the Boom supersonic prize (24.9 kg cap, Mach 1.1 design point). Chapters are assembled automatically from workstream results; skeleton chapters list the scope still to be delivered."}

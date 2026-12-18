@@ -1,0 +1,527 @@
+{
+ "id": "avionics",
+ "title": "Avionics, servos and power",
+ "owner": "Design avionics, servos and power",
+ "status": "draft",
+ "abstract": "Cube Orange+ with ArduPlane, dual GNSS, dual pitot-static air-data nodes, dual ExpressLRS links, an independent flight-termination board and two 7S P28A packs. Hinge moments at M1.1 (7.6 psi, 52 kPa) require 28 V actuators: Volz DA 26 on the canard, ServoMax20HD with aero-balanced hinges and lead mass balance on the elevons, two push-pull 70 kgf\u00b7cm HV servos on a 3:1 horn for the rudder (reconciled with the fin thread). Net mass +0.44 lb (+0.200 kg) against the Rev E allocation (0.302 kg margin left 0.102 kg); authority falls as 1/q so the SAS must schedule deflection limits.",
+ "results": [
+  {
+   "name": "Canard worst hinge moment (3 deg, mission)",
+   "us": "34.0 lbf\u00b7in",
+   "si": "3.84 N\u00b7m",
+   "source": "avionics/out/avionics.json"
+  },
+  {
+   "name": "Canard pivot",
+   "us": "0.35 MAC",
+   "si": "",
+   "source": "avionics/src/analysis.py"
+  },
+  {
+   "name": "Actuator mass",
+   "us": "1.65 lb",
+   "si": "0.748 kg",
+   "source": "datasheets"
+  },
+  {
+   "name": "Avionics + power mass",
+   "us": "2.56 lb",
+   "si": "1.159 kg",
+   "source": "avionics/src/analysis.py BOM"
+  },
+  {
+   "name": "Net mass vs Rev E allocation",
+   "us": "+0.44 lb",
+   "si": "+0.200 kg",
+   "source": "avionics/src/analysis.py"
+  },
+  {
+   "name": "Average / peak power",
+   "us": "33 W / 119 W",
+   "si": "",
+   "source": "avionics/src/analysis.py"
+  },
+  {
+   "name": "Mission energy vs one pack",
+   "us": "20 Wh of 72 Wh",
+   "si": "",
+   "source": "avionics/src/analysis.py"
+  },
+  {
+   "name": "Mach 1-sigma error at M1.1, 4 km",
+   "us": "0.0084",
+   "si": "",
+   "source": "avionics/src/analysis.py"
+  },
+  {
+   "name": "Non-servo loop latency",
+   "us": "7.7 ms",
+   "si": "",
+   "source": "avionics/src/analysis.py"
+  },
+  {
+   "name": "BOM cost estimate",
+   "us": "$7,752",
+   "si": "",
+   "source": "BOM (mostly ASSUMED)"
+  }
+ ],
+ "tables": [
+  {
+   "caption": "Actuator selection",
+   "head": [
+    "Surface",
+    "Servo",
+    "Design defl (deg)",
+    "Worst hinge torque",
+    "Servo peak",
+    "Ratio"
+   ],
+   "rows": [
+    [
+     "Canard (all-moving, 1 piece)",
+     "Volz DA 26",
+     "3.0",
+     "34.0 lbf\u00b7in (3.84 N\u00b7m)",
+     "44.3 lbf\u00b7in (5.00 N\u00b7m)",
+     "1.30"
+    ],
+    [
+     "Elevon L",
+     "ServoMax20HD",
+     "1.5",
+     "13.3 lbf\u00b7in (1.50 N\u00b7m)",
+     "20.8 lbf\u00b7in (2.35 N\u00b7m)",
+     "1.57"
+    ],
+    [
+     "Elevon R",
+     "ServoMax20HD",
+     "1.5",
+     "13.3 lbf\u00b7in (1.50 N\u00b7m)",
+     "20.8 lbf\u00b7in (2.35 N\u00b7m)",
+     "1.57"
+    ],
+    [
+     "Rudder",
+     "2 x BLS-HV70KG, 3:1 horn",
+     "3.0",
+     "144.3 lbf\u00b7in (16.30 N\u00b7m)",
+     "366.4 lbf\u00b7in (41.40 N\u00b7m)",
+     "2.54"
+    ]
+   ]
+  },
+  {
+   "caption": "Parts list",
+   "head": [
+    "ID",
+    "Item",
+    "Qty",
+    "Mass lb (kg)",
+    "Cost",
+    "Mass basis",
+    "Price basis",
+    "Source"
+   ],
+   "rows": [
+    [
+     "FC",
+     "CubePilot Cube Orange+ with standard carrier",
+     1,
+     "0.18 (0.080)",
+     "$450",
+     "ASSUMED (module not listed)",
+     "ASSUMED",
+     "PX4 Cube Orange+ doc"
+    ],
+    [
+     "GNSS",
+     "Holybro DroneCAN H-RTK F9P Helical (u-blox ZED-F9P)",
+     2,
+     "0.26 (0.116)",
+     "$714",
+     "Holybro spec: Helical 58 g",
+     "ReadyMadeRC $356.72 (21.4 g net listed for UART variant)",
+     "Holybro docs; ReadyMadeRC"
+    ],
+    [
+     "ADN",
+     "Air-data node: STM32 + 2x TE MS5803-14BA, DroneCAN",
+     2,
+     "0.05 (0.024)",
+     "$240",
+     "ASSUMED",
+     "ASSUMED (custom board)",
+     "TE MS5803-14BA"
+    ],
+    [
+     "PROBE",
+     "Pitot-static probe, machined stainless, 2 off (own CFD calibration)",
+     2,
+     "0.11 (0.050)",
+     "$300",
+     "ASSUMED",
+     "ASSUMED",
+     "NACA TR 1135; ArduPilot pitot guidance"
+    ],
+    [
+     "RX9",
+     "ExpressLRS 900 MHz receiver (diversity pair)",
+     2,
+     "0.02 (0.010)",
+     "$80",
+     "ASSUMED",
+     "ASSUMED",
+     "ExpressLRS long-range page"
+    ],
+    [
+     "RX24",
+     "ExpressLRS 2.4 GHz receiver (backup link)",
+     1,
+     "0.01 (0.003)",
+     "$25",
+     "ASSUMED",
+     "ASSUMED",
+     "ExpressLRS long-range page"
+    ],
+    [
+     "ANT",
+     "Antennas (2x 900 MHz dipole, 1x 2.4 GHz) in dielectric fin cap / belly",
+     3,
+     "0.05 (0.024)",
+     "$45",
+     "ASSUMED",
+     "ASSUMED",
+     ""
+    ],
+    [
+     "FTS",
+     "Independent flight-termination board (watchdog, valve driver, chute fire)",
+     1,
+     "0.06 (0.025)",
+     "$200",
+     "ASSUMED",
+     "ASSUMED",
+     "ArduPilot AFS doc; AMA 520-A"
+    ],
+    [
+     "DCDC",
+     "28 V to 5.3 V DC-DC converter (A and B side)",
+     2,
+     "0.09 (0.040)",
+     "$120",
+     "ASSUMED",
+     "ASSUMED",
+     "PX4 Cube Orange+ doc"
+    ],
+    [
+     "PDB",
+     "Power distribution board: ideal-diode A/B OR, fuses, V/I sensors",
+     1,
+     "0.08 (0.035)",
+     "$150",
+     "ASSUMED",
+     "ASSUMED",
+     ""
+    ],
+    [
+     "BATT",
+     "Pack A/B: 7S1P Molicel INR18650-P28A (322 g cells + wrap/BMS)",
+     2,
+     "1.61 (0.732)",
+     "$288",
+     "46 g/cell (Molicel datasheet) x7 x1.10",
+     "$7.99/cell (18650BatteryStore) x1.5 + BMS ASSUMED",
+     "Molicel P28A datasheet; 18650BatteryStore"
+    ],
+    [
+     "SRV-C",
+     "Volz DA 26-30-5024 (canard)",
+     1,
+     "0.60 (0.270)",
+     "$1,800",
+     "datasheet",
+     "ASSUMED (quote)",
+     "Volz DA 26 datasheet"
+    ],
+    [
+     "SRV-E",
+     "ControMax ServoMax20HD (elevons)",
+     2,
+     "0.69 (0.312)",
+     "$3,000",
+     "datasheet",
+     "ASSUMED (quote)",
+     "ControMax ServoMax20HD page"
+    ],
+    [
+     "BAL",
+     "Lead mass balance for aero-balanced elevons (44 g per panel, aeroelastic thread PR #24 section 3.6)",
+     2,
+     "0.19 (0.088)",
+     "$20",
+     "PR #24 REPORT.md 3.6",
+     "ASSUMED",
+     "PR #24"
+    ],
+    [
+     "SRV-R",
+     "9imod BLS-HV70KG 70 kgf-cm HV brushless servo, rudder, 2 off push-pull through 3:1 horn (fin thread PR #28)",
+     2,
+     "0.37 (0.166)",
+     "$120",
+     "fin thread: 83 g each",
+     "ASSUMED",
+     "PR #28 fin/build_chapter.py (listing)"
+    ],
+    [
+     "DC12",
+     "28 V to 12 V DC-DC for rudder servos (HV hobby servo rail 10-15 V)",
+     1,
+     "0.04 (0.020)",
+     "$40",
+     "ASSUMED",
+     "ASSUMED",
+     ""
+    ],
+    [
+     "ANG",
+     "Canard shaft angle sensor (non-contact magnetic encoder) for surface-angle feedback",
+     1,
+     "0.01 (0.005)",
+     "$40",
+     "ASSUMED",
+     "ASSUMED",
+     "SAS thread suggestion"
+    ],
+    [
+     "LNK",
+     "Horns, pushrods, hinges, canard shaft bearings (elevon hardware already 0.15 kg)",
+     1,
+     "0.22 (0.100)",
+     "$120",
+     "ASSUMED",
+     "ASSUMED",
+     ""
+    ]
+   ]
+  },
+  {
+   "caption": "Servo authority by flight case (deg)",
+   "head": [
+    "Surface",
+    "Approach (0.2 psi)",
+    "Takeoff rotation (0.6 psi)",
+    "Climb (2.6 psi)",
+    "Transonic (5.6 psi)",
+    "Dash M1.1 4 km (7.6 psi)",
+    "Dash M1.1 5 km (6.6 psi)",
+    "Low dash M1.1 SL (12.4 psi)",
+    "Stretch M1.2 SL (q limit) (14.8 psi)"
+   ],
+   "rows": [
+    [
+     "Canard (all-moving, 1 piece)",
+     "97.1",
+     "26.1",
+     "6.3",
+     "4.2",
+     "3.1",
+     "3.6",
+     "1.9",
+     "1.1"
+    ],
+    [
+     "Elevon L",
+     "176.8",
+     "47.6",
+     "11.6",
+     "5.0",
+     "1.9",
+     "2.1",
+     "1.1",
+     "1.4"
+    ],
+    [
+     "Elevon R",
+     "176.8",
+     "47.6",
+     "11.6",
+     "5.0",
+     "1.9",
+     "2.1",
+     "1.1",
+     "1.4"
+    ],
+    [
+     "Rudder",
+     "5.0",
+     "5.0",
+     "5.0",
+     "3.0",
+     "3.0",
+     "3.0",
+     "3.0",
+     "3.0"
+    ]
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "path": "out/fig1_architecture.png",
+   "caption": "Avionics, power and actuation architecture.",
+   "source": "avionics/src/figs.py"
+  },
+  {
+   "path": "out/fig2_hinge.png",
+   "caption": "Servo authority against dynamic pressure; canard pivot optimum.",
+   "source": "avionics/src/hinge.py"
+  },
+  {
+   "path": "out/fig3_airdata.png",
+   "caption": "Probe pressure behind the bow shock; indicated-Mach uncertainty.",
+   "source": "avionics/src/analysis.py"
+  },
+  {
+   "path": "out/fig4_mass.png",
+   "caption": "Mass against the Rev E allocation.",
+   "source": "avionics/src/analysis.py"
+  }
+ ],
+ "animations": [],
+ "body_md": "Full chapter: avionics/avionics_chapter.html. Workbook: avionics/SSRC1_RevE_Avionics_Workbook.xlsx. Scripts: avionics/src/.",
+ "sources": [
+  {
+   "key": "Volz DA 26",
+   "cite": "Volz Servos, DA 26 datasheet (2.7 N\u00b7m rated, 5.0 N\u00b7m peak, 270 g, 12-32 V).",
+   "url": "https://www.unmannedsystemstechnology.com/wp-content/uploads/2016/01/DA-26-Datasheet.pdf"
+  },
+  {
+   "key": "Volz DA 15-N",
+   "cite": "Volz Servos, DA 15-N datasheet (60 N\u00b7cm peak, 30 g, 12 V variant).",
+   "url": "https://www.unmannedsystemstechnology.com/wp-content/uploads/2016/01/DA-15-N-Datasheet.pdf"
+  },
+  {
+   "key": "ServoMax20HD",
+   "cite": "ControMax ServoMax20HD (>=24 kgf\u00b7cm max, <=156 g, 18-32 V).",
+   "url": "https://www.unmannedsystemstechnology.com/company/contromax/servomax20hd/"
+  },
+  {
+   "key": "ServoMax25AD",
+   "cite": "ControMax ServoMax25AD (>=43 kgf\u00b7cm max, <=260 g, 18-32 V).",
+   "url": "https://www.unmannedsystemstechnology.com/company/contromax/servomax25ad/"
+  },
+  {
+   "key": "Cube Orange+",
+   "cite": "PX4 documentation: CubePilot Cube Orange+ (STM32H757, 3 IMUs, 2 baros, failsafe co-processor, -10 to 55 \u00b0C).",
+   "url": "https://docs.px4.io/v1.16/en/flight_controller/cubepilot_cube_orangeplus.html"
+  },
+  {
+   "key": "Holybro F9P",
+   "cite": "Holybro DroneCAN H-RTK F9P specification (Helical 58 g, 20 Hz, 250 mA at 5 V).",
+   "url": "https://docs.holybro.com/gps-and-rtk-system/f9p-h-rtk-series/dronecan-f9p/specification"
+  },
+  {
+   "key": "ReadyMadeRC F9P",
+   "cite": "ReadyMadeRC listing, Holybro H-RTK ZED-F9P Ultralight ($356.72).",
+   "url": "https://www.readymaderc.com/products/details/87254-holybro-h-rtk-zed-f9p-ultralight-rtk-gps-module"
+  },
+  {
+   "key": "u-blox limits",
+   "cite": "SparkFun forum: u-blox MAX-M8 operational limits 50,000 m and 500 m/s, set the Airborne dynamic model; export rule 1,000 kn / 60,000 ft.",
+   "url": "https://community.sparkfun.com/t/question-about-zed-f9p-gps-implementation/42352"
+  },
+  {
+   "key": "MS5803-14BA",
+   "cite": "TE Connectivity MS5803-14BA: 0-14 bar absolute, 0.2 mbar resolution, 30 bar overpressure, I\u00b2C/SPI.",
+   "url": "https://www.tti.com/content/ttiinc/en/manufacturers/te-sensor-solutions/products/te-connectivity-sensor-pressure-ms580314ba.html"
+  },
+  {
+   "key": "NACA TR 1135",
+   "cite": "Ames Research Staff, Equations, Tables, and Charts for Compressible Flow, NACA Report 1135, eq. (100) Rayleigh pitot formula.",
+   "url": "https://www.nasa.gov/wp-content/uploads/2023/03/equations-tables-charts-compressibleflow-report-1135.pdf"
+  },
+  {
+   "key": "ArduPilot airspeed",
+   "cite": "ArduPilot Plane: Using an Airspeed Sensor (I\u00b2C 4525DO, ASP5033, DLVR; DroneCAN types).",
+   "url": "https://ardupilot.org/plane/docs/airspeed.html"
+  },
+  {
+   "key": "ArduPilot pitot",
+   "cite": "ArduPilot Plane: Pitot Tube Considerations (port placement, boundary layer, angle-of-attack effects).",
+   "url": "https://ardupilot.org/plane/docs/common-pitot-considerations.html"
+  },
+  {
+   "key": "Harmonic Drive FHA-mini",
+   "cite": "Harmonic Drive LLC, FHA-8C/14C mini actuators (zero backlash, 1.8 N\u00b7m max at ratio 30, 0.40 kg).",
+   "url": "https://www.harmonicdrive.net/products/miniature-products/miniature-actuators/fha-mini"
+  },
+  {
+   "key": "FIRGELLI explainer",
+   "cite": "FIRGELLI, split spur gear mechanism (spring preload must exceed reversing torque).",
+   "url": "https://www.firgelliauto.com/blogs/mechanisms/split-spur-gear"
+  },
+  {
+   "key": "ArduPilot AFS",
+   "cite": "ArduPilot Plane: Advanced Failsafe Configuration (AFS_TERM_ACTION, geofence breach terminates, comms loss does not by itself).",
+   "url": "https://ardupilot.org/plane/docs/advanced-failsafe-configuration.html"
+  },
+  {
+   "key": "ArduPilot chute",
+   "cite": "ArduPilot Plane: Parachute (CHUTE_TYPE, CHUTE_ALT_MIN, servo or relay release).",
+   "url": "https://ardupilot.org/plane/docs/common-parachute.html"
+  },
+  {
+   "key": "ELRS range",
+   "cite": "ExpressLRS long-range leaderboard: 900 MHz 50.1 km at 25 Hz, 500 mW; 2.4 GHz 101.3 km at 50 Hz, 2 W.",
+   "url": "https://expresslrs.org/info/long-range/"
+  },
+  {
+   "key": "Molicel P28A",
+   "cite": "Molicel INR18650-P28A datasheet (2,800 mAh, 3.6 V, 35 A, 46 g, 20 m\u03a9).",
+   "url": "https://www.rosebatteries.com/hubfs/INR18650P28A-V2-80093.pdf?hsLang=en"
+  },
+  {
+   "key": "Molicel P42A",
+   "cite": "Molicel INR21700-P42A datasheet (4,200 mAh, 45 A, 70 g).",
+   "url": "https://www.rcscomponents.kiev.ua/datasheets/INR21700P42A-V4-80092.pdf"
+  },
+  {
+   "key": "18650BatteryStore",
+   "cite": "18650BatteryStore, Molicel P28A ($7.99 per cell).",
+   "url": "https://18650batterystore.com/products/molicel-p28a"
+  },
+  {
+   "key": "JetCat P1000",
+   "cite": "JetCat P1000-PRO datasheet (1,100 N, EGT limit 750 \u00b0C, 10-35 V supply).",
+   "url": "https://hepf.com/mediafiles/downloads/JetCat/DataSheet-P1000-PRO-Versions_V1.2.pdf"
+  },
+  {
+   "key": "AMA 520-A",
+   "cite": "AMA Document 520-A turbine rules: throttle-retard failsafe, transmitter-operable engine shut-off, dual battery systems (project note docs/research/notes/regulations_and_range.md).",
+   "url": "https://WWW.MODELAIRCRAFT.ORG/system/files/documents/520-A.pdf"
+  },
+  {
+   "key": "Kingchaser",
+   "cite": "Hackaday / DroneXL, Bath Mach Initiative: two 70 kg-cm elevon servos, Crossfire telemetry with geofence and loss-of-link throttle kill (project note docs/research/notes/boom_rules_and_prior_efforts.md).",
+   "url": "https://hackaday.com/2026/10/05/ambition-thy-name-is-a-3d-printed-transonic-r-c-jet/"
+  }
+ ],
+ "open_items": [
+  "Servo bandwidth bench test (no vendor publishes it)",
+  "q-scheduled control deflection limits in the SAS",
+  "Canard backlash: 0.5 deg accepted by the SAS thread (no limit cycle, PD law); preload spring (+0.020 kg, +12 W) is an option; measure ServoMax20HD backlash for a -0.114 kg swap",
+  "Hinge moments: CFD or tunnel (model +/-30 %)",
+  "Air-data probe placement CFD and Rayleigh-Mach firmware",
+  "Thermal environment of aft servos near tailpipe",
+  "GNSS tracking above 300 m/s; ELRS Doppler tolerance",
+  "JetCat starter/pump currents",
+  "Range operator flight-termination rules",
+  "CG/mass-by-station update (+0.200 kg)"
+ ],
+ "source": {
+  "path": "/home/user/repo/avionics/chapter.json"
+ }
+}

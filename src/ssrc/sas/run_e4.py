@@ -5,7 +5,7 @@ from . import robust as R
 from .run_design import _js
 from ..design import ROOT
 if __name__ == "__main__":
-    jobs = [("node", i, 150.0, "A") for i in range(len(R.NODES))]+[("servo", i, wa, "A") for i in (0, 2, 8) for wa in (250.0,)]
+    jobs = [("node", i, 150.0, "A") for i in range(len(R.NODES))]
     out = dict(nodes={}, nodesB={}, floor={}, servo={})
     with Pool(4) as pool:
         for a, o in pool.imap_unordered(R.job, jobs, chunksize=1):

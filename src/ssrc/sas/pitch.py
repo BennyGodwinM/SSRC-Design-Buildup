@@ -58,11 +58,12 @@ def cost(lg, p, wa, spec, tau=TAU_DELAY, ret=False):
     zmin = min([-e.real/abs(e) for e in osc]) if osc else 1.0
     sm = step_metrics(A, B, K, idx, T=2.5, n=600)
     J = 10*max(0, spec["margin_target"]-m) + 3*max(0, spec["zeta"]-zmin) + 0.5*max(0, sm["overshoot_pct"]-spec["overshoot"])/10 + 2*max(0, sm["rise_s"]-spec["rise"])/spec["rise"]
+    J += 8*max(0, mg["Ms"]-spec["ms_target"])      # peak sensitivity: spec Ms <= 2, target 1.7
     J += 0.02*np.log10(g[0]/g[0]*(1+g[0]*g[1]))*0 + 0.01*mg["wc"]/50       # prefer lower crossover
     if ret: return dict(g=g, mg=mg, zeta=zmin, step=sm, m=m, J=J)
     return J
 
-SPEC = dict(gm=6.0, pm=45.0, zeta=0.6, overshoot=20.0, rise=0.25, margin_target=1.25)
+SPEC = dict(gm=6.0, pm=45.0, zeta=0.6, overshoot=20.0, rise=0.25, margin_target=1.25, ms=2.0, ms_target=1.7)
 
 def design(p, wa=150.0, tau=TAU_DELAY, spec=SPEC, seed=1, warm=None):
     # gain scale: Md ~ canard authority -> normalised gain guesses
@@ -79,7 +80,7 @@ def design(p, wa=150.0, tau=TAU_DELAY, spec=SPEC, seed=1, warm=None):
 
 def feasible(out, spec=SPEC):
     if out is None: return False
-    mg = out["mg"]; return bool(mg["stable"] and mg["GM_dn_dB"] >= spec["gm"] and mg["GM_up_dB"] >= spec["gm"] and mg["PM_deg"] >= spec["pm"] and out["zeta"] >= 0.5)
+    mg = out["mg"]; return bool(mg["stable"] and mg["GM_dn_dB"] >= spec["gm"] and mg["GM_up_dB"] >= spec["gm"] and mg["PM_deg"] >= spec["pm"] and mg["Ms"] <= spec["ms"] and out["zeta"] >= 0.5)
 
 if __name__ == "__main__":
     import sys, time

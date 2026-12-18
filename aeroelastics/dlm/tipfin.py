@@ -14,7 +14,7 @@ def fin_geom(wing_panel_geom):
     return dict(y_f=y_f, c=c, ct=ct, te=te, x_le=te-c)
 
 class TipSystem(System):
-    def __init__(self, name, wing_pa, fins=True, sym=+1, nm=8, nc=16, ns=10, zeta=ZETA, ncf=8, nsf=12, fin_dx=0.0, fin_mass=FIN_MASS_SIDE, fin_aero=True, fin_mass_on=True):
+    def __init__(self, name, wing_pa, fins=True, sym=+1, nm=8, nc=16, ns=10, zeta=ZETA, ncf=8, nsf=12, fin_dx=0.0, fin_mass=FIN_MASS_SIDE, fin_aero=True, fin_mass_on=True, rigid_root=True):
         super().__init__(name, [wing_pa], sym=sym, nm=nm, nc={0: nc}, ns={0: ns}, zeta=zeta)
         self.fins = fins; self.nw = self.m; self.fin_aero = fin_aero; FM = fin_mass if fin_mass_on else 1e-9
         if not fins: return
@@ -28,8 +28,23 @@ class TipSystem(System):
         Phi = self._wing_phi(); self.Phi_w = Phi
         mask = np.array([0.0 if (b.get("rigid") and b.get("spec") and b["spec"][0] == "rot") else 1.0 for b in pa.B])[:, None]     # fins ride on the fixed wing structure, not on the flap rotation
         self.mask = mask
+        self.rigid_root = rigid_root
+        xr = np.linspace(te-c, te, 9)
+        def rigid_fit(X0):
+            # rigid fin: heave + pitch fitted (least squares) to the wing at the fin root chord line, constant roll = mean slope; returns per-basis arrays
+            Xr = np.linspace(X0.min(), X0.max(), 9) if X0.size > 1 else xr
+            Wr, WXr = basis_at(pa, Xr, np.full_like(Xr, yf)); Wr = mask*Wr
+            Wp, _ = basis_at(pa, Xr, np.full_like(Xr, yf+d)); Wm, _ = basis_at(pa, Xr, np.full_like(Xr, yf-d)); hyr = mask*(Wp-Wm)/(2*d)
+            xm = Xr.mean(); A = np.c_[np.ones_like(Xr), Xr-xm]; coef = np.linalg.lstsq(A, Wr.T, rcond=None)[0]     # (2, nb)
+            return coef, xm, hyr.mean(axis=1)
         def derivs(X, Y):
+            if self.rigid_root:
+                coef, xm, hb = rigid_fit(xr); nX = np.size(X); return np.repeat(hb[:, None], nX, 1), np.zeros((len(hb), nX))
             Wp, WXp = basis_at(pa, X, Y+d); Wm, WXm = basis_at(pa, X, Y-d); return mask*(Wp-Wm)/(2*d), mask*(WXp-WXm)/(2*d)
+        def wfield(X, Y):
+            if self.rigid_root:
+                coef, xm, hb = rigid_fit(xr); return coef[0][:, None]+coef[1][:, None]*(X-xm)[None, :], np.repeat(coef[1][:, None], np.size(X), 1)
+            Wv_, WXv_ = basis_at(pa, X, Y); return mask*Wv_, mask*WXv_
         yfv = np.full(fl.n, yf); s_c = fl.yc; s_l = fl.ys
         hy_c, hxy_c = derivs(fl.xc, yfv); hy_l, _ = derivs(fl.xs, yfv)
         nb = len(pa.B); self.uy_c = np.zeros((nb+1, fl.n)); self.duy_c = np.zeros((nb+1, fl.n)); self.uy_l = np.zeros((nb+1, fl.n))
@@ -44,7 +59,7 @@ class TipSystem(System):
             for si, wi in zip(sg, wsg):
                 s = 0.5*(s1-s0)*si + 0.5*(s1+s0); ws = 0.5*(s1-s0)*wi; cs = c + (ct-c)*abs(s)/hh
                 X = te - cs + 0.5*cs*(xg+1); wx = 0.5*cs*wg; Yv = np.full_like(X, yf)
-                Wv, WXv = basis_at(pa, X, Yv); Wv = mask*Wv; WXv = mask*WXv; hyv, _ = derivs(X, Yv); dm = rho_a*ws*wx
+                Wv, WXv = wfield(X, Yv); hyv, _ = derivs(X, Yv); dm = rho_a*ws*wx
                 M_ww += (Wv*dm)@Wv.T + s*s*((WXv*dm)@WXv.T + (hyv*dm)@hyv.T)
                 if s > 0: M_wf += (-s*hyv*dm*(s/H_UP)**2).sum(axis=1); M_ff += float(((s/H_UP)**4*dm).sum())
         # half-wing basis: modal mass is per half-wing, so ONE side's fin mass (0.39 kg) is added (an earlier version doubled it)

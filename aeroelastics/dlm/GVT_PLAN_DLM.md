@@ -42,7 +42,7 @@ Accelerometers: 24 triaxial (as the master plan). Added: two per elevon outboard
 | F5 | Hinge free-play (elevon, rudder, canard) | 0.5 deg datasheet | elevon and rudder at most 0.5 deg if F4 holds, canard at most 0.05 deg (canard thread) | re-shim, preload |
 | F6 | Fuselage f1 | 58.6 Hz | at least 55 Hz with the SAS gyro filter set per `ae_beam` loop; at least 60 Hz without a notch | notch at measured f1 |
 | F7 | Wing 1B (installed) and pivot-panel mode | 225.5 / 167.4 Hz (PR #43 FE, 12 plies); 188 / 167 Hz at 8 plies | wing 1B at least 150 Hz and at least 1.1 x the pivot-panel mode (DLM: 6-ply wing 1B 159 Hz flutters) | wing attachment study, restore plies |
-| F10 | Tip-fin pairs (if adopted): wing modes with fins | 53 / 72 Hz (candidate position), screening margin 0.55 | wing modes measured with real fins; DLM re-run with FE-coupled model before any flight | move fin mass forward, stiffen wing |
+| F10 | Tip-fin pairs (if adopted): wing modes with fins | about 94 / 161 Hz (rigid-root model), margin 4.5; PR #40 FE-coupled 3.4 to 4.0 | wing modes measured with real fins; DLM re-run with FE-coupled model before any flight | check attachment stiffness, stiffen wing |
 | F8 | Modal damping, modes 1 to 4 | 1 % assumed | at least 0.5 % | re-run with measured damping |
 | F9 | Flap hinge stiffness servo-on (elevon), subsonic flap divergence | aero negative stiffness 0.00035 m3 x q at arm 0.10 | k at least 1.5 x q_max x 0.00036 = 35 N-m/rad (26 lbf-ft/rad) at q = 64 kPa (M0.95 SL) for the arm 0.10 elevon per full panel | stiffer servo or linkage |
 
@@ -52,7 +52,7 @@ Torque arm and dial gauge per master plan; add a two-sided measurement: apply 0 
 
 ## 6. Flight-flutter envelope expansion (replaces master Section 7)
 
-The DLM covers Mach 0.3 to 0.95 only (and flutter margins of tip fins are unresolved, F10) and has no shock dynamics, so the transonic dip and flap buzz are covered by flight test.
+The DLM covers Mach 0.3 to 0.95 only (tip fins: margin 4.5, F10, screening) and has no shock dynamics, so the transonic dip and flap buzz are covered by flight test.
 
 1. Altitude first: 10,000 ft (q at M0.95 is 38 kPa, 5.5 psi), then 5,000 ft (q at M0.95 about 52 kPa), then sea level (64 kPa at M0.95). Never open sea-level above M0.95 before the 10,000 ft run to M1.1 is complete and reviewed.
 2. Step Mach 0.05 to 0.80, 0.02 from 0.80 to 1.05, 0.05 above; dwell 10 s at each point.

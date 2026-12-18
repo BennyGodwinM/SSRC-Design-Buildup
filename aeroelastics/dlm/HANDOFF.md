@@ -12,6 +12,6 @@ Non-obvious:
 - Margin = sqrt(density multiplier); 0.55 means unstable at the lowest scanned density (0.3), "none" = stable to 80x.
 - Free flap (k = 0) with hinge arm 0.3 or less diverges aerodynamically (negative hinge stiffness); a zero-frequency root needs the threshold floor in `rho_scale_crit`.
 - Two flaps on one panel need distinct DOF names (`_flap(name=...)`); the p-k tracker excludes claimed roots (earlier duplicate-branch bug).
-- Tip-fin model: planar kernel only, no wing-fin interference; the "fin aerodynamics only, mass off" case is a spurious 2.2 kHz flutter.
+- Tip-fin model: fin is a rigid body fitted to the wing along its root chord (rigid_root=True; the pointwise-slope version overstated fin inertia, see REPORT erratum; run_dlm10.py reconciles with PR #40). Planar kernel only, no wing-fin interference; the "fin aerodynamics only, mass off" case is a spurious 2.2 kHz flutter.
 - Do not use results for Mach 0.95 to 1.05 or flap buzz (outside the method).
 Open: FE-coupled tip-fin model and interference, wing engine cut-out FE, CFD-coupled transonic check, servo stiffness data.

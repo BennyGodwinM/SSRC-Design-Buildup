@@ -1,0 +1,17 @@
+basename = ./Output/run
+tstart = 0.0
+tend = 0.32
+dt = 0.004
+dt_out = 0.004
+output_start = T
+u_inf = (/49.0243, 0.0, 14.0575/)
+rho_inf = 1.225
+a_inf = 340.29
+geometry_file = geo_input.h5
+reference_file = References.in
+fmm = F
+vortstretch = F
+diffusion = F
+n_wake_panels = 40
+n_wake_particles = 20000
+rigid_wake = F

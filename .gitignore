@@ -22,3 +22,4 @@ lowspeed/dust/*/geo_input.h5
 lowspeed/dust/*/log.*
 cfd/openfoam/af_*/
 cad/aerofast/*.stl
+joints/fe/

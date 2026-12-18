@@ -64,7 +64,7 @@ def build(P, fuel_kg=None, fuel_frac=1.0):
     xf = d.x_eng_face
     for i, n, k, xx, shp, dm in (("T01", "Longerons", 0.14384, 0.45*L, "CYL", (1.2, 0.09, 0)), ("T02", "Engine mount rings x2 (Ti)", 0.20, xf+0.25, "CYL", (0.5, 0.117, 0)), ("T03", "Mount tabs / flexures", 0.06, xf+0.25, "CYL", (0.3, 0.117, 0)),
                                  ("T04", "Hatches x3 incl. fasteners", 0.14, 0.45*L, "CYL", (1.5, 0.08, 0)), ("T05", "Circumferential joints", 0.14, 0.55*L, "CYL", (1.6, 0.11, 0)), ("T06", "Canard shaft bulkhead (Al 7075)", 0.06, P["layout"]["canard"]["x_le"]+0.15, "CYL", (0.02, 0.08, 0)),
-                                 ("T07", "Wing/fin root frames (aft tube)", 0.12, d.wing["x_le"]+0.4, "CYL", (0.4, 0.12, 0)), ("T08", "Inlet lip ring (Al 7075)", 0.04, 0.03, "CYL", (0.01, 0.05, 0)), ("T09", "Ti radiation foil + purge hardware (wraps casing)", 0.09, xf+0.25, "SHELL", (0.5, 0.12, 0))):
+                                 ("T07", "Fin root frames only (wing root frames now S33; split ASSUMED, confirm with fuselage thread)", 0.04, d.wing["x_le"]+0.4, "CYL", (0.4, 0.12, 0)), ("T08", "Inlet lip ring (Al 7075)", 0.04, 0.03, "CYL", (0.01, 0.05, 0)), ("T09", "Ti radiation foil + purge hardware (wraps casing)", 0.09, xf+0.25, "SHELL", (0.5, 0.12, 0))):
         R(_row(i, "Structure", n, k, "CALC", FS, xx, shape=shp, dims=dm))
     xd = 0.5*(d.x_eng_face-0.15); dw = np.pi*(0.05+0.117)*(d.x_eng_face-0.15)*0.98
     duct = mm["duct_kg_m2"]*dw-mr.get("MR1", {}).get("kg", 0.0)
@@ -78,9 +78,13 @@ def build(P, fuel_kg=None, fuel_frac=1.0):
     legacy_wing = (mm["wing_kg_m2_planform"]*d.wing["area"]-mr.get("MR4", {}).get("kg", 0)-mr.get("MR7", {}).get("kg", 0))*f_w   # layout_trade applies f_w after the reductions
     allow = legacy_wing-sk-core
     pw = planform(wg, 1); cx, cy, A, Iyy_, Ixx_ = _poly_own(pw, 1.0, "xy")
-    m_sk, m_core, m_al = sk, core, allow
-    for i, n, k, st, sr in (("S22", "Wing skins (CFRP, %.2f mm/face)" % (ts*1e3), m_sk, "CALC", "areal; layup in params wing_structure"), ("S23", "Wing core (Rohacell 31)", m_core, "CALC", "areal; core density flutter.RHO_CORE"), ("S24", "Wing spars, root carry-through, hinge ribs, fittings", m_al, "ASSUMED", "calibrated remainder vs layout_trade wing mass model")):
-        R(_row(i, "Structure", n, k, st, sr, cx, 0.0, 0.0, "POLY_XY", (A, 0, 0), own=(k*Iyy_, k*Ixx_)))
+    # Wing structure from the wing-structure thread (PR #26, wingstruct/out/wing_structure_results.json): 1.002 kg incl. hardware and root frames vs the 1.124 kg legacy wing line.
+    WS = "wing structure thread PR #26 (wingstruct/out/wing_structure_results.json 'mass')"; xr = wg["x_le"]+0.45*wg["cr"]
+    R(_row("S22", "Structure", "Wing panels: skins, spar caps, webs, ribs, foam, elevon (8-ply CFRP over Rohacell 71)", 0.41853, "CALC", WS, cx, 0.0, 0.0, "POLY_XY", (A, 0, 0), own=(0.41853*Iyy_, 0.41853*Ixx_)))
+    R(_row("S23", "Structure", "Wing root bolts", 0.072, "CALC", WS, xr, 0.0, 0.0, "BOX", (0.30, 0.10, 0.02)))
+    R(_row("S24", "Structure", "Wing root doublers", 0.1674, "CALC", WS, xr, 0.0, 0.0, "BOX", (0.35, 0.20, 0.02)))
+    R(_row("S33", "Structure", "Wing root frames (in fuselage)", 0.22, "CALC", WS+"; fuselage thread to confirm no overlap with T07", xr, 0.0, 0.0, "CYL", (0.35, 0.115, 0)))
+    R(_row("S30", "Structure", "Elevon hinges, hinge pins, horn linkage", 0.124, "CALC", WS+" (replaces the 0.15 kg elevon hardware row)", wg["x_le"]+0.9*wg["cr"], 0, 0, "BOX", (0.05, 0.40, 0.02)))
     # canard
     cn = P["layout"]["canard"]; cs = _canard_surf(P)
     mcn = 6.0*cn["area"]*(cn["ar"]/1.8)**0.5
@@ -92,7 +96,6 @@ def build(P, fuel_kg=None, fuel_frac=1.0):
     cxf, czf, Af, Iyf, Izf = _poly_own(fpoly, 1.0, "xz")
     for i, n, k, st in (("S26", "Fin skins (CFRP)", fm["skin"], "CALC"), ("S27", "Fin core (foam)", fm["core"], "CALC"), ("S28", "Fin spar cap strips", fm["spar"], "CALC"), ("S29", "Fin root fitting, hinge, ribs, rudder allowance", fm["allowance"], "ASSUMED")):
         R(_row(i, "Structure", n, k, st, "flutter.fin_mass layup (params fin_structure)", cxf, 0.0, czf, "POLY_XZ", (Af, 0, 0), own=(k*Iyf, k*Izf)))   # own = (m<x2>, m<z2>)
-    R(_row("S30", "Structure", "Elevon hinges + horn hardware", 0.15, "EST", "reve spec elevon_kg 0.15", wg["x_le"]+0.9*wg["cr"], 0, 0, "BOX", (0.05, 0.40, 0.02)))
     # Landing gear: retractable tricycle in 3 external bays, bottom-up build-up from the gear thread (PR #22, gear/chapter.json; range 1.12-2.51 kg). Replaces the 0.35 kg belly skid.
     LB_ = 0.45359237; xm, xn, ym = 2.12, 0.80, 0.24
     G = [("G01", "Main legs (carbon tube + lugs)", 0.11, "m", -0.15, (0.30, 0.02, 0.02)), ("G02", "Main shock units / dampers", 0.35, "m", -0.17, (0.12, 0.03, 0.03)), ("G03", "Main wheels + tires, 3.9 in", 0.49, "m", -0.27, (0.02, 0.05, 0.05)), ("G04", "Main brakes (disc + caliper)", 0.35, "m", -0.27, (0.04, 0.05, 0.05)),

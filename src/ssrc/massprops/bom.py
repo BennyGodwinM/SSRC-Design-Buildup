@@ -53,18 +53,18 @@ def build(P, fuel_kg=None, fuel_frac=1.0):
         R(_row(i, "Fuel", n, k, "CALC", FT, xx, shape="CYL", dims=dm))
     # ---------------- airframe structure (areal-density rows)
     # Fuselage structure from the fuselage thread (PR #23, fuselage/SSRC1_Fuselage_Structure.xlsx 'Mass' sheet): 3.089 kg vs the 1.053 kg legacy shell+frames allocation. Static values; refresh from that workbook when it changes.
-    FS = "fuselage thread PR #23, lean2 variant (fuselage/data/sizing_lean2.json, 2.22 kg)"; wet = d.fus_wetted(); k_shell = 1.09/wet
+    FS = "fuselage thread PR #23, lean2 variant (fuselage/data/sizing_lean2.json, 2.20 kg)"; wet = d.fus_wetted(); k_shell = 1.09/wet
     xs = np.linspace(0.04, L-0.04, 14); dxs = (xs[1]-xs[0])
     rr = np.interp(xs, d.x, d.r); circ = 2*np.pi*rr; w = circ/circ.sum()
     for j, (xx, ww, r_) in enumerate(zip(xs, w, rr)):
-        R(_row("S%02d" % (j+1), "Structure", "Fuselage skin slice %d (sandwich CFRP; Ti aft tube spread over slices)" % (j+1), 1.09*ww, "CALC", FS+" (lean2 update: sandwich Z2-Z4, Ti 0.4 mm + Inconel 0.4 mm aft tube 0.354 kg incl.; total structure 2.22 kg); 1.09 kg split by circumference", xx, shape="SHELL", dims=(dxs, r_, 0)))
+        R(_row("S%02d" % (j+1), "Structure", "Fuselage skin slice %d (sandwich CFRP; Ti aft tube spread over slices)" % (j+1), 1.09*ww, "CALC", FS+" (lean2 update: sandwich Z2-Z4, Ti 0.4 mm + Inconel 0.4 mm aft tube 0.354 kg incl.; total structure 2.20 kg); 1.09 kg split by circumference", xx, shape="SHELL", dims=(dxs, r_, 0)))
     kfr = 0.11/6
     for j, f_ in enumerate((0.10, 0.25, 0.45, 0.62, 0.78, 0.90)):
         R(_row("S%02d" % (15+j), "Structure", "Ring frame %d (%.2f L)" % (j+1, f_), kfr, "CALC", FS+"; ring frames 0.11 kg split equally", f_*L, shape="CYL", dims=(0.01, float(np.interp(f_*L, d.x, d.r)), 0)))
     xf = d.x_eng_face
     for i, n, k, xx, shp, dm in (("T01", "Longerons", 0.14384, 0.45*L, "CYL", (1.2, 0.09, 0)), ("T02", "Engine mount rings x2 (Ti)", 0.20, xf+0.25, "CYL", (0.5, 0.117, 0)), ("T03", "Mount tabs / flexures", 0.06, xf+0.25, "CYL", (0.3, 0.117, 0)),
                                  ("T04", "Hatches x3 incl. fasteners", 0.14, 0.45*L, "CYL", (1.5, 0.08, 0)), ("T05", "Circumferential joints", 0.14, 0.55*L, "CYL", (1.6, 0.11, 0)), ("T06", "Canard shaft bulkhead (Al 7075)", 0.06, P["layout"]["canard"]["x_le"]+0.15, "CYL", (0.02, 0.08, 0)),
-                                 ("T07", "Fin root frames only (wing root frames now S33; split ASSUMED, confirm with fuselage thread)", 0.04, d.wing["x_le"]+0.4, "CYL", (0.4, 0.12, 0)), ("T08", "Inlet lip ring (Al 7075)", 0.04, 0.03, "CYL", (0.01, 0.05, 0)), ("T09", "Ti radiation foil + purge hardware (wraps casing)", 0.09, xf+0.25, "SHELL", (0.5, 0.12, 0))):
+                                 ("T07", "Fin root frame + fittings (wing root frames are S33)", 0.10, d.wing["x_le"]+0.4, "CYL", (0.4, 0.12, 0)), ("T08", "Inlet lip ring (Al 7075)", 0.04, 0.03, "CYL", (0.01, 0.05, 0)), ("T09", "Ti radiation foil + purge hardware (wraps casing)", 0.09, xf+0.25, "SHELL", (0.5, 0.12, 0))):
         R(_row(i, "Structure", n, k, "CALC", FS, xx, shape=shp, dims=dm))
     xd = 0.5*(d.x_eng_face-0.15); dw = np.pi*(0.05+0.117)*(d.x_eng_face-0.15)*0.98
     duct = mm["duct_kg_m2"]*dw-mr.get("MR1", {}).get("kg", 0.0)

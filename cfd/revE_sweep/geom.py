@@ -64,7 +64,7 @@ def _tipfin(side, up, rudder):
 def build(canard=0.0, elevon=0.0, aileron=0.0, rudder=0.0, out=None, canard_off=False, tipfins=False, tipfin_tc=None, tipvar=None):
     if tipfin_tc: TIP["tc"] = tipfin_tc
     if tipvar:
-        VARIANT.clear(); VARIANT["fins"] = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "tipfins_variants.json")))[tipvar]; VARIANT["tc"] = VARIANT["fins"][0]["tc"]
+        VARIANT.clear(); VARIANT["fins"] = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "tipfins_variants.json")))[tipvar]; VARIANT["tc"] = tipfin_tc or VARIANT["fins"][0]["tc"]
     P = load_E(); d = Design(P); A = Aero(d); can = canard_surface(P); w = d.wing; vt = d.vtail
     body = _body(d, A)
     # ---- wing with elevons

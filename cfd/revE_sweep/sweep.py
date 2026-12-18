@@ -228,7 +228,7 @@ def cells(case):
 
 
 # ---------------------------------------------------------------- control-surface cases (new mesh + mapFields from the baseline)
-def run_control(base_case, name, M, alpha, defl, dt=0.036, maxco=0.4, level=(2, 3)):
+def run_control(base_case, name, M, alpha, defl, dt=0.036, maxco=0.4, level=(2, 3), beta=0.0):
     """defl: dict(canard=, elevon=, aileron=, rudder=) in deg. Re-meshes the deflected geometry, maps the baseline solution, runs dt."""
     import geom
     stl = os.path.join(ROOT, "cad", "revE", f"cfd_{name}.stl")
@@ -238,7 +238,7 @@ def run_control(base_case, name, M, alpha, defl, dt=0.036, maxco=0.4, level=(2, 
     t_b = latest(base_case); tt = f"{t_b:g}"
     if not os.path.exists(os.path.join(base_case, tt, ".ascii")):
         ascii_state(base_case, t_b); open(os.path.join(base_case, tt, ".ascii"), "w").write("1")
-    write_fields(case, M, alpha, 0.0)
+    write_fields(case, M, alpha, beta)
     xo.w(f"{case}/system/mapFieldsDict", "dictionary", "mapFieldsDict", "patchMap ( inlet inlet outlet outlet sides sides aircraft aircraft ); cuttingPatches ();")
     t0 = time.time()
     sh(f"mapFields {base_case} -sourceTime {tt} > log.map 2>&1; decomposePar -force > log.decompose 2>&1", case)

@@ -22,3 +22,9 @@ lowspeed/dust/*/geo_input.h5
 lowspeed/dust/*/log.*
 cfd/openfoam/af_*/
 cad/aerofast/*.stl
+
+# canard CFD: meshes/results regenerate (src/ssrc/canard_act/cfdbody.py)
+cfd/openfoam/cb_*/constant/
+cfd/openfoam/cb_*/VTK/
+cfd/openfoam/canard_*/
+cfd/stl/

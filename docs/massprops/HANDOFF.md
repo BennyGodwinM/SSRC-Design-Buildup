@@ -3,5 +3,5 @@
 - Outputs: `docs/massprops/SSRC1_RevE_MassProperties.{xlsx,html}`, `analysis/massprops_revE.json`.
 - Other threads: edit blue cells in the workbook `Components` sheet (or `bom.py`), log in `Change log`. Workbook formulas verified vs Python to 5 digits via LibreOffice recalculation.
 - Body axes: x aft from nose, y right, z up; Ixz = +sum(m x_fwd z) (tensor entry is -Ixz).
-- Findings: engine 12.15 kg (11.35 + 0.8 external; ECU/pumps inside 11.35 per propulsion), avionics+actuators from PR #21; mass 24.18 kg, margin 0.72 kg, CG 1.901 m; roll inertia 0.19 kg m2 vs legacy 1.47; fuel volume does not fit around the duct (3.6 L vs 4.6 L); engine.py still 12.55 kg.
+- Findings: with PR #21 avionics, #22 gear (1.69 kg), #23 fuselage (3.09 kg), engine 12.15 kg: 27.66 kg, 2.76 kg OVER cap, CG 1.871 m, Ixx 0.31 / Iyy 13.4 kg m2; fuel volume does not fit around the duct (3.6 L vs 4.6 L); engine.py still 12.55 kg. Fuselage/gear/avionics inputs are static values in bom.py (refresh when those PRs change).
 - Open: weigh real parts; fuel tank location/volume owner; aft-settling fuel CG; feed CG/inertia into reve.py/stability (not done: Rev E thread owns it).

@@ -50,16 +50,23 @@ def build(P, fuel_kg=None, fuel_frac=1.0):
     R(_row("F01", "Fuel", "Fuel bladder / tank cell", 0.10, "ASSUMED", SRC["legacy"]+" (fuel system 0.35 kg less MR3 0.15 = 0.20 kg)", 0.36*L, shape="SHELL", dims=(1.2, 0.05, 0)))
     R(_row("F02", "Fuel", "Tank vent, fill/drain fittings (engine-side lines and filter are in P04)", 0.05, "ASSUMED", SRC["legacy"]+"; reduced 0.05 kg to avoid double count with P04", 0.5*L, shape="CYL", dims=(1.4, 0.01, 0)))
     # ---------------- airframe structure (areal-density rows)
-    wet = d.fus_wetted(); k_shell = 0.85*mm["fuselage_shell_kg_m2"]
+    # Fuselage structure from the fuselage thread (PR #23, fuselage/SSRC1_Fuselage_Structure.xlsx 'Mass' sheet): 3.089 kg vs the 1.053 kg legacy shell+frames allocation. Static values; refresh from that workbook when it changes.
+    FS = "fuselage thread PR #23 (SSRC1_Fuselage_Structure.xlsx, Mass sheet)"; wet = d.fus_wetted(); k_shell = 1.362657/wet
     xs = np.linspace(0.04, L-0.04, 14); dxs = (xs[1]-xs[0])
     rr = np.interp(xs, d.x, d.r); circ = 2*np.pi*rr; w = circ/circ.sum()
     for j, (xx, ww, r_) in enumerate(zip(xs, w, rr)):
-        R(_row("S%02d" % (j+1), "Structure", "Fuselage skin slice %d (sandwich %.2f kg/m2)" % (j+1, k_shell), k_shell*wet*ww, "CALC", SRC["areal"]+"; 2 plies 245 gsm CFRP prepreg + 3 mm Rohacell 31 + film adhesive (typical)", xx, shape="SHELL", dims=(dxs, r_, 0)))
-    nfr = 6; kfr = 0.15*mm["fuselage_shell_kg_m2"]*wet/nfr
+        R(_row("S%02d" % (j+1), "Structure", "Fuselage skin slice %d (3-ply CFRP; Inconel aft tube spread over slices)" % (j+1), 1.362657*ww, "CALC", FS+"; skins 1.363 kg split by circumference", xx, shape="SHELL", dims=(dxs, r_, 0)))
+    kfr = 0.423133/6
     for j, f_ in enumerate((0.10, 0.25, 0.45, 0.62, 0.78, 0.90)):
-        R(_row("S%02d" % (15+j), "Structure", "Ring frame / bulkhead %d (%.2f L)" % (j+1, f_), kfr, "ASSUMED", SRC["legacy"]+" (frames 15 % of 0.65 kg/m2 shell allowance)", f_*L, shape="CYL", dims=(0.01, float(np.interp(f_*L, d.x, d.r)), 0)))
+        R(_row("S%02d" % (15+j), "Structure", "Ring frame %d (%.2f L)" % (j+1, f_), kfr, "CALC", FS+"; ring frames 0.423 kg split equally", f_*L, shape="CYL", dims=(0.01, float(np.interp(f_*L, d.x, d.r)), 0)))
+    xf = d.x_eng_face
+    for i, n, k, xx, shp, dm in (("T01", "Longerons", 0.14384, 0.45*L, "CYL", (1.2, 0.09, 0)), ("T02", "Engine mount rings x2 (Ti)", 0.252515, xf+0.25, "CYL", (0.5, 0.117, 0)), ("T03", "Mount tabs / flexures", 0.059138, xf+0.25, "CYL", (0.3, 0.117, 0)),
+                                 ("T04", "Hatches x3 incl. fasteners", 0.14, 0.45*L, "CYL", (1.5, 0.08, 0)), ("T05", "Circumferential joints (4 flanges, 96 x M3)", 0.2, 0.55*L, "CYL", (1.6, 0.11, 0)), ("T06", "Canard shaft bulkhead (Al 7075)", 0.06, P["layout"]["canard"]["x_le"]+0.15, "CYL", (0.02, 0.08, 0)),
+                                 ("T07", "Wing/fin root frames (aft tube)", 0.12, d.wing["x_le"]+0.4, "CYL", (0.4, 0.12, 0)), ("T08", "Inlet lip ring (Al 7075)", 0.04, 0.03, "CYL", (0.01, 0.05, 0)), ("T09", "Engine-bay insulation blanket (aerogel + foil)", 0.188166, xf+0.25, "SHELL", (0.5, 0.12, 0))):
+        R(_row(i, "Structure", n, k, "CALC", FS, xx, shape=shp, dims=dm))
     xd = 0.5*(d.x_eng_face-0.15); dw = np.pi*(0.05+0.117)*(d.x_eng_face-0.15)*0.98
     duct = mm["duct_kg_m2"]*dw-mr.get("MR1", {}).get("kg", 0.0)
+    R(_row("T10", "Structure", "Inlet duct thickening 0.3 to 0.5 mm (collapse), increment", 0.1, "CALC", FS+"; treated as an increment on S21 (confirm)", xd, shape="SHELL", dims=(d.x_eng_face-0.15, 0.08, 0)))
     R(_row("S21", "Structure", "Inlet duct liner (integrated shell, MR1)", duct, "CALC", SRC["areal"]+"; legacy duct area x 0.55 kg/m2 less MR1", xd, shape="SHELL", dims=(d.x_eng_face-0.15, 0.08, 0)))
     # wing: legacy areal x layout scaling is replaced by layup: skins + core + spar/root allowance
     wg = d.wing; ts = P["wing_structure"]["ts_mm"]*1e-3; Sw = wg["area"]
@@ -84,7 +91,17 @@ def build(P, fuel_kg=None, fuel_frac=1.0):
     for i, n, k, st in (("S26", "Fin skins (CFRP)", fm["skin"], "CALC"), ("S27", "Fin core (foam)", fm["core"], "CALC"), ("S28", "Fin spar cap strips", fm["spar"], "CALC"), ("S29", "Fin root fitting, hinge, ribs, rudder allowance", fm["allowance"], "ASSUMED")):
         R(_row(i, "Structure", n, k, st, "flutter.fin_mass layup (params fin_structure)", cxf, 0.0, czf, "POLY_XZ", (Af, 0, 0), own=(k*Iyf, k*Izf)))   # own = (m<x2>, m<z2>)
     R(_row("S30", "Structure", "Elevon hinges + horn hardware", 0.15, "EST", "reve spec elevon_kg 0.15", wg["x_le"]+0.9*wg["cr"], 0, 0, "BOX", (0.05, 0.40, 0.02)))
-    R(_row("S31", "Structure", "Belly skid (launch B) + mounts", mm["gear_kg_"+P["options"]["launch"]], "EST", SRC["legacy"], 0.62*L, 0, -0.12, "BOX", (0.5, 0.08, 0.02)))
+    # Landing gear: retractable tricycle in 3 external bays, bottom-up build-up from the gear thread (PR #22, gear/chapter.json; range 1.12-2.51 kg). Replaces the 0.35 kg belly skid.
+    LB_ = 0.45359237; xm, xn, ym = 2.12, 0.80, 0.24
+    G = [("G01", "Main legs (carbon tube + lugs)", 0.11, "m", -0.15, (0.30, 0.02, 0.02)), ("G02", "Main shock units / dampers", 0.35, "m", -0.17, (0.12, 0.03, 0.03)), ("G03", "Main wheels + tires, 3.9 in", 0.49, "m", -0.27, (0.02, 0.05, 0.05)), ("G04", "Main brakes (disc + caliper)", 0.35, "m", -0.27, (0.04, 0.05, 0.05)),
+         ("G05", "Main retract actuators", 0.73*2/3, "m", -0.10, (0.06, 0.03, 0.03)), ("G06", "Main bay fairings and doors", 0.44*2/3, "m", -0.10, (0.45, 0.10, 0.04))]
+    for i, n, lb, k, z_, dm in G:
+        for sgn, side in ((-1, "L"), (1, "R")):
+            R(_row(i+side, "Structure", n+" "+side, 0.5*lb*LB_, "ASSUMED", "gear thread PR #22 mass build-up (nominal, range -35 %/+48 %)", xm, sgn*ym, z_, "BOX", dm))
+    for i, n, lb, z_, dm in (("G07", "Nose leg + wheel + steering servo", 0.62, -0.18, (0.06, 0.04, 0.35)), ("G08", "Nose retract actuator", 0.73/3, -0.08, (0.05, 0.03, 0.03)), ("G09", "Nose bay fairing and doors", 0.44/3, -0.08, (0.30, 0.08, 0.04))):
+        R(_row(i, "Structure", n, lb*LB_, "ASSUMED", "gear thread PR #22 mass build-up", xn, 0.0, z_, "BOX", dm))
+    R(_row("G10", "Structure", "Gear mount ring / bulkhead + lugs", 0.49*LB_, "ASSUMED", "gear thread PR #22 (fea_ring)", xm, 0.0, 0.0, "CYL", (0.02, 0.11, 0)))
+    R(_row("G11", "Structure", "Gear wiring, sequence valve, battery share", 0.15*LB_, "ASSUMED", "gear thread PR #22", 0.5*L, 0.0, 0.0, "CYL", (1.0, 0.01, 0)))
     R(_row("S32", "Structure", "Fasteners, paint, sealant, potting", mm["fasteners_paint_kg"], "ASSUMED", SRC["legacy"], 0.55*L, shape="CYL", dims=(1.5, 0.08, 0)))
     # ---------------- systems
     xs_ = d.x_eng_face+eng.length

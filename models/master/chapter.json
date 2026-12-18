@@ -104,7 +104,7 @@
  ],
  "figures": [
   {
-   "path": "models/master/fig_areaRule.png",
+   "path": "fig_areaRule.png",
    "caption": "FIG 1.1/1.2  Area distribution and wave-drag cross-check",
    "source": "ssrc.master.figs"
   }

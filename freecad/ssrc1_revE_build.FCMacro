@@ -1,0 +1,26 @@
+# -*- coding: utf-8 -*-
+# SSRC-1 Rev E parametric FreeCAD macro. Reads cad/revE/geometry.json (generated from params/ssrc1_revE.json by `python3 -m ssrc.export_reve`),
+# so a change in the parameter file flows: params -> geometry.json -> this macro. NOT executed in the generating environment (no FreeCAD binary);
+# the CadQuery STEP files in cad/revE/ are the verified geometry. Run: FreeCAD -> Macro -> Execute, or `freecadcmd ssrc1_revE_build.FCMacro`.
+import json, math, os
+import FreeCAD as App, Part
+G = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "cad", "revE", "geometry.json")))
+V = App.Vector; doc = App.newDocument("SSRC1_RevE")
+wires = [Part.Wire(Part.makeCircle(max(r, 1e-3), V(x, 0, 0), V(1, 0, 0))) for x, r in G["stations"]]
+Part.show(Part.makeLoft(wires, False)).Label = "Fuselage_OML"
+def surface(name, s, vertical=False):
+    tc = s["tc"]
+    def sec(x0, y, c):
+        up = []; lo = []
+        for i in range(17):
+            xi = i/16; h = 2*tc*c*xi*(1-xi); up.append((x0+c*xi, h))
+        pts = [V(x, y if not vertical else h, h if not vertical else y) for x, h in up]
+        pts += [V(x, y if not vertical else -h, -h if not vertical else y) for x, h in reversed(up[1:-1])]
+        pts.append(pts[0]); return Part.Wire(Part.makePolygon(pts))
+    tip = s["x_le"]+math.tan(s["sweep_le"])*s["semi"]
+    solid = Part.makeLoft([sec(s["x_le"], 0.0, s["cr"]), sec(tip, s["semi"], s["ct"])], True)
+    if not vertical: solid = solid.fuse(solid.mirror(V(0, 0, 0), V(0, 1, 0)))
+    Part.show(solid).Label = name
+surface("Wing_delta", G["wing"]); surface("Canard", G["canard"]); surface("Fin", G["vtail"], vertical=True)
+e = G["engine"]; Part.show(Part.makeCylinder(e["diameter"]/2, e["length"], V(e["x_face"], 0, 0), V(1, 0, 0))).Label = "Engine_envelope"
+doc.recompute()

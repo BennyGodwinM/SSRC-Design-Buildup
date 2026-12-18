@@ -1,0 +1,160 @@
+{
+ "root_sweep": [
+  {
+   "f_root": 1.0,
+   "K_theta_Nm_rad": 64241.75799848763,
+   "f1": 89.7,
+   "freq": [
+    89.7,
+    333.3,
+    429.4,
+    761.1
+   ],
+   "kinds": [
+    "bending",
+    "bending",
+    "torsion",
+    "bending"
+   ],
+   "tip_mm": -41.02
+  },
+  {
+   "f_root": 0.3,
+   "K_theta_Nm_rad": 19272.52739954629,
+   "f1": 78.4,
+   "freq": [
+    78.4,
+    295.7,
+    409.7,
+    693.3
+   ],
+   "kinds": [
+    "bending",
+    "bending",
+    "torsion",
+    "bending"
+   ],
+   "tip_mm": -53.91
+  },
+  {
+   "f_root": 0.2,
+   "K_theta_Nm_rad": 12848.351599697526,
+   "f1": 72.7,
+   "freq": [
+    72.7,
+    281.7,
+    402.0,
+    672.7
+   ],
+   "kinds": [
+    "bending",
+    "bending",
+    "torsion",
+    "bending"
+   ],
+   "tip_mm": -62.73
+  },
+  {
+   "f_root": 0.15,
+   "K_theta_Nm_rad": 9636.263699773144,
+   "f1": 68.0,
+   "freq": [
+    68.0,
+    272.4,
+    396.3,
+    660.0
+   ],
+   "kinds": [
+    "bending",
+    "bending",
+    "torsion",
+    "bending"
+   ],
+   "tip_mm": -71.42
+  },
+  {
+   "f_root": 0.1,
+   "K_theta_Nm_rad": 6424.175799848763,
+   "f1": 61.0,
+   "freq": [
+    61.0,
+    260.8,
+    387.7,
+    644.8
+   ],
+   "kinds": [
+    "bending",
+    "bending",
+    "torsion",
+    "bending"
+   ],
+   "tip_mm": -88.56
+  },
+  {
+   "f_root": 0.05,
+   "K_theta_Nm_rad": 3212.0878999243814,
+   "f1": 48.5,
+   "freq": [
+    48.5,
+    245.5,
+    370.4,
+    624.5
+   ],
+   "kinds": [
+    "bending",
+    "bending",
+    "torsion",
+    "bending"
+   ],
+   "tip_mm": -138.88
+  },
+  {
+   "f_root": 0.02,
+   "K_theta_Nm_rad": 1284.8351599697526,
+   "f1": 33.7,
+   "freq": [
+    33.7,
+    233.2,
+    336.1,
+    447.7
+   ],
+   "kinds": [
+    "bending",
+    "bending",
+    "torsion",
+    "chordwise"
+   ],
+   "tip_mm": -283.79
+  }
+ ],
+ "cap_trade": [
+  {
+   "cap_root_mm": 0.3,
+   "caps_mass_kg": 0.06727257836538461,
+   "f1_clamped": 89.7,
+   "f1_installed_f02": 72.7,
+   "tip_mm_installed": -62.73
+  },
+  {
+   "cap_root_mm": 0.6,
+   "caps_mass_kg": 0.06727257836538461,
+   "f1_clamped": 89.7,
+   "f1_installed_f02": 72.7,
+   "tip_mm_installed": -62.73
+  },
+  {
+   "cap_root_mm": 1.0,
+   "caps_mass_kg": 0.1121209639423077,
+   "f1_clamped": 93.9,
+   "f1_installed_f02": 76.4,
+   "tip_mm_installed": -54.0
+  },
+  {
+   "cap_root_mm": 1.5,
+   "caps_mass_kg": 0.16818144591346154,
+   "f1_clamped": 97.3,
+   "f1_installed_f02": 79.4,
+   "tip_mm_installed": -47.16
+  }
+ ]
+}

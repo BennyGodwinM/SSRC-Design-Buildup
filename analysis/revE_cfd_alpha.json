@@ -1,0 +1,62 @@
+[
+ {
+  "tag": "revE_a3",
+  "alpha": 3.0,
+  "L_N": 2353.218829352807,
+  "CLa": 3.027397442459737,
+  "dM_dalpha": 3760.070199884911,
+  "x_np": 1.9229382291076136,
+  "SM_pct": -17.303975944321724,
+  "L_wing_N": 992.4486780982621,
+  "L_canard_N": 57.40508401875641,
+  "L_body_N": 1314.133765227936,
+  "x_cg": 2.0066010031882056,
+  "mac": 0.4834887331662397,
+  "q": 59381.921162878076,
+  "t": 0.02,
+  "wall_s": 1806.9666838645935
+ },
+ {
+  "tag": "revE_nocanard_a3",
+  "alpha": 3.0,
+  "L_N": 2260.6492782103987,
+  "CLa": 2.9083074458633527,
+  "dM_dalpha": 308.9440057378178,
+  "x_np": 1.9994454171938663,
+  "SM_pct": -1.4799902259312765,
+  "L_wing_N": 1009.3819969595961,
+  "L_canard_N": 0.0,
+  "L_body_N": 1261.9887396516476,
+  "x_cg": 2.0066010031882056,
+  "mac": 0.4834887331662397,
+  "q": 59381.921162878076,
+  "t": 0.02,
+  "wall_s": 1847.4469110965729
+ },
+ {
+  "tag": "revE_bodyonly_a3",
+  "alpha": 3.0,
+  "L_N": 928.3602881666611,
+  "CLa": 1.194328180201539,
+  "dM_dalpha": 12887.778350910128,
+  "x_np": 1.2105642621737276,
+  "SM_pct": -150.33973066513272,
+  "L_wing_N": 0.0,
+  "L_canard_N": 0.0,
+  "L_body_N": 928.3602881666611,
+  "x_cg": 1.9374399214121145,
+  "mac": 0.4834887331662397,
+  "q": 59381.921162878076,
+  "t": 0.02,
+  "wall_s": 3960.4654762744904
+ },
+ {
+  "tag": "revE_a3_alpha0_corrected",
+  "note": "alpha=3 minus alpha=0 (revE_L3) force and moment at the same 20 ms, same x_cg; removes the alpha=0 offset (L0 -386 N, M0 +235 N m) that the single-point estimate counted as alpha-dependent. Both runs only 20 ms (not converged); superseded by the 3-D CFD thread sweep when converged.",
+  "L0_N": -385.98,
+  "M0_Nm": 234.78,
+  "CLa": 3.524,
+  "x_np": 2.0204,
+  "SM_pct_at_xcg2_0066": 2.9
+ }
+]

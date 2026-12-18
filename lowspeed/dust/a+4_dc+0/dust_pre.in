@@ -1,0 +1,9 @@
+comp_name = wing
+geo_file = wing.in
+ref_tag = wingRef
+
+comp_name = canard
+geo_file = canard.in
+ref_tag = canardRef
+
+file_name = geo_input.h5

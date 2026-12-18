@@ -1,0 +1,54 @@
+{
+ "no_extra_frames": {
+  "K_kNm_rad": 53.71633664059705,
+  "th_fin": -0.0007822166451431464,
+  "th_ref": 0.001079414401461459,
+  "vm": {
+   "Z1 nose + inlet lip": 0.0,
+   "Z2 avionics + canard": 0.1,
+   "Z3 fuel bay": 0.5,
+   "Z4 engine bay": 19.1,
+   "Z5 aft structural tube": 9.9,
+   "Z6 hot tail tube (Inconel)": 16.1
+  }
+ },
+ "Ti 8x12x1.0": {
+  "K_kNm_rad": 62.704642955340496,
+  "th_fin": -0.0004979368670980603,
+  "th_ref": 0.0010968413707944991,
+  "vm": {
+   "Z1 nose + inlet lip": 0.0,
+   "Z2 avionics + canard": 0.1,
+   "Z3 fuel bay": 0.5,
+   "Z4 engine bay": 18.8,
+   "Z5 aft structural tube": 9.8,
+   "Z6 hot tail tube (Inconel)": 10.5
+  }
+ },
+ "Ti 10x16x1.5": {
+  "K_kNm_rad": 67.24504585614265,
+  "th_fin": -0.00043084693958219756,
+  "th_ref": 0.0010562514589218357,
+  "vm": {
+   "Z1 nose + inlet lip": 0.0,
+   "Z2 avionics + canard": 0.0,
+   "Z3 fuel bay": 0.5,
+   "Z4 engine bay": 18.5,
+   "Z5 aft structural tube": 10.4,
+   "Z6 hot tail tube (Inconel)": 9.1
+  }
+ },
+ "Ti 12x20x2.0": {
+  "K_kNm_rad": 70.84342421907049,
+  "th_fin": -0.0003996757731099822,
+  "th_ref": 0.0010118878420361192,
+  "vm": {
+   "Z1 nose + inlet lip": 0.0,
+   "Z2 avionics + canard": 0.0,
+   "Z3 fuel bay": 0.5,
+   "Z4 engine bay": 18.3,
+   "Z5 aft structural tube": 11.1,
+   "Z6 hot tail tube (Inconel)": 8.8
+  }
+ }
+}

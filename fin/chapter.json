@@ -1,0 +1,408 @@
+{
+ "id": "fin",
+ "title": "Vertical fin and rudder",
+ "owner": "Size Rev E fin structure thread",
+ "status": "draft",
+ "abstract": "The Rev E fin stays at 1.18 ft2 (0.11 m2), AR 2.4. Sideslip CFD at M1.1 puts dash Cn_beta at 0.59 per rad (model 0.93) because the body term is 28 % worse than modelled. A CFRP/foam box with 0.6 mm UD caps and shear webs meets all strength cases with positive margins; flutter and the 67 Hz installed-mode requirement drive the design. A 32 % chord, horn-balanced rudder on three hinges is driven by two 70 kgf-cm servos at a 3:1 horn.",
+ "results": [
+  {
+   "name": "Fin area / aspect ratio / taper / t/c",
+   "us": "1.18 ft2 / 2.4 / 0.3 / 4.5 %",
+   "si": "0.110 m2; span 0.514 m; root chord 0.329 m",
+   "source": "params/ssrc1_revE.json (kept; see Sizing)"
+  },
+  {
+   "name": "Cn_beta at dash M1.1, 9,840 ft, CFD-calibrated",
+   "us": "0.59 per rad (model 0.93)",
+   "si": "",
+   "source": "fin/results/cfd_beta.json (3-D Euler, beta 3 deg), fin/results/calibration.json"
+  },
+  {
+   "name": "CFD fin term / body term vs model",
+   "us": "x0.94 / x1.28",
+   "si": "",
+   "source": "fin/calibrate.py"
+  },
+  {
+   "name": "Cn_beta landing (M0.25, 15 % fuel)",
+   "us": "0.27 per rad; open-loop Dutch-roll zeta 0.06",
+   "si": "",
+   "source": "stability.py (subsonic, not CFD-checked)"
+  },
+  {
+   "name": "Closed-loop Dutch-roll zeta (yaw damper)",
+   "us": "0.30 landing, 0.30 M0.9, 0.67 M1.1; rudder 0.3 deg per deg/s",
+   "si": "",
+   "source": "fin/results/yaw_sas.json (reve_analysis.lat_sas)"
+  },
+  {
+   "name": "Crosswind 15 kt at approach",
+   "us": "beta 8.6 deg, rudder 3.4 deg of 20 deg",
+   "si": "",
+   "source": "fin/sizing.py (CLmax 0.9 ASSUMED)"
+  },
+  {
+   "name": "Rudder",
+   "us": "32 % chord, 0.33 ft2, 86 % span, 3 hinges, 25 % horn balance, +-15 deg",
+   "si": "0.030 m2",
+   "source": "fin/structure.py"
+  },
+  {
+   "name": "Max limit hinge moment",
+   "us": "11.8 lbf ft",
+   "si": "16.0 N m",
+   "source": "fin/structure.py (flat-plate flap, ASSUMED relief factors)"
+  },
+  {
+   "name": "Servo",
+   "us": "2 x 70 kgf-cm class (150 g total) at 3:1 horn ratio: 31 lbf ft available, MS 0.29 at FS 2",
+   "si": "41.4 N m",
+   "source": "9imod BLS-HV70KG, KST SV6010-12 data (70 kgf-cm, 0.09 s/60 deg, ~83 g)"
+  },
+  {
+   "name": "Fin + rudder structure mass",
+   "us": "1.51 lb (+ servos 0.37 lb)",
+   "si": "0.685 kg (+ 0.166 kg)",
+   "source": "fin/structure.py; params model 0.756 kg"
+  },
+  {
+   "name": "Limit / ultimate root moment, worst case",
+   "us": "414 / 622 lbf ft",
+   "si": "562 / 843 N m",
+   "source": "fin/structure.py"
+  },
+  {
+   "name": "Min margin of safety (cap/skin/web/bolts)",
+   "us": "0.70",
+   "si": "",
+   "source": "fin/structure.py, fin/attach.py (ASSUMED allowables, 0.7 knock-down)"
+  },
+  {
+   "name": "First bending mode, clamped / installed",
+   "us": "90 Hz / 73 Hz at K = 9,500 lbf ft/rad",
+   "si": "K = 12.8 kN m/rad",
+   "source": "fin/fea.py (CalculiX S8R, soft root row)"
+  },
+  {
+   "name": "Requirement: installed f1 >= 67 Hz (Flutter thread)",
+   "us": "root K >= 7,100 lbf ft/rad (9.6 kN m/rad) = 68 Hz; design K >= 9,600 lbf ft/rad (13 kN m/rad) = 73 Hz",
+   "si": "",
+   "source": "fin/results/fea_installed.json, fin/attach.py"
+  },
+  {
+   "name": "Flutter screen ratio (TN 4197, 0.8 knock-down)",
+   "us": "1.30 sea level, 1.44 at 9,840 ft",
+   "si": "",
+   "source": "flutter.py"
+  }
+ ],
+ "tables": [
+  {
+   "caption": "TBL FIN 1  Limit load cases and hinge moment",
+   "head": [
+    "case",
+    "q, psf",
+    "limit side force, lbf",
+    "ult root moment, lbf ft",
+    "hinge moment, lbf ft"
+   ],
+   "rows": [
+    [
+     "A dive gust: q_D 102 kPa, beta 3 deg",
+     "2130",
+     "546",
+     "622",
+     "7.8"
+    ],
+    [
+     "B rudder at SAS limit: 0.7 q_D, beta 2 deg + rudder 3 deg",
+     "1491",
+     "442",
+     "503",
+     "9.1"
+    ],
+    [
+     "C dash M1.1 3 km: beta 3 deg + rudder 3 deg",
+     "1240",
+     "504",
+     "574",
+     "11.8"
+    ],
+    [
+     "D transonic M0.95 3 km: beta 3 deg + rudder 5 deg (SAS limit 5 deg below 35 kPa)",
+     "925",
+     "403",
+     "458",
+     "11.7"
+    ],
+    [
+     "E landing crosswind 25 kt: beta 14 deg, rudder 15 deg",
+     "33",
+     "46",
+     "49",
+     "0.1"
+    ]
+   ]
+  },
+  {
+   "caption": "TBL FIN 2  Layup and margins of safety along the span",
+   "head": [
+    "span in",
+    "chord in",
+    "ult shear lbf",
+    "ult moment lbf ft",
+    "cap mil",
+    "web each mil",
+    "MS cap",
+    "MS skin",
+    "web tau ksi"
+   ],
+   "rows": [
+    [
+     "0.0",
+     "13.0",
+     "819",
+     "563",
+     "23.6",
+     "118",
+     "0.91",
+     "0.70",
+     "7.6"
+    ],
+    [
+     "2.5",
+     "11.8",
+     "669",
+     "407",
+     "21.6",
+     "106",
+     "1.11",
+     "0.88",
+     "7.6"
+    ],
+    [
+     "5.1",
+     "10.7",
+     "532",
+     "281",
+     "19.5",
+     "93",
+     "1.39",
+     "1.13",
+     "7.6"
+    ],
+    [
+     "7.6",
+     "9.6",
+     "409",
+     "183",
+     "17.4",
+     "80",
+     "1.80",
+     "1.50",
+     "7.6"
+    ],
+    [
+     "10.1",
+     "8.4",
+     "299",
+     "109",
+     "15.4",
+     "67",
+     "2.48",
+     "2.11",
+     "7.6"
+    ],
+    [
+     "12.6",
+     "7.3",
+     "204",
+     "56",
+     "13.3",
+     "52",
+     "3.77",
+     "3.26",
+     "7.6"
+    ],
+    [
+     "15.2",
+     "6.2",
+     "122",
+     "23",
+     "11.2",
+     "37",
+     "6.98",
+     "6.12",
+     "7.6"
+    ],
+    [
+     "17.7",
+     "5.0",
+     "54",
+     "5",
+     "9.2",
+     "20",
+     "21.99",
+     "19.51",
+     "7.6"
+    ]
+   ]
+  },
+  {
+   "caption": "TBL FIN 3  First bending mode vs root rotational stiffness (0.6 mm cap)",
+   "head": [
+    "root softness f",
+    "K, lbf ft/rad",
+    "f1, Hz",
+    "tip deflection at ult, in"
+   ],
+   "rows": [
+    [
+     "1.0",
+     "47,382",
+     "89.7",
+     "1.6"
+    ],
+    [
+     "0.3",
+     "14,215",
+     "78.4",
+     "2.1"
+    ],
+    [
+     "0.2",
+     "9,476",
+     "72.7",
+     "2.5"
+    ],
+    [
+     "0.15",
+     "7,107",
+     "68.0",
+     "2.8"
+    ],
+    [
+     "0.1",
+     "4,738",
+     "61.0",
+     "3.5"
+    ],
+    [
+     "0.05",
+     "2,369",
+     "48.5",
+     "5.5"
+    ],
+    [
+     "0.02",
+     "948",
+     "33.7",
+     "11.2"
+    ]
+   ]
+  },
+  {
+   "caption": "TBL FIN 4  Fin and rudder mass",
+   "head": [
+    "item",
+    "lb",
+    "kg"
+   ],
+   "rows": [
+    [
+     "skin",
+     "0.932",
+     "0.423"
+    ],
+    [
+     "caps",
+     "0.148",
+     "0.067"
+    ],
+    [
+     "webs",
+     "0.050",
+     "0.023"
+    ],
+    [
+     "core",
+     "0.072",
+     "0.033"
+    ],
+    [
+     "hardware",
+     "0.265",
+     "0.120"
+    ],
+    [
+     "rudder_horn",
+     "0.044",
+     "0.020"
+    ],
+    [
+     "total",
+     "1.511",
+     "0.685"
+    ]
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "path": "fin/figs/cnb_vs_area.png",
+   "caption": "FIN 1  Cn_beta vs fin area, dash and landing, three body-term scenarios",
+   "source": "fin/sizing.py"
+  },
+  {
+   "path": "fin/figs/hinge_layup.png",
+   "caption": "FIN 2  Rudder hinge moment vs servo limit; cap and web thickness along the span",
+   "source": "fin/structure.py"
+  },
+  {
+   "path": "fin/figs/planform.png",
+   "caption": "FIN 3  Fin planform with webs, rudder and hinges",
+   "source": "fin/cad.py"
+  }
+ ],
+ "animations": [],
+ "body_md": "**Directional stability.** A 3-D second-order Euler CFD run at M1.1, 9,840 ft, beta = 3 deg (`fin/cfd_beta.py`, 1,783 s on 4 cores) gives whole-aircraft Cn_beta = 0.59 per rad at the dash CG against 0.93 from the strip/Munk model. The fin term is 6 % lower than the model (x0.94); the body's destabilising term is 28 % higher (x1.28), the same direction as the pitch calibration. The fin therefore keeps its 0.11 m2 size: Cn_beta 0.59 at dash (floor 0.10), 0.27 at landing, where the open-loop Dutch roll is lightly damped (zeta 0.06) and the yaw damper brings it to 0.30 with 0.3 deg of rudder per deg/s. If the body term were another 1.5x worse, Cn_beta at dash falls to 0.03 and the fin would need about 1.3 ft2 (0.12 m2); this is the open sensitivity (FIN 1). Euler pressure forces only, no viscous side force.\n\n**Loads.** Four limit cases (dive q = 2,130 psf equivalent M1.2 sea level, beta 3 deg; rudder at the SAS limit; dash; transonic) and landing crosswind; ultimate = 1.5 x limit. Worst case: 819 lbf ultimate side force, 622 lbf ft root moment. CFD cross-check: fin side force at beta 3 deg, M1.1 is 259 lbf; the closed-form loads are about 20 % above the CFD-scaled value (conservative).\n\n**Layup.** Skins: quasi-isotropic CFRP, 1.24 mm per face (set by the flutter screen, ratio 1.30 at sea level, not by strength). Caps: UD CFRP between the front web (22 % chord) and the hinge web (68 % chord), 0.6 mm at the root tapering to 0.2 mm; two +-45 CFRP webs, 3.0 mm each at the root tapering to zero (shear). Core: Rohacell 71 foam. Allowables are ASSUMED (0.7 knock-down on typical prepreg); coupon tests are required. Minimum margin of safety is 0.70 at the root skin and cap, 3.9 on root bolts (2 rows x 4 x M5).\n\n**Rudder, hinge and servo.** 32 % chord flap on three hinges at 18, 50 and 82 % of the fin span, 25 % horn balance so the supersonic centre of pressure sits 0.25 c_r behind the hinge. Largest limit hinge moment 11.8 lbf ft (transonic, 5 deg rudder plus 3 deg sideslip). Two 70 kgf-cm class servos driving a 3:1 horn give 31 lbf ft (MS 0.29 at factor of safety 2) and +-15 deg of rudder. **Requirement for the SAS thread: rudder command limited to 5 deg below 35 kPa (730 psf) and 3 deg above.** Rudder rotation mode with servo/linkage stiffness 20-80 kN/m at a 0.018 m horn: 60-121 Hz, above the fin's first bending, so the rudder must also be mass-balanced (checked in the ground vibration test).\n\n**Modes and the 67 Hz requirement.** Flutter asks for an installed first mode of at least 67 Hz. The clamped CalculiX S8R shell gives 90 Hz. Softening the root row to represent attachment compliance lowers it as in TBL FIN 3. The fin meets 67 Hz with a root rotational stiffness of at least 9.6 kN m/rad (7,100 lbf ft/rad); design target 13 kN m/rad (9,600 lbf ft/rad) giving 72.7 Hz. The bolted tongue joint is about 810 kN m/rad (stiff), so the requirement falls on the fuselage local structure: bulkhead pair and tongue box stiffness of at least 13.2 kN m/rad in series. UD cap thickness buys further margin (1.0 mm root: +3.7 Hz installed for +0.045 kg). Root stiffness is ASSUMED until a root static test measures it.\n",
+ "sources": [
+  {
+   "key": "Martin1958",
+   "cite": "Martin, D. J., Summary of Flutter Experiences as a Guide to the Preliminary Design of Lifting Surfaces on Missiles, NACA TN 4197, 1958",
+   "url": "https://ntrs.nasa.gov/citations/19930084835"
+  },
+  {
+   "key": "Hoff1945",
+   "cite": "Hoff, N. J., Mautner, S. E., The Buckling of Sandwich-Type Panels, J. Aeronautical Sciences 12(3), 1945 (wrinkling stress 0.5 (Es Ec Gc)^(1/3))",
+   "url": ""
+  },
+  {
+   "key": "Rohacell71",
+   "cite": "Evonik, ROHACELL IG/IG-F datasheet (E 92 MPa, G 29 MPa, shear strength 1.3 MPa, nominal 75 kg/m3)",
+   "url": "https://www.rohacell.com"
+  },
+  {
+   "key": "Servos",
+   "cite": "9imod BLS-HV70KG (70 kg, 0.09 s, 83 g) and KST SV6010-12 (70 kgf-cm, 0.09 s) listings",
+   "url": "https://hobbyking.com/9imod-bls-hv70kg-270-hv-10-15v-waterproof-270-mg-metal-cased-digital-brushless-car-truck-robotic-servo-70kg-0-09sec-83g.html"
+  },
+  {
+   "key": "Glauert",
+   "cite": "Thin-airfoil trailing-edge flap effectiveness (Glauert); Ackeret flat-plate supersonic flap pressure 4 alpha/beta",
+   "url": ""
+  }
+ ],
+ "open_items": [
+  "THERMAL (from fuselage thread): the 6 mm CFRP root tongue (x 2.46-2.77 m) sits over the Ti/Inconel aft tube at 530-680 F; epoxy CFRP is not acceptable there. Needs a thermal break (ceramic/G10 washers, Ti stand-off) or a Ti/BMI tongue; root K and bolt margins to be re-run once chosen. Tube bearing needs 1.0 mm Ti doublers under each bolt row (fuselage thread, +0.03 kg)",
+  "Euler CFD omits viscous side force and has one beta (3 deg) and one Mach (1.1); repeat at M1.2 and M0.95",
+  "Rudder hinge-moment coefficients are flat-plate estimates with ASSUMED relief; need a CFD with deflected rudder or wind-tunnel/ground load test",
+  "Root stiffness K >= 13 kN m/rad is a requirement on the fuselage structure; unverified, needs a root static test and installed GVT",
+  "Allowables ASSUMED (0.7 knock-down); coupon tests",
+  "Rudder mass balance and rudder-fin flutter not analysed (fin shell is rudder-locked)",
+  "FreeCAD macro (fin/freecad/fin_build.FCMacro) unverified, no FreeCAD binary; CadQuery twin builds",
+  "Servo mass (0.166 kg) is counted in the avionics BOM, not in the fin structure mass; 70 kgf-cm servos run on 10-15 V and the listing gives no bandwidth or backlash: bench test required (rudder loop needs >= 100 rad/s, backlash < 0.3 deg)",
+  "Rudder travel +-15 deg at the 3:1 horn: hinge geometry checked (4 mm gap, 6.4 mm half-thickness at the hinge: corner clearance 2.2 mm at 15 deg); open-gap drag and hinge fairings not modelled",
+  "Shell FE stresses not extracted (CalculiX composite-shell stress output failed); margins are closed-form"
+ ]
+}

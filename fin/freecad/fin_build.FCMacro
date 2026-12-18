@@ -1,0 +1,28 @@
+# SSRC-1 Rev E fin + rudder, parametric FreeCAD macro (Part workbench). UNVERIFIED in FreeCAD (no FreeCAD binary in the build container);
+# the CadQuery model fin/cad.py is the verified twin and writes fin/results/geometry.json, which this macro reads. Spreadsheet-free: edit the JSON, rerun.
+import json, os, math, FreeCAD, Part
+from FreeCAD import Vector as V
+G = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "results", "geometry.json")))["params"]
+doc = FreeCAD.newDocument("SSRC1_RevE_fin")
+
+def chord(eta): return G["cr"] + (G["ct"] - G["cr"]) * eta
+
+def wire(eta, xa, xb, n=14):
+    c = chord(eta); xle = G["x_le"] + math.tan(G["sweep_le_rad"]) * G["semi"] * eta; z = G["semi"] * eta
+    xs = [xa + (xb - xa) * i / (n - 1) for i in range(n)]
+    up = [V(xle + c * x, 4 * G["tc"] * c * x * (1 - x) / 2, z) for x in xs]
+    lo = [V(xle + c * x, -4 * G["tc"] * c * x * (1 - x) / 2, z) for x in reversed(xs)]
+    pts = up + lo[1:-1] if (up[0].y < 1e-9 and up[-1].y < 1e-9) else up + lo
+    return Part.makePolygon(pts + [pts[0]])
+
+def loft(xa, xb, e0=0.0, e1=1.0):
+    return Part.makeLoft([wire(e0, xa, xb), wire(e1, xa, xb)], True)
+
+box = loft(0.0, G["x_rear_web"])
+rud = loft(G["x_rear_web"] + G["hinge_gap_m"] / G["cr"], 1.0, *G["rudder_span_frac"])
+for name, shp in (("fin_box", box), ("rudder", rud)):
+    o = doc.addObject("Part::Feature", name); o.Shape = shp
+for i, eta in enumerate(G["hinges_eta"]):
+    c = chord(eta); x = G["x_le"] + math.tan(G["sweep_le_rad"]) * G["semi"] * eta + G["x_rear_web"] * c; z = eta * G["semi"]
+    o = doc.addObject("Part::Feature", "hinge_pin_%d" % (i + 1)); o.Shape = Part.makeCylinder(0.003, 0.024, V(x, 0, z - 0.012), V(0, 0, 1))
+doc.recompute()

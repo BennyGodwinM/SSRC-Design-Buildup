@@ -1,0 +1,203 @@
+{
+ "id": "fuselage_structure",
+ "title": "Fuselage shell, frames, mounts and joints",
+ "owner": "Design fuselage shell structure with FEA",
+ "status": "draft",
+ "abstract": "Five-zone fuselage structure (3-ply 0.0165 in CFRP skins, ring frames, Ti engine mount rings, Inconel aft tube, 3 hatches, bolted joints), loads, buckling, engine-bay thermal and CalculiX shell FEA. Peak ultimate stress is below 3,118 psi; heat, buckling and load introduction drive the design. Base structure 3.09 kg; lean concept (sandwich skins, Ti foil shield, Ti aft tube) 2.20 kg against a 1.05 kg shell allocation.",
+ "results": [
+  {
+   "name": "Fuselage structure mass (lean2, recommended)",
+   "us": "4.85 lb",
+   "si": "2.20 kg",
+   "source": "fuselage/data/sizing_lean2.json"
+  },
+  {
+   "name": "Fuselage structure mass (base monocoque)",
+   "us": "6.81 lb",
+   "si": "3.09 kg",
+   "source": "fuselage/data/sizing.json"
+  },
+  {
+   "name": "Engine-bay skin buckling MS (analytic)",
+   "us": "0.46",
+   "si": "",
+   "source": "fus_size.cyl_checks"
+  },
+  {
+   "name": "CCX linear buckling factor (6 g limit)",
+   "us": "8.0",
+   "si": "",
+   "source": "fuselage/data/fea_results.json"
+  },
+  {
+   "name": "Engine-bay shell, ground soak peak (option E)",
+   "us": "317 F",
+   "si": "158 C",
+   "source": "fus_thermal"
+  },
+  {
+   "name": "First free-free bending frequency",
+   "us": "69 Hz",
+   "si": "",
+   "source": "fus_size.free_free"
+  },
+  {
+   "name": "Fin root moment (ult)",
+   "us": "6,286 lbf\u00b7in",
+   "si": "710 N\u00b7m",
+   "source": "fus_size.wing_fin_roots"
+  }
+ ],
+ "tables": [
+  {
+   "caption": "Zone sizing and margins",
+   "head": [
+    "Zone",
+    "x (ft)",
+    "skin",
+    "t (in)",
+    "MS strength",
+    "MS buckling"
+   ],
+   "rows": [
+    [
+     "Z1 nose + inlet lip",
+     "0.00-1.15",
+     "CFRP_QI",
+     "0.0165",
+     "21.8",
+     "25.34"
+    ],
+    [
+     "Z2 avionics + canard",
+     "1.15-3.28",
+     "CFRP_QI",
+     "0.0165",
+     "14.4",
+     "1.62"
+    ],
+    [
+     "Z3 fuel bay",
+     "3.28-5.74",
+     "CFRP_QI",
+     "0.0165",
+     "14.0",
+     "0.96"
+    ],
+    [
+     "Z4 engine bay",
+     "5.74-8.37",
+     "CFRP_QI",
+     "0.0165",
+     "20.9",
+     "0.46"
+    ],
+    [
+     "Z5 aft structural tube",
+     "8.37-9.19",
+     "IN625",
+     "0.0157",
+     "134.2",
+     "100.20"
+    ]
+   ]
+  },
+  {
+   "caption": "Engine-bay thermal options",
+   "head": [
+    "Option",
+    "flight max (F)",
+    "soak peak (F)",
+    "limit (F)"
+   ],
+   "rows": [
+    [
+     "A bare CFRP 0.5 mm, 4 mm gap",
+     "237",
+     "594",
+     "259"
+    ],
+    [
+     "B 3 mm aerogel on casing + foil",
+     "146",
+     "317",
+     "259"
+    ],
+    [
+     "C 3 mm aerogel + Ti radiation shield + vented gap",
+     "151",
+     "297",
+     "259"
+    ],
+    [
+     "D 5 mm aerogel + 1 mm gap, foil",
+     "149",
+     "311",
+     "259"
+    ],
+    [
+     "E option B with BMI (high-Tg) skin in engine bay",
+     "146",
+     "317",
+     "450"
+    ],
+    [
+     "F option B with 0.4 mm Ti skin in engine bay",
+     "146",
+     "301",
+     "599"
+    ]
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "path": "figures/layout_loads.png",
+   "caption": "FIG 1.1 Zones, frames, mounts and bending moment",
+   "source": "fus_report.py"
+  },
+  {
+   "path": "figures/thermal.png",
+   "caption": "FIG 4.1 Engine-bay shell temperature options",
+   "source": "fus_thermal.py"
+  },
+  {
+   "path": "figures/margins.png",
+   "caption": "FIG 2.1 Lowest margins of safety",
+   "source": "fus_report.py"
+  },
+  {
+   "path": "figures/fea_zones.png",
+   "caption": "FIG 3.1 CalculiX peak von Mises by zone",
+   "source": "fus_fea.py"
+  }
+ ],
+ "animations": [],
+ "body_md": "See fuselage/SSRC1_Fuselage_Structure_Report.html for the full report (Sec. 1 to 9).",
+ "sources": [
+  {
+   "key": "HexPly8552",
+   "cite": "Hexcel HexPly 8552 datasheet",
+   "url": "https://hexcel.com/wp-content/uploads/2026/01/HexPly_8552_us_DataSheet.pdf"
+  },
+  {
+   "key": "P1000",
+   "cite": "JetCat P1000-PRO data sheet V1.2",
+   "url": "https://hepf.com/mediafiles/downloads/JetCat/DataSheet-P1000-PRO-Versions_V1.2.pdf"
+  },
+  {
+   "key": "SP8007",
+   "cite": "NASA SP-8007 Buckling of thin-walled circular cylinders",
+   "url": "https://ntrs.nasa.gov/citations/20240000391"
+  }
+ ],
+ "open_items": [
+  "Vendor casing drawing and temperatures",
+  "Local FEA: hatches, root frames, slip joint",
+  "Mass decision: structure exceeds shell allocation",
+  "Skin knock-down pseudo-test",
+  "FreeCAD import unverified",
+  "Geometry conflict (inlet PR #27): Rev E OML radius is below the 4.61 in casing from x=7.0 ft (30 mm interference at the engine exit x=8.2 ft); needs vendor casing/tail-cone outline or +38 mm local OML growth (+0.04 kg skin, drag to Rev E thread)",
+  "If ground-run aft skin reaches 620 F, Ti forward tube (limit 600 F) becomes Inconel: +0.12 kg"
+ ]
+}

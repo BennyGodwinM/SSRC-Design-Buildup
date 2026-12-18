@@ -1,0 +1,27 @@
+{
+ "abstract": "Pitch SAS bandwidth is servo-limited: supersonic short period near 50 rad/s needs servos of at least 100 to 150 rad/s.",
+ "results": [],
+ "open_items": [
+  "6-DOF SAS with servo model; failure cases."
+ ],
+ "id": "sas",
+ "owner": "integration seed",
+ "status": "draft",
+ "figures": [
+  {
+   "path": "fig_E5_sas.png",
+   "caption": "SAS root locus / margins.",
+   "source": "figures/revE"
+  },
+  {
+   "path": "fig_E6_servo.png",
+   "caption": "Servo bandwidth vs damping.",
+   "source": "figures/revE"
+  },
+  {
+   "path": "fig_E7_gust.png",
+   "caption": "Gust response.",
+   "source": "figures/revE"
+  }
+ ]
+}

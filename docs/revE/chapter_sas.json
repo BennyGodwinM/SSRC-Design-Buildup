@@ -3,11 +3,11 @@
  "title": "Flight control, SAS and servos",
  "owner": "Rev E integration thread",
  "status": "draft",
- "abstract": "A rate-and-alpha pitch SAS with a second-order servo and 15 ms latency stabilises every Rev E flight point; peak sensitivity is 1.9 or lower and the stable gain window is at least 1.5x at the transonic and dash points. A yaw damper is recommended because open-loop Dutch-roll damping is about zero at low speed after the engine moved forward. The dynamic Monte-Carlo (40 runs per altitude, SAS-style autopilot) passes the Boom run (Mach above 1.02 for 5 s, altitude held) 75 / 90 / 92 % at 3 / 4 / 5 km.",
+ "abstract": "A rate-and-alpha pitch SAS with a second-order servo and 15 ms latency stabilises every Rev E flight point; peak sensitivity is 2.6 or lower and the stable gain window is at least 1.5x at the transonic and dash points. A yaw damper is recommended because open-loop Dutch-roll damping is about zero at low speed after the engine moved forward. The dynamic Monte-Carlo (40 runs per altitude, SAS-style autopilot) passes the Boom run (Mach above 1.02 for 5 s, altitude held) 75 / 90 / 92 % at 3 / 4 / 5 km.",
  "results": [
   {
    "name": "Peak sensitivity Ms (worst point)",
-   "us": "1.90",
+   "us": "2.58",
    "si": "",
    "source": "analysis/revE_results.json sas_long"
   },
@@ -61,56 +61,56 @@
     [
      "M0.8, 9,843 ft",
      "accel, fuel fwd",
-     "50 %",
-     "22.6",
+     "67 %",
+     "26.2",
      "0.35",
-     "1.37",
-     "0.043"
+     "1.53",
+     "0.053"
     ],
     [
      "M0.9, 9,843 ft",
      "fuel transfer aft",
-     "64 %",
-     "30.8",
+     "88 %",
+     "35.9",
      "0.35",
-     "1.71",
-     "0.047"
+     "2.20",
+     "0.058"
     ],
     [
      "M0.95, 9,843 ft",
      "transonic, fuel aft",
-     "67 %",
-     "34.3",
-     "0.36",
-     "1.90",
-     "0.054"
+     "91 %",
+     "39.8",
+     "0.35",
+     "2.58",
+     "0.065"
     ],
     [
      "M1.1, 9,843 ft",
      "dash 3 km, fuel aft",
-     "52 %",
-     "32.2",
+     "75 %",
+     "38.5",
      "0.35",
-     "1.51",
-     "0.059"
+     "1.92",
+     "0.078"
     ],
     [
      "M1.2, 9,843 ft",
      "dash 3 km, fuel aft",
-     "58 %",
-     "38.7",
+     "81 %",
+     "45.5",
      "0.35",
-     "1.75",
-     "0.061"
+     "2.49",
+     "0.078"
     ],
     [
      "M1.1, 16,404 ft",
      "dash 5 km, fuel aft",
-     "52 %",
-     "28.2",
+     "75 %",
+     "33.8",
      "0.35",
-     "1.45",
-     "0.073"
+     "1.76",
+     "0.094"
     ]
    ]
   },

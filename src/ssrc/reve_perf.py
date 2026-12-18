@@ -12,7 +12,8 @@ def cfd_delta():
     db = json.load(open(os.path.join(ROOT, "analysis", "cfd3d_runs.json"))); g = {r["name"]: r for r in db}
     if "revE_L3" in g and "revD_L3" in g:
         k = None
-        return dict(dN=float(g["revE_L3"]["total_N"]-g["revD_L3"]["total_N"]), src="revE_L3 - revD_L3", keys=list(g["revE_L3"].keys()))
+        tipN = float(load_E().get("tipfins", {}).get("drag", {}).get("extra_N_M1p1_3km", 0.0))   # outboard fin pairs vs centre fin (fin thread PR #40)
+        return dict(dN=float(g["revE_L3"]["total_N"]-g["revD_L3"]["total_N"])+tipN, tip_fin_drag_N=tipN, src="revE_L3 - revD_L3 + tip-fin pairs", keys=list(g["revE_L3"].keys()))
     return None
 
 def run(N=20000, seed=3):

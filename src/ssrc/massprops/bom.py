@@ -83,7 +83,7 @@ def build(P, fuel_kg=None, fuel_frac=1.0):
     WS = "wing structure thread PR #26 (wingstruct/out/wing_structure_results.json 'mass')"; xr = wg["x_le"]+0.45*wg["cr"]
     R(_row("S22", "Structure", "Wing panels: skins, spar caps, webs, ribs, foam, elevon (8-ply CFRP over Rohacell 71)", 0.41853, "CALC", WS, cx, 0.0, 0.0, "POLY_XY", (A, 0, 0), own=(0.41853*Iyy_, 0.41853*Ixx_)))
     R(_row("S23", "Structure", "Wing root bolts", 0.072, "CALC", WS, xr, 0.0, 0.0, "BOX", (0.30, 0.10, 0.02)))
-    R(_row("S24", "Structure", "Wing root doublers", 0.1674, "CALC", WS, xr, 0.0, 0.0, "BOX", (0.35, 0.20, 0.02)))
+    R(_row("S24", "Structure", "Wing root doublers (+0.035 kg: root patch 6 to 8 extra 0-deg plies for variant-b fins, PR #43)", 0.2024, "CALC", WS, xr, 0.0, 0.0, "BOX", (0.35, 0.20, 0.02)))
     R(_row("S33", "Structure", "Wing root frames (in fuselage)", 0.22, "CALC", WS+"; fuselage thread to confirm no overlap with T07", xr, 0.0, 0.0, "CYL", (0.35, 0.115, 0)))
     R(_row("S30", "Structure", "Elevon hinges, hinge pins, horn linkage", 0.124, "CALC", WS+" (replaces the 0.15 kg elevon hardware row)", wg["x_le"]+0.9*wg["cr"], 0, 0, "BOX", (0.05, 0.40, 0.02)))
     # canard
@@ -95,7 +95,11 @@ def build(P, fuel_kg=None, fuel_frac=1.0):
     fm = fin_mass(P); v = d.vtail
     fpoly = [(v["x_le"], 0), (v["x_le"]+np.tan(v["sweep_le"])*v["semi"], v["semi"]), (v["x_le"]+np.tan(v["sweep_le"])*v["semi"]+v["ct"], v["semi"]), (v["x_le"]+v["cr"], 0)]
     cxf, czf, Af, Iyf, Izf = _poly_own(fpoly, 1.0, "xz")
-    for i, n, k, st in (("S26", "Fin skins (CFRP)", fm["skin"], "CALC"), ("S27", "Fin core (foam)", fm["core"], "CALC"), ("S28", "Fin spar cap strips", fm["spar"], "CALC"), ("S29", "Fin root fitting, hinge, ribs, rudder allowance", fm["allowance"], "ASSUMED")):
+    tf = P.get("tipfins")
+    if tf:   # outboard fin pairs (fin thread PR #40) replace the centre fin structure rows S26-S29
+        for j, f in enumerate(tf["fins"]):
+            R(_row("S3%d" % (5+j), "Structure", "Tip fin %s %s (CFRP shell, caps, webs, rudder on up fins)" % (f["role"], "L" if f["side"] < 0 else "R"), f["mass_kg"], "CALC", "fin thread PR #40 params/tipfins.json", f["x_le_root_m"]+0.45*f["root_chord_m"], f["y_station_m"], f["vertical_sign"]*0.4*f["height_m"], "BOX", (f["root_chord_m"], 0.01, f["height_m"])))
+    for i, n, k, st in (() if tf else (("S26", "Fin skins (CFRP)", fm["skin"], "CALC"), ("S27", "Fin core (foam)", fm["core"], "CALC"), ("S28", "Fin spar cap strips", fm["spar"], "CALC"), ("S29", "Fin root fitting, hinge, ribs, rudder allowance", fm["allowance"], "ASSUMED"))):
         R(_row(i, "Structure", n, k, st, "flutter.fin_mass layup (params fin_structure)", cxf, 0.0, czf, "POLY_XZ", (Af, 0, 0), own=(k*Iyf, k*Izf)))   # own = (m<x2>, m<z2>)
     # Landing gear: retractable tricycle in 3 external bays, bottom-up build-up from the gear thread (PR #22, gear/chapter.json; range 1.12-2.51 kg). Replaces the 0.35 kg belly skid.
     LB_ = 0.45359237; xm, xn, ym = 2.12, 0.80, 0.24
@@ -121,12 +125,15 @@ def build(P, fuel_kg=None, fuel_frac=1.0):
          ("Y16", "Antennas x3", 0.024, "ASSUMED", "avionics PR #21", 2.55, 0.0, 0.05, (0.05, 0.05, 0.02)), ("Y17", "Flight-termination board", 0.025, "ASSUMED", "avionics PR #21", 0.60, 0.0, 0.0, (0.05, 0.04, 0.02)),
          ("Y18", "DC-DC converters x2 (28 V to 5.3 V)", 0.040, "ASSUMED", "avionics PR #21", 0.45, 0.0, 0.0, (0.05, 0.04, 0.02)), ("Y19", "Power distribution board", 0.035, "ASSUMED", "avionics PR #21", 0.45, 0.0, 0.0, (0.06, 0.05, 0.02)),
          ("Y06", "Avionics packs x2, 7S1P Molicel P28A (0.351 kg each)", 0.702, "EST", "Molicel P28A datasheet via avionics PR #21", 0.45, 0.0, -0.03, (0.18, 0.08, 0.05))]
+    NORUD = bool(P.get("layout", {}).get("no_rudder", False))   # SAS thread PR #38: yaw by differential elevon, rudder servos/DC-DC removed
     for i, n, k, st, sr, xx, yy, zz, dm in A:
+        if NORUD and i == "Y03": continue
         R(_row(i, "Systems", n, k, st, sr, xx, yy, zz, "BOX", dm))
+    R(_row("Y92", "Systems", "Balanced pivoting elevons: DA 26 x2 and aero-balance hinge (vs ServoMax20HD baseline)", 0.228, "EST", "avionics thread PR #39 (+0.228 kg for the pair; holds +-5 deg to 74 kPa, +-4.3 deg at 85.8 kPa)", 0.82*L, shape="BOX", dims=(0.1, 0.5, 0.02)))
     R(_row("Y91", "Systems", "Blow-in doors x4 (inlet, spring flaps, 2.2 in2 total)", 0.040, "EST", "inlet/nozzle thread PR #27 inlet_nozzle/params_doors.json", 0.086, shape="CYL", dims=(0.02, 0.052, 0)))
     R(_row("T91", "Structure", "Tailpipe sleeve (10 mm blanket sleeve, option A) for 0.5 m tailpipe", 0.12, "EST", "fuel/thermal thread PR #25 (aft shell option A +0.12 kg)", L-0.25, shape="CYL", dims=(0.5, 0.08, 0)))
     R(_row("Y23", "Systems", "Canard shaft angle sensor", 0.005, "ASSUMED", "avionics PR #21 update (anti-backlash spring dropped)", cs["x_le"]+0.15, 0.0, 0.0, "BOX", (0.02, 0.02, 0.02)))
-    R(_row("Y22", "Systems", "12 V DC-DC for rudder servos", 0.020, "ASSUMED", "avionics PR #21 update", v["x_le"]+0.3*v["cr"], 0.0, 0.0, "BOX", (0.04, 0.03, 0.02)))
+    if not NORUD: R(_row("Y22", "Systems", "12 V DC-DC for rudder servos", 0.020, "ASSUMED", "avionics PR #21 update", v["x_le"]+0.3*v["cr"], 0.0, 0.0, "BOX", (0.04, 0.03, 0.02)))
     for sgn, sd in ((-1, "L"), (1, "R")):
         R(_row("Y07"+sd, "Systems", "Elevon lead mass balance "+sd+" (balanced-elevon option)", 0.044, "EST", "avionics thread note (PR #21, balanced-elevon option): 2 x 0.044 kg", wg["x_le"]+0.9*wg["cr"]-0.02, sgn*0.25, 0.0, "PT", (0, 0, 0)))
     R(_row("Y20", "Systems", "Recovery parachute (brake/recovery) pack", 0.25, "EST", SRC["legacy"]+" (parachute 0.4 kg)", 0.94*L, 0, 0.1, "BOX", (0.15, 0.10, 0.10)))

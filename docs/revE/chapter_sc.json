@@ -3,23 +3,23 @@
  "title": "Stability and control",
  "owner": "Rev E integration thread",
  "status": "draft",
- "abstract": "Rev E (canard-delta) static margin is 15 % at Mach 0.3 and 10 % at Mach 1.1 with 60 % fuel; at 15 % fuel it is 3 % subsonic and -1 % at Mach 1.1, so the transonic crossing (Mach 1.05) needs about 60 % fuel or more and the Mach 1.1 dash more than about 25 %. The supersonic neutral point is calibrated to 3-D Euler CFD, which is unconverged (20 ms) and disagrees with the 3-D CFD thread sweep (+36 %), so the margin is a bounded estimate. Landing trims to CLmax 0.92 (approach 103 kt, 53 m/s).",
+ "abstract": "Rev E (canard-delta) static margin is 17 % at Mach 0.3 and 61 % at Mach 1.1 with 60 % fuel; at 15 % fuel it is 3 % subsonic and 48 % at Mach 1.1, so the transonic crossing (Mach 1.05) needs about 60 % fuel or more and the Mach 1.1 dash more than about 25 %. The supersonic neutral point is calibrated to 3-D Euler CFD, which is unconverged (20 ms) and disagrees with the 3-D CFD thread sweep (+36 %), so the margin is a bounded estimate. Landing trims to CLmax 0.92 (approach 104 kt, 53 m/s).",
  "results": [
   {
    "name": "Static margin M0.3, 60 % fuel",
-   "us": "15 %",
+   "us": "17 %",
    "si": "",
    "source": "analysis/revE_results.json sm_table"
   },
   {
    "name": "Static margin M1.1, 60 % fuel",
-   "us": "10 %",
+   "us": "61 %",
    "si": "",
    "source": "analysis/revE_results.json sm_table (CFD-calibrated)"
   },
   {
    "name": "Static margin M1.05 (transonic dip), 60 % fuel",
-   "us": "1 %",
+   "us": "52 %",
    "si": "",
    "source": "analysis/revE_results.json"
   },
@@ -31,14 +31,14 @@
   },
   {
    "name": "Wing root LE",
-   "us": "6.37 ft",
-   "si": "1.940 m",
+   "us": "6.36 ft",
+   "si": "1.937 m",
    "source": "params/ssrc1_revE.json"
   },
   {
    "name": "Neutral point shift from CFD at M1.1",
-   "us": "-0.99 ft",
-   "si": "-0.301 m",
+   "us": "-0.22 ft",
+   "si": "-0.068 m",
    "source": "params cfd_pitch_cal (alpha=3 single-point, 20 ms; alpha0-corrected shift is about +0.10 m smaller)"
   }
  ],
@@ -58,33 +58,33 @@
    "rows": [
     [
      "Full fuel",
-     "59.3 lb (26.88 kg)",
-     "5.72 ft (1.743 m)",
-     "24 %",
-     "30 %",
-     "10 %",
-     "19 %",
-     "25 %"
+     "61.4 lb (27.86 kg)",
+     "5.65 ft (1.721 m)",
+     "27 %",
+     "46 %",
+     "62 %",
+     "71 %",
+     "77 %"
     ],
     [
      "60 % fuel (dash)",
-     "56.0 lb (25.40 kg)",
-     "5.86 ft (1.785 m)",
-     "15 %",
-     "21 %",
-     "1 %",
-     "10 %",
-     "16 %"
+     "57.5 lb (26.06 kg)",
+     "5.81 ft (1.769 m)",
+     "17 %",
+     "36 %",
+     "52 %",
+     "61 %",
+     "67 %"
     ],
     [
      "15 % fuel (landing)",
-     "52.3 lb (23.73 kg)",
-     "6.03 ft (1.839 m)",
+     "53.0 lb (24.04 kg)",
+     "6.01 ft (1.833 m)",
      "3 %",
-     "10 %",
-     "-10 %",
-     "-1 %",
-     "5 %"
+     "22 %",
+     "39 %",
+     "48 %",
+     "54 %"
     ]
    ]
   }
@@ -106,7 +106,7 @@
    "source": "src/ssrc/reve_analysis.py trim_table"
   }
  ],
- "body_md": "**Model.** Planar vortex-lattice (validated within 2 % of Helmbold) gives the canard wake (wing lift 0.80x at low speed); the fuselage uses the Munk term. The supersonic neutral point and lift slope are calibrated to 3-D Euler CFD at Mach 1.1 (canard on and off, linear in canard area), faded in between Mach 0.9 and 1.05 and held above 1.1 (assumed). The bottom-up mass model (mass chapter) supplies CG and inertia.\n\n**CFD calibration status.** The alpha=3 deg runs are 20 ms long and the single-point estimate counted the alpha=0 offset as alpha-dependent. Subtracting the alpha=0 run puts the neutral point at 2.020 m (SM +2.9 % at 2.0066 m) rather than 1.923 m; the 3-D CFD thread sweep gives about +36 %. The design is verified with the pessimistic calibration, so it is safe if the true neutral point is further aft.\n\n**Design response.** The wing is placed for +3 % landing margin at 15 % fuel; the fuel tank centroid sits at 1.02 m (0.364 L); a single tank, no transfer pump; engine 0.2 m forward of Rev D. Margin at Mach 1.05 is about 0 % at 60 % fuel, so the transonic crossing must start with at least 60 % fuel; Mach 1.1 stays positive down to about 25 % fuel.\n\n**Control power.** Roll from elevons: 0.45 deg for 180 deg/s at Mach 1.1.",
+ "body_md": "**Model.** Planar vortex-lattice (validated within 2 % of Helmbold) gives the canard wake (wing lift 0.80x at low speed); the fuselage uses the Munk term. The supersonic neutral point and lift slope are calibrated to 3-D Euler CFD at Mach 1.1 (canard on and off, linear in canard area), faded in between Mach 0.9 and 1.05 and held above 1.1 (assumed). The bottom-up mass model (mass chapter) supplies CG and inertia.\n\n**CFD calibration status.** The alpha=3 deg runs are 20 ms long and the single-point estimate counted the alpha=0 offset as alpha-dependent. Subtracting the alpha=0 run puts the neutral point at 2.020 m (SM +2.9 % at 2.0066 m) rather than 1.923 m; the 3-D CFD thread sweep gives about +36 %. The design is verified with the pessimistic calibration, so it is safe if the true neutral point is further aft.\n\n**Design response.** The wing is placed for +3 % landing margin at 15 % fuel; the fuel tank centroid sits at 1.02 m (0.364 L); a single tank, no transfer pump; engine 0.2 m forward of Rev D. Margin at Mach 1.05 is about 0 % at 60 % fuel, so the transonic crossing must start with at least 60 % fuel; Mach 1.1 stays positive down to about 25 % fuel.\n\n**Control power.** Roll from elevons: 0.24 deg for 180 deg/s at Mach 1.1.",
  "sources": [
   {
    "key": "Katz",

@@ -1,0 +1,122 @@
+{
+ "fuel_kg": 4.5,
+ "cap_kg": 24.9,
+ "results": [
+  {
+   "label": "Baseline (PR #17 bill of mass, Rev E.1 geometry)",
+   "kind": "-",
+   "mass_kg": 27.773806630462555,
+   "mass_lb": 61.23068957365035,
+   "margin_kg": -2.873806630462557,
+   "margin_after_growth_kg": -3.6340141988373844,
+   "x_cg_full": 1.7194217818041777,
+   "x_cg_dash": 1.7679475610701747,
+   "SM_M11_dash_pct": 64.60709058621069,
+   "SM_M105_dash_pct": 55.57740752748184
+  },
+  {
+   "label": "L1: Jettisonable launch dolly + belly skid instead of retractable tricycle gear",
+   "kind": "REQ (launch method)",
+   "mass_kg": 26.431907090362554,
+   "mass_lb": 58.27231100955509,
+   "margin_kg": -1.5319070903625551,
+   "margin_after_growth_kg": -2.073329727722381,
+   "x_cg_full": 1.7156075128306076,
+   "x_cg_dash": 1.7664981531085404,
+   "SM_M11_dash_pct": 64.90687171081777,
+   "SM_M105_dash_pct": 55.87718865208892
+  },
+  {
+   "label": "L2: Rail or catapult launch, no gear (launch lug 0.15 kg)",
+   "kind": "REQ (launch method; Benny decided not to query Boom on rail launch)",
+   "mass_kg": 26.231907090362554,
+   "mass_lb": 57.83138700955509,
+   "margin_kg": -1.3319070903625558,
+   "margin_after_growth_kg": -1.8533297277223824,
+   "x_cg_full": 1.7189668378793954,
+   "x_cg_dash": 1.7705215652088786,
+   "SM_M11_dash_pct": 64.07470917540762,
+   "SM_M105_dash_pct": 55.045026116678855
+  },
+  {
+   "label": "L3: Lean operations: 4.5 kg load cut by 0.25 kg (45 s ground idle, engine-off descent, 60 deg climb cap; mission PR #37 ladder 3.9 to 3.75 kg burn)",
+   "kind": "operations (reduces test flexibility)",
+   "mass_kg": 27.523806630462555,
+   "mass_lb": 60.67953457365035,
+   "margin_kg": -2.623806630462557,
+   "margin_after_growth_kg": -3.3715141988373816,
+   "x_cg_full": 1.7257819284147593,
+   "x_cg_dash": 1.7722967314216924,
+   "SM_M11_dash_pct": 63.70755145464992,
+   "SM_M105_dash_pct": 54.67786839592107
+  },
+  {
+   "label": "L4: Share the engine battery with avionics (delete P02, +0.2 kg on the avionics pack)",
+   "kind": "design",
+   "mass_kg": 27.523806630462555,
+   "mass_lb": 60.67953457365035,
+   "margin_kg": -2.623806630462557,
+   "margin_after_growth_kg": -3.3590141988373823,
+   "x_cg_full": 1.7092889336014045,
+   "x_cg_dash": 1.7575772798141902,
+   "SM_M11_dash_pct": 66.75197640145446,
+   "SM_M105_dash_pct": 57.72229334272561
+  },
+  {
+   "label": "L5: Replace flat 3 % contingency by status-weighted growth only (already counted in the margin check)",
+   "kind": "accounting, no hardware",
+   "mass_kg": 27.098712288824835,
+   "mass_lb": 59.742363086189,
+   "margin_kg": -2.1987122888248365,
+   "margin_after_growth_kg": -3.6340141988373773,
+   "x_cg_full": 1.7193615503281159,
+   "x_cg_dash": 1.7691779511078232,
+   "SM_M11_dash_pct": 64.35260895029108,
+   "SM_M105_dash_pct": 55.322925891562214
+  },
+  {
+   "label": "L1+L3+L4+L5",
+   "kind": "REQ",
+   "mass_kg": 25.256812748724837,
+   "mass_lb": 55.68167452209374,
+   "margin_kg": -0.35681274872483826,
+   "margin_after_growth_kg": -1.5358297277223798,
+   "x_cg_full": 1.711254096129907,
+   "x_cg_dash": 1.7611968441565697,
+   "SM_M11_dash_pct": 66.00334171897158,
+   "SM_M105_dash_pct": 56.973658660242734
+  },
+  {
+   "label": "L2+L3+L4+L5",
+   "kind": "REQ",
+   "mass_kg": 25.056812748724838,
+   "mass_lb": 55.24075052209375,
+   "margin_kg": -0.15681274872483897,
+   "margin_after_growth_kg": -1.315829727722381,
+   "x_cg_full": 1.7147362157474717,
+   "x_cg_dash": 1.7653600564012124,
+   "SM_M11_dash_pct": 65.142264312394,
+   "SM_M105_dash_pct": 56.11258125366515
+  },
+  {
+   "label": "L3+L4+L5 (no requirement change)",
+   "kind": "design",
+   "mass_kg": 26.598712288824835,
+   "mass_lb": 58.640053086189006,
+   "margin_kg": -1.6987122888248365,
+   "margin_after_growth_kg": -3.0965141988373794,
+   "x_cg_full": 1.7154565032074858,
+   "x_cg_dash": 1.762994546208367,
+   "SM_M11_dash_pct": 65.63152290945673,
+   "SM_M105_dash_pct": 56.60183985072788
+  }
+ ],
+ "volume": {
+  "annulus_L_wall_0mm": 10.722031448176205,
+  "annulus_L_wall_3mm": 5.766371891051957,
+  "annulus_L_wall_6mm": 1.9450492916954636,
+  "required_L": 5.625,
+  "required_L_with_3pct_ullage": 5.79375
+ },
+ "note": "Levers L1/L2 need a launch-method decision. Fuel need (L3) is not yet verified against a mission fuel calculation. Thermal/structure savings from the fuselage, wing and fin threads are not included until their PRs land."
+}

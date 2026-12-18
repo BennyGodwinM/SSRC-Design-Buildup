@@ -9,7 +9,7 @@ from . import vlm
 
 PARAMS_E = os.path.join(ROOT, "params", "ssrc1_revE.json")
 # --- Rev E design choices (see docs/revE/REVE.md). Fuel tanks: forward (x_fwd) and aft (x_aft) with transfer pump.
-REVE = dict(fuel_bulge_m=0.0025, inlet_throat_len_m=0.05, engine_tail_gap_m=0.5, aft_taper_frac=0.45, canard=dict(area=0.035, ar=1.8, taper=0.4, x_le=0.62, tc=0.04), wing=dict(area=0.25, aspect_ratio=1.6, taper=0.10),
+REVE = dict(elevon=dict(chord_frac=0.38, span_frac=0.80, de_max_deg=5.0, balance_arm=0.10), fuel_kg=4.5, fuel_bulge_m=0.0040, inlet_throat_len_m=0.05, engine_tail_gap_m=0.5, aft_taper_frac=0.45, canard=dict(area=0.035, ar=1.8, taper=0.4, x_le=0.62, tc=0.04), wing=dict(area=0.25, aspect_ratio=1.6, taper=0.10),
             sm_target_low=0.03, fuel_policy="forward", sm_target_landing=0.03, wing_te_clear_m=0.04, fin_area=0.11, fuel_x_fwd_frac=0.364, fuel_x_aft_frac=0.62, interference_k=1.0)
 
 def spec_C():
@@ -21,9 +21,13 @@ def build(base=None, write=True):
     P["engine"]["tail_gap"] = REVE["engine_tail_gap_m"]; P["engine"]["aft_taper_frac"] = REVE["aft_taper_frac"]   # Rev E.3: engine 0.2 m further forward, taper starts 45 % along the engine (casing clash; axisymmetric CFD analysis/aft_study.json w4_tg50_fr45: 248 N vs 259 N for tg 0.3 / 20 %, 544 N for a cylindrical casing at tg 0.3)
     fb = REVE["fuel_bulge_m"]   # shell radius growth (fuselage.shell_bump_dr_m, applied in design.py after the duct max) over x 0.3 m to the 0.15 m stop for fuel volume (fuel thread PR #25: +2.25 mm gives 5.13 L net, +6 N drag)
     P["fuselage"]["shell_bump_dr_m"] = fb
+    P["mass_kg"]["fuel"] = REVE["fuel_kg"]   # mission analysis (PR #37): 4.5 kg load at 5 km (4.9 kg at 4 km), 5.0 kg tank
+    if REVE.get("tipfins", True): P["tipfins"] = json.load(open(os.path.join(ROOT, "params", "tipfins.json")))   # Rev E.4: outboard up/down fin pairs replace the centre fin (fin thread PR #40); vtail block kept for the drag table and CAD stub
+    P["elevon"] = dict(REVE["elevon"])   # roll-control baseline (Rev E.3): balanced pivoting elevons, larger chord and span; avionics PR #39 DA 26 per elevon
     P["inlet"]["throat_len_m"] = REVE["inlet_throat_len_m"]   # PR #27: 0.05 m throat, ~2.4 deg diffuser; blow-in doors ~2 in2 aft of the lip needed (not modelled)
     P["name"] = "SSRC-1 Rev E (canard-delta)"; P["layout"] = dict(kind="canard", canard=s["canard"], fuel_x_fwd_frac=REVE["fuel_x_fwd_frac"], fuel_x_aft_frac=(REVE["fuel_x_aft_frac"] if REVE["fuel_policy"] == "transfer" else REVE["fuel_x_fwd_frac"]), fuel_policy=REVE["fuel_policy"], interference_k=REVE["interference_k"],
                                                               _doc="Rev E: canard-delta, chosen by the layout trade (trade/ + analysis/trade_score.json). htail block is a 0.004 m2 placeholder (no tail).")
+    P["layout"]["no_rudder"] = True   # SAS thread PR #38: no rudder, yaw by differential elevon (rudder servos and 12 V DC-DC dropped from the bill of mass)
     # fin: 0.09 -> 0.11 m2 (landing Dutch roll: Cn_beta 0.09 at 15 % fuel is unstable, 0.33 is not); fin CFD table scales with area (drag ~ area x (t/c)^2)
     k = REVE["fin_area"]/P["vtail"]["area"]; P["vtail"]["area"] = REVE["fin_area"]
     P["cfd_wing_tail"]["fin_table"] = {m: v*k for m, v in P["cfd_wing_tail"]["fin_table"].items()}
@@ -104,17 +108,20 @@ class RevE(Layout):
             else: dxn, csc = cal["dx_np_m"], cal["CLa_scale"]
             np_n = np_m+g*dxn; cla_n = D["CLa"]*(1+g*(csc-1))
             D.update(CLa=cla_n, SM=(np_n-xcg)/c, Cm_a=-((np_n-xcg)/c)*cla_n, cal_g=g)
+            k_c = 1+g*(cal.get("canard_auth_scale", 1.0)-1)   # CFD control run (variant b, M1.1): canard +10 deg gives dCL 0.015 vs model 0.059
+            D.update(Cm_d=D["Cm_d"]*k_c, CLd=D["CLd"]*k_c, CLa_c=D["CLa_c"]*k_c)
         D["Cm_q"] = -2*cla_c*arm**2-0.6*(st.VB/(S*c))*0.5-1.0*CLa_wb*(((xcg-x_ac)/c)**2+1/12.0)
         return D
 
-def calibrate(tag="revE_a3", tag_nc="revE_nocanard_a3"):
+def calibrate(tag="revE_sweep_converged", tag_nc="revE_sweep_nocanard_derived"):
     """Store the M1.1 CFD pitch calibration in the parameter file: neutral-point shift and CLa scale vs the uncalibrated model, at the reference canard (CFD tag) and with the canard removed (CFD tag_nc); interpolated linearly in canard area."""
     import copy
     P = load_E(); P.pop("cfd_pitch_cal", None); rows = {x["tag"]: x for x in json.load(open(os.path.join(ROOT, "analysis", "revE_cfd_alpha.json")))}
     def model(ac):
         Q = copy.deepcopy(Pref); Q["layout"]["canard"]["area"] = ac; R = RevE(Q, 1.0); R.set_fuel(1.0, 0.6); D = R.pitch(1.1, 3000.0); return R.ms["x_cg"]+D["SM"]*R.d.wing["mac"], D["CLa"]
-    S0 = 0.035; Pref = copy.deepcopy(P); Pref["wing"]["x_le_root_frac"] = 0.7290359040073267; npm, cm = model(S0); npn, cn = model(0.0005); r, rn = rows[tag], rows[tag_nc]
-    P["cfd_pitch_cal"] = dict(enabled=True, M_on=[0.9, 1.05], canard_ref_m2=S0, dx_np_m=float(r["x_np"]-npm), CLa_scale=float(r["CLa"]/cm), dx_np_nc_m=float(rn["x_np"]-npn), CLa_scale_nc=float(rn["CLa"]/cn),
+    S0 = 0.035; Pref = copy.deepcopy(P); Pref["wing"]["x_le_root_frac"] = 0.7290359040073267; Pref["engine"]["tail_gap"] = 0.3; Pref["engine"]["aft_taper_frac"] = 0.2; Pref["inlet"]["throat_len_m"] = 0.20; Pref["fuselage"].pop("shell_bump_dr_m", None); Pref.pop("tipfins", None); Pref["vtail"] = dict(P["vtail"]);    # CFD reference geometry (Rev E.1)
+    npm, cm = model(S0); npn, cn = model(0.0005); r, rn = rows[tag], rows[tag_nc]
+    P["cfd_pitch_cal"] = dict(canard_auth_scale=0.255, enabled=True, M_on=[0.9, 1.05], canard_ref_m2=S0, dx_np_m=float(r["x_np"]-npm), CLa_scale=float(r["CLa"]/cm), dx_np_nc_m=float(rn["x_np"]-npn), CLa_scale_nc=float(rn["CLa"]/cn),
                               np_model_m=float(npm), np_cfd_m=float(r["x_np"]), np_model_nc_m=float(npn), np_cfd_nc_m=float(rn["x_np"]), CLa_model=float(cm), CLa_cfd=float(r["CLa"]),
                               source=f"analysis/revE_cfd_alpha.json:{tag},{tag_nc} (3-D Euler, M1.1, 3 km, alpha 3 deg); applied at M>=0.9 with smoothstep, held constant above M1.1 (ASSUMED); canard-area dependence linear between the two CFD points (ASSUMED)")
     json.dump(P, open(PARAMS_E, "w"), indent=1); return P["cfd_pitch_cal"]

@@ -5,10 +5,10 @@
   "servo_wa": 60.0,
   "peak_defl_deg": 0.0,
   "peak_rate_dps": 0.0,
-  "peak_alpha_total_deg": 1.9983149037249925,
-  "final_alpha_total_deg": -0.04020109308333053,
-  "settled": false,
-  "peak_overshoot_deg": -0.0016850962750074583
+  "peak_alpha_total_deg": 1.998499723005696,
+  "final_alpha_total_deg": -0.2502511955171802,
+  "settled": true,
+  "peak_overshoot_deg": -0.001500276994303995
  },
  {
   "case": "M0.3 landing",
@@ -16,53 +16,53 @@
   "servo_wa": 60.0,
   "peak_defl_deg": 0.0,
   "peak_rate_dps": 0.0,
-  "peak_alpha_total_deg": 1.9983149037249925,
-  "final_alpha_total_deg": -0.04020109308333053,
-  "settled": false,
-  "peak_overshoot_deg": -0.0016850962750074583
+  "peak_alpha_total_deg": 1.998499723005696,
+  "final_alpha_total_deg": -0.2502511955171802,
+  "settled": true,
+  "peak_overshoot_deg": -0.001500276994303995
  },
  {
   "case": "M0.95",
   "rate_limit_dps": 400.0,
   "servo_wa": 60.0,
-  "peak_defl_deg": 1.2258182256646637,
-  "peak_rate_dps": 24.430081973757623,
-  "peak_alpha_total_deg": 1.996004215394028,
-  "final_alpha_total_deg": 1.537860165479188e-05,
+  "peak_defl_deg": 0.8611174902562151,
+  "peak_rate_dps": 16.17512259670601,
+  "peak_alpha_total_deg": 1.9962916795360923,
+  "final_alpha_total_deg": 7.326315480948864e-07,
   "settled": true,
-  "peak_overshoot_deg": -0.0039957846059719415
+  "peak_overshoot_deg": -0.0037083204639076772
  },
  {
   "case": "M0.95",
   "rate_limit_dps": 150.0,
   "servo_wa": 60.0,
-  "peak_defl_deg": 1.2258182256646637,
-  "peak_rate_dps": 24.430081973757623,
-  "peak_alpha_total_deg": 1.996004215394028,
-  "final_alpha_total_deg": 1.537860165479188e-05,
+  "peak_defl_deg": 0.8611174902562151,
+  "peak_rate_dps": 16.17512259670601,
+  "peak_alpha_total_deg": 1.9962916795360923,
+  "final_alpha_total_deg": 7.326315480948864e-07,
   "settled": true,
-  "peak_overshoot_deg": -0.0039957846059719415
+  "peak_overshoot_deg": -0.0037083204639076772
  },
  {
   "case": "M1.1, 16,400 ft",
   "rate_limit_dps": 400.0,
-  "servo_wa": 150.0,
-  "peak_defl_deg": 0.1409089709273305,
-  "peak_rate_dps": 3.683849387016895,
-  "peak_alpha_total_deg": 1.9937322796438317,
-  "final_alpha_total_deg": 2.1399252837284166e-05,
+  "servo_wa": 60.0,
+  "peak_defl_deg": 0.3948865507112668,
+  "peak_rate_dps": 7.77932735181553,
+  "peak_alpha_total_deg": 1.9942555843489786,
+  "final_alpha_total_deg": 3.235358194686455e-07,
   "settled": true,
-  "peak_overshoot_deg": -0.006267720356168294
+  "peak_overshoot_deg": -0.005744415651021351
  },
  {
   "case": "M1.1, 16,400 ft",
   "rate_limit_dps": 150.0,
-  "servo_wa": 150.0,
-  "peak_defl_deg": 0.1409089709273305,
-  "peak_rate_dps": 3.683849387016895,
-  "peak_alpha_total_deg": 1.9937322796438317,
-  "final_alpha_total_deg": 2.1399252837284166e-05,
+  "servo_wa": 60.0,
+  "peak_defl_deg": 0.3948865507112668,
+  "peak_rate_dps": 7.77932735181553,
+  "peak_alpha_total_deg": 1.9942555843489786,
+  "final_alpha_total_deg": 3.235358194686455e-07,
   "settled": true,
-  "peak_overshoot_deg": -0.006267720356168294
+  "peak_overshoot_deg": -0.005744415651021351
  }
 ]

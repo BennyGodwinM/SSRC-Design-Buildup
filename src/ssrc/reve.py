@@ -9,8 +9,8 @@ from . import vlm
 
 PARAMS_E = os.path.join(ROOT, "params", "ssrc1_revE.json")
 # --- Rev E design choices (see docs/revE/REVE.md). Fuel tanks: forward (x_fwd) and aft (x_aft) with transfer pump.
-REVE = dict(canard=dict(area=0.028, ar=1.8, taper=0.4, x_le=0.62, tc=0.04), wing=dict(area=0.25, aspect_ratio=1.6, taper=0.10),
-            sm_target_low=0.03, fuel_policy="forward", sm_target_landing=None, wing_te_clear_m=0.04, fin_area=0.11, fuel_x_fwd_frac=0.16, fuel_x_aft_frac=0.62, interference_k=1.0)
+REVE = dict(canard=dict(area=0.035, ar=1.8, taper=0.4, x_le=0.62, tc=0.04), wing=dict(area=0.25, aspect_ratio=1.6, taper=0.10),
+            sm_target_low=0.03, fuel_policy="forward", sm_target_landing=None, wing_te_clear_m=0.04, fin_area=0.11, fuel_x_fwd_frac=0.275, fuel_x_aft_frac=0.62, interference_k=1.0)
 
 def spec_C():
     s = copy.deepcopy([x for x in SPEC if x["key"] == "C"][0]); s["wing"].update(REVE["wing"]); s["canard"] = dict(REVE["canard"]); s["sm"] = REVE["sm_target_low"]; s["elevon_kg"] = 0.15; s["fuel_transfer_kg"] = 0.25 if REVE["fuel_policy"] == "transfer" else 0.0
@@ -60,6 +60,10 @@ class RevE(Layout):
     def set_fuel(self, aft, frac=1.0):
         P = self.P; P["mass_kg"]["fuel"] = self.base["mass_kg"]["fuel"]*frac; lay = P["layout"]; x = (1-aft)*lay["fuel_x_fwd_frac"]+aft*lay["fuel_x_aft_frac"]; P["mass_model"]["fuel_x_frac"] = x
         self.d = Design(P); self.ms = roll(mass_rows(self.d, self.s), self.d)
+        if REVE.get("massprops", True):   # bottom-up mass/CG/inertia model (PR #17, ssrc.massprops) replaces the lumped Rev A-D mass roll
+            from .massprops import model as _mp
+            Pb = copy.deepcopy(self.base); Pb["layout"] = dict(self.base["layout"]); mp = _mp.get(Pb, fuel_frac=frac)
+            self.ms_lumped = dict(self.ms); self.ms = dict(self.ms); self.ms.update(mass=mp["mass"], x_cg=mp["x_cg"], Iyy=mp["Iyy"], Ixx=mp["Ixx"], Izz=mp["Izz"])
         from .stability import Stab
         self.st = Stab(self.d, mass_state=self.ms)
     def vlm_factors(self, M):

@@ -9,7 +9,21 @@ for line in open(sys.argv[1]):
     w=line.split()
     if not w or w[0].startswith('#'): continue
     try:
-        if w[0]=="tbase":
+        if w[0]=="wbase":
+            import geom
+            M=float(w[1]); tg=f"revE_win_M{int(round(M*100)):03d}"; nm=tg+"_a0_b0"
+            if done(nm): continue
+            stl=os.path.join(S.ROOT,"cad","revE","cfd_revE_win.stl")
+            if not os.path.exists(os.path.join(S.CASES,"revE_win_mesh","constant","polyMesh")):
+                geom.build(out=stl,tipfins=True,tipvar="b_aft60",tipfin_tc=0.030); S.make_mesh("revE_win_mesh",stl)
+            case,t=S.run_baseline(os.path.join(S.CASES,"revE_win_mesh"),tg+"_base",M)
+            S.set_ctl(case,0.056,0.004,start='latestTime',maxco=0.4); S.sh("sed -i 's/purgeWrite [0-9]*;/purgeWrite 3;/' system/controlDict",case); S.mpirun(case)
+            S.post(case,nm,M,0,0,wall_s=t,extra=dict(geometry="tipfins_winner"))
+        elif w[0]=="watt":
+            M,a,b=map(float,w[1:4]); tg=f"revE_win_M{int(round(M*100)):03d}"; nm=f"{tg}_a{a:g}_b{b:g}"
+            if done(nm): continue
+            case,t=S.run_restart(os.path.join(S.CASES,tg+"_base"),os.path.join(S.CASES,"revE_win_mesh"),nm,M,a,b); S.post(case,nm,M,a,b,wall_s=t,extra=dict(geometry="tipfins_winner")); S.shutil.rmtree(os.path.join(case,'VTK'),ignore_errors=True)
+        elif w[0]=="tbase":
             import geom
             M=float(w[1]); tg=f"revE_tip2_M{int(round(M*100)):03d}"; nm=tg+"_a0_b0"
             if done(nm): continue

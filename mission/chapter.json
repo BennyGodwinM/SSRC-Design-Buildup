@@ -1,0 +1,193 @@
+{
+ "id": "mission",
+ "title": "Mission fuel and performance",
+ "owner": "Compute mission fuel and performance",
+ "status": "draft",
+ "abstract": "Full mission (start, takeoff, climb, transonic acceleration, M1.1 dash, deceleration, idle descent, landing) with the P1000 deck, Rev E drag and bottom-up mass. Minimum fuel load is 9.97 lb (4.52 kg) at 16,400 ft and 10.73 lb (4.87 kg) at 13,100 ft (90 s ground idle, reserve of 0.10 kg plus 60 s idle); 3.3 kg is not feasible and 3.7 kg is not feasible even with every lean measure (3.75 kg needed). Thrust-drag margin, not fuel, is the dominant risk: 58 % of T/D Monte-Carlo samples reach M1.1 at 4 km and 71 % at 5 km.",
+ "results": [
+  {
+   "name": "Baseline mission burn, 13,100 ft",
+   "us": "8.70 lb",
+   "si": "3.94 kg",
+   "source": "mission/out/results.json"
+  },
+  {
+   "name": "Min fuel load, 16,400 ft, 90 s ground idle",
+   "us": "9.97 lb",
+   "si": "4.52 kg",
+   "source": "mission/study.py"
+  },
+  {
+   "name": "Min fuel load, 13,100 ft, 90 s ground idle",
+   "us": "10.73 lb",
+   "si": "4.87 kg",
+   "source": "mission/study.py"
+  },
+  {
+   "name": "Fuel at dash start, 13,100 ft",
+   "us": "4.52 lb",
+   "si": "2.05 kg",
+   "source": "mission/out/results.json"
+  },
+  {
+   "name": "Flight time",
+   "us": "313 s",
+   "si": "",
+   "source": "mission/out/results.json"
+  },
+  {
+   "name": "Accel-to-decel track",
+   "us": "7.5 mi",
+   "si": "12.1 km",
+   "source": "mission/out/results.json"
+  },
+  {
+   "name": "Dry mass allowed at 4.5 kg load",
+   "us": "45.0 lb",
+   "si": "20.4 kg",
+   "source": "24.9 - 4.5"
+  }
+ ],
+ "tables": [
+  {
+   "caption": "Baseline fuel by phase",
+   "head": [
+    "Phase",
+    "Time [s]",
+    "Fuel [lb]",
+    "Fuel [kg]"
+   ],
+   "rows": [
+    [
+     "ground",
+     "90",
+     "1.54",
+     "0.700"
+    ],
+    [
+     "roll",
+     "3",
+     "0.24",
+     "0.107"
+    ],
+    [
+     "climb",
+     "23",
+     "2.23",
+     "1.012"
+    ],
+    [
+     "accel",
+     "15",
+     "1.39",
+     "0.630"
+    ],
+    [
+     "dash",
+     "10",
+     "0.94",
+     "0.426"
+    ],
+    [
+     "decel",
+     "13",
+     "0.18",
+     "0.082"
+    ],
+    [
+     "descent",
+     "160",
+     "2.18",
+     "0.988"
+    ]
+   ]
+  },
+  {
+   "caption": "Lean-operations ladder at 16,400 ft",
+   "head": [
+    "Case",
+    "Min load SM>=0 [lb]",
+    "[kg]"
+   ],
+   "rows": [
+    [
+     "5 km, 45 s ground idle",
+     "8.60",
+     "3.90"
+    ],
+    [
+     "+ engine-off descent",
+     "8.60",
+     "3.90"
+    ],
+    [
+     "+ 60 deg climb cap",
+     "8.27",
+     "3.75"
+    ],
+    [
+     "+ 5 s dash",
+     "8.27",
+     "3.75"
+    ]
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "path": "figs/fig1_profile.png",
+   "caption": "FIG 1 Baseline profile",
+   "source": "mission/report.py"
+  },
+  {
+   "path": "figs/fig2_fuel_phases.png",
+   "caption": "FIG 2 Fuel by phase",
+   "source": "mission/report.py"
+  },
+  {
+   "path": "figs/fig3_min_fuel.png",
+   "caption": "FIG 3 Minimum fuel load",
+   "source": "mission/report.py"
+  },
+  {
+   "path": "figs/fig4_stability.png",
+   "caption": "FIG 4 Stability floor",
+   "source": "mission/report.py"
+  },
+  {
+   "path": "figs/fig5_sensitivity.png",
+   "caption": "FIG 5 Sensitivity",
+   "source": "mission/report.py"
+  },
+  {
+   "path": "figs/fig6_montecarlo.png",
+   "caption": "FIG 6 Monte-Carlo",
+   "source": "mission/report.py"
+  }
+ ],
+ "body_md": "Recommended load 4.5 kg (9.9 lb) with a 5.0 kg tank for the M1.1 dash at 16,400 ft. Dry mass must then be 20.4 kg or less for the 24.9 kg cap. Full report: mission/SSRC1_RevE_Mission_Report.html; workbook mission/SSRC1_RevE_Mission_Workbook.xlsx.",
+ "sources": [
+  {
+   "key": "p1000",
+   "cite": "JetCat P1000-PRO datasheet V1.2 and propulsion/SOURCES.md",
+   "url": ""
+  },
+  {
+   "key": "deck",
+   "cite": "propulsion/p1000_deck.py (Rev E duct loss from inlet_nozzle PR #27)",
+   "url": ""
+  },
+  {
+   "key": "drag",
+   "cite": "src/ssrc/aero.py + analysis/revE_perf.json",
+   "url": ""
+  }
+ ],
+ "open_items": [
+  "Trajectory design for a racetrack route (climbing turn time)",
+  "Vendor statement on dead-stick or engine-off descent",
+  "Re-run stability floor with the converged CFD alpha sweep",
+  "Trim drag of canard and elevons",
+  "Thrust rig results (propulsion thread)"
+ ]
+}

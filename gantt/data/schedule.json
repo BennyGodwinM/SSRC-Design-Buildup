@@ -2,7 +2,7 @@
  "meta": {
   "title": "SSRC-1 Program Gantt",
   "subtitle": "Supersonic RC plane for the Boom Supersonic prize (25 kg MTOW, M>=1.0 for 5 s, two flights same day)",
-  "updated": "2026-12-18T19:20Z",
+  "updated": "2026-12-18T19:25Z",
   "status_date": "2026-12-18",
   "repo": "https://github.com/BennyGodwinM/SSRC-Design-Buildup",
   "chief_engineer": "Benny",
@@ -1445,7 +1445,7 @@
     "PR #57",
     "/mnt/project-files/boom/Boom_Mass_Cap_Memo.pdf"
    ],
-   "notes": "Draft PR #57 (stacked on the Rev E branch). Boom rules section 3.1: maximum takeoff weight 25 kg (55 lb) inclusive of fuel and landing gear, so fuel counts; the page gives no weigh-in method, tolerance or waiver process; contact prize@boomsupersonic.com. Our 24.9 kg cap is self-imposed; the Rev E.5 best case 25.24 kg is 0.24 kg over the rule and the 25.5 kg working target 0.5 kg over; draft asks for an allowance of up to 26 kg. Boom's rules do not mention a recovery parachute (0.4 kg could be dropped, constraint would be range/FAA); separating deployment hardware may conflict with the no-dropping rule, which the draft asks about. Draft does not mention launch method, per Benny's earlier decision. Memo and email NOT SENT: placeholders for team name and contact; registration status unknown.",
+   "notes": "Draft PR #57 (stacked on the Rev E branch). Boom rules section 3.1: maximum takeoff weight 25 kg (55 lb) inclusive of fuel and landing gear, so fuel counts; the page gives no weigh-in method, tolerance or waiver process; contact prize@boomsupersonic.com. Our 24.9 kg cap is self-imposed; the Rev E.5 best case 25.24 kg is 0.24 kg over the rule and the 25.5 kg working target 0.5 kg over; draft asks for an allowance of up to 26 kg. Boom's rules do not mention a recovery parachute (0.4 kg could be dropped, constraint would be range/FAA); separating deployment hardware may conflict with the no-dropping rule, which the draft asks about. Draft does not mention launch method, per Benny's earlier decision. Memo and email NOT SENT: placeholders for team name and contact; registration status unknown. D14 decided by Benny (10:13 AM PT): seek a waiver. Remaining step is Benny's: fill in and send the draft.",
    "risks": [
     "R05",
     "R10"
@@ -1674,8 +1674,8 @@
   {
    "id": "D14",
    "date": "2026-12-18",
-   "text": "Open for Benny: mass cap cannot close by launch method alone (rail best case 25.24 kg, dolly + skid 25.44 kg vs the 25.0 kg Boom rule and 24.9 kg target). Options: a rule check or waiver (draft memo and email ready in PR #57, NOT sent; fill in team name and contact and send yourself or tell me to), a hard fuel cut, a re-scope, or accepting over-cap.",
-   "by": "Claude (pending Benny)",
+   "text": "DECIDED 2026-12-18 10:13 PT by Benny: check the Boom rule and seek a waiver; design continues at about 25.5 kg. Only open item: Benny to fill in the team name and contact in the PR #57 draft memo and send it to Boom.",
+   "by": "Benny",
    "tasks": [
     "W08",
     "W21",
@@ -1773,7 +1773,7 @@
    "likelihood": "high",
    "impact": "high",
    "detail": "Mass closure (Rev E.5): baseline 27.96 kg; best cases 25.24 kg (rail launch) and 25.44 kg (dolly + skid) vs the 25.0 kg Boom rule and 24.9 kg target; 0.26 kg of cheap levers reach about 24.98 kg. Boom rule 3.1 is 25 kg inclusive of fuel and gear; no waiver process is published.",
-   "mitigation": "Benny decision D14: rule check or waiver, hard fuel cut, re-scope, or accept over-cap."
+   "mitigation": "Decided (D14): check the Boom rule and seek a waiver; design continues at about 25.5 kg. Benny to send the PR #57 draft. Further mass recovery continues in parallel."
   },
   {
    "id": "R11",

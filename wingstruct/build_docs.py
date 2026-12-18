@@ -108,7 +108,7 @@ Root attachment loads from the FE reactions at ultimate (worst case LC2): shear 
 
 ![FIG 6.1]({'figs/fig6_modes.png'})
 
-**FIG 6.1** Mode shapes. Wing first bending is {mod['freq_Hz'][1]:.0f} Hz, well above the 82-111 Hz of the Rev C/D fin, so flutter is unlikely to start with the wing. The servo-limited elevon mode at {mod['freq_Hz'][0]:.0f} Hz sits below it; the servo spring is an assumed value, and control-surface free-play would lower this mode and is the usual flutter trigger, so free-play must be held below 0.1 degree.
+**FIG 6.1** Mode shapes. Wing first bending is {mod['freq_Hz'][1]:.0f} Hz, well above the 82-111 Hz of the Rev C/D fin, so flutter is unlikely to start with the wing. The servo-limited elevon mode at {mod['freq_Hz'][0]:.0f} Hz sits below it; the servo spring is an assumed value, and control-surface free-play would lower this mode and is the usual flutter trigger. The Rev E aeroelastics thread (PR #24, REPORT.md 3.6) finds no elevon flutter or reversal with the 0.5 degree datasheet servo backlash when the hinge arm is 0.5 cf or the surface is mass-balanced; with an aero-balanced hinge (arm 0.3 cf) the elevon needs about 44 g of lead per panel. The 0.1 degree figure used in an earlier draft was a placeholder and is superseded.
 
 NACA TN 4197 (Martin 1958) screen, the same method as `flutter.py`: V_f/a = sqrt(G_E / (1.337 AR^3 (lam+1) P / (2 (AR+2) (t/c)^3))), with G_E = 0.8 x (8/3) G t_s / h from the skin shear modulus {lam['skin']['G12_GPa']:.1f} GPa, skin 0.039 in and mean thickness h = 0.57 in. Wing AR 1.6, taper 0.1, t/c 0.04, requirement Mf at least 1.15 MD (MIL-A-8870C style) at the project flutter design speeds (Mach 1.2 sea level, Mach 1.3 at 3 km).
 
@@ -137,7 +137,7 @@ NACA TN 4197 (Martin 1958) screen, the same method as `flutter.py`: V_f/a = sqrt
 3. **Buckling.** Skins are foam-supported, so wrinkling is checked analytically (Hoff-Mautner); no linear-buckling FE run was made because the unsupported-shell model would be unrealistically conservative.
 4. **Aerodynamic loads are analytic** (Ackeret/thin-airfoil with a chord-weighted span load), not CFD pressures. The Rev E 3-D CFD at alpha = 3 degrees should supply a surface-pressure map to replace the spanwise assumption.
 5. **No fatigue, creep, moisture or impact** assessment; 0.55 knock-down only.
-6. **Aeroelastic effects are screened, not computed.** The Martin screen ignores sweep and the buried root. A doublet-lattice or CFD-coupled flutter run and a GVT are required; free-play limit 0.1 degree.
+6. **Aeroelastic effects are screened, not computed.** The Martin screen ignores sweep and the buried root. A doublet-lattice or CFD-coupled flutter run and a GVT are required; free-play per PR #24 (0.5 degree acceptable with a 0.5 cf hinge arm or mass balance).
 7. **Attachment**: bolt rows, doublers and the 0.22 lb frame reinforcement are sized from FE reactions with a 1.25 non-uniformity factor (ASSUMED); the fuselage frame itself belongs to the fuselage workstream.
 8. **Assumed inputs** listed here for review: +6/-3 g, 0.80 wing lift share, 0.55 knock-down, servo stall 6 N-m / cap 4.5 N-m / 300 N-m/rad, foam fill 55 %, doubler 1.5 mm, and all T700 transverse and shear properties.
 9. FreeCAD macro is untested (no FreeCAD binary in the container). The STEP files were generated with CadQuery and loaded back for volume and bounding-box checks only.
@@ -146,7 +146,7 @@ NACA TN 4197 (Martin 1958) screen, the same method as `flutter.py`: V_f/a = sqrt
 
 - Fuselage thread: root frame loads above, two frames at x = {g.xle(g.y_b)*IN:.0f} and {(g.xle(g.y_b)+0.75*g.chord(g.y_b))*IN:.0f} in; engine bay heat at the wing root.
 - Rev E integration: wing structure mass {mass['total_kg']:.3f} kg (budget line 1.124 kg), CG at about x = 2.36 m, first bending {mod['freq_Hz'][1]:.0f} Hz.
-- Control systems: elevon servo must deliver 6 N-m stall, hinge-moment cap 4.5 N-m, free-play below 0.1 degree; the structure holds a rotational stiffness of 300 N-m/rad at the horn.
+- Control systems: elevon servo must deliver 6 N-m stall, hinge-moment cap 4.5 N-m, free-play 0.5 degree acceptable per PR #24 (mass-balance if hinge arm is 0.3 cf); the structure holds a rotational stiffness of 300 N-m/rad at the horn.
 - Aero: loads here use CLmax 1.0 and the wing-share 0.80; please supply wing surface pressure at alpha = 3 degrees.
 """
 src = [dict(key="Toray T700S", cite="Toray Composite Materials America, T700S Standard Modulus Carbon Fiber data sheet (4.22.2025): fibre and normalized composite properties.", url="https://www.toraycma.com/wp-content/uploads/T700S-Data-Sheet-4.22.2025.pdf"),
@@ -174,7 +174,7 @@ chap = dict(id="structures_wing", title="Delta wing structure and FEA (Rev E)", 
   results=results, tables=[dict(caption="TBL 5.1 Static results at ultimate load", head=["Case", "Min MS", "Governing", "Tip dz (mm)", "Elevon dz (mm)"], rows=[[s["case"], f"{s['MS_min']:+.2f}", s["governing"], f"{s['tip_dz_mm']:.2f}", f"{s['elevon_dz_mm']:.2f}"] for s in R["fe_summary"]]),
    dict(caption="TBL 5.2 Hand checks", head=["Check", "MS", "Basis"], rows=[[h["item"], f"{h['MS']:+.2f}", h["basis"]] for h in hc]), dict(caption="TBL 7.1 Skin layup trade", head=["Layup", "Mass (kg, 2 panels)", "Min MS", "Flutter ratio SL"], rows=[[s["name"], f"{s['panel_mass_kg']:.3f}", f"{s['MS_min']:+.2f}", f"{s['flutter_ratio_SL']:.3f}"] for s in sw])],
   figures=[dict(path="wingstruct/figs/"+f, caption=c, source="wingstruct/figures.py") for f, c in (("fig1_layout.png", "FIG 1.1 Structural layout"), ("fig2_vn.png", "FIG 2.1 V-n diagram"), ("fig3_fields.png", "FIG 3.1 Deflection and failure index, LC2"), ("fig4_trade.png", "FIG 4.1 Skin layup trade"), ("fig5_margins.png", "FIG 5.1 Margins of safety"), ("fig6_modes.png", "FIG 6.1 Mode shapes"))],
-  animations=[], body_md=body, sources=src, open_items=["Solid-element hinge bracket and horn model (elevon shell stresses not credible)", "Thermal check of the wing root next to the hot engine bay", "Replace analytic loads with Rev E CFD surface pressures", "Doublet-lattice or CFD-coupled flutter and a GVT; free-play below 0.1 deg", "Fuselage thread to confirm root frame reinforcement (0.22 lb estimate)", "FreeCAD macro untested"])
+  animations=[], body_md=body, sources=src, open_items=["Solid-element hinge bracket and horn model (elevon shell stresses not credible)", "Thermal check of the wing root next to the hot engine bay", "Replace analytic loads with Rev E CFD surface pressures", "Doublet-lattice or CFD-coupled flutter and a GVT; free-play 0.5 deg OK per PR #24", "Fuselage thread to confirm root frame reinforcement (0.22 lb estimate)", "FreeCAD macro untested"])
 json.dump(chap, open(os.path.join(HERE, "chapter.json"), "w"), indent=1)
 # ------------------------------------------------------------------ workbook
 wb = openpyxl.Workbook(); H = Font(bold=True, color="FFFFFF"); F = PatternFill("solid", fgColor="2F6FEB")

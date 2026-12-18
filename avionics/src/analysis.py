@@ -91,6 +91,7 @@ LOADS = [  # name, W avg flight, W peak, note
  ("ELRS 900 MHz RX x2 + 2.4 GHz RX", 3*0.5, 3*0.8, "ASSUMED receivers; 500 mW TX is on the ground"),
  ("Telemetry downlink (ELRS backpack / MAVLink)", 1.5, 2.5, "ASSUMED"),
  ("FTS board + valve driver", 0.3, 3.0, "ASSUMED; valve pulse"),
+ ("Canard anti-backlash preload hold (1.5 N m on DA 26: 0.8 A x 1.5/2.7 x 28 V)", 0.8*1.5/2.7*28, 0.8*1.5/2.7*28, "preload spring torque held continuously; ASSUMED linear current-torque"),
  ("Fuel-valve / chute release servo (holding)", 0.5, 4.0, "ASSUMED"),
 ]
 servo_avg_frac = 0.20     # average torque as fraction of design worst-case during flight (trim + SAS), ASSUMED
@@ -141,6 +142,7 @@ BOM = [ # id, system, item, qty, kg each, price each USD, mass basis, price basi
  ("BAL", "Actuation", "Lead mass balance for aero-balanced elevons (44 g per panel, aeroelastic thread PR #24 section 3.6)", 2, 0.044, 10, "PR #24 REPORT.md 3.6", "ASSUMED", "PR #24"),
  ("SRV-R", "Actuation", "9imod BLS-HV70KG 70 kgf-cm HV brushless servo, rudder, 2 off push-pull through 3:1 horn (fin thread PR #28)", 2, 0.083, 60, "fin thread: 83 g each", "ASSUMED", "PR #28 fin/build_chapter.py (listing)"),
  ("DC12", "Power", "28 V to 12 V DC-DC for rudder servos (HV hobby servo rail 10-15 V)", 1, 0.020, 40, "ASSUMED", "ASSUMED", ""),
+ ("PRE", "Actuation", "Canard output torsion-spring preload (about 1.5 N m) + bracket, anti-backlash", 1, 0.020, 60, "ASSUMED", "ASSUMED", "split-gear/preload principle (FIRGELLI explainer)"),
  ("LNK", "Actuation", "Horns, pushrods, hinges, canard shaft bearings (elevon hardware already 0.15 kg)", 1, 0.100, 120, "ASSUMED", "ASSUMED", ""),
  ("WIRE", "Power", "Avionics harness: DroneCAN, PWM/RS-485, 18 AWG power (inside 'fasteners, paint, wiring')", 1, 0.0, 0, "carried in 0.35 kg wiring line", "", ""),
 ]

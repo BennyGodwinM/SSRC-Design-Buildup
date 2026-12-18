@@ -3,7 +3,7 @@
  "title": "Avionics, servos and power",
  "owner": "Design avionics, servos and power",
  "status": "draft",
- "abstract": "Cube Orange+ with ArduPlane, dual GNSS, dual pitot-static air-data nodes, dual ExpressLRS links, an independent flight-termination board and two 7S P28A packs. Hinge moments at M1.1 (7.6 psi, 52 kPa) require 28 V actuators: Volz DA 26 on the canard, ServoMax20HD with aero-balanced hinges and lead mass balance on the elevons, two push-pull 70 kgf\u00b7cm HV servos on a 3:1 horn for the rudder (reconciled with the fin thread). Net mass +0.43 lb (+0.195 kg) against the Rev E allocation (0.302 kg margin left 0.107 kg); authority falls as 1/q so the SAS must schedule deflection limits.",
+ "abstract": "Cube Orange+ with ArduPlane, dual GNSS, dual pitot-static air-data nodes, dual ExpressLRS links, an independent flight-termination board and two 7S P28A packs. Hinge moments at M1.1 (7.6 psi, 52 kPa) require 28 V actuators: Volz DA 26 on the canard, ServoMax20HD with aero-balanced hinges and lead mass balance on the elevons, two push-pull 70 kgf\u00b7cm HV servos on a 3:1 horn for the rudder (reconciled with the fin thread). Net mass +0.47 lb (+0.215 kg) against the Rev E allocation (0.302 kg margin left 0.087 kg); authority falls as 1/q so the SAS must schedule deflection limits.",
  "results": [
   {
    "name": "Canard worst hinge moment (3 deg, mission)",
@@ -31,19 +31,19 @@
   },
   {
    "name": "Net mass vs Rev E allocation",
-   "us": "+0.43 lb",
-   "si": "+0.195 kg",
+   "us": "+0.47 lb",
+   "si": "+0.215 kg",
    "source": "avionics/src/analysis.py"
   },
   {
    "name": "Average / peak power",
-   "us": "33 W / 119 W",
+   "us": "47 W / 132 W",
    "si": "",
    "source": "avionics/src/analysis.py"
   },
   {
    "name": "Mission energy vs one pack",
-   "us": "20 Wh of 72 Wh",
+   "us": "32 Wh of 72 Wh",
    "si": "",
    "source": "avionics/src/analysis.py"
   },
@@ -61,7 +61,7 @@
   },
   {
    "name": "BOM cost estimate",
-   "us": "$7,712",
+   "us": "$7,772",
    "si": "",
    "source": "BOM (mostly ASSUMED)"
   }
@@ -286,6 +286,16 @@
      ""
     ],
     [
+     "PRE",
+     "Canard output torsion-spring preload (about 1.5 N m) + bracket, anti-backlash",
+     1,
+     "0.04 (0.020)",
+     "$60",
+     "ASSUMED",
+     "ASSUMED",
+     "split-gear/preload principle (FIRGELLI explainer)"
+    ],
+    [
      "LNK",
      "Horns, pushrods, hinges, canard shaft bearings (elevon hardware already 0.15 kg)",
      1,
@@ -444,6 +454,16 @@
    "url": "https://ardupilot.org/plane/docs/common-pitot-considerations.html"
   },
   {
+   "key": "Harmonic Drive FHA-mini",
+   "cite": "Harmonic Drive LLC, FHA-8C/14C mini actuators (zero backlash, 1.8 N\u00b7m max at ratio 30, 0.40 kg).",
+   "url": "https://www.harmonicdrive.net/products/miniature-products/miniature-actuators/fha-mini"
+  },
+  {
+   "key": "FIRGELLI explainer",
+   "cite": "FIRGELLI, split spur gear mechanism (spring preload must exceed reversing torque).",
+   "url": "https://www.firgelliauto.com/blogs/mechanisms/split-spur-gear"
+  },
+  {
    "key": "ArduPilot AFS",
    "cite": "ArduPilot Plane: Advanced Failsafe Configuration (AFS_TERM_ACTION, geofence breach terminates, comms loss does not by itself).",
    "url": "https://ardupilot.org/plane/docs/advanced-failsafe-configuration.html"
@@ -492,12 +512,13 @@
  "open_items": [
   "Servo bandwidth bench test (no vendor publishes it)",
   "q-scheduled control deflection limits in the SAS",
+  "Canard backlash <= 0.05 deg: output spring preload recommended (1.5 N m, +0.020 kg, +12 W); DA 26 stays",
   "Hinge moments: CFD or tunnel (model +/-30 %)",
   "Air-data probe placement CFD and Rayleigh-Mach firmware",
   "Thermal environment of aft servos near tailpipe",
   "GNSS tracking above 300 m/s; ELRS Doppler tolerance",
   "JetCat starter/pump currents",
   "Range operator flight-termination rules",
-  "CG/mass-by-station update (+0.195 kg)"
+  "CG/mass-by-station update (+0.215 kg)"
  ]
 }

@@ -1,0 +1,49 @@
+{
+ "abstract": "SSRC-1 Rev E is a single-turbojet canard-delta RC aircraft sized to the 24.9 kg (54.9 lb) Boom prize cap with a Mach 1.1 design point tested at 4 to 5 km. This report assembles the per-component design from the parallel workstreams; chapters marked skeleton are still waiting on results.",
+ "results": [
+  {
+   "name": "Mass (dash, 60 % fuel)",
+   "us": "54.23 lb",
+   "si": "24.60 kg",
+   "source": "analysis/revE_eval.json"
+  },
+  {
+   "name": "Mass margin to cap",
+   "us": "0.67 lb",
+   "si": "0.30 kg",
+   "source": "analysis/revE_eval.json"
+  },
+  {
+   "name": "T/D at M1.1, 9,840 ft",
+   "us": "1.06",
+   "si": "3 km",
+   "source": "analysis/revE_perf.json (3-D Euler CFD drag)"
+  },
+  {
+   "name": "T/D at M1.1, 16,400 ft",
+   "us": "1.15",
+   "si": "5 km",
+   "source": "analysis/revE_perf.json"
+  },
+  {
+   "name": "Static margin M1.1, 60 % fuel",
+   "us": "-4 %",
+   "si": "",
+   "source": "analysis/revE_results.json (CFD-calibrated); SAS-stabilised"
+  }
+ ],
+ "open_items": [
+  "Dash static margin about -4 %: Rev E integration thread is fixing it; numbers will change.",
+  "Engine EGT over datasheet limit in cycle model: thrust rig must settle it."
+ ],
+ "id": "summary",
+ "owner": "integration seed",
+ "status": "draft",
+ "figures": [
+  {
+   "path": "fig_E1_planform.png",
+   "caption": "Planform and side view of Rev E from params/ssrc1_revE.json.",
+   "source": "figures/revE"
+  }
+ ]
+}

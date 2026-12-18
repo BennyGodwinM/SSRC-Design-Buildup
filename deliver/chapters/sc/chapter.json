@@ -1,0 +1,49 @@
+{
+ "abstract": "Static margin, trim and control power for the canard-delta, using a validated vortex-lattice canard-wake model and a 3-D CFD pitch calibration at Mach 1.1.",
+ "results": [
+  {
+   "name": "SM at M0.3 full fuel",
+   "us": "16 %",
+   "si": "",
+   "source": "analysis/revE_results.json"
+  },
+  {
+   "name": "SM at M1.1 60 % fuel",
+   "us": "-4 %",
+   "si": "",
+   "source": "analysis/revE_results.json"
+  },
+  {
+   "name": "SM at M0.3 landing 15 % fuel",
+   "us": "-11 %",
+   "si": "",
+   "source": "analysis/revE_results.json"
+  }
+ ],
+ "sources": [
+  {
+   "key": "Katz",
+   "cite": "Katz and Plotkin, Low-Speed Aerodynamics, 2nd ed., Cambridge, 2001, Ch. 12 (vortex lattice)."
+  }
+ ],
+ "id": "sc",
+ "owner": "integration seed",
+ "status": "draft",
+ "figures": [
+  {
+   "path": "fig_E2_static_margin.png",
+   "caption": "Static margin vs Mach for three fuel states.",
+   "source": "figures/revE"
+  },
+  {
+   "path": "fig_E3_canard_sweep.png",
+   "caption": "Canard area sweep.",
+   "source": "figures/revE"
+  },
+  {
+   "path": "fig_E4_trim.png",
+   "caption": "Canard deflection for trim.",
+   "source": "figures/revE"
+  }
+ ]
+}

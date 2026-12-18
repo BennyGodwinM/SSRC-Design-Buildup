@@ -1,0 +1,13 @@
+:root{--bg:#fff;--sf:#F6F7F9;--bd:#E3E5E9;--tx:#0B0C0E;--mu:#5B6068;--bl:#1F5FD0;--bf:#2F6FEB;--am:#A85F00;--gr:#1B7F4B}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 'IBM Plex Sans',system-ui,sans-serif}
+main{max-width:880px;margin:0 auto;padding:40px 24px 80px}h1{font:500 30px/1.2 'IBM Plex Serif',Georgia,serif;margin:6px 0 8px}h2{font:500 22px 'IBM Plex Serif',Georgia,serif;margin:42px 0 6px;border-top:1px solid var(--bd);padding-top:18px}
+h3{font:600 15px 'IBM Plex Sans';margin:20px 0 4px}.tag{font:11px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--bl)}
+.pill{display:inline-block;border:1px solid var(--bl);color:var(--bl);border-radius:99px;padding:1px 9px;font:11px 'IBM Plex Mono',monospace;margin-right:8px}.pill.am{border-color:var(--am);color:var(--am)}
+.rule{width:48px;height:1.5px;background:var(--bf);margin:6px 0 18px}table{border-collapse:collapse;width:100%;margin:8px 0 4px;font-size:13px}
+th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--bd);vertical-align:top}th{font:11px 'IBM Plex Mono',monospace;color:var(--mu);text-transform:uppercase;letter-spacing:.05em}
+.cap{font:11px 'IBM Plex Mono',monospace;color:var(--mu);margin:2px 0 16px}figure{margin:16px 0}figure img{width:100%;border:1px solid var(--bd);border-radius:12px}
+.scope{background:var(--sf);border:1px dashed var(--bd);padding:10px 12px;border-radius:10px;color:var(--mu)}.abs{font-style:italic}.meta{margin:4px 0 10px}
+.toc{list-style:none;padding:0}.toc li{padding:3px 0;border-bottom:1px solid var(--bd)}.toc a{color:var(--tx);text-decoration:none}.st{float:right;font:11px 'IBM Plex Mono',monospace;color:var(--am)}.st.final,.st.review{color:var(--gr)}.st.draft{color:var(--bl)}
+.refs li{margin:4px 0}.k{font:12px 'IBM Plex Mono',monospace;color:var(--bl)}footer{margin-top:60px;border-top:1px solid var(--bd);padding-top:12px;color:var(--mu);font:12px 'IBM Plex Mono',monospace}
+.ntrs th{width:110px}code{font:12px 'IBM Plex Mono',monospace;background:var(--sf);padding:1px 5px;border-radius:6px}
+@media print{main{max-width:none}h2{break-before:page;break-after:avoid}figure{break-inside:avoid}.docpage{break-after:page}}

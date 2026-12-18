@@ -7,7 +7,7 @@ One command builds the Rev E report (HTML + PDF, NASA NTRS-style layout), slide 
 `--ingest` pulls `chapter.json` from every open PR head; `--publish DIR` copies outputs (also in `deliver/site/`, which GitHub Pages should serve as `/design/`). Needs `pip install markdown scipy matplotlib openpyxl python-pptx playwright`.
 
 ## How a workstream plugs in
-Commit `<your subfolder>/chapter.json` (plus the figure files it references, relative paths) in your PR. Schema:
+Commit `<your subfolder>/chapter.json` (or several `chapter_<name>.json` files, one chapter id each) (plus the figure files it references, relative paths) in your PR. Schema:
 
     {"id": "aero",                      # one of deliver/pipeline/registry.py ids (see list there) or a new id
      "title": "...", "owner": "thread name", "status": "draft|review|final",

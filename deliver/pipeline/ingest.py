@@ -14,7 +14,8 @@ def from_pr(branch, pr):
     sh("git", "fetch", "-q", "origin", branch); ref = "FETCH_HEAD"
     r = sh("git", "ls-tree", "-r", "--name-only", ref); n = 0
     for f in r.stdout.splitlines():
-        if not f.endswith("chapter.json") or f.startswith("deliver/chapters/"): continue
+        b = os.path.basename(f)
+        if not (b == "chapter.json" or (b.startswith("chapter_") and b.endswith(".json"))) or f.startswith("deliver/chapters/"): continue
         base = os.path.dirname(f); doc = json.loads(sh("git", "show", f"{ref}:{f}").stdout)
         doc["source"] = {"pr": pr, "branch": branch, "path": f}
         files = {}
@@ -25,11 +26,13 @@ def from_pr(branch, pr):
         save(doc["id"], doc, files); n += 1; print(f"  PR #{pr} {f} -> chapter {doc['id']} ({len(files)} files)")
     return n
 def from_path(d):
-    f = os.path.join(d, "chapter.json"); doc = json.load(open(f)); files = {}
-    for rel in [x["path"] for x in doc.get("figures", [])] + doc.get("attachments", []):
-        p = os.path.join(d, rel)
-        if os.path.exists(p): files[rel] = open(p, "rb").read()
-    doc["source"] = {"path": d}; save(doc["id"], doc, files); print(f"  {d} -> chapter {doc['id']}")
+    for fn in sorted(os.listdir(d)):
+        if not (fn == "chapter.json" or (fn.startswith("chapter_") and fn.endswith(".json"))): continue
+        doc = json.load(open(os.path.join(d, fn))); files = {}
+        for rel in [x["path"] for x in doc.get("figures", [])] + doc.get("attachments", []):
+            p = os.path.join(d, rel)
+            if os.path.exists(p): files[rel] = open(p, "rb").read()
+        doc["source"] = {"path": os.path.join(d, fn)}; save(doc["id"], doc, files); print(f"  {fn} -> chapter {doc['id']}")
 def main(argv):
     if "--prs" in argv:
         out = sh("gh", "api", "repos/BennyGodwinM/SSRC-Design-Buildup/pulls?state=open&per_page=100", "--jq", '.[]|"\\(.number) \\(.head.ref)"').stdout

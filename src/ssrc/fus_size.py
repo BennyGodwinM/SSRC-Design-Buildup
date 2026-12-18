@@ -14,6 +14,18 @@ DESIGN = {
  "Z4 engine bay":              dict(x0=1.75, x1=2.55, skin="CFRP_QI", plies=3, pitch=0.20, fr=(0.006, 0.008, 0.0015, "TI64"), notes="BMI/high-Tg skin + 3 mm aerogel (thermal option E); Ti mount rings; side access hatches x2"),
  "Z5 aft structural tube":     dict(x0=2.55, x1=2.80, skin="IN625",   plies=0, pitch=0.15, fr=(0.006, 0.006, 0.0005, "IN625"), notes="metal hot zone around tailpipe: carries fin root and wing aft spar loads; thickness set by t_metal", t_metal=0.4e-3),
 }
+import copy
+VARIANT = os.environ.get("FUS_VARIANT", "base")
+# LEAN variant (mass-reduction concept, 2026-12-18): sandwich skins (1 ply faces + Rohacell core) in Z2-Z4, 2-ply Z1, Ti aft tube, CFRP frames in engine bay, local blanket, duct rings instead of thicker duct
+if VARIANT in ("lean", "lean2"):
+    DESIGN["Z1 nose + inlet lip"].update(plies=2, pitch=0.35)
+    DESIGN["Z2 avionics + canard"].update(plies=1, core=1.0e-3, pitch=0.55)
+    DESIGN["Z3 fuel bay"].update(plies=1, core=1.2e-3, pitch=0.55)
+    DESIGN["Z4 engine bay"].update(plies=1, core=1.2e-3, pitch=0.35, fr=(0.006, 0.008, 0.0010, "CFRP_QI"))
+    DESIGN["Z5 aft structural tube"].update(skin="TI64", t_metal=0.4e-3, fr=(0.006, 0.006, 0.0005, "TI64"))
+if VARIANT == "lean2":   # fuel/thermal concept (coordinator relay 2026-12-18): Ti foil shield, purge slot, 7 mm clearance, metal aft of x=2.5 m, BMI only aft 10 in of Z4
+    DESIGN["Z4 engine bay"].update(x1=2.50); DESIGN["Z5 aft structural tube"].update(x0=2.50)
+LEANV = VARIANT in ("lean", "lean2")
 KD_SHELL = 0.45        # NASA SP-8007 style axial knock-down (r/t ~ 150-250: gamma ~0.40-0.45) -- ASSUMED, verify by test (pseudo-test panel)
 KD_SHEAR = 0.65
 
@@ -31,6 +43,19 @@ def zone_loads(G):
 def cyl_checks(G, z, d, ld):
     mat = MAT[d["skin"]]; xs = np.linspace(d["x0"], d["x1"], 40); r = G.rad(xs)
     t = d.get("t_metal", d["plies"]*PLY); rr = float(r.max()); rm = float(r[np.argmin(abs(xs-xs.mean()))])
+    core = d.get("core", 0.0)
+    if core > 0:   # sandwich: two faces of d['plies'] plies, foam core; membrane t_m = 2 tf
+        tf = t; tm = 2*tf; h = core+tf; Ef = mat["E"]; Ec, Gc = MAT["FOAM51"]["E"], MAT["FOAM51"]["G"]
+        Nth = ULT*1.2*G.eng["thrust"] if d["x1"] <= G.eng["x0"]+0.1 else 0.0
+        sig_b = ld["M_ult"]/(np.pi*rr**2*tm); sig_t = sig_b + Nth/(2*np.pi*rr*tm)
+        sig_cr = 0.30*Ef*h/rr                                  # Donnell sandwich with knock-down 0.30 (ASSUMED, SP-8007 sandwich practice)
+        sig_wr = 0.5*(Ef*Ec*Gc)**(1/3)*0.8                     # face wrinkling, 0.8 imperfection factor (ASSUMED)
+        tau = ld["V_ult"]/(np.pi*rr*tm)                        # carried by faces; core shear check below
+        tau_core = ld["V_ult"]/(np.pi*rr*(core+tf)*1.0)
+        Rb = sig_b/min(sig_cr, sig_wr, mat["Fc"]); Rs = tau/mat["Fs"]
+        return dict(t_mm=tm*1e3, face_mm=tf*1e3, core_mm=core*1e3, r_max_m=rr, sig_bend_MPa=sig_b/1e6, sig_tension_MPa=sig_t/1e6, gamma=0.30, sig_cr_MPa=min(sig_cr, sig_wr)/1e6, tau_MPa=tau/1e6, tau_cr_MPa=mat["Fs"]/1e6,
+                    MS_strength=mat["Ft"]/sig_t-1, MS_buckling=1.0/(Rb+Rs**2+1e-12)-1.0, MS_core_crush=MAT["FOAM51"]["Fc"]/(ULT*60e3)-1,
+                    skin_mass_kg=float(np.trapezoid(2*np.pi*r*(2*tf*mat["rho"]+core*MAT["FOAM51"]["rho"]), xs)))
     # strength: tension-side bending + thrust tension (only forward of engine mount); N_thrust = ULT*1.2*T
     Nth = ULT*1.2*G.eng["thrust"] if d["x1"] <= G.eng["x0"]+0.1 else 0.0
     sig_b = ld["M_ult"]/(np.pi*rr**2*t); sig_t = sig_b + Nth/(2*np.pi*rr*t)
@@ -56,10 +81,10 @@ def duct_collapse(G):
     dp_int = p_duct-p; dp_ham = 1.5*(pt2-p)   # hammershock ~1.5x pitot overpressure (ASSUMED factor)
     mat = MAT["CFRP_QI"]; res = {}
     for t_mm in (0.3, 0.5, 0.75):
-        t = t_mm*1e-3
+        t = t_mm*1e-3; Lfd = 0.12 if LEANV and t_mm == 0.3 else 0.25
         hoop = ULT*dp_ham*r/t
         # external collapse, depression 0.2*pt (static run, engine face M~0.5 -> p ~0.84 pt ... take 16 kPa) ; Windenburg-Trilling, ring pitch Lf
-        Lf = 0.25; D = 2*r
+        Lf = Lfd; D = 2*r
         Pcr = 2.42*mat["E"]*(t/D)**2.5/((1-mat["nu"]**2)**0.75*(Lf/D-0.45*(t/D)**0.5))
         res[f"{t_mm}"] = dict(hoop_ult_MPa=hoop/1e6, MS_hoop=mat["Ft"]/hoop-1, P_collapse_kPa=Pcr/1e3, MS_collapse=Pcr/(ULT*16e3)-1)
     return dict(r_m=float(r), p_inf_kPa=p/1e3, p_duct_kPa=p_duct/1e3, dp_internal_kPa=dp_int/1e3, dp_hammershock_kPa=dp_ham/1e3, by_thickness_mm=res)
@@ -117,7 +142,7 @@ def longerons(G, zl):
 def joints(G, zl):
     """Circumferential bolted lap/flange joints at zone breaks (x = 0.35, 1.0, 1.75, 2.55). M3 A286 bolts; shear 3.4 kN ult, bearing in CFRP laminate."""
     res = {}
-    for x in (0.35, 1.0, 1.75, 2.55):
+    for x in (0.35, 1.0, 1.75, DESIGN['Z5 aft structural tube']['x0']):
         z = next(k for k, d in DESIGN.items() if d["x0"] <= x < d["x1"] or (x == d["x1"] and d["x1"] == 2.80))
         zi = next((k for k, d in DESIGN.items() if abs(d["x0"]-x) < 1e-6), z)
         M = max(zl[zi]["M_ult"], zl[k2]["M_ult"] if (k2 := next((k for k, d in DESIGN.items() if abs(d["x1"]-x) < 1e-6), zi)) else 0)
@@ -137,12 +162,12 @@ def mass_rollup(G, cyl, mnt, lon):
         frames[z] = dict(n=int(n), mass_kg=mm); fr_mass += mm
     skin = {z: cyl[z]["skin_mass_kg"] for z in DESIGN}
     # added items
-    insulation = 0.003*MAT["AEROGEL"]["rho"]*2*np.pi*0.121*0.55*1.0     # 3 mm blanket round engine
+    insulation = 0.003*MAT["AEROGEL"]["rho"]*2*np.pi*0.121*0.55*(1.0 if not LEANV else (0.6 if VARIANT == "lean" else 0.0))     # 3 mm blanket round engine
     bmi = 0.0
     items = {"skins": sum(skin.values()), "ring frames": fr_mass, "longerons": sum(v["mass_kg"] for v in lon.values()),
-             "engine mount rings x2": 2*mnt["ring_mass_each_kg"], "mount tabs/flexures": mnt["tabs_mass_kg"] + 0.04,
-             "hatches (3 doors incl. fasteners)": 0.14, "circumferential joints (4 flanges + 96 M3)": 0.20, "canard shaft bulkhead (Al7075)": 0.06, "wing/fin root frames (aft tube)": 0.12,
-             "inlet lip ring (Al7075)": 0.04, "engine-bay insulation blanket": insulation, "inlet duct 0.3->0.5 mm (collapse, MS<0 at 0.3)": 0.10}
+             "engine mount rings x2": 2*mnt["ring_mass_each_kg"]*(1.0 if not LEANV else 0.8), "mount tabs/flexures": mnt["tabs_mass_kg"] + 0.04,
+             "hatches (3 doors incl. fasteners)": 0.14, "circumferential joints (4 flanges + 96 M3)": 0.20 if not LEANV else 0.14, "canard shaft bulkhead (Al7075)": 0.06, "wing/fin root frames (aft tube)": 0.12,
+             "inlet lip ring (Al7075)": 0.04, ("engine-bay insulation blanket" if VARIANT != "lean2" else "Ti radiation foil 0.05 mm + purge slot hardware"): (insulation if VARIANT != "lean2" else 0.09), "inlet duct 0.3->0.5 mm (collapse, MS<0 at 0.3)" if not LEANV else "duct: 0.3 mm kept, 12 stiffening rings 0.12 m pitch": (0.10 if not LEANV else 0.035)}
     items["total"] = float(sum(v for k, v in items.items()))
     return items, frames
 
@@ -174,7 +199,7 @@ def run():
     # sensitivity: engine treated as non-structural (conservative) vs engine casing contributing 25 %
     res = dict(zones=DESIGN, loads=zl, cyl=cyl, duct=duct, mounts=mnt, roots=roots, hatches=hat, longerons=lon, joints=jt, mass=mass, frames=frames, f_bending_Hz=f,
                mass_budget_kg=dict(shell_frames_allowance=1.0526, inlet_duct=0.259, firewall_tailpipe_nozzle=0.85))
-    json.dump(res, open(os.path.join(OUT, "sizing.json"), "w"), indent=1, default=float)
+    json.dump(res, open(os.path.join(OUT, "sizing.json" if VARIANT == "base" else f"sizing_{VARIANT}.json"), "w"), indent=1, default=float)
     print("MASS", {k: round(v, 3) for k, v in mass.items()}); print("f_bend", [round(x, 1) for x in f])
     print("mounts", {k: round(v, 2) for k, v in mnt.items()}); print("roots", {k: round(v, 1) for k, v in roots.items()})
     print("duct", json.dumps(duct)[:600]); print("joints", json.dumps({k: {a: round(b, 2) for a, b in v.items()} for k, v in jt.items()}))

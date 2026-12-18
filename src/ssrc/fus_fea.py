@@ -3,8 +3,8 @@ Cases: LC1 6 g pull-up (ult), LC2 fin side load + roll, LC3 engine 9 g + thrust 
 python3 -m ssrc.fus_fea [cases...] -> fuselage/fea/*.inp, fuselage/data/fea_results.json"""
 import os, re, sys, json, subprocess, numpy as np
 from .fus_core import FusGeom, MAT, OUT, beam_envelope, smear_masses, LIM, ULT, QMAX, G0
-from .fus_size import DESIGN, PLY
-FEA = os.path.join(os.path.dirname(OUT), "fea"); os.makedirs(FEA, exist_ok=True)
+from .fus_size import DESIGN, PLY, VARIANT
+FEA = os.path.join(os.path.dirname(OUT), "fea" if VARIANT == "base" else "fea_"+VARIANT); os.makedirs(FEA, exist_ok=True)
 NT = 24
 
 class Mesh:
@@ -14,7 +14,7 @@ class Mesh:
         for d in DESIGN.values():
             xs |= set(np.round(np.arange(d["x0"], d["x1"]+1e-9, d["pitch"]), 4)); xs.add(d["x0"]); xs.add(d["x1"])
         xs |= set(extra_x); self.xs = np.array(sorted(xs)); self.th = np.linspace(0, 2*np.pi, NT, endpoint=False)
-        self.nid = {}; self.coord = []
+        self.nid = {}; self.coord = []; self.sc = {}
         for i, x in enumerate(self.xs):
             r = float(G.rad(x)) if x < G.L-1e-9 else float(G.rad(G.L-1e-6))
             for j, a in enumerate(self.th):
@@ -63,11 +63,16 @@ def write_deck(M, name, loads, temps=None, buckle=False, bc="321", ring_T=None, 
         for q in range(0, len(fr_by_mat[((w, h, t), m)]), 12): out.append(", ".join(map(str, fr_by_mat[((w, h, t), m)][q:q+12])))
     out.append("*ELSET, ELSET=MR"); out += [", ".join(map(str, mount_ids[q:q+12])) for q in range(0, len(mount_ids), 12)]
     # materials
-    mats = {"CFRP_QI", "SS321", "TI64", "IN625"}
+    mats = {"CFRP_QI", "SS321", "TI64", "IN625", "FOAM51"}
     for m in mats:
         p = MAT[m]; out += [f"*MATERIAL, NAME={m}", "*ELASTIC", f"{p['E']:.4e}, {p['nu']}", "*DENSITY", f"{p['rho']}", "*EXPANSION", f"{p['cte']:.3e}"]
     for z, d in DESIGN.items():
-        t = d.get("t_metal", d["plies"]*PLY); out.append(f"*SHELL SECTION, ELSET=Z{z[1]}, MATERIAL={d['skin']}"); out.append(f"{t:.5f}")
+        t = d.get("t_metal", d["plies"]*PLY)
+        if d.get("core"):   # equivalent homogeneous shell (S4 cannot be COMPOSITE): same membrane EA and bending D as the sandwich
+            tf, c = t, d["core"]; h = c+tf; Ef = MAT[d["skin"]]["E"]; te = 3**0.5*h; Ee = 2*Ef*tf/te; rho_e = (2*tf*MAT[d["skin"]]["rho"]+c*MAT["FOAM51"]["rho"])/te
+            out += [f"*MATERIAL, NAME=EQ{z[1]}", "*ELASTIC", f"{Ee:.4e}, 0.3", "*DENSITY", f"{rho_e:.2f}", "*EXPANSION", f"{MAT[d['skin']]['cte']:.3e}"]
+            out.append(f"*SHELL SECTION, ELSET=Z{z[1]}, MATERIAL=EQ{z[1]}"); out.append(f"{te:.6f}"); M.sc["Z"+z[1]] = Ef/Ee
+        else: out.append(f"*SHELL SECTION, ELSET=Z{z[1]}, MATERIAL={d['skin']}"); out.append(f"{t:.5f}")
     for k, ((w, h, t), m) in enumerate(fr_by_mat.keys()):
         out.append(f"*BEAM SECTION, ELSET=FR{k}, MATERIAL={m}, SECTION=RECT"); out.append(f"{h:.4f}, {w:.4f}"); out.append("1.0, 0.0, 0.0")   # approx. solid rect; real frames are hat sections of similar I (documented)
     out.append("*BEAM SECTION, ELSET=MR, MATERIAL=TI64, SECTION=RECT"); out.append("0.012, 0.0045"); out.append("1.0, 0.0, 0.0")
@@ -100,7 +105,7 @@ def run_ccx(path, M=None):
                 except ValueError: continue
                 vm = np.sqrt(0.5*((sx-sy)**2+(sy-sz)**2+(sz-sx)**2)+3*(sxy**2+sxz**2+syz**2))
                 if setn == "SHELL" and M is not None:
-                    z = M.zone(0.5*(M.xs[(e-1)//NT]+M.xs[(e-1)//NT+1])); zz = zmax.setdefault(z, [0.0, 1e9, -1e9]); zz[0] = max(zz[0], vm); zz[1] = min(zz[1], sx, sy); zz[2] = max(zz[2], sx, sy)
+                    z = M.zone(0.5*(M.xs[(e-1)//NT]+M.xs[(e-1)//NT+1])); k_ = M.sc.get('Z'+z[1], 1.0); zz = zmax.setdefault(z, [0.0, 1e9, -1e9]); zz[0] = max(zz[0], vm*k_); zz[1] = min(zz[1], sx*k_, sy*k_); zz[2] = max(zz[2], sx*k_, sy*k_)
                 if vm > best[0]: best = (vm, e, sx, sy, sxy)
         if best[1]:
             res[f"{setn}_vm_max_MPa"] = round(best[0]/1e6, 2); res[f"{setn}_vm_el"] = best[1]
@@ -187,7 +192,9 @@ def lc3_engine(M, G, ult=ULT):
 def thermal_temps(M, G, case):
     """Nodal temperature (C): engine-bay zone Z4 skin at flight/soak value; elsewhere 20 C. Mount rings carried at ring temperature by sharing nodes (shell temps only)."""
     th = json.load(open(os.path.join(OUT, "thermal.json")))["options"]["E option B with BMI (high-Tg) skin in engine bay"]
-    Tflight = th["flight_max_C"]; Tsoak = th["soak_peak_C"]; T = Tflight if case == "flight" else Tsoak
+    Tflight = th["flight_max_C"]; Tsoak = th["soak_peak_C"]
+    if VARIANT == "lean2": Tflight, Tsoak = 93.0, 66.0   # fuel/thermal concept: <200 F flight, <150 F soak (coordinator relay, unverified)
+    T = Tflight if case == "flight" else Tsoak
     out = []
     for i, x in enumerate(M.xs):
         for j in range(NT):
@@ -200,7 +207,7 @@ def thermal_temps(M, G, case):
 
 def main(which=("lc1", "lc2", "lc3", "buckle", "thermal_flight", "thermal_soak")):
     G = FusGeom(); M = Mesh(G, extra_x=(0.70, 1.74, 2.39, 2.62, 2.72, G.eng["x0"]+0.10, G.eng["x0"]+0.40)); res = {}
-    jf = os.path.join(OUT, "fea_results.json"); res = json.load(open(jf)) if os.path.exists(jf) else {}
+    jf = os.path.join(OUT, "fea_results.json" if VARIANT == "base" else f"fea_results_{VARIANT}.json"); res = json.load(open(jf)) if os.path.exists(jf) else {}
     for name in which:
         if name == "lc1": loads, info = lc1_loads(M, G); p, mi = write_deck(M, "lc1_pullup", loads, bc=1.0)
         elif name == "lc2": loads, info = lc2_fin(M, G); p, mi = write_deck(M, "lc2_fin", loads, bc=1.0)

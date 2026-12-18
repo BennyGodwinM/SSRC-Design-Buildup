@@ -3,10 +3,16 @@
  "title": "Fuselage shell, frames, mounts and joints",
  "owner": "Design fuselage shell structure with FEA",
  "status": "draft",
- "abstract": "Five-zone fuselage structure (3-ply 0.0165 in CFRP skins, ring frames, Ti engine mount rings, Inconel aft tube, 3 hatches, bolted joints), loads, buckling, engine-bay thermal and CalculiX shell FEA. Peak ultimate stress is below 3,118 psi; heat, buckling and load introduction drive the design. Structure weighs 6.8 lb (3.09 kg) against a 2.3 lb (1.05 kg) allocation.",
+ "abstract": "Five-zone fuselage structure (3-ply 0.0165 in CFRP skins, ring frames, Ti engine mount rings, Inconel aft tube, 3 hatches, bolted joints), loads, buckling, engine-bay thermal and CalculiX shell FEA. Peak ultimate stress is below 3,118 psi; heat, buckling and load introduction drive the design. Base structure 3.09 kg; lean concept (sandwich skins, Ti foil shield, Ti aft tube) 2.10 kg against a 1.05 kg shell allocation.",
  "results": [
   {
-   "name": "Fuselage structure mass",
+   "name": "Fuselage structure mass (lean2, recommended)",
+   "us": "4.64 lb",
+   "si": "2.10 kg",
+   "source": "fuselage/data/sizing_lean2.json"
+  },
+  {
+   "name": "Fuselage structure mass (base monocoque)",
    "us": "6.81 lb",
    "si": "3.09 kg",
    "source": "fuselage/data/sizing.json"

@@ -1,1837 +1,1837 @@
 {
- "meta": {
-  "title": "SSRC-1 Program Gantt",
-  "subtitle": "Supersonic RC plane for the Boom Supersonic prize (25 kg MTOW, M>=1.0 for 5 s, two flights same day)",
-  "updated": "2026-12-18T21:20Z",
-  "status_date": "2026-12-18",
-  "repo": "https://github.com/BennyGodwinM/SSRC-Design-Buildup",
-  "chief_engineer": "Benny",
-  "units_note": "US customary with SI in parentheses where quoted in text. Dates after the status date are planning estimates, not commitments.",
-  "baseline": "SSRC-1 Rev E.4 (canard-delta, layout C, up/down tip fin pairs, 5 km / ~50 kPa dash limit): single JetCat P1000-class turbojet (1100 N / 247 lbf static), L 2.8 m (9.2 ft), mass 27.96 kg baseline at full fuel (25.24 kg best case with rail launch and mass levers, 25.44 kg with dolly + skid) vs the 25.0 kg Boom rule and our 24.9 kg target, design point M1.1, test altitude 4-5 km (13-16 kft)."
- },
- "groups": [
-  {
-   "id": "g-req",
-   "name": "Requirements and research",
-   "color": "#4C78A8"
-  },
-  {
-   "id": "g-rev",
-   "name": "Design revisions (A to E)",
-   "color": "#59A14F"
-  },
-  {
-   "id": "g-trade",
-   "name": "Configuration trade study",
-   "color": "#E15759"
-  },
-  {
-   "id": "g-comp",
-   "name": "Per-component design and analysis",
-   "color": "#B07AA1"
-  },
-  {
-   "id": "g-test",
-   "name": "Test, build and flight",
-   "color": "#F28E2B"
-  },
-  {
-   "id": "g-doc",
-   "name": "Deliverables and reviews",
-   "color": "#76B7B2"
-  },
-  {
-   "id": "g-reve",
-   "name": "Rev E parallel workstreams",
-   "color": "#9B87F5"
-  }
- ],
- "tasks": [
-  {
-   "id": "T01",
-   "group": "g-req",
-   "name": "Phase 1: requirements and conceptual design",
-   "start": "2026-12-10",
-   "end": "2026-12-11",
-   "percent": 100,
-   "status": "done",
-   "owner": "Claude (thread: Define supersonic RC plane conceptual design)",
-   "deps": [],
-   "pr": [
-    1
-   ],
-   "deliverables": [
-    "docs/phase1/",
-    "docs/ROADMAP.md"
-   ],
-   "notes": "Compliance matrix, mission, sizing workbook, concept trade. Target Mach set to 1.2 by Benny, later relaxed to M1.1 (D03).",
-   "risks": [
-    "R02"
-   ]
-  },
-  {
-   "id": "T02",
-   "group": "g-req",
-   "name": "Boom Prize rules and RC supersonic research",
-   "start": "2026-12-10",
-   "end": "2026-12-11",
-   "percent": 100,
-   "status": "done",
-   "owner": "Claude (research thread)",
-   "deps": [],
-   "pr": [
-    2
-   ],
-   "deliverables": [
-    "docs/research/",
-    "Project file research/boom-prize-requirements-and-references.md"
-   ],
-   "notes": "Rules: 25 kg MTOW, air-breathing, true M>=1.0 for 5 s level/climbing, reciprocal headings, US persons. Regulatory path (14 CFR 91.817/818, 55 lb line, range access) is the least resolved risk.",
-   "risks": [
-    "R05"
-   ]
-  },
-  {
-   "id": "T03",
-   "group": "g-req",
-   "name": "Boom clarification query (M1.02 indicated, rail launch)",
-   "start": "2026-12-12",
-   "end": "2026-12-12",
-   "percent": 0,
-   "status": "cancelled",
-   "owner": "Benny",
-   "deps": [
-    "T02"
-   ],
-   "pr": [],
-   "deliverables": [],
-   "notes": "Benny decided NOT to send the query on 2026-12-12. Rail-launch cradle legality and M&V protocol remain unverified assumptions.",
-   "risks": [
-    "R05"
-   ]
-  },
-  {
-   "id": "T10",
-   "group": "g-rev",
-   "name": "Rev A: baseline parametric models, CAD, CFD/FEA setups, report",
-   "start": "2026-12-11",
-   "end": "2026-12-11",
-   "percent": 100,
-   "status": "done",
-   "owner": "Claude (thread: Define supersonic RC plane conceptual design)",
-   "deps": [
-    "T01"
-   ],
-   "pr": [
-    1
-   ],
-   "deliverables": [
-    "ssrc1/SSRC1_Technical_Report.pdf",
-    "ssrc1/SSRC1_Design_Workbook.xlsx",
-    "ssrc1/SSRC1_design_review.html",
-    "ssrc1/SSRC1_Design_Review.pptx"
-   ],
-   "notes": "Single P1000 turbojet, T/D 1.12 at M1.2 (marginal), 1.24 at M1.1, mass 0.65 kg over cap. Params in params/ssrc1.json drive every module.",
-   "risks": [
-    "R01",
-    "R03"
-   ]
-  },
-  {
-   "id": "T11",
-   "group": "g-rev",
-   "name": "Rev B: mass closure, fin flutter margin, CFD area-rule correction",
-   "start": "2026-12-11",
-   "end": "2026-12-12",
-   "percent": 100,
-   "status": "done",
-   "owner": "Claude (thread: Close mass and drag risks)",
-   "deps": [
-    "T10"
-   ],
-   "pr": [
-    3
-   ],
-   "deliverables": [
-    "ssrc1b/SSRC1_Technical_Report.pdf",
-    "ssrc1b/thrust_rig_test_plan.md"
-   ],
-   "notes": "Mass 24.68 kg, cap met. CFD found area-rule solver error (boat-tail drag 4x low). T/D at 3 km 1.09/1.02/0.95 at M1.02/1.1/1.2. Open as draft PR #3 (base of PR #4/#5).",
-   "risks": [
-    "R01"
-   ]
-  },
-  {
-   "id": "T12",
-   "group": "g-rev",
-   "name": "3-D CFD and Monte-Carlo refresh",
-   "start": "2026-12-12",
-   "end": "2026-12-12",
-   "percent": 100,
-   "status": "done",
-   "owner": "Claude (thread: Close mass and drag risks)",
-   "deps": [
-    "T11"
-   ],
-   "pr": [
-    3
-   ],
-   "deliverables": [
-    "analysis/cfd3d_runs.json"
-   ],
-   "notes": "Fin drag ~280 N (old fin). T/D below 1 at M1.02 under ~6 km.",
-   "risks": [
-    "R01"
-   ]
-  },
-  {
-   "id": "T13",
-   "group": "g-rev",
-   "name": "Rev C: thin unswept fin, fin CFD scan, US units",
-   "start": "2026-12-12",
-   "end": "2026-12-13",
-   "percent": 100,
-   "status": "done",
-   "owner": "Claude (thread: Redesign swept fin and refine 3D CFD)",
-   "deps": [
-    "T12"
-   ],
-   "pr": [
-    4
-   ],
-   "deliverables": [
-    "ssrc1c/SSRC1_Technical_Report.pdf",
-    "ssrc1c/SSRC1_Design_Workbook.xlsx"
-   ],
-   "notes": "Swept fin does not pay (Cn_beta floor grows area). Adopted 4.5% t/c fin, 0.109 m2, 82 Hz. PR #4 merged 2026-12-13.",
-   "risks": [
-    "R01",
-    "R04"
-   ]
-  },
-  {
-   "id": "T14",
-   "group": "g-rev",
-   "name": "Rev D: body-fitted aft-body CFD, aft-body and fin redesign, engine study",
-   "start": "2026-12-13",
-   "end": "2026-12-13",
-   "percent": 90,
-   "status": "on-hold",
-   "owner": "Claude (thread: Cut aft-body drag and study engine thrust)",
-   "deps": [
-    "T13"
-   ],
-   "pr": [
-    5
-   ],
-   "deliverables": [
-    "ssrc1d/SSRC1_Technical_Report.pdf",
-    "ssrc1d/SSRC1_Design_Workbook.xlsx",
-    "ssrc1d/SSRC1_design_review.html"
-   ],
-   "notes": "Body drag 417 to 235 N, T/D at M1.1 1.04 (3 km) / 1.14 (5 km), mass 24.22 kg. Draft PR #5 not to be merged until layout settled. Rev D wing/tail layout rejected by Benny (D06); aft-body findings still valid.",
-   "risks": [
-    "R01",
-    "R06"
-   ]
-  },
-  {
-   "id": "T20",
-   "group": "g-trade",
-   "name": "Layout critique and wing/tail alternatives sketch",
-   "start": "2026-12-13",
-   "end": "2026-12-13",
-   "percent": 100,
-   "status": "done",
-   "owner": "Claude (thread: Cut aft-body drag...)",
-   "deps": [
-    "T14"
-   ],
-   "pr": [
-    5
-   ],
-   "deliverables": [
-    "ssrc1d/images/layout_options.png"
-   ],
-   "notes": "Produced after Benny rejected the Rev D wing/tail layout.",
-   "risks": []
-  },
-  {
-   "id": "T21",
-   "group": "g-trade",
-   "name": "Trade study setup using BennyGodwinM/Constraint-Optimization",
-   "start": "2026-12-13",
-   "end": "2026-12-13",
-   "percent": 100,
-   "status": "done",
-   "owner": "Claude (trade-study thread)",
-   "deps": [
-    "T20"
-   ],
-   "pr": [
-    7,
-    9
-   ],
-   "deliverables": [
-    "trade/",
-    "https://bennygodwinm.github.io/SSRC-Design-Buildup/trade/",
-    "trade/data/LAYOUT_TRADE.md",
-    "https://github.com/bennygodwinm/constraint-optimization"
-   ],
-   "notes": "Trade harness wired to Constraint-Optimization (ACD) for constraint margins plus SSRC-1 models for layout coefficients. Five candidates (R Rev D, A trapezoid+tail, B tailless delta, C canard-delta, D trapezoid+engine forward), 12 weighted criteria. Report and concept wiki published at /trade/ (PRs #7, #9).",
-   "risks": [
-    "R06"
-   ]
-  },
-  {
-   "id": "T22",
-   "group": "g-trade",
-   "name": "Run trade study, 3-D CFD on finalists, score layouts",
-   "start": "2026-12-13",
-   "end": "2026-12-13",
-   "percent": 100,
-   "status": "done",
-   "owner": "Claude + Benny (decision)",
-   "deps": [
-    "T21"
-   ],
-   "pr": [
-    7,
-    9
-   ],
-   "deliverables": [
-    "trade/data/trade_score.json",
-    "trade/data/cfd3d_runs.json",
-    "https://bennygodwinm.github.io/SSRC-Design-Buildup/trade/"
-   ],
-   "notes": "CFD-corrected totals: C canard-delta 0.725, D 0.693, R (Rev D) 0.666, A 0.631, B 0.585. C wins 58% of random-weight trials (95% with qualitative scores perturbed by +/-0.2). 3-D Euler drag at M1.1, 3 km: R 619 N, C 560 N, D 555 N. Caveats: C has only 3% static margin at M0.3 (52% at M1.1), canard downwash assumed, A and B not CFD-checked, inviscid only.",
-   "risks": [
-    "R06",
-    "R08"
-   ]
-  },
-  {
-   "id": "T23",
-   "group": "g-trade",
-   "name": "Benny layout decision (C canard-delta recommended)",
-   "start": "2026-12-13",
-   "end": "2026-12-13",
-   "percent": 100,
-   "status": "done",
-   "owner": "Coordinator (per Benny overnight order)",
-   "deps": [
-    "T22"
-   ],
-   "pr": [],
-   "deliverables": [
-    "https://bennygodwinm.github.io/SSRC-Design-Buildup/trade/"
-   ],
-   "notes": "Layout C (canard-delta) chosen 2026-12-13 per trade study (0.725 vs D 0.693 vs R 0.666). Benny to review in the morning; reversible until engine purchase (T41).",
-   "risks": [
-    "R06"
-   ]
-  },
-  {
-   "id": "T30",
-   "group": "g-comp",
-   "name": "Rev E: freeze configuration, rebuild parametric models",
-   "start": "2026-12-13",
-   "end": "2026-12-13",
-   "percent": 100,
-   "status": "done",
-   "owner": "Claude (thread: Develop canard-delta Rev E overnight)",
-   "deps": [
-    "T23"
-   ],
-   "pr": [],
-   "deliverables": [
-    "params/ssrc1_revE.json",
-    "src/ssrc/reve.py",
-    "cad/revE/",
-    "exports/revE/",
-    "freecad/ssrc1_revE_build.FCMacro"
-   ],
-   "notes": "Parametric Rev E: canard 0.035 m2, delta 0.25 m2, fin 0.11 m2. STEP, OpenVSP, AVL, XFLR5 and FreeCAD macro generated from the parameter file. FreeCAD/OpenVSP imports still unverified (T39).",
-   "risks": [
-    "R01"
-   ]
-  },
-  {
-   "id": "T31",
-   "group": "g-comp",
-   "name": "Refined full-aircraft 3-D CFD (second order, trimmed fin)",
-   "start": "2026-12-13",
-   "end": "2026-12-30",
-   "percent": 50,
-   "status": "in-progress",
-   "owner": "Claude",
-   "deps": [
-    "T23"
-   ],
-   "pr": [],
-   "deliverables": [],
-   "notes": "Rev E 3-D Euler (12.5 mm): 607 N vs Rev D 619 N (fin 110 N, canard 74 N). Refined mesh, viscous check and canard-wake validation still to do.",
-   "risks": [
-    "R01"
-   ]
-  },
-  {
-   "id": "T32",
-   "group": "g-comp",
-   "name": "S&C model: derivatives, trim, SAS design inputs",
-   "start": "2026-12-13",
-   "end": "2027-01-09",
-   "percent": 60,
-   "status": "in-progress",
-   "owner": "Claude",
-   "deps": [
-    "T30"
-   ],
-   "pr": [],
-   "deliverables": [
-    "src/ssrc/stability.py"
-   ],
-   "notes": "Done: VLM canard wake (wing lift 0.80x), static margin vs Mach and fuel CG, trim, pitch and yaw SAS first pass, two lateral sign bugs fixed. To do: supersonic wake check, 6-DOF model, servo selection.",
-   "risks": [
-    "R04"
-   ]
-  },
-  {
-   "id": "T33",
-   "group": "g-comp",
-   "name": "FEA rerun for all structures (wing moved, new loads)",
-   "start": "2026-12-13",
-   "end": "2027-01-09",
-   "percent": 45,
-   "status": "in-progress",
-   "owner": "Claude",
-   "deps": [
-    "T30"
-   ],
-   "pr": [],
-   "deliverables": [
-    "src/ssrc/export_fea.py"
-   ],
-   "notes": "Rev E FEA done (CalculiX, homogeneous equivalents): wing first mode 275 Hz (floor 250 Hz), canard 540 Hz, fin 68 Hz solid / 82 Hz shell, mount frame 29 MPa. Engine cut-out through the wing root not modelled.",
-   "risks": [
-    "R04"
-   ]
-  },
-  {
-   "id": "T34",
-   "group": "g-comp",
-   "name": "Flutter: unsteady analysis and GVT plan",
-   "start": "2026-12-13",
-   "end": "2027-01-23",
-   "percent": 10,
-   "status": "in-progress",
-   "owner": "Claude",
-   "deps": [
-    "T33"
-   ],
-   "pr": [],
-   "deliverables": [],
-   "notes": "Panel-flutter screens: wing 2.5, canard 4.2, fin 1.30 to 1.44. Unsteady analysis and GVT plan remain.",
-   "risks": [
-    "R04"
-   ]
-  },
-  {
-   "id": "T35",
-   "group": "g-comp",
-   "name": "Engine installation: tail-cone envelope, heat shield, hot tailpipe",
-   "start": "2026-12-20",
-   "end": "2027-01-16",
-   "percent": 0,
-   "status": "planned",
-   "owner": "Claude + Benny (vendor drawing)",
-   "deps": [
-    "T23"
-   ],
-   "pr": [],
-   "deliverables": [],
-   "notes": "Needs vendor tail-cone drawing; 8 mm clearance and hot tailpipe (+0.2 kg modelled).",
-   "risks": [
-    "R03",
-    "R06"
-   ]
-  },
-  {
-   "id": "T36",
-   "group": "g-comp",
-   "name": "Per-component drawings, interfaces and BOM",
-   "start": "2027-01-09",
-   "end": "2027-02-20",
-   "percent": 0,
-   "status": "planned",
-   "owner": "Claude",
-   "deps": [
-    "T32",
-    "T33",
-    "T35"
-   ],
-   "pr": [],
-   "deliverables": [],
-   "notes": "Build method per part (3D print, composites, CNC). FreeCAD parametric source cross-linked so changes flow down.",
-   "risks": []
-  },
-  {
-   "id": "T37",
-   "group": "g-comp",
-   "name": "Systems: avionics, SAS, air-data redundancy, failsafe, telemetry",
-   "start": "2027-01-16",
-   "end": "2027-02-27",
-   "percent": 0,
-   "status": "planned",
-   "owner": "Claude",
-   "deps": [
-    "T32"
-   ],
-   "pr": [],
-   "deliverables": [],
-   "notes": "Altitude hold, air-data redundancy and measurement plan, failsafe.",
-   "risks": [
-    "R05"
-   ]
-  },
-  {
-   "id": "T38",
-   "group": "g-comp",
-   "name": "Six-DOF simulation and Monte-Carlo (current design)",
-   "start": "2026-12-13",
-   "end": "2027-02-13",
-   "percent": 30,
-   "status": "in-progress",
-   "owner": "Claude",
-   "deps": [
-    "T32",
-    "T31"
-   ],
-   "pr": [],
-   "deliverables": [
-    "analysis/mc_revD.json"
-   ],
-   "notes": "Dynamic 3-DOF Monte-Carlo with the canard model done (P pass 82/92/92 % at 3/4/5 km, N=40, simple autopilot). 6-DOF with SAS and servo model still to do.",
-   "risks": [
-    "R01"
-   ]
-  },
-  {
-   "id": "T39",
-   "group": "g-comp",
-   "name": "Verify FreeCAD, XFLR5 and OpenVSP model imports",
-   "start": "2026-12-26",
-   "end": "2027-01-05",
-   "percent": 0,
-   "status": "planned",
-   "owner": "Claude + Benny (needs desktop binaries)",
-   "deps": [
-    "T30"
-   ],
-   "pr": [],
-   "deliverables": [],
-   "notes": "Files generated but unverified (no binaries in container).",
-   "risks": [
-    "R07"
-   ]
-  },
-  {
-   "id": "T40",
-   "group": "g-test",
-   "name": "Thrust rig test plan",
-   "start": "2026-12-11",
-   "end": "2026-12-12",
-   "percent": 100,
-   "status": "done",
-   "owner": "Claude",
-   "deps": [
-    "T11"
-   ],
-   "pr": [
-    3
-   ],
-   "deliverables": [
-    "docs/thrust_rig_test_plan.md",
-    "ssrc1b/thrust_rig_test_plan.md"
-   ],
-   "notes": "Plan written; thrust rig assumed approved by Benny (2026-12-12). Must settle model EGT 842 C vs 750 C datasheet limit.",
-   "risks": [
-    "R03"
-   ]
-  },
-  {
-   "id": "T41",
-   "group": "g-test",
-   "name": "Engine purchase and thrust rig build",
-   "start": "2027-01-09",
-   "end": "2027-02-20",
-   "percent": 0,
-   "status": "planned",
-   "owner": "Benny + Claude",
-   "deps": [
-    "T40",
-    "T23"
-   ],
-   "pr": [],
-   "deliverables": [],
-   "notes": "Budget is a variable. Do not buy before layout and tail-cone envelope are settled.",
-   "risks": [
-    "R03"
-   ]
-  },
-  {
-   "id": "T42",
-   "group": "g-test",
-   "name": "Static thrust and ram-air engine tests",
-   "start": "2027-02-20",
-   "end": "2027-03-13",
-   "percent": 0,
-   "status": "planned",
-   "owner": "Benny + Claude",
-   "deps": [
-    "T41"
-   ],
-   "pr": [],
-   "deliverables": [],
-   "notes": "Output: measured thrust, mass flow, EGT, installation loss. Gate for the M1.1 thrust margin (T4 -50 K or installation 0.90 removes it at 3 km).",
-   "risks": [
-    "R03"
-   ]
-  },
-  {
-   "id": "T43",
-   "group": "g-test",
-   "name": "Airframe build (printing, composites, CNC)",
-   "start": "2027-02-20",
-   "end": "2027-04-24",
-   "percent": 0,
-   "status": "planned",
-   "owner": "Benny",
-   "deps": [
-    "T36"
-   ],
-   "pr": [],
-   "deliverables": [],
-   "notes": "All build methods available per Benny.",
-   "risks": [
-    "R04"
-   ]
-  },
-  {
-   "id": "T44",
-   "group": "g-test",
-   "name": "Ground vibration test and systems integration",
-   "start": "2027-04-24",
-   "end": "2027-05-15",
-   "percent": 0,
-   "status": "planned",
-   "owner": "Benny + Claude",
-   "deps": [
-    "T43",
-    "T34",
-    "T37"
-   ],
-   "pr": [],
-   "deliverables": [],
-   "notes": "GVT closes the flutter screen.",
-   "risks": [
-    "R04"
-   ]
-  },
-  {
-   "id": "T45",
-   "group": "g-test",
-   "name": "Range access, FAA path and flight cards",
-   "start": "2027-01-16",
-   "end": "2027-04-24",
-   "percent": 0,
-   "status": "planned",
-   "owner": "Benny",
-   "deps": [
-    "T02"
-   ],
-   "pr": [],
-   "deliverables": [],
-   "notes": "Supersonic needs about 12 km straight track. Regulatory: 14 CFR 91.817/818, 55 lb line.",
-   "risks": [
-    "R05"
-   ]
-  },
-  {
-   "id": "T46",
-   "group": "g-test",
-   "name": "Envelope-expansion flight test at 4-5 km",
-   "start": "2027-05-15",
-   "end": "2027-06-30",
-   "percent": 0,
-   "status": "planned",
-   "owner": "Benny",
-   "deps": [
-    "T44",
-    "T45",
-    "T42"
-   ],
-   "pr": [],
-   "deliverables": [],
-   "notes": "Subsonic first, then step up in Mach. Design point M1.1, M1.2 is a stretch needing about 5 km.",
-   "risks": [
-    "R01",
-    "R05"
-   ]
-  },
-  {
-   "id": "T50",
-   "group": "g-doc",
-   "name": "NASA NTRS-style report, deck, HTML review, workbook (per revision)",
-   "start": "2026-12-11",
-   "end": "2026-12-13",
-   "percent": 100,
-   "status": "done",
-   "owner": "Claude",
-   "deps": [],
-   "pr": [
-    1,
-    3,
-    4,
-    5
-   ],
-   "deliverables": [
-    "ssrc1/",
-    "ssrc1b/",
-    "ssrc1c/",
-    "ssrc1d/"
-   ],
-   "notes": "Built by src/ssrc/build_report.py, build_deck.py from the single parameter file.",
-   "risks": []
-  },
-  {
-   "id": "T51",
-   "group": "g-doc",
-   "name": "Hourly status updates to Benny",
-   "start": "2026-12-13",
-   "end": "2026-12-20",
-   "percent": 10,
-   "status": "in-progress",
-   "owner": "Claude (coordinator)",
-   "deps": [],
-   "pr": [],
-   "deliverables": [],
-   "notes": "Requested 2026-12-13 06:09Z. Gantt chart kept current as part of each update.",
-   "risks": []
-  },
-  {
-   "id": "T52",
-   "group": "g-doc",
-   "name": "Gantt chart on GitHub Pages",
-   "start": "2026-12-13",
-   "end": "2026-12-13",
-   "percent": 100,
-   "status": "done",
-   "owner": "Claude (this thread)",
-   "deps": [],
-   "pr": [],
-   "deliverables": [
-    "gantt/"
-   ],
-   "notes": "Gantt live on GitHub Pages, Benny brand, data in gantt/data/schedule.json. README is generated from the same file (gantt/build_readme.py).",
-   "risks": []
-  },
-  {
-   "id": "T53",
-   "group": "g-doc",
-   "name": "Final design report, deck and models (Rev E package)",
-   "start": "2027-02-20",
-   "end": "2027-03-13",
-   "percent": 0,
-   "status": "planned",
-   "owner": "Claude",
-   "deps": [
-    "T36",
-    "T38"
-   ],
-   "pr": [],
-   "deliverables": [],
-   "notes": "Long NTRS-style report, Excel estimates, sim files, OpenVSP models, aero and S&C models.",
-   "risks": []
-  },
-  {
-   "id": "T54",
-   "group": "g-doc",
-   "name": "README: project status and schedule (generated from schedule.json)",
-   "start": "2026-12-13",
-   "end": "2026-12-13",
-   "percent": 100,
-   "status": "done",
-   "owner": "Claude (this thread)",
-   "deps": [
-    "T52"
-   ],
-   "pr": [],
-   "deliverables": [
-    "README.md",
-    "gantt/build_readme.py"
-   ],
-   "notes": "Run python3 gantt/build_readme.py after editing schedule.json; CI fails if README is stale.",
-   "risks": []
-  },
-  {
-   "id": "T15",
-   "group": "g-rev",
-   "name": "Rev E: canard-delta configuration, wake, S&C, SAS, report",
-   "start": "2026-12-13",
-   "end": "2026-12-14",
-   "percent": 85,
-   "status": "in-progress",
-   "owner": "Claude (thread: Develop canard-delta Rev E overnight)",
-   "deps": [
-    "T23"
-   ],
-   "pr": [],
-   "deliverables": [
-    "docs/revE/SSRC1_RevE_Report.html",
-    "docs/revE/SSRC1_RevE_Workbook.xlsx"
-   ],
-   "notes": "Mass 24.85 kg after MR7. T/D M1.1 1.06 (3 km), 1.15 (5 km); ACD T/W margin -6.6 %. Report, deck, workbook, FEA, MC, ACD done (docs/revE, PR 12). Open: SAS with servo model, supersonic wake check, thrust rig.",
-   "risks": [
-    "R09",
-    "R10"
-   ]
-  },
-  {
-   "id": "W01",
-   "group": "g-reve",
-   "name": "Stability and control: derivatives, trim, static margin vs Mach",
-   "start": "2026-12-18",
-   "end": "2027-01-09",
-   "percent": 100,
-   "status": "done",
-   "owner": "Claude (Rev E S&C)",
-   "deps": [
-    "T30"
-   ],
-   "pr": [
-    12
-   ],
-   "deliverables": [
-    "PR #12"
-   ],
-   "notes": "Top priority. Static margin vs Mach and fuel-transfer CG policy done in reve_analysis; two sign errors in stability.py fixed (Cn_r, Cl_b). Layout C has 3% static margin at M0.3 (R08). Static margin and trim done; SAS plant models at 17 envelope points. Percent from thread status 2026-12-18 06:55Z. Rev E.3 dash margin at M1.1 with 60% fuel +10%; +1% at M1.05 and -1% at M1.1 with 15% fuel (CFD-calibrated, pessimistic); subsonic +15% (60% fuel), +3% at landing. SAS peak sensitivity at most 1.97. Landing approach 103 kt (CLmax 0.92). Monte-Carlo P(pass) 78/90/93% at 3/4/5 km. Recalibrated on variant b (NP 2.131 m, CL_alpha 2.72/rad): dash SM +52% at M1.1 with 60% fuel (+58% at M1.2); subsonic SM 17% at M0.3 with 60% fuel. Canard trim at M1.1, 3 km: 2.2 deg at 1 g and 6.5 deg at 3 g; load-factor limit 9.2 g. Canard authority scale 0.255 needs the canard +10 deg run to confirm. Pushed as c3dfdf1 on the PR #12 branch. Canard calibrated on CFD dCm: model scale Cm_delta x 0.43 (0.32/rad at M1.1, 3 km), net CL_delta x 0.041, damping lift-slope x 0.365. Trim at M1.1: 1.6 deg at 1 g, 4.7 deg at 3 g; load-factor limit 12.7 g. Pitch SAS at dash: zeta 0.35, Ms 1.51, PM 74 deg at 3 km; zeta 0.35, Ms 1.45, PM 71 deg at 5 km. Monte-Carlo unchanged (75/90/93%); p90 canard deflection 1.7-2.2 deg. Transonic NP schedule recalibrated to M0.9 CFD (NP 2.174 m, CL_alpha 3.18) and M1.1 (2.131 m, 2.72), blended over M0.9-1.1; raw model put M0.9 NP 2.012 m, 0.16 m forward of CFD. SM at 60% fuel before to now: M0.9 26.5% to 60.1%; M0.95 33.6% to 64.3%; M1.05 42.9% to 51.8%; M1.1 52.0% and M1.2 58.0% unchanged (the M0.8 44.6% is a fade-in artifact; no CFD below M0.9). Pitch SAS closes at every point from M0.8 to M1.2 (zeta 0.35-0.36, Ms 1.4-1.9, PM 47-74 deg; worst M0.95). Canard trim under 1.7 deg at 1 g. Monte-Carlo unchanged 75/90/93%. Landing SM (+3% at 15% fuel, model unchanged below M0.9) is probably understated: if the model is 0.16 m too far forward at M0.3, the wing could move aft or the canard shrink. Work committed locally (cf01469); the push to the PR #12 branch hit GitHub 503 four times and will be retried.",
-   "risks": [
-    "R08",
-    "R09",
-    "R13",
-    "R17"
-   ]
-  },
-  {
-   "id": "W02",
-   "group": "g-reve",
-   "name": "SAS: pitch SAS and yaw damper design, servo bandwidth",
-   "start": "2026-12-18",
-   "end": "2027-01-16",
-   "percent": 100,
-   "status": "done",
-   "owner": "Claude (Rev E S&C)",
-   "deps": [
-    "W01"
-   ],
-   "pr": [
-    38
-   ],
-   "deliverables": [
-    "PR #38"
-   ],
-   "notes": "Pitch SAS and yaw damper first-pass designed. Supersonic pitch dynamics need a fast servo (R09). Plant models, notch at 59 Hz, 6-DOF sim written; 136-optimization batch running (~30 min), then gain schedule and gust, nz, limit-cycle scenarios. Percent from thread status 2026-12-18 06:55Z. Production run on the merged Rev E.3 baseline: pitch design per Mach node over SM -10% to +34%, roll/yaw per point; gain schedule and 6-DOF scenarios next. Scheduled pitch/roll/yaw control law and servo requirements delivered as draft PR #38 (SM family -10% to +34%). SAS in PR #38. Rerun on the Rev E.4 tip-fin baseline: landing Dutch roll combined law zeta 0.5; pitch, lateral, gain table, 6-DOF scenarios, roll authority at the split-elevon limit, turbulence and sensor-failure cases rerun. Report and PR #38 update in progress. Rev E.4 rerun finished and pushed to PR #38 (report, chapter, handoff, sim export). Needs a re-check of SAS gains and margins with the tip-fin Cn_beta of +0.42/rad (62% lower); SAS must supply yaw stiffness. Weigh against dropping the rudder. No-rudder check rerun with CFD derivatives (Cl_da -0.114, Cn_da +0.001), pushed to PR #38: landing at 15% fuel zeta -0.18 to 0.50-0.51 (GM-down 12-13 dB, GM-up 14-16 dB, PM 56-57 deg); takeoff zeta -0.12 to 0.47-0.49. At dash M1.1 an elevon yaw damper adds almost nothing (zeta 0.13-0.15 vs 0.14 open loop), so dash stays open loop. CFD Cl_da is 2.2x the model value: elevons hold roughly 2-2.5 deg of sideslip at M1.1. Caveat: low-speed Cl_da still the model value. Servo bandwidth requirement: at least about 60 rad/s, target 150. Baseline holds without a rudder; awaiting integration decision.",
-   "risks": [
-    "R09",
-    "R15"
-   ]
-  },
-  {
-   "id": "W03",
-   "group": "g-reve",
-   "name": "3-D CFD of Rev E (canard-delta), second order",
-   "start": "2026-12-18",
-   "end": "2027-01-02",
-   "percent": 94,
-   "status": "in-progress",
-   "owner": "Claude (CFD)",
-   "deps": [
-    "T30"
-   ],
-   "pr": [
-    34
-   ],
-   "deliverables": [
-    "PR #34"
-   ],
-   "notes": "Rev E case running; folds into PR #12. Inviscid Euler; refinement study to follow. 252k-cell mesh; M1.1 alpha 0 baseline CD 0.0358. Restarts of 10 ms not converged (CL drifts), so runs use 16 ms and report spread. Queue: alpha, beta and control deflections. Percent from thread status 2026-12-18 06:55Z. M1.1 alpha -2/0/4/8 and beta 4 done (first look CL_alpha 2.8/rad, Cm_alpha -1.0/rad). Static margin disagrees with the Rev E model (+36% CFD vs +2.9%); extending runs to 56 ms to test convergence. Time-convergence done: alpha 0 settles by 20 ms, alpha 4/-2 by about 52 ms; converged CL_alpha 2.56/rad, NP about 2.175 m, SM about +35% at M1.1. Extending alpha 8 and beta 4, then Cl_beta, canard-off sweep, mesh study, control increments. Converged at 56 ms (M1.1): CL_alpha 2.56/rad, NP 2.175 m (SM +35%), Cl_beta -0.565/rad, Cn_beta +1.12/rad. Canard-off alpha -2 shows the canard adds little (CL -0.118 vs -0.123). Tip-fin geometry added; queue: canard-off alpha +4, canard +10, tip-fin baseline with beta and control increments, M0.9; mesh study, canard hinge moments and low-speed cases remain (about 40 min per case). Canard-off NP 2.22 m (vs 2.175 m with canard); canard +10 deg gives dCm +0.044. Tip-fin baseline running (20 of 56 ms), then beta, elevon, aileron, rudder, alpha pair, M0.9. Found a tip-fin geometry bug in the CFD builder (down-fin sweep 27 vs 45.7 deg) and fixed it; earlier tip-fin rows superseded. Now running the corrected tip-fin baseline at 4.5% t/c (43 of 56 ms), then 3.5% and 3.0% t/c with per-patch force split. Corrected tip-fin CFD at M1.1, 3 km: total 662 N at 4.5% t/c, 611 N at 3.5% t/c, vs 564 N for the centre-fin Rev E (+98 N and +47 N). Patch split 4.5% to 3.5%: up fins 101 to 67 N, down fins 37 to 23 N, wing 140 to 131 N, body 380 to 386 N. Fin drag follows t^2 but wing interference barely changes with thickness. 3.0% run finishing, then variants a, b, c (about 35 min each). Tip-fin variant (a) (up-fin taper 0.20, LE sweep 33.8 deg, 4.5% t/c): 642 N vs 662 N original; wing interference unchanged (142 vs 140 N). 3.0% t/c total 585 N. Variants (b) and (c) running (about 35 min each). 3.0% t/c is the baseline. Next: variant b (aft 60% root) at 3.0% t/c, then sideslip (beta 4) and elevon, aileron, rudder runs on the winning 3.0% geometry. Sideslip on the winner (variant b, 3.0% t/c; M1.1, 3 km, beta 4 deg, 36 ms so a few % uncertain): CY_beta -1.66, Cl_beta -0.19, Cn_beta +0.42 per rad vs centre fin -2.12, -0.565, +1.12. Tip fins cut dihedral effect by about 2/3 and directional stability by 62%. Elevon, aileron, rudder +10 deg runs follow (about an hour). Awaiting the delta-a normalisation (each elevon vs full difference) for Cl_da = -0.114/rad to send to the Rev E thread; canard dCL at dash is about 4x below the model (from the centre-fin baseline), so a canard run on the winner geometry would firm it up. Roll authority runs (elevon, aileron, rudder +10 deg) in progress. Tip-fin winner (variant b, 3.0% t/c): total 534 N; beta 4, elevon, aileron and alpha -2/+4 done; NP 2.131 m (SM +26% in CFD). Canard +10 deg on the winner geometry running, then M0.9, mesh convergence and low-speed M0.15 cases. Contour script working. M0.9 baseline on the winner geometry CD 0.0165; M0.9 alpha +4 and -2 running (about 35 min each). Canard +10 deg done (dCm +0.0579, dCL +0.0024 per 10 deg). Mesh convergence and M0.15 high-alpha cases remain; REPORT.md, chapter.json, database and figure builder drafted. PRIORITY request (Rev E thread): low-Mach alpha sweep on the winner geometry at M0.6 (and M0.3 if Euler is usable), alpha -2/0/+4 plus canard +10, report NP to the Rev E thread; runs ahead of or alongside the mesh-convergence study because landing static margin may be understated. Update 21:11Z: coarse-mesh (25 mm) alpha 0 done for the mesh study; M0.6 baseline done (CD 0.0099, CL 0.009); M0.6 alpha +4 running (about 45 min), then alpha -2 and canard +10 (answers the landing-margin request R17); mesh convergence (coarse alpha 4, 12.5 mm, 6.25 mm) and M0.15 RANS high-alpha cases follow.",
-   "risks": [
-    "R01",
-    "R13",
-    "R16",
-    "R17"
-   ]
-  },
-  {
-   "id": "W04",
-   "group": "g-reve",
-   "name": "DUST vortex-particle model and results",
-   "start": "2026-12-18",
-   "end": "2027-01-09",
-   "percent": 100,
-   "status": "done",
-   "owner": "Claude (CFD)",
-   "deps": [
-    "T30"
-   ],
-   "pr": [
-    20
-   ],
-   "deliverables": [
-    "PR #20"
-   ],
-   "notes": "DUST not yet run (needs build from source). Cross-check for canard wake and S&C. Low-speed DUST model delivered; PR #20 open. Percent from thread status 2026-12-18 06:55Z. Merged into the PR #12 branch 2026-12-18 07:19Z.",
-   "risks": [
-    "R07"
-   ]
-  },
-  {
-   "id": "W05",
-   "group": "g-reve",
-   "name": "Parametric aero model: drag polar, lift curve, wake (fast)",
-   "start": "2026-12-18",
-   "end": "2027-01-02",
-   "percent": 85,
-   "status": "in-progress",
-   "owner": "Claude (aero)",
-   "deps": [
-    "T30"
-   ],
-   "pr": [
-    30,
-    45
-   ],
-   "deliverables": [
-    "PR #30, #45"
-   ],
-   "notes": "New validated VLM (vlm.py, within 2% of Helmbold): canard wake cuts wing lift to ~0.80x. Needs CFD calibration. VLM calibration against CFD in progress. Percent from thread status 2026-12-18 06:55Z. PR #30 merged; drag calibrated (leave-one-out error at most 8.6%); VLM Prandtl-Glauert bug fixed. CFD single-point results carry an alpha=0 offset (L0 -386 N, M0 +235 N m); recalibrating lift on offset-free runs. Draft review-ready (aero thread idle since 07:59Z). PR #45: converged M1.1 refit and Rev A-D re-check.",
-   "risks": [
-    "R01"
-   ]
-  },
-  {
-   "id": "W06",
-   "group": "g-reve",
-   "name": "Propulsion: engine model, thrust vs Mach and altitude",
-   "start": "2026-12-18",
-   "end": "2027-01-09",
-   "percent": 100,
-   "status": "done",
-   "owner": "Claude (propulsion)",
-   "deps": [
-    "T30"
-   ],
-   "pr": [
-    18
-   ],
-   "deliverables": [
-    "PR #18"
-   ],
-   "notes": "Cycle model only; EGT 842 C vs 750 C datasheet limit. Thrust rig will settle it (W15). Engine deck delivered (PR #18). With Rev E duct loss 4.6-5.2% T/D at M1.1 is 1.05 (13,100 ft) and 1.10 (16,400 ft); compressor-map uncertainty puts the low end at 0.93 at 16,400 ft. Rig air supply about 50 kW at M1.1. Percent from thread status 2026-12-18 06:55Z. Merged into the PR #12 branch 2026-12-18 07:19Z.",
-   "risks": [
-    "R03",
-    "R12"
-   ]
-  },
-  {
-   "id": "W07",
-   "group": "g-reve",
-   "name": "Inlet and nozzle: pitot inlet, duct, tail-cone envelope",
-   "start": "2026-12-18",
-   "end": "2027-01-16",
-   "percent": 80,
-   "status": "in-progress",
-   "owner": "Claude (propulsion)",
-   "deps": [
-    "T30",
-    "W06"
-   ],
-   "pr": [
-    27
-   ],
-   "deliverables": [
-    "PR #27"
-   ],
-   "notes": "Needs vendor tail-cone drawing; 8 mm clearance and heat shield. Duct total-pressure loss about 4.6%; a 2.0 in short throat recovers about 21 N. PR #27 open. Percent from thread status 2026-12-18 06:55Z.",
-   "risks": [
-    "R03",
-    "R12"
-   ]
-  },
-  {
-   "id": "W08",
-   "group": "g-reve",
-   "name": "Mass and CG: roll-up, margin recovery",
-   "start": "2026-12-18",
-   "end": "2027-01-02",
-   "percent": 100,
-   "status": "done",
-   "owner": "Claude (structures)",
-   "deps": [
-    "T30"
-   ],
-   "pr": [
-    17
-   ],
-   "deliverables": [
-    "PR #17"
-   ],
-   "notes": "Rev E mass 24.85 kg, margin 0.05 kg (R10). Reduction MR7 (wing skin 0.55 mm) applied. Bottom-up model delivered (PR #17): launch mass 26.77 kg (59.01 lb), 1.87 kg OVER the 24.9 kg cap (2.57 kg with growth by data maturity). Launch CG 1.847 m, dash 1.896 m, landing 1.959 m. Supersedes the 0.05 kg margin in Rev E (R10). Percent from thread status 2026-12-18 06:55Z. PR #17 open. Rev E.3 closure: 26.9 kg at full fuel (2.0 kg over). Design-only levers (3.3 kg fuel, shared engine battery, contingency accounting) reach 25.5 kg, still 0.6 kg over. Jettisonable dolly + belly skid 24.2 kg; rail launch 24.0 kg. Launch method is Benny's decision. Closure vs the 25.0 kg rule and the 24.9 kg target (after growth column vs rule): baseline 27.96 kg (-2.96 / -3.06; -3.71 after growth); L3+L4+L5 26.78 kg (-1.78 / -1.88; -3.17); L1+L3+L4+L5 dolly and skid 25.44 kg (-0.44 / -0.54; -1.61); L2+L3+L4+L5 rail 25.24 kg (-0.24 / -0.34; -1.39). Nothing closes yet; adding about 0.26 kg of cheap avionics and balance savings to the rail case reaches about 24.98 kg, under the rule but not under 24.9 kg. The 0.4 kg parachute stays as a candidate lever.",
-   "risks": [
-    "R10"
-   ]
-  },
-  {
-   "id": "W09",
-   "group": "g-reve",
-   "name": "Wing structure: FEA, skins, spars, loads",
-   "start": "2026-12-18",
-   "end": "2027-01-09",
-   "percent": 90,
-   "status": "in-progress",
-   "owner": "Claude (structures)",
-   "deps": [
-    "T30"
-   ],
-   "pr": [
-    26,
-    43
-   ],
-   "deliverables": [
-    "PR #26, #43"
-   ],
-   "notes": "Rerun FEA for the new wing and loads; V-n and dash. Wing first bending 291 Hz (elevon mode 209 Hz), above the 250 Hz threshold. PR #26 in review. Percent from thread status 2026-12-18 06:55Z. Merged into the PR #12 branch 2026-12-18 07:19Z. Wing rework in PR #43. PR #43: balanced pivoting elevon panel rework.",
-   "risks": [
-    "R04"
-   ]
-  },
-  {
-   "id": "W10",
-   "group": "g-reve",
-   "name": "Canard structure: FEA, hinge moments, actuator loads",
-   "start": "2026-12-18",
-   "end": "2027-01-09",
-   "percent": 100,
-   "status": "done",
-   "owner": "Claude (structures)",
-   "deps": [
-    "T30"
-   ],
-   "pr": [
-    35
-   ],
-   "deliverables": [
-    "PR #35"
-   ],
-   "notes": "Canard hinge moment 0.57 N m at 3 g in trade study. Canard structure and actuation in progress; hinge moments from CFD sweep. Percent from thread status 2026-12-18 06:55Z. Canard structure, pivot and actuation delivered as draft PR #35 (review). Canard pivot at x = 0.757 m and DA 26 hold against the centre-fin CFD (PR #35): torque about 0.7 N m at 4 deg and 2.2 N m at 10 deg (2.8 with factor 1.3) vs 5.0 N m DA 26 peak; recheck if the M0.9 run moves CP aft of 0.77 m.",
-   "risks": [
-    "R04"
-   ]
-  },
-  {
-   "id": "W11",
-   "group": "g-reve",
-   "name": "Fuselage structure: FEA, inlet and engine mounts",
-   "start": "2026-12-18",
-   "end": "2027-01-16",
-   "percent": 100,
-   "status": "done",
-   "owner": "Claude (structures)",
-   "deps": [
-    "T30",
-    "W07"
-   ],
-   "pr": [
-    23
-   ],
-   "deliverables": [
-    "PR #23"
-   ],
-   "notes": "Shell 8 mm from casing; engine thrust and hot-section loads. Fuselage shell, thermal and FEA delivered (PR #23). Percent from thread status 2026-12-18 06:55Z. Merged into the PR #12 branch 2026-12-18 07:19Z.",
-   "risks": [
-    "R04"
-   ]
-  },
-  {
-   "id": "W12",
-   "group": "g-reve",
-   "name": "Fin structure: FEA and flutter screen",
-   "start": "2026-12-18",
-   "end": "2027-01-09",
-   "percent": 100,
-   "status": "done",
-   "owner": "Claude (structures)",
-   "deps": [
-    "T30"
-   ],
-   "pr": [
-    28
-   ],
-   "deliverables": [
-    "PR #28"
-   ],
-   "notes": "Fin grown to 0.11 m2 for landing Dutch roll; re-screen flutter. Fin and rudder sized (PR #28); rudder now two 83 g servos at 3:1 horn. Percent from thread status 2026-12-18 06:55Z. Merged into the PR #12 branch 2026-12-18 07:19Z.",
-   "risks": [
-    "R04"
-   ]
-  },
-  {
-   "id": "W13",
-   "group": "g-reve",
-   "name": "Flutter: unsteady analysis for wing, canard, fin",
-   "start": "2026-12-18",
-   "end": "2027-01-23",
-   "percent": 100,
-   "status": "done",
-   "owner": "Claude (structures)",
-   "deps": [
-    "W09",
-    "W10",
-    "W12"
-   ],
-   "pr": [
-    24
-   ],
-   "deliverables": [
-    "PR #24"
-   ],
-   "notes": "Only a TN 4197 screen so far; plan GVT. Flutter cleared (PR #24). Unbalanced 0.3 chord hinges worsen flutter (rudder margin 0.73 vs 1.15 required); mass balance needed, about 44 g per elevon panel and 105 g rudder (0.19 kg). 0.5 deg free-play acceptable where the surface passes free-floating. Piston model valid only from M1.05; subsonic buzz needs a doublet-lattice or GVT check. Percent from thread status 2026-12-18 06:55Z. Merged into the PR #12 branch 2026-12-18 07:19Z.",
-   "risks": [
-    "R04",
-    "R11"
-   ]
-  },
-  {
-   "id": "W14",
-   "group": "g-reve",
-   "name": "Landing gear and launch: gear/skid, rail or cradle",
-   "start": "2026-12-18",
-   "end": "2027-01-23",
-   "percent": 100,
-   "status": "done",
-   "owner": "Claude (systems)",
-   "deps": [
-    "T30"
-   ],
-   "pr": [
-    22
-   ],
-   "deliverables": [
-    "PR #22"
-   ],
-   "notes": "Rail/cradle legality unverified with Boom (R05). Gear, takeoff and landing delivered (PR #22). Percent from thread status 2026-12-18 06:55Z. Merged into the PR #12 branch 2026-12-18 07:19Z.",
-   "risks": [
-    "R05"
-   ]
-  },
-  {
-   "id": "W15",
-   "group": "g-reve",
-   "name": "Avionics: flight computer, air data redundancy, telemetry, failsafe",
-   "start": "2026-12-18",
-   "end": "2027-02-06",
-   "percent": 90,
-   "status": "in-progress",
-   "owner": "Claude (systems)",
-   "deps": [
-    "W02"
-   ],
-   "pr": [
-    21,
-    39
-   ],
-   "deliverables": [
-    "PR #21, #39"
-   ],
-   "notes": "Altitude hold, air-data redundancy and measurement plan for the 5 s M1 proof. Avionics, servos and power delivered (PR #21): avionics and power 1.159 kg, actuation 0.936 kg. Percent from thread status 2026-12-18 06:55Z. Merged into the PR #12 branch 2026-12-18 07:19Z. Elevon sizing for +/-5 deg roll authority: draft PR #39. Full +/-5 deg at 85.8 kPa needs a Volz DA 30 per elevon (+0.97 kg vs 0.102 kg margin); recommended DA 26 on a 0.10c balanced hinge (+0.228 kg, mass margin -0.126 kg) holds +/-7.1 deg at 52 kPa, +/-5 deg to 74 kPa, +/-4.3 deg at 85.8 kPa. Not adopted: needs wing/aeroelastic feasibility of a 40% overhanging balance. Thread blocked awaiting input. Elevon option decided by integration (D13): 38% balanced pivoting panels on DA 26, limited to 2.7-3.6 deg. Rev E.5 update pushed to PR #39: rudder removed (saves 0.166 kg of servos and the original converter). Actuators: Volz DA 26 on the canard and on each inboard elevon panel, DA 15-N-12 on each outboard panel (five servos); 12 V converter resized to 0.015 kg (assumed). Pitch servo bandwidth at least 60 rad/s, target 150 (bench test). Net avionics +0.323 kg vs allocation, leaving -0.021 kg of the 0.302 kg margin (includes 0.088 kg elevon lead balance that may shrink). Recovery: shrink/drop lead, canard servo to ServoMax20HD (-0.114 kg after backlash measurement), drop second GNSS (-0.058 kg).",
-   "risks": [
-    "R05"
-   ]
-  },
-  {
-   "id": "W16",
-   "group": "g-reve",
-   "name": "Fuel system: tanks, transfer for CG, feed to engine",
-   "start": "2026-12-18",
-   "end": "2027-01-23",
-   "percent": 100,
-   "status": "done",
-   "owner": "Claude (systems)",
-   "deps": [
-    "W01",
-    "W06"
-   ],
-   "pr": [
-    25
-   ],
-   "deliverables": [
-    "PR #25"
-   ],
-   "notes": "Fuel-transfer CG policy feeds static margin. Fuel system and thermal management delivered (PR #25). Percent from thread status 2026-12-18 06:55Z. Merged into the PR #12 branch 2026-12-18 07:19Z.",
-   "risks": [
-    "R09"
-   ]
-  },
-  {
-   "id": "W17",
-   "group": "g-reve",
-   "name": "OpenVSP master model and cross-linked parametric source",
-   "start": "2026-12-18",
-   "end": "2027-01-09",
-   "percent": 95,
-   "status": "in-progress",
-   "owner": "Claude (CAD)",
-   "deps": [
-    "T30"
-   ],
-   "pr": [
-    14,
-    32
-   ],
-   "deliverables": [
-    "PR #14, #32"
-   ],
-   "notes": "params/ssrc1_revE.json drives STEP/STL, OpenVSP, AVL, XFLR5, FreeCAD macro. Imports unverified (no binaries) - Benny to verify. Master parametric model (PR #14) nearly complete; FreeCAD/OpenVSP imports still unverified on a desktop. Percent from thread status 2026-12-18 06:55Z. PR #14 merged; Rev E.3 params in PR #32 (fuel annulus 5.29 L vs 5.13 L needed after the shell-bulge fix).",
-   "risks": [
-    "R07"
-   ]
-  },
-  {
-   "id": "W18",
-   "group": "g-reve",
-   "name": "Test plan: thrust rig, ground tests, flight cards",
-   "start": "2026-12-18",
-   "end": "2027-01-30",
-   "percent": 100,
-   "status": "done",
-   "owner": "Claude + Benny",
-   "deps": [
-    "T30"
-   ],
-   "pr": [
-    19
-   ],
-   "deliverables": [
-    "PR #19"
-   ],
-   "notes": "Builds on docs/thrust_rig_test_plan.md; add GVT, taxi, envelope-expansion cards. Flight test plan delivered (PR #19). Percent from thread status 2026-12-18 06:55Z. Merged into the PR #12 branch 2026-12-18 07:19Z.",
-   "risks": [
-    "R03",
-    "R05"
-   ]
-  },
-  {
-   "id": "W19",
-   "group": "g-reve",
-   "name": "Deliverables: Rev E report, deck, workbook, HTML review",
-   "start": "2026-12-18",
-   "end": "2027-01-16",
-   "percent": 95,
-   "status": "in-progress",
-   "owner": "Claude (docs)",
-   "deps": [
-    "T30"
-   ],
-   "pr": [
-    15,
-    31
-   ],
-   "deliverables": [
-    "PR #15, #31"
-   ],
-   "notes": "Rev E report (HTML + PDF) and workbook in docs/revE/ (PR #12); deck and interactive review pending. Pipeline publishes airplane page, slides, report and workbook to /design/ (PR #15 in review). Percent from thread status 2026-12-18 06:55Z. Pipeline PR #15 merged; PR #31 ingests the 24 merged chapters and rebuilds outputs.",
-   "risks": []
-  },
-  {
-   "id": "W20",
-   "group": "g-reve",
-   "name": "Boom compliance: matrix, M&V protocol, 14 CFR path",
-   "start": "2026-12-18",
-   "end": "2027-01-23",
-   "percent": 100,
-   "status": "done",
-   "owner": "Claude + Benny",
-   "deps": [
-    "T30"
-   ],
-   "pr": [
-    19
-   ],
-   "deliverables": [
-    "PR #19"
-   ],
-   "notes": "Compliance matrix refresh for Rev E; regulatory path is the least resolved risk. Boom compliance plan delivered (PR #19). Percent from thread status 2026-12-18 06:55Z. Merged into the PR #12 branch 2026-12-18 07:19Z.",
-   "risks": [
-    "R05"
-   ]
-  },
-  {
-   "id": "W21",
-   "group": "g-reve",
-   "name": "Mission fuel and performance",
-   "start": "2026-12-18",
-   "end": "2027-01-09",
-   "percent": 100,
-   "status": "done",
-   "owner": "Claude (performance)",
-   "deps": [
-    "W06",
-    "W08"
-   ],
-   "pr": [
-    37
-   ],
-   "deliverables": [
-    "PR #37"
-   ],
-   "notes": "Started 2026-12-18 07:20Z. Closes fuel with the Rev E drag, duct loss and mass. Percent from thread status 2026-12-18 08:00Z. Delivered as draft PR #37. Recommended fuel load 4.5 kg (5.0 kg tank) for the M1.1 dash at 5 km (4.9 kg at 4 km); 3.3 and 3.7 kg are infeasible. Needs dry mass at most 20.4 kg vs 23.18 kg bottom-up. P(reach M1.1) only 58% at 4 km and 71% at 5 km (thrust +/-6%, drag +/-12%). Track 7.4 mi accel-to-decel; restricted area about 10 x 3 mi.",
-   "risks": [
-    "R01",
-    "R10"
-   ]
-  },
-  {
-   "id": "W22",
-   "group": "g-reve",
-   "name": "Flutter verification with doublet-lattice",
-   "start": "2026-12-18",
-   "end": "2027-01-09",
-   "percent": 100,
-   "status": "done",
-   "owner": "Claude (structures)",
-   "deps": [
-    "W13"
-   ],
-   "pr": [
-    46
-   ],
-   "deliverables": [
-    "PR #46"
-   ],
-   "notes": "Started 2026-12-18 07:20Z. Covers subsonic flap buzz that the piston model (valid from M1.05) cannot. Percent from thread status 2026-12-18 08:00Z. Doublet-lattice work continuing. Reconciling tip-fin flutter with PR #40: earlier margin 0.55-0.61 double-counted fin mass and side force; rigid-root fin gives 4.5 (3.0 with side force off), consistent with PR #40 coupled FE + doublet-lattice margin 3.4-4.0. Rev E.3 PR #46 update in progress. Piston limit below M1.05 now covered by doublet-lattice. Final: tip fins stay at y = 0.221 m on flutter; margin 4.5 vs 1.53 required (8-ply skin 2.9, 6-ply 2.1). Earlier red flag withdrawn (PR #46). Caveats: no wing-fin interference, rigid fin root and fuselage side.",
-   "risks": [
-    "R11"
-   ]
-  },
-  {
-   "id": "W23",
-   "group": "g-reve",
-   "name": "Structural joints and hot-zone fittings",
-   "start": "2026-12-18",
-   "end": "2027-01-16",
-   "percent": 100,
-   "status": "done",
-   "owner": "Claude (structures)",
-   "deps": [
-    "W11",
-    "W09",
-    "W10",
-    "W12"
-   ],
-   "pr": [
-    41
-   ],
-   "deliverables": [
-    "PR #41"
-   ],
-   "notes": "Started 2026-12-18 07:20Z. Wing, canard and fin attach fittings, engine mount, hot-section shielding. Percent from thread status 2026-12-18 08:00Z. Delivered as draft PR #41. Open hatches fail without local face plies (+0.15 kg); x=2.5 m joint margin about +0.35; wing aft lug needs a Ti bolt, 18 mm Ti post and 8 mm polyimide break (lug underside 123 C vs 126 C limit); fin root needs an 8-post stand-off saddle. Net +0.285 kg. Several inputs assumed; radiation onto lugs not modelled.",
-   "risks": [
-    "R04",
-    "R03"
-   ]
-  },
-  {
-   "id": "W24",
-   "group": "g-reve",
-   "name": "Manufacturing plan, costed BOM and schedule",
-   "start": "2026-12-18",
-   "end": "2026-12-18",
-   "percent": 100,
-   "status": "done",
-   "owner": "Claude (manufacturing)",
-   "deps": [
-    "W17"
-   ],
-   "pr": [
-    33
-   ],
-   "deliverables": [
-    "PR #33"
-   ],
-   "notes": "Draft PR #33. Cash cost / P80 / critical path: Lean $39.5k / $53k / 41 wk; Baseline $74.1k / $99k / 36 wk; Full $166.7k / $223k / 31 wk; Baseline recommended (adds thrust-rig phase). Only two prices are vendor-sourced; engine $13,500 is a placeholder; rig air supply assumed. Totals exclude labor (~368 h). Percent from thread status 2026-12-18 08:00Z.",
-   "risks": [
-    "R03"
-   ]
-  },
-  {
-   "id": "W25",
-   "group": "g-reve",
-   "name": "Outboard tip fins vs centre fin: roll authority trade",
-   "start": "2026-12-18",
-   "end": "2027-01-09",
-   "percent": 95,
-   "status": "in-progress",
-   "owner": "Claude (fin)",
-   "deps": [
-    "W12",
-    "W02"
-   ],
-   "pr": [
-    40
-   ],
-   "deliverables": [
-    "PR #40"
-   ],
-   "notes": "Started 2026-12-18. Up/down tip fins at 70% span as Rev E baseline; decide centre fin keep/shrink/delete; structure, mass, wing-joint stiffness, flutter, ground clearance with dolly/skid. Percent from thread status 2026-12-18 09:00Z. RESOLVED: up/down tip fin pairs adopted in the Rev E baseline with a 5 km / about 50 kPa dash limit (PR #40, decision D13). Tip-fin baseline (PR #40) in the Rev E.4 design; flutter reconciled (see W22). REOPENED 12:00Z: tip-fin drag about 226 N (CFD) is high. Proposed fix: thin tip fins from 4.5% to 3.5% t/c (expected about 137 N if drag scales with (t/c)^2; needs CFD check): mass +0.044 kg, flutter screen 1.30, first mode 143 Hz vs 67 Hz required, T/D about 1.07 at 4 km and 1.10 at 5 km. Hybrid centre fin plus tip pairs does not help. E.4 dash Cl_beta is -0.207, so roll hold at dash is 0.64 deg, not 1 deg; reaching 1 deg needs |Cl_beta| <= 0.132 or a larger elevon panel. Corrected CFD: tip-fin baseline costs +98 N over the centre fin at 4.5% t/c and +47 N at 3.5%; wing interference depends on geometry, so the aft-root variant (b) and sweep of (a) are the real tests. 3.0% run and variants a, b, c pending. 3.0% t/c tip fins adopted as provisional baseline for the chain re-run (PR #40): CFD total 585 N, only +21 N over the centre fin (564 N). Up fin skin 0.93 mm, 0.287 kg each, total fin mass +0.108 kg vs 4.5%; first mode 110 Hz vs 67 Hz required; strength margin 1.7; coupled flutter margin 3.7 (3.0 with softened skin) vs 1.15 (1.53 with transonic dip); loads unchanged (1228 N up, 236 N down). T/D estimate about 1.05-1.06 at 4 km. Open: 7 mm root needs a thin foam-and-rib build; sideslip CFD at 3.0% to confirm Cn_beta; no wing-fin flutter interference. Variants a/b/c replace it only if below 585 N. FINAL planform: variant b (aft 60% root) at 3.0% t/c is the CFD winner, in params/tipfins.json (PR #40): up fin 0.292 m tall, 0.16 m root chord; down fin 0.14 m; total area 0.097 m2. Fins 0.857 kg (+0.074 kg vs E.4, up-fin skin 1.5 mm; the standard 1.30 flutter screen would need 1.94 mm, +0.164 kg). First mode 71 Hz vs 67 Hz required; strength margin 0.61 at 1.5 mm; coupled FE flutter margin 2.6-2.8. Wing-root moment per panel 131 N m; wing joint stiffness 6.5 kN m/rad (was 7.4). OPEN: the up-fin root is 4.8 mm thick so the rudder servo no longer fits; needs a servo-in-wing/fuselage with torque tube or dropping the rudder for differential-elevon yaw from the SAS. Also pending: flutter rerun with wing-fin interference, wing-root recheck. Rudder decision made: no-rudder baseline adopted in Rev E.5 (bfa9889); yaw by elevon SAS (R15 closed).",
-   "risks": [
-    "R01",
-    "R10",
-    "R11",
-    "R14",
-    "R15"
-   ]
-  },
-  {
-   "id": "W26",
-   "group": "g-reve",
-   "name": "Rev E.4 integration: tip-fin baseline, dash limit, chapter rebuild",
-   "start": "2026-12-18",
-   "end": "2026-12-20",
-   "percent": 85,
-   "status": "in-progress",
-   "owner": "Claude (Rev E integration)",
-   "deps": [
-    "W25",
-    "W15",
-    "W09"
-   ],
-   "pr": [
-    12
-   ],
-   "deliverables": [
-    "PR #12"
-   ],
-   "notes": "Integration folds PR #40 (tip fins), #43 (balanced elevon panels) and the converged CFD calibration into Rev E.4; mass-cap decision D14 still open. Percent estimated 2026-12-18 10:00Z. Layout decision and full chain re-run held until the corrected CFD lands. Roll hold at M1.1 (servo limit -> hold): 3 km 38% panel 2.75 deg -> 0.63 deg; 38% panel + second servo 5.5 -> 1.27 deg; 5 km 3.56 -> 0.82 deg, with second servo 7.1 -> 1.64 deg. A second servo is the cheapest lever. Tip-fin Cl_beta now -0.208 from the Stab model, matching the fin thread (-0.207). Provisional chain run on 3.0% t/c tip fins (CFD +21 N over centre fin): build, calibrate, analysis, eval, perf, sas_sim done; Monte-Carlo, closure, roll, figures and chapter re-running after a container drop. T/D at M1.1 (CFD-corrected): 1.033 at 3 km, 1.079 at 4 km, 1.128 at 5 km, 1.178 at 6 km, so M1.1 is reachable at 4 km and above with about 8% margin at 4 km. Provisional: the +0.108 kg fin mass is not yet in the bill of mass, so closure numbers are not final. Coordinator asked for reve_roll re-run with the elevon dCm and dCD terms once the delta-a normalisation arrives; record servo bandwidth (at least about 60 rad/s, target 150) in the avionics workbook. Rev E.5 adopted (no-rudder baseline, bfa9889). Chain re-run through Monte-Carlo, closure, roll, figures and chapter (c3dfdf1): P(boom) 75/90/93% at 3/4/5 km (median peak Mach 1.10-1.11, unchanged from previous run); T/D at M1.1 1.09 / 1.14 / 1.19 at 3 / 4 / 5 km.",
-   "risks": [
-    "R10"
-   ]
-  },
-  {
-   "id": "W27",
-   "group": "g-reve",
-   "name": "Boom mass-cap clarification memo and draft waiver request",
-   "start": "2026-12-18",
-   "end": "2026-12-18",
-   "percent": 100,
-   "status": "done",
-   "owner": "Claude (Boom compliance)",
-   "deps": [
-    "W20",
-    "W08"
-   ],
-   "pr": [
-    57
-   ],
-   "deliverables": [
-    "PR #57",
-    "/mnt/project-files/boom/Boom_Mass_Cap_Memo.pdf"
-   ],
-   "notes": "Draft PR #57 (stacked on the Rev E branch). Boom rules section 3.1: maximum takeoff weight 25 kg (55 lb) inclusive of fuel and landing gear, so fuel counts; the page gives no weigh-in method, tolerance or waiver process; contact prize@boomsupersonic.com. Our 24.9 kg cap is self-imposed; the Rev E.5 best case 25.24 kg is 0.24 kg over the rule and the 25.5 kg working target 0.5 kg over; draft asks for an allowance of up to 26 kg. Boom's rules do not mention a recovery parachute (0.4 kg could be dropped, constraint would be range/FAA); separating deployment hardware may conflict with the no-dropping rule, which the draft asks about. Draft does not mention launch method, per Benny's earlier decision. Memo and email NOT SENT: placeholders for team name and contact; registration status unknown. D14 decided by Benny (10:13 AM PT): seek a waiver. Remaining step is Benny's: fill in and send the draft.",
-   "risks": [
-    "R05",
-    "R10"
-   ]
-  }
- ],
- "milestones": [
-  {
-   "id": "M01",
-   "date": "2026-12-11",
-   "name": "Phase 1 and Rev A delivered",
-   "status": "done",
-   "tasks": [
-    "T01",
-    "T10"
-   ]
-  },
-  {
-   "id": "M02",
-   "date": "2026-12-12",
-   "name": "Rev B: cap met, area-rule error found",
-   "status": "done",
-   "tasks": [
-    "T11"
-   ]
-  },
-  {
-   "id": "M03",
-   "date": "2026-12-13",
-   "name": "Rev C fin accepted (PR #4 merged)",
-   "status": "done",
-   "tasks": [
-    "T13"
-   ]
-  },
-  {
-   "id": "M04",
-   "date": "2026-12-13",
-   "name": "Layout C adopted for Rev E (Benny to confirm)",
-   "status": "done",
-   "tasks": [
-    "T22"
-   ]
-  },
-  {
-   "id": "M05",
-   "date": "2027-01-16",
-   "name": "Configuration frozen, models verified",
-   "status": "planned",
-   "tasks": [
-    "T30",
-    "T39"
-   ]
-  },
-  {
-   "id": "M06",
-   "date": "2027-03-13",
-   "name": "Engine tests done: thrust margin confirmed or redesign",
-   "status": "planned",
-   "tasks": [
-    "T42"
-   ]
-  },
-  {
-   "id": "M07",
-   "date": "2027-05-15",
-   "name": "Airframe ready for flight",
-   "status": "planned",
-   "tasks": [
-    "T44"
-   ]
-  },
-  {
-   "id": "M08",
-   "date": "2027-06-30",
-   "name": "Supersonic flight attempt window closes (estimate)",
-   "status": "planned",
-   "tasks": [
-    "T46"
-   ]
-  },
-  {
-   "id": "M09",
-   "date": "2026-12-13",
-   "name": "Rev E configuration frozen (canard-delta)",
-   "status": "done",
-   "tasks": [
-    "T30"
-   ]
-  },
-  {
-   "id": "M09",
-   "date": "2027-01-16",
-   "name": "Rev E package complete (20 workstreams reviewed)",
-   "status": "planned",
-   "tasks": [
-    "W01",
-    "W20"
-   ]
-  }
- ],
- "decisions": [
-  {
-   "id": "D01",
-   "date": "2026-12-11",
-   "text": "Target M1.2, budget a variable with options, Boom rules govern, all build methods available.",
-   "by": "Benny",
-   "tasks": [
-    "T01"
-   ]
-  },
-  {
-   "id": "D02",
-   "date": "2026-12-11",
-   "text": "Approved mass reduction, CFD refinement and thrust rig plan.",
-   "by": "Benny",
-   "tasks": [
-    "T11",
-    "T40"
-   ]
-  },
-  {
-   "id": "D03",
-   "date": "2026-12-12",
-   "text": "M1.1 is the design point; test at 4-5 km (13-16 kft). M1.2 stays a stretch.",
-   "by": "Benny",
-   "tasks": [
-    "T11"
-   ]
-  },
-  {
-   "id": "D04",
-   "date": "2026-12-12",
-   "text": "Do not send Boom the M1.02 / rail-launch query. Assume thrust rig approved. 3-D CFD and Monte-Carlo refresh approved.",
-   "by": "Benny",
-   "tasks": [
-    "T03",
-    "T12"
-   ]
-  },
-  {
-   "id": "D05",
-   "date": "2026-12-13",
-   "text": "Rev C fin accepted (Cn_beta 0.10); aft-body redesign and engine-thrust study approved. US customary units in deliverables.",
-   "by": "Benny",
-   "tasks": [
-    "T13",
-    "T14"
-   ]
-  },
-  {
-   "id": "D06",
-   "date": "2026-12-13",
-   "text": "Rev D wing/tail layout rejected; layout to be chosen by trade study using Constraint-Optimization repo. PR #5 not merged until layout settled.",
-   "by": "Benny",
-   "tasks": [
-    "T14",
-    "T21"
-   ]
-  },
-  {
-   "id": "D07",
-   "date": "2026-12-13",
-   "text": "Coordinator and threads may merge or close PRs at their discretion.",
-   "by": "Benny",
-   "tasks": []
-  },
-  {
-   "id": "D08",
-   "date": "2026-12-13",
-   "text": "Trade study complete. Recommended layout C canard-delta (score 0.725 vs R 0.666). Decision PENDING from Benny. PR #5 stays unmerged until settled.",
-   "by": "Claude (pending Benny)",
-   "tasks": [
-    "T22",
-    "T23"
-   ]
-  },
-  {
-   "id": "D09",
-   "date": "2026-12-13",
-   "text": "Layout C (canard-delta) adopted as Rev E, following the trade study; Benny asleep, to confirm on waking.",
-   "by": "Coordinator (Benny overnight standing order)",
-   "tasks": [
-    "T23",
-    "T30"
-   ]
-  },
-  {
-   "id": "D10",
-   "date": "2026-12-18",
-   "text": "Pause lifted ('Restart at full swing'): 20 parallel Rev E workstreams launched. Gantt and README updated hourly.",
-   "by": "Benny",
-   "tasks": [
-    "W01"
-   ]
-  },
-  {
-   "id": "D11",
-   "date": "2026-12-18",
-   "text": "WITHDRAWN 2026-12-18: launch method alone cannot close the mass cap (replaced by D14).",
-   "by": "Claude (withdrawn)",
-   "tasks": [
-    "W08"
-   ]
-  },
-  {
-   "id": "D12",
-   "date": "2026-12-18",
-   "text": "Open for Benny: manufacturing budget option (recommended Baseline, $74.1k cash / $99k P80, 36 weeks). Needs: engine quote, whether you own an oven, CNC and printer, and which test range.",
-   "by": "Claude (pending Benny)",
-   "tasks": [
-    "W24",
-    "T41"
-   ]
-  },
-  {
-   "id": "D13",
-   "date": "2026-12-18",
-   "text": "Decided by integration (PR #12, 1147963): elevon panels are 38% balanced pivoting panels on DA 26, limited to 2.7-3.6 deg; baseline now uses up/down tip fin pairs plus a 5 km / about 50 kPa dash limit (PR #40).",
-   "by": "Rev E integration",
-   "tasks": [
-    "W15",
-    "W02"
-   ]
-  },
-  {
-   "id": "D14",
-   "date": "2026-12-18",
-   "text": "DECIDED 2026-12-18 10:13 PT by Benny: check the Boom rule and seek a waiver; design continues at about 25.5 kg. Only open item: Benny to fill in the team name and contact in the PR #57 draft memo and send it to Boom.",
-   "by": "Benny",
-   "tasks": [
-    "W08",
-    "W21",
-    "W27"
-   ]
-  },
-  {
-   "id": "D15",
-   "date": "2026-12-18",
-   "text": "Rev E.5: no-rudder baseline adopted; yaw handled by the elevon SAS (bfa9889 on the PR #12 branch).",
-   "by": "Rev E integration",
-   "tasks": [
-    "W25",
-    "W02",
-    "W26"
-   ]
-  }
- ],
- "risks": [
-  {
-   "id": "R01",
-   "name": "Thrust-to-drag margin at M1.1 is thin",
-   "likelihood": "high",
-   "impact": "high",
-   "detail": "T/D at M1.1 only 1.04 (4 km) and 1.09 (5 km). With thrust +/-6% and drag +/-12% (1 sigma) only 58% of samples reach M1.1 at 4 km and 71% at 5 km (mission thread, PR #37); more fuel does not help.",
-   "mitigation": "Refined CFD, test at 4-5 km, aft-body trade, thrust rig."
-  },
-  {
-   "id": "R02",
-   "name": "Mach target vs single-engine capability",
-   "likelihood": "medium",
-   "impact": "high",
-   "detail": "Single P1000 cannot reach M1.2 at 3 km with margin; larger engines or reheat do not fit the 24.9 kg cap.",
-   "mitigation": "M1.1 design point agreed (D03)."
-  },
-  {
-   "id": "R03",
-   "name": "Engine thrust and EGT unverified",
-   "likelihood": "high",
-   "impact": "high",
-   "detail": "Cycle model EGT 842 C vs 750 C datasheet max; no hobby-turbojet supersonic data.",
-   "mitigation": "Thrust rig and ram-air tests (T42)."
-  },
-  {
-   "id": "R04",
-   "name": "Fin and wing flutter, structural margin",
-   "likelihood": "medium",
-   "impact": "high",
-   "detail": "Only a TN 4197 screen; SAS mandatory.",
-   "mitigation": "Unsteady flutter analysis, GVT, FEA rerun."
-  },
-  {
-   "id": "R05",
-   "name": "Regulatory and range access",
-   "likelihood": "medium",
-   "impact": "high",
-   "detail": "14 CFR 91.817/818, 55 lb line, about 12 km track; Boom M&V protocol and rail launch legality unverified.",
-   "mitigation": "Early range outreach; reconsider Boom query."
-  },
-  {
-   "id": "R06",
-   "name": "Configuration churn delays downstream work",
-   "likelihood": "medium",
-   "impact": "medium",
-   "detail": "Layout rejected on 2026-12-13; PR #5 on hold; engine envelope needs vendor drawing.",
-   "mitigation": "Trade study first, single parameter file."
-  },
-  {
-   "id": "R07",
-   "name": "CAD/CFD tool exports unverified",
-   "likelihood": "medium",
-   "impact": "low",
-   "detail": "FreeCAD, XFLR5, OpenVSP imports untested; DUST not run.",
-   "mitigation": "Verify on desktop (T39)."
-  },
-  {
-   "id": "R08",
-   "name": "Layout C low static margin at low Mach",
-   "likelihood": "medium",
-   "impact": "medium",
-   "detail": "Canard-delta has only 3% static margin at M0.3 (52% at M1.1); canard downwash on wing is an assumed value; trade CFD is inviscid.",
-   "mitigation": "S&C model and SAS design in Rev E (T32); canard downwash CFD check."
-  },
-  {
-   "id": "R09",
-   "name": "Supersonic pitch dynamics need a fast servo",
-   "likelihood": "high",
-   "impact": "medium",
-   "detail": "Short period near 50 rad/s (8 Hz), damping 0.15; a 60 rad/s servo reaches only 0.28 with 2x gain margin; 24 Hz servo needed for 0.35 to 0.45.",
-   "mitigation": "Servo selection with bench frequency response; latency at or below 15 ms; trade a smaller canard."
-  },
-  {
-   "id": "R10",
-   "name": "Rev E mass over the cap",
-   "likelihood": "high",
-   "impact": "high",
-   "detail": "Mass closure (Rev E.5): baseline 27.96 kg; best cases 25.24 kg (rail launch) and 25.44 kg (dolly + skid) vs the 25.0 kg Boom rule and 24.9 kg target; 0.26 kg of cheap levers reach about 24.98 kg. Boom rule 3.1 is 25 kg inclusive of fuel and gear; no waiver process is published.",
-   "mitigation": "Decided (D14): check the Boom rule and seek a waiver; design continues at about 25.5 kg. Benny to send the PR #57 draft. Further mass recovery continues in parallel."
-  },
-  {
-   "id": "R11",
-   "name": "Flutter needs mass balance weights",
-   "likelihood": "medium",
-   "impact": "medium",
-   "detail": "Unbalanced 0.3 chord hinges worsen flutter (rudder margin 0.73 vs 1.15). Balancing costs about 0.19 kg; piston model invalid below M1.05.",
-   "mitigation": "Balance weights (44 g/elevon panel, 105 g rudder), doublet-lattice check, GVT (T44)."
-  },
-  {
-   "id": "R12",
-   "name": "Duct loss lowers thrust-to-drag",
-   "likelihood": "high",
-   "impact": "medium",
-   "detail": "Rev E duct loss 4.6-5.2% cuts T/D at M1.1 by about 0.06: 1.05 at 13,100 ft and 1.10 at 16,400 ft; low end 0.93 at 16,400 ft with compressor-map uncertainty.",
-   "mitigation": "Short 2.0 in throat (+21 N), rig measurement of engine-face total pressure."
-  },
-  {
-   "id": "R13",
-   "name": "Static margin calibration (closed)",
-   "likelihood": "low",
-   "impact": "low",
-   "detail": "Closed 2026-12-18: converged CFD calibration adopted (dash SM about +63%). The earlier +2.9% came from unconverged runs.",
-   "mitigation": "Keep SAS robust over the SM family; re-check after the full CFD sweep."
-  },
-  {
-   "id": "R14",
-   "name": "Tip-fin drag and weak roll hold at dash",
-   "likelihood": "medium",
-   "impact": "medium",
-   "detail": "Corrected CFD (M1.1, 3 km): tip fins 662 N at 4.5% t/c, 611 N at 3.5%, 585 N at 3.0% vs 564 N centre fin (+98 / +47 / +21 N). Wing interference barely changes with thickness or taper. Dash Cl_beta -0.207 limits roll hold to 0.64 deg (38% panel, servo limit 2.75 deg). The earlier 226 N figure came from a geometry bug.",
-   "mitigation": "Thin fins to 3.5% t/c (CFD check pending), second elevon servo, corrected CFD tip-fin baseline."
-  },
-  {
-   "id": "R15",
-   "name": "Directional stability and rudder (closed)",
-   "likelihood": "low",
-   "impact": "low",
-   "detail": "Closed 2026-12-18: no-rudder baseline adopted in Rev E.5 (bfa9889 on the PR #12 branch); yaw handled by the elevon SAS. Tip-fin Cn_beta +0.42/rad is covered by the SAS.",
-   "mitigation": "Keep SAS yaw margins in the Rev E.5 chain."
-  },
-  {
-   "id": "R16",
-   "name": "Canard lift at dash far below the model",
-   "likelihood": "medium",
-   "impact": "medium",
-   "detail": "CFD canard dCL at dash is about 4x below the model (centre-fin baseline); the model CFD Cl_da is 2.2x the model value.",
-   "mitigation": "Canard run on the winner geometry, re-calibrate aero model, re-run trim and roll."
-  },
-  {
-   "id": "R17",
-   "name": "Landing static margin uncertain (model vs CFD)",
-   "likelihood": "medium",
-   "impact": "medium",
-   "detail": "Landing SM is +3% at 15% fuel from the unchanged model; the model NP was 0.16 m forward of CFD at M0.9, so the low-Mach margin is probably understated. No CFD below M0.9 yet.",
-   "mitigation": "Low-Mach CFD (M0.6, M0.3) alpha sweep on the winner geometry; then re-calibrate and consider moving the wing aft or shrinking the canard."
-  }
- ]
+  "meta": {
+    "title": "SSRC-1 Program Gantt",
+    "subtitle": "Supersonic RC plane for the Boom Supersonic prize (25 kg MTOW, M>=1.0 for 5 s, two flights same day)",
+    "updated": "2026-12-18T22:25Z",
+    "status_date": "2026-12-18",
+    "repo": "https://github.com/BennyGodwinM/SSRC-Design-Buildup",
+    "chief_engineer": "Benny",
+    "units_note": "US customary with SI in parentheses where quoted in text. Dates after the status date are planning estimates, not commitments.",
+    "baseline": "SSRC-1 Rev E.4 (canard-delta, layout C, up/down tip fin pairs, 5 km / ~50 kPa dash limit): single JetCat P1000-class turbojet (1100 N / 247 lbf static), L 2.8 m (9.2 ft), mass 27.96 kg baseline at full fuel (25.24 kg best case with rail launch and mass levers, 25.44 kg with dolly + skid) vs the 25.0 kg Boom rule and our 24.9 kg target, design point M1.1, test altitude 4-5 km (13-16 kft)."
+  },
+  "groups": [
+    {
+      "id": "g-req",
+      "name": "Requirements and research",
+      "color": "#4C78A8"
+    },
+    {
+      "id": "g-rev",
+      "name": "Design revisions (A to E)",
+      "color": "#59A14F"
+    },
+    {
+      "id": "g-trade",
+      "name": "Configuration trade study",
+      "color": "#E15759"
+    },
+    {
+      "id": "g-comp",
+      "name": "Per-component design and analysis",
+      "color": "#B07AA1"
+    },
+    {
+      "id": "g-test",
+      "name": "Test, build and flight",
+      "color": "#F28E2B"
+    },
+    {
+      "id": "g-doc",
+      "name": "Deliverables and reviews",
+      "color": "#76B7B2"
+    },
+    {
+      "id": "g-reve",
+      "name": "Rev E parallel workstreams",
+      "color": "#9B87F5"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T01",
+      "group": "g-req",
+      "name": "Phase 1: requirements and conceptual design",
+      "start": "2026-12-10",
+      "end": "2026-12-11",
+      "percent": 100,
+      "status": "done",
+      "owner": "Claude (thread: Define supersonic RC plane conceptual design)",
+      "deps": [],
+      "pr": [
+        1
+      ],
+      "deliverables": [
+        "docs/phase1/",
+        "docs/ROADMAP.md"
+      ],
+      "notes": "Compliance matrix, mission, sizing workbook, concept trade. Target Mach set to 1.2 by Benny, later relaxed to M1.1 (D03).",
+      "risks": [
+        "R02"
+      ]
+    },
+    {
+      "id": "T02",
+      "group": "g-req",
+      "name": "Boom Prize rules and RC supersonic research",
+      "start": "2026-12-10",
+      "end": "2026-12-11",
+      "percent": 100,
+      "status": "done",
+      "owner": "Claude (research thread)",
+      "deps": [],
+      "pr": [
+        2
+      ],
+      "deliverables": [
+        "docs/research/",
+        "Project file research/boom-prize-requirements-and-references.md"
+      ],
+      "notes": "Rules: 25 kg MTOW, air-breathing, true M>=1.0 for 5 s level/climbing, reciprocal headings, US persons. Regulatory path (14 CFR 91.817/818, 55 lb line, range access) is the least resolved risk.",
+      "risks": [
+        "R05"
+      ]
+    },
+    {
+      "id": "T03",
+      "group": "g-req",
+      "name": "Boom clarification query (M1.02 indicated, rail launch)",
+      "start": "2026-12-12",
+      "end": "2026-12-12",
+      "percent": 0,
+      "status": "cancelled",
+      "owner": "Benny",
+      "deps": [
+        "T02"
+      ],
+      "pr": [],
+      "deliverables": [],
+      "notes": "Benny decided NOT to send the query on 2026-12-12. Rail-launch cradle legality and M&V protocol remain unverified assumptions.",
+      "risks": [
+        "R05"
+      ]
+    },
+    {
+      "id": "T10",
+      "group": "g-rev",
+      "name": "Rev A: baseline parametric models, CAD, CFD/FEA setups, report",
+      "start": "2026-12-11",
+      "end": "2026-12-11",
+      "percent": 100,
+      "status": "done",
+      "owner": "Claude (thread: Define supersonic RC plane conceptual design)",
+      "deps": [
+        "T01"
+      ],
+      "pr": [
+        1
+      ],
+      "deliverables": [
+        "ssrc1/SSRC1_Technical_Report.pdf",
+        "ssrc1/SSRC1_Design_Workbook.xlsx",
+        "ssrc1/SSRC1_design_review.html",
+        "ssrc1/SSRC1_Design_Review.pptx"
+      ],
+      "notes": "Single P1000 turbojet, T/D 1.12 at M1.2 (marginal), 1.24 at M1.1, mass 0.65 kg over cap. Params in params/ssrc1.json drive every module.",
+      "risks": [
+        "R01",
+        "R03"
+      ]
+    },
+    {
+      "id": "T11",
+      "group": "g-rev",
+      "name": "Rev B: mass closure, fin flutter margin, CFD area-rule correction",
+      "start": "2026-12-11",
+      "end": "2026-12-12",
+      "percent": 100,
+      "status": "done",
+      "owner": "Claude (thread: Close mass and drag risks)",
+      "deps": [
+        "T10"
+      ],
+      "pr": [
+        3
+      ],
+      "deliverables": [
+        "ssrc1b/SSRC1_Technical_Report.pdf",
+        "ssrc1b/thrust_rig_test_plan.md"
+      ],
+      "notes": "Mass 24.68 kg, cap met. CFD found area-rule solver error (boat-tail drag 4x low). T/D at 3 km 1.09/1.02/0.95 at M1.02/1.1/1.2. Open as draft PR #3 (base of PR #4/#5).",
+      "risks": [
+        "R01"
+      ]
+    },
+    {
+      "id": "T12",
+      "group": "g-rev",
+      "name": "3-D CFD and Monte-Carlo refresh",
+      "start": "2026-12-12",
+      "end": "2026-12-12",
+      "percent": 100,
+      "status": "done",
+      "owner": "Claude (thread: Close mass and drag risks)",
+      "deps": [
+        "T11"
+      ],
+      "pr": [
+        3
+      ],
+      "deliverables": [
+        "analysis/cfd3d_runs.json"
+      ],
+      "notes": "Fin drag ~280 N (old fin). T/D below 1 at M1.02 under ~6 km.",
+      "risks": [
+        "R01"
+      ]
+    },
+    {
+      "id": "T13",
+      "group": "g-rev",
+      "name": "Rev C: thin unswept fin, fin CFD scan, US units",
+      "start": "2026-12-12",
+      "end": "2026-12-13",
+      "percent": 100,
+      "status": "done",
+      "owner": "Claude (thread: Redesign swept fin and refine 3D CFD)",
+      "deps": [
+        "T12"
+      ],
+      "pr": [
+        4
+      ],
+      "deliverables": [
+        "ssrc1c/SSRC1_Technical_Report.pdf",
+        "ssrc1c/SSRC1_Design_Workbook.xlsx"
+      ],
+      "notes": "Swept fin does not pay (Cn_beta floor grows area). Adopted 4.5% t/c fin, 0.109 m2, 82 Hz. PR #4 merged 2026-12-13.",
+      "risks": [
+        "R01",
+        "R04"
+      ]
+    },
+    {
+      "id": "T14",
+      "group": "g-rev",
+      "name": "Rev D: body-fitted aft-body CFD, aft-body and fin redesign, engine study",
+      "start": "2026-12-13",
+      "end": "2026-12-13",
+      "percent": 90,
+      "status": "on-hold",
+      "owner": "Claude (thread: Cut aft-body drag and study engine thrust)",
+      "deps": [
+        "T13"
+      ],
+      "pr": [
+        5
+      ],
+      "deliverables": [
+        "ssrc1d/SSRC1_Technical_Report.pdf",
+        "ssrc1d/SSRC1_Design_Workbook.xlsx",
+        "ssrc1d/SSRC1_design_review.html"
+      ],
+      "notes": "Body drag 417 to 235 N, T/D at M1.1 1.04 (3 km) / 1.14 (5 km), mass 24.22 kg. Draft PR #5 not to be merged until layout settled. Rev D wing/tail layout rejected by Benny (D06); aft-body findings still valid.",
+      "risks": [
+        "R01",
+        "R06"
+      ]
+    },
+    {
+      "id": "T20",
+      "group": "g-trade",
+      "name": "Layout critique and wing/tail alternatives sketch",
+      "start": "2026-12-13",
+      "end": "2026-12-13",
+      "percent": 100,
+      "status": "done",
+      "owner": "Claude (thread: Cut aft-body drag...)",
+      "deps": [
+        "T14"
+      ],
+      "pr": [
+        5
+      ],
+      "deliverables": [
+        "ssrc1d/images/layout_options.png"
+      ],
+      "notes": "Produced after Benny rejected the Rev D wing/tail layout.",
+      "risks": []
+    },
+    {
+      "id": "T21",
+      "group": "g-trade",
+      "name": "Trade study setup using BennyGodwinM/Constraint-Optimization",
+      "start": "2026-12-13",
+      "end": "2026-12-13",
+      "percent": 100,
+      "status": "done",
+      "owner": "Claude (trade-study thread)",
+      "deps": [
+        "T20"
+      ],
+      "pr": [
+        7,
+        9
+      ],
+      "deliverables": [
+        "trade/",
+        "https://bennygodwinm.github.io/SSRC-Design-Buildup/trade/",
+        "trade/data/LAYOUT_TRADE.md",
+        "https://github.com/bennygodwinm/constraint-optimization"
+      ],
+      "notes": "Trade harness wired to Constraint-Optimization (ACD) for constraint margins plus SSRC-1 models for layout coefficients. Five candidates (R Rev D, A trapezoid+tail, B tailless delta, C canard-delta, D trapezoid+engine forward), 12 weighted criteria. Report and concept wiki published at /trade/ (PRs #7, #9).",
+      "risks": [
+        "R06"
+      ]
+    },
+    {
+      "id": "T22",
+      "group": "g-trade",
+      "name": "Run trade study, 3-D CFD on finalists, score layouts",
+      "start": "2026-12-13",
+      "end": "2026-12-13",
+      "percent": 100,
+      "status": "done",
+      "owner": "Claude + Benny (decision)",
+      "deps": [
+        "T21"
+      ],
+      "pr": [
+        7,
+        9
+      ],
+      "deliverables": [
+        "trade/data/trade_score.json",
+        "trade/data/cfd3d_runs.json",
+        "https://bennygodwinm.github.io/SSRC-Design-Buildup/trade/"
+      ],
+      "notes": "CFD-corrected totals: C canard-delta 0.725, D 0.693, R (Rev D) 0.666, A 0.631, B 0.585. C wins 58% of random-weight trials (95% with qualitative scores perturbed by +/-0.2). 3-D Euler drag at M1.1, 3 km: R 619 N, C 560 N, D 555 N. Caveats: C has only 3% static margin at M0.3 (52% at M1.1), canard downwash assumed, A and B not CFD-checked, inviscid only.",
+      "risks": [
+        "R06",
+        "R08"
+      ]
+    },
+    {
+      "id": "T23",
+      "group": "g-trade",
+      "name": "Benny layout decision (C canard-delta recommended)",
+      "start": "2026-12-13",
+      "end": "2026-12-13",
+      "percent": 100,
+      "status": "done",
+      "owner": "Coordinator (per Benny overnight order)",
+      "deps": [
+        "T22"
+      ],
+      "pr": [],
+      "deliverables": [
+        "https://bennygodwinm.github.io/SSRC-Design-Buildup/trade/"
+      ],
+      "notes": "Layout C (canard-delta) chosen 2026-12-13 per trade study (0.725 vs D 0.693 vs R 0.666). Benny to review in the morning; reversible until engine purchase (T41).",
+      "risks": [
+        "R06"
+      ]
+    },
+    {
+      "id": "T30",
+      "group": "g-comp",
+      "name": "Rev E: freeze configuration, rebuild parametric models",
+      "start": "2026-12-13",
+      "end": "2026-12-13",
+      "percent": 100,
+      "status": "done",
+      "owner": "Claude (thread: Develop canard-delta Rev E overnight)",
+      "deps": [
+        "T23"
+      ],
+      "pr": [],
+      "deliverables": [
+        "params/ssrc1_revE.json",
+        "src/ssrc/reve.py",
+        "cad/revE/",
+        "exports/revE/",
+        "freecad/ssrc1_revE_build.FCMacro"
+      ],
+      "notes": "Parametric Rev E: canard 0.035 m2, delta 0.25 m2, fin 0.11 m2. STEP, OpenVSP, AVL, XFLR5 and FreeCAD macro generated from the parameter file. FreeCAD/OpenVSP imports still unverified (T39).",
+      "risks": [
+        "R01"
+      ]
+    },
+    {
+      "id": "T31",
+      "group": "g-comp",
+      "name": "Refined full-aircraft 3-D CFD (second order, trimmed fin)",
+      "start": "2026-12-13",
+      "end": "2026-12-30",
+      "percent": 50,
+      "status": "in-progress",
+      "owner": "Claude",
+      "deps": [
+        "T23"
+      ],
+      "pr": [],
+      "deliverables": [],
+      "notes": "Rev E 3-D Euler (12.5 mm): 607 N vs Rev D 619 N (fin 110 N, canard 74 N). Refined mesh, viscous check and canard-wake validation still to do.",
+      "risks": [
+        "R01"
+      ]
+    },
+    {
+      "id": "T32",
+      "group": "g-comp",
+      "name": "S&C model: derivatives, trim, SAS design inputs",
+      "start": "2026-12-13",
+      "end": "2027-01-09",
+      "percent": 60,
+      "status": "in-progress",
+      "owner": "Claude",
+      "deps": [
+        "T30"
+      ],
+      "pr": [],
+      "deliverables": [
+        "src/ssrc/stability.py"
+      ],
+      "notes": "Done: VLM canard wake (wing lift 0.80x), static margin vs Mach and fuel CG, trim, pitch and yaw SAS first pass, two lateral sign bugs fixed. To do: supersonic wake check, 6-DOF model, servo selection.",
+      "risks": [
+        "R04"
+      ]
+    },
+    {
+      "id": "T33",
+      "group": "g-comp",
+      "name": "FEA rerun for all structures (wing moved, new loads)",
+      "start": "2026-12-13",
+      "end": "2027-01-09",
+      "percent": 45,
+      "status": "in-progress",
+      "owner": "Claude",
+      "deps": [
+        "T30"
+      ],
+      "pr": [],
+      "deliverables": [
+        "src/ssrc/export_fea.py"
+      ],
+      "notes": "Rev E FEA done (CalculiX, homogeneous equivalents): wing first mode 275 Hz (floor 250 Hz), canard 540 Hz, fin 68 Hz solid / 82 Hz shell, mount frame 29 MPa. Engine cut-out through the wing root not modelled.",
+      "risks": [
+        "R04"
+      ]
+    },
+    {
+      "id": "T34",
+      "group": "g-comp",
+      "name": "Flutter: unsteady analysis and GVT plan",
+      "start": "2026-12-13",
+      "end": "2027-01-23",
+      "percent": 10,
+      "status": "in-progress",
+      "owner": "Claude",
+      "deps": [
+        "T33"
+      ],
+      "pr": [],
+      "deliverables": [],
+      "notes": "Panel-flutter screens: wing 2.5, canard 4.2, fin 1.30 to 1.44. Unsteady analysis and GVT plan remain.",
+      "risks": [
+        "R04"
+      ]
+    },
+    {
+      "id": "T35",
+      "group": "g-comp",
+      "name": "Engine installation: tail-cone envelope, heat shield, hot tailpipe",
+      "start": "2026-12-20",
+      "end": "2027-01-16",
+      "percent": 0,
+      "status": "planned",
+      "owner": "Claude + Benny (vendor drawing)",
+      "deps": [
+        "T23"
+      ],
+      "pr": [],
+      "deliverables": [],
+      "notes": "Needs vendor tail-cone drawing; 8 mm clearance and hot tailpipe (+0.2 kg modelled).",
+      "risks": [
+        "R03",
+        "R06"
+      ]
+    },
+    {
+      "id": "T36",
+      "group": "g-comp",
+      "name": "Per-component drawings, interfaces and BOM",
+      "start": "2027-01-09",
+      "end": "2027-02-20",
+      "percent": 0,
+      "status": "planned",
+      "owner": "Claude",
+      "deps": [
+        "T32",
+        "T33",
+        "T35"
+      ],
+      "pr": [],
+      "deliverables": [],
+      "notes": "Build method per part (3D print, composites, CNC). FreeCAD parametric source cross-linked so changes flow down.",
+      "risks": []
+    },
+    {
+      "id": "T37",
+      "group": "g-comp",
+      "name": "Systems: avionics, SAS, air-data redundancy, failsafe, telemetry",
+      "start": "2027-01-16",
+      "end": "2027-02-27",
+      "percent": 0,
+      "status": "planned",
+      "owner": "Claude",
+      "deps": [
+        "T32"
+      ],
+      "pr": [],
+      "deliverables": [],
+      "notes": "Altitude hold, air-data redundancy and measurement plan, failsafe.",
+      "risks": [
+        "R05"
+      ]
+    },
+    {
+      "id": "T38",
+      "group": "g-comp",
+      "name": "Six-DOF simulation and Monte-Carlo (current design)",
+      "start": "2026-12-13",
+      "end": "2027-02-13",
+      "percent": 30,
+      "status": "in-progress",
+      "owner": "Claude",
+      "deps": [
+        "T32",
+        "T31"
+      ],
+      "pr": [],
+      "deliverables": [
+        "analysis/mc_revD.json"
+      ],
+      "notes": "Dynamic 3-DOF Monte-Carlo with the canard model done (P pass 82/92/92 % at 3/4/5 km, N=40, simple autopilot). 6-DOF with SAS and servo model still to do.",
+      "risks": [
+        "R01"
+      ]
+    },
+    {
+      "id": "T39",
+      "group": "g-comp",
+      "name": "Verify FreeCAD, XFLR5 and OpenVSP model imports",
+      "start": "2026-12-26",
+      "end": "2027-01-05",
+      "percent": 0,
+      "status": "planned",
+      "owner": "Claude + Benny (needs desktop binaries)",
+      "deps": [
+        "T30"
+      ],
+      "pr": [],
+      "deliverables": [],
+      "notes": "Files generated but unverified (no binaries in container).",
+      "risks": [
+        "R07"
+      ]
+    },
+    {
+      "id": "T40",
+      "group": "g-test",
+      "name": "Thrust rig test plan",
+      "start": "2026-12-11",
+      "end": "2026-12-12",
+      "percent": 100,
+      "status": "done",
+      "owner": "Claude",
+      "deps": [
+        "T11"
+      ],
+      "pr": [
+        3
+      ],
+      "deliverables": [
+        "docs/thrust_rig_test_plan.md",
+        "ssrc1b/thrust_rig_test_plan.md"
+      ],
+      "notes": "Plan written; thrust rig assumed approved by Benny (2026-12-12). Must settle model EGT 842 C vs 750 C datasheet limit.",
+      "risks": [
+        "R03"
+      ]
+    },
+    {
+      "id": "T41",
+      "group": "g-test",
+      "name": "Engine purchase and thrust rig build",
+      "start": "2027-01-09",
+      "end": "2027-02-20",
+      "percent": 0,
+      "status": "planned",
+      "owner": "Benny + Claude",
+      "deps": [
+        "T40",
+        "T23"
+      ],
+      "pr": [],
+      "deliverables": [],
+      "notes": "Budget is a variable. Do not buy before layout and tail-cone envelope are settled.",
+      "risks": [
+        "R03"
+      ]
+    },
+    {
+      "id": "T42",
+      "group": "g-test",
+      "name": "Static thrust and ram-air engine tests",
+      "start": "2027-02-20",
+      "end": "2027-03-13",
+      "percent": 0,
+      "status": "planned",
+      "owner": "Benny + Claude",
+      "deps": [
+        "T41"
+      ],
+      "pr": [],
+      "deliverables": [],
+      "notes": "Output: measured thrust, mass flow, EGT, installation loss. Gate for the M1.1 thrust margin (T4 -50 K or installation 0.90 removes it at 3 km).",
+      "risks": [
+        "R03"
+      ]
+    },
+    {
+      "id": "T43",
+      "group": "g-test",
+      "name": "Airframe build (printing, composites, CNC)",
+      "start": "2027-02-20",
+      "end": "2027-04-24",
+      "percent": 0,
+      "status": "planned",
+      "owner": "Benny",
+      "deps": [
+        "T36"
+      ],
+      "pr": [],
+      "deliverables": [],
+      "notes": "All build methods available per Benny.",
+      "risks": [
+        "R04"
+      ]
+    },
+    {
+      "id": "T44",
+      "group": "g-test",
+      "name": "Ground vibration test and systems integration",
+      "start": "2027-04-24",
+      "end": "2027-05-15",
+      "percent": 0,
+      "status": "planned",
+      "owner": "Benny + Claude",
+      "deps": [
+        "T43",
+        "T34",
+        "T37"
+      ],
+      "pr": [],
+      "deliverables": [],
+      "notes": "GVT closes the flutter screen.",
+      "risks": [
+        "R04"
+      ]
+    },
+    {
+      "id": "T45",
+      "group": "g-test",
+      "name": "Range access, FAA path and flight cards",
+      "start": "2027-01-16",
+      "end": "2027-04-24",
+      "percent": 0,
+      "status": "planned",
+      "owner": "Benny",
+      "deps": [
+        "T02"
+      ],
+      "pr": [],
+      "deliverables": [],
+      "notes": "Supersonic needs about 12 km straight track. Regulatory: 14 CFR 91.817/818, 55 lb line.",
+      "risks": [
+        "R05"
+      ]
+    },
+    {
+      "id": "T46",
+      "group": "g-test",
+      "name": "Envelope-expansion flight test at 4-5 km",
+      "start": "2027-05-15",
+      "end": "2027-06-30",
+      "percent": 0,
+      "status": "planned",
+      "owner": "Benny",
+      "deps": [
+        "T44",
+        "T45",
+        "T42"
+      ],
+      "pr": [],
+      "deliverables": [],
+      "notes": "Subsonic first, then step up in Mach. Design point M1.1, M1.2 is a stretch needing about 5 km.",
+      "risks": [
+        "R01",
+        "R05"
+      ]
+    },
+    {
+      "id": "T50",
+      "group": "g-doc",
+      "name": "NASA NTRS-style report, deck, HTML review, workbook (per revision)",
+      "start": "2026-12-11",
+      "end": "2026-12-13",
+      "percent": 100,
+      "status": "done",
+      "owner": "Claude",
+      "deps": [],
+      "pr": [
+        1,
+        3,
+        4,
+        5
+      ],
+      "deliverables": [
+        "ssrc1/",
+        "ssrc1b/",
+        "ssrc1c/",
+        "ssrc1d/"
+      ],
+      "notes": "Built by src/ssrc/build_report.py, build_deck.py from the single parameter file.",
+      "risks": []
+    },
+    {
+      "id": "T51",
+      "group": "g-doc",
+      "name": "Hourly status updates to Benny",
+      "start": "2026-12-13",
+      "end": "2026-12-20",
+      "percent": 10,
+      "status": "in-progress",
+      "owner": "Claude (coordinator)",
+      "deps": [],
+      "pr": [],
+      "deliverables": [],
+      "notes": "Requested 2026-12-13 06:09Z. Gantt chart kept current as part of each update.",
+      "risks": []
+    },
+    {
+      "id": "T52",
+      "group": "g-doc",
+      "name": "Gantt chart on GitHub Pages",
+      "start": "2026-12-13",
+      "end": "2026-12-13",
+      "percent": 100,
+      "status": "done",
+      "owner": "Claude (this thread)",
+      "deps": [],
+      "pr": [],
+      "deliverables": [
+        "gantt/"
+      ],
+      "notes": "Gantt live on GitHub Pages, Benny brand, data in gantt/data/schedule.json. README is generated from the same file (gantt/build_readme.py).",
+      "risks": []
+    },
+    {
+      "id": "T53",
+      "group": "g-doc",
+      "name": "Final design report, deck and models (Rev E package)",
+      "start": "2027-02-20",
+      "end": "2027-03-13",
+      "percent": 0,
+      "status": "planned",
+      "owner": "Claude",
+      "deps": [
+        "T36",
+        "T38"
+      ],
+      "pr": [],
+      "deliverables": [],
+      "notes": "Long NTRS-style report, Excel estimates, sim files, OpenVSP models, aero and S&C models.",
+      "risks": []
+    },
+    {
+      "id": "T54",
+      "group": "g-doc",
+      "name": "README: project status and schedule (generated from schedule.json)",
+      "start": "2026-12-13",
+      "end": "2026-12-13",
+      "percent": 100,
+      "status": "done",
+      "owner": "Claude (this thread)",
+      "deps": [
+        "T52"
+      ],
+      "pr": [],
+      "deliverables": [
+        "README.md",
+        "gantt/build_readme.py"
+      ],
+      "notes": "Run python3 gantt/build_readme.py after editing schedule.json; CI fails if README is stale.",
+      "risks": []
+    },
+    {
+      "id": "T15",
+      "group": "g-rev",
+      "name": "Rev E: canard-delta configuration, wake, S&C, SAS, report",
+      "start": "2026-12-13",
+      "end": "2026-12-14",
+      "percent": 85,
+      "status": "in-progress",
+      "owner": "Claude (thread: Develop canard-delta Rev E overnight)",
+      "deps": [
+        "T23"
+      ],
+      "pr": [],
+      "deliverables": [
+        "docs/revE/SSRC1_RevE_Report.html",
+        "docs/revE/SSRC1_RevE_Workbook.xlsx"
+      ],
+      "notes": "Mass 24.85 kg after MR7. T/D M1.1 1.06 (3 km), 1.15 (5 km); ACD T/W margin -6.6 %. Report, deck, workbook, FEA, MC, ACD done (docs/revE, PR 12). Open: SAS with servo model, supersonic wake check, thrust rig.",
+      "risks": [
+        "R09",
+        "R10"
+      ]
+    },
+    {
+      "id": "W01",
+      "group": "g-reve",
+      "name": "Stability and control: derivatives, trim, static margin vs Mach",
+      "start": "2026-12-18",
+      "end": "2027-01-09",
+      "percent": 100,
+      "status": "done",
+      "owner": "Claude (Rev E S&C)",
+      "deps": [
+        "T30"
+      ],
+      "pr": [
+        12
+      ],
+      "deliverables": [
+        "PR #12"
+      ],
+      "notes": "Top priority. Static margin vs Mach and fuel-transfer CG policy done in reve_analysis; two sign errors in stability.py fixed (Cn_r, Cl_b). Layout C has 3% static margin at M0.3 (R08). Static margin and trim done; SAS plant models at 17 envelope points. Percent from thread status 2026-12-18 06:55Z. Rev E.3 dash margin at M1.1 with 60% fuel +10%; +1% at M1.05 and -1% at M1.1 with 15% fuel (CFD-calibrated, pessimistic); subsonic +15% (60% fuel), +3% at landing. SAS peak sensitivity at most 1.97. Landing approach 103 kt (CLmax 0.92). Monte-Carlo P(pass) 78/90/93% at 3/4/5 km. Recalibrated on variant b (NP 2.131 m, CL_alpha 2.72/rad): dash SM +52% at M1.1 with 60% fuel (+58% at M1.2); subsonic SM 17% at M0.3 with 60% fuel. Canard trim at M1.1, 3 km: 2.2 deg at 1 g and 6.5 deg at 3 g; load-factor limit 9.2 g. Canard authority scale 0.255 needs the canard +10 deg run to confirm. Pushed as c3dfdf1 on the PR #12 branch. Canard calibrated on CFD dCm: model scale Cm_delta x 0.43 (0.32/rad at M1.1, 3 km), net CL_delta x 0.041, damping lift-slope x 0.365. Trim at M1.1: 1.6 deg at 1 g, 4.7 deg at 3 g; load-factor limit 12.7 g. Pitch SAS at dash: zeta 0.35, Ms 1.51, PM 74 deg at 3 km; zeta 0.35, Ms 1.45, PM 71 deg at 5 km. Monte-Carlo unchanged (75/90/93%); p90 canard deflection 1.7-2.2 deg. Transonic NP schedule recalibrated to M0.9 CFD (NP 2.174 m, CL_alpha 3.18) and M1.1 (2.131 m, 2.72), blended over M0.9-1.1; raw model put M0.9 NP 2.012 m, 0.16 m forward of CFD. SM at 60% fuel before to now: M0.9 26.5% to 60.1%; M0.95 33.6% to 64.3%; M1.05 42.9% to 51.8%; M1.1 52.0% and M1.2 58.0% unchanged (the M0.8 44.6% is a fade-in artifact; no CFD below M0.9). Pitch SAS closes at every point from M0.8 to M1.2 (zeta 0.35-0.36, Ms 1.4-1.9, PM 47-74 deg; worst M0.95). Canard trim under 1.7 deg at 1 g. Monte-Carlo unchanged 75/90/93%. Landing SM (+3% at 15% fuel, model unchanged below M0.9) is probably understated: if the model is 0.16 m too far forward at M0.3, the wing could move aft or the canard shrink. Work committed locally (cf01469); the push to the PR #12 branch hit GitHub 503 four times and will be retried. 21:43Z: M0.9 recalibration (cf01469) pushed to claude/project-thread-7fbkyc. Raw model M0.6 NP 1.858 m, ~0.20 m forward of CFD; M0.6 anchor not applied yet, waits for final M0.6 NP (~1.5 h). Current landing SM kept as conservative basis.",
+      "risks": [
+        "R08",
+        "R09",
+        "R13",
+        "R17"
+      ]
+    },
+    {
+      "id": "W02",
+      "group": "g-reve",
+      "name": "SAS: pitch SAS and yaw damper design, servo bandwidth",
+      "start": "2026-12-18",
+      "end": "2027-01-16",
+      "percent": 100,
+      "status": "done",
+      "owner": "Claude (Rev E S&C)",
+      "deps": [
+        "W01"
+      ],
+      "pr": [
+        38
+      ],
+      "deliverables": [
+        "PR #38"
+      ],
+      "notes": "Pitch SAS and yaw damper first-pass designed. Supersonic pitch dynamics need a fast servo (R09). Plant models, notch at 59 Hz, 6-DOF sim written; 136-optimization batch running (~30 min), then gain schedule and gust, nz, limit-cycle scenarios. Percent from thread status 2026-12-18 06:55Z. Production run on the merged Rev E.3 baseline: pitch design per Mach node over SM -10% to +34%, roll/yaw per point; gain schedule and 6-DOF scenarios next. Scheduled pitch/roll/yaw control law and servo requirements delivered as draft PR #38 (SM family -10% to +34%). SAS in PR #38. Rerun on the Rev E.4 tip-fin baseline: landing Dutch roll combined law zeta 0.5; pitch, lateral, gain table, 6-DOF scenarios, roll authority at the split-elevon limit, turbulence and sensor-failure cases rerun. Report and PR #38 update in progress. Rev E.4 rerun finished and pushed to PR #38 (report, chapter, handoff, sim export). Needs a re-check of SAS gains and margins with the tip-fin Cn_beta of +0.42/rad (62% lower); SAS must supply yaw stiffness. Weigh against dropping the rudder. No-rudder check rerun with CFD derivatives (Cl_da -0.114, Cn_da +0.001), pushed to PR #38: landing at 15% fuel zeta -0.18 to 0.50-0.51 (GM-down 12-13 dB, GM-up 14-16 dB, PM 56-57 deg); takeoff zeta -0.12 to 0.47-0.49. At dash M1.1 an elevon yaw damper adds almost nothing (zeta 0.13-0.15 vs 0.14 open loop), so dash stays open loop. CFD Cl_da is 2.2x the model value: elevons hold roughly 2-2.5 deg of sideslip at M1.1. Caveat: low-speed Cl_da still the model value. Servo bandwidth requirement: at least about 60 rad/s, target 150. Baseline holds without a rudder; awaiting integration decision.",
+      "risks": [
+        "R09",
+        "R15"
+      ]
+    },
+    {
+      "id": "W03",
+      "group": "g-reve",
+      "name": "3-D CFD of Rev E (canard-delta), second order",
+      "start": "2026-12-18",
+      "end": "2027-01-02",
+      "percent": 94,
+      "status": "in-progress",
+      "owner": "Claude (CFD)",
+      "deps": [
+        "T30"
+      ],
+      "pr": [
+        34
+      ],
+      "deliverables": [
+        "PR #34"
+      ],
+      "notes": "Rev E case running; folds into PR #12. Inviscid Euler; refinement study to follow. 252k-cell mesh; M1.1 alpha 0 baseline CD 0.0358. Restarts of 10 ms not converged (CL drifts), so runs use 16 ms and report spread. Queue: alpha, beta and control deflections. Percent from thread status 2026-12-18 06:55Z. M1.1 alpha -2/0/4/8 and beta 4 done (first look CL_alpha 2.8/rad, Cm_alpha -1.0/rad). Static margin disagrees with the Rev E model (+36% CFD vs +2.9%); extending runs to 56 ms to test convergence. Time-convergence done: alpha 0 settles by 20 ms, alpha 4/-2 by about 52 ms; converged CL_alpha 2.56/rad, NP about 2.175 m, SM about +35% at M1.1. Extending alpha 8 and beta 4, then Cl_beta, canard-off sweep, mesh study, control increments. Converged at 56 ms (M1.1): CL_alpha 2.56/rad, NP 2.175 m (SM +35%), Cl_beta -0.565/rad, Cn_beta +1.12/rad. Canard-off alpha -2 shows the canard adds little (CL -0.118 vs -0.123). Tip-fin geometry added; queue: canard-off alpha +4, canard +10, tip-fin baseline with beta and control increments, M0.9; mesh study, canard hinge moments and low-speed cases remain (about 40 min per case). Canard-off NP 2.22 m (vs 2.175 m with canard); canard +10 deg gives dCm +0.044. Tip-fin baseline running (20 of 56 ms), then beta, elevon, aileron, rudder, alpha pair, M0.9. Found a tip-fin geometry bug in the CFD builder (down-fin sweep 27 vs 45.7 deg) and fixed it; earlier tip-fin rows superseded. Now running the corrected tip-fin baseline at 4.5% t/c (43 of 56 ms), then 3.5% and 3.0% t/c with per-patch force split. Corrected tip-fin CFD at M1.1, 3 km: total 662 N at 4.5% t/c, 611 N at 3.5% t/c, vs 564 N for the centre-fin Rev E (+98 N and +47 N). Patch split 4.5% to 3.5%: up fins 101 to 67 N, down fins 37 to 23 N, wing 140 to 131 N, body 380 to 386 N. Fin drag follows t^2 but wing interference barely changes with thickness. 3.0% run finishing, then variants a, b, c (about 35 min each). Tip-fin variant (a) (up-fin taper 0.20, LE sweep 33.8 deg, 4.5% t/c): 642 N vs 662 N original; wing interference unchanged (142 vs 140 N). 3.0% t/c total 585 N. Variants (b) and (c) running (about 35 min each). 3.0% t/c is the baseline. Next: variant b (aft 60% root) at 3.0% t/c, then sideslip (beta 4) and elevon, aileron, rudder runs on the winning 3.0% geometry. Sideslip on the winner (variant b, 3.0% t/c; M1.1, 3 km, beta 4 deg, 36 ms so a few % uncertain): CY_beta -1.66, Cl_beta -0.19, Cn_beta +0.42 per rad vs centre fin -2.12, -0.565, +1.12. Tip fins cut dihedral effect by about 2/3 and directional stability by 62%. Elevon, aileron, rudder +10 deg runs follow (about an hour). Awaiting the delta-a normalisation (each elevon vs full difference) for Cl_da = -0.114/rad to send to the Rev E thread; canard dCL at dash is about 4x below the model (from the centre-fin baseline), so a canard run on the winner geometry would firm it up. Roll authority runs (elevon, aileron, rudder +10 deg) in progress. Tip-fin winner (variant b, 3.0% t/c): total 534 N; beta 4, elevon, aileron and alpha -2/+4 done; NP 2.131 m (SM +26% in CFD). Canard +10 deg on the winner geometry running, then M0.9, mesh convergence and low-speed M0.15 cases. Contour script working. M0.9 baseline on the winner geometry CD 0.0165; M0.9 alpha +4 and -2 running (about 35 min each). Canard +10 deg done (dCm +0.0579, dCL +0.0024 per 10 deg). Mesh convergence and M0.15 high-alpha cases remain; REPORT.md, chapter.json, database and figure builder drafted. PRIORITY request (Rev E thread): low-Mach alpha sweep on the winner geometry at M0.6 (and M0.3 if Euler is usable), alpha -2/0/+4 plus canard +10, report NP to the Rev E thread; runs ahead of or alongside the mesh-convergence study because landing static margin may be understated. Update 21:11Z: coarse-mesh (25 mm) alpha 0 done for the mesh study; M0.6 baseline done (CD 0.0099, CL 0.009); M0.6 alpha +4 running (about 45 min), then alpha -2 and canard +10 (answers the landing-margin request R17); mesh convergence (coarse alpha 4, 12.5 mm, 6.25 mm) and M0.15 RANS high-alpha cases follow. 22:02Z: M0.6 baseline and alpha +4 done; provisional NP 2.061 m (SM +11%) sent to Rev E; alpha -2 finishing, canard +10 next (~45 min).",
+      "risks": [
+        "R01",
+        "R13",
+        "R16",
+        "R17"
+      ]
+    },
+    {
+      "id": "W04",
+      "group": "g-reve",
+      "name": "DUST vortex-particle model and results",
+      "start": "2026-12-18",
+      "end": "2027-01-09",
+      "percent": 100,
+      "status": "done",
+      "owner": "Claude (CFD)",
+      "deps": [
+        "T30"
+      ],
+      "pr": [
+        20
+      ],
+      "deliverables": [
+        "PR #20"
+      ],
+      "notes": "DUST not yet run (needs build from source). Cross-check for canard wake and S&C. Low-speed DUST model delivered; PR #20 open. Percent from thread status 2026-12-18 06:55Z. Merged into the PR #12 branch 2026-12-18 07:19Z.",
+      "risks": [
+        "R07"
+      ]
+    },
+    {
+      "id": "W05",
+      "group": "g-reve",
+      "name": "Parametric aero model: drag polar, lift curve, wake (fast)",
+      "start": "2026-12-18",
+      "end": "2027-01-02",
+      "percent": 85,
+      "status": "in-progress",
+      "owner": "Claude (aero)",
+      "deps": [
+        "T30"
+      ],
+      "pr": [
+        30,
+        45
+      ],
+      "deliverables": [
+        "PR #30, #45"
+      ],
+      "notes": "New validated VLM (vlm.py, within 2% of Helmbold): canard wake cuts wing lift to ~0.80x. Needs CFD calibration. VLM calibration against CFD in progress. Percent from thread status 2026-12-18 06:55Z. PR #30 merged; drag calibrated (leave-one-out error at most 8.6%); VLM Prandtl-Glauert bug fixed. CFD single-point results carry an alpha=0 offset (L0 -386 N, M0 +235 N m); recalibrating lift on offset-free runs. Draft review-ready (aero thread idle since 07:59Z). PR #45: converged M1.1 refit and Rev A-D re-check.",
+      "risks": [
+        "R01"
+      ]
+    },
+    {
+      "id": "W06",
+      "group": "g-reve",
+      "name": "Propulsion: engine model, thrust vs Mach and altitude",
+      "start": "2026-12-18",
+      "end": "2027-01-09",
+      "percent": 100,
+      "status": "done",
+      "owner": "Claude (propulsion)",
+      "deps": [
+        "T30"
+      ],
+      "pr": [
+        18
+      ],
+      "deliverables": [
+        "PR #18"
+      ],
+      "notes": "Cycle model only; EGT 842 C vs 750 C datasheet limit. Thrust rig will settle it (W15). Engine deck delivered (PR #18). With Rev E duct loss 4.6-5.2% T/D at M1.1 is 1.05 (13,100 ft) and 1.10 (16,400 ft); compressor-map uncertainty puts the low end at 0.93 at 16,400 ft. Rig air supply about 50 kW at M1.1. Percent from thread status 2026-12-18 06:55Z. Merged into the PR #12 branch 2026-12-18 07:19Z.",
+      "risks": [
+        "R03",
+        "R12"
+      ]
+    },
+    {
+      "id": "W07",
+      "group": "g-reve",
+      "name": "Inlet and nozzle: pitot inlet, duct, tail-cone envelope",
+      "start": "2026-12-18",
+      "end": "2027-01-16",
+      "percent": 80,
+      "status": "in-progress",
+      "owner": "Claude (propulsion)",
+      "deps": [
+        "T30",
+        "W06"
+      ],
+      "pr": [
+        27
+      ],
+      "deliverables": [
+        "PR #27"
+      ],
+      "notes": "Needs vendor tail-cone drawing; 8 mm clearance and heat shield. Duct total-pressure loss about 4.6%; a 2.0 in short throat recovers about 21 N. PR #27 open. Percent from thread status 2026-12-18 06:55Z.",
+      "risks": [
+        "R03",
+        "R12"
+      ]
+    },
+    {
+      "id": "W08",
+      "group": "g-reve",
+      "name": "Mass and CG: roll-up, margin recovery",
+      "start": "2026-12-18",
+      "end": "2027-01-02",
+      "percent": 100,
+      "status": "done",
+      "owner": "Claude (structures)",
+      "deps": [
+        "T30"
+      ],
+      "pr": [
+        17
+      ],
+      "deliverables": [
+        "PR #17"
+      ],
+      "notes": "Rev E mass 24.85 kg, margin 0.05 kg (R10). Reduction MR7 (wing skin 0.55 mm) applied. Bottom-up model delivered (PR #17): launch mass 26.77 kg (59.01 lb), 1.87 kg OVER the 24.9 kg cap (2.57 kg with growth by data maturity). Launch CG 1.847 m, dash 1.896 m, landing 1.959 m. Supersedes the 0.05 kg margin in Rev E (R10). Percent from thread status 2026-12-18 06:55Z. PR #17 open. Rev E.3 closure: 26.9 kg at full fuel (2.0 kg over). Design-only levers (3.3 kg fuel, shared engine battery, contingency accounting) reach 25.5 kg, still 0.6 kg over. Jettisonable dolly + belly skid 24.2 kg; rail launch 24.0 kg. Launch method is Benny's decision. Closure vs the 25.0 kg rule and the 24.9 kg target (after growth column vs rule): baseline 27.96 kg (-2.96 / -3.06; -3.71 after growth); L3+L4+L5 26.78 kg (-1.78 / -1.88; -3.17); L1+L3+L4+L5 dolly and skid 25.44 kg (-0.44 / -0.54; -1.61); L2+L3+L4+L5 rail 25.24 kg (-0.24 / -0.34; -1.39). Nothing closes yet; adding about 0.26 kg of cheap avionics and balance savings to the rail case reaches about 24.98 kg, under the rule but not under 24.9 kg. The 0.4 kg parachute stays as a candidate lever.",
+      "risks": [
+        "R10"
+      ]
+    },
+    {
+      "id": "W09",
+      "group": "g-reve",
+      "name": "Wing structure: FEA, skins, spars, loads",
+      "start": "2026-12-18",
+      "end": "2027-01-09",
+      "percent": 90,
+      "status": "in-progress",
+      "owner": "Claude (structures)",
+      "deps": [
+        "T30"
+      ],
+      "pr": [
+        26,
+        43
+      ],
+      "deliverables": [
+        "PR #26, #43"
+      ],
+      "notes": "Rerun FEA for the new wing and loads; V-n and dash. Wing first bending 291 Hz (elevon mode 209 Hz), above the 250 Hz threshold. PR #26 in review. Percent from thread status 2026-12-18 06:55Z. Merged into the PR #12 branch 2026-12-18 07:19Z. Wing rework in PR #43. PR #43: balanced pivoting elevon panel rework.",
+      "risks": [
+        "R04"
+      ]
+    },
+    {
+      "id": "W10",
+      "group": "g-reve",
+      "name": "Canard structure: FEA, hinge moments, actuator loads",
+      "start": "2026-12-18",
+      "end": "2027-01-09",
+      "percent": 100,
+      "status": "done",
+      "owner": "Claude (structures)",
+      "deps": [
+        "T30"
+      ],
+      "pr": [
+        35
+      ],
+      "deliverables": [
+        "PR #35"
+      ],
+      "notes": "Canard hinge moment 0.57 N m at 3 g in trade study. Canard structure and actuation in progress; hinge moments from CFD sweep. Percent from thread status 2026-12-18 06:55Z. Canard structure, pivot and actuation delivered as draft PR #35 (review). Canard pivot at x = 0.757 m and DA 26 hold against the centre-fin CFD (PR #35): torque about 0.7 N m at 4 deg and 2.2 N m at 10 deg (2.8 with factor 1.3) vs 5.0 N m DA 26 peak; recheck if the M0.9 run moves CP aft of 0.77 m.",
+      "risks": [
+        "R04"
+      ]
+    },
+    {
+      "id": "W11",
+      "group": "g-reve",
+      "name": "Fuselage structure: FEA, inlet and engine mounts",
+      "start": "2026-12-18",
+      "end": "2027-01-16",
+      "percent": 100,
+      "status": "done",
+      "owner": "Claude (structures)",
+      "deps": [
+        "T30",
+        "W07"
+      ],
+      "pr": [
+        23
+      ],
+      "deliverables": [
+        "PR #23"
+      ],
+      "notes": "Shell 8 mm from casing; engine thrust and hot-section loads. Fuselage shell, thermal and FEA delivered (PR #23). Percent from thread status 2026-12-18 06:55Z. Merged into the PR #12 branch 2026-12-18 07:19Z.",
+      "risks": [
+        "R04"
+      ]
+    },
+    {
+      "id": "W12",
+      "group": "g-reve",
+      "name": "Fin structure: FEA and flutter screen",
+      "start": "2026-12-18",
+      "end": "2027-01-09",
+      "percent": 100,
+      "status": "done",
+      "owner": "Claude (structures)",
+      "deps": [
+        "T30"
+      ],
+      "pr": [
+        28
+      ],
+      "deliverables": [
+        "PR #28"
+      ],
+      "notes": "Fin grown to 0.11 m2 for landing Dutch roll; re-screen flutter. Fin and rudder sized (PR #28); rudder now two 83 g servos at 3:1 horn. Percent from thread status 2026-12-18 06:55Z. Merged into the PR #12 branch 2026-12-18 07:19Z.",
+      "risks": [
+        "R04"
+      ]
+    },
+    {
+      "id": "W13",
+      "group": "g-reve",
+      "name": "Flutter: unsteady analysis for wing, canard, fin",
+      "start": "2026-12-18",
+      "end": "2027-01-23",
+      "percent": 100,
+      "status": "done",
+      "owner": "Claude (structures)",
+      "deps": [
+        "W09",
+        "W10",
+        "W12"
+      ],
+      "pr": [
+        24
+      ],
+      "deliverables": [
+        "PR #24"
+      ],
+      "notes": "Only a TN 4197 screen so far; plan GVT. Flutter cleared (PR #24). Unbalanced 0.3 chord hinges worsen flutter (rudder margin 0.73 vs 1.15 required); mass balance needed, about 44 g per elevon panel and 105 g rudder (0.19 kg). 0.5 deg free-play acceptable where the surface passes free-floating. Piston model valid only from M1.05; subsonic buzz needs a doublet-lattice or GVT check. Percent from thread status 2026-12-18 06:55Z. Merged into the PR #12 branch 2026-12-18 07:19Z.",
+      "risks": [
+        "R04",
+        "R11"
+      ]
+    },
+    {
+      "id": "W14",
+      "group": "g-reve",
+      "name": "Landing gear and launch: gear/skid, rail or cradle",
+      "start": "2026-12-18",
+      "end": "2027-01-23",
+      "percent": 100,
+      "status": "done",
+      "owner": "Claude (systems)",
+      "deps": [
+        "T30"
+      ],
+      "pr": [
+        22
+      ],
+      "deliverables": [
+        "PR #22"
+      ],
+      "notes": "Rail/cradle legality unverified with Boom (R05). Gear, takeoff and landing delivered (PR #22). Percent from thread status 2026-12-18 06:55Z. Merged into the PR #12 branch 2026-12-18 07:19Z.",
+      "risks": [
+        "R05"
+      ]
+    },
+    {
+      "id": "W15",
+      "group": "g-reve",
+      "name": "Avionics: flight computer, air data redundancy, telemetry, failsafe",
+      "start": "2026-12-18",
+      "end": "2027-02-06",
+      "percent": 90,
+      "status": "in-progress",
+      "owner": "Claude (systems)",
+      "deps": [
+        "W02"
+      ],
+      "pr": [
+        21,
+        39
+      ],
+      "deliverables": [
+        "PR #21, #39"
+      ],
+      "notes": "Altitude hold, air-data redundancy and measurement plan for the 5 s M1 proof. Avionics, servos and power delivered (PR #21): avionics and power 1.159 kg, actuation 0.936 kg. Percent from thread status 2026-12-18 06:55Z. Merged into the PR #12 branch 2026-12-18 07:19Z. Elevon sizing for +/-5 deg roll authority: draft PR #39. Full +/-5 deg at 85.8 kPa needs a Volz DA 30 per elevon (+0.97 kg vs 0.102 kg margin); recommended DA 26 on a 0.10c balanced hinge (+0.228 kg, mass margin -0.126 kg) holds +/-7.1 deg at 52 kPa, +/-5 deg to 74 kPa, +/-4.3 deg at 85.8 kPa. Not adopted: needs wing/aeroelastic feasibility of a 40% overhanging balance. Thread blocked awaiting input. Elevon option decided by integration (D13): 38% balanced pivoting panels on DA 26, limited to 2.7-3.6 deg. Rev E.5 update pushed to PR #39: rudder removed (saves 0.166 kg of servos and the original converter). Actuators: Volz DA 26 on the canard and on each inboard elevon panel, DA 15-N-12 on each outboard panel (five servos); 12 V converter resized to 0.015 kg (assumed). Pitch servo bandwidth at least 60 rad/s, target 150 (bench test). Net avionics +0.323 kg vs allocation, leaving -0.021 kg of the 0.302 kg margin (includes 0.088 kg elevon lead balance that may shrink). Recovery: shrink/drop lead, canard servo to ServoMax20HD (-0.114 kg after backlash measurement), drop second GNSS (-0.058 kg).",
+      "risks": [
+        "R05"
+      ]
+    },
+    {
+      "id": "W16",
+      "group": "g-reve",
+      "name": "Fuel system: tanks, transfer for CG, feed to engine",
+      "start": "2026-12-18",
+      "end": "2027-01-23",
+      "percent": 100,
+      "status": "done",
+      "owner": "Claude (systems)",
+      "deps": [
+        "W01",
+        "W06"
+      ],
+      "pr": [
+        25
+      ],
+      "deliverables": [
+        "PR #25"
+      ],
+      "notes": "Fuel-transfer CG policy feeds static margin. Fuel system and thermal management delivered (PR #25). Percent from thread status 2026-12-18 06:55Z. Merged into the PR #12 branch 2026-12-18 07:19Z.",
+      "risks": [
+        "R09"
+      ]
+    },
+    {
+      "id": "W17",
+      "group": "g-reve",
+      "name": "OpenVSP master model and cross-linked parametric source",
+      "start": "2026-12-18",
+      "end": "2027-01-09",
+      "percent": 95,
+      "status": "in-progress",
+      "owner": "Claude (CAD)",
+      "deps": [
+        "T30"
+      ],
+      "pr": [
+        14,
+        32
+      ],
+      "deliverables": [
+        "PR #14, #32"
+      ],
+      "notes": "params/ssrc1_revE.json drives STEP/STL, OpenVSP, AVL, XFLR5, FreeCAD macro. Imports unverified (no binaries) - Benny to verify. Master parametric model (PR #14) nearly complete; FreeCAD/OpenVSP imports still unverified on a desktop. Percent from thread status 2026-12-18 06:55Z. PR #14 merged; Rev E.3 params in PR #32 (fuel annulus 5.29 L vs 5.13 L needed after the shell-bulge fix).",
+      "risks": [
+        "R07"
+      ]
+    },
+    {
+      "id": "W18",
+      "group": "g-reve",
+      "name": "Test plan: thrust rig, ground tests, flight cards",
+      "start": "2026-12-18",
+      "end": "2027-01-30",
+      "percent": 100,
+      "status": "done",
+      "owner": "Claude + Benny",
+      "deps": [
+        "T30"
+      ],
+      "pr": [
+        19
+      ],
+      "deliverables": [
+        "PR #19"
+      ],
+      "notes": "Builds on docs/thrust_rig_test_plan.md; add GVT, taxi, envelope-expansion cards. Flight test plan delivered (PR #19). Percent from thread status 2026-12-18 06:55Z. Merged into the PR #12 branch 2026-12-18 07:19Z.",
+      "risks": [
+        "R03",
+        "R05"
+      ]
+    },
+    {
+      "id": "W19",
+      "group": "g-reve",
+      "name": "Deliverables: Rev E report, deck, workbook, HTML review",
+      "start": "2026-12-18",
+      "end": "2027-01-16",
+      "percent": 95,
+      "status": "in-progress",
+      "owner": "Claude (docs)",
+      "deps": [
+        "T30"
+      ],
+      "pr": [
+        15,
+        31
+      ],
+      "deliverables": [
+        "PR #15, #31"
+      ],
+      "notes": "Rev E report (HTML + PDF) and workbook in docs/revE/ (PR #12); deck and interactive review pending. Pipeline publishes airplane page, slides, report and workbook to /design/ (PR #15 in review). Percent from thread status 2026-12-18 06:55Z. Pipeline PR #15 merged; PR #31 ingests the 24 merged chapters and rebuilds outputs.",
+      "risks": []
+    },
+    {
+      "id": "W20",
+      "group": "g-reve",
+      "name": "Boom compliance: matrix, M&V protocol, 14 CFR path",
+      "start": "2026-12-18",
+      "end": "2027-01-23",
+      "percent": 100,
+      "status": "done",
+      "owner": "Claude + Benny",
+      "deps": [
+        "T30"
+      ],
+      "pr": [
+        19
+      ],
+      "deliverables": [
+        "PR #19"
+      ],
+      "notes": "Compliance matrix refresh for Rev E; regulatory path is the least resolved risk. Boom compliance plan delivered (PR #19). Percent from thread status 2026-12-18 06:55Z. Merged into the PR #12 branch 2026-12-18 07:19Z.",
+      "risks": [
+        "R05"
+      ]
+    },
+    {
+      "id": "W21",
+      "group": "g-reve",
+      "name": "Mission fuel and performance",
+      "start": "2026-12-18",
+      "end": "2027-01-09",
+      "percent": 100,
+      "status": "done",
+      "owner": "Claude (performance)",
+      "deps": [
+        "W06",
+        "W08"
+      ],
+      "pr": [
+        37
+      ],
+      "deliverables": [
+        "PR #37"
+      ],
+      "notes": "Started 2026-12-18 07:20Z. Closes fuel with the Rev E drag, duct loss and mass. Percent from thread status 2026-12-18 08:00Z. Delivered as draft PR #37. Recommended fuel load 4.5 kg (5.0 kg tank) for the M1.1 dash at 5 km (4.9 kg at 4 km); 3.3 and 3.7 kg are infeasible. Needs dry mass at most 20.4 kg vs 23.18 kg bottom-up. P(reach M1.1) only 58% at 4 km and 71% at 5 km (thrust +/-6%, drag +/-12%). Track 7.4 mi accel-to-decel; restricted area about 10 x 3 mi.",
+      "risks": [
+        "R01",
+        "R10"
+      ]
+    },
+    {
+      "id": "W22",
+      "group": "g-reve",
+      "name": "Flutter verification with doublet-lattice",
+      "start": "2026-12-18",
+      "end": "2027-01-09",
+      "percent": 100,
+      "status": "done",
+      "owner": "Claude (structures)",
+      "deps": [
+        "W13"
+      ],
+      "pr": [
+        46
+      ],
+      "deliverables": [
+        "PR #46"
+      ],
+      "notes": "Started 2026-12-18 07:20Z. Covers subsonic flap buzz that the piston model (valid from M1.05) cannot. Percent from thread status 2026-12-18 08:00Z. Doublet-lattice work continuing. Reconciling tip-fin flutter with PR #40: earlier margin 0.55-0.61 double-counted fin mass and side force; rigid-root fin gives 4.5 (3.0 with side force off), consistent with PR #40 coupled FE + doublet-lattice margin 3.4-4.0. Rev E.3 PR #46 update in progress. Piston limit below M1.05 now covered by doublet-lattice. Final: tip fins stay at y = 0.221 m on flutter; margin 4.5 vs 1.53 required (8-ply skin 2.9, 6-ply 2.1). Earlier red flag withdrawn (PR #46). Caveats: no wing-fin interference, rigid fin root and fuselage side.",
+      "risks": [
+        "R11"
+      ]
+    },
+    {
+      "id": "W23",
+      "group": "g-reve",
+      "name": "Structural joints and hot-zone fittings",
+      "start": "2026-12-18",
+      "end": "2027-01-16",
+      "percent": 100,
+      "status": "done",
+      "owner": "Claude (structures)",
+      "deps": [
+        "W11",
+        "W09",
+        "W10",
+        "W12"
+      ],
+      "pr": [
+        41
+      ],
+      "deliverables": [
+        "PR #41"
+      ],
+      "notes": "Started 2026-12-18 07:20Z. Wing, canard and fin attach fittings, engine mount, hot-section shielding. Percent from thread status 2026-12-18 08:00Z. Delivered as draft PR #41. Open hatches fail without local face plies (+0.15 kg); x=2.5 m joint margin about +0.35; wing aft lug needs a Ti bolt, 18 mm Ti post and 8 mm polyimide break (lug underside 123 C vs 126 C limit); fin root needs an 8-post stand-off saddle. Net +0.285 kg. Several inputs assumed; radiation onto lugs not modelled.",
+      "risks": [
+        "R04",
+        "R03"
+      ]
+    },
+    {
+      "id": "W24",
+      "group": "g-reve",
+      "name": "Manufacturing plan, costed BOM and schedule",
+      "start": "2026-12-18",
+      "end": "2026-12-18",
+      "percent": 100,
+      "status": "done",
+      "owner": "Claude (manufacturing)",
+      "deps": [
+        "W17"
+      ],
+      "pr": [
+        33
+      ],
+      "deliverables": [
+        "PR #33"
+      ],
+      "notes": "Draft PR #33. Cash cost / P80 / critical path: Lean $39.5k / $53k / 41 wk; Baseline $74.1k / $99k / 36 wk; Full $166.7k / $223k / 31 wk; Baseline recommended (adds thrust-rig phase). Only two prices are vendor-sourced; engine $13,500 is a placeholder; rig air supply assumed. Totals exclude labor (~368 h). Percent from thread status 2026-12-18 08:00Z.",
+      "risks": [
+        "R03"
+      ]
+    },
+    {
+      "id": "W25",
+      "group": "g-reve",
+      "name": "Outboard tip fins vs centre fin: roll authority trade",
+      "start": "2026-12-18",
+      "end": "2027-01-09",
+      "percent": 95,
+      "status": "in-progress",
+      "owner": "Claude (fin)",
+      "deps": [
+        "W12",
+        "W02"
+      ],
+      "pr": [
+        40
+      ],
+      "deliverables": [
+        "PR #40"
+      ],
+      "notes": "Started 2026-12-18. Up/down tip fins at 70% span as Rev E baseline; decide centre fin keep/shrink/delete; structure, mass, wing-joint stiffness, flutter, ground clearance with dolly/skid. Percent from thread status 2026-12-18 09:00Z. RESOLVED: up/down tip fin pairs adopted in the Rev E baseline with a 5 km / about 50 kPa dash limit (PR #40, decision D13). Tip-fin baseline (PR #40) in the Rev E.4 design; flutter reconciled (see W22). REOPENED 12:00Z: tip-fin drag about 226 N (CFD) is high. Proposed fix: thin tip fins from 4.5% to 3.5% t/c (expected about 137 N if drag scales with (t/c)^2; needs CFD check): mass +0.044 kg, flutter screen 1.30, first mode 143 Hz vs 67 Hz required, T/D about 1.07 at 4 km and 1.10 at 5 km. Hybrid centre fin plus tip pairs does not help. E.4 dash Cl_beta is -0.207, so roll hold at dash is 0.64 deg, not 1 deg; reaching 1 deg needs |Cl_beta| <= 0.132 or a larger elevon panel. Corrected CFD: tip-fin baseline costs +98 N over the centre fin at 4.5% t/c and +47 N at 3.5%; wing interference depends on geometry, so the aft-root variant (b) and sweep of (a) are the real tests. 3.0% run and variants a, b, c pending. 3.0% t/c tip fins adopted as provisional baseline for the chain re-run (PR #40): CFD total 585 N, only +21 N over the centre fin (564 N). Up fin skin 0.93 mm, 0.287 kg each, total fin mass +0.108 kg vs 4.5%; first mode 110 Hz vs 67 Hz required; strength margin 1.7; coupled flutter margin 3.7 (3.0 with softened skin) vs 1.15 (1.53 with transonic dip); loads unchanged (1228 N up, 236 N down). T/D estimate about 1.05-1.06 at 4 km. Open: 7 mm root needs a thin foam-and-rib build; sideslip CFD at 3.0% to confirm Cn_beta; no wing-fin flutter interference. Variants a/b/c replace it only if below 585 N. FINAL planform: variant b (aft 60% root) at 3.0% t/c is the CFD winner, in params/tipfins.json (PR #40): up fin 0.292 m tall, 0.16 m root chord; down fin 0.14 m; total area 0.097 m2. Fins 0.857 kg (+0.074 kg vs E.4, up-fin skin 1.5 mm; the standard 1.30 flutter screen would need 1.94 mm, +0.164 kg). First mode 71 Hz vs 67 Hz required; strength margin 0.61 at 1.5 mm; coupled FE flutter margin 2.6-2.8. Wing-root moment per panel 131 N m; wing joint stiffness 6.5 kN m/rad (was 7.4). OPEN: the up-fin root is 4.8 mm thick so the rudder servo no longer fits; needs a servo-in-wing/fuselage with torque tube or dropping the rudder for differential-elevon yaw from the SAS. Also pending: flutter rerun with wing-fin interference, wing-root recheck. Rudder decision made: no-rudder baseline adopted in Rev E.5 (bfa9889); yaw by elevon SAS (R15 closed).",
+      "risks": [
+        "R01",
+        "R10",
+        "R11",
+        "R14",
+        "R15"
+      ]
+    },
+    {
+      "id": "W26",
+      "group": "g-reve",
+      "name": "Rev E.4 integration: tip-fin baseline, dash limit, chapter rebuild",
+      "start": "2026-12-18",
+      "end": "2026-12-20",
+      "percent": 85,
+      "status": "in-progress",
+      "owner": "Claude (Rev E integration)",
+      "deps": [
+        "W25",
+        "W15",
+        "W09"
+      ],
+      "pr": [
+        12
+      ],
+      "deliverables": [
+        "PR #12"
+      ],
+      "notes": "Integration folds PR #40 (tip fins), #43 (balanced elevon panels) and the converged CFD calibration into Rev E.4; mass-cap decision D14 still open. Percent estimated 2026-12-18 10:00Z. Layout decision and full chain re-run held until the corrected CFD lands. Roll hold at M1.1 (servo limit -> hold): 3 km 38% panel 2.75 deg -> 0.63 deg; 38% panel + second servo 5.5 -> 1.27 deg; 5 km 3.56 -> 0.82 deg, with second servo 7.1 -> 1.64 deg. A second servo is the cheapest lever. Tip-fin Cl_beta now -0.208 from the Stab model, matching the fin thread (-0.207). Provisional chain run on 3.0% t/c tip fins (CFD +21 N over centre fin): build, calibrate, analysis, eval, perf, sas_sim done; Monte-Carlo, closure, roll, figures and chapter re-running after a container drop. T/D at M1.1 (CFD-corrected): 1.033 at 3 km, 1.079 at 4 km, 1.128 at 5 km, 1.178 at 6 km, so M1.1 is reachable at 4 km and above with about 8% margin at 4 km. Provisional: the +0.108 kg fin mass is not yet in the bill of mass, so closure numbers are not final. Coordinator asked for reve_roll re-run with the elevon dCm and dCD terms once the delta-a normalisation arrives; record servo bandwidth (at least about 60 rad/s, target 150) in the avionics workbook. Rev E.5 adopted (no-rudder baseline, bfa9889). Chain re-run through Monte-Carlo, closure, roll, figures and chapter (c3dfdf1): P(boom) 75/90/93% at 3/4/5 km (median peak Mach 1.10-1.11, unchanged from previous run); T/D at M1.1 1.09 / 1.14 / 1.19 at 3 / 4 / 5 km.",
+      "risks": [
+        "R10"
+      ]
+    },
+    {
+      "id": "W27",
+      "group": "g-reve",
+      "name": "Boom mass-cap clarification memo and draft waiver request",
+      "start": "2026-12-18",
+      "end": "2026-12-18",
+      "percent": 100,
+      "status": "done",
+      "owner": "Claude (Boom compliance)",
+      "deps": [
+        "W20",
+        "W08"
+      ],
+      "pr": [
+        57
+      ],
+      "deliverables": [
+        "PR #57",
+        "/mnt/project-files/boom/Boom_Mass_Cap_Memo.pdf"
+      ],
+      "notes": "Draft PR #57 (stacked on the Rev E branch). Boom rules section 3.1: maximum takeoff weight 25 kg (55 lb) inclusive of fuel and landing gear, so fuel counts; the page gives no weigh-in method, tolerance or waiver process; contact prize@boomsupersonic.com. Our 24.9 kg cap is self-imposed; the Rev E.5 best case 25.24 kg is 0.24 kg over the rule and the 25.5 kg working target 0.5 kg over; draft asks for an allowance of up to 26 kg. Boom's rules do not mention a recovery parachute (0.4 kg could be dropped, constraint would be range/FAA); separating deployment hardware may conflict with the no-dropping rule, which the draft asks about. Draft does not mention launch method, per Benny's earlier decision. Memo and email NOT SENT: placeholders for team name and contact; registration status unknown. D14 decided by Benny (10:13 AM PT): seek a waiver. Remaining step is Benny's: fill in and send the draft.",
+      "risks": [
+        "R05",
+        "R10"
+      ]
+    }
+  ],
+  "milestones": [
+    {
+      "id": "M01",
+      "date": "2026-12-11",
+      "name": "Phase 1 and Rev A delivered",
+      "status": "done",
+      "tasks": [
+        "T01",
+        "T10"
+      ]
+    },
+    {
+      "id": "M02",
+      "date": "2026-12-12",
+      "name": "Rev B: cap met, area-rule error found",
+      "status": "done",
+      "tasks": [
+        "T11"
+      ]
+    },
+    {
+      "id": "M03",
+      "date": "2026-12-13",
+      "name": "Rev C fin accepted (PR #4 merged)",
+      "status": "done",
+      "tasks": [
+        "T13"
+      ]
+    },
+    {
+      "id": "M04",
+      "date": "2026-12-13",
+      "name": "Layout C adopted for Rev E (Benny to confirm)",
+      "status": "done",
+      "tasks": [
+        "T22"
+      ]
+    },
+    {
+      "id": "M05",
+      "date": "2027-01-16",
+      "name": "Configuration frozen, models verified",
+      "status": "planned",
+      "tasks": [
+        "T30",
+        "T39"
+      ]
+    },
+    {
+      "id": "M06",
+      "date": "2027-03-13",
+      "name": "Engine tests done: thrust margin confirmed or redesign",
+      "status": "planned",
+      "tasks": [
+        "T42"
+      ]
+    },
+    {
+      "id": "M07",
+      "date": "2027-05-15",
+      "name": "Airframe ready for flight",
+      "status": "planned",
+      "tasks": [
+        "T44"
+      ]
+    },
+    {
+      "id": "M08",
+      "date": "2027-06-30",
+      "name": "Supersonic flight attempt window closes (estimate)",
+      "status": "planned",
+      "tasks": [
+        "T46"
+      ]
+    },
+    {
+      "id": "M09",
+      "date": "2026-12-13",
+      "name": "Rev E configuration frozen (canard-delta)",
+      "status": "done",
+      "tasks": [
+        "T30"
+      ]
+    },
+    {
+      "id": "M09",
+      "date": "2027-01-16",
+      "name": "Rev E package complete (20 workstreams reviewed)",
+      "status": "planned",
+      "tasks": [
+        "W01",
+        "W20"
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D01",
+      "date": "2026-12-11",
+      "text": "Target M1.2, budget a variable with options, Boom rules govern, all build methods available.",
+      "by": "Benny",
+      "tasks": [
+        "T01"
+      ]
+    },
+    {
+      "id": "D02",
+      "date": "2026-12-11",
+      "text": "Approved mass reduction, CFD refinement and thrust rig plan.",
+      "by": "Benny",
+      "tasks": [
+        "T11",
+        "T40"
+      ]
+    },
+    {
+      "id": "D03",
+      "date": "2026-12-12",
+      "text": "M1.1 is the design point; test at 4-5 km (13-16 kft). M1.2 stays a stretch.",
+      "by": "Benny",
+      "tasks": [
+        "T11"
+      ]
+    },
+    {
+      "id": "D04",
+      "date": "2026-12-12",
+      "text": "Do not send Boom the M1.02 / rail-launch query. Assume thrust rig approved. 3-D CFD and Monte-Carlo refresh approved.",
+      "by": "Benny",
+      "tasks": [
+        "T03",
+        "T12"
+      ]
+    },
+    {
+      "id": "D05",
+      "date": "2026-12-13",
+      "text": "Rev C fin accepted (Cn_beta 0.10); aft-body redesign and engine-thrust study approved. US customary units in deliverables.",
+      "by": "Benny",
+      "tasks": [
+        "T13",
+        "T14"
+      ]
+    },
+    {
+      "id": "D06",
+      "date": "2026-12-13",
+      "text": "Rev D wing/tail layout rejected; layout to be chosen by trade study using Constraint-Optimization repo. PR #5 not merged until layout settled.",
+      "by": "Benny",
+      "tasks": [
+        "T14",
+        "T21"
+      ]
+    },
+    {
+      "id": "D07",
+      "date": "2026-12-13",
+      "text": "Coordinator and threads may merge or close PRs at their discretion.",
+      "by": "Benny",
+      "tasks": []
+    },
+    {
+      "id": "D08",
+      "date": "2026-12-13",
+      "text": "Trade study complete. Recommended layout C canard-delta (score 0.725 vs R 0.666). Decision PENDING from Benny. PR #5 stays unmerged until settled.",
+      "by": "Claude (pending Benny)",
+      "tasks": [
+        "T22",
+        "T23"
+      ]
+    },
+    {
+      "id": "D09",
+      "date": "2026-12-13",
+      "text": "Layout C (canard-delta) adopted as Rev E, following the trade study; Benny asleep, to confirm on waking.",
+      "by": "Coordinator (Benny overnight standing order)",
+      "tasks": [
+        "T23",
+        "T30"
+      ]
+    },
+    {
+      "id": "D10",
+      "date": "2026-12-18",
+      "text": "Pause lifted ('Restart at full swing'): 20 parallel Rev E workstreams launched. Gantt and README updated hourly.",
+      "by": "Benny",
+      "tasks": [
+        "W01"
+      ]
+    },
+    {
+      "id": "D11",
+      "date": "2026-12-18",
+      "text": "WITHDRAWN 2026-12-18: launch method alone cannot close the mass cap (replaced by D14).",
+      "by": "Claude (withdrawn)",
+      "tasks": [
+        "W08"
+      ]
+    },
+    {
+      "id": "D12",
+      "date": "2026-12-18",
+      "text": "Open for Benny: manufacturing budget option (recommended Baseline, $74.1k cash / $99k P80, 36 weeks). Needs: engine quote, whether you own an oven, CNC and printer, and which test range.",
+      "by": "Claude (pending Benny)",
+      "tasks": [
+        "W24",
+        "T41"
+      ]
+    },
+    {
+      "id": "D13",
+      "date": "2026-12-18",
+      "text": "Decided by integration (PR #12, 1147963): elevon panels are 38% balanced pivoting panels on DA 26, limited to 2.7-3.6 deg; baseline now uses up/down tip fin pairs plus a 5 km / about 50 kPa dash limit (PR #40).",
+      "by": "Rev E integration",
+      "tasks": [
+        "W15",
+        "W02"
+      ]
+    },
+    {
+      "id": "D14",
+      "date": "2026-12-18",
+      "text": "DECIDED 2026-12-18 10:13 PT by Benny: check the Boom rule and seek a waiver; design continues at about 25.5 kg. Only open item: Benny to fill in the team name and contact in the PR #57 draft memo and send it to Boom.",
+      "by": "Benny",
+      "tasks": [
+        "W08",
+        "W21",
+        "W27"
+      ]
+    },
+    {
+      "id": "D15",
+      "date": "2026-12-18",
+      "text": "Rev E.5: no-rudder baseline adopted; yaw handled by the elevon SAS (bfa9889 on the PR #12 branch).",
+      "by": "Rev E integration",
+      "tasks": [
+        "W25",
+        "W02",
+        "W26"
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "id": "R01",
+      "name": "Thrust-to-drag margin at M1.1 is thin",
+      "likelihood": "high",
+      "impact": "high",
+      "detail": "T/D at M1.1 only 1.04 (4 km) and 1.09 (5 km). With thrust +/-6% and drag +/-12% (1 sigma) only 58% of samples reach M1.1 at 4 km and 71% at 5 km (mission thread, PR #37); more fuel does not help.",
+      "mitigation": "Refined CFD, test at 4-5 km, aft-body trade, thrust rig."
+    },
+    {
+      "id": "R02",
+      "name": "Mach target vs single-engine capability",
+      "likelihood": "medium",
+      "impact": "high",
+      "detail": "Single P1000 cannot reach M1.2 at 3 km with margin; larger engines or reheat do not fit the 24.9 kg cap.",
+      "mitigation": "M1.1 design point agreed (D03)."
+    },
+    {
+      "id": "R03",
+      "name": "Engine thrust and EGT unverified",
+      "likelihood": "high",
+      "impact": "high",
+      "detail": "Cycle model EGT 842 C vs 750 C datasheet max; no hobby-turbojet supersonic data.",
+      "mitigation": "Thrust rig and ram-air tests (T42)."
+    },
+    {
+      "id": "R04",
+      "name": "Fin and wing flutter, structural margin",
+      "likelihood": "medium",
+      "impact": "high",
+      "detail": "Only a TN 4197 screen; SAS mandatory.",
+      "mitigation": "Unsteady flutter analysis, GVT, FEA rerun."
+    },
+    {
+      "id": "R05",
+      "name": "Regulatory and range access",
+      "likelihood": "medium",
+      "impact": "high",
+      "detail": "14 CFR 91.817/818, 55 lb line, about 12 km track; Boom M&V protocol and rail launch legality unverified.",
+      "mitigation": "Early range outreach; reconsider Boom query."
+    },
+    {
+      "id": "R06",
+      "name": "Configuration churn delays downstream work",
+      "likelihood": "medium",
+      "impact": "medium",
+      "detail": "Layout rejected on 2026-12-13; PR #5 on hold; engine envelope needs vendor drawing.",
+      "mitigation": "Trade study first, single parameter file."
+    },
+    {
+      "id": "R07",
+      "name": "CAD/CFD tool exports unverified",
+      "likelihood": "medium",
+      "impact": "low",
+      "detail": "FreeCAD, XFLR5, OpenVSP imports untested; DUST not run.",
+      "mitigation": "Verify on desktop (T39)."
+    },
+    {
+      "id": "R08",
+      "name": "Layout C low static margin at low Mach",
+      "likelihood": "medium",
+      "impact": "medium",
+      "detail": "Canard-delta has only 3% static margin at M0.3 (52% at M1.1); canard downwash on wing is an assumed value; trade CFD is inviscid.",
+      "mitigation": "S&C model and SAS design in Rev E (T32); canard downwash CFD check."
+    },
+    {
+      "id": "R09",
+      "name": "Supersonic pitch dynamics need a fast servo",
+      "likelihood": "high",
+      "impact": "medium",
+      "detail": "Short period near 50 rad/s (8 Hz), damping 0.15; a 60 rad/s servo reaches only 0.28 with 2x gain margin; 24 Hz servo needed for 0.35 to 0.45.",
+      "mitigation": "Servo selection with bench frequency response; latency at or below 15 ms; trade a smaller canard."
+    },
+    {
+      "id": "R10",
+      "name": "Rev E mass over the cap",
+      "likelihood": "high",
+      "impact": "high",
+      "detail": "Mass closure (Rev E.5): baseline 27.96 kg; best cases 25.24 kg (rail launch) and 25.44 kg (dolly + skid) vs the 25.0 kg Boom rule and 24.9 kg target; 0.26 kg of cheap levers reach about 24.98 kg. Boom rule 3.1 is 25 kg inclusive of fuel and gear; no waiver process is published.",
+      "mitigation": "Decided (D14): check the Boom rule and seek a waiver; design continues at about 25.5 kg. Benny to send the PR #57 draft. Further mass recovery continues in parallel."
+    },
+    {
+      "id": "R11",
+      "name": "Flutter needs mass balance weights",
+      "likelihood": "medium",
+      "impact": "medium",
+      "detail": "Unbalanced 0.3 chord hinges worsen flutter (rudder margin 0.73 vs 1.15). Balancing costs about 0.19 kg; piston model invalid below M1.05.",
+      "mitigation": "Balance weights (44 g/elevon panel, 105 g rudder), doublet-lattice check, GVT (T44)."
+    },
+    {
+      "id": "R12",
+      "name": "Duct loss lowers thrust-to-drag",
+      "likelihood": "high",
+      "impact": "medium",
+      "detail": "Rev E duct loss 4.6-5.2% cuts T/D at M1.1 by about 0.06: 1.05 at 13,100 ft and 1.10 at 16,400 ft; low end 0.93 at 16,400 ft with compressor-map uncertainty.",
+      "mitigation": "Short 2.0 in throat (+21 N), rig measurement of engine-face total pressure."
+    },
+    {
+      "id": "R13",
+      "name": "Static margin calibration (closed)",
+      "likelihood": "low",
+      "impact": "low",
+      "detail": "Closed 2026-12-18: converged CFD calibration adopted (dash SM about +63%). The earlier +2.9% came from unconverged runs.",
+      "mitigation": "Keep SAS robust over the SM family; re-check after the full CFD sweep."
+    },
+    {
+      "id": "R14",
+      "name": "Tip-fin drag and weak roll hold at dash",
+      "likelihood": "medium",
+      "impact": "medium",
+      "detail": "Corrected CFD (M1.1, 3 km): tip fins 662 N at 4.5% t/c, 611 N at 3.5%, 585 N at 3.0% vs 564 N centre fin (+98 / +47 / +21 N). Wing interference barely changes with thickness or taper. Dash Cl_beta -0.207 limits roll hold to 0.64 deg (38% panel, servo limit 2.75 deg). The earlier 226 N figure came from a geometry bug.",
+      "mitigation": "Thin fins to 3.5% t/c (CFD check pending), second elevon servo, corrected CFD tip-fin baseline."
+    },
+    {
+      "id": "R15",
+      "name": "Directional stability and rudder (closed)",
+      "likelihood": "low",
+      "impact": "low",
+      "detail": "Closed 2026-12-18: no-rudder baseline adopted in Rev E.5 (bfa9889 on the PR #12 branch); yaw handled by the elevon SAS. Tip-fin Cn_beta +0.42/rad is covered by the SAS.",
+      "mitigation": "Keep SAS yaw margins in the Rev E.5 chain."
+    },
+    {
+      "id": "R16",
+      "name": "Canard lift at dash far below the model",
+      "likelihood": "medium",
+      "impact": "medium",
+      "detail": "CFD canard dCL at dash is about 4x below the model (centre-fin baseline); the model CFD Cl_da is 2.2x the model value.",
+      "mitigation": "Canard run on the winner geometry, re-calibrate aero model, re-run trim and roll."
+    },
+    {
+      "id": "R17",
+      "name": "Landing static margin uncertain (model vs CFD)",
+      "likelihood": "medium",
+      "impact": "medium",
+      "detail": "Landing SM is +3% at 15% fuel from the unchanged model; the model NP was 0.16 m forward of CFD at M0.9, so the low-Mach margin is probably understated. No CFD below M0.9 yet. 22:02Z: M0.6 CFD provisional NP 2.061 m vs model 1.858 m (SM +11% vs model +3%).",
+      "mitigation": "Low-Mach CFD (M0.6, M0.3) alpha sweep on the winner geometry; then re-calibrate and consider moving the wing aft or shrinking the canard."
+    }
+  ]
 }

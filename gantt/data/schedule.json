@@ -2,7 +2,7 @@
   "meta": {
     "title": "SSRC-1 Program Gantt",
     "subtitle": "Supersonic RC plane for the Boom Supersonic prize (25 kg MTOW, M>=1.0 for 5 s, two flights same day)",
-    "updated": "2026-12-18T23:30Z",
+    "updated": "2026-12-18T23:50Z",
     "status_date": "2026-12-18",
     "repo": "https://github.com/BennyGodwinM/SSRC-Design-Buildup",
     "chief_engineer": "Benny",
@@ -1676,7 +1676,7 @@
     {
       "id": "D14",
       "date": "2026-12-18",
-      "text": "DECIDED 2026-12-18 10:13 PT by Benny: check the Boom rule and seek a waiver; design continues at about 25.5 kg. Only open item: Benny to fill in the team name and contact in the PR #57 draft memo and send it to Boom.",
+      "text": "DECIDED 2026-12-18 10:13 PT by Benny: check the Boom rule and seek a waiver; design continues at about 25.5 kg. Benny SENT the PR #57 mass-cap email to Boom on 2026-12-18 (about 15:45 PT); awaiting Boom reply. Design continues at about 25.5 kg meanwhile.",
       "by": "Benny",
       "tasks": [
         "W08",
@@ -1775,7 +1775,7 @@
       "likelihood": "high",
       "impact": "high",
       "detail": "Mass closure (Rev E.5): baseline 27.96 kg; best cases 25.24 kg (rail launch) and 25.44 kg (dolly + skid) vs the 25.0 kg Boom rule and 24.9 kg target; 0.26 kg of cheap levers reach about 24.98 kg. Boom rule 3.1 is 25 kg inclusive of fuel and gear; no waiver process is published.",
-      "mitigation": "Decided (D14): check the Boom rule and seek a waiver; design continues at about 25.5 kg. Benny to send the PR #57 draft. Further mass recovery continues in parallel."
+      "mitigation": "Decided (D14): check the Boom rule and seek a waiver; design continues at about 25.5 kg. Benny to send the PR #57 draft. Further mass recovery continues in parallel. Waiver email sent by Benny 2026-12-18; awaiting Boom reply."
     },
     {
       "id": "R11",
@@ -1827,11 +1827,19 @@
     },
     {
       "id": "R17",
-      "name": "Landing static margin uncertain (model vs CFD)",
+      "name": "Landing static margin: model vs CFD (now believed about +42%)",
       "likelihood": "medium",
       "impact": "medium",
-      "detail": "Landing SM is +3% at 15% fuel from the unchanged model; the model NP was 0.16 m forward of CFD at M0.9, so the low-Mach margin is probably understated. No CFD below M0.9 yet. 22:02Z: M0.6 CFD provisional NP 2.061 m vs model 1.858 m (SM +11% vs model +3%). 23:19Z: low-speed RANS NP ~2.026 m agrees with M0.6 CFD and DUST; converted to the Rev E landing CG (1.833 m, MAC 0.4835 m) that is about +40% SM, so the raw model (+3%) is likely wrong by ~0.18 m. Coordinator decision on anchor pending; margin needs a bench CG check either way.",
+      "detail": "Landing SM is +3% at 15% fuel from the unchanged model; the model NP was 0.16 m forward of CFD at M0.9, so the low-Mach margin is probably understated. No CFD below M0.9 yet. 22:02Z: M0.6 CFD provisional NP 2.061 m vs model 1.858 m (SM +11% vs model +3%). 23:19Z: low-speed RANS NP ~2.026 m agrees with M0.6 CFD and DUST; converted to the Rev E landing CG (1.833 m, MAC 0.4835 m) that is about +40% SM, so the raw model (+3%) is likely wrong by ~0.18 m. Coordinator decision on anchor pending; margin needs a bench CG check either way. 23:45Z: coordinator reports real landing SM about +42%.",
       "mitigation": "Low-Mach CFD (M0.6, M0.3) alpha sweep on the winner geometry; then re-calibrate and consider moving the wing aft or shrinking the canard."
+    },
+    {
+      "id": "R18",
+      "name": "Landing approach speed about 144 kt at +42% static margin",
+      "likelihood": "high",
+      "impact": "medium",
+      "detail": "With the real landing static margin of about +42% the canard has to trim a large nose-down moment, which limits trimmed CLmax and pushes approach speed to about 144 kt (runway length, tire and gear loads, pilot workload).",
+      "mitigation": "Wing-forward trade (case A1, planform translated forward, fins move with it) is in work to cut the margin; check Cn_beta/SAS closure and wave drag on the shifted geometry before adopting."
     }
   ]
 }

@@ -36,9 +36,8 @@ def build(P, fuel_kg=None, fuel_frac=1.0):
     eng = d.engine; xe = d.x_eng_face+eng.length/2; Re = eng.diameter/2
     fuel_total = P["mass_kg"]["fuel"] if fuel_kg is None else fuel_kg
     # ---------------- propulsion
-    R(_row("P01", "Propulsion", "Turbojet core (JetCat P1000-PRO class)", 11.35, "VENDOR", SRC["jc"]+"; 11.35 kg legacy basis", xe, shape="CYL", dims=(eng.length, Re, 0)))
-    acc = [("P02", "Engine ECU (FADEC)", 0.15), ("P03", "Fuel pump + shutoff/start valves", 0.45), ("P04", "Engine harness, sensors, starter hardware", 0.60)]
-    for i, n, k in acc: R(_row(i, "Propulsion", n, k, "ASSUMED", SRC["legacy"]+" (1.2 kg engine accessories allowance in engine.py); confirm with JetCat BOM", xe-0.05, 0.05 if i == "P02" else -0.05, 0.06, "BOX", (0.15, 0.08, 0.06)))
+    R(_row("P01", "Propulsion", "JetCat P1000-PRO turbojet incl. ECU, pump, valves, harness (data sheet ~11 kg with accessories)", 11.0, "VENDOR", SRC["jc"]+"; propulsion thread (PR #18) reads the V1.2 sheet as ~11,000 g WITH accessories, so the legacy 11.35 + 1.2 kg allowance double counted", xe, shape="CYL", dims=(eng.length, Re, 0)))
+    R(_row("P02", "Propulsion", "Engine mounting straps, thrust-frame fittings, fuel/exhaust-gas-temperature connectors", 0.20, "ASSUMED", "not in data sheet; replace by mount design", xe-0.05, 0.0, 0.06, "BOX", (0.15, 0.08, 0.06)))
     ab = 0.50-mr.get("MR6", {}).get("kg", 0.0)
     R(_row("P05", "Propulsion", "Engine battery + BEC (engine-mounted pump variant, MR6)", ab, "ASSUMED", SRC["legacy"]+" 0.5 kg less MR6 0.2 kg", xe-0.25, 0.0, -0.05, "BOX", (0.12, 0.06, 0.04)))
     tg = P["engine"].get("tail_gap", 0.1); tp = mm.get("tailpipe_kg_per_m", 0.0)*max(tg-mm.get("tailpipe_ref_gap_m", 0.1), 0.0)

@@ -92,7 +92,7 @@ def build(P, path, rows=None, fuel_tab=None):
 
 def model_fracs(): return (1.0, 0.9, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3, 0.2, 0.15, 0.1, 0.05, 0.0)
 
-LEGACY_MAP = {"Engine (dry+ECU)": ("P01", "P02", "P03", "P04"), "Engine accessories": ("P05",), "Fuselage shell": tuple("S%02d" % i for i in range(1, 21)), "Inlet duct": ("S21",), "Firewall": ("P06", "P07", "P08"), "Wing": ("S22", "S23", "S24"),
+LEGACY_MAP = {"Engine (dry+ECU)": ("P01", "P02"), "Engine accessories": ("P05",), "Fuselage shell": tuple("S%02d" % i for i in range(1, 21)), "Inlet duct": ("S21",), "Firewall": ("P06", "P07", "P08"), "Wing": ("S22", "S23", "S24"),
               "Vertical tail": ("S26", "S27", "S28", "S29"), "Gear": ("S31",), "Control servos": ("Y01", "Y02", "Y03"), "Avionics": tuple("Y1%d" % i for i in range(0, 8)), "Fuel system": ("F01", "F02"), "Recovery chute": ("Y20", "Y21"),
               "Fasteners": ("S32",), "Fuel": ("U01",), "Contingency": ("C01",), "Canard + servo": ("S25", "Y04"), "Wing elevons": ("S30",)}
 def reconcile(P):

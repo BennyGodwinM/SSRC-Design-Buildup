@@ -407,63 +407,63 @@
   },
   {
    "surface": "Rudder",
-   "servo": "SM25AD",
-   "n": 1,
-   "T": 3.3715620914853046,
-   "defl": 0.8,
+   "servo": "BLS70",
+   "n": 2,
+   "T": 16.3,
+   "defl": 3.0,
    "auth": [
     {
      "case": "Approach",
      "q": 1198.6747500000001,
-     "per_deg": 0.0448732663022979,
-     "dmax": 75.17811556827206
+     "per_deg": 0.0,
+     "dmax": 5.0
     },
     {
      "case": "Takeoff rotation",
      "q": 4432.968749999999,
-     "per_deg": 0.1666450649032239,
-     "dmax": 20.243549378189456
+     "per_deg": 0.0,
+     "dmax": 5.0
     },
     {
      "case": "Climb",
      "q": 17667.348445153806,
-     "per_deg": 0.6833300246032994,
-     "dmax": 4.936835026323401
+     "per_deg": 0.0,
+     "dmax": 5.0
     },
     {
      "case": "Transonic",
      "q": 38941.20434033575,
-     "per_deg": 1.5793148301682676,
-     "dmax": 2.1360450339344768
+     "per_deg": 0.0,
+     "dmax": 3.0
     },
     {
      "case": "Dash M1.1 4 km",
      "q": 52209.26011280474,
-     "per_deg": 4.214452614356631,
-     "dmax": 0.8004568822314281
+     "per_deg": 0.0,
+     "dmax": 3.0
     },
     {
      "case": "Dash M1.1 5 km",
      "q": 45754.84426987705,
-     "per_deg": 3.6934371917170754,
-     "dmax": 0.9133734851550754
+     "per_deg": 0.0,
+     "dmax": 3.0
     },
     {
      "case": "Low dash M1.1 SL",
      "q": 85822.275,
-     "per_deg": 6.927773166336739,
-     "dmax": 0.4869512206883975
+     "per_deg": 0.0,
+     "dmax": 3.0
     },
     {
      "case": "Stretch M1.2 SL (q limit)",
      "q": 102135.59999999998,
-     "per_deg": 5.695791592394342,
-     "dmax": 0.592277218236822
+     "per_deg": 0.0,
+     "dmax": 3.0
     }
    ]
   }
  ],
- "actuator_kg": 0.8420000000000001,
+ "actuator_kg": 0.748,
  "rate_need": {
   "0.5": 75.39822368615503,
   "1.0": 150.79644737231007,
@@ -473,6 +473,7 @@
   "DA15N": 1.5915494309189535,
   "SM20HD": 1.6048123428432781,
   "SM25AD": 1.127347513567592,
+  "BLS70": 1.3262911924324612,
   "DA26": 1.3262911924324612
  },
  "roll_need_deg": 0.45,
@@ -978,11 +979,11 @@
    },
    {
     "name": "Rudder",
-    "servo": "ControMax ServoMax25AD",
-    "Iavg": 0.1760613393508091,
-    "Ipk": 0.9992448183651301,
-    "Wavg": 4.929717501822655,
-    "Wpk": 27.978854914223643
+    "servo": "2 x 9imod BLS-HV70KG (fin thread, 3:1 horn)",
+    "Iavg": 0.22599033816425124,
+    "Ipk": 0.8874396135265701,
+    "Wavg": 6.327729468599035,
+    "Wpk": 24.84830917874396
    }
   ],
   "loads": [
@@ -1029,20 +1030,20 @@
     "ASSUMED"
    ]
   ],
-  "P_avg": 31.56712487517921,
-  "P_pk": 121.75120792207188,
-  "P_ground": 16.986666666666665,
-  "E_need": 19.0157082917264,
+  "P_avg": 32.96513684195559,
+  "P_pk": 118.6206621865922,
+  "P_ground": 18.386666666666667,
+  "E_need": 20.181712280651865,
   "pack_Wh": 72.10000000000001,
   "pack_kg": 0.3662,
   "pack_cells_kg": 0.322,
-  "E_pct": 26.3740753005914,
-  "sag_V": 0.6763955995670661,
+  "E_pct": 27.991279168726578,
+  "sag_V": 0.6590036788144013,
   "V_bus": 25.2,
   "T_ground_h": 0.5,
   "T_flight_h": 0.3333333333333333,
   "reserve": 2.0,
-  "I_pk_A": 4.831397139764757
+  "I_pk_A": 4.70716913438858
  },
  "link": {
   "ref": {
@@ -1241,13 +1242,24 @@
   [
    "SRV-R",
    "Actuation",
-   "ControMax ServoMax25AD (rudder)",
+   "9imod BLS-HV70KG 70 kgf-cm HV brushless servo, rudder, 2 off push-pull through 3:1 horn (fin thread PR #28)",
+   2,
+   0.083,
+   60,
+   "fin thread: 83 g each",
+   "ASSUMED",
+   "PR #28 fin/build_chapter.py (listing)"
+  ],
+  [
+   "DC12",
+   "Power",
+   "28 V to 12 V DC-DC for rudder servos (HV hobby servo rail 10-15 V)",
    1,
-   0.26,
-   1800,
-   "datasheet",
-   "ASSUMED (quote)",
-   "ControMax ServoMax25AD page"
+   0.02,
+   40,
+   "ASSUMED",
+   "ASSUMED",
+   ""
   ],
   [
    "LNK",
@@ -1273,8 +1285,8 @@
   ]
  ],
  "mass": {
-  "avionics": 1.139,
-  "actuation": 1.03,
+  "avionics": 1.159,
+  "actuation": 0.936,
   "alloc": {
    "avionics": 1.1,
    "servos": 0.4,
@@ -1283,7 +1295,7 @@
    "margin": 0.30194
   },
   "alloc_total": 1.9,
-  "delta": 0.26900000000000013
+  "delta": 0.19500000000000028
  },
- "cost_usd": 9352.0
+ "cost_usd": 7712.0
 }

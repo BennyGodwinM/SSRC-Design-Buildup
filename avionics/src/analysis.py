@@ -27,6 +27,7 @@ SERVOS = [  # name, peak Nm, rated Nm, mass kg, V range, no-load deg/s, rated de
  dict(key="DA15N", name="Volz DA 15-N-12", peak=0.60, rated=0.25, kg=0.030, Vmin=10, Vmax=16, vnl=330, vr=240, Ir=0.35, Ipk=0.85, Is=0.05, src="Volz DA 15-N datasheet"),
  dict(key="SM20HD", name="ControMax ServoMax20HD", peak=24*0.0980665, rated=12*0.0980665, kg=0.156, Vmin=18, Vmax=32, vnl=372, vr=242, Ir=0.4, Ipk=0.8, Is=0.05, src="ControMax ServoMax20HD page"),
  dict(key="SM25AD", name="ControMax ServoMax25AD", peak=43*0.0980665, rated=30*0.0980665, kg=0.260, Vmin=18, Vmax=32, vnl=190, vr=170, Ir=0.6, Ipk=1.0, Is=0.05, src="ControMax ServoMax25AD page"),
+ dict(key="BLS70", name="2 x 9imod BLS-HV70KG (fin thread, 3:1 horn)", peak=41.4, rated=20.7, kg=0.166, Vmin=10, Vmax=15, vnl=222, vr=200, Ir=0.9, Ipk=3.4, Is=0.1, src="PR #28 fin/structure.py; HobbyKing listing (unverified by avionics)"),
  dict(key="DA26", name="Volz DA 26-30-5024", peak=5.0, rated=2.7, kg=0.270, Vmin=12, Vmax=32, vnl=290, vr=200, Ir=0.8, Ipk=1.3, Is=0.04, src="Volz DA 26 datasheet"),
 ]
 SF = 1.25    # peak-torque factor over predicted worst hinge moment (cp uncertainty already in T_hi)
@@ -66,7 +67,7 @@ ACT = [   # actuator list adopted
  dict(surface="Canard (all-moving, 1 piece)", servo=can_servo["key"], n=1, T=T_can, defl=3.0, auth=authority(can_servo, "canard", None)),
  dict(surface="Elevon L", servo=surf["elevon_0.3"]["servo"], n=1, T=surf["elevon_0.3"]["T"], defl=1.5, auth=authority(SV[surf["elevon_0.3"]["servo"]], "elevon", 0.3)),
  dict(surface="Elevon R", servo=surf["elevon_0.3"]["servo"], n=1, T=surf["elevon_0.3"]["T"], defl=1.5, auth=authority(SV[surf["elevon_0.3"]["servo"]], "elevon", 0.3)),
- dict(surface="Rudder", servo=surf["rudder_0.5"]["servo"], n=1, T=surf["rudder_0.5"]["T"], defl=0.8, auth=authority(SV[surf["rudder_0.5"]["servo"]], "rudder", 0.5)),
+ dict(surface="Rudder", servo="BLS70", n=2, T=16.3, defl=3.0, auth=[dict(case=n, q=q_of(M, h), per_deg=0.0, dmax=(5.0 if q_of(M, h) < 35e3 else 3.0)) for n, M, h in CASES]),
 ]
 act_kg = sum(SV[a["servo"]]["kg"] for a in ACT)
 # CNa sensitivity of canard torque and frequency/rate requirement at 24 Hz
@@ -138,7 +139,8 @@ BOM = [ # id, system, item, qty, kg each, price each USD, mass basis, price basi
  ("SRV-C", "Actuation", SV[ACT[0]["servo"]]["name"]+" (canard)", 1, SV[ACT[0]["servo"]]["kg"], 1800, "datasheet", "ASSUMED (quote)", SV[ACT[0]["servo"]]["src"]),
  ("SRV-E", "Actuation", SV[ACT[1]["servo"]]["name"]+" (elevons)", 2, SV[ACT[1]["servo"]]["kg"], 1500, "datasheet", "ASSUMED (quote)", SV[ACT[1]["servo"]]["src"]),
  ("BAL", "Actuation", "Lead mass balance for aero-balanced elevons (44 g per panel, aeroelastic thread PR #24 section 3.6)", 2, 0.044, 10, "PR #24 REPORT.md 3.6", "ASSUMED", "PR #24"),
- ("SRV-R", "Actuation", SV[ACT[3]["servo"]]["name"]+" (rudder)", 1, SV[ACT[3]["servo"]]["kg"], 1800, "datasheet", "ASSUMED (quote)", SV[ACT[3]["servo"]]["src"]),
+ ("SRV-R", "Actuation", "9imod BLS-HV70KG 70 kgf-cm HV brushless servo, rudder, 2 off push-pull through 3:1 horn (fin thread PR #28)", 2, 0.083, 60, "fin thread: 83 g each", "ASSUMED", "PR #28 fin/build_chapter.py (listing)"),
+ ("DC12", "Power", "28 V to 12 V DC-DC for rudder servos (HV hobby servo rail 10-15 V)", 1, 0.020, 40, "ASSUMED", "ASSUMED", ""),
  ("LNK", "Actuation", "Horns, pushrods, hinges, canard shaft bearings (elevon hardware already 0.15 kg)", 1, 0.100, 120, "ASSUMED", "ASSUMED", ""),
  ("WIRE", "Power", "Avionics harness: DroneCAN, PWM/RS-485, 18 AWG power (inside 'fasteners, paint, wiring')", 1, 0.0, 0, "carried in 0.35 kg wiring line", "", ""),
 ]

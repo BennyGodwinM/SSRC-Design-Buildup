@@ -9,8 +9,8 @@ from . import vlm
 
 PARAMS_E = os.path.join(ROOT, "params", "ssrc1_revE.json")
 # --- Rev E design choices (see docs/revE/REVE.md). Fuel tanks: forward (x_fwd) and aft (x_aft) with transfer pump.
-REVE = dict(canard=dict(area=0.035, ar=1.8, taper=0.4, x_le=0.62, tc=0.04), wing=dict(area=0.25, aspect_ratio=1.6, taper=0.10),
-            sm_target_low=0.03, fuel_policy="forward", sm_target_landing=None, wing_te_clear_m=0.04, fin_area=0.11, fuel_x_fwd_frac=0.275, fuel_x_aft_frac=0.62, interference_k=1.0)
+REVE = dict(fuel_bulge_m=0.0025, inlet_throat_len_m=0.05, engine_tail_gap_m=0.5, aft_taper_frac=0.45, canard=dict(area=0.035, ar=1.8, taper=0.4, x_le=0.62, tc=0.04), wing=dict(area=0.25, aspect_ratio=1.6, taper=0.10),
+            sm_target_low=0.03, fuel_policy="forward", sm_target_landing=0.03, wing_te_clear_m=0.04, fin_area=0.11, fuel_x_fwd_frac=0.364, fuel_x_aft_frac=0.62, interference_k=1.0)
 
 def spec_C():
     s = copy.deepcopy([x for x in SPEC if x["key"] == "C"][0]); s["wing"].update(REVE["wing"]); s["canard"] = dict(REVE["canard"]); s["sm"] = REVE["sm_target_low"]; s["elevon_kg"] = 0.15; s["fuel_transfer_kg"] = 0.25 if REVE["fuel_policy"] == "transfer" else 0.0
@@ -18,6 +18,10 @@ def spec_C():
 
 def build(base=None, write=True):
     base = base or load(); s = spec_C(); L = Layout(base, s); P = L.P
+    P["engine"]["tail_gap"] = REVE["engine_tail_gap_m"]; P["engine"]["aft_taper_frac"] = REVE["aft_taper_frac"]   # Rev E.3: engine 0.2 m further forward, taper starts 45 % along the engine (casing clash; axisymmetric CFD analysis/aft_study.json w4_tg50_fr45: 248 N vs 259 N for tg 0.3 / 20 %, 544 N for a cylindrical casing at tg 0.3)
+    fb = REVE["fuel_bulge_m"]   # shell radius growth over x 0.3-1.6 m for fuel volume (fuel thread PR #25: +2.25 mm gives 5.13 L net, +6 N drag)
+    P["fuselage"]["nose_r"] = [rr+(fb if 0.09 <= xx <= 0.52 else (0.5*fb if xx == 0.62 else 0.0)) for xx, rr in zip(P["fuselage"]["nose_x"], P["fuselage"]["nose_r"])]
+    P["inlet"]["throat_len_m"] = REVE["inlet_throat_len_m"]   # PR #27: 0.05 m throat, ~2.4 deg diffuser; blow-in doors ~2 in2 aft of the lip needed (not modelled)
     P["name"] = "SSRC-1 Rev E (canard-delta)"; P["layout"] = dict(kind="canard", canard=s["canard"], fuel_x_fwd_frac=REVE["fuel_x_fwd_frac"], fuel_x_aft_frac=(REVE["fuel_x_aft_frac"] if REVE["fuel_policy"] == "transfer" else REVE["fuel_x_fwd_frac"]), fuel_policy=REVE["fuel_policy"], interference_k=REVE["interference_k"],
                                                               _doc="Rev E: canard-delta, chosen by the layout trade (trade/ + analysis/trade_score.json). htail block is a 0.004 m2 placeholder (no tail).")
     # fin: 0.09 -> 0.11 m2 (landing Dutch roll: Cn_beta 0.09 at 15 % fuel is unstable, 0.33 is not); fin CFD table scales with area (drag ~ area x (t/c)^2)

@@ -13,9 +13,9 @@
  "engine": {
   "model": "P1000",
   "count": 1,
-  "tail_gap": 0.3,
+  "tail_gap": 0.5,
   "install_loss": 0.935,
-  "aft_taper_frac": 0.2,
+  "aft_taper_frac": 0.45,
   "wall_extra_m": 0.004
  },
  "fuselage": {
@@ -36,11 +36,11 @@
   "nose_r": [
    0.04,
    0.04,
-   0.06,
-   0.066,
-   0.068,
-   0.081,
-   0.108,
+   0.0625,
+   0.0685,
+   0.07050000000000001,
+   0.0835,
+   0.10925,
    0.093,
    0.0,
    0.0,
@@ -53,7 +53,7 @@
   "aspect_ratio": 1.6,
   "taper": 0.1,
   "tc": 0.04,
-  "x_le_root_frac": 0.7290359042071121,
+  "x_le_root_frac": 0.6938000638530819,
   "mac_x_ref": 0.0
  },
  "htail": {
@@ -76,7 +76,8 @@
   "capture_margin": 1.1,
   "lip_gap_m": 0.004,
   "lip_edge_m": 0.001,
-  "lip_bevel_m": 0.15
+  "lip_bevel_m": 0.15,
+  "throat_len_m": 0.05
  },
  "surface": {
   "roughness_m": 5.2e-07,
@@ -225,8 +226,8 @@
    "x_le": 0.62,
    "tc": 0.04
   },
-  "fuel_x_fwd_frac": 0.275,
-  "fuel_x_aft_frac": 0.275,
+  "fuel_x_fwd_frac": 0.364,
+  "fuel_x_aft_frac": 0.364,
   "fuel_policy": "forward",
   "interference_k": 1.0,
   "_doc": "Rev E: canard-delta, chosen by the layout trade (trade/ + analysis/trade_score.json). htail block is a 0.004 m2 placeholder (no tail)."
@@ -238,15 +239,15 @@
    1.05
   ],
   "canard_ref_m2": 0.035,
-  "dx_np_m": -0.3198879909848893,
-  "CLa_scale": 0.7009778796901988,
-  "dx_np_nc_m": -0.36544558937460003,
-  "CLa_scale_nc": 0.6929466580781283,
-  "np_model_m": 2.242826220092503,
+  "dx_np_m": -0.3048626138738606,
+  "CLa_scale": 0.7171526557211556,
+  "dx_np_nc_m": -0.35303703688393284,
+  "CLa_scale_nc": 0.7103007158191537,
+  "np_model_m": 2.227800842981474,
   "np_cfd_m": 1.9229382291076136,
-  "np_model_nc_m": 2.3648910065684663,
+  "np_model_nc_m": 2.352482454077799,
   "np_cfd_nc_m": 1.9994454171938663,
-  "CLa_model": 4.318820222683365,
+  "CLa_model": 4.221412858626929,
   "CLa_cfd": 3.027397442459737,
   "source": "analysis/revE_cfd_alpha.json:revE_a3,revE_nocanard_a3 (3-D Euler, M1.1, 3 km, alpha 3 deg); applied at M>=0.9 with smoothstep, held constant above M1.1 (ASSUMED); canard-area dependence linear between the two CFD points (ASSUMED)"
  }

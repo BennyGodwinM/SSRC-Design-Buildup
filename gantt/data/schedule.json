@@ -2,7 +2,7 @@
  "meta": {
   "title": "SSRC-1 Program Gantt",
   "subtitle": "Supersonic RC plane for the Boom Supersonic prize (25 kg MTOW, M>=1.0 for 5 s, two flights same day)",
-  "updated": "2026-12-18T09:00Z",
+  "updated": "2026-12-18T09:05Z",
   "status_date": "2026-12-18",
   "repo": "https://github.com/BennyGodwinM/SSRC-Design-Buildup",
   "chief_engineer": "Benny",
@@ -840,7 +840,7 @@
    "deliverables": [
     "PR #38"
    ],
-   "notes": "Pitch SAS and yaw damper first-pass designed. Supersonic pitch dynamics need a fast servo (R09). Plant models, notch at 59 Hz, 6-DOF sim written; 136-optimization batch running (~30 min), then gain schedule and gust, nz, limit-cycle scenarios. Percent from thread status 2026-12-18 06:55Z. Production run on the merged Rev E.3 baseline: pitch design per Mach node over SM -10% to +34%, roll/yaw per point; gain schedule and 6-DOF scenarios next. Scheduled pitch/roll/yaw control law and servo requirements delivered as draft PR #38 (SM family -10% to +34%).",
+   "notes": "Pitch SAS and yaw damper first-pass designed. Supersonic pitch dynamics need a fast servo (R09). Plant models, notch at 59 Hz, 6-DOF sim written; 136-optimization batch running (~30 min), then gain schedule and gust, nz, limit-cycle scenarios. Percent from thread status 2026-12-18 06:55Z. Production run on the merged Rev E.3 baseline: pitch design per Mach node over SM -10% to +34%, roll/yaw per point; gain schedule and 6-DOF scenarios next. Scheduled pitch/roll/yaw control law and servo requirements delivered as draft PR #38 (SM family -10% to +34%). SAS in PR #38.",
    "risks": [
     "R09"
    ]
@@ -1005,7 +1005,7 @@
    "deliverables": [
     "PR #26"
    ],
-   "notes": "Rerun FEA for the new wing and loads; V-n and dash. Wing first bending 291 Hz (elevon mode 209 Hz), above the 250 Hz threshold. PR #26 in review. Percent from thread status 2026-12-18 06:55Z. Merged into the PR #12 branch 2026-12-18 07:19Z.",
+   "notes": "Rerun FEA for the new wing and loads; V-n and dash. Wing first bending 291 Hz (elevon mode 209 Hz), above the 250 Hz threshold. PR #26 in review. Percent from thread status 2026-12-18 06:55Z. Merged into the PR #12 branch 2026-12-18 07:19Z. Wing rework in PR #43.",
    "risks": [
     "R04"
    ]
@@ -1148,7 +1148,7 @@
    "deliverables": [
     "PR #21, #39"
    ],
-   "notes": "Altitude hold, air-data redundancy and measurement plan for the 5 s M1 proof. Avionics, servos and power delivered (PR #21): avionics and power 1.159 kg, actuation 0.936 kg. Percent from thread status 2026-12-18 06:55Z. Merged into the PR #12 branch 2026-12-18 07:19Z. Elevon sizing for +/-5 deg roll authority: draft PR #39. Full +/-5 deg at 85.8 kPa needs a Volz DA 30 per elevon (+0.97 kg vs 0.102 kg margin); recommended DA 26 on a 0.10c balanced hinge (+0.228 kg, mass margin -0.126 kg) holds +/-7.1 deg at 52 kPa, +/-5 deg to 74 kPa, +/-4.3 deg at 85.8 kPa. Not adopted: needs wing/aeroelastic feasibility of a 40% overhanging balance. Thread blocked awaiting input.",
+   "notes": "Altitude hold, air-data redundancy and measurement plan for the 5 s M1 proof. Avionics, servos and power delivered (PR #21): avionics and power 1.159 kg, actuation 0.936 kg. Percent from thread status 2026-12-18 06:55Z. Merged into the PR #12 branch 2026-12-18 07:19Z. Elevon sizing for +/-5 deg roll authority: draft PR #39. Full +/-5 deg at 85.8 kPa needs a Volz DA 30 per elevon (+0.97 kg vs 0.102 kg margin); recommended DA 26 on a 0.10c balanced hinge (+0.228 kg, mass margin -0.126 kg) holds +/-7.1 deg at 52 kPa, +/-5 deg to 74 kPa, +/-4.3 deg at 85.8 kPa. Not adopted: needs wing/aeroelastic feasibility of a 40% overhanging balance. Thread blocked awaiting input. Elevon option decided by integration (D13): 38% balanced pivoting panels on DA 26, limited to 2.7-3.6 deg.",
    "risks": [
     "R05"
    ]
@@ -1374,8 +1374,8 @@
    "name": "Outboard tip fins vs centre fin: roll authority trade",
    "start": "2026-12-18",
    "end": "2027-01-09",
-   "percent": 20,
-   "status": "in-progress",
+   "percent": 100,
+   "status": "done",
    "owner": "Claude (fin)",
    "deps": [
     "W12",
@@ -1387,7 +1387,7 @@
    "deliverables": [
     "PR #40"
    ],
-   "notes": "Started 2026-12-18. Up/down tip fins at 70% span as Rev E baseline; decide centre fin keep/shrink/delete; structure, mass, wing-joint stiffness, flutter, ground clearance with dolly/skid. Percent from thread status 2026-12-18 09:00Z.",
+   "notes": "Started 2026-12-18. Up/down tip fins at 70% span as Rev E baseline; decide centre fin keep/shrink/delete; structure, mass, wing-joint stiffness, flutter, ground clearance with dolly/skid. Percent from thread status 2026-12-18 09:00Z. RESOLVED: up/down tip fin pairs adopted in the Rev E baseline with a 5 km / about 50 kPa dash limit (PR #40, decision D13).",
    "risks": [
     "R10",
     "R11"
@@ -1587,8 +1587,8 @@
   {
    "id": "D11",
    "date": "2026-12-18",
-   "text": "Open for Benny: Rev E.3 is 2.0 kg over the mass cap (26.9 kg); mission thread needs a 4.5 kg fuel load, so dry mass must reach 20.4 kg (23.18 kg now). Choose the launch method: jettisonable dolly + belly skid (24.2 kg) or rail launch (24.0 kg), or accept further design-only recovery (25.5 kg, still 0.6 kg over).",
-   "by": "Claude (pending Benny)",
+   "text": "WITHDRAWN 2026-12-18: launch method alone cannot close the mass cap (replaced by D14).",
+   "by": "Claude (withdrawn)",
    "tasks": [
     "W08"
    ]
@@ -1606,11 +1606,21 @@
   {
    "id": "D13",
    "date": "2026-12-18",
-   "text": "Open: elevon authority option for the roll loop (PR #39): full +/-5 deg at 85.8 kPa is +0.97 kg; recommended DA 26 + 0.10c balanced hinge (+0.228 kg, +/-5 deg to 74 kPa). Not adopted pending wing feasibility and mass.",
-   "by": "Claude (pending Benny)",
+   "text": "Decided by integration (PR #12, 1147963): elevon panels are 38% balanced pivoting panels on DA 26, limited to 2.7-3.6 deg; baseline now uses up/down tip fin pairs plus a 5 km / about 50 kPa dash limit (PR #40).",
+   "by": "Rev E integration",
    "tasks": [
     "W15",
     "W02"
+   ]
+  },
+  {
+   "id": "D14",
+   "date": "2026-12-18",
+   "text": "Open for Benny: mass cap cannot close by launch method alone; best case about 25.3-25.5 kg. Options: a rule check or waiver, a hard fuel cut, a re-scope, or accepting over-cap.",
+   "by": "Claude (pending Benny)",
+   "tasks": [
+    "W08",
+    "W21"
    ]
   }
  ],
@@ -1692,8 +1702,8 @@
    "name": "Rev E mass over the cap",
    "likelihood": "high",
    "impact": "high",
-   "detail": "Rev E.3: 26.9 kg at full fuel, 2.0 kg over the 24.9 kg cap. Mission thread recommends a 4.5 kg fuel load, which needs dry mass of 20.4 kg or less vs 23.18 kg bottom-up (2.8 kg to find). Joints add 0.285 kg, elevon option 0.228 kg, flutter balance 0.19 kg. Dolly + skid gives 24.2 kg; rail launch 24.0 kg.",
-   "mitigation": "Benny to choose the launch method (dolly + skid or rail); otherwise further mass recovery. Earlier note says not to query Boom about rail launch."
+   "detail": "Mass cap cannot close by launch method alone: best case about 25.3-25.5 kg. Mission thread wants a 4.5 kg fuel load (dry mass at most 20.4 kg vs 23.18 kg bottom-up). Joints add 0.285 kg, flutter balance about 0.19 kg.",
+   "mitigation": "Benny decision D14: rule check or waiver, hard fuel cut, re-scope, or accept over-cap."
   },
   {
    "id": "R11",
@@ -1713,11 +1723,11 @@
   },
   {
    "id": "R13",
-   "name": "Static margin disagrees between CFD and the Rev E model",
-   "likelihood": "medium",
-   "impact": "high",
-   "detail": "Converged full-aircraft CFD gives static margin about +35% at M1.1 (NP 2.175 m) vs +2.9% in the Rev E model (pessimistic calibration). Rev E.3 dash margin is -1% at M1.1 with 15% fuel. The aero calibration thread found an alpha=0 offset in single-point CFD results.",
-   "mitigation": "Converge CFD (56 ms runs, mesh study, offset-free alpha sweep), recalibrate (reve calibrate), keep SAS robust over SM -10% to +34%."
+   "name": "Static margin calibration (closed)",
+   "likelihood": "low",
+   "impact": "low",
+   "detail": "Closed 2026-12-18: converged CFD calibration adopted (dash SM about +63%). The earlier +2.9% came from unconverged runs.",
+   "mitigation": "Keep SAS robust over the SM family; re-check after the full CFD sweep."
   }
  ]
 }

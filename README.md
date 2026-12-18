@@ -9,9 +9,9 @@ Design of a 25 kg (55 lb) air-breathing RC aircraft for the Boom Supersonic priz
 ## Status snapshot
 
 <!-- BEGIN GENERATED:status -->
-Status date **2026-12-18** (data updated 2026-12-18T09:00Z). Baseline: SSRC-1 Rev E.3 (canard-delta, layout C): single JetCat P1000-class turbojet (1100 N / 247 lbf static), L 2.8 m (9.2 ft), mass 26.9 kg at full fuel (2.0 kg over the 24.9 kg cap; 24.2 kg with jettisonable dolly + belly skid, 24.0 kg with rail launch), design point M1.1, test altitude 4-5 km (13-16 kft).
+Status date **2026-12-18** (data updated 2026-12-18T09:05Z). Baseline: SSRC-1 Rev E.3 (canard-delta, layout C): single JetCat P1000-class turbojet (1100 N / 247 lbf static), L 2.8 m (9.2 ft), mass 26.9 kg at full fuel (2.0 kg over the 24.9 kg cap; 24.2 kg with jettisonable dolly + belly skid, 24.0 kg with rail launch), design point M1.1, test altitude 4-5 km (13-16 kft).
 
-- Tasks: **28 of 60 done**, 19 in progress, 1 on hold, 11 planned, 1 cancelled. Mean completion 68 %.
+- Tasks: **29 of 60 done**, 18 in progress, 1 on hold, 11 planned, 1 cancelled. Mean completion 70 %.
 - Next milestone: **2027-01-16 Configuration frozen, models verified**.
 
 **Active now**
@@ -37,14 +37,14 @@ Status date **2026-12-18** (data updated 2026-12-18T09:00Z). Baseline: SSRC-1 Re
 | W17 | OpenVSP master model and cross-linked parametric source | in-progress | 95 | Claude (CAD) |
 | W19 | Deliverables: Rev E report, deck, workbook, HTML review | in-progress | 95 | Claude (docs) |
 | W22 | Flutter verification with doublet-lattice | in-progress | 40 | Claude (structures) |
-| W25 | Outboard tip fins vs centre fin: roll authority trade | in-progress | 20 | Claude (fin) |
 
 **Decisions** (latest first)
 
 - 2026-12-18: Pause lifted ('Restart at full swing'): 20 parallel Rev E workstreams launched. Gantt and README updated hourly. (Benny)
-- 2026-12-18: Open for Benny: Rev E.3 is 2.0 kg over the mass cap (26.9 kg); mission thread needs a 4.5 kg fuel load, so dry mass must reach 20.4 kg (23.18 kg now). Choose the launch method: jettisonable dolly + belly skid (24.2 kg) or rail launch (24.0 kg), or accept further design-only recovery (25.5 kg, still 0.6 kg over). (Claude (pending Benny))
+- 2026-12-18: WITHDRAWN 2026-12-18: launch method alone cannot close the mass cap (replaced by D14). (Claude (withdrawn))
 - 2026-12-18: Open for Benny: manufacturing budget option (recommended Baseline, $74.1k cash / $99k P80, 36 weeks). Needs: engine quote, whether you own an oven, CNC and printer, and which test range. (Claude (pending Benny))
-- 2026-12-18: Open: elevon authority option for the roll loop (PR #39): full +/-5 deg at 85.8 kPa is +0.97 kg; recommended DA 26 + 0.10c balanced hinge (+0.228 kg, +/-5 deg to 74 kPa). Not adopted pending wing feasibility and mass. (Claude (pending Benny))
+- 2026-12-18: Decided by integration (PR #12, 1147963): elevon panels are 38% balanced pivoting panels on DA 26, limited to 2.7-3.6 deg; baseline now uses up/down tip fin pairs plus a 5 km / about 50 kPa dash limit (PR #40). (Rev E integration)
+- 2026-12-18: Open for Benny: mass cap cannot close by launch method alone; best case about 25.3-25.5 kg. Options: a rule check or waiver, a hard fuel cut, a re-scope, or accepting over-cap. (Claude (pending Benny))
 - 2026-12-13: Rev C fin accepted (Cn_beta 0.10); aft-body redesign and engine-thrust study approved. US customary units in deliverables. (Benny)
 - 2026-12-13: Rev D wing/tail layout rejected; layout to be chosen by trade study using Constraint-Optimization repo. PR #5 not merged until layout settled. (Benny)
 - 2026-12-13: Coordinator and threads may merge or close PRs at their discretion. (Benny)
@@ -68,7 +68,7 @@ Sources: [`docs/research/`](https://github.com/BennyGodwinM/SSRC-Design-Buildup/
 
 ## Current design: SSRC-1 Rev E (canard-delta, layout C)
 
-Rev E adopts layout C from the trade study as a full parametric design (draft [PR #12](https://github.com/BennyGodwinM/SSRC-Design-Buildup/pull/12), `params/ssrc1_revE.json`). Rev E.3 (PR #12) is **2.0 kg over the 24.9 kg cap** at full fuel (26.9 kg). Design-only levers reach 25.5 kg; a jettisonable dolly with belly skid gives 24.2 kg and rail launch 24.0 kg, so the launch method is Benny's open decision. Dash static margin at M1.1 is +10 % with 60 % fuel (CFD-calibrated, pessimistic) but CFD and the model disagree (+36 % vs +2.9 %), converged CFD now gives about +35 % at M1.1, so the model is pessimistic or the CFD is optimistic and the gap is still being resolved. The mission study (PR #37) recommends a 4.5 kg fuel load, needing dry mass of 20.4 kg against 23.18 kg bottom-up, and only 58 % / 71 % of Monte-Carlo samples reach M1.1 at 4 / 5 km; the fin grew to 0.11 m2 for landing Dutch roll. A new validated vortex-lattice solver shows the canard wake cuts wing lift to about 0.80x, which the trade study had assumed was zero. Two sign errors in `stability.py` (Cn_r, Cl_b) were fixed, so the earlier "unstable Dutch roll" in Rev A to D was partly an artifact. 3-D CFD of Rev E is running; numbers below are the **Rev D** baseline it started from.
+Rev E adopts layout C from the trade study as a full parametric design (draft [PR #12](https://github.com/BennyGodwinM/SSRC-Design-Buildup/pull/12), `params/ssrc1_revE.json`). Rev E.3 (PR #12) is **2.0 kg over the 24.9 kg cap** at full fuel (26.9 kg). The cap cannot close by launch method alone (best case about 25.3 to 25.5 kg), so Benny's mass-cap decision is open: a rule check or waiver, a hard fuel cut, a re-scope, or accepting over-cap. The converged CFD calibration is adopted (dash static margin about +63 %; the earlier +2.9 % came from unconverged runs). The mission study (PR #37) recommends a 4.5 kg fuel load, needing dry mass of 20.4 kg against 23.18 kg bottom-up, and only 58 % / 71 % of Monte-Carlo samples reach M1.1 at 4 / 5 km; the fin grew to 0.11 m2 for landing Dutch roll. A new validated vortex-lattice solver shows the canard wake cuts wing lift to about 0.80x, which the trade study had assumed was zero. Two sign errors in `stability.py` (Cn_r, Cl_b) were fixed, so the earlier "unstable Dutch roll" in Rev A to D was partly an artifact. 3-D CFD of Rev E is running; numbers below are the **Rev D** baseline it started from.
 
 ### Rev D baseline (reference)
 
@@ -214,7 +214,7 @@ Interactive version: [Gantt chart](https://bennygodwinm.github.io/SSRC-Design-Bu
 | W22 | Flutter verification with doublet-lattice | 2026-12-18 | 2027-01-09 | `████░░░░░░` 40 % | in-progress | W13 | #12 |
 | W23 | Structural joints and hot-zone fittings | 2026-12-18 | 2027-01-16 | `██████████` 100 % | done | W11, W09, W10, W12 | #41 |
 | W24 | Manufacturing plan, costed BOM and schedule | 2026-12-18 | 2026-12-18 | `██████████` 100 % | done | W17 | #33 |
-| W25 | Outboard tip fins vs centre fin: roll authority trade | 2026-12-18 | 2027-01-09 | `██░░░░░░░░` 20 % | in-progress | W12, W02 | #40 |
+| W25 | Outboard tip fins vs centre fin: roll authority trade | 2026-12-18 | 2027-01-09 | `██████████` 100 % | done | W12, W02 | #40 |
 
 **Risks**
 
@@ -229,10 +229,10 @@ Interactive version: [Gantt chart](https://bennygodwinm.github.io/SSRC-Design-Bu
 | R07 | CAD/CFD tool exports unverified | medium / low | Verify on desktop (T39). |
 | R08 | Layout C low static margin at low Mach | medium / medium | S&C model and SAS design in Rev E (T32); canard downwash CFD check. |
 | R09 | Supersonic pitch dynamics need a fast servo | high / medium | Servo selection with bench frequency response; latency at or below 15 ms; trade a smaller canard. |
-| R10 | Rev E mass over the cap | high / high | Benny to choose the launch method (dolly + skid or rail); otherwise further mass recovery. Earlier note says not to query Boom about rail launch. |
+| R10 | Rev E mass over the cap | high / high | Benny decision D14: rule check or waiver, hard fuel cut, re-scope, or accept over-cap. |
 | R11 | Flutter needs mass balance weights | medium / medium | Balance weights (44 g/elevon panel, 105 g rudder), doublet-lattice check, GVT (T44). |
 | R12 | Duct loss lowers thrust-to-drag | high / medium | Short 2.0 in throat (+21 N), rig measurement of engine-face total pressure. |
-| R13 | Static margin disagrees between CFD and the Rev E model | medium / high | Converge CFD (56 ms runs, mesh study, offset-free alpha sweep), recalibrate (reve calibrate), keep SAS robust over SM -10% to +34%. |
+| R13 | Static margin calibration (closed) | low / low | Keep SAS robust over the SM family; re-check after the full CFD sweep. |
 <!-- END GENERATED:schedule -->
 
 ## Pull requests

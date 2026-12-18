@@ -2,7 +2,7 @@
  "meta": {
   "title": "SSRC-1 Program Gantt",
   "subtitle": "Supersonic RC plane for the Boom Supersonic prize (25 kg MTOW, M>=1.0 for 5 s, two flights same day)",
-  "updated": "2026-12-18T08:00Z",
+  "updated": "2026-12-18T09:00Z",
   "status_date": "2026-12-18",
   "repo": "https://github.com/BennyGodwinM/SSRC-Design-Buildup",
   "chief_engineer": "Benny",
@@ -828,19 +828,19 @@
    "name": "SAS: pitch SAS and yaw damper design, servo bandwidth",
    "start": "2026-12-18",
    "end": "2027-01-16",
-   "percent": 55,
+   "percent": 90,
    "status": "in-progress",
    "owner": "Claude (Rev E S&C)",
    "deps": [
     "W01"
    ],
    "pr": [
-    12
+    38
    ],
    "deliverables": [
-    "PR #12"
+    "PR #38"
    ],
-   "notes": "Pitch SAS and yaw damper first-pass designed. Supersonic pitch dynamics need a fast servo (R09). Plant models, notch at 59 Hz, 6-DOF sim written; 136-optimization batch running (~30 min), then gain schedule and gust, nz, limit-cycle scenarios. Percent from thread status 2026-12-18 06:55Z. Production run on the merged Rev E.3 baseline: pitch design per Mach node over SM -10% to +34%, roll/yaw per point; gain schedule and 6-DOF scenarios next.",
+   "notes": "Pitch SAS and yaw damper first-pass designed. Supersonic pitch dynamics need a fast servo (R09). Plant models, notch at 59 Hz, 6-DOF sim written; 136-optimization batch running (~30 min), then gain schedule and gust, nz, limit-cycle scenarios. Percent from thread status 2026-12-18 06:55Z. Production run on the merged Rev E.3 baseline: pitch design per Mach node over SM -10% to +34%, roll/yaw per point; gain schedule and 6-DOF scenarios next. Scheduled pitch/roll/yaw control law and servo requirements delivered as draft PR #38 (SM family -10% to +34%).",
    "risks": [
     "R09"
    ]
@@ -851,7 +851,7 @@
    "name": "3-D CFD of Rev E (canard-delta), second order",
    "start": "2026-12-18",
    "end": "2027-01-02",
-   "percent": 40,
+   "percent": 55,
    "status": "in-progress",
    "owner": "Claude (CFD)",
    "deps": [
@@ -863,7 +863,7 @@
    "deliverables": [
     "PR #34"
    ],
-   "notes": "Rev E case running; folds into PR #12. Inviscid Euler; refinement study to follow. 252k-cell mesh; M1.1 alpha 0 baseline CD 0.0358. Restarts of 10 ms not converged (CL drifts), so runs use 16 ms and report spread. Queue: alpha, beta and control deflections. Percent from thread status 2026-12-18 06:55Z. M1.1 alpha -2/0/4/8 and beta 4 done (first look CL_alpha 2.8/rad, Cm_alpha -1.0/rad). Static margin disagrees with the Rev E model (+36% CFD vs +2.9%); extending runs to 56 ms to test convergence.",
+   "notes": "Rev E case running; folds into PR #12. Inviscid Euler; refinement study to follow. 252k-cell mesh; M1.1 alpha 0 baseline CD 0.0358. Restarts of 10 ms not converged (CL drifts), so runs use 16 ms and report spread. Queue: alpha, beta and control deflections. Percent from thread status 2026-12-18 06:55Z. M1.1 alpha -2/0/4/8 and beta 4 done (first look CL_alpha 2.8/rad, Cm_alpha -1.0/rad). Static margin disagrees with the Rev E model (+36% CFD vs +2.9%); extending runs to 56 ms to test convergence. Time-convergence done: alpha 0 settles by 20 ms, alpha 4/-2 by about 52 ms; converged CL_alpha 2.56/rad, NP about 2.175 m, SM about +35% at M1.1. Extending alpha 8 and beta 4, then Cl_beta, canard-off sweep, mesh study, control increments.",
    "risks": [
     "R01",
     "R13"
@@ -898,7 +898,7 @@
    "name": "Parametric aero model: drag polar, lift curve, wake (fast)",
    "start": "2026-12-18",
    "end": "2027-01-02",
-   "percent": 75,
+   "percent": 80,
    "status": "in-progress",
    "owner": "Claude (aero)",
    "deps": [
@@ -910,7 +910,7 @@
    "deliverables": [
     "PR #30"
    ],
-   "notes": "New validated VLM (vlm.py, within 2% of Helmbold): canard wake cuts wing lift to ~0.80x. Needs CFD calibration. VLM calibration against CFD in progress. Percent from thread status 2026-12-18 06:55Z. PR #30 merged; drag calibrated (leave-one-out error at most 8.6%); VLM Prandtl-Glauert bug fixed. CFD single-point results carry an alpha=0 offset (L0 -386 N, M0 +235 N m); recalibrating lift on offset-free runs.",
+   "notes": "New validated VLM (vlm.py, within 2% of Helmbold): canard wake cuts wing lift to ~0.80x. Needs CFD calibration. VLM calibration against CFD in progress. Percent from thread status 2026-12-18 06:55Z. PR #30 merged; drag calibrated (leave-one-out error at most 8.6%); VLM Prandtl-Glauert bug fixed. CFD single-point results carry an alpha=0 offset (L0 -386 N, M0 +235 N m); recalibrating lift on offset-free runs. Draft review-ready (aero thread idle since 07:59Z).",
    "risks": [
     "R01"
    ]
@@ -1135,19 +1135,20 @@
    "name": "Avionics: flight computer, air data redundancy, telemetry, failsafe",
    "start": "2026-12-18",
    "end": "2027-02-06",
-   "percent": 100,
-   "status": "done",
+   "percent": 90,
+   "status": "in-progress",
    "owner": "Claude (systems)",
    "deps": [
     "W02"
    ],
    "pr": [
-    21
+    21,
+    39
    ],
    "deliverables": [
-    "PR #21"
+    "PR #21, #39"
    ],
-   "notes": "Altitude hold, air-data redundancy and measurement plan for the 5 s M1 proof. Avionics, servos and power delivered (PR #21): avionics and power 1.159 kg, actuation 0.936 kg. Percent from thread status 2026-12-18 06:55Z. Merged into the PR #12 branch 2026-12-18 07:19Z.",
+   "notes": "Altitude hold, air-data redundancy and measurement plan for the 5 s M1 proof. Avionics, servos and power delivered (PR #21): avionics and power 1.159 kg, actuation 0.936 kg. Percent from thread status 2026-12-18 06:55Z. Merged into the PR #12 branch 2026-12-18 07:19Z. Elevon sizing for +/-5 deg roll authority: draft PR #39. Full +/-5 deg at 85.8 kPa needs a Volz DA 30 per elevon (+0.97 kg vs 0.102 kg margin); recommended DA 26 on a 0.10c balanced hinge (+0.228 kg, mass margin -0.126 kg) holds +/-7.1 deg at 52 kPa, +/-5 deg to 74 kPa, +/-4.3 deg at 85.8 kPa. Not adopted: needs wing/aeroelastic feasibility of a 40% overhanging balance. Thread blocked awaiting input.",
    "risks": [
     "R05"
    ]
@@ -1275,20 +1276,20 @@
    "name": "Mission fuel and performance",
    "start": "2026-12-18",
    "end": "2027-01-09",
-   "percent": 20,
-   "status": "in-progress",
+   "percent": 100,
+   "status": "done",
    "owner": "Claude (performance)",
    "deps": [
     "W06",
     "W08"
    ],
    "pr": [
-    12
+    37
    ],
    "deliverables": [
-    "PR #12"
+    "PR #37"
    ],
-   "notes": "Started 2026-12-18 07:20Z. Closes fuel with the Rev E drag, duct loss and mass. Percent from thread status 2026-12-18 08:00Z.",
+   "notes": "Started 2026-12-18 07:20Z. Closes fuel with the Rev E drag, duct loss and mass. Percent from thread status 2026-12-18 08:00Z. Delivered as draft PR #37. Recommended fuel load 4.5 kg (5.0 kg tank) for the M1.1 dash at 5 km (4.9 kg at 4 km); 3.3 and 3.7 kg are infeasible. Needs dry mass at most 20.4 kg vs 23.18 kg bottom-up. P(reach M1.1) only 58% at 4 km and 71% at 5 km (thrust +/-6%, drag +/-12%). Track 7.4 mi accel-to-decel; restricted area about 10 x 3 mi.",
    "risks": [
     "R01",
     "R10"
@@ -1300,7 +1301,7 @@
    "name": "Flutter verification with doublet-lattice",
    "start": "2026-12-18",
    "end": "2027-01-09",
-   "percent": 20,
+   "percent": 40,
    "status": "in-progress",
    "owner": "Claude (structures)",
    "deps": [
@@ -1312,7 +1313,7 @@
    "deliverables": [
     "PR #12"
    ],
-   "notes": "Started 2026-12-18 07:20Z. Covers subsonic flap buzz that the piston model (valid from M1.05) cannot. Percent from thread status 2026-12-18 08:00Z.",
+   "notes": "Started 2026-12-18 07:20Z. Covers subsonic flap buzz that the piston model (valid from M1.05) cannot. Percent from thread status 2026-12-18 08:00Z. Doublet-lattice work continuing.",
    "risks": [
     "R11"
    ]
@@ -1323,8 +1324,8 @@
    "name": "Structural joints and hot-zone fittings",
    "start": "2026-12-18",
    "end": "2027-01-16",
-   "percent": 15,
-   "status": "in-progress",
+   "percent": 100,
+   "status": "done",
    "owner": "Claude (structures)",
    "deps": [
     "W11",
@@ -1333,12 +1334,12 @@
     "W12"
    ],
    "pr": [
-    12
+    41
    ],
    "deliverables": [
-    "PR #12"
+    "PR #41"
    ],
-   "notes": "Started 2026-12-18 07:20Z. Wing, canard and fin attach fittings, engine mount, hot-section shielding. Percent from thread status 2026-12-18 08:00Z.",
+   "notes": "Started 2026-12-18 07:20Z. Wing, canard and fin attach fittings, engine mount, hot-section shielding. Percent from thread status 2026-12-18 08:00Z. Delivered as draft PR #41. Open hatches fail without local face plies (+0.15 kg); x=2.5 m joint margin about +0.35; wing aft lug needs a Ti bolt, 18 mm Ti post and 8 mm polyimide break (lug underside 123 C vs 126 C limit); fin root needs an 8-post stand-off saddle. Net +0.285 kg. Several inputs assumed; radiation onto lugs not modelled.",
    "risks": [
     "R04",
     "R03"
@@ -1365,6 +1366,31 @@
    "notes": "Draft PR #33. Cash cost / P80 / critical path: Lean $39.5k / $53k / 41 wk; Baseline $74.1k / $99k / 36 wk; Full $166.7k / $223k / 31 wk; Baseline recommended (adds thrust-rig phase). Only two prices are vendor-sourced; engine $13,500 is a placeholder; rig air supply assumed. Totals exclude labor (~368 h). Percent from thread status 2026-12-18 08:00Z.",
    "risks": [
     "R03"
+   ]
+  },
+  {
+   "id": "W25",
+   "group": "g-reve",
+   "name": "Outboard tip fins vs centre fin: roll authority trade",
+   "start": "2026-12-18",
+   "end": "2027-01-09",
+   "percent": 20,
+   "status": "in-progress",
+   "owner": "Claude (fin)",
+   "deps": [
+    "W12",
+    "W02"
+   ],
+   "pr": [
+    40
+   ],
+   "deliverables": [
+    "PR #40"
+   ],
+   "notes": "Started 2026-12-18. Up/down tip fins at 70% span as Rev E baseline; decide centre fin keep/shrink/delete; structure, mass, wing-joint stiffness, flutter, ground clearance with dolly/skid. Percent from thread status 2026-12-18 09:00Z.",
+   "risks": [
+    "R10",
+    "R11"
    ]
   }
  ],
@@ -1561,7 +1587,7 @@
   {
    "id": "D11",
    "date": "2026-12-18",
-   "text": "Open for Benny: Rev E.3 is 2.0 kg over the mass cap (26.9 kg). Choose the launch method: jettisonable dolly + belly skid (24.2 kg) or rail launch (24.0 kg), or accept further design-only mass recovery (25.5 kg, still 0.6 kg over).",
+   "text": "Open for Benny: Rev E.3 is 2.0 kg over the mass cap (26.9 kg); mission thread needs a 4.5 kg fuel load, so dry mass must reach 20.4 kg (23.18 kg now). Choose the launch method: jettisonable dolly + belly skid (24.2 kg) or rail launch (24.0 kg), or accept further design-only recovery (25.5 kg, still 0.6 kg over).",
    "by": "Claude (pending Benny)",
    "tasks": [
     "W08"
@@ -1576,6 +1602,16 @@
     "W24",
     "T41"
    ]
+  },
+  {
+   "id": "D13",
+   "date": "2026-12-18",
+   "text": "Open: elevon authority option for the roll loop (PR #39): full +/-5 deg at 85.8 kPa is +0.97 kg; recommended DA 26 + 0.10c balanced hinge (+0.228 kg, +/-5 deg to 74 kPa). Not adopted pending wing feasibility and mass.",
+   "by": "Claude (pending Benny)",
+   "tasks": [
+    "W15",
+    "W02"
+   ]
   }
  ],
  "risks": [
@@ -1584,7 +1620,7 @@
    "name": "Thrust-to-drag margin at M1.1 is thin",
    "likelihood": "high",
    "impact": "high",
-   "detail": "T/D 1.04 (3 km) to 1.14 (5 km) at M1.1; drag model uncertainty +/-15-25 %. Rev C Monte-Carlo P(pass) only 40-60 %.",
+   "detail": "T/D at M1.1 only 1.04 (4 km) and 1.09 (5 km). With thrust +/-6% and drag +/-12% (1 sigma) only 58% of samples reach M1.1 at 4 km and 71% at 5 km (mission thread, PR #37); more fuel does not help.",
    "mitigation": "Refined CFD, test at 4-5 km, aft-body trade, thrust rig."
   },
   {
@@ -1656,7 +1692,7 @@
    "name": "Rev E mass over the cap",
    "likelihood": "high",
    "impact": "high",
-   "detail": "Rev E.3: 26.9 kg at full fuel, 2.0 kg over the 24.9 kg cap. Design-only levers reach 25.5 kg (0.6 kg over); a jettisonable dolly + belly skid gives 24.2 kg and rail launch 24.0 kg. Flutter balance adds about 0.19 kg.",
+   "detail": "Rev E.3: 26.9 kg at full fuel, 2.0 kg over the 24.9 kg cap. Mission thread recommends a 4.5 kg fuel load, which needs dry mass of 20.4 kg or less vs 23.18 kg bottom-up (2.8 kg to find). Joints add 0.285 kg, elevon option 0.228 kg, flutter balance 0.19 kg. Dolly + skid gives 24.2 kg; rail launch 24.0 kg.",
    "mitigation": "Benny to choose the launch method (dolly + skid or rail); otherwise further mass recovery. Earlier note says not to query Boom about rail launch."
   },
   {
@@ -1680,7 +1716,7 @@
    "name": "Static margin disagrees between CFD and the Rev E model",
    "likelihood": "medium",
    "impact": "high",
-   "detail": "Full-aircraft CFD gives +36% margin vs +2.9% in the Rev E model; CFD single points show an alpha=0 offset. Rev E.3 dash margin is -1% at M1.1 with 15% fuel (pessimistic).",
+   "detail": "Converged full-aircraft CFD gives static margin about +35% at M1.1 (NP 2.175 m) vs +2.9% in the Rev E model (pessimistic calibration). Rev E.3 dash margin is -1% at M1.1 with 15% fuel. The aero calibration thread found an alpha=0 offset in single-point CFD results.",
    "mitigation": "Converge CFD (56 ms runs, mesh study, offset-free alpha sweep), recalibrate (reve calibrate), keep SAS robust over SM -10% to +34%."
   }
  ]

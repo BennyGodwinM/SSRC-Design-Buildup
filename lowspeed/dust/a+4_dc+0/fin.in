@@ -1,6 +1,5 @@
 mesh_file_type = parametric
 el_type = v
-
 nelem_chord = 8
 type_chord = uniform
 starting_point = (/0.0,0.0,0.0/)

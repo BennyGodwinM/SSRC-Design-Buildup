@@ -20,3 +20,8 @@ fig, ax = plt.subplots(figsize=(6, 4)); sens = P["sens"]
 for c, col in ((0.0, ACC), (0.8, ACC2)):
     xs = [12, 15, 20]; ys = [sens[f"alim{a}.0_chute{c}"]["landing_15pct"]["landing_roll_brake_m"]*3.2808 for a in xs]; ax.plot(xs, ys, "o-", c=col, label=f"chute CdS {c} m2 ({c*10.764:.1f} ft2)")
 ax.set_xlabel("max landing attitude (deg)"); ax.set_ylabel("landing roll (ft)"); ax.legend(); fig.tight_layout(); fig.savefig(os.path.join(D, "landing_roll.png"), dpi=140)
+dv = json.load(open(os.path.join(ROOT, "analysis", "lowspeed", "dust_vs_vlm.json"))); z = [x for x in dv if x["dc"] == 0]
+fig, ax = plt.subplots(1, 2, figsize=(10, 4)); al = [x["alpha"] for x in z]
+ax[0].plot(al, [x["vlm_CL"] for x in z], "o-", c=ACC, label="VLM (flat wake)"); ax[0].plot(al, [x["dust_CL"] for x in z], "s-", c=ACC2, label="DUST 0.7 (free wake, vortex lattice)"); ax[0].set_xlabel("alpha (deg)"); ax[0].set_ylabel("CL, wing + canard (no body)"); ax[0].legend()
+ax[1].plot(al, [x["vlm_Cm"] for x in z], "o-", c=ACC, label="VLM"); ax[1].plot(al, [x["dust_My_coef"] for x in z], "s-", c=ACC2, label="DUST"); ax[1].set_xlabel("alpha (deg)"); ax[1].set_ylabel("Cm about landing CG (no body)"); ax[1].legend()
+fig.suptitle("Rev E, V = 99 kt (51 m/s), 15 % fuel CG: DUST vs VLM"); fig.tight_layout(); fig.savefig(os.path.join(D, "dust_vs_vlm.png"), dpi=140)

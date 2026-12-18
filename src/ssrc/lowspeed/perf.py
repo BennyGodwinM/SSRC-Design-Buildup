@@ -7,11 +7,11 @@ RHO = 1.225; G = 9.80665; S = 0.25; AR = 1.6
 
 def load(): return json.load(open(os.path.join(ROOT, "analysis", "lowspeed", "lowspeed_results.json")))
 
-def cl_curve(st, pol, env):
+def cl_curve(st, pol, env, kp_scale=1.0):
     """Trimmed CL(alpha): VLM (valid <= 15 deg, planar flat wake) fixes the linear slope Kp_eff = CL_trim(12)/(sin12 cos^2 12) incl. canard, ground effect and wake; the Polhamus
     vortex-lift increment Kv cos(a) sin^2(a) is added and the curve is continued to wing vortex breakdown (35 deg, Wentz & Kohlman 1971). Pitch-trim authority beyond 18 deg is NOT resolved by the VLM."""
     a_ = np.arange(0, 36, 1.0); r = [x for x in st["trim"] if x["env"] == env and x["alpha"] == 12.0][0]; a12 = np.radians(12.0)
-    Kp = r["CL_potential"]/(np.sin(a12)*np.cos(a12)**2); a = np.radians(a_)
+    Kp = kp_scale*r["CL_potential"]/(np.sin(a12)*np.cos(a12)**2); a = np.radians(a_)
     tot = Kp*np.sin(a)*np.cos(a)**2+pol["Kv"]*np.cos(a)*np.sin(a)**2
     return a_, tot, np.ones_like(a_, bool), np.array([np.nan]*len(a_))
 
@@ -21,16 +21,16 @@ def cl_curve_old(st, pol, env):
     tot = cl+Kv*np.cos(a)*np.sin(a)**2*(1.0 if env == "air" else 1.0)
     return al, tot, ok, np.array([r["dc_deg"] for r in rows])
 
-def run(T0=1100.0, a_lim=12.0, chute=0.0, CD0=0.016, dCD_gear=0.010, mu=0.03, flaring=True):
+def run(T0=1100.0, a_lim=12.0, chute=0.0, kp_scale=1.0, CD0=0.016, dCD_gear=0.010, mu=0.03, flaring=True):
     R = load(); out = {}; pol = R["polhamus"]
     for name, st in R["states"].items():
         W = st["W"]; res = {}
         for env in ("air", "ige"):
-            al, cl, ok, dc = cl_curve(st, pol, env)
+            al, cl, ok, dc = cl_curve(st, pol, env, kp_scale)
             res[env] = dict(alpha=al.tolist(), CL=cl.tolist(), trimmed=ok.tolist(), dc=dc.tolist())
-        al, cl, ok, dc = cl_curve(st, pol, "ige")
+        al, cl, ok, dc = cl_curve(st, pol, "ige", kp_scale)
         i12 = int(np.argmin(abs(al-a_lim))); CL_rot = float(cl[i12]); trim_ok = bool(ok[i12])
-        al_a, cl_a, ok_a, dc_a = cl_curve(st, pol, "air")
+        al_a, cl_a, ok_a, dc_a = cl_curve(st, pol, "air", kp_scale)
         # first alpha in free air where canard saturates or CL max: trimmed CLmax
         okidx = [i for i in range(len(al_a)) if ok_a[i]]; CLmax_trim = float(max(cl_a[okidx])); a_cm = float(al_a[okidx[int(np.argmax(cl_a[okidx]))]])
         CLmax_scrape = float(np.interp(a_lim, al_a, cl_a))
@@ -55,5 +55,6 @@ def run(T0=1100.0, a_lim=12.0, chute=0.0, CD0=0.016, dCD_gear=0.010, mu=0.03, fl
 
 if __name__ == "__main__":
     o = run(); o["sens"] = {f"alim{a}_chute{c}": {k: {q: round(float(v[q]), 1) for q in ("V_touchdown_ms", "landing_roll_brake_m", "V_LOF_ms", "takeoff_ground_roll_m", "takeoff_50ft_m")} for k, v in run(a_lim=a, chute=c).items()} for a in (12.0, 15.0, 20.0) for c in (0.0, 0.8)}
+    o["sens_dust_scaled"] = {k: {q: round(float(v[q]), 1) for q in ("V_LOF_ms", "takeoff_ground_roll_m", "takeoff_50ft_m", "V_touchdown_ms", "landing_roll_brake_m")} for k, v in run(kp_scale=0.858).items()}   # DUST/VLM CL at 12 deg = 0.858
     json.dump(o, open(os.path.join(ROOT, "analysis", "lowspeed", "lowspeed_perf.json"), "w"), indent=1, default=float)
     for k, r in o.items(): print(k, {a: (round(b, 3) if isinstance(b, float) else b) for a, b in r.items() if a not in ("air", "ige", "assumptions")})

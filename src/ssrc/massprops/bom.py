@@ -122,6 +122,7 @@ def build(P, fuel_kg=None, fuel_frac=1.0):
          ("Y06", "Avionics packs x2, 7S1P Molicel P28A (0.351 kg each)", 0.702, "EST", "Molicel P28A datasheet via avionics PR #21", 0.45, 0.0, -0.03, (0.18, 0.08, 0.05))]
     for i, n, k, st, sr, xx, yy, zz, dm in A:
         R(_row(i, "Systems", n, k, st, sr, xx, yy, zz, "BOX", dm))
+    R(_row("Y23", "Systems", "Canard shaft angle sensor", 0.005, "ASSUMED", "avionics PR #21 update (anti-backlash spring dropped)", cs["x_le"]+0.15, 0.0, 0.0, "BOX", (0.02, 0.02, 0.02)))
     R(_row("Y22", "Systems", "12 V DC-DC for rudder servos", 0.020, "ASSUMED", "avionics PR #21 update", v["x_le"]+0.3*v["cr"], 0.0, 0.0, "BOX", (0.04, 0.03, 0.02)))
     for sgn, sd in ((-1, "L"), (1, "R")):
         R(_row("Y07"+sd, "Systems", "Elevon lead mass balance "+sd+" (balanced-elevon option)", 0.044, "EST", "avionics thread note (PR #21, balanced-elevon option): 2 x 0.044 kg", wg["x_le"]+0.9*wg["cr"]-0.02, sgn*0.25, 0.0, "PT", (0, 0, 0)))

@@ -4,8 +4,11 @@ STATUS: DRAFT, 2026-12-18. Replaces the piston-theory screening in `aeroelastics
 
 ## 1. Summary and verdicts
 
+> **ERRATUM (2026-12-18, after PR #40 comparison).** `tipfin.py` doubled the fin mass and fin side force (a factor 2 for "two fins" on a half-wing model whose modal mass is already per half-wing). Corrected and all tip-fin cases rerun (`dlm_results7_p*.json`, `dlm_results8_p*.json`). The tip-fin margin moves from 0.55 to 0.61, so the red flag stands in this model but the cause is mostly the fin side force (mass only: 1.15; the earlier text blaming fin mass is superseded). The result disagrees with the FE-coupled p-k run in PR #40 (margin 3.4 to 4.0), so it is not trusted as a prediction until the two are reconciled. Plain-wing results (no tip fins) were unaffected. Frequencies in the narrative below the table that quote 53/72 Hz are from the uncorrected run.
+
+
 1. **Baseline without tip fins is flutter-free to Mach 0.95** with a 6.4 to 7.6 speed margin (requirement 1.15; 1.53 if the transonic dip is allowed for as 1.15/0.75). Fin, wing with balanced pivoting elevon panels, canard and fuselage bending are all clear. Piston theory above Mach 1.05 with the FE-calibrated surfaces also shows no fin flutter (Section 3.5).
-2. **Up/down tip-fin pairs at 70 % span (0.39 kg (0.86 lb) per side) flutter the wing in this model**: margin 0.55 to 0.8 at Mach 0.7 to 0.95, flutter at 50 to 70 Hz (wing bending and torsion coalescing under the fin mass and fin side force). Moving the fins forward by 0.20 m (0.66 ft) raises the margin to 2.0 (above the 1.53 transonic-dip-adjusted requirement; Section 6.2). This is a **screening red flag, not a final answer**: the model has no wing-fin aerodynamic interference and the fin attachment is idealised. A coupled FE model and an unsteady CFD check are needed before tip fins are adopted (Section 6).
+2. **Up/down tip-fin pairs at 70 % span (0.39 kg (0.86 lb) per side) flutter the wing in this model**: margin 0.61 (corrected; see Erratum) at Mach 0.7 to 0.95, flutter at about 70 to 100 Hz (wing bending and torsion coalescing under the fin mass and fin side force). Moving the fins forward by 0.20 m (0.66 ft) raises the margin to 2.08 (above the 1.53 transonic-dip-adjusted requirement; Section 6.2). This is a **screening red flag, not a final answer**: the model has no wing-fin aerodynamic interference and the fin attachment is idealised. A coupled FE model and an unsteady CFD check are needed before tip fins are adopted (Section 6).
 3. **Avionics' heavily balanced elevon (hinge arm 0.10 of flap chord, about 40 % overhang, DA 26) is feasible on flutter grounds only if mass-balanced to zero static unbalance** (35 g (1.2 oz) of lead per panel at the 25 %-chord, outboard-60 % geometry, 71 g (2.5 oz) per pair, below the 88 g (3.1 oz) avionics assumed). Left unbalanced it flutters at hinge stiffness 30 to 100 N-m/rad (22 to 74 lbf-ft/rad) with margins 0.96 to 6.1 depending on where the flap mode falls relative to wing bending. The over-balanced hinge is aerodynamically unstable subsonic (floating flap diverges): the servo must hold at least 1.5 x 0.00036 x q (35 N-m/rad at q = 64 kPa, Mach 0.95 sea level) or free-play becomes a limit cycle. Space: the wing is only 18 mm (0.72 in) thick at the inboard end of the elevon (Section 5).
 4. **Wing skin (PR #43, 12 plies, 8 of them +-45 deg): 4 of the 8 +-45 plies can be dropped** (12-ply to 8-ply, 4 x +-45 and 4 x 0) with no tip fins: margin 6.4, wing 1B 188 Hz against the 167 Hz pivot-panel mode. Saves about 0.10 kg (0.23 lb) per side (wingstruct sweep rate 0.026 kg per ply per side). **Do not drop further**: at 6 plies wing 1B falls to 159 Hz, coalesces with the 167 Hz panel mode and flutters (margin 0.48). The governing rule is frequency separation: wing 1B at least 1.1 x the pivot-panel mode. Strength is the structures thread's call (their FE margin at fewer plies was not re-run here). With tip fins none of the layups is clear.
 5. **Fin installed (FE: 80.7 Hz) is flutter-free** to Mach 0.95; flutter appears only below installed f1 of 66 Hz (0.74 of 89.7 Hz clamped). R1 (at least 67 Hz) stands; the FE-based expectation is 80.7 Hz, 20 % above it.
@@ -125,15 +128,15 @@ Answer: **drop 4 of the 8 +-45 plies (to the 8-ply skin) if strength allows; kee
 
 | Case | Worst margin | Lowest modes (Hz) |
 |---|---|---|
-| Fins at the candidate position (fin TE at wing TE - 0.01 m) | 0.55 (flutter at 53 to 72 Hz, all Mach 0.7 to 0.95) | 53, 72, 148 |
-| Fin mass only (fin aerodynamics off) | 0.83 | 53, 72, 148 |
-| Fin mass 0.25 kg per side | 0.55 | 65, 89 |
-| Fin mass 0.15 kg per side | 0.55 | 82, 113 |
-| Fins 0.10 m forward | 0.66 | 84, 116 |
-| Fins 0.25 kg and 0.10 m forward | 0.67 | 102, 142 |
-| **Fins 0.20 m forward** | **2.02** | 35, 78 |
-| Antisymmetric, 12-ply / 8-ply | 0.55 / 0.55 | |
-| 10-ply / 8-ply / 6-ply, symmetric | 0.55 / 0.55 / 0.55 | |
+| Fins at the candidate position (fin TE at wing TE - 0.01 m) | 0.61 (unstable at the lowest scanned density, Mach 0.95 SL) | 73, 100, 167 |
+| Fin mass only (fin aerodynamics off) | 1.15 | 166, 167, 226 (uncoupled wing modes) |
+| Fin mass 0.25 kg per side | 0.61 | |
+| Fin mass 0.15 kg per side | 0.63 | |
+| Fins 0.10 m forward | 0.93 | |
+| Fins 0.25 kg and 0.10 m forward | 0.91 | |
+| **Fins 0.20 m forward** | **2.08** | 49, 109, 165 |
+| Antisymmetric, 12-ply / 8-ply | 0.61 / 0.56 | |
+| 12-ply / 10-ply / 8-ply / 6-ply, symmetric | 0.61 / 0.58 / 0.56 / 0.55 | |
 
 The case with the fin aerodynamics on and mass off is not meaningful (the fin mode has no mass, a spurious 2.2 kHz flutter results) and is excluded. Fig 6.
 

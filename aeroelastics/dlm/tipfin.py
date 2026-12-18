@@ -47,13 +47,13 @@ class TipSystem(System):
                 Wv, WXv = basis_at(pa, X, Yv); Wv = mask*Wv; WXv = mask*WXv; hyv, _ = derivs(X, Yv); dm = rho_a*ws*wx
                 M_ww += (Wv*dm)@Wv.T + s*s*((WXv*dm)@WXv.T + (hyv*dm)@hyv.T)
                 if s > 0: M_wf += (-s*hyv*dm*(s/H_UP)**2).sum(axis=1); M_ff += float(((s/H_UP)**4*dm).sum())
-        # transform to the wing modal basis and add the fin mode; two fins (left, right) share the coordinates
-        Pw = Phi; Mw = Pw.T@(2*M_ww)@Pw + np.eye(Pw.shape[1]); Mwf = 2*(Pw.T@M_wf); Mff = 2*M_ff
+        # half-wing basis: modal mass is per half-wing, so ONE side's fin mass (0.39 kg) is added (an earlier version doubled it)
+        Pw = Phi; Mw = Pw.T@M_ww@Pw + np.eye(Pw.shape[1]); Mwf = Pw.T@M_wf; Mff = M_ff
         n = Pw.shape[1]; Mfull = np.zeros((n+1, n+1)); Mfull[:n, :n] = Mw; Mfull[:n, n] = Mwf; Mfull[n, :n] = Mwf; Mfull[n, n] = Mff
         Kfull = np.zeros((n+1, n+1)); Kfull[:n, :n] = np.diag(self.w[:n]**2); Kfull[n, n] = Mff*(2*np.pi*FIN_F1)**2
         import scipy.linalg as sla
         w2, V = sla.eigh(Kfull, Mfull); self.V = V; self.f0 = self.f.copy(); self.w = np.sqrt(w2); self.f = self.w/(2*np.pi); self.m = n+1
-        self.labels = [f"m{i+1}" for i in range(n+1)]; self.mass_add = 2*FM; self.Mfull = Mfull
+        self.labels = [f"m{i+1}" for i in range(n+1)]; self.mass_add = FM; self.Mfull = Mfull
     def _wing_phi(self):
         K, M = self.panels[0].custom_KM() if hasattr(self.panels[0], "custom_KM") else self.panels[0].matrices(); f, Phi, T = modal(K, M, nmodes=self.nw); return Phi
     def Q(self, M, kr):
@@ -62,6 +62,6 @@ class TipSystem(System):
         n = self.nw; fl = self.flat; nb = self.Phi_w.shape[0]
         Dd = fl.aic(M, kr, sym=0)
         U_c = np.vstack([self.Phi_w.T@self.fc_uy, self.psi_c[None, :]]); dU_c = np.vstack([self.Phi_w.T@self.fc_duy, np.zeros((1, fl.n))]); U_l = np.vstack([self.Phi_w.T@self.fl_uy, self.psi_l[None, :]])
-        wn = -(dU_c + 1j*kr*U_c); dcp = np.linalg.solve(Dd, wn.T); Qf = 2*(U_l*fl.S[None, :])@dcp     # two fins
+        wn = -(dU_c + 1j*kr*U_c); dcp = np.linalg.solve(Dd, wn.T); Qf = (U_l*fl.S[None, :])@dcp     # one fin pair (up+down) per half-wing; the half-wing model is mirrored
         Qfull = np.zeros((n+1, n+1), complex); Qfull[:n, :n] = Qw; Qfull += (Qf if self.fin_aero else 0*Qf)
         return self.V.T@Qfull@self.V

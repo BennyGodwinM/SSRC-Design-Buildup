@@ -1,0 +1,12 @@
+{
+ "_source": {
+  "branch": "claude/project-thread-comtdd",
+  "path": "fuel_thermal/analysis/cad.json",
+  "commit": "6c7f9a6dcadf4861b675adeb6ac295dad24687ce"
+ },
+ "data": {
+  "tank_volume_L": 7.671493198020651,
+  "hopper_L": 0.28458971343920497,
+  "theta_deg": 2.8
+ }
+}

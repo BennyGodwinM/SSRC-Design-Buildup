@@ -1,0 +1,91 @@
+{
+ "_source": {
+  "branch": "claude/project-thread-6fyw4l",
+  "path": "fuselage/data/fus_design.json",
+  "commit": "7f1860c0bc32e28c406bb1261fb95b7e93c45959"
+ },
+ "data": {
+  "zones": {
+   "Z1 nose + inlet lip": {
+    "x0": 0.0,
+    "x1": 0.35,
+    "skin": "CFRP_QI",
+    "plies": 3,
+    "pitch": 0.2,
+    "fr": [
+     0.006,
+     0.006,
+     0.001,
+     "CFRP_QI"
+    ],
+    "notes": "Al7075 knife-edge lip ring x<0.15 (CNC); sharp-lip 1 mm bevel per design.r_min"
+   },
+   "Z2 avionics + canard": {
+    "x0": 0.35,
+    "x1": 1.0,
+    "skin": "CFRP_QI",
+    "plies": 3,
+    "pitch": 0.3,
+    "fr": [
+     0.006,
+     0.007,
+     0.001,
+     "CFRP_QI"
+    ],
+    "notes": "belly avionics hatch 0.25x0.09 m; canard shaft frame at x=0.70 (Al7075 bulkhead)"
+   },
+   "Z3 fuel bay": {
+    "x0": 1.0,
+    "x1": 1.75,
+    "skin": "CFRP_QI",
+    "plies": 3,
+    "pitch": 0.3,
+    "fr": [
+     0.006,
+     0.007,
+     0.001,
+     "CFRP_QI"
+    ],
+    "notes": "annular fuel bladders between shell and duct, 8 mm annulus; skid mount at x=1.74"
+   },
+   "Z4 engine bay": {
+    "x0": 1.75,
+    "x1": 2.55,
+    "skin": "CFRP_QI",
+    "plies": 3,
+    "pitch": 0.2,
+    "fr": [
+     0.006,
+     0.008,
+     0.0015,
+     "TI64"
+    ],
+    "notes": "BMI/high-Tg skin + 3 mm aerogel (thermal option E); Ti mount rings; side access hatches x2"
+   },
+   "Z5 aft structural tube": {
+    "x0": 2.55,
+    "x1": 2.8,
+    "skin": "IN625",
+    "plies": 0,
+    "pitch": 0.15,
+    "fr": [
+     0.006,
+     0.006,
+     0.0005,
+     "IN625"
+    ],
+    "notes": "metal hot zone around tailpipe: carries fin root and wing aft spar loads; thickness set by t_metal",
+    "t_metal": 0.0004
+   }
+  },
+  "engine": {
+   "x0": 1.95,
+   "length": 0.55,
+   "mass": 12.549999999999999,
+   "thrust": 1100,
+   "r_casing": 0.117,
+   "x_cg": 2.225
+  },
+  "length": 2.8
+ }
+}

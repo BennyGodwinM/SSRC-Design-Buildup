@@ -1,0 +1,328 @@
+{
+ "baseline": {
+  "master": {
+   "wing": {
+    "area": 0.25,
+    "x_le": 2.0413005312205144
+   },
+   "canard": {
+    "area": 0.035,
+    "x_le": 0.62
+   },
+   "fin": {
+    "area": 0.11,
+    "x_le": 2.4606350620855095
+   }
+  },
+  "duct_half_angle_deg": 2.4,
+  "duct_void_m3": 0.04885932088369115,
+  "cfd": {
+   "wing": 0.0032106673686820614,
+   "canard": 0.00013757579305359436,
+   "fin": 0.000771741240794292
+  },
+  "freecad": {
+   "fuselage_oml": 0.08699717112907591,
+   "fuselage_shell": 0.017164752229833886,
+   "engine": 0.023652894009244873,
+   "inlet_duct_void": 0.04941989797835973,
+   "wing": 0.0032106673683402367,
+   "canard": 0.0001375757930520208,
+   "fin": 0.0007717412406634863,
+   "fuelannulus_1": 0.0017476726033399468,
+   "fuelannulus_2": 0.0021307831164034336,
+   "fuelannulus_3": 0.0025103645045351283,
+   "fuelannulus_4": 0.0028613374675824158,
+   "blowindoor_1": 2.8800000000000025e-07,
+   "blowindoor_2": 2.880000000000001e-07,
+   "blowindoor_3": 2.88e-07,
+   "blowindoor_4": 2.88e-07,
+   "wheel_main_r": 0.00023561944901923462,
+   "wheel_main_l": 0.00023561944901923462,
+   "wheel_nose": 0.00014074335088082275,
+   "leg_main_r": 2.5979678003271168e-05,
+   "leg_main_l": 2.5979678003271175e-05,
+   "leg_nose": 1.9143643053554334e-05
+  },
+  "freecad_check": {
+   "results": {
+    "wing_semi x1.2 -> wing volume ratio": [
+     1.2,
+     1.2
+    ],
+    "wing_tc x1.25 -> wing volume ratio": [
+     1.2499999999966536,
+     1.25
+    ],
+    "canard_x_le +50 mm -> xmin shift [m]": [
+     0.050000000000000044,
+     0.05
+    ],
+    "eng_D x1.1 -> engine volume ratio": [
+     1.2100000000000002,
+     1.21
+    ],
+    "wheel_nose_r x2 -> wheel volume ratio": [
+     4.0,
+     4.0
+    ],
+    "leg_main_R axle z -100 mm -> leg volume ratio": [
+     1.350489280921168,
+     1.3504892809211682
+    ],
+    "leg_main_R axle z -100 mm -> lowest z minus axle z [mm]": [
+     -3.0433644934225867,
+     -3.0433644934225486
+    ],
+    "L x1.05 -> fuselage xmax [m]": [
+     2.9400000001,
+     2.94
+    ]
+   },
+   "passed": true,
+   "errors": []
+  },
+  "vsp": {
+   "Fuselage": {
+    "length_m": 2.8
+   },
+   "wing": {
+    "area_m2": 0.25,
+    "span_m": 0.6324555320336759,
+    "x_le_root_m": 2.0413005312205144
+   },
+   "canard": {
+    "area_m2": 0.035,
+    "span_m": 0.2509980079602227,
+    "x_le_root_m": 0.62
+   },
+   "fin": {
+    "area_m2": 0.10999999999999997,
+    "span_m": 0.5138093031466052,
+    "x_le_root_m": 2.4606350620855095
+   },
+   "InletDuct": {
+    "length_m": 1.95,
+    "max_radius_err_m": 1.3877787807814457e-17
+   }
+  }
+ },
+ "perturbed": {
+  "master": {
+   "wing": {
+    "area": 0.24,
+    "x_le": 2.0413005312205144
+   },
+   "canard": {
+    "area": 0.045500000000000006,
+    "x_le": 0.67
+   },
+   "fin": {
+    "area": 0.099,
+    "x_le": 2.4606350620855095
+   }
+  },
+  "duct_half_angle_deg": 2.4,
+  "duct_void_m3": 0.04885932088369115,
+  "cfd": {
+   "wing": 0.0030199667662369387,
+   "canard": 0.00020391869982670284,
+   "fin": 0.0006589242230024924
+  },
+  "freecad": {
+   "fuselage_oml": 0.08699717112907591,
+   "fuselage_shell": 0.017164752229833886,
+   "engine": 0.023652894009244873,
+   "inlet_duct_void": 0.04941989797835973,
+   "wing": 0.003019966766110654,
+   "canard": 0.00020391869982421722,
+   "fin": 0.0006589242231627903,
+   "fuelannulus_1": 0.0017476726033399468,
+   "fuelannulus_2": 0.0021307831164034336,
+   "fuelannulus_3": 0.0025103645045351283,
+   "fuelannulus_4": 0.0028613374675824158,
+   "blowindoor_1": 2.8800000000000025e-07,
+   "blowindoor_2": 2.880000000000001e-07,
+   "blowindoor_3": 2.88e-07,
+   "blowindoor_4": 2.88e-07,
+   "wheel_main_r": 0.00023561944901923462,
+   "wheel_main_l": 0.00023561944901923462,
+   "wheel_nose": 0.00014074335088082275,
+   "leg_main_r": 2.5979678003271168e-05,
+   "leg_main_l": 2.5979678003271175e-05,
+   "leg_nose": 1.9143643053554334e-05
+  },
+  "freecad_check": {
+   "results": {
+    "wing_semi x1.2 -> wing volume ratio": [
+     1.1999999998709006,
+     1.2
+    ],
+    "wing_tc x1.25 -> wing volume ratio": [
+     1.2499999998622005,
+     1.25
+    ],
+    "canard_x_le +50 mm -> xmin shift [m]": [
+     0.050000000000000044,
+     0.05
+    ],
+    "eng_D x1.1 -> engine volume ratio": [
+     1.2100000000000002,
+     1.21
+    ],
+    "wheel_nose_r x2 -> wheel volume ratio": [
+     4.0,
+     4.0
+    ],
+    "leg_main_R axle z -100 mm -> leg volume ratio": [
+     1.350489280921168,
+     1.3504892809211682
+    ],
+    "leg_main_R axle z -100 mm -> lowest z minus axle z [mm]": [
+     -3.0433644934225867,
+     -3.0433644934225486
+    ],
+    "L x1.05 -> fuselage xmax [m]": [
+     2.9400000001,
+     2.94
+    ]
+   },
+   "passed": true,
+   "errors": []
+  },
+  "vsp": {
+   "Fuselage": {
+    "length_m": 2.8
+   },
+   "wing": {
+    "area_m2": 0.23999999999999996,
+    "span_m": 0.6196773353931867,
+    "x_le_root_m": 2.0413005312205144
+   },
+   "canard": {
+    "area_m2": 0.045500000000000006,
+    "span_m": 0.2861817604250837,
+    "x_le_root_m": 0.67
+   },
+   "fin": {
+    "area_m2": 0.09899999999999999,
+    "span_m": 0.4874423042781576,
+    "x_le_root_m": 2.4606350620855095
+   },
+   "InletDuct": {
+    "length_m": 1.95,
+    "max_radius_err_m": 1.3877787807814457e-17
+   }
+  }
+ },
+ "diffuser_3deg": {
+  "master": {
+   "wing": {
+    "area": 0.25,
+    "x_le": 2.0413005312205144
+   },
+   "canard": {
+    "area": 0.035,
+    "x_le": 0.62
+   },
+   "fin": {
+    "area": 0.11,
+    "x_le": 2.4606350620855095
+   }
+  },
+  "duct_half_angle_deg": 3.0,
+  "duct_void_m3": 0.055398934409102346,
+  "cfd": {
+   "wing": 0.0032106673686820614,
+   "canard": 0.00013757579305359436,
+   "fin": 0.000771741240794292
+  },
+  "freecad": {
+   "fuselage_oml": 0.09423198835337476,
+   "fuselage_shell": 0.017823007831795835,
+   "engine": 0.023652894009244873,
+   "inlet_duct_void": 0.055968550589296964,
+   "wing": 0.0032106673683402367,
+   "canard": 0.0001375757930520208,
+   "fin": 0.0007717412406634863,
+   "fuelannulus_1": 0.001858392078077084,
+   "fuelannulus_2": 0.002336789006106588,
+   "fuelannulus_3": 0.0027971617941906415,
+   "fuelannulus_4": 0.002943351058989275,
+   "blowindoor_1": 2.8800000000000025e-07,
+   "blowindoor_2": 2.880000000000001e-07,
+   "blowindoor_3": 2.88e-07,
+   "blowindoor_4": 2.88e-07,
+   "wheel_main_r": 0.00023561944901923462,
+   "wheel_main_l": 0.00023561944901923462,
+   "wheel_nose": 0.00014074335088082275,
+   "leg_main_r": 2.5979678003271168e-05,
+   "leg_main_l": 2.5979678003271175e-05,
+   "leg_nose": 1.8253395009808743e-05
+  },
+  "freecad_check": {
+   "results": {
+    "wing_semi x1.2 -> wing volume ratio": [
+     1.2,
+     1.2
+    ],
+    "wing_tc x1.25 -> wing volume ratio": [
+     1.2499999999966536,
+     1.25
+    ],
+    "canard_x_le +50 mm -> xmin shift [m]": [
+     0.050000000000000044,
+     0.05
+    ],
+    "eng_D x1.1 -> engine volume ratio": [
+     1.2100000000000002,
+     1.21
+    ],
+    "wheel_nose_r x2 -> wheel volume ratio": [
+     4.0,
+     4.0
+    ],
+    "leg_main_R axle z -100 mm -> leg volume ratio": [
+     1.350489280921168,
+     1.3504892809211682
+    ],
+    "leg_main_R axle z -100 mm -> lowest z minus axle z [mm]": [
+     -3.0433644934225867,
+     -3.0433644934225486
+    ],
+    "L x1.05 -> fuselage xmax [m]": [
+     2.9400000001,
+     2.94
+    ]
+   },
+   "passed": true,
+   "errors": []
+  },
+  "vsp": {
+   "Fuselage": {
+    "length_m": 2.8
+   },
+   "wing": {
+    "area_m2": 0.25,
+    "span_m": 0.6324555320336759,
+    "x_le_root_m": 2.0413005312205144
+   },
+   "canard": {
+    "area_m2": 0.035,
+    "span_m": 0.2509980079602227,
+    "x_le_root_m": 0.62
+   },
+   "fin": {
+    "area_m2": 0.10999999999999997,
+    "span_m": 0.5138093031466052,
+    "x_le_root_m": 2.4606350620855095
+   },
+   "InletDuct": {
+    "length_m": 1.95,
+    "max_radius_err_m": 1.3877787807814457e-17
+   }
+  }
+ },
+ "failures": [],
+ "passed": true
+}

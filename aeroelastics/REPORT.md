@@ -78,11 +78,11 @@ Model: flap = last 25 % of local chord on the wing (elevon, 30 to 95 % exposed s
 
 | Surface, hinge arm, mass | Static unbalance (lb-in per panel) | Lead for zero unbalance (lb per panel) | Margin at k = 200 / 60 / 20 / 5 / 0 N-m/rad, sea level (piston, M of at least 1.05) |
 |---|---|---|---|
-| Elevon, 0.5 cf, as built | 0.0016 | 0.12 (55 g) | none / 1.59 / 1.60 / 1.65 / 1.67 |
-| Elevon, 0.3 cf, as built | 0.00097 | 0.10 (44 g) | none / 1.20 / **1.12** / 1.20 / 1.22 |
+| Elevon, 0.5 cf, as built | 0.061 | 0.12 (55 g) | none / 1.59 / 1.60 / 1.65 / 1.67 |
+| Elevon, 0.3 cf, as built | 0.037 | 0.10 (44 g) | none / 1.20 / **1.12** / 1.20 / 1.22 |
 | Elevon, 0.5 or 0.3 cf, balanced | 0 | 0.12 / 0.10 | none flutter at any k including 0 |
-| Rudder, 0.5 cf, as built | 0.0044 | 0.36 (161 g) | none / 2.31 / 2.15 / 2.10 / 2.08 |
-| Rudder, 0.3 cf, as built | 0.0026 | 0.23 (105 g) | 2.62 / 1.24 / **0.73** / **0.75** / **0.75** |
+| Rudder, 0.5 cf, as built | 0.170 | 0.36 (161 g) | none / 2.31 / 2.15 / 2.10 / 2.08 |
+| Rudder, 0.3 cf, as built | 0.102 | 0.23 (105 g) | 2.62 / 1.24 / **0.73** / **0.75** / **0.75** |
 | Rudder, 0.5 cf, balanced | 0 | 0.36 | 1.52 at k = 200, none at k of 60 or less |
 | Rudder, 0.3 cf, balanced | 0 | 0.23 | no flutter for k of 60 or less; 0.72 at k = 200 (model edge, see below) |
 

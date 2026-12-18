@@ -1,0 +1,154 @@
+{
+ "S": 0.25,
+ "b": 0.6324555320336759,
+ "options": [
+  {
+   "name": "A: baseline single dorsal fin",
+   "note": "area 0.110 m2, centroid height 0.21 m",
+   "area": 0.11,
+   "M0.3": {
+    "Cn_b_fin": 1.5720185022510027,
+    "Cl_b_fin": -0.3836882329503933,
+    "Cl_da": 0.05086741963335267,
+    "beta_hold_deg": 0.19886231293388118,
+    "de_per_deg_beta": 7.542907340611735,
+    "Cl_over_Cn": -0.24407361134807443
+   },
+   "M1.1": {
+    "Cn_b_fin": 2.2011094909916844,
+    "Cl_b_fin": -0.5372327424388623,
+    "Cl_da": 0.053490183247122916,
+    "beta_hold_deg": 0.14934918989941354,
+    "de_per_deg_beta": 10.04357640647564,
+    "Cl_over_Cn": -0.24407361134807443
+   }
+  },
+  {
+   "name": "B: dorsal fin AR 1.4 (same area, lower)",
+   "note": "lower height, lower lift slope",
+   "area": 0.11,
+   "M0.3": {
+    "Cn_b_fin": 1.064405117026134,
+    "Cl_b_fin": -0.1995268510495883,
+    "Cl_da": 0.05086741963335267,
+    "beta_hold_deg": 0.38241033248735995,
+    "de_per_deg_beta": 3.922488156225696,
+    "Cl_over_Cn": -0.1874538630620745
+   },
+   "M1.1": {
+    "Cn_b_fin": 1.2234784972948558,
+    "Cl_b_fin": -0.22934577069130258,
+    "Cl_da": 0.053490183247122916,
+    "beta_hold_deg": 0.34984414418821075,
+    "de_per_deg_beta": 4.287623574436687,
+    "Cl_over_Cn": -0.18745386306207448
+   }
+  },
+  {
+   "name": "C: dorsal 70 % + ventral 30 % (0.15 m ground clearance)",
+   "note": "ventral fin limited by ground clearance: bellies skid/dolly only",
+   "area": 0.11,
+   "M0.3": {
+    "Cn_b_fin": 1.249797129837892,
+    "Cl_b_fin": -0.24374382627379976,
+    "Cl_da": 0.05086741963335267,
+    "beta_hold_deg": 0.3130382033320476,
+    "de_per_deg_beta": 4.791747409848606,
+    "Cl_over_Cn": -0.19502671309976136
+   },
+   "M1.1": {
+    "Cn_b_fin": 1.7361554689341328,
+    "Cl_b_fin": -0.3435775054675152,
+    "Cl_da": 0.053490183247122916,
+    "beta_hold_deg": 0.2335288940453365,
+    "de_per_deg_beta": 6.423188043312513,
+    "Cl_over_Cn": -0.19789558689605466
+   }
+  },
+  {
+   "name": "D: twin wing-tip fins, up (each 0.5 A, AR 0.9), root on wing plane",
+   "note": "tip-fin flutter and loads not assessed; lift slope per area lower at low AR",
+   "area": 0.11,
+   "M0.3": {
+    "Cn_b_fin": 0.7270502063529964,
+    "Cl_b_fin": -0.09364842848204447,
+    "Cl_da": 0.05086741963335267,
+    "beta_hold_deg": 0.814761450745097,
+    "de_per_deg_beta": 1.8410296641161095,
+    "Cl_over_Cn": -0.1288059994533258
+   },
+   "M1.1": {
+    "Cn_b_fin": 0.9056956580426471,
+    "Cl_b_fin": -0.11665903443472073,
+    "Cl_da": 0.053490183247122916,
+    "beta_hold_deg": 0.6877759211660704,
+    "de_per_deg_beta": 2.180942882467981,
+    "Cl_over_Cn": -0.12880599945332577
+   }
+  },
+  {
+   "name": "E: tip fins up/down pairs (4 x 0.25 A, AR 0.9)",
+   "note": "net rolling arm about zero; ventral tip fins strike ground (needs dolly launch and belly landing)",
+   "area": 0.11,
+   "M0.3": {
+    "Cn_b_fin": 0.7270502063529964,
+    "Cl_b_fin": 0.0,
+    "Cl_da": 0.05086741963335267,
+    "beta_hold_deg": Infinity,
+    "de_per_deg_beta": 0.0,
+    "Cl_over_Cn": 0.0
+   },
+   "M1.1": {
+    "Cn_b_fin": 0.9056956580426471,
+    "Cl_b_fin": 0.0,
+    "Cl_da": 0.053490183247122916,
+    "beta_hold_deg": Infinity,
+    "de_per_deg_beta": 0.0,
+    "Cl_over_Cn": 0.0
+   }
+  },
+  {
+   "name": "F: baseline fin, elevon limit 5 deg (servo torque and hinge moment permitting)",
+   "note": "needs about 3x elevon torque; check PR #21 servo",
+   "area": 0.11,
+   "M0.3": {
+    "Cn_b_fin": 1.5720185022510027,
+    "Cl_b_fin": -0.3836882329503933,
+    "Cl_da": 0.05086741963335267,
+    "beta_hold_deg": 0.6628743764462707,
+    "de_per_deg_beta": 7.542907340611735,
+    "Cl_over_Cn": -0.24407361134807443
+   },
+   "M1.1": {
+    "Cn_b_fin": 2.2011094909916844,
+    "Cl_b_fin": -0.5372327424388623,
+    "Cl_da": 0.053490183247122916,
+    "beta_hold_deg": 0.4978306329980451,
+    "de_per_deg_beta": 10.04357640647564,
+    "Cl_over_Cn": -0.24407361134807443
+   }
+  },
+  {
+   "name": "G: tip fins up (D) with elevon limit 5 deg",
+   "note": "combined",
+   "area": 0.11,
+   "M0.3": {
+    "Cn_b_fin": 0.7270502063529964,
+    "Cl_b_fin": -0.09364842848204447,
+    "Cl_da": 0.05086741963335267,
+    "beta_hold_deg": 2.7158715024836564,
+    "de_per_deg_beta": 1.8410296641161095,
+    "Cl_over_Cn": -0.1288059994533258
+   },
+   "M1.1": {
+    "Cn_b_fin": 0.9056956580426471,
+    "Cl_b_fin": -0.11665903443472073,
+    "Cl_da": 0.053490183247122916,
+    "beta_hold_deg": 2.2925864038869013,
+    "de_per_deg_beta": 2.180942882467981,
+    "Cl_over_Cn": -0.12880599945332577
+   }
+  }
+ ],
+ "note": "CFD check: fin thread sideslip run revE_b3 (M1.1, beta 3 deg, 20 ms unconverged): fin side force -1153 N, Cy_beta_fin -1.48/rad; fin height gives about -0.58/rad rolling coefficient at z 0.25 m. Rolling moment itself was not extracted; only Fy and N. Roll inertia Ixx is 0.30 kg m2, so 1 deg of sideslip gives about 300 rad/s2 of roll acceleration at M1.1."
+}

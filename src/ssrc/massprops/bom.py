@@ -112,7 +112,7 @@ def build(P, fuel_kg=None, fuel_frac=1.0):
     xs_ = d.x_eng_face+eng.length
     # Avionics thread (PR #21, avionics/out/avionics.json): qty x unit mass; datasheet masses for servos, cells, GNSS; others ASSUMED there
     A = [("Y01", "Elevon servo L, ControMax ServoMax20HD (28 V)", 0.156, "VENDOR", "datasheet (avionics PR #21)", wg["x_le"]+0.8*wg["cr"], -0.12, 0.0, (0.04, 0.02, 0.04)), ("Y02", "Elevon servo R, ControMax ServoMax20HD", 0.156, "VENDOR", "datasheet (avionics PR #21)", wg["x_le"]+0.8*wg["cr"], 0.12, 0.0, (0.04, 0.02, 0.04)),
-         ("Y03", "Rudder servo, ControMax ServoMax25AD", 0.26, "VENDOR", "datasheet (avionics PR #21)", v["x_le"]+0.5*v["cr"], 0.0, 0.02, (0.04, 0.02, 0.04)), ("Y04", "Canard actuator, Volz DA 26-30-5024", 0.27, "VENDOR", "datasheet (avionics PR #21)", cs["x_le"]+0.15, 0.0, 0.0, (0.06, 0.04, 0.04)),
+         ("Y03", "Rudder servos x2 (83 g each, 3:1 horn, fin thread design)", 0.166, "VENDOR", "avionics PR #21 update (fin thread rudder design)", v["x_le"]+0.5*v["cr"], 0.0, 0.02, (0.04, 0.02, 0.04)), ("Y04", "Canard actuator, Volz DA 26-30-5024", 0.27, "VENDOR", "datasheet (avionics PR #21)", cs["x_le"]+0.15, 0.0, 0.0, (0.06, 0.04, 0.04)),
          ("Y05", "Horns, pushrods, hinges, canard shaft bearings", 0.10, "ASSUMED", "avionics PR #21 LNK (elevon hardware S30 kept separate)", wg["x_le"]+0.9*wg["cr"], 0.0, 0.0, (0.10, 0.30, 0.02)),
          ("Y10", "Flight computer CubePilot Cube Orange+ + carrier", 0.080, "ASSUMED", "avionics PR #21 (module mass not listed)", 0.10, 0.0, 0.0, (0.09, 0.05, 0.03)),
          ("Y12", "GNSS Holybro H-RTK F9P Helical x2", 0.116, "VENDOR", "Holybro spec 58 g each", 0.20, 0.0, 0.0, (0.08, 0.06, 0.03)), ("Y13", "Air-data nodes x2 (STM32 + 2x MS5803)", 0.024, "ASSUMED", "avionics PR #21", 0.06, 0.0, 0.0, (0.05, 0.03, 0.02)),
@@ -122,6 +122,7 @@ def build(P, fuel_kg=None, fuel_frac=1.0):
          ("Y06", "Avionics packs x2, 7S1P Molicel P28A (0.351 kg each)", 0.702, "EST", "Molicel P28A datasheet via avionics PR #21", 0.45, 0.0, -0.03, (0.18, 0.08, 0.05))]
     for i, n, k, st, sr, xx, yy, zz, dm in A:
         R(_row(i, "Systems", n, k, st, sr, xx, yy, zz, "BOX", dm))
+    R(_row("Y22", "Systems", "12 V DC-DC for rudder servos", 0.020, "ASSUMED", "avionics PR #21 update", v["x_le"]+0.3*v["cr"], 0.0, 0.0, "BOX", (0.04, 0.03, 0.02)))
     for sgn, sd in ((-1, "L"), (1, "R")):
         R(_row("Y07"+sd, "Systems", "Elevon lead mass balance "+sd+" (balanced-elevon option)", 0.044, "EST", "avionics thread note (PR #21, balanced-elevon option): 2 x 0.044 kg", wg["x_le"]+0.9*wg["cr"]-0.02, sgn*0.25, 0.0, "PT", (0, 0, 0)))
     R(_row("Y20", "Systems", "Recovery parachute (brake/recovery) pack", 0.25, "EST", SRC["legacy"]+" (parachute 0.4 kg)", 0.94*L, 0, 0.1, "BOX", (0.15, 0.10, 0.10)))

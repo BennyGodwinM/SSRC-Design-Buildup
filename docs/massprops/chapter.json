@@ -3,36 +3,36 @@
  "title": "Mass, CG and inertia (bottom-up)",
  "owner": "Build bottom-up mass and inertia model",
  "status": "draft",
- "abstract": "Component-level roll-up of 93 items gives 59.18 lb (26.84 kg) against the 54.89 lb (24.9 kg) cap: 4.28 lb (1.94 kg) over with 3 % contingency, after folding in the gear (1.69 kg), fuselage structure (2.20 kg lean2), fuel system (0.75 kg), avionics and engine inputs from the other threads. CG is 6.07 ft (1.849 m) aft of the nose at launch and moves aft as fuel burns. With risk-weighted growth by data maturity the margin is -5.83 lb (-2.64 kg). The engine is 12.15 kg (11.35 core plus 0.8 external), and avionics/actuators follow the avionics parts list (PR #21). Roll inertia is about 5 times below the legacy placeholder, and the fuel volume does not fit around the inlet duct as modelled.",
+ "abstract": "Component-level roll-up of 94 items gives 59.01 lb (26.77 kg) against the 54.89 lb (24.9 kg) cap: 4.12 lb (1.87 kg) over with 3 % contingency, after folding in the gear (1.69 kg), fuselage structure (2.20 kg lean2), fuel system (0.75 kg), avionics and engine inputs from the other threads. CG is 6.06 ft (1.847 m) aft of the nose at launch and moves aft as fuel burns. With risk-weighted growth by data maturity the margin is -5.67 lb (-2.57 kg). The engine is 12.15 kg (11.35 core plus 0.8 external), and avionics/actuators follow the avionics parts list (PR #21). Roll inertia is about 5 times below the legacy placeholder, and the fuel volume does not fit around the inlet duct as modelled.",
  "results": [
   {
    "name": "Total mass, launch",
-   "us": "59.18 lb",
-   "si": "26.84 kg",
+   "us": "59.01 lb",
+   "si": "26.77 kg",
    "source": "analysis/massprops_revE.json"
   },
   {
    "name": "Margin to cap (flat 3 % contingency; negative = over)",
-   "us": "-4.28 lb",
-   "si": "-1.94 kg",
+   "us": "-4.12 lb",
+   "si": "-1.87 kg",
    "source": "analysis/massprops_revE.json"
   },
   {
    "name": "Margin with maturity-weighted growth",
-   "us": "-5.83 lb",
-   "si": "-2.64 kg",
+   "us": "-5.67 lb",
+   "si": "-2.57 kg",
    "source": "massprops/model.py GROWTH (assumed)"
   },
   {
    "name": "CG launch / dash (60 % fuel) / landing (15 %)",
-   "us": "6.07 / 6.23 / 6.43 ft",
-   "si": "1.849 / 1.899 / 1.961 m",
+   "us": "6.06 / 6.22 / 6.43 ft",
+   "si": "1.847 / 1.896 / 1.959 m",
    "source": "analysis/massprops_revE.json"
   },
   {
    "name": "Ixx / Iyy / Izz (launch)",
-   "us": "0.217 / 9.55 / 9.53 slug ft2",
-   "si": "0.294 / 12.95 / 12.92 kg m2",
+   "us": "0.217 / 9.52 / 9.50 slug ft2",
+   "si": "0.294 / 12.90 / 12.88 kg m2",
    "source": "analysis/massprops_revE.json"
   },
   {
@@ -57,120 +57,120 @@
    "rows": [
     [
      "100",
-     "59.2",
-     "6.068",
+     "59.0",
+     "6.060",
      "0.217",
-     "9.55",
-     "9.53",
-     "-0.160"
+     "9.52",
+     "9.50",
+     "-0.159"
     ],
     [
      "90",
-     "58.4",
-     "6.106",
+     "58.2",
+     "6.099",
      "0.217",
-     "9.27",
-     "9.25",
-     "-0.161"
+     "9.23",
+     "9.21",
+     "-0.160"
     ],
     [
      "80",
-     "57.5",
-     "6.146",
+     "57.4",
+     "6.139",
      "0.216",
-     "8.99",
-     "8.97",
-     "-0.161"
+     "8.96",
+     "8.94",
+     "-0.160"
     ],
     [
      "70",
-     "56.7",
-     "6.187",
+     "56.6",
+     "6.180",
      "0.216",
-     "8.73",
-     "8.71",
-     "-0.162"
+     "8.70",
+     "8.68",
+     "-0.161"
     ],
     [
      "60",
-     "55.9",
-     "6.229",
+     "55.7",
+     "6.222",
      "0.216",
-     "8.48",
-     "8.46",
-     "-0.163"
+     "8.45",
+     "8.43",
+     "-0.161"
     ],
     [
      "50",
-     "55.1",
-     "6.272",
+     "54.9",
+     "6.265",
      "0.215",
-     "8.23",
-     "8.21",
-     "-0.163"
+     "8.20",
+     "8.18",
+     "-0.162"
     ],
     [
      "40",
-     "54.3",
-     "6.317",
+     "54.1",
+     "6.309",
      "0.215",
-     "7.98",
-     "7.96",
-     "-0.164"
+     "7.95",
+     "7.93",
+     "-0.163"
     ],
     [
      "30",
-     "53.5",
-     "6.363",
+     "53.3",
+     "6.355",
      "0.215",
-     "7.73",
      "7.71",
-     "-0.165"
+     "7.69",
+     "-0.164"
     ],
     [
      "20",
-     "52.7",
-     "6.410",
+     "52.5",
+     "6.403",
      "0.214",
-     "7.49",
-     "7.47",
-     "-0.165"
+     "7.46",
+     "7.44",
+     "-0.164"
     ],
     [
      "15",
-     "52.2",
-     "6.434",
+     "52.1",
+     "6.427",
      "0.214",
-     "7.36",
      "7.34",
-     "-0.166"
+     "7.32",
+     "-0.165"
     ],
     [
      "10",
-     "51.8",
-     "6.459",
+     "51.7",
+     "6.452",
      "0.214",
-     "7.24",
-     "7.22",
-     "-0.166"
+     "7.21",
+     "7.19",
+     "-0.165"
     ],
     [
      "5",
-     "51.4",
-     "6.484",
+     "51.3",
+     "6.477",
      "0.214",
-     "7.11",
      "7.09",
-     "-0.166"
+     "7.07",
+     "-0.165"
     ],
     [
      "0",
-     "51.0",
-     "6.509",
+     "50.9",
+     "6.502",
      "0.214",
-     "6.98",
      "6.96",
-     "-0.167"
+     "6.94",
+     "-0.166"
     ]
    ]
   },
@@ -187,19 +187,19 @@
      "Engine (dry+ECU)",
      "27.67",
      "25.02",
-     "-99.5"
+     "-99.8"
     ],
     [
      "Engine accessories (pump,valves,battery)",
      "0.66",
      "1.54",
-     "30.8"
+     "30.9"
     ],
     [
      "Fuselage shell + frames",
      "2.32",
      "4.79",
-     "73.1"
+     "73.3"
     ],
     [
      "Inlet duct",
@@ -211,7 +211,7 @@
      "Firewall, tailpipe, nozzle (Ti)",
      "1.87",
      "1.43",
-     "-21.5"
+     "-21.6"
     ],
     [
      "Wing (CFRP sandwich, 2 panels + carry-through)",
@@ -229,25 +229,25 @@
      "Gear (A) / belly skid (B)",
      "0.77",
      "3.73",
-     "86.6"
+     "86.9"
     ],
     [
      "Control servos (tail x2, rudder, flaps, gear)",
      "0.88",
-     "1.48",
-     "30.8"
+     "1.27",
+     "21.7"
     ],
     [
      "Avionics (FC, GNSS, air data x2, RC/telem, FTS, battery)",
      "2.43",
-     "2.64",
-     "6.6"
+     "2.68",
+     "8.6"
     ],
     [
      "Fuel system (lines, filters, vent)",
      "0.44",
      "1.66",
-     "19.8"
+     "19.9"
     ],
     [
      "Recovery chute (brake) + hardware",
@@ -270,8 +270,8 @@
     [
      "Contingency",
      "1.31",
-     "1.49",
-     "12.2"
+     "1.48",
+     "12.1"
     ],
     [
      "Canard + servo",
@@ -288,8 +288,8 @@
     [
      "TOTAL",
      "54.23",
-     "59.18",
-     "-37.5"
+     "59.01",
+     "-39.8"
     ]
    ]
   }
@@ -331,8 +331,8 @@
   }
  ],
  "open_items": [
-  "Engine 12.15 kg (was 12.55 kg in engine.py): engine.py and Rev E mass should adopt it. Dash/landing CG are -44/-55 mm aft of the Rev E handoff values.",
-  "Mass closure: 1.94 kg over the cap; decision needed (fuselage thermal design, gear concept, engine).",
+  "Engine 12.15 kg (was 12.55 kg in engine.py): engine.py and Rev E mass should adopt it. Dash/landing CG are -47/-57 mm aft of the Rev E handoff values.",
+  "Mass closure: 1.87 kg over the cap; decision needed (fuselage thermal design, gear concept, engine).",
   "Fuel volume does not fit (3.6 L available at 3 mm shell vs 4.6 L needed).",
   "Roll inertia 5.0x lower than legacy: rerun roll SAS.",
   "Weigh real parts to replace ASSUMED rows (9.2 lb).",

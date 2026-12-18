@@ -28,7 +28,7 @@ class Mesh:
             if d["x0"] <= x <= d["x1"]+1e-9: return k
         return list(DESIGN)[-1]
 
-def write_deck(M, name, loads, temps=None, buckle=False, bc="321", ring_T=None, rigid_rings=True, extra_frames=None):
+def write_deck(M, name, loads, temps=None, buckle=False, bc="321", ring_T=None, rigid_rings=True, extra_frames=None, print_nodes=None):
     G = M.G; out = ["*NODE"]+[f"{i+1}, {c[0]:.5f}, {c[1]:.5f}, {c[2]:.5f}" for i, c in enumerate(M.coord)]
     el = 1; sets = {}; shell_lines = []; zone_of = {}
     for i in range(len(M.xs)-1):
@@ -46,6 +46,7 @@ def write_deck(M, name, loads, temps=None, buckle=False, bc="321", ring_T=None, 
     for z, d in DESIGN.items():
         for x in np.arange(d["x0"], d["x1"]-1e-6, d["pitch"]):
             if x > 1e-6: frames.append((round(x, 4), z, d["fr"]))
+    for xf_, fr_ in (extra_frames or []): frames.append((round(xf_, 4), M.zone(xf_), fr_))
     G_e = G.eng; mounts = [(round(G_e["x0"]+0.10, 4), "MR1"), (round(G_e["x0"]+0.40, 4), "MR2")]
     out.append("*ELEMENT, TYPE=B31, ELSET=FRAMES")
     fr_by_mat = {}
@@ -85,6 +86,7 @@ def write_deck(M, name, loads, temps=None, buckle=False, bc="321", ring_T=None, 
     if temps: out += ["*TEMPERATURE"]+[f"{n}, {T:.1f}" for n, T in temps]
     out += ["*CLOAD"]+[f"{n}, {d}, {f:.3f}" for n, d, f in loads]
     out += ["*NODE PRINT, NSET=NALL, TOTALS=NO", "U"] if False else []
+    if print_nodes: out += ["*NSET, NSET=PN"] + [", ".join(map(str, print_nodes[k:k+8])) for k in range(0, len(print_nodes), 8)] + ["*NODE PRINT, NSET=PN", "U"]
     out += ["*EL PRINT, ELSET=SHELL", "S", "*EL PRINT, ELSET=MR", "S"] if not buckle else []
     out += ["*END STEP"]
     p = os.path.join(FEA, name+".inp"); open(p, "w").write("\n".join(out)+"\n"); return p, dict(n_nodes=len(M.coord), n_shell=nshell, n_beams=el-1-nshell, frames=len(frames))

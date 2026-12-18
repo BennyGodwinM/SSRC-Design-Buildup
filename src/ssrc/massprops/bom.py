@@ -31,7 +31,8 @@ def planform(surf, span_sign=1):
     return [(x0, 0), (x0+dx, s), (x0+dx+ct, s), (x0+cr, 0), (x0+dx+ct, -s), (x0+dx, -s)]
 
 def build(P, fuel_kg=None, fuel_frac=1.0):
-    d = Design(P); L = d.L; mm = P["mass_model"]; rows = []; R = rows.append
+    d = Design(P); L = d.L; XF = P.get("layout", {}).get("fuel_x_fwd_frac", 0.36)   # fuel tank centroid fraction of length (single source: params layout.fuel_x_fwd_frac)
+    mm = P["mass_model"]; rows = []; R = rows.append
     mr = {m["id"]: m for m in P.get("mass_reductions", [])}
     eng = d.engine; xe = d.x_eng_face+eng.length/2; Re = eng.diameter/2
     fuel_total = P["mass_kg"]["fuel"] if fuel_kg is None else fuel_kg
@@ -48,8 +49,8 @@ def build(P, fuel_kg=None, fuel_frac=1.0):
     # P08 tailpipe extension removed: covered by the fuselage thread Z5 Ti aft tube (0.20 kg, x 2.5-2.8 m), agreed with that thread
     # ---------------- fuel system
     FT = "fuel/thermal thread PR #25 (fuel_thermal/chapter.json 'Bottom-up fuel system mass', 0.75 kg)"
-    for i, n, k, xx, dm in (("F01", "Bladder bags, 4 compartments (0.20 mm TPU)", 0.442, 0.36*L, (1.2, 0.05, 0)), ("F02", "Collector/hopper 0.25 L (PA12, vane, level pins)", 0.060, 0.45*L, (0.15, 0.04, 0)), ("F03", "Feed line, filter, shutoff, fittings", 0.100, 0.5*L, (1.4, 0.01, 0)),
-                            ("F04", "Vent, relief, ground fill and drain fittings", 0.040, 0.36*L, (0.3, 0.02, 0)), ("F05", "Fuel-level sensor + wiring", 0.030, 0.36*L, (0.2, 0.01, 0)), ("F06", "Compartment bulkheads/lids (CFRP 0.4 mm)", 0.080, 0.36*L, (1.2, 0.09, 0))):
+    for i, n, k, xx, dm in (("F01", "Bladder bags, 4 compartments (0.20 mm TPU)", 0.442, XF*L, (1.2, 0.05, 0)), ("F02", "Collector/hopper 0.25 L (PA12, vane, level pins)", 0.060, 0.45*L, (0.15, 0.04, 0)), ("F03", "Feed line, filter, shutoff, fittings", 0.100, 0.5*L, (1.4, 0.01, 0)),
+                            ("F04", "Vent, relief, ground fill and drain fittings", 0.040, XF*L, (0.3, 0.02, 0)), ("F05", "Fuel-level sensor + wiring", 0.030, XF*L, (0.2, 0.01, 0)), ("F06", "Compartment bulkheads/lids (CFRP 0.4 mm)", 0.080, XF*L, (1.2, 0.09, 0))):
         R(_row(i, "Fuel", n, k, "CALC", FT, xx, shape="CYL", dims=dm))
     # ---------------- airframe structure (areal-density rows)
     # Fuselage structure from the fuselage thread (PR #23, fuselage/SSRC1_Fuselage_Structure.xlsx 'Mass' sheet): 3.089 kg vs the 1.053 kg legacy shell+frames allocation. Static values; refresh from that workbook when it changes.
@@ -126,17 +127,19 @@ def build(P, fuel_kg=None, fuel_frac=1.0):
     R(_row("Y22", "Systems", "12 V DC-DC for rudder servos", 0.020, "ASSUMED", "avionics PR #21 update", v["x_le"]+0.3*v["cr"], 0.0, 0.0, "BOX", (0.04, 0.03, 0.02)))
     for sgn, sd in ((-1, "L"), (1, "R")):
         R(_row("Y07"+sd, "Systems", "Elevon lead mass balance "+sd+" (balanced-elevon option)", 0.044, "EST", "avionics thread note (PR #21, balanced-elevon option): 2 x 0.044 kg", wg["x_le"]+0.9*wg["cr"]-0.02, sgn*0.25, 0.0, "PT", (0, 0, 0)))
+    R(_row("Y91", "Systems", "Blow-in doors x4 (inlet, spring flaps, 2.2 in2 total)", 0.040, "EST", "inlet/nozzle thread PR #27 inlet_nozzle/params_doors.json", 0.086, shape="CYL", dims=(0.02, 0.052, 0)))
+    R(_row("T91", "Structure", "Tailpipe sleeve (10 mm blanket sleeve, option A) for 0.5 m tailpipe", 0.12, "EST", "fuel/thermal thread PR #25 (aft shell option A +0.12 kg)", L-0.25, shape="CYL", dims=(0.5, 0.08, 0)))
     R(_row("Y20", "Systems", "Recovery parachute (brake/recovery) pack", 0.25, "EST", SRC["legacy"]+" (parachute 0.4 kg)", 0.94*L, 0, 0.1, "BOX", (0.15, 0.10, 0.10)))
     R(_row("Y21", "Systems", "Parachute deployment hardware", 0.15, "ASSUMED", SRC["legacy"], 0.94*L-0.05, 0, 0.1, "BOX", (0.10, 0.05, 0.05)))
     # ---------------- fuel (usable + unusable)
     unus = 0.03
     fq = fuel_total*fuel_frac
-    R(_row("U01", "Fuel", "Fuel (usable + 3 % unusable), bladder centred", fq, "CALC", "mission.fuel_kg mass_kg.fuel; density %.0f kg/m3" % RHO_FUEL, 0.36*L, shape="CYL", dims=(1.2*max(fuel_frac, 0.05), 0.05, 0)))
+    R(_row("U01", "Fuel", "Fuel (usable + 3 % unusable), bladder centred", fq, "CALC", "mission.fuel_kg mass_kg.fuel; density %.0f kg/m3" % RHO_FUEL, XF*L, shape="CYL", dims=(1.2*max(fuel_frac, 0.05), 0.05, 0)))
     sub = sum(r["kg"] for r in rows)-fq
     R(_row("C01", "Margin", "Contingency (3 % of dry, legacy; positioned at dry CG)", mm["contingency_frac"]*sub, "ASSUMED", "params mass_model.contingency_frac", 0.0, shape="PT", dims=(0, 0, 0)))
     # contingency sits at the CG of all other rows with FULL fuel (CG-neutral at the heaviest state; fixed so FuelBurn in the workbook matches)
     oth = [r for r in rows if r["id"] != "C01"]; fx = fuel_total*1.0
-    mm_ = sum(r["kg"] for r in oth)-fq+fx; xr = (sum(r["kg"]*r["x"] for r in oth)-fq*0.36*L+fx*0.36*L)/mm_; rows[-1]["x"] = xr
+    mm_ = sum(r["kg"] for r in oth)-fq+fx; xr = (sum(r["kg"]*r["x"] for r in oth)-fq*XF*L+fx*XF*L)/mm_; rows[-1]["x"] = xr
     return rows
 
 def _canard_surf(P):

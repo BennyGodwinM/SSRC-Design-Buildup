@@ -3,5 +3,5 @@
 - Outputs: `docs/massprops/SSRC1_RevE_MassProperties.{xlsx,html}`, `analysis/massprops_revE.json`.
 - Other threads: edit blue cells in the workbook `Components` sheet (or `bom.py`), log in `Change log`. Workbook formulas verified vs Python to 5 digits via LibreOffice recalculation.
 - Body axes: x aft from nose, y right, z up; Ixz = +sum(m x_fwd z) (tensor entry is -Ixz).
-- Findings: inputs PR #21 avionics, #22 gear 1.69, #23 fuselage lean2 2.22, #25 fuel system 0.75, #26 wing 1.002, engine 12.15: see analysis/massprops_revE.json (over cap by ~1.8 kg); P08 tailpipe cut, P04 cut to 0.05, T07 now fin root frame 0.10 (wing root frames S33). Inputs static in bom.py (refresh when source PRs change); engine.py still 12.55 kg.
+- Findings: rebased on Rev E.3 params (PR #12 0f581b2): see analysis/massprops_revE.json (over cap by ~2.0 kg, CG ~1.74 m). Inputs PR #21,#22,#23 lean2,#25,#26 and doors/tailpipe sleeve are static in bom.py (refresh when source PRs change); fuel station from params layout.fuel_x_fwd_frac.
 - Open: weigh real parts; fuel tank location/volume owner; aft-settling fuel CG; feed CG/inertia into reve.py/stability (not done: Rev E thread owns it).

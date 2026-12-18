@@ -69,7 +69,7 @@ def build(P, path, rows=None, fuel_tab=None):
         Sx = f"(SUM({rng('S')})-Components!S{ku}+{fx}+B{k}*(Components!$G${ku}^2+Components!$H${ku}^2))"; Sy = f"(SUM({rng('T')})-Components!T{ku}+{fy}+B{k}*(Components!$F${ku}^2+Components!$H${ku}^2))"; Sz = f"(SUM({rng('U')})-Components!U{ku}+{fy}+B{k}*(Components!$F${ku}^2+Components!$G${ku}^2))"
         Sxz = f"(SUM({rng('V')})-Components!V{ku}-B{k}*Components!$F${ku}*Components!$H${ku})"
         fb.cell(k, 8, f"={Sx}-C{k}*({yc}^2+{zc}^2)"); fb.cell(k, 9, f"={Sy}-C{k}*(E{k}^2+{zc}^2)"); fb.cell(k, 10, f"={Sz}-C{k}*(E{k}^2+{yc}^2)"); fb.cell(k, 11, f"={Sxz}-C{k}*(-E{k})*{zc}"); fb.cell(k, 12, f"=Summary!$B$5-C{k}")
-    fb["A16"] = "Fuel is a bladder centred at the tank station (36 % L); only the amount changes. Dash CG is at ~60 % fuel; landing at 15 % (see Rev E handoff)."
+    fb["A16"] = "Fuel is a bladder centred at the layout fuel station; only the amount changes. Dash CG is at ~60 % fuel; landing at 15 % (see Rev E handoff)."
     for c in range(1, 13): fb.column_dimensions[CL(c)].width = 13
     # ---------------- Margin
     mg = wb.create_sheet("Margin"); hdr(mg, 1, ["Status", "Mass kg", "sigma (1-sigma frac)", "Growth allowance frac", "Growth kg", "Definition"])

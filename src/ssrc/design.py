@@ -74,7 +74,7 @@ class Design:
     def duct_radius(self):
         """Inlet duct inner radius profile: throat at capture size, diffuses linearly to engine-face radius."""
         rc = np.sqrt(self.inlet_capture_area(self.p["mission"]["altitude_test_m"])/np.pi)
-        x0, x1 = 0.20, self.x_eng_face - 0.15
+        x0, x1 = self.p["inlet"].get("throat_len_m", 0.20), self.x_eng_face - 0.15   # constant-area throat length (inlet thread PR #27: 0.05 m, 0.6 % RANS loss)
         rd = np.where(self.x < x0, rc, np.where(self.x < x1, rc + (self.r_eng_casing-rc)*(self.x-x0)/(x1-x0), self.r_eng_casing))
         xt = self.x_eng_face + self.p["engine"].get("aft_taper_frac", 0.45)*self.engine.length      # exhaust cone/tailpipe taper start
         xi = np.clip((self.x-xt)/(self.L-xt), 0, 1); n = self.p['engine'].get('aft_shape_n', 1.0)

@@ -61,7 +61,7 @@
   },
   "Z5 aft structural tube": {
    "x0": 2.5,
-   "x1": 2.8,
+   "x1": 2.648,
    "skin": "TI64",
    "plies": 0,
    "pitch": 0.15,
@@ -71,7 +71,22 @@
     0.0005,
     "TI64"
    ],
-   "notes": "metal hot zone around tailpipe: carries fin root and wing aft spar loads; thickness set by t_metal",
+   "notes": "Ti 0.4 mm forward part of the aft tube",
+   "t_metal": 0.0004
+  },
+  "Z6 hot tail tube (Inconel)": {
+   "x0": 2.648,
+   "x1": 2.8,
+   "skin": "IN625",
+   "plies": 0,
+   "pitch": 0.15,
+   "fr": [
+    0.006,
+    0.006,
+    0.0005,
+    "IN625"
+   ],
+   "notes": "Inconel 625 0.4 mm, last 6 in around the jet pipe; carries fin root",
    "t_metal": 0.0004
   }
  },
@@ -105,6 +120,12 @@
    "V_lim": 249.90885790730962,
    "M_ult": 45.25717795657344,
    "V_ult": 374.8632868609644
+  },
+  "Z6 hot tail tube (Inconel)": {
+   "M_lim": 2.829998242300284,
+   "V_lim": 55.92988697588316,
+   "M_ult": 4.244997363450426,
+   "V_ult": 83.89483046382473
   }
  },
  "cyl": {
@@ -180,7 +201,20 @@
    "tau_cr_MPa": 48.77226403175726,
    "MS_strength": 171.68896036314598,
    "MS_buckling": 31.328418668196015,
-   "skin_mass_kg": 0.2488152507975583
+   "skin_mass_kg": 0.13304504305451448
+  },
+  "Z6 hot tail tube (Inconel)": {
+   "t_mm": 0.4,
+   "r_max_m": 0.07465686486486486,
+   "sig_bend_MPa": 0.6060773642985281,
+   "sig_tension_MPa": 0.6060773642985281,
+   "gamma": 0.6,
+   "sig_cr_MPa": 398.70412525196355,
+   "tau_MPa": 0.894243080816678,
+   "tau_cr_MPa": 101.79228607586275,
+   "MS_strength": 683.7310664378955,
+   "MS_buckling": 625.0588329800823,
+   "skin_mass_kg": 0.22056445899577648
   }
  },
  "duct": {
@@ -310,8 +344,8 @@
   }
  },
  "mass": {
-  "skins": 0.9707258836715849,
-  "ring frames": 0.10739400444306732,
+  "skins": 1.0755201349243175,
+  "ring frames": 0.11779820914018681,
   "longerons": 0.13888,
   "engine mount rings x2": 0.20201174638626251,
   "mount tabs/flexures": 0.0591376,
@@ -322,7 +356,7 @@
   "inlet lip ring (Al7075)": 0.04,
   "Ti radiation foil 0.05 mm + purge slot hardware": 0.09,
   "duct: 0.3 mm kept, 12 stiffening rings 0.12 m pitch": 0.035,
-  "total": 2.103149234500915
+  "total": 2.218347690450767
  },
  "frames": {
   "Z1 nose + inlet lip": {
@@ -342,15 +376,19 @@
    "mass_kg": 0.04341846685611056
   },
   "Z5 aft structural tube": {
+   "n": 0,
+   "mass_kg": 0.0
+  },
+  "Z6 hot tail tube (Inconel)": {
    "n": 1,
-   "mass_kg": 0.01790961201522514
+   "mass_kg": 0.028313816712344637
   }
  },
  "f_bending_Hz": [
-  58.633637014210436,
-  122.94804012044698,
-  229.70919630935796,
-  369.66685830577194
+  58.63577675340461,
+  122.95272140370221,
+  229.72752272710008,
+  369.77406456511574
  ],
  "mass_budget_kg": {
   "shell_frames_allowance": 1.0526,

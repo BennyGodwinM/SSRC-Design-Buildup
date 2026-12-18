@@ -24,7 +24,9 @@ if VARIANT in ("lean", "lean2"):
     DESIGN["Z4 engine bay"].update(plies=1, core=1.2e-3, pitch=0.35, fr=(0.006, 0.008, 0.0010, "CFRP_QI"))
     DESIGN["Z5 aft structural tube"].update(skin="TI64", t_metal=0.4e-3, fr=(0.006, 0.006, 0.0005, "TI64"))
 if VARIANT == "lean2":   # fuel/thermal concept (coordinator relay 2026-12-18): Ti foil shield, purge slot, 7 mm clearance, metal aft of x=2.5 m, BMI only aft 10 in of Z4
-    DESIGN["Z4 engine bay"].update(x1=2.50); DESIGN["Z5 aft structural tube"].update(x0=2.50)
+    DESIGN["Z4 engine bay"].update(x1=2.50); DESIGN["Z5 aft structural tube"].update(x0=2.50, x1=2.648, notes="Ti 0.4 mm forward part of the aft tube")
+    # fuel/thermal PR #25: bare Ti tube runs 696-999 F (> 600 F). Inconel 625 for the last 6 in (0.152 m), Ti forward of it.
+    DESIGN["Z6 hot tail tube (Inconel)"] = dict(x0=2.648, x1=2.80, skin="IN625", plies=0, pitch=0.15, fr=(0.006, 0.006, 0.0005, "IN625"), notes="Inconel 625 0.4 mm, last 6 in around the jet pipe; carries fin root", t_metal=0.4e-3)
 LEANV = VARIANT in ("lean", "lean2")
 KD_SHELL = 0.45        # NASA SP-8007 style axial knock-down (r/t ~ 150-250: gamma ~0.40-0.45) -- ASSUMED, verify by test (pseudo-test panel)
 KD_SHEAR = 0.65

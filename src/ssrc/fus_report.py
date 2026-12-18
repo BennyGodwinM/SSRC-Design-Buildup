@@ -44,8 +44,8 @@ def figs():
     # FEA zone vm
     fig, a = plt.subplots(figsize=(8, 3.6)); zs = list(DESIGN); w = 0.16
     for k, (lc, lab, c) in enumerate((("lc1", "LC1 pull-up", BL), ("lc2", "LC2 fin+roll", AM), ("lc3", "LC3 engine", TE), ("thermal_flight", "thermal flight", CO), ("thermal_soak", "thermal soak", VI))):
-        a.bar(np.arange(5)+(k-2)*w, [FE[lc]["zone_vm_MPa"].get(z, 0)*145.038 for z in zs], w, label=lab, color=c)
-    a.set_xticks(range(5)); a.set_xticklabels([z[:2] for z in zs]); a.set_ylabel("peak von Mises (psi)"); a.legend(fontsize=7, ncol=3); a.set_title("FIG 3.1  CalculiX shell model, peak von Mises by zone (ultimate / thermal)", fontsize=9, loc="left")
+        a.bar(np.arange(len(zs))+(k-2)*w, [FE[lc]["zone_vm_MPa"].get(z, 0)*145.038 for z in zs], w, label=lab, color=c)
+    a.set_xticks(range(len(zs))); a.set_xticklabels([z[:2] for z in zs]); a.set_ylabel("peak von Mises (psi)"); a.legend(fontsize=7, ncol=3); a.set_title("FIG 3.1  CalculiX shell model, peak von Mises by zone (ultimate / thermal)", fontsize=9, loc="left")
     plt.tight_layout(); plt.savefig(os.path.join(FIG, "fea_zones.png"), dpi=130); plt.close()
     # thermal figure recolor handled by fus_thermal.png (kept)
 
@@ -119,7 +119,7 @@ def report():
 <p>Options to close the gap to the mass model: (1) accept +{(m['total']-1.0526-0.259)*LB:.1f} lb over the shell/duct allowance and remove it from the contingency and other lines; (2) skip the aerogel by using a Ti engine-bay skin; (3) fewer frames (pitch 14 in) with printed foam-core panels; (4) dissolve the aft tube into the tailpipe/firewall item already carried at 0.85 kg (Ti). Decision belongs to the integration thread.</p>
 <table><tr><th>Zone</th><th>process</th><th>material</th><th>tooling</th><th>joins</th><th>notes</th></tr>{tmf}</table>
 <h2>7b Lean concept (recommended): {S2['mass']['total']*LB:.2f} lb ({S2['mass']['total']:.2f} kg)</h2>
-<p>Re-sized on 2026-12-18 around the fuel/thermal concept relayed by the coordinator (0.05 mm Ti foil shield, purge slot, 7 mm clearance, skin below 200 F flight and 150 F soak, metal aft of x = 8.2 ft, BMI only in the aft 10 in of the bay; temperatures are that thread's, not re-derived here). Structure changes: engine-bay blanket removed (foil 0.09 kg); skins in Z2 to Z4 become sandwich (one 0.0055 in ply each face, 0.04 to 0.05 in Rohacell 51 core); Z1 two plies; frame pitch 1.1 to 1.8 ft; engine-bay frames CFRP; Ti aft tube 0.016 in (was Inconel); mount rings 0.7 mm; duct stays 0.3 mm with 12 rings.</p>
+<p>Re-sized on 2026-12-18 around the fuel/thermal concept relayed by the coordinator (0.05 mm Ti foil shield, purge slot, 7 mm clearance, skin below 200 F flight and 150 F soak, metal aft of x = 8.2 ft, BMI only in the aft 10 in of the bay; temperatures are that thread's, not re-derived here). Structure changes: engine-bay blanket removed (foil 0.09 kg); skins in Z2 to Z4 become sandwich (one 0.0055 in ply each face, 0.04 to 0.05 in Rohacell 51 core); Z1 two plies; frame pitch 1.1 to 1.8 ft; engine-bay frames CFRP; Ti aft tube 0.016 in from x = 8.2 ft to 8.7 ft with Inconel 625 0.016 in over the last 6 in (bare Ti tube runs 696 to 999 F, over the 600 F limit: fuel/thermal PR #25); mount rings 0.7 mm; duct stays 0.3 mm with 12 rings.</p>
 <table><tr><th>Variant</th><th>structure mass</th><th>free-free f1</th><th>CCX buckling factor (limit)</th><th>peak Z4 face stress, fin case (psi)</th></tr>
 <tr><td>base (monocoque, blanket, Inconel tube)</td><td>{S['mass']['total']*LB:.2f} lb ({S['mass']['total']:.2f} kg)</td><td>{S['f_bending_Hz'][0]:.0f} Hz</td><td>{FE['buckle']['buckling_factors'][0]:.1f}</td><td>{FE['lc2']['zone_vm_MPa']['Z4 engine bay']*145.04:,.0f}</td></tr>
 <tr><td>lean (local blanket, Ti tube)</td><td>{S1['mass']['total']*LB:.2f} lb ({S1['mass']['total']:.2f} kg)</td><td>{S1['f_bending_Hz'][0]:.0f} Hz</td><td>17.9</td><td>n/a</td></tr>

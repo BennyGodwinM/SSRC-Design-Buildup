@@ -3,7 +3,7 @@
  "title": "Avionics, servos and power",
  "owner": "Design avionics, servos and power",
  "status": "draft",
- "abstract": "Cube Orange+ with ArduPlane, dual GNSS, dual pitot-static air-data nodes, dual ExpressLRS links, an independent flight-termination board and two 7S P28A packs. Hinge moments at M1.1 (7.6 psi, 52 kPa) require 28 V actuators: Volz DA 26 on the canard, ServoMax20HD with aero-balanced hinges and lead mass balance on the elevons, two push-pull 70 kgf\u00b7cm HV servos on a 3:1 horn for the rudder (reconciled with the fin thread). Net mass +0.44 lb (+0.200 kg) against the Rev E allocation (0.302 kg margin left 0.102 kg); authority falls as 1/q so the SAS must schedule deflection limits.",
+ "abstract": "Cube Orange+ with ArduPlane, dual GNSS, dual pitot-static air-data nodes, dual ExpressLRS links, an independent flight-termination board and two 7S P28A packs. Hinge moments at M1.1 (7.6 psi, 52 kPa) require 28 V actuators: Volz DA 26 on the canard, ServoMax20HD with aero-balanced hinges and lead mass balance on the elevons, two push-pull 70 kgf\u00b7cm HV servos on a 3:1 horn for the rudder (reconciled with the fin thread). Net mass +0.45 lb (+0.206 kg) against the Rev E allocation (0.302 kg margin left 0.096 kg); authority falls as 1/q so the SAS must schedule deflection limits.",
  "results": [
   {
    "name": "Canard worst hinge moment (3 deg, mission)",
@@ -25,14 +25,14 @@
   },
   {
    "name": "Avionics + power mass",
-   "us": "2.56 lb",
-   "si": "1.159 kg",
+   "us": "2.57 lb",
+   "si": "1.165 kg",
    "source": "avionics/src/analysis.py BOM"
   },
   {
    "name": "Net mass vs Rev E allocation",
-   "us": "+0.44 lb",
-   "si": "+0.200 kg",
+   "us": "+0.45 lb",
+   "si": "+0.206 kg",
    "source": "avionics/src/analysis.py"
   },
   {
@@ -61,7 +61,7 @@
   },
   {
    "name": "BOM cost estimate",
-   "us": "$7,752",
+   "us": "$7,802",
    "si": "",
    "source": "BOM (mostly ASSUMED)"
   }
@@ -154,6 +154,16 @@
      "ASSUMED",
      "ASSUMED (custom board)",
      "TE MS5803-14BA"
+    ],
+    [
+     "IMUX",
+     "Independent MEMS gyro/accel on each air-data node (CAN rate feed for the gyro monitor; not the primary IMU)",
+     2,
+     "0.01 (0.006)",
+     "$50",
+     "ASSUMED",
+     "ASSUMED",
+     "SAS thread E.4"
     ],
     [
      "PROBE",
@@ -519,12 +529,13 @@
   "q-scheduled control deflection limits in the SAS",
   "Canard backlash: 0.5 deg accepted by the SAS thread (no limit cycle, PD law); preload spring (+0.020 kg, +12 W) is an option; measure ServoMax20HD backlash for a -0.114 kg swap",
   "Elevon +/-5 deg at 85 kPa: needs ~0.10 c balance (all-moving outboard panel) + DA 26 (+0.228 kg); deflected-elevon CFD and feasibility on a 4 % wing",
+  "Gyro failure management: CAN-fed independent gyros, vote + bias monitor, HIL fault injection",
   "Hinge moments: CFD or tunnel (model +/-30 %)",
   "Air-data probe placement CFD and Rayleigh-Mach firmware",
   "Thermal environment of aft servos near tailpipe",
   "GNSS tracking above 300 m/s; ELRS Doppler tolerance",
   "JetCat starter/pump currents",
   "Range operator flight-termination rules",
-  "CG/mass-by-station update (+0.200 kg)"
+  "CG/mass-by-station update (+0.206 kg)"
  ]
 }

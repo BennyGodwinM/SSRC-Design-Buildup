@@ -1119,6 +1119,17 @@
    "TE MS5803-14BA"
   ],
   [
+   "IMUX",
+   "Air data",
+   "Independent MEMS gyro/accel on each air-data node (CAN rate feed for the gyro monitor; not the primary IMU)",
+   2,
+   0.003,
+   25,
+   "ASSUMED",
+   "ASSUMED",
+   "SAS thread E.4"
+  ],
+  [
    "PROBE",
    "Air data",
    "Pitot-static probe, machined stainless, 2 off (own CFD calibration)",
@@ -1296,7 +1307,7 @@
   ]
  ],
  "mass": {
-  "avionics": 1.159,
+  "avionics": 1.165,
   "actuation": 0.9410000000000001,
   "alloc": {
    "avionics": 1.1,
@@ -1306,7 +1317,7 @@
    "margin": 0.30194
   },
   "alloc_total": 1.9,
-  "delta": 0.20000000000000018
+  "delta": 0.20599999999999996
  },
- "cost_usd": 7752.0
+ "cost_usd": 7802.0
 }

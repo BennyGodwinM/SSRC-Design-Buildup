@@ -128,6 +128,7 @@ BOM = [ # id, system, item, qty, kg each, price each USD, mass basis, price basi
  ("FC", "Flight computer", "CubePilot Cube Orange+ with standard carrier", 1, 0.080, 450, "ASSUMED (module not listed)", "ASSUMED", "PX4 Cube Orange+ doc"),
  ("GNSS", "Navigation", "Holybro DroneCAN H-RTK F9P Helical (u-blox ZED-F9P)", 2, 0.058, 357, "Holybro spec: Helical 58 g", "ReadyMadeRC $356.72 (21.4 g net listed for UART variant)", "Holybro docs; ReadyMadeRC"),
  ("ADN", "Air data", "Air-data node: STM32 + 2x TE MS5803-14BA, DroneCAN", 2, 0.012, 120, "ASSUMED", "ASSUMED (custom board)", "TE MS5803-14BA"),
+ ("IMUX", "Air data", "Independent MEMS gyro/accel on each air-data node (CAN rate feed for the gyro monitor; not the primary IMU)", 2, 0.003, 25, "ASSUMED", "ASSUMED", "SAS thread E.4"),
  ("PROBE", "Air data", "Pitot-static probe, machined stainless, 2 off (own CFD calibration)", 2, 0.025, 150, "ASSUMED", "ASSUMED", "NACA TR 1135; ArduPilot pitot guidance"),
  ("RX9", "RC link", "ExpressLRS 900 MHz receiver (diversity pair)", 2, 0.005, 40, "ASSUMED", "ASSUMED", "ExpressLRS long-range page"),
  ("RX24", "RC link", "ExpressLRS 2.4 GHz receiver (backup link)", 1, 0.003, 25, "ASSUMED", "ASSUMED", "ExpressLRS long-range page"),

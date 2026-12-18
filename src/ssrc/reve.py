@@ -109,9 +109,13 @@ class RevE(Layout):
             if "m09" in cal:   # second anchor at M0.9 (CFD): offset faded in 0.6->0.9, then blended to the M1.1 anchor over 0.9->1.1
                 a9 = float(np.clip((M-0.6)/0.3, 0, 1)); a9 = a9*a9*(3-2*a9); sb = float(np.clip((M-0.9)/0.2, 0, 1)); sb = sb*sb*(3-2*sb)
                 dx9, cs9 = cal["m09"]["dx_np_m"], cal["m09"]["CLa_scale"]
-                m06 = cal.get("m06") if (cal.get("m06") and (os.environ.get("SSRC_M06") == "1" or cal.get("m06_on"))) else None
-                if m06 is not None:   # flagged: M0.6 CFD anchor held constant below M0.6, blended to the M0.9 anchor over 0.6->0.9
-                    s6 = float(np.clip((M-0.6)/0.3, 0, 1)); s6 = s6*s6*(3-2*s6); dxe, cse = m06["dx_np_m"]+s6*(dx9-m06["dx_np_m"]), m06["CLa_scale"]+s6*(cs9-m06["CLa_scale"])
+                m06 = cal.get("m06") if (cal.get("m06") and (os.environ.get("SSRC_M06") != "0" and (os.environ.get("SSRC_M06") == "1" or cal.get("m06_on")))) else None
+                if m06 is not None:   # M0.6 CFD anchor (baseline since the low-speed RANS confirmed it), blended to the M0.9 anchor over 0.6->0.9; below M0.6 blended to the low-speed RANS anchor (M0.12) over 0.12->0.6
+                    s6 = float(np.clip((M-0.6)/0.3, 0, 1)); s6 = s6*s6*(3-2*s6)
+                    dx6 = m06["dx_np_m"]; cs6 = m06["CLa_scale"]
+                    if "m012" in cal:
+                        sl = float(np.clip((M-0.12)/0.48, 0, 1)); sl = sl*sl*(3-2*sl); dx6, cs6 = cal["m012"]["dx_np_m"]+sl*(dx6-cal["m012"]["dx_np_m"]), cal["m012"]["CLa_scale"]+sl*(cs6-cal["m012"]["CLa_scale"])
+                    dxe, cse = dx6+s6*(dx9-dx6), cs6+s6*(cs9-cs6)
                     if M > 0.9: dxe, cse = dx9+sb*(dxn-dx9), cs9+sb*(csc-cs9)
                 elif M <= 0.9: dxe, cse = a9*dx9, 1+a9*(cs9-1)
                 else: dxe, cse = dx9+sb*(dxn-dx9), cs9+sb*(csc-cs9)
@@ -142,7 +146,11 @@ def calibrate(tag="revE_tip2_sweep", tag_nc="revE_tip2_nocanard_derived"):
         P["cfd_pitch_cal"]["m09"] = dict(dx_np_m=float(r9["x_np"]-np9), CLa_scale=float(r9["CLa"]/D9["CLa"]), np_model_m=float(np9), np_cfd_m=float(r9["x_np"]), CLa_model=float(D9["CLa"]), CLa_cfd=float(r9["CLa"]))
     if "revE_tip2_M060" in rows and "m09" in P["cfd_pitch_cal"]:
         R6 = RevE(copy.deepcopy(Pref), 1.0); R6.set_fuel(1.0, 0.6); D6 = R6.pitch(0.6, 3000.0); np6 = R6.ms["x_cg"]+D6["SM"]*R6.d.wing["mac"]; r6 = rows["revE_tip2_M060"]
-        P["cfd_pitch_cal"]["m06"] = dict(dx_np_m=float(r6["x_np"]-np6), CLa_scale=float(r6["CLa"]/D6["CLa"]), np_model_m=float(np6), np_cfd_m=float(r6["x_np"]), flag="off by default; enable with env SSRC_M06=1 or cal.m06_on")
+        P["cfd_pitch_cal"]["m06"] = dict(dx_np_m=float(r6["x_np"]-np6), CLa_scale=float(r6["CLa"]/D6["CLa"]), np_model_m=float(np6), np_cfd_m=float(r6["x_np"]), flag="ON by default (m06_on); disable with env SSRC_M06=0")
+        if "revE_tip2_lowspeed_rans" in rows:   # landing-condition NP, referenced to the raw model on the current P at the landing fuel state (NP independent of CG)
+            R3 = RevE(copy.deepcopy(Pref), 0.0); R3.set_fuel(0.0, 0.15); D3 = R3.pitch(0.3, 0.0); np3 = R3.ms["x_cg"]+D3["SM"]*R3.d.wing["mac"]
+            P["cfd_pitch_cal"]["m012"] = dict(dx_np_m=float(rows["revE_tip2_lowspeed_rans"]["x_np"]-np3), CLa_scale=float(rows["revE_tip2_lowspeed_rans"]["CLa"]/D3["CLa"]), np_model_m=float(np3), np_cfd_m=float(rows["revE_tip2_lowspeed_rans"]["x_np"]))
+        P["cfd_pitch_cal"]["m06_on"] = os.environ.get("SSRC_M06", "1") != "0"
     json.dump(P, open(PARAMS_E, "w"), indent=1); return P["cfd_pitch_cal"]
 
 if __name__ == "__main__":

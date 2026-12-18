@@ -3,11 +3,11 @@
  "title": "Stability and control",
  "owner": "Rev E integration thread",
  "status": "draft",
- "abstract": "Rev E (canard-delta) static margin is 17 % at Mach 0.3 and 75 % at Mach 1.1 with 60 % fuel; at 15 % fuel it is 3 % subsonic and 61 % at Mach 1.1, so the transonic crossing (Mach 1.05) needs about 60 % fuel or more and the Mach 1.1 dash more than about 25 %. The supersonic neutral point is calibrated to 3-D Euler CFD, which is unconverged (20 ms) and disagrees with the 3-D CFD thread sweep (+36 %), so the margin is a bounded estimate. Landing trims to CLmax 0.92 (approach 104 kt, 53 m/s).",
+ "abstract": "Rev E (canard-delta) static margin is 55 % at Mach 0.3 and 75 % at Mach 1.1 with 60 % fuel; at 15 % fuel it is 42 % subsonic and 61 % at Mach 1.1, so the transonic crossing (Mach 1.05) needs about 60 % fuel or more and the Mach 1.1 dash more than about 25 %. The supersonic neutral point is calibrated to 3-D Euler CFD, which is unconverged (20 ms) and disagrees with the 3-D CFD thread sweep (+36 %), so the margin is a bounded estimate. Landing trims to CLmax 0.48 (approach 144 kt, 74 m/s).",
  "results": [
   {
    "name": "Static margin M0.3, 60 % fuel",
-   "us": "17 %",
+   "us": "55 %",
    "si": "",
    "source": "analysis/revE_results.json sm_table"
   },
@@ -25,7 +25,7 @@
   },
   {
    "name": "Landing trimmed CLmax",
-   "us": "0.92",
+   "us": "0.48",
    "si": "",
    "source": "analysis/revE_eval.json"
   },
@@ -60,7 +60,7 @@
      "Full fuel",
      "61.4 lb (27.86 kg)",
      "5.65 ft (1.721 m)",
-     "27 %",
+     "66 %",
      "98 %",
      "85 %",
      "85 %",
@@ -70,7 +70,7 @@
      "60 % fuel (dash)",
      "57.5 lb (26.06 kg)",
      "5.81 ft (1.769 m)",
-     "17 %",
+     "55 %",
      "88 %",
      "75 %",
      "75 %",
@@ -80,7 +80,7 @@
      "15 % fuel (landing)",
      "53.0 lb (24.04 kg)",
      "6.01 ft (1.833 m)",
-     "3 %",
+     "42 %",
      "74 %",
      "61 %",
      "61 %",

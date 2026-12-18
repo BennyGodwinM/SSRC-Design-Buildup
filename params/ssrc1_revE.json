@@ -486,7 +486,14 @@
    "CLa_scale": 1.110417177498789,
    "np_model_m": 1.8579244732267348,
    "np_cfd_m": 2.063,
-   "flag": "off by default; enable with env SSRC_M06=1 or cal.m06_on"
-  }
+   "flag": "ON by default (m06_on); disable with env SSRC_M06=0"
+  },
+  "m012": {
+   "dx_np_m": 0.17888720206968478,
+   "CLa_scale": 0.8161871915228907,
+   "np_model_m": 1.847112797930315,
+   "np_cfd_m": 2.026
+  },
+  "m06_on": true
  }
 }

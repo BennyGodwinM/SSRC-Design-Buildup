@@ -15,8 +15,9 @@ def run():
                     os.environ["SSRC_M06"] = flag
                     R = RevE(P, 0.0); R.set_fuel(0.0, 0.15); R.ms = dict(R.ms); R.ms["x_cg"] += dcg; D = R.pitch(0.3, 0.0)
                     row["landing_SM_pct_"+("M06anchor" if flag == "1" else "raw")] = float(100*D["SM"])
-                    if flag == "0": row["landing_CLmax_trim"] = float(R.trim_limits(0.3, 0.0, 0.5)[2]); row["mass_landing_kg"] = float(R.ms["mass"])
-                os.environ["SSRC_M06"] = "0"
+                    if flag == "1": row["landing_CLmax_trim_anchored"] = float(R.trim_limits(0.3, 0.0, 0.5)[2])
+                    if flag == "0": row["landing_CLmax_trim_raw"] = float(R.trim_limits(0.3, 0.0, 0.5)[2]); row["mass_landing_kg"] = float(R.ms["mass"])
+                os.environ["SSRC_M06"] = "1"
                 R = RevE(P, 1.0); R.set_fuel(1.0, 0.6); R.ms = dict(R.ms); R.ms["x_cg"] += dcg
                 S = R.d.wing["area"]; m = R.ms["mass"]
                 out = {}
@@ -27,5 +28,5 @@ def run():
                 row.update(dash_SM_pct=out[3000.0][0], dash_g_cont_3km=out[3000.0][1], dash_g_cont_5km=out[5000.0][1], mass_dash_kg=float(m), x_cg_dash=float(R.ms["x_cg"]), wing_x_le=float(R.d.wing["x_le"]))
                 rows.append(row)
     json.dump(dict(note="analysis only; wing shift keeps mass fixed (structure/fuel/inlet effects not modelled); CFD calibration offsets held at the current-geometry values; dash g = DA 26 continuous 2.7 N m limit (canard thread PR #35) over alpha_eff per g with alpha_eff = delta + 1.45 alpha", rows=rows), open(os.path.join(os.path.dirname(__file__), "..", "..", "analysis", "revE_wingtrade.json"), "w"), indent=1)
-    for r in rows: print({k: (round(v, 2) if isinstance(v, float) else v) for k, v in r.items() if k in ("dx_wing_m", "canard_m2", "dcg_aft_m", "landing_SM_pct_raw", "landing_SM_pct_M06anchor", "landing_CLmax_trim", "dash_SM_pct", "dash_g_cont_3km", "dash_g_cont_5km")})
+    for r in rows: print({k: (round(v, 2) if isinstance(v, float) else v) for k, v in r.items() if k in ("dx_wing_m", "canard_m2", "dcg_aft_m", "landing_SM_pct_raw", "landing_SM_pct_M06anchor", "landing_CLmax_trim_raw", "landing_CLmax_trim_anchored", "dash_SM_pct", "dash_g_cont_3km", "dash_g_cont_5km")})
 if __name__ == "__main__": run()

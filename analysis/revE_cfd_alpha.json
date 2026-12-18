@@ -49,5 +49,14 @@
   "q": 59381.921162878076,
   "t": 0.02,
   "wall_s": 3960.4654762744904
+ },
+ {
+  "tag": "revE_a3_alpha0_corrected",
+  "note": "alpha=3 minus alpha=0 (revE_L3) force and moment at the same 20 ms, same x_cg; removes the alpha=0 offset (L0 -386 N, M0 +235 N m) that the single-point estimate counted as alpha-dependent. Both runs only 20 ms (not converged); superseded by the 3-D CFD thread sweep when converged.",
+  "L0_N": -385.98,
+  "M0_Nm": 234.78,
+  "CLa": 3.524,
+  "x_np": 2.0204,
+  "SM_pct_at_xcg2_0066": 2.9
  }
 ]

@@ -83,7 +83,7 @@ class Panel:
         xh = hinge_x_of_y(self.Yp) if hinge_x_of_y is not None else hinge_x + 0*self.Yp
         reg = np.ones_like(self.Xp)
         if y_lo is not None: reg = reg*((self.Yp >= y_lo) & (self.Yp <= y_hi))
-        if x_from is not None: reg = reg*(self.Xp >= xh)
+        if x_from is not None: reg = reg*(self.Xp >= (x_from(self.Yp) if callable(x_from) else xh))
         z = 0*self.Xp
         f = -(self.Xp-xh)*reg; fx = -1.0*reg
         self.B.append(dict(w=f, wx=fx, wy=z, wxx=z, wxy=z, wyy=z, rigid=True, spec=("rot", hinge_x, hinge_x_of_y, y_lo, y_hi, x_from))); self.names.append(name)
@@ -145,7 +145,7 @@ class Panel:
                 xh = hxf(Y) if hxf is not None else hx + 0*Y
                 reg = np.ones_like(Y)
                 if ylo is not None: reg = reg*((Y >= ylo) & (Y <= yhi))
-                if xfrom is not None: reg = reg*(X >= xh)
+                if xfrom is not None: reg = reg*(X >= (xfrom(Y) if callable(xfrom) else xh))
                 Wv[i] = -(X-xh)*reg; WX[i] = -reg
         return Y, dy, c, Wv, WX
 

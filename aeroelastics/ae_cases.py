@@ -67,3 +67,24 @@ def canard_static(hinge_frac, k_hinge, M, h, g=None):
     k_aero = q*cla*arm_int
     Sp = float(np.sum(c*dy))
     return dict(q=q, k_aero=k_aero, k_net=k_hinge+k_aero, area_panel=Sp, cla=cla, xac_over_c=xl, arm_int=arm_int)
+
+
+def flap_panel(kind="elevon", cf=0.25, arm=0.5, k=60.0, balance="as_built", y_in=0.30, y_out=0.95, E_scale=1.0):
+    """Flap on the wing (elevon) or fin (rudder).  Flap = last cf*chord; 'arm' = hinge-to-flap-load-centre distance as a fraction of cf (0.5 = hinge at the
+    flap leading edge, 0.3 = hinge set back 0.2 cf: aerodynamic balance, 0.2 cf of the flap is ahead of the hinge).
+    balance: 'as_built' (flap mass distributed like the skin) or 'zero' (lead added ahead of the hinge so static unbalance about the hinge = 0).
+    Returns panel, info (static unbalance S [kg m], balance mass [kg])."""
+    pa = wing_panel(E_scale=E_scale) if kind == "elevon" else fin_panel(E_scale=E_scale)
+    semi = pa.semi; ylo = pa.y0 + y_in*(semi-pa.y0); yhi = pa.y0 + y_out*(semi-pa.y0)
+    xh = lambda Y: pa.xle(Y) + (1-cf*(1-(0.5-arm)/0.5*0.4*0.0) + (0.5-arm)*cf)*pa.chord(Y) if False else pa.xle(Y) + (1-cf + (0.5-arm)*cf)*pa.chord(Y)
+    xlo = lambda Y: pa.xle(Y) + (1-cf)*pa.chord(Y)
+    reg = (pa.Yp >= ylo) & (pa.Yp <= yhi) & (pa.Xp >= xlo(pa.Yp))
+    hx = xh(pa.Yp); S = float(np.sum(pa.W*pa.mg*(pa.Xp-hx)*reg)); mb = 0.0
+    if balance == "zero" and S > 0:
+        # lead in a strip 0.4 cf wide immediately ahead of the hinge over the flap span (a realistic spanwise balance weight)
+        bal = (pa.Yp >= ylo) & (pa.Yp <= yhi) & (pa.Xp < hx) & (pa.Xp >= hx - 0.4*cf*pa.chord(pa.Yp))
+        area_arm = float(np.sum(pa.W*(hx-pa.Xp)*bal)); e = S/area_arm; pa.mg = pa.mg + e*bal; mb = float(np.sum(pa.W*e*bal))
+    xfrom = (lambda Y: np.minimum(xlo(Y), xh(Y) - 0.4*cf*pa.chord(Y))) if balance == "zero" else xlo     # balance weight rotates with the flap
+    pa.add_rigid("flap", None, y_lo=ylo, y_hi=yhi, x_from=xfrom, k=k, hinge_x_of_y=xh)
+    pa.flap_span = (ylo, yhi); pa.cf = cf
+    return pa, dict(S_kgm=S, balance_mass_kg=mb, flap_mass_kg=float(np.sum(pa.W*pa.mg*reg)))

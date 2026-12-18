@@ -2,7 +2,7 @@
  "meta": {
   "title": "SSRC-1 Program Gantt",
   "subtitle": "Supersonic RC plane for the Boom Supersonic prize (25 kg MTOW, M>=1.0 for 5 s, two flights same day)",
-  "updated": "2026-12-18T10:00Z",
+  "updated": "2026-12-18T11:00Z",
   "status_date": "2026-12-18",
   "repo": "https://github.com/BennyGodwinM/SSRC-Design-Buildup",
   "chief_engineer": "Benny",
@@ -828,8 +828,8 @@
    "name": "SAS: pitch SAS and yaw damper design, servo bandwidth",
    "start": "2026-12-18",
    "end": "2027-01-16",
-   "percent": 95,
-   "status": "in-progress",
+   "percent": 100,
+   "status": "done",
    "owner": "Claude (Rev E S&C)",
    "deps": [
     "W01"
@@ -840,7 +840,7 @@
    "deliverables": [
     "PR #38"
    ],
-   "notes": "Pitch SAS and yaw damper first-pass designed. Supersonic pitch dynamics need a fast servo (R09). Plant models, notch at 59 Hz, 6-DOF sim written; 136-optimization batch running (~30 min), then gain schedule and gust, nz, limit-cycle scenarios. Percent from thread status 2026-12-18 06:55Z. Production run on the merged Rev E.3 baseline: pitch design per Mach node over SM -10% to +34%, roll/yaw per point; gain schedule and 6-DOF scenarios next. Scheduled pitch/roll/yaw control law and servo requirements delivered as draft PR #38 (SM family -10% to +34%). SAS in PR #38. Rerun on the Rev E.4 tip-fin baseline: landing Dutch roll combined law zeta 0.5; pitch, lateral, gain table, 6-DOF scenarios, roll authority at the split-elevon limit, turbulence and sensor-failure cases rerun. Report and PR #38 update in progress.",
+   "notes": "Pitch SAS and yaw damper first-pass designed. Supersonic pitch dynamics need a fast servo (R09). Plant models, notch at 59 Hz, 6-DOF sim written; 136-optimization batch running (~30 min), then gain schedule and gust, nz, limit-cycle scenarios. Percent from thread status 2026-12-18 06:55Z. Production run on the merged Rev E.3 baseline: pitch design per Mach node over SM -10% to +34%, roll/yaw per point; gain schedule and 6-DOF scenarios next. Scheduled pitch/roll/yaw control law and servo requirements delivered as draft PR #38 (SM family -10% to +34%). SAS in PR #38. Rerun on the Rev E.4 tip-fin baseline: landing Dutch roll combined law zeta 0.5; pitch, lateral, gain table, 6-DOF scenarios, roll authority at the split-elevon limit, turbulence and sensor-failure cases rerun. Report and PR #38 update in progress. Rev E.4 rerun finished and pushed to PR #38 (report, chapter, handoff, sim export).",
    "risks": [
     "R09"
    ]
@@ -851,7 +851,7 @@
    "name": "3-D CFD of Rev E (canard-delta), second order",
    "start": "2026-12-18",
    "end": "2027-01-02",
-   "percent": 65,
+   "percent": 70,
    "status": "in-progress",
    "owner": "Claude (CFD)",
    "deps": [
@@ -863,7 +863,7 @@
    "deliverables": [
     "PR #34"
    ],
-   "notes": "Rev E case running; folds into PR #12. Inviscid Euler; refinement study to follow. 252k-cell mesh; M1.1 alpha 0 baseline CD 0.0358. Restarts of 10 ms not converged (CL drifts), so runs use 16 ms and report spread. Queue: alpha, beta and control deflections. Percent from thread status 2026-12-18 06:55Z. M1.1 alpha -2/0/4/8 and beta 4 done (first look CL_alpha 2.8/rad, Cm_alpha -1.0/rad). Static margin disagrees with the Rev E model (+36% CFD vs +2.9%); extending runs to 56 ms to test convergence. Time-convergence done: alpha 0 settles by 20 ms, alpha 4/-2 by about 52 ms; converged CL_alpha 2.56/rad, NP about 2.175 m, SM about +35% at M1.1. Extending alpha 8 and beta 4, then Cl_beta, canard-off sweep, mesh study, control increments. Converged at 56 ms (M1.1): CL_alpha 2.56/rad, NP 2.175 m (SM +35%), Cl_beta -0.565/rad, Cn_beta +1.12/rad. Canard-off alpha -2 shows the canard adds little (CL -0.118 vs -0.123). Tip-fin geometry added; queue: canard-off alpha +4, canard +10, tip-fin baseline with beta and control increments, M0.9; mesh study, canard hinge moments and low-speed cases remain (about 40 min per case).",
+   "notes": "Rev E case running; folds into PR #12. Inviscid Euler; refinement study to follow. 252k-cell mesh; M1.1 alpha 0 baseline CD 0.0358. Restarts of 10 ms not converged (CL drifts), so runs use 16 ms and report spread. Queue: alpha, beta and control deflections. Percent from thread status 2026-12-18 06:55Z. M1.1 alpha -2/0/4/8 and beta 4 done (first look CL_alpha 2.8/rad, Cm_alpha -1.0/rad). Static margin disagrees with the Rev E model (+36% CFD vs +2.9%); extending runs to 56 ms to test convergence. Time-convergence done: alpha 0 settles by 20 ms, alpha 4/-2 by about 52 ms; converged CL_alpha 2.56/rad, NP about 2.175 m, SM about +35% at M1.1. Extending alpha 8 and beta 4, then Cl_beta, canard-off sweep, mesh study, control increments. Converged at 56 ms (M1.1): CL_alpha 2.56/rad, NP 2.175 m (SM +35%), Cl_beta -0.565/rad, Cn_beta +1.12/rad. Canard-off alpha -2 shows the canard adds little (CL -0.118 vs -0.123). Tip-fin geometry added; queue: canard-off alpha +4, canard +10, tip-fin baseline with beta and control increments, M0.9; mesh study, canard hinge moments and low-speed cases remain (about 40 min per case). Canard-off NP 2.22 m (vs 2.175 m with canard); canard +10 deg gives dCm +0.044. Tip-fin baseline running (20 of 56 ms), then beta, elevon, aileron, rudder, alpha pair, M0.9.",
    "risks": [
     "R01",
     "R13"
@@ -1303,8 +1303,8 @@
    "name": "Flutter verification with doublet-lattice",
    "start": "2026-12-18",
    "end": "2027-01-09",
-   "percent": 70,
-   "status": "in-progress",
+   "percent": 100,
+   "status": "done",
    "owner": "Claude (structures)",
    "deps": [
     "W13"
@@ -1315,7 +1315,7 @@
    "deliverables": [
     "PR #46"
    ],
-   "notes": "Started 2026-12-18 07:20Z. Covers subsonic flap buzz that the piston model (valid from M1.05) cannot. Percent from thread status 2026-12-18 08:00Z. Doublet-lattice work continuing. Reconciling tip-fin flutter with PR #40: earlier margin 0.55-0.61 double-counted fin mass and side force; rigid-root fin gives 4.5 (3.0 with side force off), consistent with PR #40 coupled FE + doublet-lattice margin 3.4-4.0. Rev E.3 PR #46 update in progress. Piston limit below M1.05 now covered by doublet-lattice.",
+   "notes": "Started 2026-12-18 07:20Z. Covers subsonic flap buzz that the piston model (valid from M1.05) cannot. Percent from thread status 2026-12-18 08:00Z. Doublet-lattice work continuing. Reconciling tip-fin flutter with PR #40: earlier margin 0.55-0.61 double-counted fin mass and side force; rigid-root fin gives 4.5 (3.0 with side force off), consistent with PR #40 coupled FE + doublet-lattice margin 3.4-4.0. Rev E.3 PR #46 update in progress. Piston limit below M1.05 now covered by doublet-lattice. Final: tip fins stay at y = 0.221 m on flutter; margin 4.5 vs 1.53 required (8-ply skin 2.9, 6-ply 2.1). Earlier red flag withdrawn (PR #46). Caveats: no wing-fin interference, rigid fin root and fuselage side.",
    "risks": [
     "R11"
    ]

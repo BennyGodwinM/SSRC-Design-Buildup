@@ -19,6 +19,17 @@ for line in open(sys.argv[1]):
             case,t=S.run_baseline(os.path.join(S.CASES,"revE_win_mesh"),tg+"_base",M)
             S.set_ctl(case,0.056,0.004,start='latestTime',maxco=0.4); S.sh("sed -i 's/purgeWrite [0-9]*;/purgeWrite 3;/' system/controlDict",case); S.mpirun(case)
             S.post(case,nm,M,0,0,wall_s=t,extra=dict(geometry="tipfins_winner"))
+        elif w[0]=="mbase":
+            M=float(w[1]); md=w[2]; tg=f"{md}_M{int(round(M*100)):03d}"; nm=tg+"_a0_b0"; t_end=float(w[3])
+            if done(nm): continue
+            case,t=S.run_baseline(os.path.join(S.CASES,md),tg+"_base",M)
+            if t_end>0.02:
+                S.set_ctl(case,t_end,0.004,start='latestTime',maxco=0.4); S.sh("sed -i 's/purgeWrite [0-9]*;/purgeWrite 3;/' system/controlDict",case); S.mpirun(case)
+            S.post(case,nm,M,0,0,wall_s=t,extra=dict(geometry="tipfins_winner",mesh=md))
+        elif w[0]=="matt":
+            M,a,b=map(float,w[1:4]); md=w[4]; tg=f"{md}_M{int(round(M*100)):03d}"; nm=f"{tg}_a{a:g}_b{b:g}"
+            if done(nm): continue
+            case,t=S.run_restart(os.path.join(S.CASES,tg+"_base"),os.path.join(S.CASES,md),nm,M,a,b); S.post(case,nm,M,a,b,wall_s=t,extra=dict(geometry="tipfins_winner",mesh=md)); S.shutil.rmtree(os.path.join(case,'VTK'),ignore_errors=True)
         elif w[0]=="watt":
             M,a,b=map(float,w[1:4]); tg=f"revE_win_M{int(round(M*100)):03d}"; nm=f"{tg}_a{a:g}_b{b:g}"
             if done(nm): continue

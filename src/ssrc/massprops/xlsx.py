@@ -92,8 +92,8 @@ def build(P, path, rows=None, fuel_tab=None):
 
 def model_fracs(): return (1.0, 0.9, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3, 0.2, 0.15, 0.1, 0.05, 0.0)
 
-LEGACY_MAP = {"Engine (dry+ECU)": ("P01",), "Engine accessories": ("P02", "P03", "P04", "P05"), "Fuselage shell": tuple("S%02d" % i for i in range(1, 21))+tuple("T%02d" % i for i in range(1, 10)), "Inlet duct": ("S21", "T10"), "Firewall": ("P06", "P07"), "Wing": ("S22", "S23", "S24"),
-              "Vertical tail": ("S26", "S27", "S28", "S29"), "Gear": tuple("G%02d%s" % (i, sd) for i in range(1, 7) for sd in "LR")+("G07", "G08", "G09", "G10", "G11"), "Control servos": ("Y01", "Y02", "Y03", "Y05"), "Avionics": ("Y10", "Y12", "Y13", "Y14", "Y15", "Y16", "Y17", "Y18", "Y19", "Y06"), "Fuel system": ("F01", "F02", "F03", "F04", "F05", "F06"), "Recovery chute": ("Y20", "Y21"),
+LEGACY_MAP = {"Engine (dry+ECU)": ("P01",), "Engine accessories": ("P02", "P03", "P04", "P05"), "Fuselage shell": tuple("S%02d" % i for i in range(1, 21))+tuple("T%02d" % i for i in range(1, 10)), "Inlet duct": ("S21", "T10"), "Firewall": ("P06", "P07"), "Wing": ("S22", "S23", "S24", "S33"),
+              "Vertical tail": ("S26", "S27", "S28", "S29"), "Gear": tuple("G%02d%s" % (i, sd) for i in range(1, 7) for sd in "LR")+("G07", "G08", "G09", "G10", "G11"), "Control servos": ("Y01", "Y02", "Y03", "Y05", "Y23"), "Avionics": ("Y22", "Y07L", "Y07R", "Y10", "Y12", "Y13", "Y14", "Y15", "Y16", "Y17", "Y18", "Y19", "Y06"), "Fuel system": ("F01", "F02", "F03", "F04", "F05", "F06"), "Recovery chute": ("Y20", "Y21"),
               "Fasteners": ("S32",), "Fuel": ("U01",), "Contingency": ("C01",), "Canard + servo": ("S25", "Y04"), "Wing elevons": ("S30",)}
 def reconcile(P):
     from ..reve import RevE

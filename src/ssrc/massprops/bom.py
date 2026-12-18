@@ -54,18 +54,18 @@ def build(P, fuel_kg=None, fuel_frac=1.0):
         R(_row(i, "Fuel", n, k, "CALC", FT, xx, shape="CYL", dims=dm))
     # ---------------- airframe structure (areal-density rows)
     # Fuselage structure from the fuselage thread (PR #23, fuselage/SSRC1_Fuselage_Structure.xlsx 'Mass' sheet): 3.089 kg vs the 1.053 kg legacy shell+frames allocation. Static values; refresh from that workbook when it changes.
-    FS = "fuselage thread PR #23, lean2 variant (fuselage/data/sizing_lean2.json, 2.22 kg)"; wet = d.fus_wetted(); k_shell = 1.09/wet
+    FS = "fuselage thread PR #23, lean2 variant (fuselage/data/sizing_lean2.json, 2.20 kg)"; wet = d.fus_wetted(); k_shell = 1.09/wet
     xs = np.linspace(0.04, L-0.04, 14); dxs = (xs[1]-xs[0])
     rr = np.interp(xs, d.x, d.r); circ = 2*np.pi*rr; w = circ/circ.sum()
     for j, (xx, ww, r_) in enumerate(zip(xs, w, rr)):
-        R(_row("S%02d" % (j+1), "Structure", "Fuselage skin slice %d (sandwich CFRP; Ti aft tube spread over slices)" % (j+1), 1.09*ww, "CALC", FS+" (lean2 update: sandwich Z2-Z4, Ti 0.4 mm + Inconel 0.4 mm aft tube 0.354 kg incl.; total structure 2.22 kg); 1.09 kg split by circumference", xx, shape="SHELL", dims=(dxs, r_, 0)))
+        R(_row("S%02d" % (j+1), "Structure", "Fuselage skin slice %d (sandwich CFRP; Ti aft tube spread over slices)" % (j+1), 1.09*ww, "CALC", FS+" (lean2 update: sandwich Z2-Z4, Ti 0.4 mm + Inconel 0.4 mm aft tube 0.354 kg incl.; total structure 2.20 kg); 1.09 kg split by circumference", xx, shape="SHELL", dims=(dxs, r_, 0)))
     kfr = 0.11/6
     for j, f_ in enumerate((0.10, 0.25, 0.45, 0.62, 0.78, 0.90)):
         R(_row("S%02d" % (15+j), "Structure", "Ring frame %d (%.2f L)" % (j+1, f_), kfr, "CALC", FS+"; ring frames 0.11 kg split equally", f_*L, shape="CYL", dims=(0.01, float(np.interp(f_*L, d.x, d.r)), 0)))
     xf = d.x_eng_face
     for i, n, k, xx, shp, dm in (("T01", "Longerons", 0.14384, 0.45*L, "CYL", (1.2, 0.09, 0)), ("T02", "Engine mount rings x2 (Ti)", 0.20, xf+0.25, "CYL", (0.5, 0.117, 0)), ("T03", "Mount tabs / flexures", 0.06, xf+0.25, "CYL", (0.3, 0.117, 0)),
                                  ("T04", "Hatches x3 incl. fasteners", 0.14, 0.45*L, "CYL", (1.5, 0.08, 0)), ("T05", "Circumferential joints", 0.14, 0.55*L, "CYL", (1.6, 0.11, 0)), ("T06", "Canard shaft bulkhead (Al 7075)", 0.06, P["layout"]["canard"]["x_le"]+0.15, "CYL", (0.02, 0.08, 0)),
-                                 ("T07", "Wing/fin root frames (aft tube)", 0.12, d.wing["x_le"]+0.4, "CYL", (0.4, 0.12, 0)), ("T08", "Inlet lip ring (Al 7075)", 0.04, 0.03, "CYL", (0.01, 0.05, 0)), ("T09", "Ti radiation foil + purge hardware (wraps casing)", 0.09, xf+0.25, "SHELL", (0.5, 0.12, 0))):
+                                 ("T07", "Fin root frame + fittings (wing root frames are S33)", 0.10, d.wing["x_le"]+0.4, "CYL", (0.4, 0.12, 0)), ("T08", "Inlet lip ring (Al 7075)", 0.04, 0.03, "CYL", (0.01, 0.05, 0)), ("T09", "Ti radiation foil + purge hardware (wraps casing)", 0.09, xf+0.25, "SHELL", (0.5, 0.12, 0))):
         R(_row(i, "Structure", n, k, "CALC", FS, xx, shape=shp, dims=dm))
     xd = 0.5*(d.x_eng_face-0.15); dw = np.pi*(0.05+0.117)*(d.x_eng_face-0.15)*0.98
     duct = mm["duct_kg_m2"]*dw-mr.get("MR1", {}).get("kg", 0.0)
@@ -79,9 +79,13 @@ def build(P, fuel_kg=None, fuel_frac=1.0):
     legacy_wing = (mm["wing_kg_m2_planform"]*d.wing["area"]-mr.get("MR4", {}).get("kg", 0)-mr.get("MR7", {}).get("kg", 0))*f_w   # layout_trade applies f_w after the reductions
     allow = legacy_wing-sk-core
     pw = planform(wg, 1); cx, cy, A, Iyy_, Ixx_ = _poly_own(pw, 1.0, "xy")
-    m_sk, m_core, m_al = sk, core, allow
-    for i, n, k, st, sr in (("S22", "Wing skins (CFRP, %.2f mm/face)" % (ts*1e3), m_sk, "CALC", "areal; layup in params wing_structure"), ("S23", "Wing core (Rohacell 31)", m_core, "CALC", "areal; core density flutter.RHO_CORE"), ("S24", "Wing spars, root carry-through, hinge ribs, fittings", m_al, "ASSUMED", "calibrated remainder vs layout_trade wing mass model")):
-        R(_row(i, "Structure", n, k, st, sr, cx, 0.0, 0.0, "POLY_XY", (A, 0, 0), own=(k*Iyy_, k*Ixx_)))
+    # Wing structure from the wing-structure thread (PR #26, wingstruct/out/wing_structure_results.json): 1.002 kg incl. hardware and root frames vs the 1.124 kg legacy wing line.
+    WS = "wing structure thread PR #26 (wingstruct/out/wing_structure_results.json 'mass')"; xr = wg["x_le"]+0.45*wg["cr"]
+    R(_row("S22", "Structure", "Wing panels: skins, spar caps, webs, ribs, foam, elevon (8-ply CFRP over Rohacell 71)", 0.41853, "CALC", WS, cx, 0.0, 0.0, "POLY_XY", (A, 0, 0), own=(0.41853*Iyy_, 0.41853*Ixx_)))
+    R(_row("S23", "Structure", "Wing root bolts", 0.072, "CALC", WS, xr, 0.0, 0.0, "BOX", (0.30, 0.10, 0.02)))
+    R(_row("S24", "Structure", "Wing root doublers", 0.1674, "CALC", WS, xr, 0.0, 0.0, "BOX", (0.35, 0.20, 0.02)))
+    R(_row("S33", "Structure", "Wing root frames (in fuselage)", 0.22, "CALC", WS+"; fuselage thread to confirm no overlap with T07", xr, 0.0, 0.0, "CYL", (0.35, 0.115, 0)))
+    R(_row("S30", "Structure", "Elevon hinges, hinge pins, horn linkage", 0.124, "CALC", WS+" (replaces the 0.15 kg elevon hardware row)", wg["x_le"]+0.9*wg["cr"], 0, 0, "BOX", (0.05, 0.40, 0.02)))
     # canard
     cn = P["layout"]["canard"]; cs = _canard_surf(P)
     mcn = 6.0*cn["area"]*(cn["ar"]/1.8)**0.5
@@ -93,7 +97,6 @@ def build(P, fuel_kg=None, fuel_frac=1.0):
     cxf, czf, Af, Iyf, Izf = _poly_own(fpoly, 1.0, "xz")
     for i, n, k, st in (("S26", "Fin skins (CFRP)", fm["skin"], "CALC"), ("S27", "Fin core (foam)", fm["core"], "CALC"), ("S28", "Fin spar cap strips", fm["spar"], "CALC"), ("S29", "Fin root fitting, hinge, ribs, rudder allowance", fm["allowance"], "ASSUMED")):
         R(_row(i, "Structure", n, k, st, "flutter.fin_mass layup (params fin_structure)", cxf, 0.0, czf, "POLY_XZ", (Af, 0, 0), own=(k*Iyf, k*Izf)))   # own = (m<x2>, m<z2>)
-    R(_row("S30", "Structure", "Elevon hinges + horn hardware", 0.15, "EST", "reve spec elevon_kg 0.15", wg["x_le"]+0.9*wg["cr"], 0, 0, "BOX", (0.05, 0.40, 0.02)))
     # Landing gear: retractable tricycle in 3 external bays, bottom-up build-up from the gear thread (PR #22, gear/chapter.json; range 1.12-2.51 kg). Replaces the 0.35 kg belly skid.
     LB_ = 0.45359237; xm, xn, ym = 2.12, 0.80, 0.24
     G = [("G01", "Main legs (carbon tube + lugs)", 0.11, "m", -0.15, (0.30, 0.02, 0.02)), ("G02", "Main shock units / dampers", 0.35, "m", -0.17, (0.12, 0.03, 0.03)), ("G03", "Main wheels + tires, 3.9 in", 0.49, "m", -0.27, (0.02, 0.05, 0.05)), ("G04", "Main brakes (disc + caliper)", 0.35, "m", -0.27, (0.04, 0.05, 0.05)),
@@ -110,18 +113,22 @@ def build(P, fuel_kg=None, fuel_frac=1.0):
     xs_ = d.x_eng_face+eng.length
     # Avionics thread (PR #21, avionics/out/avionics.json): qty x unit mass; datasheet masses for servos, cells, GNSS; others ASSUMED there
     A = [("Y01", "Elevon servo L, ControMax ServoMax20HD (28 V)", 0.156, "VENDOR", "datasheet (avionics PR #21)", wg["x_le"]+0.8*wg["cr"], -0.12, 0.0, (0.04, 0.02, 0.04)), ("Y02", "Elevon servo R, ControMax ServoMax20HD", 0.156, "VENDOR", "datasheet (avionics PR #21)", wg["x_le"]+0.8*wg["cr"], 0.12, 0.0, (0.04, 0.02, 0.04)),
-         ("Y03", "Rudder servo, ControMax ServoMax25AD", 0.26, "VENDOR", "datasheet (avionics PR #21)", v["x_le"]+0.5*v["cr"], 0.0, 0.02, (0.04, 0.02, 0.04)), ("Y04", "Canard actuator, Volz DA 26-30-5024", 0.27, "VENDOR", "datasheet (avionics PR #21)", cs["x_le"]+0.15, 0.0, 0.0, (0.06, 0.04, 0.04)),
+         ("Y03", "Rudder servos x2 (83 g each, 3:1 horn, fin thread design)", 0.166, "VENDOR", "avionics PR #21 update (fin thread rudder design)", v["x_le"]+0.5*v["cr"], 0.0, 0.02, (0.04, 0.02, 0.04)), ("Y04", "Canard actuator, Volz DA 26-30-5024", 0.27, "VENDOR", "datasheet (avionics PR #21)", cs["x_le"]+0.15, 0.0, 0.0, (0.06, 0.04, 0.04)),
          ("Y05", "Horns, pushrods, hinges, canard shaft bearings", 0.10, "ASSUMED", "avionics PR #21 LNK (elevon hardware S30 kept separate)", wg["x_le"]+0.9*wg["cr"], 0.0, 0.0, (0.10, 0.30, 0.02)),
          ("Y10", "Flight computer CubePilot Cube Orange+ + carrier", 0.080, "ASSUMED", "avionics PR #21 (module mass not listed)", 0.10, 0.0, 0.0, (0.09, 0.05, 0.03)),
          ("Y12", "GNSS Holybro H-RTK F9P Helical x2", 0.116, "VENDOR", "Holybro spec 58 g each", 0.20, 0.0, 0.0, (0.08, 0.06, 0.03)), ("Y13", "Air-data nodes x2 (STM32 + 2x MS5803)", 0.024, "ASSUMED", "avionics PR #21", 0.06, 0.0, 0.0, (0.05, 0.03, 0.02)),
          ("Y14", "Pitot-static probes x2 (stainless)", 0.050, "ASSUMED", "avionics PR #21", 0.03, 0.0, 0.0, (0.05, 0.04, 0.02)), ("Y15", "ExpressLRS receivers x3 (2x 900 MHz, 1x 2.4 GHz)", 0.013, "ASSUMED", "avionics PR #21", 0.50, 0.0, 0.0, (0.03, 0.03, 0.01)),
          ("Y16", "Antennas x3", 0.024, "ASSUMED", "avionics PR #21", 2.55, 0.0, 0.05, (0.05, 0.05, 0.02)), ("Y17", "Flight-termination board", 0.025, "ASSUMED", "avionics PR #21", 0.60, 0.0, 0.0, (0.05, 0.04, 0.02)),
          ("Y18", "DC-DC converters x2 (28 V to 5.3 V)", 0.040, "ASSUMED", "avionics PR #21", 0.45, 0.0, 0.0, (0.05, 0.04, 0.02)), ("Y19", "Power distribution board", 0.035, "ASSUMED", "avionics PR #21", 0.45, 0.0, 0.0, (0.06, 0.05, 0.02)),
-         ("Y06", "Avionics packs x2, 7S1P Molicel P28A (46 g/cell x7 x1.10)", 0.732, "EST", "Molicel P28A datasheet via avionics PR #21", 0.45, 0.0, -0.03, (0.18, 0.08, 0.05))]
+         ("Y06", "Avionics packs x2, 7S1P Molicel P28A (0.351 kg each)", 0.702, "EST", "Molicel P28A datasheet via avionics PR #21", 0.45, 0.0, -0.03, (0.18, 0.08, 0.05))]
     for i, n, k, st, sr, xx, yy, zz, dm in A:
         R(_row(i, "Systems", n, k, st, sr, xx, yy, zz, "BOX", dm))
     R(_row("Y91", "Systems", "Blow-in doors x4 (inlet, spring flaps, 2.2 in2 total)", 0.040, "EST", "inlet/nozzle thread PR #27 inlet_nozzle/params_doors.json", 0.086, shape="CYL", dims=(0.02, 0.052, 0)))
     R(_row("T91", "Structure", "Tailpipe sleeve (10 mm blanket sleeve, option A) for 0.5 m tailpipe", 0.12, "EST", "fuel/thermal thread PR #25 (aft shell option A +0.12 kg)", L-0.25, shape="CYL", dims=(0.5, 0.08, 0)))
+    R(_row("Y23", "Systems", "Canard shaft angle sensor", 0.005, "ASSUMED", "avionics PR #21 update (anti-backlash spring dropped)", cs["x_le"]+0.15, 0.0, 0.0, "BOX", (0.02, 0.02, 0.02)))
+    R(_row("Y22", "Systems", "12 V DC-DC for rudder servos", 0.020, "ASSUMED", "avionics PR #21 update", v["x_le"]+0.3*v["cr"], 0.0, 0.0, "BOX", (0.04, 0.03, 0.02)))
+    for sgn, sd in ((-1, "L"), (1, "R")):
+        R(_row("Y07"+sd, "Systems", "Elevon lead mass balance "+sd+" (balanced-elevon option)", 0.044, "EST", "avionics thread note (PR #21, balanced-elevon option): 2 x 0.044 kg", wg["x_le"]+0.9*wg["cr"]-0.02, sgn*0.25, 0.0, "PT", (0, 0, 0)))
     R(_row("Y20", "Systems", "Recovery parachute (brake/recovery) pack", 0.25, "EST", SRC["legacy"]+" (parachute 0.4 kg)", 0.94*L, 0, 0.1, "BOX", (0.15, 0.10, 0.10)))
     R(_row("Y21", "Systems", "Parachute deployment hardware", 0.15, "ASSUMED", SRC["legacy"], 0.94*L-0.05, 0, 0.1, "BOX", (0.10, 0.05, 0.05)))
     # ---------------- fuel (usable + unusable)

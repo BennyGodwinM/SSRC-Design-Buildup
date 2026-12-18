@@ -1,5 +1,5 @@
 {
- "_doc": "Rev E baseline outboard fin pairs (replace the centre fin). Overlay for params/ssrc1_revE.json: apply by deleting/zeroing `vtail` (area 0) and adding these four fins. Source: fin/tipbase.py, fin/tipbase_struct.py (2026-12-18).",
+ "_doc": "Rev E.5 tip-fin pairs: variant b (root on the aft 60 % of local wing chord), t/c 3.0 %, equal E.4 Cn_b; CFD winner (534 N total at M1.1 3 km). Source fin/final_b.py, fin/write_final.py. E.4 overlay kept in params/tipfins_e4.json.",
  "centre_fin": {
   "action": "delete",
   "provision": "hardpoint for a dorsal stub of 0.033 m2 if CFD shows the tip-fin lift slope 30 percent below the model"
@@ -11,151 +11,174 @@
    "role": "up",
    "side": -1,
    "y_station_m": -0.22135943621178655,
-   "height_m": 0.27796753097668625,
-   "root_chord_m": 0.2393269229172887,
-   "tip_chord_m": 0.09573076916691547,
-   "area_m2": 0.04656757970169651,
+   "height_m": 0.29249267578125004,
+   "root_chord_m": 0.1595512819448591,
+   "tip_chord_m": 0.06382051277794364,
+   "area_m2": 0.03266730696626634,
    "taper": 0.4,
-   "tc": 0.045,
-   "sweep_le_deg": 27.320571610636733,
-   "x_te_m": 2.6638096627767065,
-   "x_le_root_m": 2.424482739859418,
+   "tc": 0.03,
+   "sweep_le_deg": 18.12290301033677,
+   "x_le_root_m": 2.4893635028766226,
    "vertical_sign": 1,
    "rudder_cf": 0.32,
-   "skin_mm": 0.5,
-   "cap_root_mm": 0.6,
-   "web_root_mm_each": 1.3946591457235693,
-   "mass_kg": 0.23352182780982453,
-   "flutter_ratio": 1.4270126137260273
+   "skin_mm": 1.5,
+   "mass_kg": 0.29313207397120195,
+   "flutter_screen_ratio": 1.1434016074594944
   },
   {
    "role": "up",
    "side": 1,
    "y_station_m": 0.22135943621178655,
-   "height_m": 0.27796753097668625,
-   "root_chord_m": 0.2393269229172887,
-   "tip_chord_m": 0.09573076916691547,
-   "area_m2": 0.04656757970169651,
+   "height_m": 0.29249267578125004,
+   "root_chord_m": 0.1595512819448591,
+   "tip_chord_m": 0.06382051277794364,
+   "area_m2": 0.03266730696626634,
    "taper": 0.4,
-   "tc": 0.045,
-   "sweep_le_deg": 27.320571610636733,
-   "x_te_m": 2.6638096627767065,
-   "x_le_root_m": 2.424482739859418,
+   "tc": 0.03,
+   "sweep_le_deg": 18.12290301033677,
+   "x_le_root_m": 2.4893635028766226,
    "vertical_sign": 1,
    "rudder_cf": 0.32,
-   "skin_mm": 0.5,
-   "cap_root_mm": 0.6,
-   "web_root_mm_each": 1.3946591457235693,
-   "mass_kg": 0.23352182780982453,
-   "flutter_ratio": 1.4270126137260273
+   "skin_mm": 1.5,
+   "mass_kg": 0.29313207397120195,
+   "flutter_screen_ratio": 1.1434016074594944
   },
   {
    "role": "down",
    "side": -1,
    "y_station_m": -0.22135943621178655,
    "height_m": 0.14,
-   "root_chord_m": 0.2393269229172887,
-   "tip_chord_m": 0.09573076916691547,
-   "area_m2": 0.023454038445894294,
+   "root_chord_m": 0.1595512819448591,
+   "tip_chord_m": 0.06382051277794364,
+   "area_m2": 0.01563602563059619,
    "taper": 0.4,
-   "tc": 0.045,
-   "sweep_le_deg": 45.72650276456645,
-   "x_te_m": 2.6638096627767065,
-   "x_le_root_m": 2.424482739859418,
+   "tc": 0.03,
+   "sweep_le_deg": 34.363977225116976,
+   "x_le_root_m": 2.4893635028766226,
    "vertical_sign": -1,
    "rudder_cf": 0.0,
    "skin_mm": 0.5,
-   "cap_root_mm": 0.6,
-   "web_root_mm_each": 0.2676587932626156,
-   "mass_kg": 0.1579323552767467,
-   "flutter_ratio": 3.514478314924392
+   "mass_kg": 0.13553361346168502,
+   "flutter_screen_ratio": 1.6731173741493608
   },
   {
    "role": "down",
    "side": 1,
    "y_station_m": 0.22135943621178655,
    "height_m": 0.14,
-   "root_chord_m": 0.2393269229172887,
-   "tip_chord_m": 0.09573076916691547,
-   "area_m2": 0.023454038445894294,
+   "root_chord_m": 0.1595512819448591,
+   "tip_chord_m": 0.06382051277794364,
+   "area_m2": 0.01563602563059619,
    "taper": 0.4,
-   "tc": 0.045,
-   "sweep_le_deg": 45.72650276456645,
-   "x_te_m": 2.6638096627767065,
-   "x_le_root_m": 2.424482739859418,
+   "tc": 0.03,
+   "sweep_le_deg": 34.363977225116976,
+   "x_le_root_m": 2.4893635028766226,
    "vertical_sign": -1,
    "rudder_cf": 0.0,
    "skin_mm": 0.5,
-   "cap_root_mm": 0.6,
-   "web_root_mm_each": 0.2676587932626156,
-   "mass_kg": 0.1579323552767467,
-   "flutter_ratio": 3.514478314924392
+   "mass_kg": 0.13553361346168502,
+   "flutter_screen_ratio": 1.6731173741493608
   }
  ],
- "total_fin_area_m2": 0.14004323629518162,
+ "total_fin_area_m2": 0.09660666519372506,
  "rudders": {
   "on": "up fins",
   "cf": 0.32,
   "balance": 0.25,
-  "servo": "1 x 70 kgf-cm class per rudder, 3:1 horn",
-  "hinge_moment_limit_Nm": 5.1915148579553785
+  "servo": "1 x 70 kgf-cm class per rudder, 3:1 horn (ACTUATION MUST MOVE OUT OF THE FIN: up-fin root is only 4.8 mm thick, chord 0.16 m)",
+  "hinge_moment_limit_Nm": 2.4279095824626165
  },
  "down_fin_fold": {
   "needed_for": "belly-skid / dolly concept",
   "mass_kg_each": 0.06
  },
  "mass": {
-  "fin_structure_kg": 0.7829083661731424,
+  "fin_structure_kg": 0.8573313748657739,
   "servos_kg": 0.166,
-  "net_vs_centre_tricycle_kg": -0.0022630097946861882,
-  "net_vs_centre_belly_kg": 0.11773699020531381
+  "net_vs_centre_tricycle_kg": 0.07215999889794533,
+  "net_vs_centre_belly_kg": 0.19215999889794533
  },
  "drag": {
-  "extra_N_M1p1_3km": 30.04323629518163,
-  "TD_M1p1_3km": 1.023096287481962
+  "extra_N_M1p1_3km": -30.0,
+  "src": "CFD thread: 534 N total (variant b 3.0 %) vs 564 N centre fin, M1.1 3 km a0"
  },
  "coordinate_frame": "x aft from nose, y right, z up from fuselage axis; wing plane z=0",
+ "flutter": {
+  "wing 1.0 mm": {
+   "freq_Hz": [
+    89.15871,
+    207.6253,
+    343.7139,
+    439.6749
+   ],
+   "margin_sym+1": 2.997004133202229,
+   "margin_sym-1": 2.7765379921025284,
+   "K_wing_Nm_rad": 6496.481009821988,
+   "fin_tip_y_mm": {
+    "up": 39.03481,
+    "down": -0.49006790000000006
+   }
+  },
+  "wing softened 0.65 mm": {
+   "freq_Hz": [
+    83.97147,
+    182.1484,
+    330.6381,
+    413.9774
+   ],
+   "margin_sym+1": 2.779129609651069,
+   "margin_sym-1": 2.4691884053712787
+  }
+ },
+ "structure": {
+  "skin_up_mm": 1.5,
+  "skin_dn_mm": 0.5,
+  "f1_soft_up_Hz": 71.4,
+  "screen_ratio_up": 1.1434016074594944,
+  "min_MS_up": 0.6105816587181234,
+  "note": "skin 1.94 mm would meet the TN4197 screen 1.30 (+0.045 kg per up fin)"
+ },
  "wing_interface": {
   "up": {
    "per_fin_ultimate_loads_for_plus_y_side_force": {
-    "Fx_N": 69.85136955254477,
-    "Fy_N": 1227.620907528632,
-    "Fz_N": -17.08020749422094,
-    "Mx_Nm": -153.55743868849177,
-    "My_Nm": 8.9592923471381,
-    "Mz_Nm": 5.036618302418867
+    "Fx_N": 49.00096044939951,
+    "Fy_N": 1123.8914623761239,
+    "Fz_N": -22.34139887888719,
+    "Mx_Nm": -147.92850950314255,
+    "My_Nm": 6.643096710676921,
+    "Mz_Nm": 3.0740284043830113
    },
    "notes": "Reverse Fy, Mx, Mz for sideslip to the other side; apply the same sign flip to the mirrored fin (loads on both fins act together in the pair case, in opposition for a roll-coupled case). Fx drag always aft (+x).",
-   "z_cp_m": 0.12508538893950885,
-   "x_cp_m": 2.548248948568073,
-   "x_ref_m": 2.5441462013180622,
-   "rudder_hinge_moment_ult_Nm": 7.787272286933067,
-   "mass_kg": 0.19352182780982452,
+   "z_cp_m": 0.13162170410156251,
+   "x_cp_m": 2.5718743086823928,
+   "x_ref_m": 2.569139143849052,
+   "rudder_hinge_moment_ult_Nm": 3.6418643736939247,
+   "mass_kg": 0.25313207397120197,
    "wing_doubler_kg": 0.04,
    "cg": {
-    "x_m": 2.5571382342764295,
+    "x_m": 2.5778004991546304,
     "y_m": -0.22135943621178655,
-    "z_m": 0.11912894184715128
+    "z_m": 0.12535400390625004
    }
   },
   "down": {
    "per_fin_ultimate_loads_for_plus_y_side_force": {
-    "Fx_N": 35.18105766884144,
-    "Fy_N": 235.60131642244147,
-    "Fz_N": 10.408691986872372,
-    "Mx_Nm": 14.842882934613817,
-    "My_Nm": -2.3516367024839506,
-    "Mz_Nm": 0.9666126530510979
+    "Fx_N": 23.454038445894287,
+    "Fy_N": 262.0200033983183,
+    "Fz_N": 8.4317823940863,
+    "Mx_Nm": 16.507260214094057,
+    "My_Nm": -1.5506350852658417,
+    "Mz_Nm": 0.7166678989268873
    },
    "notes": "Reverse Fy, Mx, Mz for sideslip to the other side; apply the same sign flip to the mirrored fin (loads on both fins act together in the pair case, in opposition for a roll-coupled case). Fx drag always aft (+x).",
    "z_cp_m": -0.06300000000000001,
-   "x_cp_m": 2.548248948568073,
-   "x_ref_m": 2.5441462013180622,
+   "x_cp_m": 2.5718743086823928,
+   "x_ref_m": 2.569139143849052,
    "rudder_hinge_moment_ult_Nm": 0.0,
-   "mass_kg": 0.1179323552767467,
+   "mass_kg": 0.09553361346168501,
    "wing_doubler_kg": 0.04,
    "cg": {
-    "x_m": 2.5571382342764295,
+    "x_m": 2.5778004991546304,
     "y_m": -0.22135943621178655,
     "z_m": -0.060000000000000026
    }
@@ -163,25 +186,25 @@
   "root_outline": {
    "frame": "x aft from nose; fin root station y = +-0.2214 m; slot in elevon panel 0.214-0.228 m (15 mm)",
    "fin_root_chord_m": [
-    2.4245,
-    2.6638
+    2.4893635028766226,
+    2.6489147848214816
    ],
-   "local_wing_chord_m": 0.26591880324143186,
-   "wing_le_x_m": 2.397908119675857,
+   "local_wing_chord_m": 0.2659188,
+   "wing_le_x_m": 2.397908,
    "on_box_30_62pct_x_m": [
-    2.4776837606482864,
-    2.5627777776855445
+    2.47768364,
+    2.562777656
    ],
    "fin_attach_x_m": [
-    2.4245,
-    2.5627777776855445
+    2.4893635028766226,
+    2.562777656
    ],
-   "fin_root_thickness_m": 0.0107685,
-   "slot_clearance_each_side_m": 0.0021157499999999996,
+   "fin_root_thickness_m": 0.004786538458345773,
+   "slot_clearance_each_side_m": 0.005106730770827113,
    "aft_of_62pct": "fin aft part (rudder region) passes through the slot on a rear-spar extension; no contact with panels",
    "attachment": "2 bearings per panel per wing thread; double rib at y 0.214 and 0.228"
   },
-  "rudder_hinge_load_path": "Rudder hinge moment (5.19 N m limit, up fins) and servo reaction stay inside the fin; they reach the wing only as part of Fy/Mz above (deflected-rudder side force already in Fy_ult).",
-  "status": "ASSUMED where noted; Fy/Mx from fin/tipbase_struct.py ultimate case"
+  "rudder_hinge_load_path": "Rudder hinge moment and servo reaction stay inside the fin; they reach the wing only as part of Fy/Mz above (deflected-rudder side force already in Fy_ult).",
+  "status": "ASSUMED where noted; Fy/Mx from the structural load case"
  }
 }

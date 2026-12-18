@@ -1,44 +1,44 @@
 {
  "up": {
   "per_fin_ultimate_loads_for_plus_y_side_force": {
-   "Fx_N": 69.85136955254477,
-   "Fy_N": 1227.620907528632,
-   "Fz_N": -17.08020749422094,
-   "Mx_Nm": -153.55743868849177,
-   "My_Nm": 8.9592923471381,
-   "Mz_Nm": 5.036618302418867
+   "Fx_N": 49.00096044939951,
+   "Fy_N": 1123.8914623761239,
+   "Fz_N": -22.34139887888719,
+   "Mx_Nm": -147.92850950314255,
+   "My_Nm": 6.643096710676921,
+   "Mz_Nm": 3.0740284043830113
   },
   "notes": "Reverse Fy, Mx, Mz for sideslip to the other side; apply the same sign flip to the mirrored fin (loads on both fins act together in the pair case, in opposition for a roll-coupled case). Fx drag always aft (+x).",
-  "z_cp_m": 0.12508538893950885,
-  "x_cp_m": 2.548248948568073,
-  "x_ref_m": 2.5441462013180622,
-  "rudder_hinge_moment_ult_Nm": 7.787272286933067,
-  "mass_kg": 0.19352182780982452,
+  "z_cp_m": 0.13162170410156251,
+  "x_cp_m": 2.5718743086823928,
+  "x_ref_m": 2.569139143849052,
+  "rudder_hinge_moment_ult_Nm": 3.6418643736939247,
+  "mass_kg": 0.25313207397120197,
   "wing_doubler_kg": 0.04,
   "cg": {
-   "x_m": 2.5571382342764295,
+   "x_m": 2.5778004991546304,
    "y_m": -0.22135943621178655,
-   "z_m": 0.11912894184715128
+   "z_m": 0.12535400390625004
   }
  },
  "down": {
   "per_fin_ultimate_loads_for_plus_y_side_force": {
-   "Fx_N": 35.18105766884144,
-   "Fy_N": 235.60131642244147,
-   "Fz_N": 10.408691986872372,
-   "Mx_Nm": 14.842882934613817,
-   "My_Nm": -2.3516367024839506,
-   "Mz_Nm": 0.9666126530510979
+   "Fx_N": 23.454038445894287,
+   "Fy_N": 262.0200033983183,
+   "Fz_N": 8.4317823940863,
+   "Mx_Nm": 16.507260214094057,
+   "My_Nm": -1.5506350852658417,
+   "Mz_Nm": 0.7166678989268873
   },
   "notes": "Reverse Fy, Mx, Mz for sideslip to the other side; apply the same sign flip to the mirrored fin (loads on both fins act together in the pair case, in opposition for a roll-coupled case). Fx drag always aft (+x).",
   "z_cp_m": -0.06300000000000001,
-  "x_cp_m": 2.548248948568073,
-  "x_ref_m": 2.5441462013180622,
+  "x_cp_m": 2.5718743086823928,
+  "x_ref_m": 2.569139143849052,
   "rudder_hinge_moment_ult_Nm": 0.0,
-  "mass_kg": 0.1179323552767467,
+  "mass_kg": 0.09553361346168501,
   "wing_doubler_kg": 0.04,
   "cg": {
-   "x_m": 2.5571382342764295,
+   "x_m": 2.5778004991546304,
    "y_m": -0.22135943621178655,
    "z_m": -0.060000000000000026
   }
@@ -46,24 +46,24 @@
  "root_outline": {
   "frame": "x aft from nose; fin root station y = +-0.2214 m; slot in elevon panel 0.214-0.228 m (15 mm)",
   "fin_root_chord_m": [
-   2.4245,
-   2.6638
+   2.4893635028766226,
+   2.6489147848214816
   ],
-  "local_wing_chord_m": 0.26591880324143186,
-  "wing_le_x_m": 2.397908119675857,
+  "local_wing_chord_m": 0.2659188,
+  "wing_le_x_m": 2.397908,
   "on_box_30_62pct_x_m": [
-   2.4776837606482864,
-   2.5627777776855445
+   2.47768364,
+   2.562777656
   ],
   "fin_attach_x_m": [
-   2.4245,
-   2.5627777776855445
+   2.4893635028766226,
+   2.562777656
   ],
-  "fin_root_thickness_m": 0.0107685,
-  "slot_clearance_each_side_m": 0.0021157499999999996,
+  "fin_root_thickness_m": 0.004786538458345773,
+  "slot_clearance_each_side_m": 0.005106730770827113,
   "aft_of_62pct": "fin aft part (rudder region) passes through the slot on a rear-spar extension; no contact with panels",
   "attachment": "2 bearings per panel per wing thread; double rib at y 0.214 and 0.228"
  },
- "rudder_hinge_load_path": "Rudder hinge moment (5.19 N m limit, up fins) and servo reaction stay inside the fin; they reach the wing only as part of Fy/Mz above (deflected-rudder side force already in Fy_ult).",
- "status": "ASSUMED where noted; Fy/Mx from fin/tipbase_struct.py ultimate case"
+ "rudder_hinge_load_path": "Rudder hinge moment and servo reaction stay inside the fin; they reach the wing only as part of Fy/Mz above (deflected-rudder side force already in Fy_ult).",
+ "status": "ASSUMED where noted; Fy/Mx from the structural load case"
 }

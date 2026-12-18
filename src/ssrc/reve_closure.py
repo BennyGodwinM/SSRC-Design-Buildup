@@ -42,7 +42,7 @@ def run(fuel_kg=None):
         D = R.pitch(1.1, 3000.0); D2 = R.pitch(1.05, 3000.0); return float(D["SM"])*100, float(D2["SM"])*100, s["x_cg"]
     def add(label, kind, rows):
         s = mp.roll(rows); mg = mp.margin(rows); sm11, sm105, xd = dash_sm(rows)
-        res.append(dict(label=label, kind=kind, mass_kg=s["mass"], mass_lb=s["mass"]*2.20462, margin_kg=mg["margin"], margin_after_growth_kg=mg["margin_after_growth"], x_cg_full=s["x_cg"], x_cg_dash=xd, SM_M11_dash_pct=sm11, SM_M105_dash_pct=sm105))
+        res.append(dict(label=label, kind=kind, mass_kg=s["mass"], mass_lb=s["mass"]*2.20462, margin_kg=mg["margin"], margin_after_growth_kg=mg["margin_after_growth"], margin_vs_rule_25kg=25.0-s["mass"], margin_vs_target_24p9kg=24.9-s["mass"], margin_vs_rule_after_growth_kg=25.0-s["mass"]-(mg["margin"]-mg["margin_after_growth"]), x_cg_full=s["x_cg"], x_cg_dash=xd, SM_M11_dash_pct=sm11, SM_M105_dash_pct=sm105))
     add("Baseline (PR #17 bill of mass, Rev E.1 geometry)", "-", copy.deepcopy(rows0))
     for lid, name, kind, fn in LEVERS:
         add(f"{lid}: {name}", kind, fn(copy.deepcopy(rows0)))

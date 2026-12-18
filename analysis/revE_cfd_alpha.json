@@ -71,5 +71,31 @@
   "source": "derived: canard lift-slope share (0.075/2.84 from the earlier sweep) removed at x 0.70 m",
   "CLa": 2.4923943661971832,
   "x_np": 2.2150090415913195
+ },
+ {
+  "tag": "revE_tip2_sweep",
+  "source": "CFD thread, variant b tip fins 3.0% t/c, M1.1 3 km, alpha -2/0/+4: CLa 2.72, Cma -0.70 about 2.0066 m, NP 2.131 m (relay 2026-12-18 17:47Z)",
+  "CLa": 2.72,
+  "x_np": 2.131,
+  "CLa_canard": 0.0676056
+ },
+ {
+  "tag": "revE_tip2_nocanard_derived",
+  "source": "derived: canard lift share 0.0676 removed at x=0.70 m",
+  "CLa": 2.6523944000000004,
+  "x_np": 2.1674740679591236,
+  "CLa_canard": 0.0
+ },
+ {
+  "tag": "revE_tip2_M090",
+  "source": "CFD thread, variant b 3.0% t/c, M0.9 3 km (revE_win_M090_*): CLa 3.18, Cma -1.10 about 2.0066 m, NP 2.174 m; alpha0 CL +0.037 Cm -0.0435 (relay 2026-12-18 19:54Z)",
+  "CLa": 3.18,
+  "x_np": 2.174
+ },
+ {
+  "tag": "revE_tip2_M060",
+  "source": "CFD thread, variant b 3.0% t/c, M0.6 3 km (revE_win_M060_*), alpha -2/0/+4: CLa 2.61, Cma -0.307 about 2.0066 m, NP 2.063 m (relay 2026-12-18 22:18Z)",
+  "CLa": 2.61,
+  "x_np": 2.063
  }
 ]

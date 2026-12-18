@@ -2,7 +2,7 @@
  "meta": {
   "title": "SSRC-1 Program Gantt",
   "subtitle": "Supersonic RC plane for the Boom Supersonic prize (25 kg MTOW, M>=1.0 for 5 s, two flights same day)",
-  "updated": "2026-12-18T17:15Z",
+  "updated": "2026-12-18T17:20Z",
   "status_date": "2026-12-18",
   "repo": "https://github.com/BennyGodwinM/SSRC-Design-Buildup",
   "chief_engineer": "Benny",
@@ -1391,7 +1391,7 @@
    "deliverables": [
     "PR #40"
    ],
-   "notes": "Started 2026-12-18. Up/down tip fins at 70% span as Rev E baseline; decide centre fin keep/shrink/delete; structure, mass, wing-joint stiffness, flutter, ground clearance with dolly/skid. Percent from thread status 2026-12-18 09:00Z. RESOLVED: up/down tip fin pairs adopted in the Rev E baseline with a 5 km / about 50 kPa dash limit (PR #40, decision D13). Tip-fin baseline (PR #40) in the Rev E.4 design; flutter reconciled (see W22). REOPENED 12:00Z: tip-fin drag about 226 N (CFD) is high. Proposed fix: thin tip fins from 4.5% to 3.5% t/c (expected about 137 N if drag scales with (t/c)^2; needs CFD check): mass +0.044 kg, flutter screen 1.30, first mode 143 Hz vs 67 Hz required, T/D about 1.07 at 4 km and 1.10 at 5 km. Hybrid centre fin plus tip pairs does not help. E.4 dash Cl_beta is -0.207, so roll hold at dash is 0.64 deg, not 1 deg; reaching 1 deg needs |Cl_beta| <= 0.132 or a larger elevon panel. Corrected CFD: tip-fin baseline costs +98 N over the centre fin at 4.5% t/c and +47 N at 3.5%; wing interference depends on geometry, so the aft-root variant (b) and sweep of (a) are the real tests. 3.0% run and variants a, b, c pending. 3.0% t/c tip fins adopted as provisional baseline for the chain re-run (PR #40): CFD total 585 N, only +21 N over the centre fin (564 N). Up fin skin 0.93 mm, 0.287 kg each, total fin mass +0.108 kg vs 4.5%; first mode 110 Hz vs 67 Hz required; strength margin 1.7; coupled flutter margin 3.7 (3.0 with softened skin) vs 1.15 (1.53 with transonic dip); loads unchanged (1228 N up, 236 N down). T/D estimate about 1.05-1.06 at 4 km. Open: 7 mm root needs a thin foam-and-rib build; sideslip CFD at 3.0% to confirm Cn_beta; no wing-fin flutter interference. Variants a/b/c replace it only if below 585 N. FINAL planform: variant b (aft 60% root) at 3.0% t/c is the CFD winner, in params/tipfins.json (PR #40): up fin 0.292 m tall, 0.16 m root chord; down fin 0.14 m; total area 0.097 m2. Fins 0.857 kg (+0.074 kg vs E.4, up-fin skin 1.5 mm; the standard 1.30 flutter screen would need 1.94 mm, +0.164 kg). First mode 71 Hz vs 67 Hz required; strength margin 0.61 at 1.5 mm; coupled FE flutter margin 2.6-2.8. Wing-root moment per panel 131 N m; wing joint stiffness 6.5 kN m/rad (was 7.4). OPEN: the up-fin root is 4.8 mm thick so the rudder servo no longer fits; needs a servo-in-wing/fuselage with torque tube or dropping the rudder for differential-elevon yaw from the SAS. Also pending: flutter rerun with wing-fin interference, wing-root recheck.",
+   "notes": "Started 2026-12-18. Up/down tip fins at 70% span as Rev E baseline; decide centre fin keep/shrink/delete; structure, mass, wing-joint stiffness, flutter, ground clearance with dolly/skid. Percent from thread status 2026-12-18 09:00Z. RESOLVED: up/down tip fin pairs adopted in the Rev E baseline with a 5 km / about 50 kPa dash limit (PR #40, decision D13). Tip-fin baseline (PR #40) in the Rev E.4 design; flutter reconciled (see W22). REOPENED 12:00Z: tip-fin drag about 226 N (CFD) is high. Proposed fix: thin tip fins from 4.5% to 3.5% t/c (expected about 137 N if drag scales with (t/c)^2; needs CFD check): mass +0.044 kg, flutter screen 1.30, first mode 143 Hz vs 67 Hz required, T/D about 1.07 at 4 km and 1.10 at 5 km. Hybrid centre fin plus tip pairs does not help. E.4 dash Cl_beta is -0.207, so roll hold at dash is 0.64 deg, not 1 deg; reaching 1 deg needs |Cl_beta| <= 0.132 or a larger elevon panel. Corrected CFD: tip-fin baseline costs +98 N over the centre fin at 4.5% t/c and +47 N at 3.5%; wing interference depends on geometry, so the aft-root variant (b) and sweep of (a) are the real tests. 3.0% run and variants a, b, c pending. 3.0% t/c tip fins adopted as provisional baseline for the chain re-run (PR #40): CFD total 585 N, only +21 N over the centre fin (564 N). Up fin skin 0.93 mm, 0.287 kg each, total fin mass +0.108 kg vs 4.5%; first mode 110 Hz vs 67 Hz required; strength margin 1.7; coupled flutter margin 3.7 (3.0 with softened skin) vs 1.15 (1.53 with transonic dip); loads unchanged (1228 N up, 236 N down). T/D estimate about 1.05-1.06 at 4 km. Open: 7 mm root needs a thin foam-and-rib build; sideslip CFD at 3.0% to confirm Cn_beta; no wing-fin flutter interference. Variants a/b/c replace it only if below 585 N. FINAL planform: variant b (aft 60% root) at 3.0% t/c is the CFD winner, in params/tipfins.json (PR #40): up fin 0.292 m tall, 0.16 m root chord; down fin 0.14 m; total area 0.097 m2. Fins 0.857 kg (+0.074 kg vs E.4, up-fin skin 1.5 mm; the standard 1.30 flutter screen would need 1.94 mm, +0.164 kg). First mode 71 Hz vs 67 Hz required; strength margin 0.61 at 1.5 mm; coupled FE flutter margin 2.6-2.8. Wing-root moment per panel 131 N m; wing joint stiffness 6.5 kN m/rad (was 7.4). OPEN: the up-fin root is 4.8 mm thick so the rudder servo no longer fits; needs a servo-in-wing/fuselage with torque tube or dropping the rudder for differential-elevon yaw from the SAS. Also pending: flutter rerun with wing-fin interference, wing-root recheck. Rudder decision made: no-rudder baseline adopted in Rev E.5 (bfa9889); yaw by elevon SAS (R15 closed).",
    "risks": [
     "R01",
     "R10",
@@ -1420,7 +1420,7 @@
    "deliverables": [
     "PR #12"
    ],
-   "notes": "Integration folds PR #40 (tip fins), #43 (balanced elevon panels) and the converged CFD calibration into Rev E.4; mass-cap decision D14 still open. Percent estimated 2026-12-18 10:00Z. Layout decision and full chain re-run held until the corrected CFD lands. Roll hold at M1.1 (servo limit -> hold): 3 km 38% panel 2.75 deg -> 0.63 deg; 38% panel + second servo 5.5 -> 1.27 deg; 5 km 3.56 -> 0.82 deg, with second servo 7.1 -> 1.64 deg. A second servo is the cheapest lever. Tip-fin Cl_beta now -0.208 from the Stab model, matching the fin thread (-0.207). Provisional chain run on 3.0% t/c tip fins (CFD +21 N over centre fin): build, calibrate, analysis, eval, perf, sas_sim done; Monte-Carlo, closure, roll, figures and chapter re-running after a container drop. T/D at M1.1 (CFD-corrected): 1.033 at 3 km, 1.079 at 4 km, 1.128 at 5 km, 1.178 at 6 km, so M1.1 is reachable at 4 km and above with about 8% margin at 4 km. Provisional: the +0.108 kg fin mass is not yet in the bill of mass, so closure numbers are not final. Coordinator asked for reve_roll re-run with the elevon dCm and dCD terms once the delta-a normalisation arrives; record servo bandwidth (at least about 60 rad/s, target 150) in the avionics workbook.",
+   "notes": "Integration folds PR #40 (tip fins), #43 (balanced elevon panels) and the converged CFD calibration into Rev E.4; mass-cap decision D14 still open. Percent estimated 2026-12-18 10:00Z. Layout decision and full chain re-run held until the corrected CFD lands. Roll hold at M1.1 (servo limit -> hold): 3 km 38% panel 2.75 deg -> 0.63 deg; 38% panel + second servo 5.5 -> 1.27 deg; 5 km 3.56 -> 0.82 deg, with second servo 7.1 -> 1.64 deg. A second servo is the cheapest lever. Tip-fin Cl_beta now -0.208 from the Stab model, matching the fin thread (-0.207). Provisional chain run on 3.0% t/c tip fins (CFD +21 N over centre fin): build, calibrate, analysis, eval, perf, sas_sim done; Monte-Carlo, closure, roll, figures and chapter re-running after a container drop. T/D at M1.1 (CFD-corrected): 1.033 at 3 km, 1.079 at 4 km, 1.128 at 5 km, 1.178 at 6 km, so M1.1 is reachable at 4 km and above with about 8% margin at 4 km. Provisional: the +0.108 kg fin mass is not yet in the bill of mass, so closure numbers are not final. Coordinator asked for reve_roll re-run with the elevon dCm and dCD terms once the delta-a normalisation arrives; record servo bandwidth (at least about 60 rad/s, target 150) in the avionics workbook. Rev E.5 adopted (no-rudder baseline, bfa9889).",
    "risks": [
     "R10"
    ]
@@ -1654,6 +1654,17 @@
     "W08",
     "W21"
    ]
+  },
+  {
+   "id": "D15",
+   "date": "2026-12-18",
+   "text": "Rev E.5: no-rudder baseline adopted; yaw handled by the elevon SAS (bfa9889 on the PR #12 branch).",
+   "by": "Rev E integration",
+   "tasks": [
+    "W25",
+    "W02",
+    "W26"
+   ]
   }
  ],
  "risks": [
@@ -1771,11 +1782,11 @@
   },
   {
    "id": "R15",
-   "name": "Weak directional stability and no room for rudder servo",
-   "likelihood": "high",
-   "impact": "medium",
-   "detail": "Tip-fin variant b gives Cn_beta +0.42/rad (62% below the centre fin) and Cl_beta -0.19/rad. The 4.8 mm up-fin root can no longer hold the rudder servo.",
-   "mitigation": "SAS yaw stiffness, re-check gains and margins; choose a servo-in-wing/fuselage torque tube or differential-elevon yaw (rudder dropped)."
+   "name": "Directional stability and rudder (closed)",
+   "likelihood": "low",
+   "impact": "low",
+   "detail": "Closed 2026-12-18: no-rudder baseline adopted in Rev E.5 (bfa9889 on the PR #12 branch); yaw handled by the elevon SAS. Tip-fin Cn_beta +0.42/rad is covered by the SAS.",
+   "mitigation": "Keep SAS yaw margins in the Rev E.5 chain."
   },
   {
    "id": "R16",

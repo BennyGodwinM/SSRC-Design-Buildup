@@ -27,3 +27,6 @@ Details and every assumption: `chapter.json` (`body_md`, `open_items`). Material
 
 ## Outboard fins and roll authority (2026-12-18 follow-up)
 Chapter `fintips/chapter.json`. Run: `python3 -m fin.tipfins` (layouts at equal Cn_beta), `python3 -m fin.tipfin_struct` (structure, flutter, mass, drag), `python3 -m fin.centre_scan`, `python3 -m fin.tip_figs` (figures + chapter). `TIPFIN_KUP=1.0 TIPFIN_OUT=tipfins_kup1.json python3 -m fin.tipfins` for the endplate-factor sensitivity.
+
+## Baseline tip-fin system
+`tipbase.py` (sizing, clearance), `tipbase_struct.py` (fin structure/mass), `tipwing_fea.py` (coupled wing+fin FE), `tipbase_report.py` (params overlay, figures, finbase/chapter.json). Overlay: `params/tipfins.json`.

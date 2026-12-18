@@ -114,5 +114,74 @@
   "extra_N_M1p1_3km": 30.04323629518163,
   "TD_M1p1_3km": 1.023096287481962
  },
- "coordinate_frame": "x aft from nose, y right, z up from fuselage axis; wing plane z=0"
+ "coordinate_frame": "x aft from nose, y right, z up from fuselage axis; wing plane z=0",
+ "wing_interface": {
+  "up": {
+   "per_fin_ultimate_loads_for_plus_y_side_force": {
+    "Fx_N": 69.85136955254477,
+    "Fy_N": 1227.620907528632,
+    "Fz_N": -17.08020749422094,
+    "Mx_Nm": -153.55743868849177,
+    "My_Nm": 8.9592923471381,
+    "Mz_Nm": 5.036618302418867
+   },
+   "notes": "Reverse Fy, Mx, Mz for sideslip to the other side; apply the same sign flip to the mirrored fin (loads on both fins act together in the pair case, in opposition for a roll-coupled case). Fx drag always aft (+x).",
+   "z_cp_m": 0.12508538893950885,
+   "x_cp_m": 2.548248948568073,
+   "x_ref_m": 2.5441462013180622,
+   "rudder_hinge_moment_ult_Nm": 7.787272286933067,
+   "mass_kg": 0.19352182780982452,
+   "wing_doubler_kg": 0.04,
+   "cg": {
+    "x_m": 2.5571382342764295,
+    "y_m": -0.22135943621178655,
+    "z_m": 0.11912894184715128
+   }
+  },
+  "down": {
+   "per_fin_ultimate_loads_for_plus_y_side_force": {
+    "Fx_N": 35.18105766884144,
+    "Fy_N": 235.60131642244147,
+    "Fz_N": 10.408691986872372,
+    "Mx_Nm": 14.842882934613817,
+    "My_Nm": -2.3516367024839506,
+    "Mz_Nm": 0.9666126530510979
+   },
+   "notes": "Reverse Fy, Mx, Mz for sideslip to the other side; apply the same sign flip to the mirrored fin (loads on both fins act together in the pair case, in opposition for a roll-coupled case). Fx drag always aft (+x).",
+   "z_cp_m": -0.06300000000000001,
+   "x_cp_m": 2.548248948568073,
+   "x_ref_m": 2.5441462013180622,
+   "rudder_hinge_moment_ult_Nm": 0.0,
+   "mass_kg": 0.1179323552767467,
+   "wing_doubler_kg": 0.04,
+   "cg": {
+    "x_m": 2.5571382342764295,
+    "y_m": -0.22135943621178655,
+    "z_m": -0.060000000000000026
+   }
+  },
+  "root_outline": {
+   "frame": "x aft from nose; fin root station y = +-0.2214 m; slot in elevon panel 0.214-0.228 m (15 mm)",
+   "fin_root_chord_m": [
+    2.4245,
+    2.6638
+   ],
+   "local_wing_chord_m": 0.26591880324143186,
+   "wing_le_x_m": 2.397908119675857,
+   "on_box_30_62pct_x_m": [
+    2.4776837606482864,
+    2.5627777776855445
+   ],
+   "fin_attach_x_m": [
+    2.4245,
+    2.5627777776855445
+   ],
+   "fin_root_thickness_m": 0.0107685,
+   "slot_clearance_each_side_m": 0.0021157499999999996,
+   "aft_of_62pct": "fin aft part (rudder region) passes through the slot on a rear-spar extension; no contact with panels",
+   "attachment": "2 bearings per panel per wing thread; double rib at y 0.214 and 0.228"
+  },
+  "rudder_hinge_load_path": "Rudder hinge moment (5.19 N m limit, up fins) and servo reaction stay inside the fin; they reach the wing only as part of Fy/Mz above (deflected-rudder side force already in Fy_ult).",
+  "status": "ASSUMED where noted; Fy/Mx from fin/tipbase_struct.py ultimate case"
+ }
 }

@@ -3,7 +3,7 @@
  "title": "Landing gear, takeoff and landing",
  "owner": "Design landing gear and takeoff",
  "status": "draft",
- "abstract": "A retractable tricycle in three streamlined external bays is the only wheeled concept that holds T/D above 1.0 at M1.1; fixed gear fails (T/D 0.4-0.7). Retracted-gear drag is 16 lbf (73 N) at 9,800 ft; gear mass 3.72 lb (1.69 kg) is 2.29 lb over the allowance. Tail scrape angle 19.3 deg, nose lifts at 82 kt, liftoff 111 kt after 140 ft; landing at 12 deg is 106 kt with 1,185 ft on brakes or 556 ft with a drag chute.",
+ "abstract": "A retractable tricycle in three streamlined external bays is the only wheeled concept that holds T/D above 1.0 at M1.1; fixed gear fails (T/D 0.4-0.7). Retracted-gear drag is 16 lbf (73 N) at 9,800 ft; gear mass 3.72 lb (1.69 kg) is 2.29 lb over the allowance. Tail scrape angle 19.3 deg, nose lifts at 82 kt, liftoff 112 kt after 143 ft; landing at 12 deg is 119 kt with 1,414 ft on brakes or 615 ft with a drag chute.",
  "results": [
   {
    "name": "Tail scrape angle (limit)",
@@ -37,37 +37,37 @@
   },
   {
    "name": "Liftoff speed",
-   "us": "111 kt (57.1 m/s)",
+   "us": "112 kt (57.5 m/s)",
    "si": "",
    "source": "runway.py"
   },
   {
    "name": "Takeoff ground roll",
-   "us": "140 ft (43 m)",
+   "us": "143 ft (43 m)",
    "si": "",
    "source": "runway.py"
   },
   {
    "name": "Takeoff distance to 50 ft",
-   "us": "609 ft (186 m)",
+   "us": "680 ft (207 m)",
    "si": "",
    "source": "runway.py"
   },
   {
    "name": "Touchdown speed at 12 deg",
-   "us": "106 kt (54.6 m/s)",
+   "us": "119 kt (61.1 m/s)",
    "si": "",
    "source": "runway.py"
   },
   {
    "name": "Landing roll, brakes only",
-   "us": "1,185 ft (361 m)",
+   "us": "1,414 ft (431 m)",
    "si": "",
    "source": "runway.py"
   },
   {
    "name": "Landing roll, brakes + drag chute",
-   "us": "556 ft (169 m)",
+   "us": "615 ft (187 m)",
    "si": "",
    "source": "runway.py"
   },
@@ -143,45 +143,45 @@
    "rows": [
     [
      "dry, chute",
-     "106",
-     "556",
-     "7.8"
+     "119",
+     "615",
+     "8.5"
     ],
     [
      "dry, no chute",
-     "106",
-     "1,185",
-     "24.0"
+     "119",
+     "1,414",
+     "29.1"
     ],
     [
      "wet, chute",
-     "106",
-     "615",
-     "5.9"
+     "119",
+     "675",
+     "6.3"
     ],
     [
      "wet, no chute",
-     "106",
-     "1,625",
-     "22.2"
+     "119",
+     "1,925",
+     "26.5"
     ],
     [
      "abort, full fuel, chute",
-     "114",
-     "619",
-     "10.2"
+     "127",
+     "684",
+     "11.1"
     ],
     [
      "hot 1500 m +20 K, chute",
-     "118",
-     "661",
-     "9.7"
+     "132",
+     "730",
+     "10.6"
     ],
     [
      "5 m/s headwind, chute",
-     "106",
-     "489",
-     "6.0"
+     "119",
+     "543",
+     "6.6"
     ]
    ]
   },
@@ -331,7 +331,7 @@
  ],
  "open_items": [
   "Gear mass is over the allowance; integration thread to find offsets",
-  "Replace Polhamus low-speed CL with low-speed aero workstream result",
+  "Bound low-speed CL with separated-flow CFD (DUST omits vortex lift)",
   "CFD of retract bays at M1.1",
   "Landing trim at 18-20 deg with SM -10 %"
  ]

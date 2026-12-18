@@ -40,8 +40,22 @@ def with_gear(fuel_frac, m_main, m_nose, x_main, x_nose, z_gear=-0.12):
     Iyy = a["Iyy"]+a["m"]*(a["x_cg"]-xcg)**2+m_main*(x_main-xcg)**2+m_nose*(x_nose-xcg)**2
     return dict(m=m, x_cg=xcg, Iyy=Iyy, z_cg=a["z_cg"])
 
-def CL_alpha(alpha, Kp=None, Kv=None):
-    """Polhamus leading-edge-suction analogy lift for the whole aircraft at low speed (alpha in rad)."""
+AERO_MODE = "dust"      # "dust": DUST 0.7.2 potential-flow CL (PR #20, no vortex lift: conservative); "polhamus": vortex-lift analogy (optimistic)
+_DUST = None
+def _dust_table():
+    global _DUST
+    if _DUST is None:
+        rows = [r for r in json.load(open(os.path.join(OUT, "input_lowspeed_dust_vs_vlm.json"))) if abs(r["dc"]) < 1e-9]
+        rows.sort(key=lambda r: r["alpha"]); _DUST = (np.array([r["alpha"] for r in rows], float), np.array([r["dust_CL"] for r in rows], float))
+    return _DUST
+
+def CL_alpha(alpha, Kp=None, Kv=None, mode=None):
+    """Whole-aircraft low-speed lift (wing + canard, delta_c = 0), alpha in rad. DUST table from analysis/gear/input_lowspeed_dust_vs_vlm.json (copied from PR #20), linear extrapolation past 20 deg."""
+    mode = mode or AERO_MODE
+    if mode == "dust":
+        a, c = _dust_table(); x = np.degrees(alpha)
+        slope = (c[-1]-c[-2])/(a[-1]-a[-2])
+        return np.where(x <= a[-1], np.interp(x, a, c), c[-1]+slope*(x-a[-1])) if np.ndim(x) else float(np.interp(x, a, c) if x <= a[-1] else c[-1]+slope*(x-a[-1]))
     Kp = Kp or GP["aero_low_speed"]["Kp"]; Kv = Kv or GP["aero_low_speed"]["Kv"]
     s, c = np.sin(alpha), np.cos(alpha)
     CN = Kp*s*c+Kv*c*s*s     # normal force: potential + vortex term; lift = CN cos(alpha)

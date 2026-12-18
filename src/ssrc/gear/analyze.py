@@ -6,6 +6,7 @@ from .common import GP, G0
 
 def run():
     out = {}
+    C.AERO_MODE = 'dust'
     g = geometry.run(m_main=0.45, m_nose=0.25); out["geometry"] = {k: g[k] for k in ("theta_tailstrike_deg", "worst", "checks", "roll_clear_deg", "jet_clear_ground_m", "cases")}
     S = loads.size_main(); json.dump(dict(tube=S["tube"], governing=S["governing"], cases=S["cases"], tip=S["tip_defl_limit_m"], leg_len=S["leg_len"], W=S["loads"]["W"]), open(os.path.join(C.OUT, "loads.json"), "w"), indent=1)
     out["loads"] = dict(governing=S["governing"], tube=S["tube"], tip_defl_limit_m=S["tip_defl_limit_m"], cases={k: v for k, v in S["cases"].items()},
@@ -36,13 +37,19 @@ def run():
                     ("5 m/s headwind, chute", runway.landing(0.65, headwind=5.0)))]
     LD["wheels_brakes"] = loads.wheels_brakes(22.3, LD["conds"][0]["V_td"], 0.4, LD["conds"][0]["E_brake_J"]); LD["steering"] = loads.steering(24.9)
     out["landing"] = LD
+    cmp = {}
+    for m in ("dust", "polhamus"):
+        C.AERO_MODE = m; t = runway.takeoff(0.65, Vr=30, dmax_deg=30.0); a = runway.landing(0.65); b2 = runway.landing(0.65, chute=False)
+        cmp[m] = dict(V_nose=t["V_nose_lift"], V_lof=t["V_lof"], x_lof=t["x_lof"], dist50=t["dist50"], V_td=a["V_td"], roll_chute=a["roll"], roll_nochute=b2["roll"], E_chute=a["E_brake_J"], E_nochute=b2["E_brake_J"])
+    C.AERO_MODE = "dust"; out["aero_model_compare"] = cmp
+    out["landing"]["E_nochute_J"] = cmp["dust"]["E_nochute"]
     out["fea"] = fea.run(); out["cad"] = cad.export()
     out["params_published"] = dict(x_main_m=GP["geometry"]["x_main"], x_nose_m=GP["geometry"]["x_nose"], H_cl_m=GP["geometry"]["H_cl"], half_track_m=GP["geometry"]["half_track"],
                                    tail_scrape_deg=g["theta_tailstrike_deg"], tipback_deg=g["worst"]["tipback"], turnover_deg=g["worst"]["turn"], nose_load_frac=[g["worst"]["nose_min"], g["worst"]["nose_max"]],
                                    gear_mass_kg_nominal=out["mass"]["totals"]["nom"], gear_mass_kg_range=[out["mass"]["totals"]["lo"], out["mass"]["totals"]["hi"]],
                                    blister_drag_N_M1p1_3km=out["trade"]["blister_D3km_N"], V_td_mps_12deg=LD["alpha"][0]["V_td"], V_nose_lift_mps=base["V_nose_lift"], V_lof_mps=base["V_lof"],
                                    takeoff_ground_roll_m=base["x_lof"], takeoff_dist50_m=base["dist50"], landing_roll_chute_m=LD["conds"][0]["roll"], landing_roll_nochute_m=LD["conds"][1]["roll"], chute_CdA_m2=GP["chute"]["CdA_m2"],
-                                   source="src/ssrc/gear/analyze.py; analysis/gear/summary.json")
+                                   aero_model="DUST potential-flow CL (PR #20 lowspeed/), no vortex lift", source="src/ssrc/gear/analyze.py; analysis/gear/summary.json")
     json.dump(out["params_published"], open(os.path.join(C.ROOT, "params", "gear.json"), "w"), indent=1)
     json.dump(out, open(os.path.join(C.OUT, "summary.json"), "w"), indent=1, default=float)
     return out

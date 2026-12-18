@@ -16,13 +16,14 @@
   2.506829074192554
  ],
  "blister_drag_N_M1p1_3km": 73.00587363501022,
- "V_td_mps_12deg": 54.61964248430111,
+ "V_td_mps_12deg": 61.10034717162916,
  "V_nose_lift_mps": 42.13735647176898,
- "V_lof_mps": 57.10192474472167,
- "takeoff_ground_roll_m": 42.78289809686779,
- "takeoff_dist50_m": 185.5659799406603,
- "landing_roll_chute_m": 169.38932764469453,
- "landing_roll_nochute_m": 361.1650622628818,
+ "V_lof_mps": 57.541995557801904,
+ "takeoff_ground_roll_m": 43.471444179626026,
+ "takeoff_dist50_m": 207.13372984130328,
+ "landing_roll_chute_m": 187.3054662248731,
+ "landing_roll_nochute_m": 430.92859352706137,
  "chute_CdA_m2": 0.4,
+ "aero_model": "DUST potential-flow CL (PR #20 lowspeed/), no vortex lift",
  "source": "src/ssrc/gear/analyze.py; analysis/gear/summary.json"
 }

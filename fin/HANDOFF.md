@@ -18,3 +18,6 @@ Centre fin (revE_mesh_L3 base / can10): body 351-377, wing 59-66, fin 107-111, c
 
 ## Variants sized for equal E.4 Cn_b (fin/variants.py, params/tipfins_variants.json, results/variants.json)
 a) up taper 0.20: h_up 0.286 m, total area 0.129 m2, up LE sweep 33.8 deg, Cn 0.63/0.36/0.11, Cl -0.19/-0.15/-0.17 (dash/trans/landing), skin 0.50 mm, flutter 1.32, f1 203 Hz, fins 0.753 kg (E.4 0.783). b) aft-60 % root (kappa 0.6): h_up 0.292, area 0.097, up LE sweep only 18 deg (supersonic LE), Cn 0.63/0.43/0.13, Cl -0.20/-0.17/-0.19, up skin 0.86 mm, f1 104 Hz, 0.734 kg. c) a at t/c 3.5 %: skin 0.80 mm, f1 139 Hz, flutter 1.30, 0.816 kg. Area x t^2 fin-drag proxy: a 128 N, b 96 N, c 77 N (E.4 139 N); wing-patch interference not modelled.
+
+## 3.0 % t/c tip fins (CFD: 585 N total, +21 N vs centre fin) - structure and coupled flutter (fin/tipflutter_tc.py, results/tipflutter_tc030.json)
+Up fin skin 0.93 mm, 0.287 kg each (+0.054 kg vs 4.5 %), soft-root f1 110 Hz, screen 1.30, strength MS 1.7; FE-coupled DLM flutter margin 3.67/3.67 (sym/antisym, wing 1.0 mm) and 3.02/2.97 (wing softened to PR43 f1): above 1.53. Loads unchanged (Fy_ult 1228/236 N). Total fin mass +0.108 kg vs E.4 (up fins only). Open: manufacturability of 7 mm root thickness, sideslip CFD at 3.0 %.

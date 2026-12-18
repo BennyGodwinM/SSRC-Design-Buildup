@@ -3,5 +3,5 @@
 - Outputs: `docs/massprops/SSRC1_RevE_MassProperties.{xlsx,html}`, `analysis/massprops_revE.json`.
 - Other threads: edit blue cells in the workbook `Components` sheet (or `bom.py`), log in `Change log`. Workbook formulas verified vs Python to 5 digits via LibreOffice recalculation.
 - Body axes: x aft from nose, y right, z up; Ixz = +sum(m x_fwd z) (tensor entry is -Ixz).
-- Findings: on Rev E.3 params + joints PR #41 + tip fins PR #40 (centre fin deleted): see analysis/massprops_revE.json (over cap by ~2.1 kg, CG ~1.74 m). Inputs PR #21,#22,#23 lean2,#25,#26,#40,#41, doors and tailpipe sleeve are static in bom.py (refresh when source PRs change); fuel station from params layout.fuel_x_fwd_frac.
+- Findings: on Rev E.3 params + joints #41 + tip fins #40 + wing rework #43 (1.306 kg, 4 elevon servos at 0.27): see analysis/massprops_revE.json (over cap by ~3.2 kg). Inputs PR #21,#22,#23 lean2,#25,#26/#43,#40,#41, doors and tailpipe sleeve are static in bom.py (refresh when source PRs change); fuel station from params layout.fuel_x_fwd_frac.
 - Open: weigh real parts; fuel tank location/volume owner; aft-settling fuel CG; feed CG/inertia into reve.py/stability (not done: Rev E thread owns it).

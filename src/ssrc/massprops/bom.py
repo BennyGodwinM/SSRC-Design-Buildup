@@ -80,12 +80,12 @@ def build(P, fuel_kg=None, fuel_frac=1.0):
     allow = legacy_wing-sk-core
     pw = planform(wg, 1); cx, cy, A, Iyy_, Ixx_ = _poly_own(pw, 1.0, "xy")
     # Wing structure from the wing-structure thread (PR #26, wingstruct/out/wing_structure_results.json): 1.002 kg incl. hardware and root frames vs the 1.124 kg legacy wing line.
-    WS = "wing structure thread PR #26 (wingstruct/out/wing_structure_results.json 'mass')"; xr = wg["x_le"]+0.45*wg["cr"]
-    R(_row("S22", "Structure", "Wing panels: skins, spar caps, webs, ribs, foam, elevon (8-ply CFRP over Rohacell 71)", 0.41853, "CALC", WS, cx, 0.0, 0.0, "POLY_XY", (A, 0, 0), own=(0.41853*Iyy_, 0.41853*Ixx_)))
+    WS = "wing rework PR #43 (wingstruct/out/wing_structure_results.json 'mass', 1.306 kg)"; xr = wg["x_le"]+0.45*wg["cr"]
+    R(_row("S22", "Structure", "Wing panels: skins, spar caps, webs, ribs, foam, 2 pivoting elevon panels per side (12-ply CFRP over Rohacell 71)", 0.60047, "CALC", WS, cx, 0.0, 0.0, "POLY_XY", (A, 0, 0), own=(0.60047*Iyy_, 0.60047*Ixx_)))
     R(_row("S23", "Structure", "Wing root bolts", 0.072, "CALC", WS, xr, 0.0, 0.0, "BOX", (0.30, 0.10, 0.02)))
-    R(_row("S24", "Structure", "Wing root doublers", 0.1674, "CALC", WS, xr, 0.0, 0.0, "BOX", (0.35, 0.20, 0.02)))
+    R(_row("S24", "Structure", "Wing root doublers, tip-fin fitting and patch (0.06 kg/wing incl.)", 0.2874, "CALC", WS, xr, 0.0, 0.0, "BOX", (0.35, 0.20, 0.02)))
     R(_row("S33", "Structure", "Wing root frames (in fuselage)", 0.22, "CALC", WS+"; fuselage thread to confirm no overlap with T07", xr, 0.0, 0.0, "CYL", (0.35, 0.115, 0)))
-    R(_row("S30", "Structure", "Elevon hinges, hinge pins, horn linkage", 0.124, "CALC", WS+" (replaces the 0.15 kg elevon hardware row)", wg["x_le"]+0.9*wg["cr"], 0, 0, "BOX", (0.05, 0.40, 0.02)))
+    R(_row("S30", "Structure", "Elevon pivot bearings, hinges, pins, horns and linkage (4 bearings per wing, 2 horns)", 0.126, "CALC", WS+" (replaces the 0.15 kg elevon hardware row)", wg["x_le"]+0.9*wg["cr"], 0, 0, "BOX", (0.05, 0.40, 0.02)))
     # canard
     cn = P["layout"]["canard"]; cs = _canard_surf(P)
     mcn = 6.0*cn["area"]*(cn["ar"]/1.8)**0.5
@@ -116,7 +116,8 @@ def build(P, fuel_kg=None, fuel_frac=1.0):
     # ---------------- systems
     xs_ = d.x_eng_face+eng.length
     # Avionics thread (PR #21, avionics/out/avionics.json): qty x unit mass; datasheet masses for servos, cells, GNSS; others ASSUMED there
-    A = [("Y01", "Elevon servo L, ControMax ServoMax20HD (28 V)", 0.156, "VENDOR", "datasheet (avionics PR #21)", wg["x_le"]+0.8*wg["cr"], -0.12, 0.0, (0.04, 0.02, 0.04)), ("Y02", "Elevon servo R, ControMax ServoMax20HD", 0.156, "VENDOR", "datasheet (avionics PR #21)", wg["x_le"]+0.8*wg["cr"], 0.12, 0.0, (0.04, 0.02, 0.04)),
+    A = [("Y01a", "Elevon servo inboard L, Volz DA 26-class (28 V)", 0.27, "VENDOR", "wing rework PR #43: 4 elevon servos; mass of Volz DA 26-30-5024 per avionics PR #21 (confirm class)", wg["x_le"]+wg["cr"]-0.06, -0.17, 0.0, (0.06, 0.04, 0.04)), ("Y01b", "Elevon servo outboard L, Volz DA 26-class", 0.27, "VENDOR", "same", wg["x_le"]+wg["cr"]-0.06, -0.27, 0.0, (0.06, 0.04, 0.04)),
+         ("Y02a", "Elevon servo inboard R, Volz DA 26-class", 0.27, "VENDOR", "same", wg["x_le"]+wg["cr"]-0.06, 0.17, 0.0, (0.06, 0.04, 0.04)), ("Y02b", "Elevon servo outboard R, Volz DA 26-class", 0.27, "VENDOR", "same", wg["x_le"]+wg["cr"]-0.06, 0.27, 0.0, (0.06, 0.04, 0.04)),
          ("Y03L", "Rudder servo L, up tip fin (83 g, 3:1 horn)", 0.083, "VENDOR", "avionics PR #21 update; placed in the tip fin per PR #40", 2.55, -0.221, 0.10, (0.04, 0.02, 0.04)), ("Y04", "Canard actuator, Volz DA 26-30-5024", 0.27, "VENDOR", "datasheet (avionics PR #21)", cs["x_le"]+0.15, 0.0, 0.0, (0.06, 0.04, 0.04)),
          ("Y05", "Horns, pushrods, hinges, canard shaft bearings", 0.10, "ASSUMED", "avionics PR #21 LNK (elevon hardware S30 kept separate)", wg["x_le"]+0.9*wg["cr"], 0.0, 0.0, (0.10, 0.30, 0.02)),
          ("Y10", "Flight computer CubePilot Cube Orange+ + carrier", 0.080, "ASSUMED", "avionics PR #21 (module mass not listed)", 0.10, 0.0, 0.0, (0.09, 0.05, 0.03)),
@@ -135,7 +136,7 @@ def build(P, fuel_kg=None, fuel_frac=1.0):
     JS = "joint FEA thread PR #41 (joints/out/mass_delta.json)"; xj = 2.50
     for i, n, k, xx, yy, shp, dm in (("J01", "Belly hatch local face-ply patch (2-ply faces)", 0.021528, 0.45*L, 0.0, "CYL", (0.33, 0.08, 0)), ("J02", "Side hatch local face-ply patches x2 (3-ply faces)", 0.119787, 0.50*L, 0.0, "CYL", (0.38, 0.08, 0)), ("J03", "Hatch hoop bands (2.5 mm CFRP)", 0.00837, 0.48*L, 0.0, "CYL", (0.3, 0.08, 0)),
                                  ("J04", "Aft-tube lap collar (Ti 0.4 mm x 20 mm)", 0.018905, xj, 0.0, "SHELL", (0.02, 0.11, 0)), ("J05", "BMI 4-ply lap doubler (70 mm)", 0.016729, xj, 0.0, "SHELL", (0.07, 0.11, 0)), ("J06", "48 x M3 Ti bolts at the hot joint", 0.0528, xj, 0.0, "SHELL", (0.02, 0.11, 0)),
-                                 ("J07", "Wing aft root stand-offs x4 (Ti post + polyimide break)", 0.044559, 2.62, 0.0, "BOX", (0.05, 0.30, 0.04)), ("J09", "Elevon horn blades Al7075 x2", 0.009891, wg["x_le"]+0.95*wg["cr"], 0.0, "BOX", (0.03, 0.40, 0.02))):
+                                 ("J07", "Wing aft root stand-offs x4 (Ti post + polyimide break)", 0.044559, 2.62, 0.0, "BOX", (0.05, 0.30, 0.04))):
         R(_row(i, "Structure", n, k, "CALC", JS, xx, yy, 0.0 if i != "J08" else 0.05, shp, dm))
     R(_row("Y91", "Systems", "Blow-in doors x4 (inlet, spring flaps, 2.2 in2 total)", 0.040, "EST", "inlet/nozzle thread PR #27 inlet_nozzle/params_doors.json", 0.086, shape="CYL", dims=(0.02, 0.052, 0)))
     R(_row("T91", "Structure", "Tailpipe sleeve (10 mm blanket sleeve, option A) for 0.5 m tailpipe", 0.12, "EST", "fuel/thermal thread PR #25 (aft shell option A +0.12 kg)", L-0.25, shape="CYL", dims=(0.5, 0.08, 0)))

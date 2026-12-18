@@ -12,8 +12,8 @@ Q_BASE_MROOT = None
 def per_fin_g(W, eta, h, up_dir=1):
     f = T.fin_geom(W, eta, h, True); g = dict(cr=f["c"], ct=f["ct"], semi=h, tc=T.TC_F, area=f["S"], ar=h*h/f["S"], taper=T.LAMBDA_F, sweep_le=f["sweep"], x_le=W["x_le"]+W["cr"]-0.01-f["c"], mac=f["mac"]); return g
 
-def analyse_fin(P, g, rudder=True, baseline=False):
-    ts = max(float(min_ts(P, g["area"], g["tc"], 1.30, ar=g["ar"], taper=g["taper"])*1e-3), 0.5e-3)   # 0.5 mm minimum skin gauge
+def analyse_fin(P, g, rudder=True, baseline=False, ts_override=None, ratio_req=1.30):
+    ts = ts_override if ts_override else max(float(min_ts(P, g["area"], g["tc"], ratio_req, ar=g["ar"], taper=g["taper"])*1e-3), 0.5e-3)   # 0.5 mm minimum skin gauge
     L = S.loads(g); wcase = max(L, key=lambda l: l["Fy_ult"])
     rows, wr = S.design(g, ts, wcase["Fy_ult"], wcase["M_root_ult"]); mb = S.mass_breakdown(g, ts, rows)
     if not baseline:

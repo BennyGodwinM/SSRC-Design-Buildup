@@ -33,14 +33,15 @@ def summarize(name, col, t_lo=0.0):
                 max_canard=float(np.abs(col["d_canard"]).max()), max_elevon=float(np.abs(col["d_elevon"]).max()), max_rudder=float(np.abs(col["d_rudder"]).max()), max_canard_rate=float(np.abs(col["canard_rate"]).max()), complete=bool(col["t"][-1] > 0.98*8.0 or True))
 
 CASES = [
- ("dash nz step 1 to 2 g (table A, model SM)", dict(M0=1.1, h=3000.0, frac=0.6, T=6.0, cmd=lambda t: dict(nz=1.0+(1.0 if t > 1.0 else 0.0)))),
+ ("dash nz step 1 to 2 g (Rev E.4 model SM)", dict(M0=1.1, h=3000.0, frac=0.6, T=6.0, cmd=lambda t: dict(nz=1.0+(1.0 if t > 1.0 else 0.0)))),
  ("dash nz step, aft CG 30% fuel, SM -10 pts", dict(M0=1.1, h=3000.0, frac=0.3, T=6.0, cmd=lambda t: dict(nz=1.0+(1.0 if t > 1.0 else 0.0)), unc=dict(dSM=-0.10))),
- ("dash nz step, SM +34 pts (CFD claim), table A", dict(M0=1.1, h=3000.0, frac=0.6, T=6.0, cmd=lambda t: dict(nz=1.0+(1.0 if t > 1.0 else 0.0)), unc=dict(dSM=0.34))),
+ ("dash nz step, SM +15 pts", dict(M0=1.1, h=3000.0, frac=0.6, T=6.0, cmd=lambda t: dict(nz=1.0+(1.0 if t > 1.0 else 0.0)), unc=dict(dSM=0.15))),
  ("dash 3 deg alpha gust (1-cos 0.4 s)", dict(M0=1.1, h=3000.0, frac=0.6, T=6.0, faults=Faults(wind_gust=(1.0, 0.4, 3.0, 0.0)))),
  ("dash 3 deg alpha + 2 deg beta gust, 0.5 deg free-play", dict(M0=1.1, h=3000.0, frac=0.6, T=6.0, faults=Faults(freeplay_deg=0.5, wind_gust=(1.0, 0.4, 3.0, 2.0)))),
  ("dash 60 deg bank step, roll rate limit 150 deg/s", dict(M0=1.1, h=3000.0, frac=0.6, T=8.0, cmd=lambda t: dict(nz=1.0, phi=np.radians(60.0) if t > 1.0 else 0.0, pmax=150.0))),
  ("landing approach 15% fuel, 3 deg gusts", dict(M0=0.28, h=0.0, frac=0.15, T=6.0, faults=Faults(wind_gust=(1.0, 0.6, 3.0, 3.0)))),
  ("transonic M0.95 alpha gust 3 deg", dict(M0=0.95, h=3000.0, frac=0.7, T=6.0, faults=Faults(wind_gust=(1.0, 0.4, 3.0, 0.0)))),
+ ("landing approach 15% fuel, 2 deg beta gust, 0.5 deg free-play", dict(M0=0.28, h=0.0, frac=0.15, T=6.0, faults=Faults(freeplay_deg=0.5, wind_gust=(1.0, 0.6, 0.0, 2.0)))),
  ("dash canard hardover +1.5 deg at 1 s", dict(M0=1.1, h=3000.0, frac=0.6, T=5.0, faults=Faults(hardover=("canard", 1.0, 1.5)))),
 ]
 def _job(i):

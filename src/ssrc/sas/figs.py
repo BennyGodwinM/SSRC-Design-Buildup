@@ -12,7 +12,7 @@ GS = json.load(open(os.path.join(D, "gain_schedule.json"))); EA = json.load(open
 
 def fig_margins():
     fig, ax = plt.subplots(1, 3, figsize=(10.5, 3.1))
-    for key, col, lab in (("dense_A", BL, "Table A (model SM)"), ("dense_B", AM, "Table B (CFD +36% claim)")):
+    for key, col, lab in (("dense_A", BL, "Rev E.4, 24 Hz servo"),):
         R = LC[key]; M = [r["M"] for r in R]; nom = lambda k: [r["nom"][k] for r in R]
         ax[0].plot(M, [min(x, 30) for x in nom("GM_up_dB")], color=col, label=lab); ax[1].plot(M, nom("PM_deg"), color=col)
         ax[2].plot(M, [100*r["SM"] for r in R], color=col, ls=":" if key == "dense_B" else "-")
@@ -26,7 +26,7 @@ def fig_margins():
 
 def fig_servo():
     fig, ax = plt.subplots(1, 2, figsize=(10.5, 3.1))
-    for n, col in (("n1.0", BL), ("n1.1", AM)):
+    for n, col in (("n0.25", BL), ("n1.1", AM)):
         S = RP["servo"][n]; S["150.0"] = None
         pts = []
         for wa, o in S.items():
@@ -37,11 +37,11 @@ def fig_servo():
         ax[0].plot(w, [p[1] for p in pts], "o-", color=col, label=n.replace("n", "M")); ax[1].plot(w, [p[2] for p in pts], "o-", color=col)
     ax[0].axhline(6, color=CO, lw=0.8, ls="--"); ax[1].axhline(45, color=CO, lw=0.8, ls="--"); ax[0].set_xlabel("servo bandwidth [Hz]"); ax[1].set_xlabel("servo bandwidth [Hz]")
     ax[0].set_ylabel("worst gain margin up [dB]"); ax[1].set_ylabel("worst phase margin [deg]"); ax[0].legend(frameon=False)
-    cap(fig, "FIG 5.2  Servo bandwidth requirement: worst margin across the static-margin family (-10..+15 points) at M1.0 and M1.1 (3 km, 30% fuel). Spec dashed. Source: analysis/sas/robust_pitch.json (servo)")
+    cap(fig, "FIG 5.2  Servo bandwidth requirement: worst margin across the static-margin family (-10..+15 points) at M0.25 (landing, 15% fuel) and M1.1 (3 km, 30% fuel). Spec dashed. Source: analysis/sas/robust_pitch.json (servo)")
     fig.savefig(os.path.join(O, "fig5_2_servo_bandwidth.png"), dpi=170, bbox_inches="tight"); plt.close(fig)
 
 def fig_floor():
-    fig, ax = plt.subplots(1, 2, figsize=(10.5, 3.1)); F = RP["floor"]
+    fig, ax = plt.subplots(1, 2, figsize=(10.5, 3.1)); F = json.load(open(os.path.join(D, "pre_E4", "robust_pitch.json")))["floor"]   # SM-floor sweep from the Rev E.3 run (still the floor evidence)
     for wa, col in (("150.0", BL), ("250.0", AM)):
         sm = sorted(F, key=float); x = [100*float(s) for s in sm]
         g = lambda s, f: f([m["mg"] for m in F[s][wa]["members"] if m["mg"]])
@@ -50,7 +50,7 @@ def fig_floor():
     ax[0].axhline(6, color=CO, lw=0.8, ls="--"); ax[1].axhline(45, color=CO, lw=0.8, ls="--")
     for a in ax: a.set_xlabel("lowest static margin in family [% MAC] (family 25 points wide)")
     ax[0].set_ylabel("worst GM up [dB]"); ax[1].set_ylabel("worst PM [deg]"); ax[0].legend(frameon=False)
-    cap(fig, "FIG 5.3  Static-margin floor: how far aft the CG may go for one gain set to hold 6 dB / 45 deg across a 25-point SM family (M1.1, 3 km). Source: analysis/sas/robust_pitch.json (floor)")
+    cap(fig, "FIG 5.3  Static-margin floor: how far aft the CG may go for one gain set to hold 6 dB / 45 deg across a 25-point SM family (M1.1, 3 km; Rev E.3 run, not repeated for E.4). Source: analysis/sas/pre_E4/robust_pitch.json (floor)")
     fig.savefig(os.path.join(O, "fig5_3_sm_floor.png"), dpi=170, bbox_inches="tight"); plt.close(fig)
 
 def fig_gains():
@@ -81,10 +81,10 @@ def fig_scen():
 def fig_auth():
     fig, ax = plt.subplots(1, 2, figsize=(10.5, 3.1))
     q = [r["q"]/1000 for r in EA]; o = np.argsort(q)
-    ax[0].semilogy(np.array(q)[o], np.array([r["beta_max_deg"] for r in EA])[o], "o-", color=CO, label="sideslip the elevons can hold"); ax[0].axhline(2.0, color=INK, lw=0.8, ls="--", label="2 deg design sideslip/gust")
+    ax[0].semilogy(np.array(q)[o], np.array([r["beta_max_deg"] for r in EA])[o], "o-", color=CO, label="baseline hinge (DA 26, 38 % panel)"); ax[0].semilogy(np.array(q)[o], np.array([r["beta_max_deg_option"] for r in EA])[o], "s--", color=AM, lw=0.9, label="balanced hinge option, +-5 deg to 74 kPa (PR #39, not adopted)"); ax[0].axhline(2.0, color=INK, lw=0.8, ls="--", label="2 deg design sideslip/gust")
     ax[0].set_xlabel("dynamic pressure [kPa]"); ax[0].set_ylabel("max steady sideslip [deg]"); ax[0].legend(frameon=False, fontsize=7)
     ax[1].plot(np.array(q)[o], np.array([r["Cl_b"] for r in EA])[o], "o-", color=BL); ax[1].set_xlabel("dynamic pressure [kPa]"); ax[1].set_ylabel("Cl_beta [1/rad]"); ax[1].axhline(-0.08, color=TE, lw=0.8, ls="--")
-    cap(fig, "FIG 5.6  Roll authority vs dihedral effect: model Cl_beta -0.45..-0.57 /rad (dorsal fin 0.11 m2 above the roll axis) overwhelms the torque-limited elevons (1.2-1.5 deg above 35 kPa). Source: analysis/sas/elevon_authority.json")
+    cap(fig, "FIG 5.6  Roll authority vs dihedral effect, Rev E.4 tip fins: Cl_beta -0.16..-0.21 /rad against split elevons limited by hinge moment (1.9 deg at 86 kPa, scaling 1/q; 20 deg stop at low q). Source: analysis/sas/elevon_authority.json")
     fig.savefig(os.path.join(O, "fig5_6_roll_authority.png"), dpi=170, bbox_inches="tight"); plt.close(fig)
 
 if __name__ == "__main__":

@@ -1,89 +1,39 @@
 {
- "landing_app_30": {
-  "beta_dist": {
-   "rudder_peak_deg": 0.7433723877286846,
-   "elevon_peak_deg": 15.700700593023305
-  },
-  "roll_cmd": {
-   "rudder_peak_deg": 0.563154131085855,
-   "elevon_peak_deg": 22.742799127858923,
-   "beta_peak_deg": 2.254773237190349,
-   "p_final_dps": 171.31535056575316
-  },
-  "dmax_rudder": 5.0,
-  "dmax_elevon": 20.0,
-  "q": 5560.716,
-  "M": 0.28,
-  "freeplay": {
-   "0.5": {
-    "diverged": false,
-    "amp_p": 3.301253096274657,
-    "amp_da": 0.1310960381280526,
-    "amp_dr": 0.0,
-    "amp_beta": 0.00999953276649071
-   }
-  }
- },
- "landing_app": {
-  "beta_dist": {
-   "rudder_peak_deg": 0.7379023893112584,
-   "elevon_peak_deg": 15.720809278700129
-  },
-  "roll_cmd": {
-   "rudder_peak_deg": 0.5147393166531464,
-   "elevon_peak_deg": 23.036638846443854,
-   "beta_peak_deg": 2.2340465945200996,
-   "p_final_dps": 171.08151006531264
-  },
-  "dmax_rudder": 5.0,
-  "dmax_elevon": 20.0,
-  "q": 5560.716,
-  "M": 0.28,
-  "freeplay": {
-   "0.5": {
-    "diverged": false,
-    "amp_p": 3.2158631013481487,
-    "amp_da": 0.12602241841619793,
-    "amp_dr": 0.0,
-    "amp_beta": 0.009779284262836004
-   }
-  }
- },
  "climb_0.4": {
   "beta_dist": {
-   "rudder_peak_deg": 0.628563066258984,
-   "elevon_peak_deg": 15.72329525393745
+   "rudder_peak_deg": 0.750472903539032,
+   "elevon_peak_deg": 6.834266817920896
   },
   "roll_cmd": {
-   "rudder_peak_deg": 0.6316819525451836,
-   "elevon_peak_deg": 15.662401291937128,
-   "beta_peak_deg": 1.4687878297319548,
-   "p_final_dps": 169.59088943121938
+   "rudder_peak_deg": 0.28988242503080064,
+   "elevon_peak_deg": 19.203102628542663,
+   "beta_peak_deg": 1.672333548748625,
+   "p_final_dps": 169.58348347709753
   },
   "dmax_rudder": 5.0,
-  "dmax_elevon": 20.0,
+  "dmax_elevon": 17.213868036362996,
   "q": 9470.2712752086,
   "M": 0.4,
   "freeplay": {
    "0.5": {
     "diverged": false,
-    "amp_p": 1.2460808773931804,
-    "amp_da": 0.005934028938846143,
+    "amp_p": 1.4662104668372984,
+    "amp_da": 0.005760396207655043,
     "amp_dr": 0.0,
-    "amp_beta": 0.0023163121325127144
+    "amp_beta": 0.007025731316711997
    }
   }
  },
  "takeoff": {
   "beta_dist": {
-   "rudder_peak_deg": 0.8886334778017556,
-   "elevon_peak_deg": 17.186346797516382
+   "rudder_peak_deg": 1.0897313637617014,
+   "elevon_peak_deg": 7.218187270999212
   },
   "roll_cmd": {
-   "rudder_peak_deg": 0.7558215061781292,
-   "elevon_peak_deg": 31.24064730906831,
-   "beta_peak_deg": 2.7328016614795767,
-   "p_final_dps": 172.05873024404957
+   "rudder_peak_deg": 0.43310097665298786,
+   "elevon_peak_deg": 26.384477678943053,
+   "beta_peak_deg": 3.91686458483825,
+   "p_final_dps": 174.93010544104837
   },
   "dmax_rudder": 5.0,
   "dmax_elevon": 20.0,
@@ -92,335 +42,385 @@
   "freeplay": {
    "0.5": {
     "diverged": false,
-    "amp_p": 2.315473723412576,
-    "amp_da": 0.11503050333827389,
+    "amp_p": 2.547205160485637,
+    "amp_da": 0.09350286751326747,
     "amp_dr": 0.0,
-    "amp_beta": 0.007750371467049549
+    "amp_beta": 0.012333798904370852
+   }
+  }
+ },
+ "landing_app_30": {
+  "beta_dist": {
+   "rudder_peak_deg": 0.8475097796303566,
+   "elevon_peak_deg": 6.466669690784415
+  },
+  "roll_cmd": {
+   "rudder_peak_deg": 0.1515465675889563,
+   "elevon_peak_deg": 21.743560135270236,
+   "beta_peak_deg": 3.542095156112992,
+   "p_final_dps": 170.71052566311621
+  },
+  "dmax_rudder": 5.0,
+  "dmax_elevon": 20.0,
+  "q": 5560.716,
+  "M": 0.28,
+  "freeplay": {
+   "0.5": {
+    "diverged": false,
+    "amp_p": 2.98130797950974,
+    "amp_da": 0.07651317188026532,
+    "amp_dr": 0.0,
+    "amp_beta": 0.015598329901186325
+   }
+  }
+ },
+ "landing_app": {
+  "beta_dist": {
+   "rudder_peak_deg": 0.8318593304393139,
+   "elevon_peak_deg": 7.262982623385943
+  },
+  "roll_cmd": {
+   "rudder_peak_deg": 0.17606063409463285,
+   "elevon_peak_deg": 29.293635022415792,
+   "beta_peak_deg": 3.7437683097840457,
+   "p_final_dps": 170.13361227901586
+  },
+  "dmax_rudder": 5.0,
+  "dmax_elevon": 20.0,
+  "q": 5560.716,
+  "M": 0.28,
+  "freeplay": {
+   "0.5": {
+    "diverged": false,
+    "amp_p": 2.0037596383597025,
+    "amp_da": 0.04974004476408241,
+    "amp_dr": 0.0,
+    "amp_beta": 0.009506835223544098
    }
   }
  },
  "accel_0.8": {
   "beta_dist": {
-   "rudder_peak_deg": 0.7721224403589966,
-   "elevon_peak_deg": 5.93646044437017
+   "rudder_peak_deg": 0.6403744988049056,
+   "elevon_peak_deg": 1.9982985793360024
   },
   "roll_cmd": {
-   "rudder_peak_deg": 0.16323261381743223,
-   "elevon_peak_deg": 3.2164815066912023,
-   "beta_peak_deg": 0.3315460903003589,
-   "p_final_dps": 169.28656371822257
+   "rudder_peak_deg": 0.13884462663173416,
+   "elevon_peak_deg": 1.8047320192474507,
+   "beta_peak_deg": 0.48254642006646237,
+   "p_final_dps": 171.28382251125626
   },
   "dmax_rudder": 5.0,
-  "dmax_elevon": 6.307572753910769,
+  "dmax_elevon": 5.190294983124826,
   "q": 31408.619458051213,
   "M": 0.8,
   "freeplay": {
    "0.5": {
     "diverged": false,
-    "amp_p": 0.12112870864000373,
+    "amp_p": 0.12215365185763838,
     "amp_da": 0.0,
     "amp_dr": 0.0,
-    "amp_beta": 1.26058218828893e-05
+    "amp_beta": 6.93801621864774e-05
    }
   }
  },
  "climb_0.6": {
   "beta_dist": {
-   "rudder_peak_deg": 0.8595882941801897,
-   "elevon_peak_deg": 11.441168630167557
+   "rudder_peak_deg": 0.6734740244587887,
+   "elevon_peak_deg": 3.6459275982966233
   },
   "roll_cmd": {
-   "rudder_peak_deg": 0.2660734669404056,
-   "elevon_peak_deg": 6.172842955585404,
-   "beta_peak_deg": 0.6081618478575432,
-   "p_final_dps": 170.66430697129468
+   "rudder_peak_deg": 0.2005133425882736,
+   "elevon_peak_deg": 3.8249584574677633,
+   "beta_peak_deg": 0.8514146560449155,
+   "p_final_dps": 173.63271487263225
   },
   "dmax_rudder": 5.0,
-  "dmax_elevon": 11.607446853839681,
+  "dmax_elevon": 9.227191081110801,
   "q": 17667.348445153806,
   "M": 0.6,
   "freeplay": {
    "0.5": {
     "diverged": false,
-    "amp_p": 0.13594930080272943,
+    "amp_p": 0.17053408831477707,
     "amp_da": 0.0,
     "amp_dr": 0.0,
-    "amp_beta": 4.490943918645089e-05
+    "amp_beta": 0.00041354294070878206
    }
   }
  },
  "trans_0.9": {
   "beta_dist": {
-   "rudder_peak_deg": 0.8923524412374068,
-   "elevon_peak_deg": 6.382383110747331
+   "rudder_peak_deg": 0.5642532673086078,
+   "elevon_peak_deg": 5.278276171938305
   },
   "roll_cmd": {
-   "rudder_peak_deg": 0.14760887318665034,
-   "elevon_peak_deg": 3.2141100250626398,
-   "beta_peak_deg": 0.27842513061498114,
-   "p_final_dps": 169.46721619876428
+   "rudder_peak_deg": 0.12776114144610964,
+   "elevon_peak_deg": 4.015887205192316,
+   "beta_peak_deg": 0.396630017047427,
+   "p_final_dps": 169.66234034921217
   },
   "dmax_rudder": 3.0,
-  "dmax_elevon": 1.5,
+  "dmax_elevon": 4.100973813827022,
   "q": 39751.53400159607,
   "M": 0.9,
   "freeplay": {
    "0.5": {
     "diverged": false,
-    "amp_p": 0.10571211392299401,
+    "amp_p": 0.09697256071364872,
     "amp_da": 0.0,
     "amp_dr": 0.0,
-    "amp_beta": 1.4103334253067162e-05
+    "amp_beta": 4.8612336106272034e-05
    }
   }
  },
  "trans_0.95": {
   "beta_dist": {
-   "rudder_peak_deg": 0.8805425151734393,
-   "elevon_peak_deg": 10.257291935149832
+   "rudder_peak_deg": 0.5629667280653028,
+   "elevon_peak_deg": 2.083910720286475
   },
   "roll_cmd": {
-   "rudder_peak_deg": 0.12571019641227407,
-   "elevon_peak_deg": 2.827013655586518,
-   "beta_peak_deg": 0.236401310610841,
-   "p_final_dps": 174.86082534962867
+   "rudder_peak_deg": 0.12335121571119273,
+   "elevon_peak_deg": 1.5854176594608331,
+   "beta_peak_deg": 0.32940227641150754,
+   "p_final_dps": 169.47642916615226
   },
   "dmax_rudder": 3.0,
-  "dmax_elevon": 1.5,
+  "dmax_elevon": 3.6806523980054164,
   "q": 44291.06103264253,
   "M": 0.95,
   "freeplay": {
    "0.5": {
     "diverged": false,
-    "amp_p": 0.08860472252677068,
+    "amp_p": 0.07077577732711224,
     "amp_da": 0.0,
     "amp_dr": 0.0,
-    "amp_beta": 1.4460656390188041e-05
+    "amp_beta": 3.835175709607274e-05
    }
   }
  },
  "trans_1.0": {
   "beta_dist": {
-   "rudder_peak_deg": 0.8566297840042899,
-   "elevon_peak_deg": 7.550582097226304
+   "rudder_peak_deg": 0.64264201547906,
+   "elevon_peak_deg": 1.81223132314521
   },
   "roll_cmd": {
-   "rudder_peak_deg": 0.10039357652778785,
-   "elevon_peak_deg": 2.3632468982035526,
-   "beta_peak_deg": 0.18789616017150323,
-   "p_final_dps": 174.43254946232304
+   "rudder_peak_deg": 0.11873187845239223,
+   "elevon_peak_deg": 1.4478550955794973,
+   "beta_peak_deg": 0.2779839647272556,
+   "p_final_dps": 171.7067977063788
   },
   "dmax_rudder": 3.0,
-  "dmax_elevon": 1.5,
+  "dmax_elevon": 3.3217887891998883,
   "q": 49075.96790320502,
   "M": 1.0,
   "freeplay": {
    "0.5": {
     "diverged": false,
-    "amp_p": 0.0708222813638287,
+    "amp_p": 0.048129340175574055,
     "amp_da": 0.0,
     "amp_dr": 0.0,
-    "amp_beta": 1.3312422553092004e-05
+    "amp_beta": 2.8905586402595232e-05
    }
   }
  },
  "dash_1.05_60": {
   "beta_dist": {
-   "rudder_peak_deg": 0.8162520180940185,
-   "elevon_peak_deg": 2.7934957345356226
+   "rudder_peak_deg": 0.7792394829758283,
+   "elevon_peak_deg": 4.080315996252132
   },
   "roll_cmd": {
-   "rudder_peak_deg": 0.07675392227829698,
-   "elevon_peak_deg": 1.9191075373431836,
-   "beta_peak_deg": 0.14382740837858612,
-   "p_final_dps": 169.04799563319273
+   "rudder_peak_deg": 0.11682671984609434,
+   "elevon_peak_deg": 2.190412973411875,
+   "beta_peak_deg": 0.24213154993392888,
+   "p_final_dps": 169.93925659161076
   },
   "dmax_rudder": 3.0,
-  "dmax_elevon": 1.5,
+  "dmax_elevon": 3.012960353015772,
   "q": 54106.254613283534,
   "M": 1.05,
   "freeplay": {
    "0.5": {
     "diverged": false,
-    "amp_p": 0.056440152562572156,
+    "amp_p": 0.03334486156348684,
     "amp_da": 0.0,
     "amp_dr": 0.0,
-    "amp_beta": 1.1562348820192097e-05
+    "amp_beta": 2.044596095019439e-05
    }
   }
  },
  "dash_1.1_60": {
   "beta_dist": {
-   "rudder_peak_deg": 0.7719364812991387,
-   "elevon_peak_deg": 2.5377543108968856
+   "rudder_peak_deg": 0.8522686593569544,
+   "elevon_peak_deg": 4.584971551653953
   },
   "roll_cmd": {
-   "rudder_peak_deg": 0.06243383950050128,
-   "elevon_peak_deg": 1.6679421152285825,
-   "beta_peak_deg": 0.11895240167636478,
-   "p_final_dps": 168.76793940438117
+   "rudder_peak_deg": 0.11703222753272402,
+   "elevon_peak_deg": 2.1617983691605827,
+   "beta_peak_deg": 0.22622811016890476,
+   "p_final_dps": 178.13078353003942
   },
   "dmax_rudder": 3.0,
-  "dmax_elevon": 1.5,
+  "dmax_elevon": 2.7452799910742876,
   "q": 59381.921162878076,
   "M": 1.1,
   "freeplay": {
    "0.5": {
     "diverged": false,
-    "amp_p": 0.04673019174169833,
+    "amp_p": 0.024768829515268757,
     "amp_da": 0.0,
     "amp_dr": 0.0,
-    "amp_beta": 9.890910235056254e-06
+    "amp_beta": 1.5108901849819658e-05
    }
   }
  },
  "dash_1.1_30": {
   "beta_dist": {
-   "rudder_peak_deg": 0.7396853400089448,
-   "elevon_peak_deg": 2.0864522916438446
+   "rudder_peak_deg": 0.7788079438626134,
+   "elevon_peak_deg": 4.634564131345454
   },
   "roll_cmd": {
-   "rudder_peak_deg": 0.05972300872269996,
-   "elevon_peak_deg": 1.6568269246653626,
-   "beta_peak_deg": 0.11791408354362998,
-   "p_final_dps": 168.80201750619378
+   "rudder_peak_deg": 0.1111910013187719,
+   "elevon_peak_deg": 2.1479723489775266,
+   "beta_peak_deg": 0.23585629691790808,
+   "p_final_dps": 178.039454374253
   },
   "dmax_rudder": 3.0,
-  "dmax_elevon": 1.5,
+  "dmax_elevon": 2.7452799910742876,
   "q": 59381.921162878076,
   "M": 1.1,
   "freeplay": {
    "0.5": {
     "diverged": false,
-    "amp_p": 0.04630684257572252,
+    "amp_p": 0.025655164806148385,
     "amp_da": 0.0,
     "amp_dr": 0.0,
-    "amp_beta": 9.818697185686224e-06
+    "amp_beta": 1.5721980592493206e-05
    }
   }
  },
  "dash_1.1_5km": {
   "beta_dist": {
-   "rudder_peak_deg": 0.8452973229919225,
-   "elevon_peak_deg": 3.68838462970555
+   "rudder_peak_deg": 0.8091434879806577,
+   "elevon_peak_deg": 3.0506926420645795
   },
   "roll_cmd": {
-   "rudder_peak_deg": 0.0829485841384672,
-   "elevon_peak_deg": 1.9686915070899065,
-   "beta_peak_deg": 0.14568661309219202,
-   "p_final_dps": 171.5857338184554
+   "rudder_peak_deg": 0.1248612168787465,
+   "elevon_peak_deg": 1.618921974620466,
+   "beta_peak_deg": 0.23688293630706025,
+   "p_final_dps": 172.74498003801727
   },
   "dmax_rudder": 3.0,
-  "dmax_elevon": 1.5,
+  "dmax_elevon": 3.562901428282755,
   "q": 45754.84426987705,
   "M": 1.1,
   "freeplay": {
    "0.5": {
     "diverged": false,
-    "amp_p": 0.062188798180809475,
+    "amp_p": 0.032402505925968134,
     "amp_da": 0.0,
     "amp_dr": 0.0,
-    "amp_beta": 1.2989268495080343e-05
+    "amp_beta": 2.0229218342026505e-05
    }
   }
  },
  "dash_1.2_60": {
   "beta_dist": {
-   "rudder_peak_deg": 0.6798074618494129,
-   "elevon_peak_deg": 1.647954298662159
+   "rudder_peak_deg": 0.8144266993686952,
+   "elevon_peak_deg": 3.237150072513008
   },
   "roll_cmd": {
-   "rudder_peak_deg": 0.04497120379727655,
-   "elevon_peak_deg": 1.353668839274809,
-   "beta_peak_deg": 0.09132797066456362,
-   "p_final_dps": 169.60413233259752
+   "rudder_peak_deg": 0.08834014942129519,
+   "elevon_peak_deg": 1.2959244811644386,
+   "beta_peak_deg": 0.17298017294539464,
+   "p_final_dps": 177.89040901226218
   },
   "dmax_rudder": 3.0,
-  "dmax_elevon": 1.3904078303920968,
+  "dmax_elevon": 2.3067977702777003,
   "q": 70669.39378061522,
   "M": 1.2,
   "freeplay": {
    "0.5": {
     "diverged": false,
-    "amp_p": 0.03883370997483698,
+    "amp_p": 0.01887442447988112,
     "amp_da": 0.0,
     "amp_dr": 0.0,
-    "amp_beta": 7.858706532325943e-06
-   }
-  }
- },
- "placard_SL_1.09_30": {
-  "beta_dist": {
-   "rudder_peak_deg": 0.5406006309553365,
-   "elevon_peak_deg": 1.3998676149110751
-  },
-  "roll_cmd": {
-   "rudder_peak_deg": 0.03562791397738248,
-   "elevon_peak_deg": 1.341805297384758,
-   "beta_peak_deg": 0.08941072801859405,
-   "p_final_dps": 169.07217015113412
-  },
-  "dmax_rudder": 3.0,
-  "dmax_elevon": 1.1660197927573281,
-  "q": 84268.96274999998,
-  "M": 1.09,
-  "freeplay": {
-   "0.5": {
-    "diverged": false,
-    "amp_p": 0.03244866444264364,
-    "amp_da": 0.0,
-    "amp_dr": 0.0,
-    "amp_beta": 6.901558901154143e-06
+    "amp_beta": 1.0821189630635305e-05
    }
   }
  },
  "dash_1.2_5km_30": {
   "beta_dist": {
-   "rudder_peak_deg": 0.7556358124311955,
-   "elevon_peak_deg": 4.221246232314273
+   "rudder_peak_deg": 0.8235669339133934,
+   "elevon_peak_deg": 4.7797881775844235
   },
   "roll_cmd": {
-   "rudder_peak_deg": 0.06091577338495545,
-   "elevon_peak_deg": 1.6220174475469697,
-   "beta_peak_deg": 0.11485259869675091,
-   "p_final_dps": 173.8716471392404
+   "rudder_peak_deg": 0.11282286808818504,
+   "elevon_peak_deg": 2.304155964412189,
+   "beta_peak_deg": 0.22363349146073455,
+   "p_final_dps": 178.2296878399834
   },
   "dmax_rudder": 3.0,
-  "dmax_elevon": 1.5,
+  "dmax_elevon": 2.9938268945987043,
   "q": 54452.046073242105,
   "M": 1.2,
   "freeplay": {
    "0.5": {
     "diverged": false,
-    "amp_p": 0.05088158757025269,
+    "amp_p": 0.025658296299048713,
     "amp_da": 0.0,
     "amp_dr": 0.0,
-    "amp_beta": 1.0262137963964405e-05
+    "amp_beta": 1.4855690481492498e-05
+   }
+  }
+ },
+ "placard_SL_1.09_30": {
+  "beta_dist": {
+   "rudder_peak_deg": 0.6716914923622381,
+   "elevon_peak_deg": 3.7800853989391525
+  },
+  "roll_cmd": {
+   "rudder_peak_deg": 0.07580300317672853,
+   "elevon_peak_deg": 1.4283732383119125,
+   "beta_peak_deg": 0.18311966955351774,
+   "p_final_dps": 177.94616012771206
+  },
+  "dmax_rudder": 3.0,
+  "dmax_elevon": 1.9345200733469339,
+  "q": 84268.96274999998,
+  "M": 1.09,
+  "freeplay": {
+   "0.5": {
+    "diverged": false,
+    "amp_p": 0.018388396575468285,
+    "amp_da": 0.0,
+    "amp_dr": 0.0,
+    "amp_beta": 1.110470579792752e-05
    }
   }
  },
  "placard_1.3_4km_30": {
   "beta_dist": {
-   "rudder_peak_deg": 0.6840860819266575,
-   "elevon_peak_deg": 2.138197550540874
+   "rudder_peak_deg": 0.7199359647642012,
+   "elevon_peak_deg": 4.033735266462097
   },
   "roll_cmd": {
-   "rudder_peak_deg": 0.04827431704373701,
-   "elevon_peak_deg": 1.345036235345007,
-   "beta_peak_deg": 0.10233308092057114,
-   "p_final_dps": 170.847517472051
+   "rudder_peak_deg": 0.0822530264777117,
+   "elevon_peak_deg": 1.6218425003839025,
+   "beta_peak_deg": 0.18557469841169652,
+   "p_final_dps": 178.08533118546592
   },
   "dmax_rudder": 3.0,
-  "dmax_elevon": 1.347487353343987,
+  "dmax_elevon": 2.2355892668518282,
   "q": 72920.37156251239,
   "M": 1.3,
   "freeplay": {
    "0.5": {
     "diverged": false,
-    "amp_p": 0.04180845664640809,
+    "amp_p": 0.022136555621940772,
     "amp_da": 0.0,
     "amp_dr": 0.0,
-    "amp_beta": 8.447004263045455e-06
+    "amp_beta": 1.188502167977338e-05
    }
   }
  }

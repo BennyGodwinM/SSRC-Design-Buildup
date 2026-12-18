@@ -1,0 +1,173 @@
+[
+ {
+  "case": "dash nz step 1 to 2 g (table A, model SM)",
+  "t_end": 5.995,
+  "max_alpha": 0.6095963814261723,
+  "max_nz": 2.0059209116173697,
+  "min_nz": 0.9732893835537414,
+  "max_beta": 0.0,
+  "max_p": 0.0,
+  "max_canard": 0.2855651339415193,
+  "max_elevon": 0.0,
+  "max_rudder": 0.0,
+  "max_canard_rate": 8.798585746365585,
+  "complete": true,
+  "trim": {
+   "alpha_deg": 0.2961325070937751,
+   "canard_deg": 0.13121149732779136,
+   "thr": 0.9708738190497015
+  }
+ },
+ {
+  "case": "dash nz step, aft CG 30% fuel, SM -10 pts",
+  "t_end": 5.995,
+  "max_alpha": 0.7592837824827454,
+  "max_nz": 2.533192569012093,
+  "min_nz": 0.8107150047773051,
+  "max_beta": 0.0,
+  "max_p": 0.0,
+  "max_canard": 0.2020691169283534,
+  "max_elevon": 0.0,
+  "max_rudder": 0.0,
+  "max_canard_rate": 8.521344324128961,
+  "complete": true,
+  "trim": {
+   "alpha_deg": 0.29244260139567946,
+   "canard_deg": 0.040324080714728205,
+   "thr": 0.9708738155227931
+  }
+ },
+ {
+  "case": "dash nz step, SM +34 pts (CFD claim), table A",
+  "t_end": 5.995,
+  "max_alpha": 0.533062573218936,
+  "max_nz": 2.0155113511721483,
+  "min_nz": 0.35494351765031457,
+  "max_beta": 0.0,
+  "max_p": 0.0,
+  "max_canard": 0.9514377454878643,
+  "max_elevon": 0.0,
+  "max_rudder": 0.0,
+  "max_canard_rate": 11.054965474947092,
+  "complete": true,
+  "trim": {
+   "alpha_deg": 0.2961325070937751,
+   "canard_deg": 0.13121149732779136,
+   "thr": 0.9708738190497015
+  }
+ },
+ {
+  "case": "dash 3 deg alpha gust (1-cos 0.4 s)",
+  "t_end": 5.995,
+  "max_alpha": 3.059842560568454,
+  "max_nz": 4.409209119261116,
+  "min_nz": -3.901264622223596,
+  "max_beta": 0.0,
+  "max_p": 0.0,
+  "max_canard": 0.36321673621414013,
+  "max_elevon": 0.0,
+  "max_rudder": 0.0,
+  "max_canard_rate": 8.798585746365585,
+  "complete": true,
+  "trim": {
+   "alpha_deg": 0.2961325070937751,
+   "canard_deg": 0.13121149732779136,
+   "thr": 0.9708738190497015
+  }
+ },
+ {
+  "case": "dash 3 deg alpha + 2 deg beta gust, 0.5 deg free-play",
+  "t_end": 5.995,
+  "max_alpha": 4.00804609064202,
+  "max_nz": 4.0833153805391955,
+  "min_nz": -5.70488183096298,
+  "max_beta": 1.7320406192141466,
+  "max_p": 784.25451082609,
+  "max_canard": 0.9969105660538697,
+  "max_elevon": 1.5000000000000002,
+  "max_rudder": 0.8127757592212017,
+  "max_canard_rate": 36.55785082005508,
+  "complete": true,
+  "trim": {
+   "alpha_deg": 0.2961325070937751,
+   "canard_deg": 0.13121149732779136,
+   "thr": 0.9708738190497015
+  }
+ },
+ {
+  "case": "dash 60 deg bank step, roll rate limit 150 deg/s",
+  "t_end": 7.995,
+  "max_alpha": 0.5864913140227368,
+  "max_nz": 2.0104019083218243,
+  "min_nz": 0.9732893835537414,
+  "max_beta": 0.037881849168890015,
+  "max_p": 123.13848882393005,
+  "max_canard": 0.28556513359456115,
+  "max_elevon": 0.7275358086016995,
+  "max_rudder": 0.024520831611380352,
+  "max_canard_rate": 8.798585746365585,
+  "complete": true,
+  "trim": {
+   "alpha_deg": 0.2961325070937751,
+   "canard_deg": 0.13121149732779136,
+   "thr": 0.9708738190497015
+  }
+ },
+ {
+  "case": "landing approach 15% fuel, 3 deg gusts",
+  "t_end": 5.995,
+  "max_alpha": 4.224066194628351,
+  "max_nz": 1.3015882269698338,
+  "min_nz": 0.6357616469839801,
+  "max_beta": 3.132156125355846,
+  "max_p": 111.5268370727835,
+  "max_canard": 2.597529058776338,
+  "max_elevon": 16.140106015351606,
+  "max_rudder": 1.1506273058020418,
+  "max_canard_rate": 41.91614679349769,
+  "complete": true,
+  "trim": {
+   "alpha_deg": 4.1323938734581915,
+   "canard_deg": 0.6250868652678818,
+   "thr": 0.06503255993723712
+  }
+ },
+ {
+  "case": "transonic M0.95 alpha gust 3 deg",
+  "t_end": 5.995,
+  "max_alpha": 3.1028502425435445,
+  "max_nz": 3.186469811038071,
+  "min_nz": -2.38560208106192,
+  "max_beta": 0.0,
+  "max_p": 0.0,
+  "max_canard": 0.8256336611686965,
+  "max_elevon": 0.0,
+  "max_rudder": 0.0,
+  "max_canard_rate": 26.08877412685235,
+  "complete": true,
+  "trim": {
+   "alpha_deg": 0.4314204050752834,
+   "canard_deg": 0.38905651604802866,
+   "thr": 0.43440168104690063
+  }
+ },
+ {
+  "case": "dash canard hardover +1.5 deg at 1 s",
+  "t_end": 4.995,
+  "max_alpha": 12.182150701876857,
+  "max_nz": 29.083729622903554,
+  "min_nz": 0.9732893835537414,
+  "max_beta": 0.0,
+  "max_p": 0.0,
+  "max_canard": 3.798427791047059,
+  "max_elevon": 0.0,
+  "max_rudder": 0.0,
+  "max_canard_rate": 37.973847368061755,
+  "complete": true,
+  "trim": {
+   "alpha_deg": 0.2961325070937751,
+   "canard_deg": 0.13121149732779136,
+   "thr": 0.9708738190497015
+  }
+ }
+]

@@ -9,7 +9,7 @@ from . import pitch as PI, loops as L
 from .run_design import _js
 from ..design import ROOT
 
-D_SM_CAL = 0.34          # dash SM -8.4 % (alpha=3 deg calibration, 60 % fuel) -> +36 % (converged M1.1 sweep, provisional, 3-D CFD thread 2026-12-18)
+D_SM_CAL = 0.0          # dash SM -8.4 % (alpha=3 deg calibration, 60 % fuel) -> +36 % (converged M1.1 sweep, provisional, 3-D CFD thread 2026-12-18)
 NODES = [("n0.25", 0.25, 0.0, 0.15, 1.00), ("n0.4", 0.40, 1500.0, 0.15, 1.00), ("n0.6", 0.60, 3000.0, 0.15, 1.00), ("n0.8", 0.80, 3000.0, 0.15, 1.00), ("n0.9", 0.90, 3000.0, 0.30, 1.00),
          ("n0.95", 0.95, 3000.0, 0.30, 1.00), ("n1.0", 1.00, 3000.0, 0.30, 1.00), ("n1.05", 1.05, 3000.0, 0.30, 1.00), ("n1.1", 1.10, 3000.0, 0.30, 1.00), ("n1.2", 1.20, 3000.0, 0.30, 1.00), ("n1.3", 1.30, 4000.0, 0.30, 1.00)]
 def smooth(M): t = np.clip((M-0.9)/0.15, 0, 1); return t*t*(3-2*t)

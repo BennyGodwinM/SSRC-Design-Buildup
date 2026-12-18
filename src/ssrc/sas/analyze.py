@@ -9,7 +9,7 @@ from .robust import smooth, D_SM_CAL
 from .uncertainty import sample_margins
 from ..design import ROOT
 D = os.path.join(ROOT, "analysis", "sas")
-TA = json.load(open(os.path.join(D, "gain_schedule.json"))); TB = json.load(open(os.path.join(D, "gain_schedule_B.json")))
+TA = json.load(open(os.path.join(D, "gain_schedule.json"))); TB = TA          # Rev E.4: the converged-CFD pitch calibration is in the model, so table B (shifted SM) no longer exists
 
 def pm(p, g, wa=150.0):
     A, B, K, idx = PI.closed(p, g, wa)
@@ -67,8 +67,8 @@ if __name__ == "__main__":
     env = envelope(); out = {}
     with Pool(4) as pool:
         out["points_150"] = pool.map(point_job, [(n, 150.0) for n in env]); out["points_250"] = pool.map(point_job, [(n, 250.0) for n in env])
-        out["dense_A"] = dense_mach(TA); out["dense_B"] = dense_mach(TB, shifted=True); out["dense_A_250"] = dense_mach(TA, 250.0)
-        out["mc"] = [dict(name=n, table=tb, **r) for n, tb, r in pool.map(mc_job, [(n, tb) for n in ("takeoff", "landing_app", "climb_0.6", "trans_0.95", "dash_1.1_60", "dash_1.1_30", "dash_1.2_60", "placard_SL_1.09_30") for tb in ("A", "B")])]
+        out["dense_A"] = dense_mach(TA); out["dense_A_250"] = dense_mach(TA, 250.0)
+        out["mc"] = [dict(name=n, table=tb, **r) for n, tb, r in pool.map(mc_job, [(n, tb) for n in ("takeoff", "landing_app", "climb_0.6", "trans_0.95", "dash_1.1_60", "dash_1.1_30", "dash_1.2_60", "placard_SL_1.09_30") for tb in ("A",)])]
     out["freeplay"] = freeplay(); out["roll"] = roll_limits()
     json.dump(out, open(os.path.join(D, "linear_checks.json"), "w"), indent=1, default=float)
     for r in out["points_150"]: print(r["name"], "A nom", {k: round(v, 1) for k, v in r["A"]["plants"]["nom"].items() if isinstance(v, float)}, "A lo", round(r["A"]["plants"]["lo"]["GM_dn_dB"], 1), round(r["A"]["plants"]["lo"]["PM_deg"]), "B nom", round(r["B"]["plants"]["nom"]["GM_up_dB"], 1), round(r["B"]["plants"]["nom"]["PM_deg"]))

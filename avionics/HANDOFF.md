@@ -7,3 +7,6 @@ Most prices and small-part masses are ASSUMED (flagged in BOM).
 
 ## Roll authority follow-up (2026-12-18)
 `avionics/src/roll_option.py` sizes elevons for +/-5 deg at 85.8 kPa. DA 30 per elevon would be +0.97 kg (infeasible). Recommended: arm 0.10 c balanced hinge (pivoting outboard panel) + DA 26 each: +/-5 deg up to ~74 kPa, +/-4.3 deg at 85.8 kPa, +0.228 kg (net +0.428 kg, margin -0.126 kg; offset by canard SM20HD swap -0.114 and 2nd GNSS -0.058). Needs deflected-elevon CFD and structural feasibility on a 4 % wing.
+
+## Four-panel elevons (2026-12-18, wing PR #43)
+`avionics/src/panels.py`: hinge moment split inboard 85 % / outboard 15 % (chord^2 integral), not half and half. Recommended DA 26 inboard + DA 15-N-12 outboard: 0.600 kg for 4 (vs 1.080 for 4 x DA 26); lightest 4 x BLS-HV70KG 0.332 kg (backlash unverified). Lead balance assumed in wing mass. 12 V converter needs re-rating.

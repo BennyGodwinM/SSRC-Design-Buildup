@@ -22,6 +22,7 @@ def build(base=None, write=True):
     fb = REVE["fuel_bulge_m"]   # shell radius growth (fuselage.shell_bump_dr_m, applied in design.py after the duct max) over x 0.3 m to the 0.15 m stop for fuel volume (fuel thread PR #25: +2.25 mm gives 5.13 L net, +6 N drag)
     P["fuselage"]["shell_bump_dr_m"] = fb
     P["mass_kg"]["fuel"] = REVE["fuel_kg"]   # mission analysis (PR #37): 4.5 kg load at 5 km (4.9 kg at 4 km), 5.0 kg tank
+    if REVE.get("tipfins", True): P["tipfins"] = json.load(open(os.path.join(ROOT, "params", "tipfins.json")))   # Rev E.4: outboard up/down fin pairs replace the centre fin (fin thread PR #40); vtail block kept for the drag table and CAD stub
     P["elevon"] = dict(REVE["elevon"])   # roll-control baseline (Rev E.3): balanced pivoting elevons, larger chord and span; avionics PR #39 DA 26 per elevon
     P["inlet"]["throat_len_m"] = REVE["inlet_throat_len_m"]   # PR #27: 0.05 m throat, ~2.4 deg diffuser; blow-in doors ~2 in2 aft of the lip needed (not modelled)
     P["name"] = "SSRC-1 Rev E (canard-delta)"; P["layout"] = dict(kind="canard", canard=s["canard"], fuel_x_fwd_frac=REVE["fuel_x_fwd_frac"], fuel_x_aft_frac=(REVE["fuel_x_aft_frac"] if REVE["fuel_policy"] == "transfer" else REVE["fuel_x_fwd_frac"]), fuel_policy=REVE["fuel_policy"], interference_k=REVE["interference_k"],
@@ -115,7 +116,7 @@ def calibrate(tag="revE_sweep_converged", tag_nc="revE_sweep_nocanard_derived"):
     P = load_E(); P.pop("cfd_pitch_cal", None); rows = {x["tag"]: x for x in json.load(open(os.path.join(ROOT, "analysis", "revE_cfd_alpha.json")))}
     def model(ac):
         Q = copy.deepcopy(Pref); Q["layout"]["canard"]["area"] = ac; R = RevE(Q, 1.0); R.set_fuel(1.0, 0.6); D = R.pitch(1.1, 3000.0); return R.ms["x_cg"]+D["SM"]*R.d.wing["mac"], D["CLa"]
-    S0 = 0.035; Pref = copy.deepcopy(P); Pref["wing"]["x_le_root_frac"] = 0.7290359040073267; Pref["engine"]["tail_gap"] = 0.3; Pref["engine"]["aft_taper_frac"] = 0.2; Pref["inlet"]["throat_len_m"] = 0.20; Pref["fuselage"].pop("shell_bump_dr_m", None);   # CFD reference geometry (Rev E.1)
+    S0 = 0.035; Pref = copy.deepcopy(P); Pref["wing"]["x_le_root_frac"] = 0.7290359040073267; Pref["engine"]["tail_gap"] = 0.3; Pref["engine"]["aft_taper_frac"] = 0.2; Pref["inlet"]["throat_len_m"] = 0.20; Pref["fuselage"].pop("shell_bump_dr_m", None); Pref.pop("tipfins", None); Pref["vtail"] = dict(P["vtail"]);    # CFD reference geometry (Rev E.1)
     npm, cm = model(S0); npn, cn = model(0.0005); r, rn = rows[tag], rows[tag_nc]
     P["cfd_pitch_cal"] = dict(enabled=True, M_on=[0.9, 1.05], canard_ref_m2=S0, dx_np_m=float(r["x_np"]-npm), CLa_scale=float(r["CLa"]/cm), dx_np_nc_m=float(rn["x_np"]-npn), CLa_scale_nc=float(rn["CLa"]/cn),
                               np_model_m=float(npm), np_cfd_m=float(r["x_np"]), np_model_nc_m=float(npn), np_cfd_nc_m=float(rn["x_np"]), CLa_model=float(cm), CLa_cfd=float(r["CLa"]),

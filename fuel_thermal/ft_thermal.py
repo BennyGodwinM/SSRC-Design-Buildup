@@ -52,13 +52,16 @@ def Te_amb(h, dT): return float(isa(h)[0])+dT
 # ---------------- T2: engine bay concentric-cylinder model (all fluxes per metre of engine length, W/m)
 from scipy.optimize import brentq
 EB = dict(eps_c=0.8, eps_s_in=0.10, eps_s_out=0.10, eps_k=0.9, gap1=3.5e-3, t_k=1.0e-3)
-def _geom():
-    rc = D.r_eng_casing; r_oml = float(np.interp(D.x_eng_face+0.08, D.x, D.r)); rk = r_oml-EB["t_k"]; return rc, rc+EB["gap1"], rk
+def _geom(xs=None):
+    """Casing radius (envelope-limited where the engine tapers), shield radius (mid-gap, at most 3.5 mm off the casing), skin inner radius at station xs."""
+    xs = D.x_eng_face+0.08 if xs is None else xs
+    rc = min(D.r_eng_casing, float(np.interp(xs, D.x, D.duct_radius()))); r_oml = float(np.interp(xs, D.x, D.r)); rk = r_oml-EB["t_k"]
+    return rc, rc+min(EB["gap1"], 0.5*(rk-rc)), rk
 def _rad(T1, T2, e1, e2, r1, r2): return 2*np.pi*r1*SIG*(T1**4-T2**4)/(1/e1+(r1/r2)*(1/e2-1))
 def _cond(T1, T2, r1, r2): return 2*np.pi*air(0.5*(T1+T2))[1]*(T1-T2)/np.log(r2/r1)
-def bay_station(Tc, shield, m_purge, Tair, M, h, dT=25.0):
+def bay_station(Tc, shield, m_purge, Tair, M, h, dT=25.0, xs=None):
     """Solve shield and skin temperatures at one station. Returns Ts, Tk, Q_air_pickup (W/m)."""
-    rc, rs, rk = _geom(); Te = Te_amb(h, dT); he, Taw = h_ext(M, h, Te+40, D.x_eng_face+0.3, dT)
+    rc, rs, rk = _geom(xs); Te = Te_amb(h, dT); he, Taw = h_ext(M, h, Te+40, (D.x_eng_face+0.3) if xs is None else xs, dT)
     sky = 0.9*SIG*2*np.pi*rk if M < 0.05 else 0.0
     hg = hgap_val(m_purge, Tair, rk, rs) if m_purge > 0 else 0.0
     if not shield:
@@ -105,7 +108,7 @@ def casing_T(name, f): return float(np.interp(f, CAS_X, CAS[name]))+273.15
 def bay_profile(name, shield, m_purge, M, h, nseg=11, dT=25.0):
     Te = Te_amb(h, dT); Tair = Te+10.0 if M < 0.05 else Te*(1+0.2*M*M); out = []; dx = 0.55/nseg
     for i in range(nseg):
-        f = (i+0.5)/nseg; Ts, Tk, qa = bay_station(casing_T(name, f), shield, m_purge, Tair, M, h, dT)
+        f = (i+0.5)/nseg; xs = D.x_eng_face+f*0.55; Ts, Tk, qa = bay_station(casing_T(name, f), shield, m_purge, Tair, M, h, dT, xs)
         if m_purge > 0:
             rc_, rs_, rk_ = _geom(); hg = hgap_val(m_purge, Tair, rk_, rs_); G = hg*(2*np.pi*rs_+2*np.pi*rk_); Tw = (hg*2*np.pi*rs_*Ts+hg*2*np.pi*rk_*Tk)/G; Tair = Tw+(Tair-Tw)*np.exp(-G*dx/(m_purge*CP_AIR))
         out.append((f, Ts-273.15, Tk-273.15, Tair-273.15))
@@ -197,7 +200,7 @@ def aft_tube():
     md = 2.2; out = []
     for EGT in (630.0, 750.0):
         Tg = EGT+273.15
-        for x in (2.5, 2.6, 2.7, 2.78):
+        for x in np.linspace(D.x_eng_face+0.55, L-0.02, 4):
             rd = float(np.interp(x, D.x, D.duct_radius())); A = np.pi*rd**2; rho = 1.3e5/(R_*Tg); V = md/(rho*A); mu, k, Pr = air(Tg); Re = rho*V*2*rd/mu
             hi = 0.023*Re**0.8*Pr**0.3*k/(2*rd); he, Taw = h_ext(1.1, 3000.0, 600.0, x, 25.0)
             row = dict(EGT_C=EGT, x_m=x, V_ms=V, h_in=hi, h_ext=he)
@@ -226,7 +229,7 @@ def run():
                 Te = float(isa(h)[0])+dT; row["Taw_C@M%.2f" % M] = float(Te*(1+0.89*0.2*M*M)-273.15)
             row["Tt_C@M1.1"] = float((float(isa(h)[0])+dT)*(1+0.2*1.21)-273.15); tab.append(row)
     res["taw"] = tab
-    json.dump(res, open("analysis/thermal.json", "w"), default=float)
+    json.dump(res, open("analysis/thermal%s.json" % TAG, "w"), default=float)
     return res
 
 if __name__ == "__main__":

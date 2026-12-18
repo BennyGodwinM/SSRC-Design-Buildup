@@ -12,7 +12,7 @@ def duct_profile(x, theta_deg=None):
     """Inlet duct radius. theta_deg=None: Rev E baseline (throat radius to x=0.2 m, linear diffuser to casing at X_FACE-0.15).
     Otherwise a shorter diffuser of that half-angle ending at the same station (OML unchanged)."""
     rc = float(np.sqrt(D.inlet_capture_area(P["mission"]["altitude_test_m"])/np.pi)); rE = D.r_eng_casing; xe = X_FACE-0.15
-    if theta_deg is None: x0 = 0.20
+    if theta_deg is None: x0 = 0.20 if CFG == "e2" else 0.05
     else: x0 = max(xe-(rE-rc)/np.tan(np.radians(theta_deg)), 0.20)
     return np.where(x < x0, rc, np.where(x < xe, rc+(rE-rc)*(x-x0)/(xe-x0), rE)), x0, xe, rc, rE
 
@@ -135,7 +135,8 @@ def run():
     f = lambda dr: annulus_volume(x, r, rd0, dr_oml=dr)[0]*1e3-V_req
     res["dr_needed_mm"] = float(brentq(f, 0, 0.03)*1e3) if f(0) < 0 else 0.0
     g = lambda th: annulus_volume(x, r, duct_profile(x, th)[0])[0]*1e3-V_req
-    res["theta_needed_deg"] = float(brentq(g, 2.45, 6.0)); res["theta_needed_loss"] = duct_loss(res["theta_needed_deg"])
+    try: res["theta_needed_deg"] = float(brentq(g, 2.45, 6.0)); res["theta_needed_loss"] = duct_loss(res["theta_needed_deg"])
+    except ValueError: res["theta_needed_deg"] = None; res["theta_needed_loss"] = None
     res["dr_needed_loss"] = wave_delta(res["dr_needed_mm"]*1e-3)
     scan = []
     for th in (None, 2.6, 2.8, 3.0, 3.5, 4.0):
@@ -154,7 +155,7 @@ def run():
     res["wing_tank"] = wing_tank()
     res["cg"] = cg_study(); res["feed"] = feed(fl)
     res["mass"] = mass_budget(x, r, rd0)
-    json.dump(res, open("analysis/fuel.json", "w"), indent=1, default=float)
+    json.dump(res, open("analysis/fuel%s.json" % TAG, "w"), indent=1, default=float)
     return res
 
 def wing_tank():

@@ -12,3 +12,6 @@ Run (from `fuel_thermal/`, needs scipy matplotlib cadquery): `python3 ft_fuel.py
 - ASSUMED: casing temperature profile (nominal 266 F face to 896 F turbine), diffuser loss coefficients, air solubility, avionics 15 W, jet-entrainment ground purge pressure, all flagged in `ftcommon.py`/report Sec. 5.
 ## Open
 Inlet CFD of 2.8 deg duct; fuel centroid and wing placement (Rev E thread); vendor casing map; altitude air-release and 2.7 g expulsion tests; avionics/parachute volume has no home; mass over budget.
+
+## Rev E.3 re-check (2026-12-18, `FT_CFG=e3 python3 ft_fuel.py; FT_CFG=e3 python3 ft_thermal.py` -> analysis/*_e3.json)
+Engine 0.2 m forward (tail gap 0.5 m, aft taper 45 %), throat 0.05 m at 2.4 deg, no diffuser change. Whole annulus 0.3-1.6 m holds 3.58 L (centroid 1.02 m) vs 5.13 L required: needs +2.25 mm radius over 0.3-1.6 m (+6 N), or +1.6 mm to 1.7 m (centroid 1.075 m). A 1.11 m centroid is not reachable (bag must stop 0.15 m ahead of the engine face at 1.75 m). Bay concept unchanged (foil + 10 g/s purge + cool-down: ground steady 96 C at the turbine zone, flight 91 C); tailpipe is 0.5 m long: Ti bare 622-842 F, with 10 mm sleeve 466-678 F; aft-shell option A +0.12 kg, Ti +0.74 kg.

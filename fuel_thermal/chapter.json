@@ -61,8 +61,8 @@
   },
   {
    "name": "Engine-bay skin, nominal casing, ground, foil + 10 g/s purge (hottest station)",
-   "us": "197 F",
-   "si": "92 C",
+   "us": "205 F",
+   "si": "96 C",
    "source": "ft_thermal.py bay_profile"
   }
  ],

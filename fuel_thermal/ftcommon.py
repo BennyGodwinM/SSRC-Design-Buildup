@@ -7,8 +7,21 @@ sys.path.insert(0, os.path.join(ROOT, "src"))
 from ssrc.design import Design
 from ssrc.atmos import isa
 
+import copy
 P = json.load(open(os.path.join(ROOT, "params", "ssrc1_revE.json")))
-D = Design(P)
+CFG = os.environ.get("FT_CFG", "e2")          # e2 = params as committed; e3 = Rev E.3 layout (engine 0.2 m forward, aft taper 45 %, throat 0.05 m at 2.4 deg, no diffuser change)
+TAG = "" if CFG == "e2" else "_" + CFG
+class _D3(Design):
+    X0_THROAT = 0.05
+    def duct_radius(self, baseline=False):
+        rc = np.sqrt(self.inlet_capture_area(self.p["mission"]["altitude_test_m"])/np.pi); x1 = self.x_eng_face-0.15; x0 = self.X0_THROAT
+        rd = np.where(self.x < x0, rc, np.where(self.x < x1, rc+(self.r_eng_casing-rc)*(self.x-x0)/(x1-x0), self.r_eng_casing))
+        xt = self.x_eng_face+self.p["engine"].get("aft_taper_frac", 0.45)*self.engine.length; xi = np.clip((self.x-xt)/(self.L-xt), 0, 1)
+        return np.where(self.x > xt, self.r_jet+(self.r_eng_casing-self.r_jet)*(1-xi), rd)
+if CFG == "e3":
+    P = copy.deepcopy(P); P["engine"]["tail_gap"] = 0.5; P["engine"]["aft_taper_frac"] = 0.45; P["inlet"].pop("diffuser_half_angle_deg", None)
+    D = _D3(P)
+else: D = Design(P)
 L = D.L
 G0 = 9.80665
 # ---- assumptions (value, note). "ASSUMED" = engineering judgement to be replaced by test/vendor data
@@ -32,5 +45,4 @@ A = dict(
 def a(k): return A[k][0]
 def grid(n=1401):
     x = np.linspace(0.02, L-0.02, n)
-    d = Design(P); d.x = x
     return x, np.interp(x, D.x, D.r), np.interp(x, D.x, D.duct_radius())

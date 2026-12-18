@@ -43,11 +43,15 @@ def run():
     opt("G: tip fins up (D) with elevon limit 5 deg", [surf(0.5*A, 0.9, 0.5*(0.5*A*0.9)**0.5, xt)]*2, "combined", de_max_deg=5.0)
     # ---- roll sizing with exposed area and servo-limited deflection (updated)
     sizing = []
+    Clb_tip = {}
+    for M_key, hh in ((1.1, 3000.0), (1.1, 5000.0)):
+        Clb_tip[M_key] = float(R.st.derivs(M_key, hh)["Cl_b_fin"] if "Cl_b_fin" in R.st.derivs(M_key, hh) else R.st.derivs(M_key, hh)["Cl_b"])
     for (lab, M, h) in (("M1.1 3 km (q 59 kPa)", 1.1, 3000.0), ("M1.1 5 km (q 46 kPa)", 1.1, 5000.0)):
+        M_key = M
         T, p, rho, a, mu = __import__("ssrc.atmos", fromlist=["isa"]).isa(h); q = 0.5*float(rho)*(M*float(a))**2/1e3
         for cf, y_out, nm in ((0.38, None, "38 % chord, exposed"), (0.50, None, "50 % chord, exposed"), (0.38, None, "38 % chord + second servo (2x torque)")):
             Cld, area = exposed_clda(d, M, cf); lim = de_limit_deg(q)*(2.0 if "second" in nm else 1.0)
-            for fin, Clb in (("single fin", -0.54), ("up/down tip pairs (residual 20 % of single fin)", -0.11)):
+            for fin, Clb in (("single fin", -0.54), ("up/down tip pairs (Stab model, Rev E.4)", Clb_tip[M_key])):
                 hold = np.degrees(abs(Cld)*np.radians(lim)/abs(Clb))
                 sizing.append(dict(point=lab, q_kpa=q, panel=nm, area_per_side_m2=area, Cl_da=Cld, de_limit_deg=lim, fin=fin, Cl_b=Clb, beta_hold_deg=hold))
     out["sizing_exposed"] = sizing

@@ -95,3 +95,16 @@ Layout C (canard-delta) adopted by the coordinator per the trade study (Benny as
 - Consequences: fuel transfer abandoned (REVE fuel_policy="forward", mass 24.60 kg, margin 0.30 kg); dash SM about -4 % at 60 % fuel, -13 % at M1.05; SAS holds it (gain margin 1.6-2, Ms 4-6). Dynamic MC needed an SAS-style autopilot (alpha feedback + kq 0.10); P(M>1.02 for 5 s) 57/68/78 % at 3/4/5 km. Gust sim M1.1 rows are not valid (unstable plant); open item.
 - reve_eval now computes landing at the landing CG (earlier numbers used the full-fuel CG).
 - Likely applies to Rev A-D (shared body-lift model): their supersonic SM is overstated. Rev D alpha=3 CFD (revD_a3) was still running; recompute its SM with Rev D CG/MAC.
+
+## Rev E key parameters (published 2026-12-18 for the parallel threads; source of truth is params/ssrc1_revE.json, built by `python3 -m ssrc.reve build` then `calibrate`)
+| Item | Value |
+|---|---|
+| Fuselage length | 2.8 m; engine JetCat P1000-class x1, tail gap 0.3 m, 8 mm shell |
+| Wing | delta, 0.25 m2, AR 1.6, taper 0.1, t/c 4 %, root LE at 2.041 m (73 % L), TE pinned at L - 0.04 m |
+| Canard | 0.035 m2, AR 1.8, taper 0.4, LE 0.62 m, t/c 4 %, 0.46 kg with servo |
+| Fin | 0.11 m2, AR 2.4, taper 0.3, t/c 4.5 %, LE 0.879 L; no horizontal tail; elevons +0.15 kg |
+| Mass | 24.60 kg, cap 24.9 kg, margin 0.30 kg; fuel 3.7 kg, one forward tank at 36 % L (transfer pump deleted); dash CG (60 % fuel) 1.943 m, full-fuel CG 1.887 m, landing (15 %) 2.016 m |
+| Drag (3-D Euler, M1.1, 3 km) | 607 N total: body 424, fin 110, canard 74; T/D 1.06 / 1.10 / 1.15 at 3 / 4 / 5 km |
+| Pitch calibration | params.cfd_pitch_cal: M1.1 neutral point 1.923 m (model 2.241 m), CLa 3.03; faded in M0.9 to 1.05 |
+| Known problem (being fixed by the Rev E integration thread) | dash static margin about -4 % at 60 % fuel; parameters above will change (canard area, fuel tank position) |
+| Flutter / FEA | wing 2.55, canard 4.16, fin 1.30; wing 275 Hz at 0.55 mm skin |

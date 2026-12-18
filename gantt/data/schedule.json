@@ -2,8 +2,8 @@
  "meta": {
   "title": "SSRC-1 Program Gantt",
   "subtitle": "Supersonic RC plane for the Boom Supersonic prize (25 kg MTOW, M>=1.0 for 5 s, two flights same day)",
-  "updated": "2026-12-13T11:00Z",
-  "status_date": "2026-12-13",
+  "updated": "2026-12-18T05:55Z",
+  "status_date": "2026-12-18",
   "repo": "https://github.com/BennyGodwinM/SSRC-Design-Buildup",
   "chief_engineer": "Benny",
   "units_note": "US customary with SI in parentheses where quoted in text. Dates after the status date are planning estimates, not commitments.",
@@ -39,6 +39,11 @@
    "id": "g-doc",
    "name": "Deliverables and reviews",
    "color": "#76B7B2"
+  },
+  {
+   "id": "g-reve",
+   "name": "Rev E parallel workstreams",
+   "color": "#9B87F5"
   }
  ],
  "tasks": [
@@ -791,6 +796,471 @@
     "R09",
     "R10"
    ]
+  },
+  {
+   "id": "W01",
+   "group": "g-reve",
+   "name": "Stability and control: derivatives, trim, static margin vs Mach",
+   "start": "2026-12-18",
+   "end": "2027-01-09",
+   "percent": 60,
+   "status": "in-progress",
+   "owner": "Claude (Rev E S&C)",
+   "deps": [
+    "T30"
+   ],
+   "pr": [
+    12
+   ],
+   "deliverables": [
+    "PR #12 (Rev E)"
+   ],
+   "notes": "Top priority. Static margin vs Mach and fuel-transfer CG policy done in reve_analysis; two sign errors in stability.py fixed (Cn_r, Cl_b). Layout C has 3% static margin at M0.3 (R08). Percent is an estimate; update from the workstream thread.",
+   "risks": [
+    "R08",
+    "R09"
+   ]
+  },
+  {
+   "id": "W02",
+   "group": "g-reve",
+   "name": "SAS: pitch SAS and yaw damper design, servo bandwidth",
+   "start": "2026-12-18",
+   "end": "2027-01-16",
+   "percent": 40,
+   "status": "in-progress",
+   "owner": "Claude (Rev E S&C)",
+   "deps": [
+    "W01"
+   ],
+   "pr": [
+    12
+   ],
+   "deliverables": [
+    "PR #12 (Rev E)"
+   ],
+   "notes": "Pitch SAS and yaw damper first-pass designed. Supersonic pitch dynamics need a fast servo (R09). Percent is an estimate; update from the workstream thread.",
+   "risks": [
+    "R09"
+   ]
+  },
+  {
+   "id": "W03",
+   "group": "g-reve",
+   "name": "3-D CFD of Rev E (canard-delta), second order",
+   "start": "2026-12-18",
+   "end": "2027-01-02",
+   "percent": 50,
+   "status": "in-progress",
+   "owner": "Claude (CFD)",
+   "deps": [
+    "T30"
+   ],
+   "pr": [
+    12
+   ],
+   "deliverables": [
+    "PR #12 (Rev E)"
+   ],
+   "notes": "Rev E case running; folds into PR #12. Inviscid Euler; refinement study to follow. Percent is an estimate; update from the workstream thread.",
+   "risks": [
+    "R01"
+   ]
+  },
+  {
+   "id": "W04",
+   "group": "g-reve",
+   "name": "DUST vortex-particle model and results",
+   "start": "2026-12-18",
+   "end": "2027-01-09",
+   "percent": 5,
+   "status": "in-progress",
+   "owner": "Claude (CFD)",
+   "deps": [
+    "T30"
+   ],
+   "pr": [
+    12
+   ],
+   "deliverables": [
+    "PR #12 (Rev E)"
+   ],
+   "notes": "DUST not yet run (needs build from source). Cross-check for canard wake and S&C. Percent is an estimate; update from the workstream thread.",
+   "risks": [
+    "R07"
+   ]
+  },
+  {
+   "id": "W05",
+   "group": "g-reve",
+   "name": "Parametric aero model: drag polar, lift curve, wake (fast)",
+   "start": "2026-12-18",
+   "end": "2027-01-02",
+   "percent": 70,
+   "status": "in-progress",
+   "owner": "Claude (aero)",
+   "deps": [
+    "T30"
+   ],
+   "pr": [
+    12
+   ],
+   "deliverables": [
+    "PR #12 (Rev E)"
+   ],
+   "notes": "New validated VLM (vlm.py, within 2% of Helmbold): canard wake cuts wing lift to ~0.80x. Needs CFD calibration. Percent is an estimate; update from the workstream thread.",
+   "risks": [
+    "R01"
+   ]
+  },
+  {
+   "id": "W06",
+   "group": "g-reve",
+   "name": "Propulsion: engine model, thrust vs Mach and altitude",
+   "start": "2026-12-18",
+   "end": "2027-01-09",
+   "percent": 25,
+   "status": "in-progress",
+   "owner": "Claude (propulsion)",
+   "deps": [
+    "T30"
+   ],
+   "pr": [
+    12
+   ],
+   "deliverables": [
+    "PR #12 (Rev E)"
+   ],
+   "notes": "Cycle model only; EGT 842 C vs 750 C datasheet limit. Thrust rig will settle it (W15). Percent is an estimate; update from the workstream thread.",
+   "risks": [
+    "R03"
+   ]
+  },
+  {
+   "id": "W07",
+   "group": "g-reve",
+   "name": "Inlet and nozzle: pitot inlet, duct, tail-cone envelope",
+   "start": "2026-12-18",
+   "end": "2027-01-16",
+   "percent": 5,
+   "status": "in-progress",
+   "owner": "Claude (propulsion)",
+   "deps": [
+    "T30",
+    "W06"
+   ],
+   "pr": [
+    12
+   ],
+   "deliverables": [
+    "PR #12 (Rev E)"
+   ],
+   "notes": "Needs vendor tail-cone drawing; 8 mm clearance and heat shield. Percent is an estimate; update from the workstream thread.",
+   "risks": [
+    "R03"
+   ]
+  },
+  {
+   "id": "W08",
+   "group": "g-reve",
+   "name": "Mass and CG: roll-up, margin recovery",
+   "start": "2026-12-18",
+   "end": "2027-01-02",
+   "percent": 70,
+   "status": "in-progress",
+   "owner": "Claude (structures)",
+   "deps": [
+    "T30"
+   ],
+   "pr": [
+    12
+   ],
+   "deliverables": [
+    "PR #12 (Rev E)"
+   ],
+   "notes": "Rev E mass 24.85 kg, margin 0.05 kg (R10). Reduction MR7 (wing skin 0.55 mm) applied. Percent is an estimate; update from the workstream thread.",
+   "risks": [
+    "R10"
+   ]
+  },
+  {
+   "id": "W09",
+   "group": "g-reve",
+   "name": "Wing structure: FEA, skins, spars, loads",
+   "start": "2026-12-18",
+   "end": "2027-01-09",
+   "percent": 45,
+   "status": "in-progress",
+   "owner": "Claude (structures)",
+   "deps": [
+    "T30"
+   ],
+   "pr": [
+    12
+   ],
+   "deliverables": [
+    "PR #12 (Rev E)"
+   ],
+   "notes": "Rerun FEA for the new wing and loads; V-n and dash. Percent is an estimate; update from the workstream thread.",
+   "risks": [
+    "R04"
+   ]
+  },
+  {
+   "id": "W10",
+   "group": "g-reve",
+   "name": "Canard structure: FEA, hinge moments, actuator loads",
+   "start": "2026-12-18",
+   "end": "2027-01-09",
+   "percent": 5,
+   "status": "in-progress",
+   "owner": "Claude (structures)",
+   "deps": [
+    "T30"
+   ],
+   "pr": [
+    12
+   ],
+   "deliverables": [
+    "PR #12 (Rev E)"
+   ],
+   "notes": "Canard hinge moment 0.57 N m at 3 g in trade study. Percent is an estimate; update from the workstream thread.",
+   "risks": [
+    "R04"
+   ]
+  },
+  {
+   "id": "W11",
+   "group": "g-reve",
+   "name": "Fuselage structure: FEA, inlet and engine mounts",
+   "start": "2026-12-18",
+   "end": "2027-01-16",
+   "percent": 5,
+   "status": "in-progress",
+   "owner": "Claude (structures)",
+   "deps": [
+    "T30",
+    "W07"
+   ],
+   "pr": [
+    12
+   ],
+   "deliverables": [
+    "PR #12 (Rev E)"
+   ],
+   "notes": "Shell 8 mm from casing; engine thrust and hot-section loads. Percent is an estimate; update from the workstream thread.",
+   "risks": [
+    "R04"
+   ]
+  },
+  {
+   "id": "W12",
+   "group": "g-reve",
+   "name": "Fin structure: FEA and flutter screen",
+   "start": "2026-12-18",
+   "end": "2027-01-09",
+   "percent": 20,
+   "status": "in-progress",
+   "owner": "Claude (structures)",
+   "deps": [
+    "T30"
+   ],
+   "pr": [
+    12
+   ],
+   "deliverables": [
+    "PR #12 (Rev E)"
+   ],
+   "notes": "Fin grown to 0.11 m2 for landing Dutch roll; re-screen flutter. Percent is an estimate; update from the workstream thread.",
+   "risks": [
+    "R04"
+   ]
+  },
+  {
+   "id": "W13",
+   "group": "g-reve",
+   "name": "Flutter: unsteady analysis for wing, canard, fin",
+   "start": "2026-12-18",
+   "end": "2027-01-23",
+   "percent": 10,
+   "status": "in-progress",
+   "owner": "Claude (structures)",
+   "deps": [
+    "W09",
+    "W10",
+    "W12"
+   ],
+   "pr": [
+    12
+   ],
+   "deliverables": [
+    "PR #12 (Rev E)"
+   ],
+   "notes": "Only a TN 4197 screen so far; plan GVT. Percent is an estimate; update from the workstream thread.",
+   "risks": [
+    "R04"
+   ]
+  },
+  {
+   "id": "W14",
+   "group": "g-reve",
+   "name": "Landing gear and launch: gear/skid, rail or cradle",
+   "start": "2026-12-18",
+   "end": "2027-01-23",
+   "percent": 0,
+   "status": "in-progress",
+   "owner": "Claude (systems)",
+   "deps": [
+    "T30"
+   ],
+   "pr": [
+    12
+   ],
+   "deliverables": [
+    "PR #12 (Rev E)"
+   ],
+   "notes": "Rail/cradle legality unverified with Boom (R05). Percent is an estimate; update from the workstream thread.",
+   "risks": [
+    "R05"
+   ]
+  },
+  {
+   "id": "W15",
+   "group": "g-reve",
+   "name": "Avionics: flight computer, air data redundancy, telemetry, failsafe",
+   "start": "2026-12-18",
+   "end": "2027-02-06",
+   "percent": 5,
+   "status": "in-progress",
+   "owner": "Claude (systems)",
+   "deps": [
+    "W02"
+   ],
+   "pr": [
+    12
+   ],
+   "deliverables": [
+    "PR #12 (Rev E)"
+   ],
+   "notes": "Altitude hold, air-data redundancy and measurement plan for the 5 s M1 proof. Percent is an estimate; update from the workstream thread.",
+   "risks": [
+    "R05"
+   ]
+  },
+  {
+   "id": "W16",
+   "group": "g-reve",
+   "name": "Fuel system: tanks, transfer for CG, feed to engine",
+   "start": "2026-12-18",
+   "end": "2027-01-23",
+   "percent": 5,
+   "status": "in-progress",
+   "owner": "Claude (systems)",
+   "deps": [
+    "W01",
+    "W06"
+   ],
+   "pr": [
+    12
+   ],
+   "deliverables": [
+    "PR #12 (Rev E)"
+   ],
+   "notes": "Fuel-transfer CG policy feeds static margin. Percent is an estimate; update from the workstream thread.",
+   "risks": [
+    "R09"
+   ]
+  },
+  {
+   "id": "W17",
+   "group": "g-reve",
+   "name": "OpenVSP master model and cross-linked parametric source",
+   "start": "2026-12-18",
+   "end": "2027-01-09",
+   "percent": 50,
+   "status": "in-progress",
+   "owner": "Claude (CAD)",
+   "deps": [
+    "T30"
+   ],
+   "pr": [
+    12
+   ],
+   "deliverables": [
+    "PR #12 (Rev E)"
+   ],
+   "notes": "params/ssrc1_revE.json drives STEP/STL, OpenVSP, AVL, XFLR5, FreeCAD macro. Imports unverified (no binaries) - Benny to verify. Percent is an estimate; update from the workstream thread.",
+   "risks": [
+    "R07"
+   ]
+  },
+  {
+   "id": "W18",
+   "group": "g-reve",
+   "name": "Test plan: thrust rig, ground tests, flight cards",
+   "start": "2026-12-18",
+   "end": "2027-01-30",
+   "percent": 30,
+   "status": "in-progress",
+   "owner": "Claude + Benny",
+   "deps": [
+    "T30"
+   ],
+   "pr": [
+    12
+   ],
+   "deliverables": [
+    "PR #12 (Rev E)"
+   ],
+   "notes": "Builds on docs/thrust_rig_test_plan.md; add GVT, taxi, envelope-expansion cards. Percent is an estimate; update from the workstream thread.",
+   "risks": [
+    "R03",
+    "R05"
+   ]
+  },
+  {
+   "id": "W19",
+   "group": "g-reve",
+   "name": "Deliverables: Rev E report, deck, workbook, HTML review",
+   "start": "2026-12-18",
+   "end": "2027-01-16",
+   "percent": 40,
+   "status": "in-progress",
+   "owner": "Claude (docs)",
+   "deps": [
+    "T30"
+   ],
+   "pr": [
+    12
+   ],
+   "deliverables": [
+    "PR #12 (Rev E)"
+   ],
+   "notes": "Rev E report (HTML + PDF) and workbook in docs/revE/ (PR #12); deck and interactive review pending. Percent is an estimate; update from the workstream thread.",
+   "risks": []
+  },
+  {
+   "id": "W20",
+   "group": "g-reve",
+   "name": "Boom compliance: matrix, M&V protocol, 14 CFR path",
+   "start": "2026-12-18",
+   "end": "2027-01-23",
+   "percent": 10,
+   "status": "in-progress",
+   "owner": "Claude + Benny",
+   "deps": [
+    "T30"
+   ],
+   "pr": [
+    12
+   ],
+   "deliverables": [
+    "PR #12 (Rev E)"
+   ],
+   "notes": "Compliance matrix refresh for Rev E; regulatory path is the least resolved risk. Percent is an estimate; update from the workstream thread.",
+   "risks": [
+    "R05"
+   ]
   }
  ],
  "milestones": [
@@ -824,9 +1294,9 @@
   },
   {
    "id": "M04",
-   "date": "2026-12-15",
-   "name": "Layout decision by Benny (trade study done; C recommended)",
-   "status": "in-progress",
+   "date": "2026-12-13",
+   "name": "Layout C adopted for Rev E (Benny to confirm)",
+   "status": "done",
    "tasks": [
     "T22"
    ]
@@ -875,6 +1345,16 @@
    "status": "done",
    "tasks": [
     "T30"
+   ]
+  },
+  {
+   "id": "M09",
+   "date": "2027-01-16",
+   "name": "Rev E package complete (20 workstreams reviewed)",
+   "status": "planned",
+   "tasks": [
+    "W01",
+    "W20"
    ]
   }
  ],
@@ -962,6 +1442,15 @@
    "tasks": [
     "T23",
     "T30"
+   ]
+  },
+  {
+   "id": "D10",
+   "date": "2026-12-18",
+   "text": "Pause lifted ('Restart at full swing'): 20 parallel Rev E workstreams launched. Gantt and README updated hourly.",
+   "by": "Benny",
+   "tasks": [
+    "W01"
    ]
   }
  ],

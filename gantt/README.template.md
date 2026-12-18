@@ -21,7 +21,11 @@ Design of a 25 kg (55 lb) air-breathing RC aircraft for the Boom Supersonic priz
 
 Sources: [`docs/research/`](https://github.com/BennyGodwinM/SSRC-Design-Buildup/pull/2) (PR #2), compliance matrix in `docs/phase1/` (PR #1).
 
-## Current design: SSRC-1 Rev D baseline
+## Current design: SSRC-1 Rev E (canard-delta, layout C)
+
+Rev E adopts layout C from the trade study as a full parametric design (draft [PR #12](https://github.com/BennyGodwinM/SSRC-Design-Buildup/pull/12), `params/ssrc1_revE.json`). Mass is 24.85 kg (54.8 lb) against the 24.9 kg cap, a margin of 0.05 kg, after reduction MR7 (wing skin 0.55 mm); the fin grew to 0.11 m2 for landing Dutch roll. A new validated vortex-lattice solver shows the canard wake cuts wing lift to about 0.80x, which the trade study had assumed was zero. Two sign errors in `stability.py` (Cn_r, Cl_b) were fixed, so the earlier "unstable Dutch roll" in Rev A to D was partly an artifact. 3-D CFD of Rev E is running; numbers below are the **Rev D** baseline it started from.
+
+### Rev D baseline (reference)
 
 | Item | Value |
 |---|---|
@@ -38,7 +42,7 @@ How we got here: Rev A found T/D marginal at M1.2 and 0.65 kg over the cap. Rev 
 
 **Known weak points.** Thrust and EGT are cycle-model only (model static EGT 842 C vs 750 C datasheet limit), so the thrust rig matters. Flutter is a screening estimate. Drag uncertainty is +/-15 to 25 %. FreeCAD, XFLR5 and OpenVSP exports are unverified, and DUST has not been run.
 
-## Layout trade study (decision pending)
+## Layout trade study (layout C adopted as Rev E)
 
 Benny rejected the Rev D wing/tail layout and asked for the configuration to be chosen by trade study using [BennyGodwinM/Constraint-Optimization](https://github.com/bennygodwinm/constraint-optimization). Five candidates, 12 weighted criteria, 3-D Euler CFD on the finalists at M1.1, 3 km.
 
@@ -50,7 +54,7 @@ Benny rejected the Rev D wing/tail layout and asked for the configuration to be 
 | A trapezoid + small tail | 0.631 | not run |
 | B tailless delta | 0.585 | not run |
 
-**Recommendation: C.** It wins 58 % of random-weight trials (95 % with the qualitative scores perturbed by +/-0.2) and every one-at-a-time weight swing. Caveats: only 3 % static margin at M0.3 (52 % at M1.1), canard downwash on the wing is assumed, A and B were not CFD-checked, and the CFD is inviscid. **Benny's decision is pending**; it gates Rev E, the engine envelope and the engine purchase. Full report: [/trade/](https://bennygodwinm.github.io/SSRC-Design-Buildup/trade/), data in [`trade/data/`](trade/data/).
+**Recommendation: C.** It wins 58 % of random-weight trials (95 % with the qualitative scores perturbed by +/-0.2) and every one-at-a-time weight swing. Caveats: only 3 % static margin at M0.3 (52 % at M1.1), canard downwash on the wing is assumed, A and B were not CFD-checked, and the CFD is inviscid. Layout C was adopted for Rev E on 2026-12-13 under the overnight standing order; **Benny confirms or reverses it**. It gates the engine envelope and the engine purchase. Full report: [/trade/](https://bennygodwinm.github.io/SSRC-Design-Buildup/trade/), data in [`trade/data/`](trade/data/).
 
 ## Schedule
 

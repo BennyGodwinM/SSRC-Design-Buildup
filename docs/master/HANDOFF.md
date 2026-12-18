@@ -1,0 +1,3 @@
+# Handoff: master parametric model (thread "Build master parametric OpenVSP model")
+State: everything in docs/master/BUILD_OPENVSP.md works; `check_regen` passes. Code in src/ssrc/master/, outputs in geom/, models/openvsp, models/freecad, models/cfd, models/master (chapter.json + figure).
+Next: (1) fix VSPAERO fuselage+wing run (clean wing-body intersection) or keep in-house VLM; (2) add engine/duct/internals and control surfaces (elevons) to the OpenVSP model; (3) make FreeCAD features expression-driven from the Params sheet; (4) make FEA/CFD meshing threads read geom/ssrc_master.json; (5) CI workflow that builds OpenVSP once and caches it.

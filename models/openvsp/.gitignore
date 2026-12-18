@@ -1,0 +1,15 @@
+# VSPAERO / CompGeom scratch (regenerated)
+*.adb*
+*.case.*
+*.csf
+*.cuts
+*.group.*
+*.history
+*.lod
+*.polar
+*.quad.cases
+*.slc
+*.vkey
+*.vspaero
+*.vspgeom
+*_CompGeom.*

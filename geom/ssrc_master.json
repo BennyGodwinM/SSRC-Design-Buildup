@@ -1027,7 +1027,7 @@
    "sweep_le_deg": 63.94650468950905,
    "x_le_root_m": 2.0413005312205144,
    "x_le_tip_m": 2.688130052618592,
-   "airfoil": "NACA 0004",
+   "airfoil": "biconvex",
    "incidence_deg": 0.0,
    "dihedral_deg": 0.0,
    "symmetric": true
@@ -1046,7 +1046,7 @@
    "sweep_le_deg": 43.60281897270362,
    "x_le_root_m": 0.62,
    "x_le_tip_m": 0.7395228609334393,
-   "airfoil": "NACA 0004",
+   "airfoil": "biconvex",
    "incidence_deg": 0.0,
    "dihedral_deg": 0.0,
    "symmetric": true
@@ -1065,7 +1065,7 @@
    "sweep_le_deg": 24.166629842985476,
    "x_le_root_m": 2.4606350620855095,
    "x_le_tip_m": 2.691190518625653,
-   "airfoil": "NACA 0004",
+   "airfoil": "biconvex",
    "incidence_deg": 0.0,
    "dihedral_deg": 0.0,
    "symmetric": false,

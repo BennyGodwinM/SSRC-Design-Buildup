@@ -20,12 +20,12 @@ def params_hash(P=None):
     P = P or json.load(open(PARAMS_PATH)); return hashlib.sha256(json.dumps(P, sort_keys=True).encode()).hexdigest()[:16]
 
 def _surf(s, name, kind, **kw):
-    """Trapezoid half-surface description. Two sections (root, tip) joined by a straight LE; airfoil = symmetric NACA 00tt."""
+    """Trapezoid half-surface description. Two sections (root, tip) joined by a straight LE; airfoil = symmetric biconvex (parabolic-arc) section, y = 2 (t/c) c xi (1-xi) half-thickness, as in ssrc.export_cad."""
     semi = float(s["semi"]); t = float(np.tan(s["sweep_le"]))
     d = dict(name=name, kind=kind, area_m2=float(s["area"]), aspect_ratio=float(s["ar"]), taper=float(s["taper"]), tc=float(s["tc"]),
              span_m=float(s["span"]), semi_m=semi, root_chord_m=float(s["cr"]), tip_chord_m=float(s["ct"]),
              sweep_le_deg=float(np.degrees(s["sweep_le"])), x_le_root_m=float(s["x_le"]), x_le_tip_m=float(s["x_le"]) + t*semi,
-             airfoil="NACA 00%02d" % int(round(100*s["tc"])), incidence_deg=0.0, dihedral_deg=0.0, symmetric=(kind != "fin"))
+             airfoil="biconvex", incidence_deg=0.0, dihedral_deg=0.0, symmetric=(kind != "fin"))
     d.update(kw); return d
 
 def resolve(P=None):
@@ -56,7 +56,7 @@ def write(P=None, path=MASTER_PATH):
 
 def load_master(path=MASTER_PATH, check=True):
     m = json.load(open(path))
-    if check and m["params_hash"] != params_hash(): raise RuntimeError("geom/ssrc_master.json is stale: params changed; run python3 -m ssrc.master.interface")
+    if check and os.path.abspath(path) == os.path.abspath(MASTER_PATH) and m["params_hash"] != params_hash(): raise RuntimeError("geom/ssrc_master.json is stale: params changed; run python3 -m ssrc.master.interface")
     return m
 
 if __name__ == "__main__":

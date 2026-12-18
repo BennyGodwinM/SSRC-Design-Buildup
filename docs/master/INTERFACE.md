@@ -13,7 +13,9 @@ Frame: x aft from nose tip, y starboard, z up. SI units in the file (US customar
 | `fuselage` | `stations` [[x, r], …] (121 pts, outer mold line incl. engine envelope), wetted area, volume |
 | `area_net_closed` | S(x) with inlet capture removed (closed body used for wave drag and CFD) |
 | `inlet`, `engine` | capture area, engine face/exit x, diameter, jet radius |
-| `surfaces[]` | `wing`, `canard`, `fin`: area, AR, taper, t/c, span, root/tip chord, LE sweep, `x_le_root_m`, `x_le_tip_m`, airfoil (NACA 00tt), incidence, dihedral, `symmetric` (false for fin = vertical, semi-span is height) |
+| `surfaces[]` | `wing`, `canard`, `fin`: area, AR, taper, t/c, span, root/tip chord, LE sweep, `x_le_root_m`, `x_le_tip_m`, airfoil (biconvex), incidence, dihedral, `symmetric` (false for fin = vertical, semi-span is height) |
+
+Build and verification notes: BUILD_OPENVSP.md.
 
 Generators (all driven only by the master file): `ssrc.master.gen_vsp` (OpenVSP .vsp3 + VSPAero/wave drag), `gen_freecad` (parametric FCStd), `gen_cfd` (STL for OpenFOAM/DUST), `check_regen` (perturbs params, regenerates, asserts every output changed).
 Change a design parameter → edit `params/ssrc1_revE.json` (or run `python3 -m ssrc.reve build`) → `python3 -m ssrc.master.build_all`.

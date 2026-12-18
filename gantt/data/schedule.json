@@ -2,12 +2,12 @@
  "meta": {
   "title": "SSRC-1 Program Gantt",
   "subtitle": "Supersonic RC plane for the Boom Supersonic prize (25 kg MTOW, M>=1.0 for 5 s, two flights same day)",
-  "updated": "2026-12-18T09:05Z",
+  "updated": "2026-12-18T10:00Z",
   "status_date": "2026-12-18",
   "repo": "https://github.com/BennyGodwinM/SSRC-Design-Buildup",
   "chief_engineer": "Benny",
   "units_note": "US customary with SI in parentheses where quoted in text. Dates after the status date are planning estimates, not commitments.",
-  "baseline": "SSRC-1 Rev E.3 (canard-delta, layout C): single JetCat P1000-class turbojet (1100 N / 247 lbf static), L 2.8 m (9.2 ft), mass 26.9 kg at full fuel (2.0 kg over the 24.9 kg cap; 24.2 kg with jettisonable dolly + belly skid, 24.0 kg with rail launch), design point M1.1, test altitude 4-5 km (13-16 kft)."
+  "baseline": "SSRC-1 Rev E.4 (canard-delta, layout C, up/down tip fin pairs, 5 km / ~50 kPa dash limit): single JetCat P1000-class turbojet (1100 N / 247 lbf static), L 2.8 m (9.2 ft), mass 26.9 kg at full fuel (2.0 kg over the 24.9 kg cap; 24.2 kg with jettisonable dolly + belly skid, 24.0 kg with rail launch), design point M1.1, test altitude 4-5 km (13-16 kft)."
  },
  "groups": [
   {
@@ -828,7 +828,7 @@
    "name": "SAS: pitch SAS and yaw damper design, servo bandwidth",
    "start": "2026-12-18",
    "end": "2027-01-16",
-   "percent": 90,
+   "percent": 95,
    "status": "in-progress",
    "owner": "Claude (Rev E S&C)",
    "deps": [
@@ -840,7 +840,7 @@
    "deliverables": [
     "PR #38"
    ],
-   "notes": "Pitch SAS and yaw damper first-pass designed. Supersonic pitch dynamics need a fast servo (R09). Plant models, notch at 59 Hz, 6-DOF sim written; 136-optimization batch running (~30 min), then gain schedule and gust, nz, limit-cycle scenarios. Percent from thread status 2026-12-18 06:55Z. Production run on the merged Rev E.3 baseline: pitch design per Mach node over SM -10% to +34%, roll/yaw per point; gain schedule and 6-DOF scenarios next. Scheduled pitch/roll/yaw control law and servo requirements delivered as draft PR #38 (SM family -10% to +34%). SAS in PR #38.",
+   "notes": "Pitch SAS and yaw damper first-pass designed. Supersonic pitch dynamics need a fast servo (R09). Plant models, notch at 59 Hz, 6-DOF sim written; 136-optimization batch running (~30 min), then gain schedule and gust, nz, limit-cycle scenarios. Percent from thread status 2026-12-18 06:55Z. Production run on the merged Rev E.3 baseline: pitch design per Mach node over SM -10% to +34%, roll/yaw per point; gain schedule and 6-DOF scenarios next. Scheduled pitch/roll/yaw control law and servo requirements delivered as draft PR #38 (SM family -10% to +34%). SAS in PR #38. Rerun on the Rev E.4 tip-fin baseline: landing Dutch roll combined law zeta 0.5; pitch, lateral, gain table, 6-DOF scenarios, roll authority at the split-elevon limit, turbulence and sensor-failure cases rerun. Report and PR #38 update in progress.",
    "risks": [
     "R09"
    ]
@@ -851,7 +851,7 @@
    "name": "3-D CFD of Rev E (canard-delta), second order",
    "start": "2026-12-18",
    "end": "2027-01-02",
-   "percent": 55,
+   "percent": 65,
    "status": "in-progress",
    "owner": "Claude (CFD)",
    "deps": [
@@ -863,7 +863,7 @@
    "deliverables": [
     "PR #34"
    ],
-   "notes": "Rev E case running; folds into PR #12. Inviscid Euler; refinement study to follow. 252k-cell mesh; M1.1 alpha 0 baseline CD 0.0358. Restarts of 10 ms not converged (CL drifts), so runs use 16 ms and report spread. Queue: alpha, beta and control deflections. Percent from thread status 2026-12-18 06:55Z. M1.1 alpha -2/0/4/8 and beta 4 done (first look CL_alpha 2.8/rad, Cm_alpha -1.0/rad). Static margin disagrees with the Rev E model (+36% CFD vs +2.9%); extending runs to 56 ms to test convergence. Time-convergence done: alpha 0 settles by 20 ms, alpha 4/-2 by about 52 ms; converged CL_alpha 2.56/rad, NP about 2.175 m, SM about +35% at M1.1. Extending alpha 8 and beta 4, then Cl_beta, canard-off sweep, mesh study, control increments.",
+   "notes": "Rev E case running; folds into PR #12. Inviscid Euler; refinement study to follow. 252k-cell mesh; M1.1 alpha 0 baseline CD 0.0358. Restarts of 10 ms not converged (CL drifts), so runs use 16 ms and report spread. Queue: alpha, beta and control deflections. Percent from thread status 2026-12-18 06:55Z. M1.1 alpha -2/0/4/8 and beta 4 done (first look CL_alpha 2.8/rad, Cm_alpha -1.0/rad). Static margin disagrees with the Rev E model (+36% CFD vs +2.9%); extending runs to 56 ms to test convergence. Time-convergence done: alpha 0 settles by 20 ms, alpha 4/-2 by about 52 ms; converged CL_alpha 2.56/rad, NP about 2.175 m, SM about +35% at M1.1. Extending alpha 8 and beta 4, then Cl_beta, canard-off sweep, mesh study, control increments. Converged at 56 ms (M1.1): CL_alpha 2.56/rad, NP 2.175 m (SM +35%), Cl_beta -0.565/rad, Cn_beta +1.12/rad. Canard-off alpha -2 shows the canard adds little (CL -0.118 vs -0.123). Tip-fin geometry added; queue: canard-off alpha +4, canard +10, tip-fin baseline with beta and control increments, M0.9; mesh study, canard hinge moments and low-speed cases remain (about 40 min per case).",
    "risks": [
     "R01",
     "R13"
@@ -898,19 +898,20 @@
    "name": "Parametric aero model: drag polar, lift curve, wake (fast)",
    "start": "2026-12-18",
    "end": "2027-01-02",
-   "percent": 80,
+   "percent": 85,
    "status": "in-progress",
    "owner": "Claude (aero)",
    "deps": [
     "T30"
    ],
    "pr": [
-    30
+    30,
+    45
    ],
    "deliverables": [
-    "PR #30"
+    "PR #30, #45"
    ],
-   "notes": "New validated VLM (vlm.py, within 2% of Helmbold): canard wake cuts wing lift to ~0.80x. Needs CFD calibration. VLM calibration against CFD in progress. Percent from thread status 2026-12-18 06:55Z. PR #30 merged; drag calibrated (leave-one-out error at most 8.6%); VLM Prandtl-Glauert bug fixed. CFD single-point results carry an alpha=0 offset (L0 -386 N, M0 +235 N m); recalibrating lift on offset-free runs. Draft review-ready (aero thread idle since 07:59Z).",
+   "notes": "New validated VLM (vlm.py, within 2% of Helmbold): canard wake cuts wing lift to ~0.80x. Needs CFD calibration. VLM calibration against CFD in progress. Percent from thread status 2026-12-18 06:55Z. PR #30 merged; drag calibrated (leave-one-out error at most 8.6%); VLM Prandtl-Glauert bug fixed. CFD single-point results carry an alpha=0 offset (L0 -386 N, M0 +235 N m); recalibrating lift on offset-free runs. Draft review-ready (aero thread idle since 07:59Z). PR #45: converged M1.1 refit and Rev A-D re-check.",
    "risks": [
     "R01"
    ]
@@ -1000,12 +1001,13 @@
     "T30"
    ],
    "pr": [
-    26
+    26,
+    43
    ],
    "deliverables": [
-    "PR #26"
+    "PR #26, #43"
    ],
-   "notes": "Rerun FEA for the new wing and loads; V-n and dash. Wing first bending 291 Hz (elevon mode 209 Hz), above the 250 Hz threshold. PR #26 in review. Percent from thread status 2026-12-18 06:55Z. Merged into the PR #12 branch 2026-12-18 07:19Z. Wing rework in PR #43.",
+   "notes": "Rerun FEA for the new wing and loads; V-n and dash. Wing first bending 291 Hz (elevon mode 209 Hz), above the 250 Hz threshold. PR #26 in review. Percent from thread status 2026-12-18 06:55Z. Merged into the PR #12 branch 2026-12-18 07:19Z. Wing rework in PR #43. PR #43: balanced pivoting elevon panel rework.",
    "risks": [
     "R04"
    ]
@@ -1301,19 +1303,19 @@
    "name": "Flutter verification with doublet-lattice",
    "start": "2026-12-18",
    "end": "2027-01-09",
-   "percent": 40,
+   "percent": 70,
    "status": "in-progress",
    "owner": "Claude (structures)",
    "deps": [
     "W13"
    ],
    "pr": [
-    12
+    46
    ],
    "deliverables": [
-    "PR #12"
+    "PR #46"
    ],
-   "notes": "Started 2026-12-18 07:20Z. Covers subsonic flap buzz that the piston model (valid from M1.05) cannot. Percent from thread status 2026-12-18 08:00Z. Doublet-lattice work continuing.",
+   "notes": "Started 2026-12-18 07:20Z. Covers subsonic flap buzz that the piston model (valid from M1.05) cannot. Percent from thread status 2026-12-18 08:00Z. Doublet-lattice work continuing. Reconciling tip-fin flutter with PR #40: earlier margin 0.55-0.61 double-counted fin mass and side force; rigid-root fin gives 4.5 (3.0 with side force off), consistent with PR #40 coupled FE + doublet-lattice margin 3.4-4.0. Rev E.3 PR #46 update in progress. Piston limit below M1.05 now covered by doublet-lattice.",
    "risks": [
     "R11"
    ]
@@ -1387,10 +1389,35 @@
    "deliverables": [
     "PR #40"
    ],
-   "notes": "Started 2026-12-18. Up/down tip fins at 70% span as Rev E baseline; decide centre fin keep/shrink/delete; structure, mass, wing-joint stiffness, flutter, ground clearance with dolly/skid. Percent from thread status 2026-12-18 09:00Z. RESOLVED: up/down tip fin pairs adopted in the Rev E baseline with a 5 km / about 50 kPa dash limit (PR #40, decision D13).",
+   "notes": "Started 2026-12-18. Up/down tip fins at 70% span as Rev E baseline; decide centre fin keep/shrink/delete; structure, mass, wing-joint stiffness, flutter, ground clearance with dolly/skid. Percent from thread status 2026-12-18 09:00Z. RESOLVED: up/down tip fin pairs adopted in the Rev E baseline with a 5 km / about 50 kPa dash limit (PR #40, decision D13). Tip-fin baseline (PR #40) in the Rev E.4 design; flutter reconciled (see W22).",
    "risks": [
     "R10",
     "R11"
+   ]
+  },
+  {
+   "id": "W26",
+   "group": "g-reve",
+   "name": "Rev E.4 integration: tip-fin baseline, dash limit, chapter rebuild",
+   "start": "2026-12-18",
+   "end": "2026-12-20",
+   "percent": 50,
+   "status": "in-progress",
+   "owner": "Claude (Rev E integration)",
+   "deps": [
+    "W25",
+    "W15",
+    "W09"
+   ],
+   "pr": [
+    12
+   ],
+   "deliverables": [
+    "PR #12"
+   ],
+   "notes": "Integration folds PR #40 (tip fins), #43 (balanced elevon panels) and the converged CFD calibration into Rev E.4; mass-cap decision D14 still open. Percent estimated 2026-12-18 10:00Z.",
+   "risks": [
+    "R10"
    ]
   }
  ],

@@ -306,7 +306,7 @@
   "hatches (3 doors incl. fasteners)": 0.14,
   "circumferential joints (4 flanges + 96 M3)": 0.2,
   "canard shaft bulkhead (Al7075)": 0.06,
-  "wing/fin root frames (aft tube)": 0.12,
+  "fin root frame + fittings (wing root frames 0.22 kg counted in wing structure PR #26)": 0.12,
   "inlet lip ring (Al7075)": 0.04,
   "engine-bay insulation blanket": 0.18816569198676067,
   "inlet duct 0.3->0.5 mm (collapse, MS<0 at 0.3)": 0.1,

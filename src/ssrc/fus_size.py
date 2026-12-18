@@ -168,7 +168,7 @@ def mass_rollup(G, cyl, mnt, lon):
     bmi = 0.0
     items = {"skins": sum(skin.values()), "ring frames": fr_mass, "longerons": sum(v["mass_kg"] for v in lon.values()),
              "engine mount rings x2": 2*mnt["ring_mass_each_kg"]*(1.0 if not LEANV else 0.8), "mount tabs/flexures": mnt["tabs_mass_kg"] + 0.04,
-             "hatches (3 doors incl. fasteners)": 0.14, "circumferential joints (4 flanges + 96 M3)": 0.20 if not LEANV else 0.14, "canard shaft bulkhead (Al7075)": 0.06, "wing/fin root frames (aft tube)": 0.12,
+             "hatches (3 doors incl. fasteners)": 0.14, "circumferential joints (4 flanges + 96 M3)": 0.20 if not LEANV else 0.14, "canard shaft bulkhead (Al7075)": 0.06, "fin root frame + fittings (wing root frames 0.22 kg counted in wing structure PR #26)": 0.10 if LEANV else 0.12,
              "inlet lip ring (Al7075)": 0.04, ("engine-bay insulation blanket" if VARIANT != "lean2" else "Ti radiation foil 0.05 mm + purge slot hardware"): (insulation if VARIANT != "lean2" else 0.09), "inlet duct 0.3->0.5 mm (collapse, MS<0 at 0.3)" if not LEANV else "duct: 0.3 mm kept, 12 stiffening rings 0.12 m pitch": (0.10 if not LEANV else 0.035)}
     items["total"] = float(sum(v for k, v in items.items()))
     return items, frames

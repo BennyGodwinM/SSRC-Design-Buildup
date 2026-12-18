@@ -352,11 +352,11 @@
   "hatches (3 doors incl. fasteners)": 0.14,
   "circumferential joints (4 flanges + 96 M3)": 0.14,
   "canard shaft bulkhead (Al7075)": 0.06,
-  "wing/fin root frames (aft tube)": 0.12,
+  "fin root frame + fittings (wing root frames 0.22 kg counted in wing structure PR #26)": 0.1,
   "inlet lip ring (Al7075)": 0.04,
   "Ti radiation foil 0.05 mm + purge slot hardware": 0.09,
   "duct: 0.3 mm kept, 12 stiffening rings 0.12 m pitch": 0.035,
-  "total": 2.218347690450767
+  "total": 2.198347690450767
  },
  "frames": {
   "Z1 nose + inlet lip": {

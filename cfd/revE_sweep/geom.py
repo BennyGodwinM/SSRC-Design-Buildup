@@ -34,7 +34,7 @@ def _rot(wp, p0, p1, deg):
     return wp.rotate(cq.Vector(*p0).toTuple(), cq.Vector(*p1).toTuple(), deg)
 
 
-def build(canard=0.0, elevon=0.0, aileron=0.0, rudder=0.0, out=None):
+def build(canard=0.0, elevon=0.0, aileron=0.0, rudder=0.0, out=None, canard_off=False):
     P = load_E(); d = Design(P); A = Aero(d); can = canard_surface(P); w = d.wing; vt = d.vtail
     body = _body(d, A)
     # ---- wing with elevons
@@ -76,7 +76,8 @@ def build(canard=0.0, elevon=0.0, aileron=0.0, rudder=0.0, out=None):
     if abs(canard) > 1e-9:
         xp = can["x_le"] + CANARD_PIVOT * can["cr"]
         cn = _rot(cn, (xp, 0, 0), (xp, 1, 0), canard)
-    u = body.union(wing).union(fin).union(cn)
+    u = body.union(wing).union(fin)
+    if not canard_off: u = u.union(cn)
     if out:
         cq.exporters.export(u, out, tolerance=0.0010, angularTolerance=0.12)
         # per-surface STLs (undeflected) for distance refinement of the fine mesh
@@ -87,4 +88,5 @@ def build(canard=0.0, elevon=0.0, aileron=0.0, rudder=0.0, out=None):
 
 if __name__ == "__main__":
     kw = {a.split("=")[0]: float(a.split("=")[1]) for a in sys.argv[2:]}
+    if 'canard_off' in kw: kw['canard_off'] = bool(kw['canard_off'])
     build(out=sys.argv[1], **kw)

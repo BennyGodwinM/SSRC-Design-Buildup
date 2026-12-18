@@ -138,7 +138,7 @@ def ascii_state(base_case, t):
     return tt
 
 
-def run_restart(base_case, mesh_case, name, M, alpha, beta, dt=0.016, geom_mesh=None, maxco=0.4):
+def run_restart(base_case, mesh_case, name, M, alpha, beta, dt=0.036, geom_mesh=None, maxco=0.4):
     """New case from a baseline's final fields with a new freestream direction; runs dt further."""
     t_b = latest(base_case); tt = f"{t_b:g}"
     src = os.path.join(base_case, tt)
@@ -227,7 +227,7 @@ def cells(case):
 
 
 # ---------------------------------------------------------------- control-surface cases (new mesh + mapFields from the baseline)
-def run_control(base_case, name, M, alpha, defl, dt=0.016, maxco=0.4, level=(2, 3)):
+def run_control(base_case, name, M, alpha, defl, dt=0.036, maxco=0.4, level=(2, 3)):
     """defl: dict(canard=, elevon=, aileron=, rudder=) in deg. Re-meshes the deflected geometry, maps the baseline solution, runs dt."""
     import geom
     stl = os.path.join(ROOT, "cad", "revE", f"cfd_{name}.stl")

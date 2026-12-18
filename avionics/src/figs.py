@@ -30,7 +30,7 @@ pl([(87, 44), (87, 38)], VI, "--"); pl([(70, 43), (73, 43), (73, 31), (76, 31)],
 ax.text(76.5, 22.5, "FTS power: diode-OR from A/B", fontsize=6, color=AM, family="monospace")
 # actuator bus
 pl([(50, 46), (45, 46), (45, 4.5), (3, 4.5)], BL, lw=1.4); pl([(25, 36), (21, 36), (21, 5.5), (3, 5.5)], AM, lw=1.2); ax.text(3.5, 7, "25.2 V servo power", fontsize=6, color=AM, family="monospace"); ax.text(3.5, 2.6, "", fontsize=1)
-for x, t in ((1, "CANARD\nVolz DA 26\n5.0 N m pk"), (13.5, "ELEVON L\nServoMax20HD\n2.35 N m pk"), (26, "ELEVON R\nServoMax20HD\n2.35 N m pk"), (38.5, "RUDDER\nServoMax25AD\n4.2 N m pk")):
+for x, t in ((1, "CANARD\nVolz DA 26\n5.0 N m pk"), (13.5, "ELEVON L\nServoMax25AD\n4.2 N m pk"), (26, "ELEVON R\nServoMax25AD\n4.2 N m pk"), (38.5, "RUDDER\nServoMax25AD\n4.2 N m pk")):
     box(x, -2, 11.5, 6.5, t, BL, fs=6); 
 ax.set_ylim(-3.5, 64)
 ax.text(2, 62, "Power 25.2 V nominal (21-29.4 V); logic 5.3 V. Servo commands: PWM now, RS-485/CAN where offered.", fontsize=6.5, color=MUT, family="monospace")

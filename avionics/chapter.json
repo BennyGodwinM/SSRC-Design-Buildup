@@ -3,7 +3,7 @@
  "title": "Avionics, servos and power",
  "owner": "Design avionics, servos and power",
  "status": "draft",
- "abstract": "Cube Orange+ with ArduPlane, dual GNSS, dual pitot-static air-data nodes, dual ExpressLRS links, an independent flight-termination board and two 7S P28A packs. Hinge moments at M1.1 (7.6 psi, 52 kPa) require 28 V actuators: Volz DA 26 on the canard, ServoMax20HD on the elevons, ServoMax25AD on the rudder. Net mass +0.40 lb (+0.181 kg) against the Rev E allocation; authority falls as 1/q so the SAS must schedule deflection limits.",
+ "abstract": "Cube Orange+ with ArduPlane, dual GNSS, dual pitot-static air-data nodes, dual ExpressLRS links, an independent flight-termination board and two 7S P28A packs. Hinge moments at M1.1 (7.6 psi, 52 kPa) require 28 V actuators: Volz DA 26 on the canard, ServoMax25AD on the elevons and rudder (ServoMax20HD if balanced elevon hinges are adopted). Net mass +0.86 lb (+0.389 kg) against the Rev E allocation (over the 0.302 kg margin by 0.087 kg unless balanced elevon hinges recover 0.208 kg); authority falls as 1/q so the SAS must schedule deflection limits.",
  "results": [
   {
    "name": "Canard worst hinge moment (3 deg, mission)",
@@ -19,8 +19,8 @@
   },
   {
    "name": "Actuator mass",
-   "us": "1.86 lb",
-   "si": "0.842 kg",
+   "us": "2.31 lb",
+   "si": "1.050 kg",
    "source": "datasheets"
   },
   {
@@ -31,13 +31,13 @@
   },
   {
    "name": "Net mass vs Rev E allocation",
-   "us": "+0.40 lb",
-   "si": "+0.181 kg",
+   "us": "+0.86 lb",
+   "si": "+0.389 kg",
    "source": "avionics/src/analysis.py"
   },
   {
    "name": "Average / peak power",
-   "us": "32 W / 127 W",
+   "us": "31 W / 114 W",
    "si": "",
    "source": "avionics/src/analysis.py"
   },
@@ -88,27 +88,27 @@
     ],
     [
      "Elevon L",
-     "ServoMax20HD",
-     "2.0",
-     "15.5 lbf\u00b7in (1.75 N\u00b7m)",
-     "20.8 lbf\u00b7in (2.35 N\u00b7m)",
-     "1.34"
+     "ServoMax25AD",
+     "1.5",
+     "22.1 lbf\u00b7in (2.50 N\u00b7m)",
+     "37.3 lbf\u00b7in (4.22 N\u00b7m)",
+     "1.69"
     ],
     [
      "Elevon R",
-     "ServoMax20HD",
-     "2.0",
-     "15.5 lbf\u00b7in (1.75 N\u00b7m)",
-     "20.8 lbf\u00b7in (2.35 N\u00b7m)",
-     "1.34"
+     "ServoMax25AD",
+     "1.5",
+     "22.1 lbf\u00b7in (2.50 N\u00b7m)",
+     "37.3 lbf\u00b7in (4.22 N\u00b7m)",
+     "1.69"
     ],
     [
      "Rudder",
      "ServoMax25AD",
-     "1.5",
-     "29.4 lbf\u00b7in (3.33 N\u00b7m)",
+     "1.0",
+     "22.4 lbf\u00b7in (2.53 N\u00b7m)",
      "37.3 lbf\u00b7in (4.22 N\u00b7m)",
-     "1.27"
+     "1.67"
     ]
    ]
   },
@@ -247,13 +247,13 @@
     ],
     [
      "SRV-E",
-     "ControMax ServoMax20HD (elevons)",
+     "ControMax ServoMax25AD (elevons)",
      2,
-     "0.69 (0.312)",
+     "1.15 (0.520)",
      "$3,000",
      "datasheet",
      "ASSUMED (quote)",
-     "ControMax ServoMax20HD page"
+     "ControMax ServoMax25AD page"
     ],
     [
      "SRV-R",
@@ -304,36 +304,36 @@
     ],
     [
      "Elevon L",
-     "106.1",
-     "28.6",
-     "7.0",
-     "3.0",
-     "2.1",
-     "2.4",
-     "1.3",
-     "1.1"
+     "190.0",
+     "51.2",
+     "12.5",
+     "5.4",
+     "2.0",
+     "2.3",
+     "1.2",
+     "1.5"
     ],
     [
      "Elevon R",
-     "106.1",
-     "28.6",
-     "7.0",
-     "3.0",
-     "2.1",
-     "2.4",
-     "1.3",
-     "1.1"
+     "190.0",
+     "51.2",
+     "12.5",
+     "5.4",
+     "2.0",
+     "2.3",
+     "1.2",
+     "1.5"
     ],
     [
      "Rudder",
-     "75.2",
-     "20.2",
-     "4.9",
-     "2.1",
+     "125.3",
+     "33.7",
+     "8.2",
+     "3.6",
+     "1.3",
      "1.5",
-     "1.7",
-     "0.9",
-     "0.8"
+     "0.8",
+     "1.0"
     ]
    ]
   }
@@ -478,6 +478,6 @@
   "GNSS tracking above 300 m/s; ELRS Doppler tolerance",
   "JetCat starter/pump currents",
   "Range operator flight-termination rules",
-  "CG/mass-by-station update (+0.181 kg)"
+  "CG/mass-by-station update (+0.389 kg)"
  ]
 }

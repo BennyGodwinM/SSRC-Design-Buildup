@@ -41,7 +41,8 @@ def flap_geom(kind):
 
 def flap_torque(kind, M, h, delta_deg, arm_frac):
     g = flap_geom(kind); q = q_of(M, h)
-    cna = min(_cla_surface(M, 1.5, np.radians(35), 0.5), 4.5)          # flap-on-delta effectiveness, ASSUMED = low-AR surface slope
+    cna = min(_cla_surface(M, 1.5, np.radians(35), 0.5), 4.5)          # low-AR surface slope (Rev E first pass)
+    if M > 1.05: cna = max(cna, min(0.5*4/np.sqrt(M*M-1), 6.0))        # Ackeret 4/beta x 0.5 effectiveness (wing-structure thread model); adopted as the conservative bound
     F = q*g["S"]*cna*np.radians(delta_deg)
     return dict(F=F, T=F*arm_frac*g["c"], cna=cna, **g)
 

@@ -28,27 +28,48 @@ def _surf(s, name, kind, **kw):
              airfoil="biconvex", incidence_deg=0.0, dihedral_deg=0.0, symmetric=(kind != "fin"))
     d.update(kw); return d
 
-DIFFUSER_OPTIONS_DEG = (2.8, 3.5)       # half-angle options under study (fuel thread: 2.8 deg frees fuel volume; inlet thread range up to 3.5 deg)
-
-def _duct(P, deg, xs):
-    """Duct inner-radius profile for a diffuser half-angle (None = Rev E baseline start at x=0.2 m). Uses Design (honours inlet.diffuser_half_angle_deg)."""
-    from ..design import Design
-    Q = copy.deepcopy(P); Q.setdefault("inlet", {})
-    if deg is None: Q["inlet"].pop("diffuser_half_angle_deg", None)
-    else: Q["inlet"]["diffuser_half_angle_deg"] = deg
-    d = Design(Q); rd = d.duct_radius(); x1 = d.x_eng_face-0.15; rc = float(np.sqrt(d.inlet_capture_area(P["mission"]["altitude_test_m"])/np.pi))
-    x0 = float(d.x[np.argmax(rd > rc+1e-9)]) if np.any(rd > rc+1e-9) else float(x1)
-    ang = float(np.degrees(np.arctan((d.r_eng_casing-rc)/max(x1-x0, 1e-9))))
-    return dict(half_angle_deg=ang, x_diffuser_start_m=x0, x_diffuser_end_m=float(x1), throat_radius_m=rc, free_annulus_volume_m3=float(d.free_volume()),
+# Inlet geometry (inlet/nozzle workstream, PR #27 inlet_nozzle/): constant-area throat of length x0 at the capture radius, then a straight conical diffuser of
+# half-angle theta up to the engine-casing radius (then constant to the engine face). Their recommendation: x0 = 0.05 m, theta = 2.4 deg, plus blow-in doors.
+# The Rev E baseline (x0 = 0.20 m, diffuser ending 0.15 m ahead of the face, 2.43 deg) is kept as the reference option.
+INLET_DEFAULT = dict(throat_length_m=0.05, diffuser_half_angle_deg=2.4)      # param keys: inlet.throat_len_m, inlet.diffuser_half_angle_deg (Rev E.3 naming)      # used when neither params nor overrides give a selection
+INLET_OPTIONS = {"RevE baseline (x0 0.20 m)": None, "inlet thread: 0.05 m throat, 2.4 deg": (0.05, 2.4), "0.05 m throat, 2.8 deg": (0.05, 2.8), "0.05 m throat, 3.5 deg": (0.05, 3.5), "fuel thread: 2.8 deg, diffuser ends 0.15 m ahead of face": ("end", 2.8)}
+def _duct(d, P, sel, xs):
+    """Duct inner-radius profile for selection sel = None (Rev E baseline) or (x0, theta_deg)."""
+    rc = float(np.sqrt(d.inlet_capture_area(P["mission"]["altitude_test_m"])/np.pi)); rcas = float(d.r_eng_casing); x1 = float(d.x_eng_face-0.15)
+    rd = np.array(d.duct_radius(baseline=True), float)
+    if sel is not None:
+        x0, th = sel
+        if x0 == "end": x0 = max(x1-(rcas-rc)/np.tan(np.radians(th)), 0.20)       # fuel-thread definition: shorter diffuser ending at the same station as Rev E
+        rn = np.minimum(rc+np.maximum(d.x-x0, 0.0)*np.tan(np.radians(th)), rcas); rd = np.where(d.x < x1, np.where(d.x < x0, rc, rn), rd)
+        ang = float(th); xs0 = float(x0); xe = float(min(x0+(rcas-rc)/np.tan(np.radians(th)), x1))
+    else:
+        xs0 = 0.2; xe = x1; ang = float(np.degrees(np.arctan((rcas-rc)/(x1-xs0))))
+    vol_free = float(np.trapezoid(np.maximum(d.fus_area()-np.pi*rd**2, 0), d.x))
+    mb = (d.x >= 0.30) & (d.x <= x1); vol_bay = float(np.trapezoid(np.maximum(d.fus_area()-np.pi*rd**2, 0)[mb], d.x[mb]))
+    return dict(half_angle_deg=ang, free_annulus_fuel_bay_m3=vol_bay, x_throat_end_m=xs0, x_diffuser_end_m=xe, throat_radius_m=rc, casing_radius_m=rcas, free_annulus_volume_m3=vol_free,
                 stations=[[float(x), float(np.interp(x, d.x, rd))] for x in xs])
 
-def _inlet(P, d, xs):
-    sel = P.get("inlet", {}).get("diffuser_half_angle_deg")
-    wall = np.interp(xs, d.x, d.r_min()-d.duct_radius())
+def _doors(P):
+    """Blow-in doors (inlet workstream): params block inlet.doors if present, else the snapshot of inlet_nozzle/params_doors.json. Flush in the cowl wall: no OML change."""
+    from .sync_external import load
+    D = P.get("inlet", {}).get("doors"); src = "params inlet.doors"
+    if D is None:
+        t = load("inlet_doors")
+        if not t: return None
+        D, src = t["data"], t["_source"]
+    D = {k: v for k, v in D.items() if not k.startswith("_")}
+    n = int(D["count"]); D["angles_deg"] = [45.0+360.0/n*i for i in range(n)]; D["source"] = src; return D
+
+def _inlet(P, d, xs, sel, sel_source):
+    sd = _duct(d, P, sel, xs); oml = np.interp(xs, d.x, d.r)
     return dict(x_lip_m=0.0, capture_area_m2=float(d.inlet_capture_area(P["mission"]["altitude_test_m"])), design_altitude_m=P["mission"]["altitude_test_m"],
-                lip_edge_m=P["inlet"].get("lip_edge_m"), lip_bevel_m=P["inlet"].get("lip_bevel_m"), selected_diffuser_param_deg=sel,
-                duct=_duct(P, sel, xs), duct_wall_stations=[[float(x), float(w)] for x, w in zip(xs, wall)],
-                diffuser_options={"baseline": _duct(P, None, xs), **{"%.1f deg" % t: _duct(P, t, xs) for t in DIFFUSER_OPTIONS_DEG}})
+                lip_edge_m=P["inlet"].get("lip_edge_m"), lip_bevel_m=P["inlet"].get("lip_bevel_m"), selection=dict(throat_length_m=(sel[0] if sel else 0.20), half_angle_deg=(sel[1] if sel else None), source=sel_source),
+                duct=sd, duct_to_oml_gap_stations=[[float(x), float(g)] for x, g in zip(xs, oml-np.array([q[1] for q in sd["stations"]]))], doors=_doors(P),
+                diffuser_options={k: _duct(d, P, v, xs) for k, v in INLET_OPTIONS.items()})
+
+def _hot_section():
+    """Aft hot-section layers from the inlet/nozzle workstream (cad_dims.json, thermal study; ASSUMED values): Ti shell, blanket, foil."""
+    return dict(source="inlet_nozzle/results/cad_dims.json (PR #27)", skin_Ti_m=0.0008, blanket_m=0.004, foil_m=0.0001, nozzle="fixed convergent, NPR 3.4-3.9", note="engine casing must taper: envelope r 0.081 m at engine exit vs casing 0.117 m (vendor drawing open)")
 
 def _components(P, d):
     """Geometry published by other workstreams (snapshots in geom/external/, see sync_external.py); absent entries are skipped."""
@@ -81,7 +102,12 @@ def resolve(P=None, overrides=None):
     from ..export_reve import geometry as _geom      # reuses the verified Rev E derivation (Design + canard_surface + RevE CG)
     from ..reve import load_E
     from ..aero import Aero
-    P = P or load_E(); H = params_hash(P); P = _apply(P, overrides); g, d, can, R = _geom(P); A = Aero(d)
+    P = P or load_E(); H = params_hash(P); P = _apply(P, overrides)
+    inl = P.get("inlet", {}); th = inl.get("diffuser_half_angle_deg"); x0 = inl.get("throat_len_m", inl.get("throat_length_m"))
+    if th is None and x0 is None: sel, src = (INLET_DEFAULT["throat_length_m"], INLET_DEFAULT["diffuser_half_angle_deg"]), "default = inlet thread recommendation (PR #27)"
+    else: sel, src = (x0 if x0 is not None else 0.05, th if th is not None else 2.4), "params/overrides"
+    P = copy.deepcopy(P); P["inlet"] = {k: v for k, v in inl.items() if k not in ("diffuser_half_angle_deg", "throat_length_m", "throat_len_m", "doors")}     # Design must keep the baseline duct/OML
+    g, d, can, R = _geom(P); A = Aero(d)
     xs = np.linspace(0, d.L, 121)
     fus = dict(length_m=float(d.L), stations=[[float(x), float(np.interp(x, d.x, d.r))] for x in xs],
                max_radius_m=float(d.r.max()), wetted_m2=float(d.fus_wetted()), volume_m3=float(d.fus_volume()))
@@ -89,14 +115,14 @@ def resolve(P=None, overrides=None):
     S_net = [[float(x), float(np.interp(x, d.x, np.asarray(A.S_net_closed)))] for x in xs]
     eng = dict(model=g["engine"]["model"], x_face_m=g["engine"]["x_face"], length_m=g["engine"]["length"], diameter_m=g["engine"]["diameter"],
                x_exit_m=g["engine"]["x_face"]+g["engine"]["length"], jet_radius_m=float(d.r_jet))
-    inlet = _inlet(P, d, xs)
+    inlet = _inlet(P, d, xs, sel, src)
     out = dict(schema=SCHEMA_VERSION, name=P["name"], params_file="params/ssrc1_revE.json", params_hash=H, overrides=overrides or {}, frame="x aft from nose tip, y starboard, z up, origin at nose tip",
                units="SI (m, kg, deg); US customary conversions are done by consumers", design_mach=P["mission"]["mach_target"], design_altitude_m=P["mission"]["altitude_test_m"],
                reference=dict(S_ref_m2=float(d.wing["area"]), c_ref_m=float(d.wing["mac"]), b_ref_m=float(d.wing["span"])),
                cg=dict(x_dash_m=g["x_cg_dash"], mass_dash_kg=g["mass_dash_kg"], x_cg_param_m=float(P["cg_frac_L"]*d.L), mtow_kg=P["mission"]["mtow_kg"]),
                fuselage=fus, area_net_closed=dict(units="x [m], S [m2]", data=S_net), inlet=inlet, engine=eng,
                surfaces=[_surf(d.wing, "wing", "wing"), _surf(can, "canard", "canard"), _surf(d.vtail, "fin", "fin", vertical=True)],
-               components=_components(P, d), regeneration=["python3 -m ssrc.master.gen_vsp", "python3 -m ssrc.master.gen_freecad", "python3 -m ssrc.master.gen_cfd"])
+               components=dict(_components(P, d), aft_hot_section=_hot_section()), regeneration=["python3 -m ssrc.master.gen_vsp", "python3 -m ssrc.master.gen_freecad", "python3 -m ssrc.master.gen_cfd"])
     return out
 
 def write(P=None, path=MASTER_PATH, overrides=None):
@@ -108,5 +134,8 @@ def load_master(path=MASTER_PATH, check=True):
     return m
 
 if __name__ == "__main__":
-    ov = {"inlet.diffuser_half_angle_deg": float(sys.argv[sys.argv.index("--diffuser")+1])} if "--diffuser" in sys.argv else None
+    ov = {}
+    if "--diffuser" in sys.argv: ov["inlet.diffuser_half_angle_deg"] = float(sys.argv[sys.argv.index("--diffuser")+1])
+    if "--throat" in sys.argv: ov["inlet.throat_len_m"] = float(sys.argv[sys.argv.index("--throat")+1])
+    ov = ov or None
     m = write(overrides=ov); print("wrote", MASTER_PATH, "hash", m["params_hash"], "surfaces", [s["name"] for s in m["surfaces"]])

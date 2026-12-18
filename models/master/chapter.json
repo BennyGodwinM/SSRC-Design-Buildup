@@ -36,8 +36,14 @@
    "source": "models/openvsp/vspaero_results.json"
   },
   {
+   "name": "Blow-in doors (inlet thread): 4 flush flaps, total area / mass",
+   "us": "2.23 in\u00b2 / 0.088 lb",
+   "si": "14.4 cm\u00b2 / 0.040 kg",
+   "source": "inlet_nozzle/params_doors.json (PR #27); markers in .vsp3 and FCStd, no OML change"
+  },
+  {
    "name": "FreeCAD expression-bound properties",
-   "us": "730",
+   "us": "763",
    "si": "",
    "source": "models/freecad/freecad_summary.json; edit-and-recompute test passed"
   },
@@ -108,31 +114,49 @@
    ]
   },
   {
-   "caption": "TBL 1.3  Diffuser options (OML unchanged): free annulus volume for fuel",
+   "caption": "TBL 1.3  Inlet duct options (OML unchanged): free annulus between duct and OML",
    "head": [
     "Option",
     "Half-angle [deg]",
-    "Diffuser start x [ft (m)]",
-    "Free annulus volume [ft\u00b3 (m\u00b3)]"
+    "Throat ends x [ft (m)]",
+    "Free annulus, fuel bay x 1.0-5.9 ft [L]",
+    "Free annulus, whole body [L]"
    ],
    "rows": [
     [
-     "baseline",
+     "RevE baseline (x0 0.20 m)",
      "2.43",
-     "0.66 (0.201)",
-     "0.401 (0.0114)"
+     "0.66 (0.200)",
+     "6.7",
+     "11.4"
     ],
     [
-     "2.8 deg",
+     "inlet thread: 0.05 m throat, 2.4 deg",
+     "2.40",
+     "0.16 (0.050)",
+     "2.2",
+     "6.5"
+    ],
+    [
+     "0.05 m throat, 2.8 deg",
+     "2.80",
+     "0.16 (0.050)",
+     "0.6",
+     "4.8"
+    ],
+    [
+     "0.05 m throat, 3.5 deg",
+     "3.50",
+     "0.16 (0.050)",
+     "0.6",
+     "4.7"
+    ],
+    [
+     "fuel thread: 2.8 deg, diffuser ends 0.15 m ahead of face",
      "2.80",
      "1.35 (0.411)",
-     "0.515 (0.0146)"
-    ],
-    [
-     "3.5 deg",
-     "3.51",
-     "2.27 (0.692)",
-     "0.666 (0.0188)"
+     "9.9",
+     "14.6"
     ]
    ]
   },
@@ -170,6 +194,16 @@
      "4"
     ],
     [
+     "leg_main_R axle z -100 mm -> leg volume ratio",
+     "1.35",
+     "1.35"
+    ],
+    [
+     "leg_main_R axle z -100 mm -> lowest z minus axle z [mm]",
+     "-3.043",
+     "-3.043"
+    ],
+    [
      "L x1.05 -> fuselage xmax [m]",
      "2.94",
      "2.94"
@@ -184,7 +218,7 @@
    "source": "ssrc.master.figs"
   }
  ],
- "body_md": "**Interface.** `params/ssrc1_revE.json` is resolved by `ssrc.master.interface` into `geom/ssrc_master.json` (schema v1, SI, hash-stamped; spec in docs/master/INTERFACE.md). Generators read only that file: `gen_vsp` (OpenVSP .vsp3 via the Python API), `gen_freecad` (FCStd with a parameter spreadsheet, STEP), `gen_cfd` (closed body + surfaces STL), `analyze_vsp`, `vspaero_run`. `build_all` runs the chain and `check_regen` is the CI-style gate.\n\n**Verification that files actually open.** OpenVSP 3.57.1 was compiled headless from source (no prebuilt binary reachable) and FreeCAD 26.3 installed from conda-forge. The .vsp3 is re-read and its areas, spans and positions compared to the master file; the FCStd shapes are validated and their volumes equal the CadQuery volumes to machine precision.\n\n**Area rule.** OpenVSP WaveDrag was run on the blunt solid body (flat nose and base faces, enormous in theory: 0.23 m\u00b2 at M1.02) and on the inlet-removed closed equivalent body used by CFD. On the latter OpenVSP gives about 1.6 to 3 times the in-house 14-term Fourier solver (which includes no canard), the same direction as the series truncation error already found by CFD in Rev B. The CFD fuselage table remains the authority for fuselage drag; neither slender-body number includes inlet spillage, friction or base drag.\n\n**Propulsion, diffuser and components.** The master carries the inlet duct (selected diffuser half-angle; options baseline 2.43, 2.8 and 3.5 deg), the engine envelope, and gear, elevon, spar, fuel-tank and fuselage-zone geometry published by other workstreams (snapshots with git provenance in geom/external/). `python3 -m ssrc.master.interface --diffuser 3.0` re-resolves the whole chain; the check confirms the duct changes in the master, OpenVSP and FreeCAD while the wing does not move.\n\n**FreeCAD is expression-driven.** About 730 properties (fuselage and duct circles, sketch constraints of every airfoil section, placements, engine, fuel boxes, wheels) are bound to the Params spreadsheet. Six cell edits (span, t/c, canard position, engine diameter, wheel radius, length) were applied headlessly and every shape followed (TBL 1.4).\n\n**VSPAERO.** The solver crashes (free(): invalid pointer) on the blunt fuselage with the wing-root mesh. With the inlet-removed closed equivalent fuselage it runs (about 20 min per case set) but returns non-physical results (CL not monotonic in alpha: 0.05, 0.04, 0.04 at 0, 2, 4 deg, M0.3), so the usable run is the thin wing, canard and fin only (CL_alpha 2.14 per rad at M0.3). It is valid only for M<1 (Prandtl-Glauert); its static margin ignores the fuselage and is a vortex-lattice screen, not the CFD-calibrated margin in reve.py. Full-airframe VSPAERO is therefore NOT achieved.",
+ "body_md": "**Interface.** `params/ssrc1_revE.json` is resolved by `ssrc.master.interface` into `geom/ssrc_master.json` (schema v1, SI, hash-stamped; spec in docs/master/INTERFACE.md). Generators read only that file: `gen_vsp` (OpenVSP .vsp3 via the Python API), `gen_freecad` (FCStd with a parameter spreadsheet, STEP), `gen_cfd` (closed body + surfaces STL), `analyze_vsp`, `vspaero_run`. `build_all` runs the chain and `check_regen` is the CI-style gate.\n\n**Verification that files actually open.** OpenVSP 3.57.1 was compiled headless from source (no prebuilt binary reachable) and FreeCAD 26.3 installed from conda-forge. The .vsp3 is re-read and its areas, spans and positions compared to the master file; the FCStd shapes are validated and their volumes equal the CadQuery volumes to machine precision.\n\n**Area rule.** OpenVSP WaveDrag was run on the blunt solid body (flat nose and base faces, enormous in theory: 0.23 m\u00b2 at M1.02) and on the inlet-removed closed equivalent body used by CFD. On the latter OpenVSP gives about 1.6 to 3 times the in-house 14-term Fourier solver (which includes no canard), the same direction as the series truncation error already found by CFD in Rev B. The CFD fuselage table remains the authority for fuselage drag; neither slender-body number includes inlet spillage, friction or base drag.\n\n**Propulsion, diffuser and components.** The master carries the inlet duct (default = inlet thread recommendation: 0.05 m constant-area throat then 2.4 deg half-angle cone, PR #27; options: Rev E baseline, 2.8 and 3.5 deg, fuel-thread 2.8 deg), blow-in doors (4 flush flaps, 2.23 in\u00b2), the aft hot-section layers, the engine envelope, and gear, elevon, spar, fuel-tank and fuselage-zone geometry published by other workstreams (snapshots with git provenance in geom/external/). `python3 -m ssrc.master.interface --diffuser 3.0` re-resolves the whole chain; the check confirms the duct changes in the master, OpenVSP and FreeCAD while the wing does not move.\n\n**Conflict to resolve (inlet vs fuel).** With the inlet thread's 0.05 m throat the gross annulus between duct and skin in the fuel bay (x 1.0 to 5.9 ft) drops from 6.7 L (Rev E) to 2.2 L at 2.4 deg, while 3.7 kg of fuel needs a 5.1 L bag. The fuel thread's 2.8 deg option (diffuser ending 0.15 m ahead of the face) gives 9.9 L but a longer constant-area throat and about 20 N less thrust (inlet thread, RANS). Both cannot be adopted as published.\n\n**FreeCAD is expression-driven.** About 760 properties (fuselage and duct circles, sketch constraints of every airfoil section, placements, engine, fuel boxes, wheels) are bound to the Params spreadsheet. Eight cell edits (span, t/c, canard position, engine diameter, wheel radius, leg axle height giving leg length and tilt, fuselage length) were applied headlessly and every shape followed (TBL 1.4).\n\n**VSPAERO.** The solver crashes (free(): invalid pointer) on the blunt fuselage with the wing-root mesh. With the inlet-removed closed equivalent fuselage it runs (about 20 min per case set) but returns non-physical results (CL not monotonic in alpha: 0.05, 0.04, 0.04 at 0, 2, 4 deg, M0.3), so the usable run is the thin wing, canard and fin only (CL_alpha 2.14 per rad at M0.3). It is valid only for M<1 (Prandtl-Glauert); its static margin ignores the fuselage and is a vortex-lattice screen, not the CFD-calibrated margin in reve.py. Full-airframe VSPAERO is therefore NOT achieved.",
  "sources": [
   {
    "key": "OpenVSP",
@@ -204,10 +238,10 @@
  ],
  "open_items": [
   "VSPAERO full airframe not achieved: blunt body crashes, closed equivalent body gives non-physical CL(alpha); needs a body-wake/intersection fix or a panel code with proper body handling",
-  "Inlet thread has not published geometry: diffuser angle is a parameter/override only; update when it does",
+  "Inlet duct profile follows the inlet thread's definition (PR #27); update when the thread changes it. Inlet vs fuel annulus conflict is open",
   "Gear, wing-structure, fuselage and fuel geometry are snapshots from unmerged PR branches (geom/external); rerun sync_external after merges",
   "Other workstreams (FEA, CFD meshing) should read geom/ssrc_master.json",
   "OpenVSP duct/engine are visual surfaces, not flow-solved",
-  "Gear legs in FreeCAD are fixed cylinders (not expression-bound)"
+  "Door positions on the cowl are not designed yet (area only)"
  ]
 }

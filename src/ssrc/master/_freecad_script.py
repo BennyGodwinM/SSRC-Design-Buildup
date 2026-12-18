@@ -88,6 +88,15 @@ for s in m["surfaces"]:
     secs = [root, tipR]
     if not fin: secs = [section(n, s, "tipL", "-" + E(n+"_semi"), xt_e, -s["semi_m"], xt, n+"_ct", s["tip_chord_m"], fin)] + secs
     lf = doc.addObject("Part::Loft", n.capitalize()); lf.Sections = secs; lf.Solid = True; lf.Ruled = True; surfs[n] = lf
+# ---------------- blow-in doors: flat flaps flush in the cowl (thin boxes at hinge x, radial position, 4 circumferential angles); size/position bound to cells
+dr = m["inlet"].get("doors")
+if dr:
+    P("door_length", dr["length_m"], "m"); P("door_width", dr["width_m"], "m"); P("door_x_hinge", dr["x_hinge_m"], "m"); P("door_radial", dr["radial_pos_m"], "m")
+    for i, ang in enumerate(dr["angles_deg"]):
+        rot = App.Rotation(V(1, 0, 0), ang-0.0)
+        loc = rot.multVec(V(0, -dr["width_m"]*500, dr["radial_pos_m"]*1000))
+        b = doc.addObject("Part::Box", "BlowInDoor_%d" % (i+1)); b.Length = dr["length_m"]*1000; b.Width = dr["width_m"]*1000; b.Height = 0.8
+        b.Placement = App.Placement(V(dr["x_hinge_m"]*1000, loc.y, loc.z), rot); fexpr(b, "Length", E("door_length")); fexpr(b, "Width", E("door_width")); fexpr(b, "Placement.Base.x", E("door_x_hinge"))
 # ---------------- landing gear (wheels expression-bound; legs fixed from the gear workstream's file)
 g = m["components"].get("gear")
 if g:
@@ -97,17 +106,28 @@ if g:
         c = doc.addObject("Part::Cylinder", "Wheel_" + a); c.Radius = w["r"]*1000; c.Height = w["w"]*1000
         c.Placement = App.Placement(V(w["x"]*1000, (y+w["w"]/2)*1000, w["z"]*1000), App.Rotation(V(1, 0, 0), 90))      # axis -> -y
         fexpr(c, "Radius", E("wheel_%s_r" % a)); fexpr(c, "Height", E("wheel_%s_w" % a)); fexpr(c, "Placement.Base.x", E("wheel_%s_x" % a)); fexpr(c, "Placement.Base.y", "%s + %s / 2" % (E("wheel_%s_y" % a), E("wheel_%s_w" % a))); fexpr(c, "Placement.Base.z", E("wheel_%s_z" % a))
-    for i, lg in enumerate(g["main_legs"]):
-        r0, r1 = V(*[1000*q for q in lg["root"]]), V(*[1000*q for q in lg["axle"]]); d = r1 - r0
-        c = doc.addObject("Part::Cylinder", "Leg_main_%d" % i); c.Radius = 6; c.Height = d.Length; c.Placement = App.Placement(r0, App.Rotation(V(0, 0, 1), d))
+    # legs: cylinder from root to axle; length and orientation computed from the root/axle cells by expressions (axis = z x d, angle = acos(dz/|d|))
+    rN = r_at(st, g["wheel_nose"]["x"])
+    legs = [("main_R", g["main_legs"][0]["root"], g["main_legs"][0]["axle"]), ("main_L", g["main_legs"][1]["root"], g["main_legs"][1]["axle"]),
+            ("nose", [g["wheel_nose"]["x"], 0.0, -rN], [g["wheel_nose"]["x"], 0.0, g["wheel_nose"]["z"]])]
+    P("leg_r", 0.006, "m", "leg radius (ASSUMED 12 mm dia)")
+    for nm, ro, ax in legs:
+        for tag, v in (("root", ro), ("axle", ax)):
+            for k, c_ in zip("xyz", v): P("leg_%s_%s_%s" % (nm, tag, k), c_, "m")
+        pre = "Params.leg_%s_" % nm; dx = "(%saxle_x - %sroot_x)" % (pre, pre); dy = "(%saxle_y - %sroot_y)" % (pre, pre); dz = "(%saxle_z - %sroot_z)" % (pre, pre)
+        r0, r1 = V(*[1000*q for q in ro]), V(*[1000*q for q in ax]); d = r1 - r0
+        c = doc.addObject("Part::Cylinder", "Leg_" + nm); c.Radius = 6; c.Height = d.Length; c.Placement = App.Placement(r0, App.Rotation(V(0, 0, 1), d))
+        fexpr(c, "Radius", E("leg_r")); fexpr(c, "Height", "sqrt(%s^2 + %s^2 + %s^2)" % (dx, dy, dz))
+        fexpr(c, "Placement.Base.x", pre + "root_x"); fexpr(c, "Placement.Base.y", pre + "root_y"); fexpr(c, "Placement.Base.z", pre + "root_z")
+        fexpr(c, "Placement.Rotation.Axis", "vector(-%s / 1 m, %s / 1 m, 0)" % (dy, dx)); fexpr(c, "Placement.Rotation.Angle", "acos(%s / sqrt(%s^2 + %s^2 + %s^2))" % (dz, dx, dy, dz))
 doc.recompute()
 # ---------------- results
 objs = {"fuselage_oml": fus, "fuselage_shell": cut2, "engine": engine, "inlet_duct_void": void, **{k: v for k, v in surfs.items()}}
 for o in doc.Objects:
-    if o.Name.startswith(("FuelAnnulus", "Wheel_", "Leg_")): objs[o.Name] = o
-vol = {k: float(o.Shape.Volume)/1e9 for k, o in objs.items()}
-bb = {k: [*[float(q)/1e3 for q in (lambda b: (b.XMin, b.XMax, b.YMin, b.YMax, b.ZMin, b.ZMax))(o.Shape.optimalBoundingBox(True, False))]] for k, o in objs.items()}
-ok = {k: bool(o.Shape.isValid()) for k, o in objs.items()}
+    if o.Name.startswith(("FuelAnnulus", "Wheel_", "Leg_", "BlowInDoor")): objs[o.Name] = o
+vol = {k: (0.0 if o.Shape.isNull() else float(o.Shape.Volume)/1e9) for k, o in objs.items()}
+bb = {k: None if (o.Shape.isNull() or o.Shape.Volume <= 0) else [*[float(q)/1e3 for q in (lambda b: (b.XMin, b.XMax, b.YMin, b.YMax, b.ZMin, b.ZMax))(o.Shape.optimalBoundingBox(True, False))]] for k, o in objs.items()}
+ok = {k: (bool(o.Shape.isValid()) if not o.Shape.isNull() else False) for k, o in objs.items()}
 bad = [o.Name for o in doc.Objects if "Invalid" in o.State or "Error" in str(o.State)]
 doc.saveAs(os.path.join(out, "ssrc1_revE.FCStd"))
 import Import

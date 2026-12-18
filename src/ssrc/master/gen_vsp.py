@@ -56,6 +56,14 @@ def build(m=None, outdir=OUT, nfus=81):
     dst = np.array(m["inlet"]["duct"]["stations"]); e = m["engine"]; xd = e["x_face_m"]
     duct = _fuselage(vsp, "InletDuct", xd, lambda x: np.interp(x, dst[:, 0], dst[:, 1]), 60, False)
     eng = _fuselage(vsp, "Engine", e["length_m"], lambda x: e["diameter_m"]/2, 8, True); _set(vsp, eng, "X_Rel_Location", "XForm", xd)
+    # blow-in door markers (flush in the cowl wall, hinge at the forward edge): small pods at hinge x, radial position, circumferential angles; mass in master
+    dr = m["inlet"].get("doors")
+    if dr:
+        for i, ang in enumerate(dr["angles_deg"]):
+            pd = vsp.AddGeom("POD"); vsp.SetGeomName(pd, "BlowInDoor_%d" % (i+1))
+            _set(vsp, pd, "Length", "Design", dr["length_m"]); _set(vsp, pd, "FineRatio", "Design", dr["length_m"]/max(dr["width_m"], 1e-6))
+            _set(vsp, pd, "X_Rel_Location", "XForm", dr["x_hinge_m"]); _set(vsp, pd, "Y_Rel_Location", "XForm", dr["radial_pos_m"]*np.sin(np.radians(ang))); _set(vsp, pd, "Z_Rel_Location", "XForm", dr["radial_pos_m"]*np.cos(np.radians(ang)))
+            vsp.SetSetFlag(pd, 7, True)
     vsp.SetSetName(7, "Propulsion")
     for g in (duct, eng): vsp.SetSetFlag(g, 7, True)
     extra = dict(inlet_duct=duct, engine=eng)

@@ -24,7 +24,9 @@ Change a design parameter → edit `params/ssrc1_revE.json` (or run `python3 -m 
 | Key | Content |
 |---|---|
 | `overrides` | dotted-key study overrides applied on top of the params, e.g. `python3 -m ssrc.master.interface --diffuser 3.0` sets `inlet.diffuser_half_angle_deg` (also readable from the params file; the OML never moves with it) |
-| `inlet.duct` | selected duct inner-radius stations, diffuser half-angle, start/end x, throat radius, free annulus volume |
+| `inlet.duct`, `inlet.selection` | selected duct profile: constant-area throat to x0 (default 0.05 m, params key `inlet.throat_len_m`) then cone of `inlet.diffuser_half_angle_deg` (default 2.4) to the casing radius (inlet thread, PR #27); free annulus volumes (whole body and fuel bay) |
+| `inlet.doors` | blow-in doors from `inlet_nozzle/params_doors.json`: 4 flaps, 0.030 x 0.012 m, hinge x 0.08 m, r 0.052 m, 45/135/225/315 deg, 14.4 cm2, 0.040 kg; flush in the cowl (no OML change); VSP pod markers and FreeCAD thin boxes; add the 0.040 kg to the mass model; drawing note: forward hinge, spring-closed |
+| `components.aft_hot_section` | Ti shell 0.8 mm, blanket 4 mm, foil, nozzle type (inlet thread) |
 | `inlet.diffuser_options` | `baseline` (2.43 deg), `2.8 deg`, `3.5 deg` profiles and free annulus volumes (fuel thread: 2.8 deg frees volume for the 3.7 kg of fuel) |
 | `inlet.duct_wall_stations` | wall thickness profile (duct to OML inner skin) |
 | `components.gear` | main legs (root/axle), wheels, mount ring, tipback summary (gear thread) |

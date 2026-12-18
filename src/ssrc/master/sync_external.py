@@ -8,6 +8,7 @@ SOURCES = {  # name: (branch, path, keep-keys or None)
     "gear_summary": ("claude/project-thread-rrsxq7", "analysis/gear/geometry.json", ["xm", "xn", "H", "ym", "r_tail", "theta_tailstrike_deg", "checks"]),
     "wing_struct": ("claude/project-thread-j22e06", "wingstruct/cad/wing_geometry.json", ["geometry"]),
     "fuselage_struct": ("claude/project-thread-6fyw4l", "fuselage/data/fus_design.json", ["zones", "engine", "length"]),
+    "inlet_doors": ("claude/project-thread-h70ud3", "inlet_nozzle/params_doors.json", None),
     "fuel": ("claude/project-thread-comtdd", "fuel_thermal/analysis/cad.json", ["tank_volume_L", "hopper_L", "theta_deg"]),
 }
 def git(*a): return subprocess.run(["git", "-C", ROOT, *a], capture_output=True, text=True, check=True).stdout

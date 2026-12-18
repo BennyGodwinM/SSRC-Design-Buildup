@@ -15,7 +15,7 @@ def readback(vsp, m):
             xs_ = vsp.GetXSecSurf(g, 0); N = vsp.GetNumXSec(xs_); L_ = vsp.GetParmVal(vsp.GetParm(g, "Length", "Design")); dst = np.array(m["inlet"]["duct"]["stations"])
             err = max(abs(vsp.GetParmVal(vsp.GetXSecParm(vsp.GetXSec(xs_, i), "Circle_Diameter"))/2 - np.interp(L_*i/(N-1), dst[:, 0], dst[:, 1])) for i in range(N))
             rows[n] = dict(length_m=(L_, m["engine"]["x_face_m"]), max_radius_err_m=(err, 0.0)); continue
-        if n in ("FuselageEq", "Engine"): continue
+        if n in ("FuselageEq", "Engine") or n.startswith("BlowInDoor"): continue
         if n == "Fuselage":
             L = vsp.GetParmVal(vsp.GetParm(g, "Length", "Design")); rows[n] = dict(length_m=(L, m["fuselage"]["length_m"]))
         else:

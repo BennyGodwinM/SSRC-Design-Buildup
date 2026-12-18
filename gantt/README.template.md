@@ -23,7 +23,7 @@ Sources: [`docs/research/`](https://github.com/BennyGodwinM/SSRC-Design-Buildup/
 
 ## Current design: SSRC-1 Rev E (canard-delta, layout C)
 
-Rev E adopts layout C from the trade study as a full parametric design (draft [PR #12](https://github.com/BennyGodwinM/SSRC-Design-Buildup/pull/12), `params/ssrc1_revE.json`). Mass is 24.85 kg (54.8 lb) against the 24.9 kg cap, a margin of 0.05 kg, after reduction MR7 (wing skin 0.55 mm); the fin grew to 0.11 m2 for landing Dutch roll. A new validated vortex-lattice solver shows the canard wake cuts wing lift to about 0.80x, which the trade study had assumed was zero. Two sign errors in `stability.py` (Cn_r, Cl_b) were fixed, so the earlier "unstable Dutch roll" in Rev A to D was partly an artifact. 3-D CFD of Rev E is running; numbers below are the **Rev D** baseline it started from.
+Rev E adopts layout C from the trade study as a full parametric design (draft [PR #12](https://github.com/BennyGodwinM/SSRC-Design-Buildup/pull/12), `params/ssrc1_revE.json`). The configuration-level estimate was 24.85 kg against the 24.9 kg cap (0.05 kg margin), but the bottom-up mass model (draft PR #17, 2026-12-18) puts launch mass at 26.77 kg, **1.87 kg over the cap**, so a mass-recovery decision is open; the fin grew to 0.11 m2 for landing Dutch roll. A new validated vortex-lattice solver shows the canard wake cuts wing lift to about 0.80x, which the trade study had assumed was zero. Two sign errors in `stability.py` (Cn_r, Cl_b) were fixed, so the earlier "unstable Dutch roll" in Rev A to D was partly an artifact. 3-D CFD of Rev E is running; numbers below are the **Rev D** baseline it started from.
 
 ### Rev D baseline (reference)
 

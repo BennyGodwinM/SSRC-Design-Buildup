@@ -2,7 +2,7 @@ name: Deploy Gantt to GitHub Pages
 on:
   push:
     branches: [main]
-    paths: ["README.md", "gantt/**", "trade/site/**", ".github/workflows/pages.yml"]
+    paths: ["README.md", "gantt/**", "trade/site/**", "deliver/site/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -25,6 +25,7 @@ jobs:
         with:
           enablement: true
       - run: mkdir _site && cp -r gantt/index.html gantt/data _site/ && mkdir -p _site/trade && cp -r trade/site/. _site/trade/
+      - run: if [ -d deliver/site ]; then mkdir -p _site/design && cp -r deliver/site/. _site/design/; fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

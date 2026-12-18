@@ -2,7 +2,7 @@
 
 Design of a 25 kg (55 lb) air-breathing RC aircraft for the Boom Supersonic prize, taken from conceptual design to per-component design, test and flight. Chief engineer: Benny. Units: US customary with SI in parentheses in text; model code is SI.
 
-**Live pages:** [Program Gantt](https://bennygodwinm.github.io/SSRC-Design-Buildup/) · [Layout trade study](https://bennygodwinm.github.io/SSRC-Design-Buildup/trade/) · [Concept wiki](https://bennygodwinm.github.io/SSRC-Design-Buildup/trade/wiki/)
+**Live pages:** [Program Gantt](https://bennygodwinm.github.io/SSRC-Design-Buildup/) · [Layout trade study](https://bennygodwinm.github.io/SSRC-Design-Buildup/trade/) · [Concept wiki](https://bennygodwinm.github.io/SSRC-Design-Buildup/trade/wiki/) · [Rev E design: airplane page, slides, full report](https://bennygodwinm.github.io/SSRC-Design-Buildup/design/) (published from `deliver/site/` once the deliverables pipeline, draft PR #15, is merged; until then this link 404s)
 
 > This README has two kinds of content. The **Status snapshot** and **Schedule** sections are generated from [`gantt/data/schedule.json`](gantt/data/schedule.json) by `python3 gantt/build_readme.py`; do not edit them by hand. Everything else lives in [`gantt/README.template.md`](gantt/README.template.md). See [Keeping this up to date](#keeping-this-up-to-date).
 
@@ -88,6 +88,7 @@ Benny rejected the Rev D wing/tail layout and asked for the configuration to be 
 |---|---|
 | `gantt/` | Gantt page (`index.html`), data (`data/schedule.json`), validator, README generator |
 | `trade/` | Layout trade report and concept wiki (`site/`), generator (`build/`), data (`data/`) |
+| `deliver/` | Deliverables pipeline (report, deck, workbook, airplane page); `deliver/site/` is published at `/design/` (after PR #15 merges) |
 | `.github/workflows/pages.yml` | Validates, checks README freshness, deploys Pages |
 
 ## Keeping this up to date

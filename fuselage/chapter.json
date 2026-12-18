@@ -196,6 +196,8 @@
   "Local FEA: hatches, root frames, slip joint",
   "Mass decision: structure exceeds shell allocation",
   "Skin knock-down pseudo-test",
-  "FreeCAD import unverified"
+  "FreeCAD import unverified",
+  "Geometry conflict (inlet PR #27): Rev E OML radius is below the 4.61 in casing from x=7.0 ft (30 mm interference at the engine exit x=8.2 ft); needs vendor casing/tail-cone outline or +38 mm local OML growth (+0.04 kg skin, drag to Rev E thread)",
+  "If ground-run aft skin reaches 620 F, Ti forward tube (limit 600 F) becomes Inconel: +0.12 kg"
  ]
 }

@@ -1,0 +1,30 @@
+mesh_file_type = parametric
+el_type = v
+nelem_chord = 8
+type_chord = uniform
+starting_point = (/0.11952,-0.12550,0.0/)
+reference_chord_fraction = 0.0
+
+chord = 0.07968
+twist = 4.000
+airfoil = NACA0004
+
+span = 0.12550
+sweep = -43.603
+dihed = 0.0
+nelem_span = 16
+type_span = uniform
+
+chord = 0.19920
+twist = 4.000
+airfoil = NACA0004
+
+span = 0.12550
+sweep = 43.603
+dihed = 0.0
+nelem_span = 16
+type_span = uniform
+
+chord = 0.07968
+twist = 4.000
+airfoil = NACA0004

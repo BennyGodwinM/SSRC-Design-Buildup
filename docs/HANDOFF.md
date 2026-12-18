@@ -95,3 +95,21 @@ Layout C (canard-delta) adopted by the coordinator per the trade study (Benny as
 - Consequences: fuel transfer abandoned (REVE fuel_policy="forward", mass 24.60 kg, margin 0.30 kg); dash SM about -4 % at 60 % fuel, -13 % at M1.05; SAS holds it (gain margin 1.6-2, Ms 4-6). Dynamic MC needed an SAS-style autopilot (alpha feedback + kq 0.10); P(M>1.02 for 5 s) 57/68/78 % at 3/4/5 km. Gust sim M1.1 rows are not valid (unstable plant); open item.
 - reve_eval now computes landing at the landing CG (earlier numbers used the full-fuel CG).
 - Likely applies to Rev A-D (shared body-lift model): their supersonic SM is overstated. Rev D alpha=3 CFD (revD_a3) was still running; recompute its SM with Rev D CG/MAC.
+
+## Rev E key parameters (published 2026-12-18 for the parallel threads; source of truth is params/ssrc1_revE.json, built by `python3 -m ssrc.reve build` then `calibrate`)
+| Item | Value |
+|---|---|
+| Fuselage length | 2.8 m; engine JetCat P1000-class x1, tail gap 0.3 m, 8 mm shell |
+| Wing | delta, 0.25 m2, AR 1.6, taper 0.1, t/c 4 %, root LE at 2.041 m (73 % L), TE pinned at L - 0.04 m |
+| Canard | 0.035 m2, AR 1.8, taper 0.4, LE 0.62 m, t/c 4 %, 0.46 kg with servo |
+| Fin | 0.11 m2, AR 2.4, taper 0.3, t/c 4.5 %, LE 0.879 L; no horizontal tail; elevons +0.15 kg |
+| Mass | 24.60 kg, cap 24.9 kg, margin 0.30 kg; fuel 3.7 kg, one forward tank at 36 % L (transfer pump deleted); dash CG (60 % fuel) 1.943 m, full-fuel CG 1.887 m, landing (15 %) 2.016 m |
+| Drag (3-D Euler, M1.1, 3 km) | 607 N total: body 424, fin 110, canard 74; T/D 1.06 / 1.10 / 1.15 at 3 / 4 / 5 km |
+| Pitch calibration | params.cfd_pitch_cal: M1.1 neutral point 1.923 m (model 2.241 m), CLa 3.03; faded in M0.9 to 1.05 |
+| Known problem (being fixed by the Rev E integration thread) | dash static margin about -4 % at 60 % fuel; parameters above will change (canard area, fuel tank position) |
+| Flutter / FEA | wing 2.55, canard 4.16, fin 1.30; wing 275 Hz at 0.55 mm skin |
+
+## Rev E.3 (2026-12-18): layout and stability calibration status
+- Layout: engine 0.2 m forward (tail gap 0.5 m, aft taper starts 45 % along engine; axisymmetric CFD 248 N, cylindrical casing at the old gap would be 544 N), inlet throat 0.05 m (`inlet.throat_len_m`), fuel centroid 1.02 m (0.364 L) with +2.5 mm shell bump on knots 0.1-0.5 L, wing root LE 1.943 m (placed for landing SM +3 %), canard 0.035 m2, doors 0.040 kg and tailpipe sleeve 0.12 kg in the bill of mass. Mass 27.2 kg full fuel (2.3 over the cap): see analysis/revE_closure.json.
+- Calibration caveat: `cfd_pitch_cal` came from single-point alpha=3 CFD at 20 ms (not converged). Subtracting the alpha=0 run (revE_L3, same 20 ms) moves the neutral point from 1.923 m to 2.020 m (SM +2.9 % at 2.0066 m instead of -17 %); the 3-D CFD thread's alpha sweep gives about +36 %. The current design meets SM > 0 at the dash with the pessimistic (uncorrected) calibration, so it is safe either way; re-calibrate when the converged sweep lands (python3 -m ssrc.reve calibrate reads analysis/revE_cfd_alpha.json).
+- Flutter placard adopted (from PR #24): q <= 1,775 psf (85 kPa) below 10,000 ft (about M1.09 at sea level) and Mach <= 1.3 above it; the M1.1 dash at 3-5 km (q 50-60 kPa) is inside it. Fin installed first mode must be at least 67 Hz (fin thread).

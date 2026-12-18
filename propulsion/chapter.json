@@ -1,0 +1,221 @@
+{
+ "id": "propulsion",
+ "title": "Propulsion and inlet: P1000 cycle deck, installation, ECU, thrust rig",
+ "owner": "Refine P1000 engine deck and thrust",
+ "status": "draft",
+ "abstract": "A stand-alone JetCat P1000-PRO cycle deck calibrated to the V1.2 datasheet, with the Rev E duct total-pressure loss from the inlet workstream (4.6 to 5.2 %, not the 1.5 % in the original model), gives installed thrust of 189 lbf (840 N) at M1.1 and 13,100 ft and 174 lbf (775 N) at 16,400 ft: T/D 1.05 and 1.10 against Rev E CFD-corrected drag (1.11 and 1.16 with the old 1.5 % loss; 1.07 and 1.12 with the shorter 2.0 in throat). The old 842 C EGT is turbine-exit total temperature; the datasheet 750 C is a probe reading, and the offset (about 112 K) must be measured on the thrust rig. Compressor-map uncertainty puts M1.1 T/D at 16,400 ft between 0.93 and 1.10, and JetCat's stated envelope stops at Mach 0.9.",
+ "results": [
+  {
+   "name": "Installed thrust M1.10 13100 ft",
+   "us": "189 lbf",
+   "si": "840 N",
+   "source": "propulsion/deck/p1000_summary.json"
+  },
+  {
+   "name": "T/D M1.10 13100 ft (Rev E duct; map range; old 1.5 % duct; short throat)",
+   "us": "1.05 (0.85 to 1.05; 1.11; 1.07)",
+   "si": "",
+   "source": "propulsion/deck/p1000_summary.json; analysis/revE_perf.json; inlet_nozzle PR #27"
+  },
+  {
+   "name": "Installed thrust M1.10 16400 ft",
+   "us": "174 lbf",
+   "si": "775 N",
+   "source": "propulsion/deck/p1000_summary.json"
+  },
+  {
+   "name": "T/D M1.10 16400 ft (Rev E duct; map range; old 1.5 % duct; short throat)",
+   "us": "1.10 (0.93 to 1.10; 1.16; 1.12)",
+   "si": "",
+   "source": "propulsion/deck/p1000_summary.json; analysis/revE_perf.json; inlet_nozzle PR #27"
+  },
+  {
+   "name": "Installed thrust M1.20 16400 ft",
+   "us": "183 lbf",
+   "si": "814 N",
+   "source": "propulsion/deck/p1000_summary.json"
+  },
+  {
+   "name": "T/D M1.20 16400 ft (Rev E duct; map range; old 1.5 % duct; short throat)",
+   "us": "1.05 (0.84 to 1.06; 1.11; 1.08)",
+   "si": "",
+   "source": "propulsion/deck/p1000_summary.json; analysis/revE_perf.json; inlet_nozzle PR #27"
+  },
+  {
+   "name": "Turbine-exit total temperature, static (calibrated)",
+   "us": "1583 F",
+   "si": "862 C",
+   "source": "p1000_deck.py"
+  },
+  {
+   "name": "Probe-to-total EGT offset (unmeasured)",
+   "us": "201 F",
+   "si": "112 K",
+   "source": "p1000_deck.py; rig Q2"
+  }
+ ],
+ "tables": [
+  {
+   "caption": "TBL 6.1 T/D with compressor-map uncertainty and duct scenarios (installation 0.935; thrust uninstalled, lbf; drag Rev E CFD-corrected)",
+   "head": [
+    "Altitude",
+    "Mach",
+    "Net thrust lbf",
+    "Map range lbf",
+    "Probe EGT F",
+    "Drag lbf",
+    "T/D (Rev E duct)",
+    "T/D map range",
+    "T/D old duct / short throat"
+   ],
+   "rows": [
+    [
+     "13100 ft",
+     "1.02",
+     "193",
+     "165 to 194",
+     "1382",
+     "160",
+     "1.13",
+     "0.96 to 1.13",
+     "1.19 / 1.15"
+    ],
+    [
+     "13100 ft",
+     "1.10",
+     "202",
+     "164 to 202",
+     "1374",
+     "180",
+     "1.05",
+     "0.85 to 1.05",
+     "1.11 / 1.07"
+    ],
+    [
+     "13100 ft",
+     "1.20",
+     "210",
+     "161 to 215",
+     "1344",
+     "197",
+     "0.99",
+     "0.76 to 1.02",
+     "1.05 / 1.02"
+    ],
+    [
+     "16400 ft",
+     "1.02",
+     "177",
+     "159 to 177",
+     "1382",
+     "142",
+     "1.17",
+     "1.05 to 1.17",
+     "1.24 / 1.20"
+    ],
+    [
+     "16400 ft",
+     "1.10",
+     "186",
+     "158 to 186",
+     "1382",
+     "159",
+     "1.10",
+     "0.93 to 1.10",
+     "1.16 / 1.12"
+    ],
+    [
+     "16400 ft",
+     "1.20",
+     "196",
+     "157 to 197",
+     "1366",
+     "174",
+     "1.05",
+     "0.84 to 1.06",
+     "1.11 / 1.08"
+    ],
+    [
+     "19700 ft",
+     "1.02",
+     "162",
+     "153 to 162",
+     "1382",
+     "125",
+     "1.22",
+     "1.14 to 1.22",
+     "1.30 / 1.25"
+    ],
+    [
+     "19700 ft",
+     "1.10",
+     "170",
+     "152 to 170",
+     "1382",
+     "140",
+     "1.14",
+     "1.02 to 1.14",
+     "1.21 / 1.17"
+    ],
+    [
+     "19700 ft",
+     "1.20",
+     "181",
+     "151 to 181",
+     "1382",
+     "153",
+     "1.10",
+     "0.92 to 1.10",
+     "1.17 / 1.13"
+    ]
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "path": "figures/fig1_thrust_fuel.png",
+   "caption": "FIG 6.1 Installed thrust and fuel flow vs Mach and altitude (baseline, 100 % rpm, Rev E duct)",
+   "source": "propulsion/run_all.py"
+  },
+  {
+   "path": "figures/fig2_egt_td.png",
+   "caption": "FIG 6.2 Probe EGT and T/D with compressor-map uncertainty",
+   "source": "propulsion/run_all.py"
+  }
+ ],
+ "body_md": "Calibration: thrust 1,100 N (247 lbf) and SFC 0.136 kg/N/h fix turbine efficiency (0.794) and T4 (1025 C) for an assumed compressor efficiency 0.74; the choked fixed nozzle is matched at each flight condition and the ECU trims rpm if probe EGT would exceed 750 C. Flight duct recovery follows the inlet workstream screening model (loss 4.6 % at 9,840 ft, 5.2 % at 16,400 ft). Installation losses (0.935 total) are an assumed budget. ECU, start, fuel and electrical requirements follow the JetCat datasheets: 4S LiPo 5 Ah, 25 A / 220 W start peak, 400 mAh per start, 3,200 mL/min maximum fuel flow, bleed-air tank pressurisation with a 0.4 bar relief valve, operation limited to 0.9 Mach and 32,800 ft, starts to 19,700 ft and 490 ft/s. The rig plan (docs/thrust_rig_test_plan.md) has predicted gross thrust, air flow and EGT for flight-equivalent plenum conditions, plenum design, instrumentation, stop rules and decisions.",
+ "sources": [
+  {
+   "key": "S1",
+   "cite": "JetCat P1000-PRO Datasheet V1.2 (07/2025)",
+   "url": "https://hepf.com/mediafiles/downloads/JetCat/DataSheet-P1000-PRO-Versions_V1.2.pdf"
+  },
+  {
+   "key": "S2",
+   "cite": "JetCat P1000-PRO Basic Technical Information (2023-01-02)",
+   "url": "https://hepf.com/mediafiles/downloads/JetCat/P1000-BasicTechn-Information-2023-01-02.pdf"
+  },
+  {
+   "key": "S3",
+   "cite": "JetCat PRO Engines 2024 table",
+   "url": "https://www.jetcat.de/jetcat/2024/2025/JetCat%20PROEngines%202024.pdf"
+  },
+  {
+   "key": "S6",
+   "cite": "MIL-E-5008B inlet recovery fit (unverified primary)",
+   "url": ""
+  },
+  {
+   "key": "Inlet",
+   "cite": "Rev E inlet, duct, nozzle workstream (PR #27), inlet_nozzle/REPORT.md",
+   "url": ""
+  }
+ ],
+ "open_items": [
+  "Vendor written statement on operation above Mach 0.9 and compressor-face limits",
+  "Measure probe-to-total EGT offset, compressor map and engine-face recovery on the rig",
+  "Vendor tail-cone/nozzle drawing",
+  "Engine mass: datasheet ambiguous on 11.0 vs 11.35 kg; keep 12.55 kg unless weighed",
+  "Inlet distortion and surge margin (rig Phase C or CFD)"
+ ]
+}

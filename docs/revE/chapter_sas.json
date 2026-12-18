@@ -1,0 +1,168 @@
+{
+ "id": "sas",
+ "title": "Flight control, SAS and servos",
+ "owner": "Rev E integration thread",
+ "status": "draft",
+ "abstract": "A rate-and-alpha pitch SAS with a second-order servo and 15 ms latency stabilises every Rev E flight point; peak sensitivity is 1.9 or lower and the stable gain window is at least 1.5x at the transonic and dash points. A yaw damper is recommended because open-loop Dutch-roll damping is about zero at low speed after the engine moved forward. The dynamic Monte-Carlo (40 runs per altitude, SAS-style autopilot) passes the Boom run (Mach above 1.02 for 5 s, altitude held) 78 / 92 / 92 % at 3 / 4 / 5 km.",
+ "results": [
+  {
+   "name": "Peak sensitivity Ms (worst point)",
+   "us": "1.93",
+   "si": "",
+   "source": "analysis/revE_results.json sas_long"
+  },
+  {
+   "name": "MC pass 3/4/5 km",
+   "us": "78/92/92 %",
+   "si": "",
+   "source": "analysis/revE_mc.json"
+  }
+ ],
+ "tables": [
+  {
+   "caption": "Pitch loop by flight point (open-loop margin and short period, closed-loop damping, sensitivity, rate gain deg per deg/s)",
+   "head": [
+    "Point",
+    "State",
+    "SM open",
+    "wn rad/s",
+    "zeta SAS",
+    "Ms",
+    "Kq"
+   ],
+   "rows": [
+    [
+     "M0.3, 0 ft",
+     "takeoff, fuel fwd",
+     "24 %",
+     "6.2",
+     "0.50",
+     "1.17",
+     "0.092"
+    ],
+    [
+     "M0.3, 0 ft",
+     "landing, 15 % fuel fwd",
+     "3 %",
+     "2.8",
+     "0.50",
+     "1.00",
+     "0.001"
+    ],
+    [
+     "M0.6, 9,843 ft",
+     "climb, fuel fwd",
+     "23 %",
+     "10.4",
+     "0.51",
+     "1.35",
+     "0.056"
+    ],
+    [
+     "M0.8, 9,843 ft",
+     "accel, fuel fwd",
+     "22 %",
+     "14.0",
+     "0.50",
+     "1.52",
+     "0.038"
+    ],
+    [
+     "M0.9, 9,843 ft",
+     "fuel transfer aft",
+     "28 %",
+     "18.3",
+     "0.50",
+     "1.93",
+     "0.040"
+    ],
+    [
+     "M0.95, 9,843 ft",
+     "transonic, fuel aft",
+     "23 %",
+     "18.3",
+     "0.50",
+     "1.81",
+     "0.033"
+    ],
+    [
+     "M1.1, 9,843 ft",
+     "dash 3 km, fuel aft",
+     "9 %",
+     "15.0",
+     "0.50",
+     "1.23",
+     "0.011"
+    ],
+    [
+     "M1.2, 9,843 ft",
+     "dash 3 km, fuel aft",
+     "15 %",
+     "21.4",
+     "0.35",
+     "1.08",
+     "0.006"
+    ],
+    [
+     "M1.1, 16,404 ft",
+     "dash 5 km, fuel aft",
+     "9 %",
+     "13.0",
+     "0.50",
+     "1.24",
+     "0.015"
+    ]
+   ]
+  },
+  {
+   "caption": "Dynamic Monte-Carlo dash, target Mach 1.1 (N = 40)",
+   "head": [
+    "Test altitude",
+    "P(M>1.02 for 5 s)",
+    "P(M>1.08 for 5 s)"
+   ],
+   "rows": [
+    [
+     "9,843 ft (3 km)",
+     "78 %",
+     "28 %"
+    ],
+    [
+     "13,123 ft (4 km)",
+     "92 %",
+     "35 %"
+    ],
+    [
+     "16,404 ft (5 km)",
+     "92 %",
+     "35 %"
+    ]
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "path": "figs/fig_E5_sas.png",
+   "caption": "Short-period and Dutch-roll damping, open loop and with SAS.",
+   "source": "src/ssrc/reve_figs.py"
+  },
+  {
+   "path": "figs/fig_E7_gust.png",
+   "caption": "Pitch response to a 2 deg alpha gust with servo dynamics.",
+   "source": "src/ssrc/reve_sas_sim.py"
+  }
+ ],
+ "body_md": "**Pitch loop.** Rate feedback to the canard with alpha feedback only where the airframe is under-stable; second-order servo (60 rad/s, 150 rad/s supersonic) and 15 ms Pade delay; gain window from closed-loop poles. **Lateral.** Washed-out yaw rate to rudder; the open-loop Dutch roll is about zero damped at Mach 0.3 with the current mass distribution. **Autopilot for the MC.** Altitude hold with alpha feedback to Cm_alpha = -0.10 CLa and rate gain 0.10; without them the calibrated airframe never passes Mach 1.0 through the transonic dip. **Not covered:** 6-DOF, actuator failures, gusts above 2 deg, nonlinear canard stall.",
+ "sources": [
+  {
+   "key": "analysis",
+   "cite": "analysis/revE_results.json, revE_sas_sim.json, revE_mc.json",
+   "url": ""
+  }
+ ],
+ "open_items": [
+  "Servo bandwidth (>= 24 Hz) and latency (<= 15 ms) are requirements, not data-sheet facts.",
+  "Re-run lateral SAS with the CFD body Cn_beta (fin thread).",
+  "6-DOF simulation and failure cases."
+ ]
+}

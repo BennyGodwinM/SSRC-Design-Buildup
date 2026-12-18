@@ -1,0 +1,129 @@
+{
+ "zones": {
+  "Z1 nose + inlet lip": {
+   "x0": 0.0,
+   "x1": 0.35,
+   "skin": "CFRP_QI",
+   "plies": 3,
+   "pitch": 0.2,
+   "fr": [
+    0.006,
+    0.006,
+    0.001,
+    "CFRP_QI"
+   ],
+   "notes": "Al7075 knife-edge lip ring x<0.15 (CNC); sharp-lip 1 mm bevel per design.r_min"
+  },
+  "Z2 avionics + canard": {
+   "x0": 0.35,
+   "x1": 1.0,
+   "skin": "CFRP_QI",
+   "plies": 3,
+   "pitch": 0.3,
+   "fr": [
+    0.006,
+    0.007,
+    0.001,
+    "CFRP_QI"
+   ],
+   "notes": "belly avionics hatch 0.25x0.09 m; canard shaft frame at x=0.70 (Al7075 bulkhead)"
+  },
+  "Z3 fuel bay": {
+   "x0": 1.0,
+   "x1": 1.75,
+   "skin": "CFRP_QI",
+   "plies": 3,
+   "pitch": 0.3,
+   "fr": [
+    0.006,
+    0.007,
+    0.001,
+    "CFRP_QI"
+   ],
+   "notes": "annular fuel bladders between shell and duct, 8 mm annulus; skid mount at x=1.74"
+  },
+  "Z4 engine bay": {
+   "x0": 1.75,
+   "x1": 2.55,
+   "skin": "CFRP_QI",
+   "plies": 3,
+   "pitch": 0.2,
+   "fr": [
+    0.006,
+    0.008,
+    0.0015,
+    "TI64"
+   ],
+   "notes": "BMI/high-Tg skin + 3 mm aerogel (thermal option E); Ti mount rings; side access hatches x2"
+  },
+  "Z5 aft structural tube": {
+   "x0": 2.55,
+   "x1": 2.8,
+   "skin": "IN625",
+   "plies": 0,
+   "pitch": 0.15,
+   "fr": [
+    0.006,
+    0.006,
+    0.0005,
+    "IN625"
+   ],
+   "notes": "metal hot zone around tailpipe: carries fin root and wing aft spar loads; thickness set by t_metal",
+   "t_metal": 0.0004
+  }
+ },
+ "engine": {
+  "x0": 1.95,
+  "length": 0.55,
+  "mass": 12.549999999999999,
+  "thrust": 1100,
+  "r_casing": 0.117,
+  "x_cg": 2.225
+ },
+ "length": 2.8,
+ "n_parts": 25,
+ "volumes_m3": {
+  "Z1 nose + inlet lip": 5.184549574943815e-05,
+  "Z1 nose + inlet lip frame0": 1.1957135113450655e-05,
+  "Z2 avionics + canard": 0.00012179347944428834,
+  "Z2 avionics + canard frame0": 1.5701456110227943e-05,
+  "Z2 avionics + canard frame1": 1.9063691239226066e-05,
+  "Z2 avionics + canard frame2": 2.2425926368224215e-05,
+  "Z3 fuel bay": 0.00021126104051640698,
+  "Z3 fuel bay frame0": 2.298629888972383e-05,
+  "Z3 fuel bay frame1": 2.634853401872198e-05,
+  "Z3 fuel bay frame2": 2.971076914772004e-05,
+  "Z4 engine bay": 0.00021547467435700096,
+  "Z4 engine bay frame0": 3.572564550944947e-05,
+  "Z4 engine bay frame1": 3.636607124830627e-05,
+  "Z4 engine bay frame2": 3.353126106089279e-05,
+  "Z4 engine bay frame3": 2.857209573217324e-05,
+  "Z5 aft structural tube": 4.538786268505992e-05,
+  "Z5 aft structural tube frame0": 1.7940416367069895e-05,
+  "Z5 aft structural tube frame1": 1.5150885869665114e-05,
+  "MR1 Ti mount ring": 7.1477516054475e-05,
+  "MR2 Ti mount ring": 5.588956502220955e-05,
+  "lip ring Al7075": 6.160427292530138e-05,
+  "avionics longeron A": 5.600000000000006e-06,
+  "avionics longeron B": 5.600000000000006e-06,
+  "engine longeron A": 7.200000000000006e-06,
+  "engine longeron B": 7.200000000000006e-06
+ },
+ "frames": {
+  "Z1 nose + inlet lip": {
+   "frames": 1
+  },
+  "Z2 avionics + canard": {
+   "frames": 3
+  },
+  "Z3 fuel bay": {
+   "frames": 3
+  },
+  "Z4 engine bay": {
+   "frames": 4
+  },
+  "Z5 aft structural tube": {
+   "frames": 2
+  }
+ }
+}

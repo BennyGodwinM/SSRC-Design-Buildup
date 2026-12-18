@@ -1,0 +1,16 @@
+{
+ "M_root_ult_Nm": 842.7677977040489,
+ "V_ult_N": 3644.965781588522,
+ "arm_m": 0.09,
+ "bolts": "2 rows x 4 x M5",
+ "F_bolt_y_N": 2568.8320216383077,
+ "bearing_allow_N": 12600.0,
+ "MS_bearing": 3.904952871135645,
+ "shear_allow_N": 13194.689145077133,
+ "MS_shear": 4.1364546353879685,
+ "K_joint_Nm_rad": 810000.0,
+ "K_required_Nm_rad": 9600.0,
+ "K_target_Nm_rad": 13000.0,
+ "K_fuselage_needed_Nm_rad": 13212.045169385194,
+ "note": "Installed K = series(K_joint, K_fuselage local). K_fuselage >= 1.3e4 N m/rad needs the aft bulkhead pair 6 mm CFRP-ply/foam sandwich tied to the engine bay shell; verify by root static test."
+}

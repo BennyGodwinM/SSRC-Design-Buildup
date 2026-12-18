@@ -1,0 +1,1114 @@
+{
+ "rows": [
+  {
+   "kind": "elevon",
+   "cf": 0.25,
+   "arm": 0.5,
+   "balance": "as_built",
+   "k": 200.0,
+   "S_kgm": 0.0007078014673366425,
+   "balance_mass_kg": 0.0,
+   "flap_mass_kg": 0.020662124658203773,
+   "f_Hz": [
+    321.92230482171476,
+    473.87654664530237,
+    1014.3338879896336
+   ],
+   "h0": {
+    "piston_M>=1.05": null,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   },
+   "h3000": {
+    "piston_M>=1.05": null,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   }
+  },
+  {
+   "kind": "elevon",
+   "cf": 0.25,
+   "arm": 0.5,
+   "balance": "as_built",
+   "k": 60.0,
+   "S_kgm": 0.0007078014673366425,
+   "balance_mass_kg": 0.0,
+   "flap_mass_kg": 0.020662124658203773,
+   "f_Hz": [
+    205.77287397746193,
+    419.61281030403654,
+    1011.7762849547141
+   ],
+   "h0": {
+    "piston_M>=1.05": 1.5938581934322344,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   },
+   "h3000": {
+    "piston_M>=1.05": 1.831324013080853,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   }
+  },
+  {
+   "kind": "elevon",
+   "cf": 0.25,
+   "arm": 0.5,
+   "balance": "as_built",
+   "k": 20.0,
+   "S_kgm": 0.0007078014673366425,
+   "balance_mass_kg": 0.0,
+   "flap_mass_kg": 0.020662124658203773,
+   "f_Hz": [
+    122.3115254351022,
+    411.42210044785304,
+    1011.0856529484257
+   ],
+   "h0": {
+    "piston_M>=1.05": 1.598935824971193,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   },
+   "h3000": {
+    "piston_M>=1.05": 1.876607951929369,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   }
+  },
+  {
+   "kind": "elevon",
+   "cf": 0.25,
+   "arm": 0.5,
+   "balance": "as_built",
+   "k": 5.0,
+   "S_kgm": 0.0007078014673366425,
+   "balance_mass_kg": 0.0,
+   "flap_mass_kg": 0.020662124658203773,
+   "f_Hz": [
+    61.739493010916256,
+    408.9697119730109,
+    1010.8310987247493
+   ],
+   "h0": {
+    "piston_M>=1.05": 1.6514119904560036,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   },
+   "h3000": {
+    "piston_M>=1.05": 1.9446970734706504,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   }
+  },
+  {
+   "kind": "elevon",
+   "cf": 0.25,
+   "arm": 0.5,
+   "balance": "as_built",
+   "k": 0.0,
+   "S_kgm": 0.0007078014673366425,
+   "balance_mass_kg": 0.0,
+   "flap_mass_kg": 0.020662124658203773,
+   "f_Hz": [
+    0.0,
+    408.21504794702804,
+    1010.74677841592
+   ],
+   "h0": {
+    "piston_M>=1.05": 1.6703518371471275,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   },
+   "h3000": {
+    "piston_M>=1.05": 1.9690399629898947,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   }
+  },
+  {
+   "kind": "elevon",
+   "cf": 0.25,
+   "arm": 0.5,
+   "balance": "zero",
+   "k": 200.0,
+   "S_kgm": 0.0007078014673366425,
+   "balance_mass_kg": 0.05543889286963391,
+   "flap_mass_kg": 0.020662124658203773,
+   "f_Hz": [
+    290.43140440989583,
+    312.18745826976726,
+    935.9108387122535
+   ],
+   "h0": {
+    "piston_M>=1.05": null,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   },
+   "h3000": {
+    "piston_M>=1.05": null,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   }
+  },
+  {
+   "kind": "elevon",
+   "cf": 0.25,
+   "arm": 0.5,
+   "balance": "zero",
+   "k": 60.0,
+   "S_kgm": 0.0007078014673366425,
+   "balance_mass_kg": 0.05543889286963391,
+   "flap_mass_kg": 0.020662124658203773,
+   "f_Hz": [
+    172.44730745590186,
+    291.4770507099337,
+    934.5118911197906
+   ],
+   "h0": {
+    "piston_M>=1.05": null,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   },
+   "h3000": {
+    "piston_M>=1.05": null,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   }
+  },
+  {
+   "kind": "elevon",
+   "cf": 0.25,
+   "arm": 0.5,
+   "balance": "zero",
+   "k": 20.0,
+   "S_kgm": 0.0007078014673366425,
+   "balance_mass_kg": 0.05543889286963391,
+   "flap_mass_kg": 0.020662124658203773,
+   "f_Hz": [
+    99.91396168159554,
+    291.4256901054931,
+    934.1339771835292
+   ],
+   "h0": {
+    "piston_M>=1.05": null,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   },
+   "h3000": {
+    "piston_M>=1.05": null,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   }
+  },
+  {
+   "kind": "elevon",
+   "cf": 0.25,
+   "arm": 0.5,
+   "balance": "zero",
+   "k": 5.0,
+   "S_kgm": 0.0007078014673366425,
+   "balance_mass_kg": 0.05543889286963391,
+   "flap_mass_kg": 0.020662124658203773,
+   "f_Hz": [
+    50.021408684788355,
+    291.41266820030995,
+    933.9946365177886
+   ],
+   "h0": {
+    "piston_M>=1.05": null,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   },
+   "h3000": {
+    "piston_M>=1.05": null,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   }
+  },
+  {
+   "kind": "elevon",
+   "cf": 0.25,
+   "arm": 0.5,
+   "balance": "zero",
+   "k": 0.0,
+   "S_kgm": 0.0007078014673366425,
+   "balance_mass_kg": 0.05543889286963391,
+   "flap_mass_kg": 0.020662124658203773,
+   "f_Hz": [
+    0.0,
+    291.40882442465767,
+    933.9484734556745
+   ],
+   "h0": {
+    "piston_M>=1.05": null,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   },
+   "h3000": {
+    "piston_M>=1.05": null,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   }
+  },
+  {
+   "kind": "elevon",
+   "cf": 0.25,
+   "arm": 0.3,
+   "balance": "as_built",
+   "k": 200.0,
+   "S_kgm": 0.0004305705100986142,
+   "balance_mass_kg": 0.0,
+   "flap_mass_kg": 0.020662124658203773,
+   "f_Hz": [
+    359.8280932139344,
+    566.3950184357973,
+    1019.8154506601446
+   ],
+   "h0": {
+    "piston_M>=1.05": null,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   },
+   "h3000": {
+    "piston_M>=1.05": null,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   }
+  },
+  {
+   "kind": "elevon",
+   "cf": 0.25,
+   "arm": 0.3,
+   "balance": "as_built",
+   "k": 60.0,
+   "S_kgm": 0.0004305705100986142,
+   "balance_mass_kg": 0.0,
+   "flap_mass_kg": 0.020662124658203773,
+   "f_Hz": [
+    277.9520956580024,
+    425.6721901754735,
+    1013.9265997732971
+   ],
+   "h0": {
+    "piston_M>=1.05": 1.2020711272254017,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   },
+   "h3000": {
+    "piston_M>=1.05": 1.2115945573678397,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   }
+  },
+  {
+   "kind": "elevon",
+   "cf": 0.25,
+   "arm": 0.3,
+   "balance": "as_built",
+   "k": 20.0,
+   "S_kgm": 0.0004305705100986142,
+   "balance_mass_kg": 0.0,
+   "flap_mass_kg": 0.020662124658203773,
+   "f_Hz": [
+    170.78694400147518,
+    406.5669563214002,
+    1012.4292702355488
+   ],
+   "h0": {
+    "piston_M>=1.05": 1.117601568492532,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   },
+   "h3000": {
+    "piston_M>=1.05": 1.1439090528979061,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   }
+  },
+  {
+   "kind": "elevon",
+   "cf": 0.25,
+   "arm": 0.3,
+   "balance": "as_built",
+   "k": 5.0,
+   "S_kgm": 0.0004305705100986142,
+   "balance_mass_kg": 0.0,
+   "flap_mass_kg": 0.020662124658203773,
+   "f_Hz": [
+    86.83638885551778,
+    402.25289657674284,
+    1011.8875413070302
+   ],
+   "h0": {
+    "piston_M>=1.05": 1.2001810106456468,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   },
+   "h3000": {
+    "piston_M>=1.05": 1.2334376756768097,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   }
+  },
+  {
+   "kind": "elevon",
+   "cf": 0.25,
+   "arm": 0.3,
+   "balance": "as_built",
+   "k": 0.0,
+   "S_kgm": 0.0004305705100986142,
+   "balance_mass_kg": 0.0,
+   "flap_mass_kg": 0.020662124658203773,
+   "f_Hz": [
+    8.387327852053505e-05,
+    401.04547864129603,
+    1011.7093041480078
+   ],
+   "h0": {
+    "piston_M>=1.05": 1.2245543109540977,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   },
+   "h3000": {
+    "piston_M>=1.05": 1.3121679630923517,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   }
+  },
+  {
+   "kind": "elevon",
+   "cf": 0.25,
+   "arm": 0.3,
+   "balance": "zero",
+   "k": 200.0,
+   "S_kgm": 0.0004305705100986142,
+   "balance_mass_kg": 0.04385375729203199,
+   "flap_mass_kg": 0.041630909135731566,
+   "f_Hz": [
+    296.47002176842875,
+    429.7946898202237,
+    946.7250430708178
+   ],
+   "h0": {
+    "piston_M>=1.05": null,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   },
+   "h3000": {
+    "piston_M>=1.05": null,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   }
+  },
+  {
+   "kind": "elevon",
+   "cf": 0.25,
+   "arm": 0.3,
+   "balance": "zero",
+   "k": 60.0,
+   "S_kgm": 0.0004305705100986142,
+   "balance_mass_kg": 0.04385375729203199,
+   "flap_mass_kg": 0.041630909135731566,
+   "f_Hz": [
+    239.22144514891005,
+    296.616546225298,
+    944.6200383291122
+   ],
+   "h0": {
+    "piston_M>=1.05": null,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   },
+   "h3000": {
+    "piston_M>=1.05": null,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   }
+  },
+  {
+   "kind": "elevon",
+   "cf": 0.25,
+   "arm": 0.3,
+   "balance": "zero",
+   "k": 20.0,
+   "S_kgm": 0.0004305705100986142,
+   "balance_mass_kg": 0.04385375729203199,
+   "flap_mass_kg": 0.041630909135731566,
+   "f_Hz": [
+    138.75044516113408,
+    296.55497536777517,
+    944.0874042476954
+   ],
+   "h0": {
+    "piston_M>=1.05": null,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   },
+   "h3000": {
+    "piston_M>=1.05": null,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   }
+  },
+  {
+   "kind": "elevon",
+   "cf": 0.25,
+   "arm": 0.3,
+   "balance": "zero",
+   "k": 5.0,
+   "S_kgm": 0.0004305705100986142,
+   "balance_mass_kg": 0.04385375729203199,
+   "flap_mass_kg": 0.041630909135731566,
+   "f_Hz": [
+    69.48897327484809,
+    296.5463330861238,
+    943.8947168027793
+   ],
+   "h0": {
+    "piston_M>=1.05": null,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   },
+   "h3000": {
+    "piston_M>=1.05": null,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   }
+  },
+  {
+   "kind": "elevon",
+   "cf": 0.25,
+   "arm": 0.3,
+   "balance": "zero",
+   "k": 0.0,
+   "S_kgm": 0.0004305705100986142,
+   "balance_mass_kg": 0.04385375729203199,
+   "flap_mass_kg": 0.041630909135731566,
+   "f_Hz": [
+    1.8927440414026337e-05,
+    296.5440728085627,
+    943.8313137842445
+   ],
+   "h0": {
+    "piston_M>=1.05": null,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   },
+   "h3000": {
+    "piston_M>=1.05": null,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   }
+  },
+  {
+   "kind": "rudder",
+   "cf": 0.3,
+   "arm": 0.5,
+   "balance": "as_built",
+   "k": 200.0,
+   "S_kgm": 0.001963298369943566,
+   "balance_mass_kg": 0.0,
+   "flap_mass_kg": 0.0678756729338866,
+   "f_Hz": [
+    73.74108188301992,
+    229.75387002904085,
+    296.2300605875302
+   ],
+   "h0": {
+    "piston_M>=1.05": null,
+    "piston_edge": false,
+    "line": 2.6829740632811756,
+    "line_type": "flutter"
+   },
+   "h3000": {
+    "piston_M>=1.05": null,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   }
+  },
+  {
+   "kind": "rudder",
+   "cf": 0.3,
+   "arm": 0.5,
+   "balance": "as_built",
+   "k": 60.0,
+   "S_kgm": 0.001963298369943566,
+   "balance_mass_kg": 0.0,
+   "flap_mass_kg": 0.0678756729338866,
+   "f_Hz": [
+    72.68973819208038,
+    143.56564845160798,
+    290.7326511066769
+   ],
+   "h0": {
+    "piston_M>=1.05": 2.3135043565036653,
+    "piston_edge": false,
+    "line": 1.8461791768961648,
+    "line_type": "divergence"
+   },
+   "h3000": {
+    "piston_M>=1.05": null,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   }
+  },
+  {
+   "kind": "rudder",
+   "cf": 0.3,
+   "arm": 0.5,
+   "balance": "as_built",
+   "k": 20.0,
+   "S_kgm": 0.001963298369943566,
+   "balance_mass_kg": 0.0,
+   "flap_mass_kg": 0.0678756729338866,
+   "f_Hz": [
+    66.70034038919223,
+    93.1076606535519,
+    289.8170693547891
+   ],
+   "h0": {
+    "piston_M>=1.05": 2.145169590845065,
+    "piston_edge": false,
+    "line": 2.057778133938613,
+    "line_type": "divergence"
+   },
+   "h3000": {
+    "piston_M>=1.05": null,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   }
+  },
+  {
+   "kind": "rudder",
+   "cf": 0.3,
+   "arm": 0.5,
+   "balance": "as_built",
+   "k": 5.0,
+   "S_kgm": 0.001963298369943566,
+   "balance_mass_kg": 0.0,
+   "flap_mass_kg": 0.0678756729338866,
+   "f_Hz": [
+    39.39985604033783,
+    79.67931990713933,
+    289.5204256207181
+   ],
+   "h0": {
+    "piston_M>=1.05": 2.0979491314500507,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   },
+   "h3000": {
+    "piston_M>=1.05": null,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   }
+  },
+  {
+   "kind": "rudder",
+   "cf": 0.3,
+   "arm": 0.5,
+   "balance": "as_built",
+   "k": 0.0,
+   "S_kgm": 0.001963298369943566,
+   "balance_mass_kg": 0.0,
+   "flap_mass_kg": 0.0678756729338866,
+   "f_Hz": [
+    3.059922241916439e-05,
+    78.16863607181483,
+    289.42646532792014
+   ],
+   "h0": {
+    "piston_M>=1.05": 2.082472217281092,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   },
+   "h3000": {
+    "piston_M>=1.05": null,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   }
+  },
+  {
+   "kind": "rudder",
+   "cf": 0.3,
+   "arm": 0.5,
+   "balance": "zero",
+   "k": 200.0,
+   "S_kgm": 0.001963298369943566,
+   "balance_mass_kg": 0.1612108655989245,
+   "flap_mass_kg": 0.0678756729338866,
+   "f_Hz": [
+    59.781547732791886,
+    203.24101087154028,
+    236.23288756048646
+   ],
+   "h0": {
+    "piston_M>=1.05": 1.5220438899324586,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   },
+   "h3000": {
+    "piston_M>=1.05": 1.8309476186113014,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   }
+  },
+  {
+   "kind": "rudder",
+   "cf": 0.3,
+   "arm": 0.5,
+   "balance": "zero",
+   "k": 60.0,
+   "S_kgm": 0.001963298369943566,
+   "balance_mass_kg": 0.1612108655989245,
+   "flap_mass_kg": 0.0678756729338866,
+   "f_Hz": [
+    59.77345693186648,
+    113.5593647948476,
+    236.17578566656002
+   ],
+   "h0": {
+    "piston_M>=1.05": null,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   },
+   "h3000": {
+    "piston_M>=1.05": null,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   }
+  },
+  {
+   "kind": "rudder",
+   "cf": 0.3,
+   "arm": 0.5,
+   "balance": "zero",
+   "k": 20.0,
+   "S_kgm": 0.001963298369943566,
+   "balance_mass_kg": 0.1612108655989245,
+   "flap_mass_kg": 0.0678756729338866,
+   "f_Hz": [
+    59.65610129185216,
+    65.99074379010922,
+    236.17085789146066
+   ],
+   "h0": {
+    "piston_M>=1.05": null,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   },
+   "h3000": {
+    "piston_M>=1.05": null,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   }
+  },
+  {
+   "kind": "rudder",
+   "cf": 0.3,
+   "arm": 0.5,
+   "balance": "zero",
+   "k": 5.0,
+   "S_kgm": 0.001963298369943566,
+   "balance_mass_kg": 0.1612108655989245,
+   "flap_mass_kg": 0.0678756729338866,
+   "f_Hz": [
+    32.955268976177216,
+    59.8242875977633,
+    236.16938263892166
+   ],
+   "h0": {
+    "piston_M>=1.05": null,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   },
+   "h3000": {
+    "piston_M>=1.05": null,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   }
+  },
+  {
+   "kind": "rudder",
+   "cf": 0.3,
+   "arm": 0.5,
+   "balance": "zero",
+   "k": 0.0,
+   "S_kgm": 0.001963298369943566,
+   "balance_mass_kg": 0.1612108655989245,
+   "flap_mass_kg": 0.0678756729338866,
+   "f_Hz": [
+    5.3066661654565226e-05,
+    59.812097869437494,
+    236.16892630290334
+   ],
+   "h0": {
+    "piston_M>=1.05": null,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   },
+   "h3000": {
+    "piston_M>=1.05": null,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   }
+  },
+  {
+   "kind": "rudder",
+   "cf": 0.3,
+   "arm": 0.3,
+   "balance": "as_built",
+   "k": 200.0,
+   "S_kgm": 0.0011765611887007035,
+   "balance_mass_kg": 0.0,
+   "flap_mass_kg": 0.0678756729338866,
+   "f_Hz": [
+    73.96771444329639,
+    270.446512910387,
+    312.0914634301691
+   ],
+   "h0": {
+    "piston_M>=1.05": 2.619490375200041,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   },
+   "h3000": {
+    "piston_M>=1.05": null,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   }
+  },
+  {
+   "kind": "rudder",
+   "cf": 0.3,
+   "arm": 0.3,
+   "balance": "as_built",
+   "k": 60.0,
+   "S_kgm": 0.0011765611887007035,
+   "balance_mass_kg": 0.0,
+   "flap_mass_kg": 0.0678756729338866,
+   "f_Hz": [
+    73.63896845402016,
+    189.4785051634949,
+    290.0248292013237
+   ],
+   "h0": {
+    "piston_M>=1.05": 1.2360267530545779,
+    "piston_edge": false,
+    "line": 2.3343512858160924,
+    "line_type": "flutter"
+   },
+   "h3000": {
+    "piston_M>=1.05": 1.5655299709382307,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   }
+  },
+  {
+   "kind": "rudder",
+   "cf": 0.3,
+   "arm": 0.3,
+   "balance": "as_built",
+   "k": 20.0,
+   "S_kgm": 0.0011765611887007035,
+   "balance_mass_kg": 0.0,
+   "flap_mass_kg": 0.0678756729338866,
+   "f_Hz": [
+    72.22714822452387,
+    117.15148173321064,
+    288.1993569748077
+   ],
+   "h0": {
+    "piston_M>=1.05": 0.7308571689419785,
+    "piston_edge": false,
+    "line": 1.6167568697646262,
+    "line_type": "divergence"
+   },
+   "h3000": {
+    "piston_M>=1.05": 1.508990615449753,
+    "piston_edge": false,
+    "line": 1.987481308298401,
+    "line_type": "divergence"
+   }
+  },
+  {
+   "kind": "rudder",
+   "cf": 0.3,
+   "arm": 0.3,
+   "balance": "as_built",
+   "k": 5.0,
+   "S_kgm": 0.0011765611887007035,
+   "balance_mass_kg": 0.0,
+   "flap_mass_kg": 0.0678756729338866,
+   "f_Hz": [
+    53.824651765115924,
+    79.9092990876769,
+    287.7149357562516
+   ],
+   "h0": {
+    "piston_M>=1.05": 0.7460740103167491,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   },
+   "h3000": {
+    "piston_M>=1.05": 0.9880279922410968,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   }
+  },
+  {
+   "kind": "rudder",
+   "cf": 0.3,
+   "arm": 0.3,
+   "balance": "as_built",
+   "k": 0.0,
+   "S_kgm": 0.0011765611887007035,
+   "balance_mass_kg": 0.0,
+   "flap_mass_kg": 0.0678756729338866,
+   "f_Hz": [
+    0.0,
+    76.92336043337681,
+    287.5707158029949
+   ],
+   "h0": {
+    "piston_M>=1.05": 0.7527996514044709,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   },
+   "h3000": {
+    "piston_M>=1.05": 1.0078094505194835,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   }
+  },
+  {
+   "kind": "rudder",
+   "cf": 0.3,
+   "arm": 0.3,
+   "balance": "zero",
+   "k": 200.0,
+   "S_kgm": 0.0011765611887007035,
+   "balance_mass_kg": 0.10500438516358968,
+   "flap_mass_kg": 0.11874329680011478,
+   "f_Hz": [
+    63.60806801482492,
+    248.4258889572425,
+    273.87485779608534
+   ],
+   "h0": {
+    "piston_M>=1.05": 0.7193635456746389,
+    "piston_edge": true,
+    "line": null,
+    "line_type": null
+   },
+   "h3000": {
+    "piston_M>=1.05": 0.6667757804194845,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   }
+  },
+  {
+   "kind": "rudder",
+   "cf": 0.3,
+   "arm": 0.3,
+   "balance": "zero",
+   "k": 60.0,
+   "S_kgm": 0.0011765611887007035,
+   "balance_mass_kg": 0.10500438516358968,
+   "flap_mass_kg": 0.11874329680011478,
+   "f_Hz": [
+    63.60286975429252,
+    154.50128277751523,
+    248.56676919402867
+   ],
+   "h0": {
+    "piston_M>=1.05": null,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   },
+   "h3000": {
+    "piston_M>=1.05": null,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   }
+  },
+  {
+   "kind": "rudder",
+   "cf": 0.3,
+   "arm": 0.3,
+   "balance": "zero",
+   "k": 20.0,
+   "S_kgm": 0.0011765611887007035,
+   "balance_mass_kg": 0.10500438516358968,
+   "flap_mass_kg": 0.11874329680011478,
+   "f_Hz": [
+    63.574570156972186,
+    89.67699290813711,
+    248.5556400712381
+   ],
+   "h0": {
+    "piston_M>=1.05": null,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   },
+   "h3000": {
+    "piston_M>=1.05": null,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   }
+  },
+  {
+   "kind": "rudder",
+   "cf": 0.3,
+   "arm": 0.3,
+   "balance": "zero",
+   "k": 5.0,
+   "S_kgm": 0.0011765611887007035,
+   "balance_mass_kg": 0.10500438516358968,
+   "flap_mass_kg": 0.11874329680011478,
+   "f_Hz": [
+    44.836364111974035,
+    63.679477560804756,
+    248.55293624838384
+   ],
+   "h0": {
+    "piston_M>=1.05": null,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   },
+   "h3000": {
+    "piston_M>=1.05": null,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   }
+  },
+  {
+   "kind": "rudder",
+   "cf": 0.3,
+   "arm": 0.3,
+   "balance": "zero",
+   "k": 0.0,
+   "S_kgm": 0.0011765611887007035,
+   "balance_mass_kg": 0.10500438516358968,
+   "flap_mass_kg": 0.11874329680011478,
+   "f_Hz": [
+    1.1466588636380666e-05,
+    63.6449666131983,
+    248.5521468152331
+   ],
+   "h0": {
+    "piston_M>=1.05": null,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   },
+   "h3000": {
+    "piston_M>=1.05": null,
+    "piston_edge": false,
+    "line": null,
+    "line_type": null
+   }
+  }
+ ],
+ "describing_function": [
+  {
+   "A_over_d": 1.0,
+   "k_ratio": 0.0
+  },
+  {
+   "A_over_d": 1.5,
+   "k_ratio": 0.21910203741704803
+  },
+  {
+   "A_over_d": 2,
+   "k_ratio": 0.3910022189557706
+  },
+  {
+   "A_over_d": 3,
+   "k_ratio": 0.5835828115818575
+  },
+  {
+   "A_over_d": 5,
+   "k_ratio": 0.7470600781046619
+  },
+  {
+   "A_over_d": 10,
+   "k_ratio": 0.8728885715695381
+  },
+  {
+   "A_over_d": 20,
+   "k_ratio": 0.9363645585431667
+  }
+ ]
+}

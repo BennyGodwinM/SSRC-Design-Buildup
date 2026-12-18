@@ -282,6 +282,50 @@
    "fin": "up/down tip pairs (Stab model, Rev E.4)",
    "Cl_b": -0.20000144515837703,
    "beta_hold_deg": 1.7098847017126415
+  },
+  {
+   "point": "M1.1 3 km (q 59 kPa)",
+   "q_kpa": 59.38192116287808,
+   "panel": "38 % chord, CFD Cl_da",
+   "Cl_da": -0.114,
+   "de_limit_deg": 2.7452799910742876,
+   "fin": "up/down tip pairs (Stab model, Rev E.4)",
+   "Cl_b": -0.20000144515837703,
+   "beta_hold_deg": 1.5647982880055726,
+   "source": "CFD thread elevon run, M1.1 3 km (applied at both altitudes)"
+  },
+  {
+   "point": "M1.1 3 km (q 59 kPa)",
+   "q_kpa": 59.38192116287808,
+   "panel": "38 % chord, CFD Cl_da + second servo (2x torque)",
+   "Cl_da": -0.114,
+   "de_limit_deg": 5.490559982148575,
+   "fin": "up/down tip pairs (Stab model, Rev E.4)",
+   "Cl_b": -0.20000144515837703,
+   "beta_hold_deg": 3.1295965760111453,
+   "source": "CFD thread elevon run, M1.1 3 km (applied at both altitudes)"
+  },
+  {
+   "point": "M1.1 5 km (q 46 kPa)",
+   "q_kpa": 45.754844269877054,
+   "panel": "38 % chord, CFD Cl_da",
+   "Cl_da": -0.114,
+   "de_limit_deg": 3.562901428282755,
+   "fin": "up/down tip pairs (Stab model, Rev E.4)",
+   "Cl_b": -0.20000144515837703,
+   "beta_hold_deg": 2.030839139700195,
+   "source": "CFD thread elevon run, M1.1 3 km (applied at both altitudes)"
+  },
+  {
+   "point": "M1.1 5 km (q 46 kPa)",
+   "q_kpa": 45.754844269877054,
+   "panel": "38 % chord, CFD Cl_da + second servo (2x torque)",
+   "Cl_da": -0.114,
+   "de_limit_deg": 7.12580285656551,
+   "fin": "up/down tip pairs (Stab model, Rev E.4)",
+   "Cl_b": -0.20000144515837703,
+   "beta_hold_deg": 4.06167827940039,
+   "source": "CFD thread elevon run, M1.1 3 km (applied at both altitudes)"
   }
  ],
  "note": "CFD check: fin thread sideslip run revE_b3 (M1.1, beta 3 deg, 20 ms unconverged): fin side force -1153 N, Cy_beta_fin -1.48/rad; fin height gives about -0.58/rad rolling coefficient at z 0.25 m. Rolling moment itself was not extracted; only Fy and N. Roll inertia Ixx is 0.30 kg m2, so 1 deg of sideslip gives about 300 rad/s2 of roll acceleration at M1.1."

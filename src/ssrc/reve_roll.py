@@ -54,6 +54,12 @@ def run():
             for fin, Clb in (("single fin", -0.54), ("up/down tip pairs (Stab model, Rev E.4)", Clb_tip[M_key])):
                 hold = np.degrees(abs(Cld)*np.radians(lim)/abs(Clb))
                 sizing.append(dict(point=lab, q_kpa=q, panel=nm, area_per_side_m2=area, Cl_da=Cld, de_limit_deg=lim, fin=fin, Cl_b=Clb, beta_hold_deg=hold))
+    # CFD check (variant b, M1.1, 3 km; revE_tip2_M110_w_ail10): Cl_da -0.114/rad per surface deflection (each elevon 10 deg, TE down right / up left), Cn_da +0.001/rad
+    for lab, h in (("M1.1 3 km (q 59 kPa)", 3000.0), ("M1.1 5 km (q 46 kPa)", 5000.0)):
+        T_, p_, rho_, a_, mu_ = __import__("ssrc.atmos", fromlist=["isa"]).isa(h); q = 0.5*float(rho_)*(1.1*float(a_))**2/1e3
+        for mult, nm in ((1.0, "38 % chord, CFD Cl_da"), (2.0, "38 % chord, CFD Cl_da + second servo (2x torque)")):
+            lim = de_limit_deg(q)*mult; Clb = Clb_tip[1.1]
+            sizing.append(dict(point=lab, q_kpa=q, panel=nm, Cl_da=-0.114, de_limit_deg=lim, fin="up/down tip pairs (Stab model, Rev E.4)", Cl_b=Clb, beta_hold_deg=float(np.degrees(0.114*np.radians(lim)/abs(Clb))), source="CFD thread elevon run, M1.1 3 km (applied at both altitudes)"))
     out["sizing_exposed"] = sizing
     out["note"] = "CFD check: fin thread sideslip run revE_b3 (M1.1, beta 3 deg, 20 ms unconverged): fin side force -1153 N, Cy_beta_fin -1.48/rad; fin height gives about -0.58/rad rolling coefficient at z 0.25 m. Rolling moment itself was not extracted; only Fy and N. Roll inertia Ixx is 0.30 kg m2, so 1 deg of sideslip gives about 300 rad/s2 of roll acceleration at M1.1."
     json.dump(out, open(os.path.join(ROOT, "analysis", "revE_roll.json"), "w"), indent=1, default=float)

@@ -4,3 +4,6 @@ Outputs: `avionics_chapter.html` (report), `SSRC1_RevE_Avionics_Workbook.xlsx` (
 Key results: canard pivot 0.35 MAC; actuators DA26 (canard), ServoMax20HD x2 (elevons), ServoMax25AD (rudder); net +0.200 kg (canard angle sensor 0.005; anti-backlash spring is an option, +0.020) (aero-balanced elevons arm 0.3, ServoMax20HD, 0.088 kg lead; rudder = fin thread two 83 g servos 3:1 horn + 12 V DC-DC); margin left 0.102 kg; 7S1P P28A x2; avg 32 W, peak 127 W.
 Needs from others: SAS thread (q-scheduled deflection limits, rudder authority need); structures (canard shaft, thermal in aft bay); Rev E thread (mass/CG +0.181 kg); CFD (probe placement, hinge moments).
 Most prices and small-part masses are ASSUMED (flagged in BOM).
+
+## Roll authority follow-up (2026-12-18)
+`avionics/src/roll_option.py` sizes elevons for +/-5 deg at 85.8 kPa. DA 30 per elevon would be +0.97 kg (infeasible). Recommended: arm 0.10 c balanced hinge (pivoting outboard panel) + DA 26 each: +/-5 deg up to ~74 kPa, +/-4.3 deg at 85.8 kPa, +0.228 kg (net +0.428 kg, margin -0.126 kg; offset by canard SM20HD swap -0.114 and 2nd GNSS -0.058). Needs deflected-elevon CFD and structural feasibility on a 4 % wing.

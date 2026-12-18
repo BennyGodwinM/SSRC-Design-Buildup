@@ -9,9 +9,9 @@ Design of a 25 kg (55 lb) air-breathing RC aircraft for the Boom Supersonic priz
 ## Status snapshot
 
 <!-- BEGIN GENERATED:status -->
-Status date **2026-12-18** (data updated 2026-12-18T18:15Z). Baseline: SSRC-1 Rev E.4 (canard-delta, layout C, up/down tip fin pairs, 5 km / ~50 kPa dash limit): single JetCat P1000-class turbojet (1100 N / 247 lbf static), L 2.8 m (9.2 ft), mass 26.9 kg at full fuel (2.0 kg over the 24.9 kg cap; 24.2 kg with jettisonable dolly + belly skid, 24.0 kg with rail launch), design point M1.1, test altitude 4-5 km (13-16 kft).
+Status date **2026-12-18** (data updated 2026-12-18T19:20Z). Baseline: SSRC-1 Rev E.4 (canard-delta, layout C, up/down tip fin pairs, 5 km / ~50 kPa dash limit): single JetCat P1000-class turbojet (1100 N / 247 lbf static), L 2.8 m (9.2 ft), mass 27.96 kg baseline at full fuel (25.24 kg best case with rail launch and mass levers, 25.44 kg with dolly + skid) vs the 25.0 kg Boom rule and our 24.9 kg target, design point M1.1, test altitude 4-5 km (13-16 kft).
 
-- Tasks: **31 of 61 done**, 17 in progress, 1 on hold, 11 planned, 1 cancelled. Mean completion 72 %.
+- Tasks: **33 of 62 done**, 16 in progress, 1 on hold, 11 planned, 1 cancelled. Mean completion 72 %.
 - Next milestone: **2027-01-16 Configuration frozen, models verified**.
 
 **Active now**
@@ -26,8 +26,7 @@ Status date **2026-12-18** (data updated 2026-12-18T18:15Z). Baseline: SSRC-1 Re
 | T38 | Six-DOF simulation and Monte-Carlo (current design) | in-progress | 30 | Claude |
 | T51 | Hourly status updates to Benny | in-progress | 10 | Claude (coordinator) |
 | T15 | Rev E: canard-delta configuration, wake, S&C, SAS, report | in-progress | 85 | Claude (thread: Develop canard-delta Rev E overnight) |
-| W01 | Stability and control: derivatives, trim, static margin vs Mach | in-progress | 95 | Claude (Rev E S&C) |
-| W03 | 3-D CFD of Rev E (canard-delta), second order | in-progress | 90 | Claude (CFD) |
+| W03 | 3-D CFD of Rev E (canard-delta), second order | in-progress | 92 | Claude (CFD) |
 | W05 | Parametric aero model: drag polar, lift curve, wake (fast) | in-progress | 85 | Claude (aero) |
 | W07 | Inlet and nozzle: pitot inlet, duct, tail-cone envelope | in-progress | 80 | Claude (propulsion) |
 | W09 | Wing structure: FEA, skins, spars, loads | in-progress | 90 | Claude (structures) |
@@ -43,7 +42,7 @@ Status date **2026-12-18** (data updated 2026-12-18T18:15Z). Baseline: SSRC-1 Re
 - 2026-12-18: WITHDRAWN 2026-12-18: launch method alone cannot close the mass cap (replaced by D14). (Claude (withdrawn))
 - 2026-12-18: Open for Benny: manufacturing budget option (recommended Baseline, $74.1k cash / $99k P80, 36 weeks). Needs: engine quote, whether you own an oven, CNC and printer, and which test range. (Claude (pending Benny))
 - 2026-12-18: Decided by integration (PR #12, 1147963): elevon panels are 38% balanced pivoting panels on DA 26, limited to 2.7-3.6 deg; baseline now uses up/down tip fin pairs plus a 5 km / about 50 kPa dash limit (PR #40). (Rev E integration)
-- 2026-12-18: Open for Benny: mass cap cannot close by launch method alone; best case about 25.3-25.5 kg. Options: a rule check or waiver, a hard fuel cut, a re-scope, or accepting over-cap. (Claude (pending Benny))
+- 2026-12-18: Open for Benny: mass cap cannot close by launch method alone (rail best case 25.24 kg, dolly + skid 25.44 kg vs the 25.0 kg Boom rule and 24.9 kg target). Options: a rule check or waiver (draft memo and email ready in PR #57, NOT sent; fill in team name and contact and send yourself or tell me to), a hard fuel cut, a re-scope, or accepting over-cap. (Claude (pending Benny))
 - 2026-12-18: Rev E.5: no-rudder baseline adopted; yaw handled by the elevon SAS (bfa9889 on the PR #12 branch). (Rev E integration)
 - 2026-12-13: Rev C fin accepted (Cn_beta 0.10); aft-body redesign and engine-thrust study approved. US customary units in deliverables. (Benny)
 - 2026-12-13: Rev D wing/tail layout rejected; layout to be chosen by trade study using Constraint-Optimization repo. PR #5 not merged until layout settled. (Benny)
@@ -68,7 +67,7 @@ Sources: [`docs/research/`](https://github.com/BennyGodwinM/SSRC-Design-Buildup/
 
 ## Current design: SSRC-1 Rev E (canard-delta, layout C)
 
-Rev E adopts layout C from the trade study as a full parametric design (draft [PR #12](https://github.com/BennyGodwinM/SSRC-Design-Buildup/pull/12), `params/ssrc1_revE.json`). Rev E.3 (PR #12) is **2.0 kg over the 24.9 kg cap** at full fuel (26.9 kg). The cap cannot close by launch method alone (best case about 25.3 to 25.5 kg), so Benny's mass-cap decision is open: a rule check or waiver, a hard fuel cut, a re-scope, or accepting over-cap. The converged CFD calibration is adopted (dash static margin about +63 %; the earlier +2.9 % came from unconverged runs). The mission study (PR #37) recommends a 4.5 kg fuel load, needing dry mass of 20.4 kg against 23.18 kg bottom-up, and only 58 % / 71 % of Monte-Carlo samples reach M1.1 at 4 / 5 km; the fin grew to 0.11 m2 for landing Dutch roll. A new validated vortex-lattice solver shows the canard wake cuts wing lift to about 0.80x, which the trade study had assumed was zero. Two sign errors in `stability.py` (Cn_r, Cl_b) were fixed, so the earlier "unstable Dutch roll" in Rev A to D was partly an artifact. 3-D CFD of Rev E is running; numbers below are the **Rev D** baseline it started from.
+Rev E adopts layout C from the trade study as a full parametric design (draft [PR #12](https://github.com/BennyGodwinM/SSRC-Design-Buildup/pull/12), `params/ssrc1_revE.json`). Rev E.5 (PR #12) baseline mass is 27.96 kg at full fuel. Boom rule 3.1 sets 25 kg inclusive of fuel and gear; our target is 24.9 kg. The best case is 25.24 kg with rail launch and 25.44 kg with dolly and skid; about 0.26 kg of cheap levers would reach about 24.98 kg. The cap cannot close by launch method alone (best case about 25.3 to 25.5 kg), so Benny's mass-cap decision is open: a rule check or waiver, a hard fuel cut, a re-scope, or accepting over-cap. The converged CFD calibration is adopted (dash static margin about +63 %; the earlier +2.9 % came from unconverged runs). The mission study (PR #37) recommends a 4.5 kg fuel load, needing dry mass of 20.4 kg against 23.18 kg bottom-up, and only 58 % / 71 % of Monte-Carlo samples reach M1.1 at 4 / 5 km; the fin grew to 0.11 m2 for landing Dutch roll. A new validated vortex-lattice solver shows the canard wake cuts wing lift to about 0.80x, which the trade study had assumed was zero. Two sign errors in `stability.py` (Cn_r, Cl_b) were fixed, so the earlier "unstable Dutch roll" in Rev A to D was partly an artifact. 3-D CFD of Rev E is running; numbers below are the **Rev D** baseline it started from.
 
 ### Rev D baseline (reference)
 
@@ -190,9 +189,9 @@ Interactive version: [Gantt chart](https://bennygodwinm.github.io/SSRC-Design-Bu
 
 | ID | Task | Start | End | Progress | Status | Depends on | PRs |
 |---|---|---|---|---|---|---|---|
-| W01 | Stability and control: derivatives, trim, static margin vs Mach | 2026-12-18 | 2027-01-09 | `██████████` 95 % | in-progress | T30 | #12 |
+| W01 | Stability and control: derivatives, trim, static margin vs Mach | 2026-12-18 | 2027-01-09 | `██████████` 100 % | done | T30 | #12 |
 | W02 | SAS: pitch SAS and yaw damper design, servo bandwidth | 2026-12-18 | 2027-01-16 | `██████████` 100 % | done | W01 | #38 |
-| W03 | 3-D CFD of Rev E (canard-delta), second order | 2026-12-18 | 2027-01-02 | `█████████░` 90 % | in-progress | T30 | #34 |
+| W03 | 3-D CFD of Rev E (canard-delta), second order | 2026-12-18 | 2027-01-02 | `█████████░` 92 % | in-progress | T30 | #34 |
 | W04 | DUST vortex-particle model and results | 2026-12-18 | 2027-01-09 | `██████████` 100 % | done | T30 | #20 |
 | W05 | Parametric aero model: drag polar, lift curve, wake (fast) | 2026-12-18 | 2027-01-02 | `████████░░` 85 % | in-progress | T30 | #30, #45 |
 | W06 | Propulsion: engine model, thrust vs Mach and altitude | 2026-12-18 | 2027-01-09 | `██████████` 100 % | done | T30 | #18 |
@@ -216,6 +215,7 @@ Interactive version: [Gantt chart](https://bennygodwinm.github.io/SSRC-Design-Bu
 | W24 | Manufacturing plan, costed BOM and schedule | 2026-12-18 | 2026-12-18 | `██████████` 100 % | done | W17 | #33 |
 | W25 | Outboard tip fins vs centre fin: roll authority trade | 2026-12-18 | 2027-01-09 | `██████████` 95 % | in-progress | W12, W02 | #40 |
 | W26 | Rev E.4 integration: tip-fin baseline, dash limit, chapter rebuild | 2026-12-18 | 2026-12-20 | `████████░░` 85 % | in-progress | W25, W15, W09 | #12 |
+| W27 | Boom mass-cap clarification memo and draft waiver request | 2026-12-18 | 2026-12-18 | `██████████` 100 % | done | W20, W08 | #57 |
 
 **Risks**
 

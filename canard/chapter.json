@@ -1,0 +1,377 @@
+{
+ "id": "canard",
+ "title": "All-moving canard: structure, pivot and actuation",
+ "owner": "Design canard structure and actuation",
+ "status": "draft",
+ "abstract": "3-D Euler CFD with the real fuselage shows the exposed canard panel's centre of pressure sits at 0.41 of its MAC (x about 0.755 m) and barely moves from M0.8 to M1.3, so the pivot is set at x = 0.757 m (29.8 in). Hinge torque falls to 9 lbf\u00b7in worst case (1.03 N\u00b7m); the Volz DA 26 is retained. Torque is not the constraint. Backlash is the item to verify: the DA 26 data sheet allows 0.5 deg, a linear describing-function screen against the 10.6 deg dash phase margin would want 0.05 deg, and the SAS workstream reports that its PD supersonic law tolerates 0.5 deg with no limit cycle at Mach 1.1, so the DA 26 stays and the check moves to simulation and bench. A 0.39 in tube shaft on 10 mm bearings carries 1.5 x limit load with margin 8.2; the drive drops 0.10 lb (0.04 kg) against the Rev E allocation.",
+ "results": [
+  {
+   "name": "Canard pivot axis (x, absolute)",
+   "us": "29.80 in",
+   "si": "0.757 m",
+   "source": "analysis/canard/sizing.json; params/canard_act.json"
+  },
+  {
+   "name": "Pivot as fraction of exposed MAC",
+   "us": "0.41 MAC",
+   "si": "",
+   "source": "CFD, analysis/canard/cfd_body.json"
+  },
+  {
+   "name": "Exposed-panel CP vs Mach",
+   "us": "0.40 to 0.42 MAC at M0.8 to 1.3",
+   "si": "x = 0.755 to 0.758 m",
+   "source": "cfd_body.json (3-D Euler, body + canard)"
+  },
+  {
+   "name": "Worst hinge torque, both panels, mission cases (incl. CP +/-0.07 MAC, CFD x1.3)",
+   "us": "9 lbf\u00b7in",
+   "si": "1.03 N\u00b7m",
+   "source": "sizing.json"
+  },
+  {
+   "name": "Worst hinge torque at structural limit (6 deg, M1.2 SL)",
+   "us": "18 lbf\u00b7in",
+   "si": "2.02 N\u00b7m",
+   "source": "sizing.json"
+  },
+  {
+   "name": "Actuator",
+   "us": "Volz DA 26 (unchanged)",
+   "si": "2.7 N\u00b7m rated, 5.0 N\u00b7m peak",
+   "source": "Volz DA 26 datasheet"
+  },
+  {
+   "name": "Backlash: linear describing-function screen limit (SAS workstream accepts 0.5 deg)",
+   "us": "0.05 deg screen vs 0.5 deg DA 26 spec",
+   "si": "verification item",
+   "source": "sizing.json; revE_results.json sas_long; SAS thread note"
+  },
+  {
+   "name": "Shaft",
+   "us": "0.394 in OD x 0.315 in ID 17-4PH, MS 8.2",
+   "si": "10 x 8 mm",
+   "source": "sizing.json"
+  },
+  {
+   "name": "Bearing reaction at 1.5 x limit vs C0",
+   "us": "34 lbf vs 132 lbf",
+   "si": "152 N vs 585 N",
+   "source": "SKF 61800 listing"
+  },
+  {
+   "name": "Panel FEA at 1.5 x limit: tip deflection, von Mises, first mode",
+   "us": "0.004 in, 1.7 ksi, 1726 Hz",
+   "si": "0.10 mm, 11.6 MPa",
+   "source": "fea/canard/panel.inp (CalculiX)"
+  },
+  {
+   "name": "Drive-train mass (servo, shaft, bearings, panels, housings)",
+   "us": "0.92 lb",
+   "si": "0.416 kg (Rev E allocation 0.46 kg)",
+   "source": "sizing.json"
+  }
+ ],
+ "tables": [
+  {
+   "caption": "TBL 3.1  CFD cases (exposed right panel; x from canard root LE at centreline; angle = alpha body / delta canard in degrees)",
+   "head": [
+    "Case",
+    "Mach",
+    "alpha/delta",
+    "Normal force",
+    "CP x",
+    "CP [MAC]",
+    "CP y"
+   ],
+   "rows": [
+    [
+     "cb_M110_a0_d3",
+     "1.1",
+     "0/3",
+     "6.9 lbf (30.5 N)",
+     "135.4 mm",
+     "0.40",
+     "102 mm"
+    ],
+    [
+     "cb_M110_a3_d0",
+     "1.1",
+     "3/0",
+     "9.9 lbf (44.2 N)",
+     "131.6 mm",
+     "0.36",
+     "101 mm"
+    ],
+    [
+     "cb_M130_a0_d3",
+     "1.3",
+     "0/3",
+     "8.9 lbf (39.6 N)",
+     "138.0 mm",
+     "0.42",
+     "102 mm"
+    ],
+    [
+     "cb_M080_a0_d3",
+     "0.8",
+     "0/3",
+     "4.0 lbf (17.7 N)",
+     "135.3 mm",
+     "0.40",
+     "102 mm"
+    ],
+    [
+     "cb_M095_a0_d3",
+     "0.95",
+     "0/3",
+     "5.5 lbf (24.3 N)",
+     "136.0 mm",
+     "0.40",
+     "102 mm"
+    ]
+   ]
+  },
+  {
+   "caption": "TBL 3.2  Pivot candidates: worst-case hinge torque (both panels) and minimum aerodynamic spring",
+   "head": [
+    "Option",
+    "x [m]",
+    "MAC",
+    "Worst torque",
+    "Min aero stiffness"
+   ],
+   "rows": [
+    [
+     "Aeroelastics 'R2' (55 % of centreline root chord)",
+     "0.730 (28.72 in)",
+     "0.15",
+     "106.8 lbf\u00b7in (12.07 N\u00b7m)",
+     "0.7 N\u00b7m/rad"
+    ],
+    [
+     "Avionics (0.35 exposed MAC)",
+     "0.751 (29.55 in)",
+     "0.35",
+     "43.4 lbf\u00b7in (4.91 N\u00b7m)",
+     "0.1 N\u00b7m/rad"
+    ],
+    [
+     "Selected",
+     "0.757 (29.80 in)",
+     "0.41",
+     "25.3 lbf\u00b7in (2.86 N\u00b7m)",
+     "-2.7 N\u00b7m/rad"
+    ],
+    [
+     "0.45 exposed MAC",
+     "0.761 (29.96 in)",
+     "0.45",
+     "31.4 lbf\u00b7in (3.55 N\u00b7m)",
+     "-9.4 N\u00b7m/rad"
+    ]
+   ]
+  },
+  {
+   "caption": "TBL 3.3  Flight cases at the selected pivot (design torque includes CP +/-0.07 MAC and CFD factor 1.3)",
+   "head": [
+    "Case",
+    "M",
+    "Alt",
+    "q",
+    "alpha eff [deg]",
+    "Panel load",
+    "arm [mm]",
+    "Torque both"
+   ],
+   "rows": [
+    [
+     "Approach",
+     "0.13",
+     "0.0 kft",
+     "0.2 psi (1 kPa)",
+     "8",
+     "0 lbf (2 N)",
+     "-1.7",
+     "0.4 lbf\u00b7in (0.04 N\u00b7m)"
+    ],
+    [
+     "Takeoff rotation",
+     "0.25",
+     "0.0 kft",
+     "0.6 psi (4 kPa)",
+     "8",
+     "1 lbf (7 N)",
+     "-1.7",
+     "1.4 lbf\u00b7in (0.16 N\u00b7m)"
+    ],
+    [
+     "Climb",
+     "0.60",
+     "9.8 kft",
+     "2.6 psi (18 kPa)",
+     "4",
+     "3 lbf (13 N)",
+     "-1.7",
+     "2.8 lbf\u00b7in (0.31 N\u00b7m)"
+    ],
+    [
+     "Transonic",
+     "0.95",
+     "13.1 kft",
+     "5.6 psi (39 kPa)",
+     "4",
+     "6 lbf (29 N)",
+     "-1.0",
+     "5.5 lbf\u00b7in (0.62 N\u00b7m)"
+    ],
+    [
+     "Dash M1.1 4 km",
+     "1.10",
+     "13.1 kft",
+     "7.6 psi (52 kPa)",
+     "3",
+     "6 lbf (27 N)",
+     "-1.6",
+     "5.5 lbf\u00b7in (0.63 N\u00b7m)"
+    ],
+    [
+     "Dash M1.1 5 km",
+     "1.10",
+     "16.4 kft",
+     "6.6 psi (46 kPa)",
+     "3",
+     "5 lbf (23 N)",
+     "-1.6",
+     "4.8 lbf\u00b7in (0.55 N\u00b7m)"
+    ],
+    [
+     "Low dash M1.1 SL",
+     "1.10",
+     "0.0 kft",
+     "12.4 psi (86 kPa)",
+     "3",
+     "10 lbf (44 N)",
+     "-1.6",
+     "9.1 lbf\u00b7in (1.03 N\u00b7m)"
+    ],
+    [
+     "Stretch M1.2 SL",
+     "1.20",
+     "0.0 kft",
+     "14.8 psi (102 kPa)",
+     "3",
+     "11 lbf (51 N)",
+     "-0.3",
+     "8.9 lbf\u00b7in (1.01 N\u00b7m)"
+    ],
+    [
+     "Limit M1.2 SL",
+     "1.20",
+     "0.0 kft",
+     "14.8 psi (102 kPa)",
+     "6",
+     "23 lbf (101 N)",
+     "-0.3",
+     "17.9 lbf\u00b7in (2.02 N\u00b7m)"
+    ],
+    [
+     "Limit M1.3 10 kft",
+     "1.30",
+     "10.0 kft",
+     "12.0 psi (82 kPa)",
+     "6",
+     "18 lbf (79 N)",
+     "+1.0",
+     "15.2 lbf\u00b7in (1.72 N\u00b7m)"
+    ],
+    [
+     "Flutter-thread case M1.3 10 kft",
+     "1.30",
+     "10.0 kft",
+     "12.0 psi (82 kPa)",
+     "10",
+     "29 lbf (131 N)",
+     "+1.0",
+     "25.3 lbf\u00b7in (2.86 N\u00b7m)"
+    ]
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "path": "figs/fig1_planform.png",
+   "caption": "FIG 3.1 Canard planform, exposed panel, CFD centre of pressure and pivot candidates.",
+   "source": "ssrc.canard_act.figs"
+  },
+  {
+   "path": "figs/fig2_pivot_torque.png",
+   "caption": "FIG 3.2 Worst-case hinge torque against pivot position.",
+   "source": "ssrc.canard_act.sizing"
+  },
+  {
+   "path": "figs/fig3_cp_mach.png",
+   "caption": "FIG 3.3 Exposed-panel CP against Mach: CFD against the strip law used elsewhere.",
+   "source": "cfd_body.json"
+  },
+  {
+   "path": "figs/fig4_servo_amp.png",
+   "caption": "FIG 3.4 Actuator amplitude limit against frequency.",
+   "source": "ssrc.canard_act.sizing"
+  },
+  {
+   "path": "figs/fig5_backlash.png",
+   "caption": "FIG 3.5 Backlash phase lag in the SAS loop.",
+   "source": "ssrc.canard_act.sizing"
+  }
+ ],
+ "animations": [],
+ "body_md": "## 3.1 Decision summary\n- **Pivot axis: x = 0.757 m (29.8 in), a straight spanwise line at 0.41 of the exposed-panel MAC.** The CP is at 0.755 to 0.758 m at every Mach tested. The 0.35 MAC option (avionics, 0.751 m) sits 0.25 in ahead of the selected axis; 55 % of centreline root chord (aeroelastics, 0.729 m) sits 1.1 in ahead and is the worst option for torque.\n- **Actuator: Volz DA 26 unchanged.** Worst-case hinge torque (both panels, CP +/-0.07 MAC, CFD factor 1.3) is 9 lbf\u00b7in (1.03 N\u00b7m) over the mission cases and 18 lbf\u00b7in (2.02 N\u00b7m) at the 6 deg structural limit, against 24 lbf\u00b7in (2.7 N\u00b7m) rated and 44 lbf\u00b7in (5.0 N\u00b7m) peak.\n- **Structure:** 0.39 in x 0.31 in 17-4PH tube shaft on four SKF 61800 bearings, margin of safety 8.2 at 1.5 x limit; CFRP/foam panels (first mode 1726 Hz, 1.7 ksi at 1.5 x limit).\n- **Mass of the drive and panels:** 0.92 lb (0.416 kg) against the 1.01 lb (0.46 kg) Rev E allocation for canard plus servo.\n\n## 3.2 Method: hinge moment from 3-D CFD with the fuselage\nThe earlier hinge-moment estimates used the strip law in `stability._ac_frac` (aerodynamic centre 0.25 MAC subsonic rising to 0.50 MAC supersonic) on the full 0.035 m2 planform. Two things make that unsafe. First, the canard span (9.9 in, 0.251 m) is not much wider than the fuselage (radius 2.95 in, 0.075 m at x = 0.62 m), so only 16.3 in2 (105 cm2) of the 54 in2 planform is exposed and it is a very low aspect ratio panel (AR about 0.5). Second, the fuselage nose changes the local flow.\n\nI ran 3-D Euler CFD (OpenFOAM rhoCentralFoam, second-order, about 0.6 million cells, 3 km ISA) of the nose body plus canard and integrated the pressure on the exposed right panel. Cases: canard deflected 3 deg about a trial axis at body angle of attack 0 deg (Mach 0.8, 0.95, 1.1, 1.3) and body angle of attack 3 deg with the canard fixed (Mach 1.1). Forces were stable by 0.5 ms (change under 1 % from 0.5 to 1.0 ms). The torque about any axis follows from N and the centre of pressure, so one run serves every pivot candidate: torque = N (x_cp - x_p), positive (restoring) when the CP is aft of the pivot.\n\nResults (TBL 3.1): the exposed-panel CP is at x = 0.755 to 0.758 m, 0.40 to 0.42 of the exposed MAC, and moves by less than 0.1 in (3 mm) from Mach 0.8 to 1.3 (FIG 3.3). A very low aspect ratio swept panel has its centre of pressure near 40 % MAC already in subsonic flow, so there is no 0.25 to 0.50 MAC excursion to design around. The normal-force slope on the exposed panel is about 1.9 per rad (on exposed area). With the canard fixed, body angle of attack 3 deg gives 1.45 times the load of a 3 deg deflection: the fuselage nose upwash raises the effective angle (alpha_eff = delta + 1.45 alpha_body). Its CP is 0.15 in (4 mm) forward of the deflection-only value, inside the +/-0.07 MAC band (0.29 in, 7 mm) used for sizing.\n\n## 3.3 Pivot decision\nThe scan (FIG 3.2) takes the worst case over eleven flight cases (TBL 3.3), each at the CP position +/-0.07 MAC and with a 1.3 factor on the CFD load (avionics' hinge-moment uncertainty). The minimum worst-case torque lies at x = 0.758 m, where the CP is. I take x = 0.757 m, 0.1 in (2 mm) forward of that, which costs 13 % more worst-case torque than the minimum scan point (2.52 N\u00b7m at 0.758 m) and keeps the aerodynamic spring close to zero. At the selected axis the worst-case torque is 25 lbf\u00b7in (2.86 N\u00b7m), at the flutter thread's 10 deg, M1.3 case; the same case needs 4.9 N\u00b7m at 0.35 MAC (1.7 x), 3.6 N\u00b7m at 0.45 MAC (1.2 x) and 12.4 N\u00b7m at x = 0.729 m (4.3 x). The aerodynamic spring (both panels) at the selected axis is -2.7 N\u00b7m/rad (-2.0 lbf\u00b7ft/rad) at its worst: a slightly destabilising spring about 40 times smaller than the 100 N\u00b7m/rad two-panel hinge stiffness (50 per panel) the aeroelastics thread asks for, so divergence is not a concern. 55 % of root chord (0.729 m) has a positive spring (+0.7 N\u00b7m/rad) but pays 4.3 x the torque for it.\n\n## 3.4 Shaft, bearings and panel\n**Layout.** One continuous tube (10 mm OD x 8 mm ID, 156 mm long) crosses the fuselage at x = 0.757 m with a bearing pair at y = +/-2.28 in (+/-58 mm), inside the 2.95 in fuselage radius. Each panel is bonded and bolted to a 0.080 in (2 mm) Ti-6Al-4V tang that is clamped to the shaft end. A single DA 26 drives a horn on the shaft centre. Both panels move together (one piece, as avionics assumed); roll control remains on the wing elevons.\n\n**Loads.** Limit case: 6 deg effective angle of attack at Mach 1.2 sea level (q = 14.8 psi, 102 kPa): 23 lbf (101 N) per panel at y = 4.00 in. Ultimate factor 1.5. Bending between the bearings is constant:\n\nM = 1.5 N (y_cp - y_b) = 1.5 x 101 N x 0.0436 m = 6.62 N\u00b7m (59 lbf\u00b7in)\n\nI = pi/64 (D^4 - d^4) = pi/64 (10^4 - 8^4) mm^4 = 290 mm^4\n\nsigma = M D / (2 I) = 116 MPa (17 ksi) against F_tu = 1070 MPa (155 ksi): margin of safety 8.2. The torque from the servo is negligible in the shaft stress. Each bearing reacts 152 N (34 lbf) at ultimate against a static rating of 585 N (132 lbf) (lower of the two values in the listing): margin 2.9. Bearing life is not an issue at these loads; a duplex pair per side gives moment stiffness and alignment tolerance.\n\n**FEA (CalculiX).** The exposed panel is a homogeneous-equivalent solid (E_eq = 51 GPa from 0.5 mm CFRP skins over foam; same method as `export_fea.py`) clamped at the root: at 1.5 x limit (152 N) the tip deflects 0.10 mm (0.004 in), von Mises 12 MPa, first elastic mode 1726 Hz. The panel is a stiffness and flutter problem, not a strength problem; the aeroelastics thread's first elastic mode (2.6 kHz) was for a panel clamped at the centreline and should be rerun with this exposed geometry (1.7 kHz). The shaft beam model (B32R pipe, bearing springs) was run for bending modes (about 190 Hz) and reproduces the hand torsion stiffness in a static check (1.96e-4 m against 1.97e-4 m predicted). Its torsion mode disagrees with the hand formula and is listed as open.\n\n**Heating.** Stagnation temperature at Mach 1.3, sea level is about 235 F (113 C): use a high-Tg resin (not standard epoxy), and bearing grease rated to 250 F. At Mach 1.1 and 4 km it is about 125 F (52 C).\n\n## 3.5 Actuation\n**Torque.** TBL 3.3 lists every case. The mission design torque with the CP band and the 1.3 factor is 1.03 N\u00b7m, a peak-to-load ratio of 4.7; at the 6 deg limit 2.4, at the flutter thread's 10 deg case 1.7. Nominal torque (CP exactly where CFD puts it) is about 10 times smaller, so the margin is almost all uncertainty cover. A ServoMax20HD (2.35 N\u00b7m peak) covers the mission cases (1.03 N\u00b7m) and the 6 deg limit marginally (2.02 N\u00b7m); it is an option once its backlash and bandwidth are measured, as avionics notes.\n\n**Rate and bandwidth.** The DA 26 no-load speed is 290 deg/s (rated 200 deg/s at 2.7 N\u00b7m). A sine of amplitude A at 24 Hz needs 2 pi 24 A rad/s peak, so the rate limit allows A up to 1.9 deg at 24 Hz (FIG 3.4); inertial and aerodynamic torques are negligible beside that limit. The SAS gust sim demands under 1 deg and under 5 deg/s, a 0.5 deg dither at 24 Hz needs 75 deg/s. The 24 Hz small-signal bandwidth is a vendor number that is not published; it must be measured on the bench (frequency response at +/-0.5 deg with a representative load).\n\n**Stiffness and drive-train mode.** Total rotational inertia about the pivot (two panels, shaft, servo output) is 0.26 x 10^-4 kg\u00b7m2 (6.1e-04 lb\u00b7ft2). The shaft's torsional stiffness from the centre horn to a panel is 770 N\u00b7m/rad. With actuator output stiffness K the pitch mode is 222 Hz at 50 N\u00b7m/rad, 445 Hz at 200 N\u00b7m/rad; the 50 N\u00b7m/rad per-panel floor from aeroelastics gives well over 3 x the 24 Hz bandwidth. Servo output stiffness is not published and is the first bench measurement.\n\n**Backlash.** The DA 26 data sheet gives backlash up to 0.5 deg. A numerical describing function (FIG 3.5) shows a 0.5 deg backlash at 1 deg amplitude costs 16.5 deg of phase and 16 % of gain; the Rev E linear dash-point loop has only 10.6 deg of phase margin, so my screening limit was 0.05 deg. The SAS workstream reports that its proportional-derivative supersonic law tolerates 0.5 deg of free-play with no limit cycle at Mach 1.1, so this is carried as a verification item (simulate the final SAS with a 0.5 deg backlash block), not a requirement. Aeroelastics asks for 0.1 deg at the hinge to protect the flutter margin; that is a separate check and should be confirmed with the final linkage.\n\n## 3.6 Mass\nServo 0.60 lb (0.270 kg), shaft 0.076 lb (0.034 kg), four bearings 0.022 lb (0.010 kg), two panels with tangs 0.091 lb (0.041 kg), housings, horn and fasteners 0.132 lb (0.060 kg, ASSUMED): total 0.92 lb (0.416 kg). Avionics adds a shaft angle sensor (about 0.011 lb, 0.005 kg). Panel mass assumes CFRP skins 0.020 in (0.5 mm) each over 60 kg/m3 foam; the aeroelastics thread modelled solid CFRP.\n\n## 3.7 Files\n`params/canard_act.json` (pivot, shaft, actuator); `src/ssrc/canard_act/` (cfd, cfdbody, sizing, fea, cad, figs, chapter, xlsx); `analysis/canard/` (CFD table, sizing, FEA); `fea/canard/` (CalculiX decks); `cad/canard/` (STEP); `freecad/canard_drive_build.FCMacro` (unverified); `canard/SSRC1_RevE_Canard_Workbook.xlsx` (live formulas).\n",
+ "sources": [
+  {
+   "key": "Volz DA 26",
+   "cite": "Volz Servos, DA 26 datasheet (2.7 N\u00b7m rated, 5.0 N\u00b7m peak, 290 deg/s no load, 200 deg/s rated, backlash <= 0.5 deg, 270 g; bandwidth and stiffness not published).",
+   "url": "https://www.unmannedsystemstechnology.com/wp-content/uploads/2016/01/DA-26-Datasheet.pdf"
+  },
+  {
+   "key": "SKF 61800",
+   "cite": "SKF 61800, 10x19x5 mm deep-groove ball bearing, RS Components listing (static load rating 830 N table / 585 N description; lower used).",
+   "url": "https://uk.rs-online.com/web/p/ball-bearings/2867451"
+  },
+  {
+   "key": "OpenFOAM",
+   "cite": "OpenFOAM v1912 rhoCentralFoam, snappyHexMesh; second-order vanLeer after a first-order start (project cfd_run.py).",
+   "url": ""
+  },
+  {
+   "key": "CalculiX",
+   "cite": "Dhondt, CalculiX CrunchiX User's Manual (B32R pipe, C3D8I solids).",
+   "url": "http://www.calculix.de"
+  },
+  {
+   "key": "Aeroelastics",
+   "cite": "Rev E aeroelastics workstream, aeroelastics/REPORT.md section 3.4 (canard pivot recommendation, divergence criterion, free-play limit 0.1 deg).",
+   "url": ""
+  },
+  {
+   "key": "Avionics",
+   "cite": "Rev E avionics workstream, avionics/chapter.json (DA 26 selection, hinge cases, 0.35 MAC pivot).",
+   "url": ""
+  },
+  {
+   "key": "Rev E SAS",
+   "cite": "analysis/revE_results.json sas_long: dash 3 km closed-loop PM 10.6 deg, GM 1.57, Ms 5.6 (Rev E integration thread).",
+   "url": ""
+  }
+ ],
+ "open_items": [
+  "CFD is inviscid on a coarse mesh (L1, 0.6 M cells); one mesh-refinement run at M1.1 is still owed. The CP band +/-0.07 MAC covers an uncertainty of about 0.3 in (7 mm).",
+  "Real-gas / boundary-layer and shock-induced CP shifts at M0.95 to 1.05 are bounded by the M0.8, 0.95, 1.1 CFD points only; wind-tunnel or finer CFD is needed to close it.",
+  "DA 26 backlash (0.5 deg) vs requirement (<= 0.05 deg): needs an anti-backlash drive or a different actuator; bench backlash, stiffness and bandwidth measurement before purchase.",
+  "Servo output stiffness and bandwidth are not published; the 24 Hz requirement is verified only by the rate-limit argument (FIG 3.4).",
+  "Drive-train FE modal model disagrees with the hand formula for the torsion mode (static torsion stiffness agrees); the hand value is used. To be resolved.",
+  "Aero-heating: stagnation about 235 F (113 C) at M1.3 sea level; specify high-Tg resin, bearing grease rated 250 F.",
+  "FreeCAD macro (freecad/canard_drive_build.FCMacro) is unverified; no FreeCAD binary was available. STEP files are CadQuery-generated.",
+  "Servo envelope and horn dimensions are placeholders until the vendor drawing is available."
+ ]
+}

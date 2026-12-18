@@ -202,7 +202,8 @@ def roll_control(P):
     R = RevE(P, 1.0); R.set_fuel(1.0, 0.6); d = R.d; w = d.wing; out = []
     for (M, h) in ((0.3, 0.0), (0.8, 3000.0), (1.1, 3000.0)):
         D = R.st.derivs(M, h); cla = __import__("ssrc.stability", fromlist=["_cla_surface"])._cla_surface(M, w["ar"], w["sweep_le"], w["taper"])
-        frac = 0.25*0.6; tau = 0.5*(1.0 if M < 0.9 else 0.85); y_cp = 0.5*w["semi"]*1.6/1.0*0.5+0.35*w["semi"]
+        ev = P.get("elevon", dict(chord_frac=0.25, span_frac=0.6)); cf, sf = ev["chord_frac"], ev["span_frac"]
+        frac = cf*sf; tau = 0.5*(1.0 if M < 0.9 else 0.85); y_cp = (0.5*w["semi"]*1.6/1.0*0.5+0.35*w["semi"])*(1-0.5*(sf-0.6)*0.6)   # outboard span fraction sf: centroid moves inboard as the elevon extends inboard (Rev E.3 baseline 0.25 x 0.6)
         Cl_da = -cla*frac*tau*(y_cp/(w["span"]))           # per rad of differential deflection (each side delta)
         Clp = D["Cl_p"]; V = M*float(isa(h)[3]); k = 2*V/w["span"]
         out.append(dict(M=M, h=h, Cl_da=float(Cl_da), Cl_p=float(Clp), elevon_deg_for_180dps=float(np.degrees(abs(np.radians(180)*Clp/(k*Cl_da)))), roll_rate_dps_at_5deg=float(np.degrees(abs(Cl_da*np.radians(5)/Clp*k)))))

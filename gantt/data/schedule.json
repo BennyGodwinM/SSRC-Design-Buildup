@@ -2,7 +2,7 @@
  "meta": {
   "title": "SSRC-1 Program Gantt",
   "subtitle": "Supersonic RC plane for the Boom Supersonic prize (25 kg MTOW, M>=1.0 for 5 s, two flights same day)",
-  "updated": "2026-12-18T17:20Z",
+  "updated": "2026-12-18T18:15Z",
   "status_date": "2026-12-18",
   "repo": "https://github.com/BennyGodwinM/SSRC-Design-Buildup",
   "chief_engineer": "Benny",
@@ -803,7 +803,7 @@
    "name": "Stability and control: derivatives, trim, static margin vs Mach",
    "start": "2026-12-18",
    "end": "2027-01-09",
-   "percent": 85,
+   "percent": 95,
    "status": "in-progress",
    "owner": "Claude (Rev E S&C)",
    "deps": [
@@ -815,7 +815,7 @@
    "deliverables": [
     "PR #12"
    ],
-   "notes": "Top priority. Static margin vs Mach and fuel-transfer CG policy done in reve_analysis; two sign errors in stability.py fixed (Cn_r, Cl_b). Layout C has 3% static margin at M0.3 (R08). Static margin and trim done; SAS plant models at 17 envelope points. Percent from thread status 2026-12-18 06:55Z. Rev E.3 dash margin at M1.1 with 60% fuel +10%; +1% at M1.05 and -1% at M1.1 with 15% fuel (CFD-calibrated, pessimistic); subsonic +15% (60% fuel), +3% at landing. SAS peak sensitivity at most 1.97. Landing approach 103 kt (CLmax 0.92). Monte-Carlo P(pass) 78/90/93% at 3/4/5 km.",
+   "notes": "Top priority. Static margin vs Mach and fuel-transfer CG policy done in reve_analysis; two sign errors in stability.py fixed (Cn_r, Cl_b). Layout C has 3% static margin at M0.3 (R08). Static margin and trim done; SAS plant models at 17 envelope points. Percent from thread status 2026-12-18 06:55Z. Rev E.3 dash margin at M1.1 with 60% fuel +10%; +1% at M1.05 and -1% at M1.1 with 15% fuel (CFD-calibrated, pessimistic); subsonic +15% (60% fuel), +3% at landing. SAS peak sensitivity at most 1.97. Landing approach 103 kt (CLmax 0.92). Monte-Carlo P(pass) 78/90/93% at 3/4/5 km. Recalibrated on variant b (NP 2.131 m, CL_alpha 2.72/rad): dash SM +52% at M1.1 with 60% fuel (+58% at M1.2); subsonic SM 17% at M0.3 with 60% fuel. Canard trim at M1.1, 3 km: 2.2 deg at 1 g and 6.5 deg at 3 g; load-factor limit 9.2 g. Canard authority scale 0.255 needs the canard +10 deg run to confirm. Pushed as c3dfdf1 on the PR #12 branch.",
    "risks": [
     "R08",
     "R09",
@@ -852,7 +852,7 @@
    "name": "3-D CFD of Rev E (canard-delta), second order",
    "start": "2026-12-18",
    "end": "2027-01-02",
-   "percent": 85,
+   "percent": 90,
    "status": "in-progress",
    "owner": "Claude (CFD)",
    "deps": [
@@ -864,7 +864,7 @@
    "deliverables": [
     "PR #34"
    ],
-   "notes": "Rev E case running; folds into PR #12. Inviscid Euler; refinement study to follow. 252k-cell mesh; M1.1 alpha 0 baseline CD 0.0358. Restarts of 10 ms not converged (CL drifts), so runs use 16 ms and report spread. Queue: alpha, beta and control deflections. Percent from thread status 2026-12-18 06:55Z. M1.1 alpha -2/0/4/8 and beta 4 done (first look CL_alpha 2.8/rad, Cm_alpha -1.0/rad). Static margin disagrees with the Rev E model (+36% CFD vs +2.9%); extending runs to 56 ms to test convergence. Time-convergence done: alpha 0 settles by 20 ms, alpha 4/-2 by about 52 ms; converged CL_alpha 2.56/rad, NP about 2.175 m, SM about +35% at M1.1. Extending alpha 8 and beta 4, then Cl_beta, canard-off sweep, mesh study, control increments. Converged at 56 ms (M1.1): CL_alpha 2.56/rad, NP 2.175 m (SM +35%), Cl_beta -0.565/rad, Cn_beta +1.12/rad. Canard-off alpha -2 shows the canard adds little (CL -0.118 vs -0.123). Tip-fin geometry added; queue: canard-off alpha +4, canard +10, tip-fin baseline with beta and control increments, M0.9; mesh study, canard hinge moments and low-speed cases remain (about 40 min per case). Canard-off NP 2.22 m (vs 2.175 m with canard); canard +10 deg gives dCm +0.044. Tip-fin baseline running (20 of 56 ms), then beta, elevon, aileron, rudder, alpha pair, M0.9. Found a tip-fin geometry bug in the CFD builder (down-fin sweep 27 vs 45.7 deg) and fixed it; earlier tip-fin rows superseded. Now running the corrected tip-fin baseline at 4.5% t/c (43 of 56 ms), then 3.5% and 3.0% t/c with per-patch force split. Corrected tip-fin CFD at M1.1, 3 km: total 662 N at 4.5% t/c, 611 N at 3.5% t/c, vs 564 N for the centre-fin Rev E (+98 N and +47 N). Patch split 4.5% to 3.5%: up fins 101 to 67 N, down fins 37 to 23 N, wing 140 to 131 N, body 380 to 386 N. Fin drag follows t^2 but wing interference barely changes with thickness. 3.0% run finishing, then variants a, b, c (about 35 min each). Tip-fin variant (a) (up-fin taper 0.20, LE sweep 33.8 deg, 4.5% t/c): 642 N vs 662 N original; wing interference unchanged (142 vs 140 N). 3.0% t/c total 585 N. Variants (b) and (c) running (about 35 min each). 3.0% t/c is the baseline. Next: variant b (aft 60% root) at 3.0% t/c, then sideslip (beta 4) and elevon, aileron, rudder runs on the winning 3.0% geometry. Sideslip on the winner (variant b, 3.0% t/c; M1.1, 3 km, beta 4 deg, 36 ms so a few % uncertain): CY_beta -1.66, Cl_beta -0.19, Cn_beta +0.42 per rad vs centre fin -2.12, -0.565, +1.12. Tip fins cut dihedral effect by about 2/3 and directional stability by 62%. Elevon, aileron, rudder +10 deg runs follow (about an hour). Awaiting the delta-a normalisation (each elevon vs full difference) for Cl_da = -0.114/rad to send to the Rev E thread; canard dCL at dash is about 4x below the model (from the centre-fin baseline), so a canard run on the winner geometry would firm it up. Roll authority runs (elevon, aileron, rudder +10 deg) in progress.",
+   "notes": "Rev E case running; folds into PR #12. Inviscid Euler; refinement study to follow. 252k-cell mesh; M1.1 alpha 0 baseline CD 0.0358. Restarts of 10 ms not converged (CL drifts), so runs use 16 ms and report spread. Queue: alpha, beta and control deflections. Percent from thread status 2026-12-18 06:55Z. M1.1 alpha -2/0/4/8 and beta 4 done (first look CL_alpha 2.8/rad, Cm_alpha -1.0/rad). Static margin disagrees with the Rev E model (+36% CFD vs +2.9%); extending runs to 56 ms to test convergence. Time-convergence done: alpha 0 settles by 20 ms, alpha 4/-2 by about 52 ms; converged CL_alpha 2.56/rad, NP about 2.175 m, SM about +35% at M1.1. Extending alpha 8 and beta 4, then Cl_beta, canard-off sweep, mesh study, control increments. Converged at 56 ms (M1.1): CL_alpha 2.56/rad, NP 2.175 m (SM +35%), Cl_beta -0.565/rad, Cn_beta +1.12/rad. Canard-off alpha -2 shows the canard adds little (CL -0.118 vs -0.123). Tip-fin geometry added; queue: canard-off alpha +4, canard +10, tip-fin baseline with beta and control increments, M0.9; mesh study, canard hinge moments and low-speed cases remain (about 40 min per case). Canard-off NP 2.22 m (vs 2.175 m with canard); canard +10 deg gives dCm +0.044. Tip-fin baseline running (20 of 56 ms), then beta, elevon, aileron, rudder, alpha pair, M0.9. Found a tip-fin geometry bug in the CFD builder (down-fin sweep 27 vs 45.7 deg) and fixed it; earlier tip-fin rows superseded. Now running the corrected tip-fin baseline at 4.5% t/c (43 of 56 ms), then 3.5% and 3.0% t/c with per-patch force split. Corrected tip-fin CFD at M1.1, 3 km: total 662 N at 4.5% t/c, 611 N at 3.5% t/c, vs 564 N for the centre-fin Rev E (+98 N and +47 N). Patch split 4.5% to 3.5%: up fins 101 to 67 N, down fins 37 to 23 N, wing 140 to 131 N, body 380 to 386 N. Fin drag follows t^2 but wing interference barely changes with thickness. 3.0% run finishing, then variants a, b, c (about 35 min each). Tip-fin variant (a) (up-fin taper 0.20, LE sweep 33.8 deg, 4.5% t/c): 642 N vs 662 N original; wing interference unchanged (142 vs 140 N). 3.0% t/c total 585 N. Variants (b) and (c) running (about 35 min each). 3.0% t/c is the baseline. Next: variant b (aft 60% root) at 3.0% t/c, then sideslip (beta 4) and elevon, aileron, rudder runs on the winning 3.0% geometry. Sideslip on the winner (variant b, 3.0% t/c; M1.1, 3 km, beta 4 deg, 36 ms so a few % uncertain): CY_beta -1.66, Cl_beta -0.19, Cn_beta +0.42 per rad vs centre fin -2.12, -0.565, +1.12. Tip fins cut dihedral effect by about 2/3 and directional stability by 62%. Elevon, aileron, rudder +10 deg runs follow (about an hour). Awaiting the delta-a normalisation (each elevon vs full difference) for Cl_da = -0.114/rad to send to the Rev E thread; canard dCL at dash is about 4x below the model (from the centre-fin baseline), so a canard run on the winner geometry would firm it up. Roll authority runs (elevon, aileron, rudder +10 deg) in progress. Tip-fin winner (variant b, 3.0% t/c): total 534 N; beta 4, elevon, aileron and alpha -2/+4 done; NP 2.131 m (SM +26% in CFD). Canard +10 deg on the winner geometry running, then M0.9, mesh convergence and low-speed M0.15 cases. Contour script working.",
    "risks": [
     "R01",
     "R13",
@@ -1152,7 +1152,7 @@
    "deliverables": [
     "PR #21, #39"
    ],
-   "notes": "Altitude hold, air-data redundancy and measurement plan for the 5 s M1 proof. Avionics, servos and power delivered (PR #21): avionics and power 1.159 kg, actuation 0.936 kg. Percent from thread status 2026-12-18 06:55Z. Merged into the PR #12 branch 2026-12-18 07:19Z. Elevon sizing for +/-5 deg roll authority: draft PR #39. Full +/-5 deg at 85.8 kPa needs a Volz DA 30 per elevon (+0.97 kg vs 0.102 kg margin); recommended DA 26 on a 0.10c balanced hinge (+0.228 kg, mass margin -0.126 kg) holds +/-7.1 deg at 52 kPa, +/-5 deg to 74 kPa, +/-4.3 deg at 85.8 kPa. Not adopted: needs wing/aeroelastic feasibility of a 40% overhanging balance. Thread blocked awaiting input. Elevon option decided by integration (D13): 38% balanced pivoting panels on DA 26, limited to 2.7-3.6 deg.",
+   "notes": "Altitude hold, air-data redundancy and measurement plan for the 5 s M1 proof. Avionics, servos and power delivered (PR #21): avionics and power 1.159 kg, actuation 0.936 kg. Percent from thread status 2026-12-18 06:55Z. Merged into the PR #12 branch 2026-12-18 07:19Z. Elevon sizing for +/-5 deg roll authority: draft PR #39. Full +/-5 deg at 85.8 kPa needs a Volz DA 30 per elevon (+0.97 kg vs 0.102 kg margin); recommended DA 26 on a 0.10c balanced hinge (+0.228 kg, mass margin -0.126 kg) holds +/-7.1 deg at 52 kPa, +/-5 deg to 74 kPa, +/-4.3 deg at 85.8 kPa. Not adopted: needs wing/aeroelastic feasibility of a 40% overhanging balance. Thread blocked awaiting input. Elevon option decided by integration (D13): 38% balanced pivoting panels on DA 26, limited to 2.7-3.6 deg. Rev E.5 update pushed to PR #39: rudder removed (saves 0.166 kg of servos and the original converter). Actuators: Volz DA 26 on the canard and on each inboard elevon panel, DA 15-N-12 on each outboard panel (five servos); 12 V converter resized to 0.015 kg (assumed). Pitch servo bandwidth at least 60 rad/s, target 150 (bench test). Net avionics +0.323 kg vs allocation, leaving -0.021 kg of the 0.302 kg margin (includes 0.088 kg elevon lead balance that may shrink). Recovery: shrink/drop lead, canard servo to ServoMax20HD (-0.114 kg after backlash measurement), drop second GNSS (-0.058 kg).",
    "risks": [
     "R05"
    ]
@@ -1406,7 +1406,7 @@
    "name": "Rev E.4 integration: tip-fin baseline, dash limit, chapter rebuild",
    "start": "2026-12-18",
    "end": "2026-12-20",
-   "percent": 70,
+   "percent": 85,
    "status": "in-progress",
    "owner": "Claude (Rev E integration)",
    "deps": [
@@ -1420,7 +1420,7 @@
    "deliverables": [
     "PR #12"
    ],
-   "notes": "Integration folds PR #40 (tip fins), #43 (balanced elevon panels) and the converged CFD calibration into Rev E.4; mass-cap decision D14 still open. Percent estimated 2026-12-18 10:00Z. Layout decision and full chain re-run held until the corrected CFD lands. Roll hold at M1.1 (servo limit -> hold): 3 km 38% panel 2.75 deg -> 0.63 deg; 38% panel + second servo 5.5 -> 1.27 deg; 5 km 3.56 -> 0.82 deg, with second servo 7.1 -> 1.64 deg. A second servo is the cheapest lever. Tip-fin Cl_beta now -0.208 from the Stab model, matching the fin thread (-0.207). Provisional chain run on 3.0% t/c tip fins (CFD +21 N over centre fin): build, calibrate, analysis, eval, perf, sas_sim done; Monte-Carlo, closure, roll, figures and chapter re-running after a container drop. T/D at M1.1 (CFD-corrected): 1.033 at 3 km, 1.079 at 4 km, 1.128 at 5 km, 1.178 at 6 km, so M1.1 is reachable at 4 km and above with about 8% margin at 4 km. Provisional: the +0.108 kg fin mass is not yet in the bill of mass, so closure numbers are not final. Coordinator asked for reve_roll re-run with the elevon dCm and dCD terms once the delta-a normalisation arrives; record servo bandwidth (at least about 60 rad/s, target 150) in the avionics workbook. Rev E.5 adopted (no-rudder baseline, bfa9889).",
+   "notes": "Integration folds PR #40 (tip fins), #43 (balanced elevon panels) and the converged CFD calibration into Rev E.4; mass-cap decision D14 still open. Percent estimated 2026-12-18 10:00Z. Layout decision and full chain re-run held until the corrected CFD lands. Roll hold at M1.1 (servo limit -> hold): 3 km 38% panel 2.75 deg -> 0.63 deg; 38% panel + second servo 5.5 -> 1.27 deg; 5 km 3.56 -> 0.82 deg, with second servo 7.1 -> 1.64 deg. A second servo is the cheapest lever. Tip-fin Cl_beta now -0.208 from the Stab model, matching the fin thread (-0.207). Provisional chain run on 3.0% t/c tip fins (CFD +21 N over centre fin): build, calibrate, analysis, eval, perf, sas_sim done; Monte-Carlo, closure, roll, figures and chapter re-running after a container drop. T/D at M1.1 (CFD-corrected): 1.033 at 3 km, 1.079 at 4 km, 1.128 at 5 km, 1.178 at 6 km, so M1.1 is reachable at 4 km and above with about 8% margin at 4 km. Provisional: the +0.108 kg fin mass is not yet in the bill of mass, so closure numbers are not final. Coordinator asked for reve_roll re-run with the elevon dCm and dCD terms once the delta-a normalisation arrives; record servo bandwidth (at least about 60 rad/s, target 150) in the avionics workbook. Rev E.5 adopted (no-rudder baseline, bfa9889). Chain re-run through Monte-Carlo, closure, roll, figures and chapter (c3dfdf1): P(boom) 75/90/93% at 3/4/5 km (median peak Mach 1.10-1.11, unchanged from previous run); T/D at M1.1 1.09 / 1.14 / 1.19 at 3 / 4 / 5 km.",
    "risks": [
     "R10"
    ]

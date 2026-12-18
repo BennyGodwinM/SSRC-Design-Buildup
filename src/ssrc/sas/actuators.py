@@ -11,6 +11,7 @@ KC, TC = _fit(0); KE, TE = _fit(1); KR, TR = _fit(3)
 SERVO = dict(canard=dict(name="Volz DA 26-30-5024", k=KC, Tpeak=TC, rate_dps=200.0, wa=150.0, mech_deg=20.0),
              elevon=dict(name="ControMax ServoMax20HD", k=KE, Tpeak=TE, rate_dps=242.0, wa=150.0, mech_deg=20.0),
              rudder=dict(name="ControMax ServoMax25AD", k=KR, Tpeak=TR, rate_dps=170.0, wa=150.0, mech_deg=20.0))
+CANARD_TORQUE_DEG = 10.0
 ELEV_REF_DEG, ELEV_REF_Q, ELEV_OPTION = 1.9, 85.8, "baseline"
 _IDX = dict(canard=0, elevon=1, rudder=3)
 def dmax_deg(surface, q):
@@ -21,6 +22,7 @@ def dmax_deg(surface, q):
     elif q >= qs[-1]: v = dm[-1]*qs[-1]/q
     else: v = float(np.exp(np.interp(np.log(q), np.log(qs), np.log(dm))))
     v = float(min(SERVO[surface]["mech_deg"], v))
+    if surface == "canard" and CANARD_TORQUE_DEG is not None: v = min(12.0, CANARD_TORQUE_DEG*59.4e3/max(q, 1.0))     # Rev E thread 2026-12-18: DA 26 practical limit about 10 deg at 3 km dash (59 kPa), 12 deg at 5 km
     if surface == "rudder": v = 5.0 if q < 35000.0 else 3.0                      # avionics/fin thread (PR #28): structural limit
     if surface == "elevon": v = min(20.0, ELEV_REF_DEG*ELEV_REF_Q/max(q/1000.0, 1e-3)) if ELEV_OPTION == "baseline" else min(20.0, 5.0 if q <= 74000.0 else 5.0*74000.0/q)   # Rev E.4: hinge-moment limit of the split elevon, DA 26 on the 38 % panel (avionics PR #39): 1.9 deg at 85.8 kPa, scales 1/q; option = balanced hinge (arm 0.10 c) +-5 deg to 74 kPa, not yet adopted
     return v

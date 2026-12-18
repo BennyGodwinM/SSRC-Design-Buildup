@@ -18,6 +18,10 @@ for line in open(sys.argv[1]):
             case,t=S.run_baseline(tm,tg+"_base",M)
             S.set_ctl(case,0.056,0.004,start='latestTime',maxco=0.4); S.sh("sed -i 's/purgeWrite [0-9]*;/purgeWrite 3;/' system/controlDict",case); S.mpirun(case)
             S.post(case,nm,M,0,0,wall_s=t,extra=dict(geometry="tipfins"))
+        elif w[0]=="tvar":
+            M=float(w[1]); tg=f"revE_tip2_M{int(round(M*100)):03d}"; nm=f"{tg}_{w[2]}"
+            if done(nm): continue
+            case,t=S.run_control(os.path.join(S.CASES,tg+"_base"),nm,M,0.0,dict(tipfins=1,tipvar=w[3])); S.post(case,nm,M,0,0,extra=dict(defl=dict(tipvar=w[3]),geometry="tipfins"),wall_s=t); S.shutil.rmtree(os.path.join(case,'VTK'),ignore_errors=True)
         elif w[0]=="tatt":
             M,a,b=map(float,w[1:4]); tg=f"revE_tip2_M{int(round(M*100)):03d}"; nm=f"{tg}_a{a:g}_b{b:g}"
             if done(nm): continue

@@ -1,0 +1,9 @@
+tvar 1.1 va a_taper0.20
+tvar 1.1 vb b_aft60
+tvar 1.1 vc c_a_tc3.5
+tatt 1.1 0 4
+tctl 1.1 0 elev10 elevon=10
+tctl 1.1 0 ail10 aileron=10
+tctl 1.1 0 rud10 rudder=10
+tatt 1.1 4 0
+tatt 1.1 -2 0

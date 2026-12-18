@@ -37,7 +37,7 @@ def build(P, up, dn, ts_w=1.0e-3, fins=True, loadN=None, name="tipwing", d=None,
                 for ii in range(nxf):
                     I, J = I0+2*ii, 2*jz
                     ids = [nid(I, J), nid(I+2, J), nid(I+2, J+2), nid(I, J+2), nid(I+1, J), nid(I+2, J+1), nid(I+1, J+2), nid(I, J+1)]
-                    xi = (ii+0.5)/nxf; zm = zl[J+1]; c = cf*(1-(1-T.LAMBDA_F)*zm/h); hh = max(4*0.045*c*xi*(1-xi), 3e-3); cap = S.CAP_MIN*(1-0.7*zm/h) if S.X_F <= xi <= S.X_R else 0.0
+                    xi = (ii+0.5)/nxf; zm = zl[J+1]; c = cf*(1-(1-T.LAMBDA_F)*zm/h); hh = max(4*gg.get("tc", 0.045)*c*xi*(1-xi), 3e-3); cap = S.CAP_MIN*(1-0.7*zm/h) if S.X_F <= xi <= S.X_R else 0.0
                     els.append((tag, ids)); sect.append((ts+cap, tri(hh-2*(ts+cap)))); ids_f.append(len(els))
             finsets.append((tag, ids_f, sgn))
     o = ["*NODE"]+[f"{k+1}, {c[0]:.6f}, {c[1]:.6f}, {c[2]:.6f}" for k, c in enumerate(coords)]

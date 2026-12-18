@@ -1,0 +1,25 @@
+{
+ "freq_Hz": [
+  89.7,
+  333.3,
+  429.4,
+  761.1,
+  829.7,
+  1257.4
+ ],
+ "tip_static_mm": [
+  0.0,
+  -41.02,
+  0.0
+ ],
+ "mode_kind": [
+  "bending",
+  "bending",
+  "torsion",
+  "bending",
+  "torsion",
+  "chordwise"
+ ],
+ "load_N_ult": 3644.965781588522,
+ "case": "A dive gust: q_D 102 kPa, beta 3 deg"
+}

@@ -1,0 +1,21 @@
+{
+ "_source": {
+  "branch": "claude/project-thread-rrsxq7",
+  "path": "analysis/gear/geometry.json",
+  "commit": "478eebd1a26efa64e92fd68ccd8ca3493fe2cd67"
+ },
+ "data": {
+  "xm": 2.12,
+  "xn": 0.8,
+  "H": 0.3,
+  "ym": 0.24,
+  "r_tail": 0.06216,
+  "theta_tailstrike_deg": 19.27803521800458,
+  "checks": {
+   "tipback": true,
+   "turnover": true,
+   "nose_load": true,
+   "tail_strike": true
+  }
+ }
+}

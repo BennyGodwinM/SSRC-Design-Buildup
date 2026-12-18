@@ -1,0 +1,8 @@
+*.frd
+*.dat
+*.sta
+*.cvg
+*.12d
+*.out
+modal_servo*/
+__pycache__/

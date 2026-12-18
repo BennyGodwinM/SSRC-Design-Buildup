@@ -1,0 +1,4 @@
+# Handoff: master parametric model (thread "Build master parametric OpenVSP model")
+State (2026-12-18): see docs/master/BUILD_OPENVSP.md and INTERFACE.md (schema v2). `python3 -m ssrc.master.check_regen` passes (areas, canard position, diffuser 3 deg, FreeCAD cell edits). Code: src/ssrc/master/. Outputs: geom/, models/{openvsp,freecad,cfd,master}.
+Next: (1) when the inlet thread publishes duct/nozzle geometry, replace the linear-diffuser profile in interface._duct with theirs; (2) rerun `ssrc.master.sync_external` after gear/fuel/fuselage/wing-structure PRs merge, and add the fuel bag volumes/tank stations they publish; (3) make gear legs expression-bound; add elevon deflection to the VSPAERO control group for control derivatives; (4) CI workflow with a cached OpenVSP build; (5) other threads (FEA, CFD meshing) read geom/ssrc_master.json.
+Environment: OpenVSP and FreeCAD are ephemeral; rebuild with the recipe in BUILD_OPENVSP.md (about 15 min for OpenVSP).

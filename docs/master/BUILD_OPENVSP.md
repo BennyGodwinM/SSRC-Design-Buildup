@@ -19,8 +19,14 @@ Point `VSP_HOME` at the install dir (default `/home/user/vspinstall`); `ssrc.mas
     python3 -m ssrc.master.check_regen    # perturb params, regenerate, assert (exit 1 on failure); --no-vsp --no-freecad for CadQuery-only
     python3 -m ssrc.master.figs           # FIG 1.x and models/master/chapter.json
 
+## OpenVSP sets (explicit; SET_ALL cannot be edited)
+3 lifting surfaces (thin, VSPAERO), 4 fuselage only, 6 area-rule equivalent airframe, 7 propulsion (duct + engine, visual), 8 blunt solid airframe (CompGeom, WaveDrag), 9 closed equivalent fuselage only (VSPAERO thick body).
+
+## FreeCAD
+`models/freecad/ssrc1_revE.FCStd` is expression-driven: ~730 property expressions bind circles (fuselage, duct), sketch constraints (wing/canard/fin sections), placements, engine, fuel boxes and wheels to the `Params` spreadsheet. Edit a cell, then force-recompute (Ctrl+Shift+R). `gen_freecad.check_expressions()` edits six cells headlessly and asserts volumes/extents follow (wing span, t/c, canard position, engine diameter, wheel radius, fuselage length). Legs are fixed (gear workstream file). Design changes still start in `params/ssrc1_revE.json`; regenerate to refresh the spreadsheet values.
+
 ## Known limits
-- VSPAERO crashes (`free(): invalid pointer`) on the thick fuselage + wing-root mesh; the run uses the lifting surfaces only (no body, so its static margin of about 55-61 % c is NOT usable; the CFD-calibrated model in reve.py is). Valid for M<1 only.
-- OpenVSP WaveDrag on the blunt solid body is dominated by the flat nose/base faces; use the `AreaRuleEquivalent` set (inlet removed, closed).
-- The OpenVSP and FreeCAD models have no inlet duct, engine or internals; OML only.
-- FreeCAD document = generated shapes + a parameter spreadsheet (not expression-driven features); regeneration is the link.
+- VSPAERO crashes (`free(): invalid pointer`) on the blunt fuselage + wing-root mesh; with the closed inlet-removed equivalent fuselage (set 9) it runs but gives non-physical CL(alpha) (models/openvsp/vspaero_with_body_attempt.json), so vspaero_run uses the thin lifting surfaces only (`--body` reproduces the attempt). Valid for M<1 only; its static margin ignores the fuselage, so do not use it (the CFD-calibrated value in reve.py is the reference).
+- OpenVSP WaveDrag on the blunt solid body is dominated by the flat nose/base faces; use the equivalent airframe (set 6).
+- The OpenVSP and FreeCAD models are OML, duct, engine envelope, elevon, gear and fuel annulus boxes; no structure or systems.
+- In headless FreeCAD, touch expression-bound objects after editing a cell (done in the check script).

@@ -59,13 +59,25 @@
     "master": 2.4606350620855095,
     "rel_err": 0.0
    }
+  },
+  "InletDuct": {
+   "length_m": {
+    "vsp": 1.95,
+    "master": 1.95,
+    "rel_err": 0.0
+   },
+   "max_radius_err_m": {
+    "vsp": 1.3877787807814457e-17,
+    "master": 0.0,
+    "rel_err": 1.3877787807814457e-17
+   }
   }
  },
  "compgeom": {
-  "Total_Theo_Area": 3.803639734998538,
-  "Total_Theo_Vol": 0.13454457203479187,
-  "Total_Wet_Area": 2.1473847000289776,
-  "Total_Wet_Vol": 0.0796698867808511
+  "Total_Theo_Area": 2.486804650520477,
+  "Total_Theo_Vol": 0.08183736992964996,
+  "Total_Wet_Area": 2.1476880578037125,
+  "Total_Wet_Vol": 0.0796698831009518
  },
  "fuselage_volume_m3": {
   "vsp": 0.07772990505436607,
@@ -1134,7 +1146,7 @@
     0
    ],
    "Analysis_Duration_Sec": [
-    4.421265
+    2.633064
    ],
    "CDWave": [
     0.9359025029094901
@@ -1152,7 +1164,7 @@
    ],
    "Mesh_GeomID": [],
    "Num_Comps": [
-    7
+    5
    ],
    "Num_Cone_Sections": [
     10
@@ -1186,7 +1198,7 @@
     0
    ],
    "Analysis_Duration_Sec": [
-    7.441904
+    4.306407
    ],
    "CDWave": [
     0.34658759945435863
@@ -1204,7 +1216,7 @@
    ],
    "Mesh_GeomID": [],
    "Num_Comps": [
-    7
+    5
    ],
    "Num_Cone_Sections": [
     10
@@ -1238,7 +1250,7 @@
     0
    ],
    "Analysis_Duration_Sec": [
-    9.284184
+    5.415164
    ],
    "CDWave": [
     0.188210944441988
@@ -1256,7 +1268,7 @@
    ],
    "Mesh_GeomID": [],
    "Num_Comps": [
-    7
+    5
    ],
    "Num_Cone_Sections": [
     10

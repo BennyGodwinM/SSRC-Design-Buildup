@@ -3,7 +3,7 @@
  "title": "Master parametric model: one parameter file to OpenVSP, FreeCAD and CFD",
  "owner": "Build master parametric OpenVSP model",
  "status": "draft",
- "abstract": "A single resolved geometry file (geom/ssrc_master.json, generated from params/ssrc1_revE.json) now drives an OpenVSP 3.57 model, a FreeCAD 26.3 document and the CFD STL set. OpenVSP and FreeCAD were built/installed here and the generated files were opened and analysed, not just written. A regeneration check perturbs three surface areas and a canard position and confirms every downstream model follows. On the same inlet-removed closed body OpenVSP wave drag is 2.2x / 1.6x the in-house 14-term area-rule value at M1.1 / M1.2, consistent with the series truncation error found in Rev B.",
+ "abstract": "A single resolved geometry file (geom/ssrc_master.json, generated from params/ssrc1_revE.json) now drives an OpenVSP 3.57 model, a FreeCAD 26.3 document and the CFD STL set. OpenVSP and FreeCAD were built/installed here and the generated files were opened and analysed, not just written. A regeneration check perturbs three surface areas and a canard position, switches the diffuser to 3 deg, and edits FreeCAD cells, confirming every downstream model follows. On the same inlet-removed closed body OpenVSP wave drag is 2.2x / 1.6x the in-house 14-term area-rule value at M1.1 / M1.2, consistent with the series truncation error found in Rev B.",
  "results": [
   {
    "name": "Wing/canard/fin area read back from .vsp3",
@@ -30,10 +30,16 @@
    "source": "ssrc.areaRule.wave_drag_DoQ"
   },
   {
-   "name": "VSPAERO CL_alpha, wing+canard+fin, M0.3",
-   "us": "2.14 per rad",
+   "name": "VSPAERO CL_alpha, wing + canard + fin (no body), M0.3 / M0.8",
+   "us": "2.14 / 2.43 per rad",
    "si": "",
-   "source": "models/openvsp/vspaero_results.json (thin surfaces only, no fuselage)"
+   "source": "models/openvsp/vspaero_results.json"
+  },
+  {
+   "name": "FreeCAD expression-bound properties",
+   "us": "730",
+   "si": "",
+   "source": "models/freecad/freecad_summary.json; edit-and-recompute test passed"
   },
   {
    "name": "Regeneration check",
@@ -100,6 +106,75 @@
      "0.02725 (0.000772)"
     ]
    ]
+  },
+  {
+   "caption": "TBL 1.3  Diffuser options (OML unchanged): free annulus volume for fuel",
+   "head": [
+    "Option",
+    "Half-angle [deg]",
+    "Diffuser start x [ft (m)]",
+    "Free annulus volume [ft\u00b3 (m\u00b3)]"
+   ],
+   "rows": [
+    [
+     "baseline",
+     "2.43",
+     "0.66 (0.201)",
+     "0.401 (0.0114)"
+    ],
+    [
+     "2.8 deg",
+     "2.80",
+     "1.35 (0.411)",
+     "0.515 (0.0146)"
+    ],
+    [
+     "3.5 deg",
+     "3.51",
+     "2.27 (0.692)",
+     "0.666 (0.0188)"
+    ]
+   ]
+  },
+  {
+   "caption": "TBL 1.4  FreeCAD edit-and-recompute test (expression-driven proof)",
+   "head": [
+    "Edit",
+    "Result",
+    "Expected"
+   ],
+   "rows": [
+    [
+     "wing_semi x1.2 -> wing volume ratio",
+     "1.2",
+     "1.2"
+    ],
+    [
+     "wing_tc x1.25 -> wing volume ratio",
+     "1.25",
+     "1.25"
+    ],
+    [
+     "canard_x_le +50 mm -> xmin shift [m]",
+     "0.05",
+     "0.05"
+    ],
+    [
+     "eng_D x1.1 -> engine volume ratio",
+     "1.21",
+     "1.21"
+    ],
+    [
+     "wheel_nose_r x2 -> wheel volume ratio",
+     "4",
+     "4"
+    ],
+    [
+     "L x1.05 -> fuselage xmax [m]",
+     "2.94",
+     "2.94"
+    ]
+   ]
   }
  ],
  "figures": [
@@ -109,7 +184,7 @@
    "source": "ssrc.master.figs"
   }
  ],
- "body_md": "**Interface.** `params/ssrc1_revE.json` is resolved by `ssrc.master.interface` into `geom/ssrc_master.json` (schema v1, SI, hash-stamped; spec in docs/master/INTERFACE.md). Generators read only that file: `gen_vsp` (OpenVSP .vsp3 via the Python API), `gen_freecad` (FCStd with a parameter spreadsheet, STEP), `gen_cfd` (closed body + surfaces STL), `analyze_vsp`, `vspaero_run`. `build_all` runs the chain and `check_regen` is the CI-style gate.\n\n**Verification that files actually open.** OpenVSP 3.57.1 was compiled headless from source (no prebuilt binary reachable) and FreeCAD 26.3 installed from conda-forge. The .vsp3 is re-read and its areas, spans and positions compared to the master file; the FCStd shapes are validated and their volumes equal the CadQuery volumes to machine precision.\n\n**Area rule.** OpenVSP WaveDrag was run on the blunt solid body (flat nose and base faces, enormous in theory: 0.23 m\u00b2 at M1.02) and on the inlet-removed closed equivalent body used by CFD. On the latter OpenVSP gives about 1.6 to 3 times the in-house 14-term Fourier solver (which includes no canard), the same direction as the series truncation error already found by CFD in Rev B. The CFD fuselage table remains the authority for fuselage drag; neither slender-body number includes inlet spillage, friction or base drag.\n\n**VSPAERO.** The solver crashes on the thick fuselage with the wing root (free(): invalid pointer), so the run uses the thin lifting surfaces only; it is valid only for M<1 (Prandtl-Glauert). Its static margin (no body) must not be used for stability.",
+ "body_md": "**Interface.** `params/ssrc1_revE.json` is resolved by `ssrc.master.interface` into `geom/ssrc_master.json` (schema v1, SI, hash-stamped; spec in docs/master/INTERFACE.md). Generators read only that file: `gen_vsp` (OpenVSP .vsp3 via the Python API), `gen_freecad` (FCStd with a parameter spreadsheet, STEP), `gen_cfd` (closed body + surfaces STL), `analyze_vsp`, `vspaero_run`. `build_all` runs the chain and `check_regen` is the CI-style gate.\n\n**Verification that files actually open.** OpenVSP 3.57.1 was compiled headless from source (no prebuilt binary reachable) and FreeCAD 26.3 installed from conda-forge. The .vsp3 is re-read and its areas, spans and positions compared to the master file; the FCStd shapes are validated and their volumes equal the CadQuery volumes to machine precision.\n\n**Area rule.** OpenVSP WaveDrag was run on the blunt solid body (flat nose and base faces, enormous in theory: 0.23 m\u00b2 at M1.02) and on the inlet-removed closed equivalent body used by CFD. On the latter OpenVSP gives about 1.6 to 3 times the in-house 14-term Fourier solver (which includes no canard), the same direction as the series truncation error already found by CFD in Rev B. The CFD fuselage table remains the authority for fuselage drag; neither slender-body number includes inlet spillage, friction or base drag.\n\n**Propulsion, diffuser and components.** The master carries the inlet duct (selected diffuser half-angle; options baseline 2.43, 2.8 and 3.5 deg), the engine envelope, and gear, elevon, spar, fuel-tank and fuselage-zone geometry published by other workstreams (snapshots with git provenance in geom/external/). `python3 -m ssrc.master.interface --diffuser 3.0` re-resolves the whole chain; the check confirms the duct changes in the master, OpenVSP and FreeCAD while the wing does not move.\n\n**FreeCAD is expression-driven.** About 730 properties (fuselage and duct circles, sketch constraints of every airfoil section, placements, engine, fuel boxes, wheels) are bound to the Params spreadsheet. Six cell edits (span, t/c, canard position, engine diameter, wheel radius, length) were applied headlessly and every shape followed (TBL 1.4).\n\n**VSPAERO.** The solver crashes (free(): invalid pointer) on the blunt fuselage with the wing-root mesh. With the inlet-removed closed equivalent fuselage it runs (about 20 min per case set) but returns non-physical results (CL not monotonic in alpha: 0.05, 0.04, 0.04 at 0, 2, 4 deg, M0.3), so the usable run is the thin wing, canard and fin only (CL_alpha 2.14 per rad at M0.3). It is valid only for M<1 (Prandtl-Glauert); its static margin ignores the fuselage and is a vortex-lattice screen, not the CFD-calibrated margin in reve.py. Full-airframe VSPAERO is therefore NOT achieved.",
  "sources": [
   {
    "key": "OpenVSP",
@@ -128,9 +203,11 @@
   }
  ],
  "open_items": [
-  "VSPAERO solver crashes on fuselage+wing mesh; needs a watertight wing-body intersection (CompGeom cleanup) or the in-house VLM remains the S&C source",
-  "OpenVSP model has no inlet duct; wave drag with inlet removed is only in the ssrc solver",
-  "Hook other workstreams (FEA, CFD meshing) to geom/ssrc_master.json",
-  "FreeCAD file is generated shapes plus a parameter spreadsheet, not expression-driven features"
+  "VSPAERO full airframe not achieved: blunt body crashes, closed equivalent body gives non-physical CL(alpha); needs a body-wake/intersection fix or a panel code with proper body handling",
+  "Inlet thread has not published geometry: diffuser angle is a parameter/override only; update when it does",
+  "Gear, wing-structure, fuselage and fuel geometry are snapshots from unmerged PR branches (geom/external); rerun sync_external after merges",
+  "Other workstreams (FEA, CFD meshing) should read geom/ssrc_master.json",
+  "OpenVSP duct/engine are visual surfaces, not flow-solved",
+  "Gear legs in FreeCAD are fixed cylinders (not expression-bound)"
  ]
 }

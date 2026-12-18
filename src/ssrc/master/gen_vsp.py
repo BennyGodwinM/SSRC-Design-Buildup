@@ -46,12 +46,32 @@ def build(m=None, outdir=OUT, nfus=81):
             vsp.ChangeXSecShape(xw, xi, vsp.XS_BICONVEX); xsc = vsp.GetXSec(xw, xi)
             vsp.SetParmVal(vsp.GetXSecParm(xsc, "ThickChord"), float(s["tc"])); pass
         vsp.Update()
-    # equivalent body for area-rule: inlet capture removed and closed (what the CFD STL uses); only in set 6, excluded from set 0 (all)
+    # equivalent body for area-rule: inlet capture removed and closed (what the CFD STL uses); only in set 6. (Set 0 = SET_ALL cannot be edited, so analyses use explicit sets: 8 = blunt solid airframe, 6 = equivalent airframe)
     eq = _fuselage(vsp, "FuselageEq", L, lambda x: np.sqrt(max(np.interp(x, an[:, 0], an[:, 1]), 0)/np.pi), nfus, False)
-    vsp.SetSetName(6, "AreaRuleEquivalent"); vsp.SetSetFlag(eq, 6, True); vsp.SetSetFlag(eq, 0, False)
+    vsp.SetSetName(9, "EquivalentBody"); vsp.SetSetFlag(eq, 9, True)
+    vsp.SetSetName(6, "AreaRuleEquivalent"); vsp.SetSetFlag(eq, 6, True)
     for n, g in ids.items():
         if n != "fuselage": vsp.SetSetFlag(g, 6, True)
+    # propulsion (visual/mass-property only; own set 7, never in sets 6/8, so it is not double counted inside the OML): inlet duct inner surface and engine casing
+    dst = np.array(m["inlet"]["duct"]["stations"]); e = m["engine"]; xd = e["x_face_m"]
+    duct = _fuselage(vsp, "InletDuct", xd, lambda x: np.interp(x, dst[:, 0], dst[:, 1]), 60, False)
+    eng = _fuselage(vsp, "Engine", e["length_m"], lambda x: e["diameter_m"]/2, 8, True); _set(vsp, eng, "X_Rel_Location", "XForm", xd)
+    vsp.SetSetName(7, "Propulsion")
+    for g in (duct, eng): vsp.SetSetFlag(g, 7, True)
+    extra = dict(inlet_duct=duct, engine=eng)
+    # elevon (from the wing-structure workstream): control sub-surface on the wing, hinge at the rear-spar chord fraction, span y_e1..y_e2
+    ws = m["components"].get("wing_struct")
+    if ws:
+        try:
+            ss = vsp.AddSubSurf(ids["wing"], vsp.SS_CONTROL); vsp.SetSubSurfName(ids["wing"], ss, "Elevon")
+            y0, y1 = ws["elevon_y"]; semi = next(x for x in m["surfaces"] if x["name"] == "wing")["semi_m"]
+            for nm, v in (("Length_C_Start", 1-ws["spar_rear_xi"]), ("Length_C_End", 1-ws["spar_rear_xi"]), ("UStart", y0/semi), ("UEnd", y1/semi)):
+                pid = next(q for q in vsp.GetSubSurfParmIDs(ss) if vsp.GetParmName(q) == nm and vsp.GetParmGroupName(q) == "SS_Control"); vsp.SetParmVal(pid, float(v))
+            extra["elevon_subsurf"] = ss
+        except Exception as ex: print("elevon subsurface skipped:", ex)
     # user sets for VSPAERO: set 3 = lifting surfaces (thin, vortex lattice), set 4 = fuselage (thick panel body)
+    vsp.SetSetName(8, "SolidAirframe")
+    for n, g in ids.items(): vsp.SetSetFlag(g, 8, True)
     vsp.SetSetName(3, "LiftingSurfaces"); vsp.SetSetName(4, "Fuselage")
     for n, g in ids.items(): vsp.SetSetFlag(g, 4 if n == "fuselage" else 3, True)
     # reference quantities (VSPAERO / WaveDrag normalisation): wing S, MAC-based c, span, dash CG
@@ -60,7 +80,7 @@ def build(m=None, outdir=OUT, nfus=81):
         vsp.SetParmVal(vsp.FindParm(c, n, "VSPAERO"), float(v))
     vsp.Update()
     path = os.path.join(outdir, "ssrc1_revE.vsp3"); vsp.WriteVSPFile(path)
-    return path, ids
+    ids.update(extra); return path, ids
 
 if __name__ == "__main__":
     p, ids = build(outdir=sys.argv[1] if len(sys.argv) > 1 else OUT); print("wrote", p)

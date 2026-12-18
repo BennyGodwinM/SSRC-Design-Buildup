@@ -15,3 +15,11 @@ def build(outdir=OUT, master=MASTER_PATH):
     return json.load(open(os.path.join(outdir, "freecad_summary.json")))
 
 if __name__ == "__main__": print(json.dumps(build(sys.argv[1] if len(sys.argv) > 1 else OUT), indent=1))
+
+def check_expressions(fcstd=None):
+    """Open the generated FCStd, change Params cells, recompute, and verify the geometry followed (proves the model is expression-driven)."""
+    fcstd = fcstd or os.path.join(OUT, "ssrc1_revE.FCStd")
+    p = subprocess.run([FREECADCMD, os.path.join(os.path.dirname(os.path.abspath(__file__)), "_freecad_check.py")], env=dict(os.environ, SSRC_FCSTD=fcstd), capture_output=True, text=True, timeout=600)
+    line = [l for l in p.stdout.splitlines() if l.startswith("SSRC_FCCHECK ")]
+    if not line: raise RuntimeError("FreeCAD check failed:\n" + p.stdout[-1500:] + p.stderr[-1500:])
+    return json.loads(line[0][len("SSRC_FCCHECK "):])

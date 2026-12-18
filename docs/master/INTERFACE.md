@@ -1,4 +1,4 @@
-# Master geometry interface (schema v1)
+# Master geometry interface (schema v2)
 
 **Source:** `params/ssrc1_revE.json` (design parameters) → `python3 -m ssrc.master.interface` → **`geom/ssrc_master.json`**.
 All geometry generators read only `geom/ssrc_master.json`; other workstreams should too (or call `ssrc.master.interface.load_master()`, which refuses a stale file).
@@ -19,3 +19,17 @@ Build and verification notes: BUILD_OPENVSP.md.
 
 Generators (all driven only by the master file): `ssrc.master.gen_vsp` (OpenVSP .vsp3 + VSPAero/wave drag), `gen_freecad` (parametric FCStd), `gen_cfd` (STL for OpenFOAM/DUST), `check_regen` (perturbs params, regenerates, asserts every output changed).
 Change a design parameter → edit `params/ssrc1_revE.json` (or run `python3 -m ssrc.reve build`) → `python3 -m ssrc.master.build_all`.
+
+## Schema v2 additions
+| Key | Content |
+|---|---|
+| `overrides` | dotted-key study overrides applied on top of the params, e.g. `python3 -m ssrc.master.interface --diffuser 3.0` sets `inlet.diffuser_half_angle_deg` (also readable from the params file; the OML never moves with it) |
+| `inlet.duct` | selected duct inner-radius stations, diffuser half-angle, start/end x, throat radius, free annulus volume |
+| `inlet.diffuser_options` | `baseline` (2.43 deg), `2.8 deg`, `3.5 deg` profiles and free annulus volumes (fuel thread: 2.8 deg frees volume for the 3.7 kg of fuel) |
+| `inlet.duct_wall_stations` | wall thickness profile (duct to OML inner skin) |
+| `components.gear` | main legs (root/axle), wheels, mount ring, tipback summary (gear thread) |
+| `components.wing_struct` | spar chord fractions, elevon span, hinge/rib stations (wing-structure thread) |
+| `components.fuselage_struct` | zone x-ranges and skins (fuselage thread) |
+| `components.fuel` | tank x-range, 4 compartments, volume, assumed diffuser angle (fuel thread) |
+
+Other workstreams' geometry is snapshotted into `geom/external/*.json` (with branch, path and commit) by `python3 -m ssrc.master.sync_external`; once their PRs merge, rerun it (or point it at the merged paths). Gear data come from `cad/gear/gear_geometry.json` (there is no `params/gear.json`). The inlet thread has not published geometry yet: the master reads its diffuser angle from `inlet.diffuser_half_angle_deg` in the params file or `--diffuser`.

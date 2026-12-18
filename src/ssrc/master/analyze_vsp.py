@@ -11,7 +11,11 @@ def readback(vsp, m):
     rows = {}
     for g in vsp.FindGeoms():
         n = vsp.GetGeomName(g)
-        if n == "FuselageEq": continue
+        if n == "InletDuct":
+            xs_ = vsp.GetXSecSurf(g, 0); N = vsp.GetNumXSec(xs_); L_ = vsp.GetParmVal(vsp.GetParm(g, "Length", "Design")); dst = np.array(m["inlet"]["duct"]["stations"])
+            err = max(abs(vsp.GetParmVal(vsp.GetXSecParm(vsp.GetXSec(xs_, i), "Circle_Diameter"))/2 - np.interp(L_*i/(N-1), dst[:, 0], dst[:, 1])) for i in range(N))
+            rows[n] = dict(length_m=(L_, m["engine"]["x_face_m"]), max_radius_err_m=(err, 0.0)); continue
+        if n in ("FuselageEq", "Engine"): continue
         if n == "Fuselage":
             L = vsp.GetParmVal(vsp.GetParm(g, "Length", "Design")); rows[n] = dict(length_m=(L, m["fuselage"]["length_m"]))
         else:
@@ -19,7 +23,7 @@ def readback(vsp, m):
             rows[n] = dict(area_m2=(vsp.GetParmVal(vsp.GetParm(g, "TotalArea", "WingGeom")), s["area_m2"]),
                            span_m=(vsp.GetParmVal(vsp.GetParm(g, "TotalSpan", "WingGeom")) * (1 if n != "fin" else 1), s["span_m"] if n != "fin" else s["semi_m"]),
                            x_le_root_m=(vsp.GetParmVal(vsp.GetParm(g, "X_Rel_Location", "XForm")), s["x_le_root_m"]))
-    return {n: {k: dict(vsp=float(a), master=float(b), rel_err=float(abs(a-b)/max(abs(b), 1e-9))) for k, (a, b) in r.items()} for n, r in rows.items()}
+    return {n: {k: dict(vsp=float(a), master=float(b), rel_err=float(abs(a-b)/max(abs(b), 1e-9)) if b != 0 else float(abs(a))) for k, (a, b) in r.items()} for n, r in rows.items()}
 
 def results(vsp, rid, names):
     return {n: [vsp.GetDoubleResults(rid, n, i) for i in range(1)] for n in names}
@@ -46,7 +50,7 @@ def _run(path, machs, nslice, nrot):
     vsp = setup(); m = load_master(); path = path or os.path.join(OUT, "ssrc1_revE.vsp3")
     vsp.ClearVSPModel(); vsp.ReadVSPFile(path); out = dict(model=path, params_hash=m["params_hash"], readback=readback(vsp, m))
     # CompGeom
-    vsp.SetAnalysisInputDefaults("CompGeom"); vsp.SetIntAnalysisInput("CompGeom", "Set", [0]); vsp.SetIntAnalysisInput("CompGeom", "WriteCSVFlag", [0]); vsp.SetIntAnalysisInput("CompGeom", "WriteTXTFlag", [0])
+    vsp.SetAnalysisInputDefaults("CompGeom"); vsp.SetIntAnalysisInput("CompGeom", "Set", [8]); vsp.SetIntAnalysisInput("CompGeom", "WriteCSVFlag", [0]); vsp.SetIntAnalysisInput("CompGeom", "WriteTXTFlag", [0])
     r = vsp.ExecAnalysis("CompGeom"); names = vsp.GetAllDataNames(r)
     out["compgeom"] = {n: vsp.GetDoubleResults(r, n)[0] for n in names if n in ("Total_Theo_Area", "Total_Wet_Area", "Total_Theo_Vol", "Total_Wet_Vol") and vsp.GetDoubleResults(r, n)}
     vsp.SetIntAnalysisInput("CompGeom", "Set", [4]); rf = vsp.ExecAnalysis("CompGeom")        # set 4 = fuselage only
@@ -54,12 +58,12 @@ def _run(path, machs, nslice, nrot):
     # WaveDrag per Mach
     wd = {}; wd_eq = {}
     for M in machs:
-        vsp.SetAnalysisInputDefaults("WaveDrag"); vsp.SetParmVal(vsp.FindParm(vsp.FindContainer("WaveDragSettings", 0), "Sref", "WaveDrag"), m["reference"]["S_ref_m2"]); vsp.SetDoubleAnalysisInput("WaveDrag", "Mach", [M]); vsp.SetIntAnalysisInput("WaveDrag", "NumSlices", [nslice]); vsp.SetIntAnalysisInput("WaveDrag", "NumRotSects", [nrot]); vsp.SetIntAnalysisInput("WaveDrag", "Set", [0])
+        vsp.SetAnalysisInputDefaults("WaveDrag"); vsp.SetParmVal(vsp.FindParm(vsp.FindContainer("WaveDragSettings", 0), "Sref", "WaveDrag"), m["reference"]["S_ref_m2"]); vsp.SetDoubleAnalysisInput("WaveDrag", "Mach", [M]); vsp.SetIntAnalysisInput("WaveDrag", "NumSlices", [nslice]); vsp.SetIntAnalysisInput("WaveDrag", "NumRotSects", [nrot]); vsp.SetIntAnalysisInput("WaveDrag", "Set", [8])
         r = vsp.ExecAnalysis("WaveDrag"); nm = vsp.GetAllDataNames(r)
         d = {n: (vsp.GetDoubleResults(r, n) or vsp.GetIntResults(r, n)) for n in nm}
         wd[str(M)] = {k: v for k, v in d.items() if len(v) <= 3}
         wd[str(M)]["_series_len"] = {k: len(v) for k, v in d.items() if len(v) > 3}
-        vsp.SetIntAnalysisInput("WaveDrag", "Set", [6]); r2 = vsp.ExecAnalysis("WaveDrag"); wd_eq[str(M)] = vsp.GetDoubleResults(r2, "CDWave")[0]; vsp.SetIntAnalysisInput("WaveDrag", "Set", [0])
+        vsp.SetIntAnalysisInput("WaveDrag", "Set", [6]); r2 = vsp.ExecAnalysis("WaveDrag"); wd_eq[str(M)] = vsp.GetDoubleResults(r2, "CDWave")[0]; vsp.SetIntAnalysisInput("WaveDrag", "Set", [8])
         if M == machs[1]:
             out["wave_series"] = {k: v for k, v in d.items() if len(v) > 3}
     out["wavedrag"] = wd; out["wavedrag_equivalent_CDWave"] = wd_eq

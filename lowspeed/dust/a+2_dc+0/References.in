@@ -1,0 +1,20 @@
+reference_tag = wingRef
+parent_tag = 0
+origin = (/2.04130, 0.0, 0.0/)
+orientation = (/1.0,0.0,0.0, 0.0,1.0,0.0, 0.0,0.0,1.0/)
+multiple = F
+moving = F
+
+reference_tag = canardRef
+parent_tag = 0
+origin = (/0.62000, 0.0, 0.0/)
+orientation = (/1.0,0.0,0.0, 0.0,1.0,0.0, 0.0,0.0,1.0/)
+multiple = F
+moving = F
+
+reference_tag = CG
+parent_tag = 0
+origin = (/2.01584, 0.0, 0.0/)
+orientation = (/1.0,0.0,0.0, 0.0,1.0,0.0, 0.0,0.0,1.0/)
+multiple = F
+moving = F

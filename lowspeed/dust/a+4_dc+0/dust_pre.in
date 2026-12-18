@@ -6,8 +6,4 @@ comp_name = canard
 geo_file = canard.in
 ref_tag = canardRef
 
-comp_name = fin
-geo_file = fin.in
-ref_tag = finRef
-
 file_name = geo_input.h5

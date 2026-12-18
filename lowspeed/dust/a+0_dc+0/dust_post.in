@@ -20,13 +20,3 @@ format = dat
 component = canard
 reference_tag = CG
 }
-analysis = {
-type = integral_loads
-name = loads_fin
-start_res = 1
-end_res = 80
-step_res = 1
-format = dat
-component = fin
-reference_tag = CG
-}

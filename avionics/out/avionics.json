@@ -1024,32 +1024,26 @@
     "ASSUMED; valve pulse"
    ],
    [
-    "Canard anti-backlash preload hold (1.5 N m on DA 26: 0.8 A x 1.5/2.7 x 28 V)",
-    12.444444444444445,
-    12.444444444444445,
-    "preload spring torque held continuously; ASSUMED linear current-torque"
-   ],
-   [
     "Fuel-valve / chute release servo (holding)",
     0.5,
     4.0,
     "ASSUMED"
    ]
   ],
-  "P_avg": 46.79229733578275,
-  "P_pk": 132.44782268041936,
-  "P_ground": 32.21382716049383,
-  "E_need": 31.70434602550783,
+  "P_avg": 32.96513684195559,
+  "P_pk": 118.6206621865922,
+  "P_ground": 18.386666666666667,
+  "E_need": 20.181712280651865,
   "pack_Wh": 72.10000000000001,
   "pack_kg": 0.3662,
   "pack_cells_kg": 0.322,
-  "E_pct": 43.972740673381175,
-  "sag_V": 0.7358212371134409,
+  "E_pct": 27.991279168726578,
+  "sag_V": 0.6590036788144013,
   "V_bus": 25.2,
   "T_ground_h": 0.5,
   "T_flight_h": 0.3333333333333333,
   "reserve": 2.0,
-  "I_pk_A": 5.255865979381721
+  "I_pk_A": 4.70716913438858
  },
  "link": {
   "ref": {
@@ -1268,15 +1262,15 @@
    ""
   ],
   [
-   "PRE",
+   "ANG",
    "Actuation",
-   "Canard output torsion-spring preload (about 1.5 N m) + bracket, anti-backlash",
+   "Canard shaft angle sensor (non-contact magnetic encoder) for surface-angle feedback",
    1,
-   0.02,
-   60,
+   0.005,
+   40,
    "ASSUMED",
    "ASSUMED",
-   "split-gear/preload principle (FIRGELLI explainer)"
+   "SAS thread suggestion"
   ],
   [
    "LNK",
@@ -1303,7 +1297,7 @@
  ],
  "mass": {
   "avionics": 1.159,
-  "actuation": 0.9560000000000001,
+  "actuation": 0.9410000000000001,
   "alloc": {
    "avionics": 1.1,
    "servos": 0.4,
@@ -1312,7 +1306,7 @@
    "margin": 0.30194
   },
   "alloc_total": 1.9,
-  "delta": 0.2150000000000003
+  "delta": 0.20000000000000018
  },
- "cost_usd": 7772.0
+ "cost_usd": 7752.0
 }

@@ -1,0 +1,398 @@
+{
+ "zones": {
+  "Z1 nose + inlet lip": {
+   "x0": 0.0,
+   "x1": 0.35,
+   "skin": "CFRP_QI",
+   "plies": 2,
+   "pitch": 0.35,
+   "fr": [
+    0.006,
+    0.006,
+    0.001,
+    "CFRP_QI"
+   ],
+   "notes": "Al7075 knife-edge lip ring x<0.15 (CNC); sharp-lip 1 mm bevel per design.r_min"
+  },
+  "Z2 avionics + canard": {
+   "x0": 0.35,
+   "x1": 1.0,
+   "skin": "CFRP_QI",
+   "plies": 1,
+   "pitch": 0.55,
+   "fr": [
+    0.006,
+    0.007,
+    0.001,
+    "CFRP_QI"
+   ],
+   "notes": "belly avionics hatch 0.25x0.09 m; canard shaft frame at x=0.70 (Al7075 bulkhead)",
+   "core": 0.001
+  },
+  "Z3 fuel bay": {
+   "x0": 1.0,
+   "x1": 1.75,
+   "skin": "CFRP_QI",
+   "plies": 1,
+   "pitch": 0.55,
+   "fr": [
+    0.006,
+    0.007,
+    0.001,
+    "CFRP_QI"
+   ],
+   "notes": "annular fuel bladders between shell and duct, 8 mm annulus; skid mount at x=1.74",
+   "core": 0.0012
+  },
+  "Z4 engine bay": {
+   "x0": 1.75,
+   "x1": 2.5,
+   "skin": "CFRP_QI",
+   "plies": 1,
+   "pitch": 0.35,
+   "fr": [
+    0.006,
+    0.008,
+    0.001,
+    "CFRP_QI"
+   ],
+   "notes": "BMI/high-Tg skin + 3 mm aerogel (thermal option E); Ti mount rings; side access hatches x2",
+   "core": 0.0012
+  },
+  "Z5 aft structural tube": {
+   "x0": 2.5,
+   "x1": 2.648,
+   "skin": "TI64",
+   "plies": 0,
+   "pitch": 0.15,
+   "fr": [
+    0.006,
+    0.006,
+    0.0005,
+    "TI64"
+   ],
+   "notes": "Ti 0.4 mm forward part of the aft tube",
+   "t_metal": 0.0004
+  },
+  "Z6 hot tail tube (Inconel)": {
+   "x0": 2.648,
+   "x1": 2.8,
+   "skin": "IN625",
+   "plies": 0,
+   "pitch": 0.15,
+   "fr": [
+    0.006,
+    0.006,
+    0.0005,
+    "IN625"
+   ],
+   "notes": "Inconel 625 0.4 mm, last 6 in around the jet pipe; carries fin root",
+   "t_metal": 0.0004
+  }
+ },
+ "loads": {
+  "Z1 nose + inlet lip": {
+   "M_lim": 12.392011487256202,
+   "V_lim": 92.73747179614593,
+   "M_ult": 18.588017230884304,
+   "V_ult": 139.10620769421888
+  },
+  "Z2 avionics + canard": {
+   "M_lim": 105.26231557939285,
+   "V_lim": 509.237732082515,
+   "M_ult": 157.89347336908926,
+   "V_ult": 763.8565981237725
+  },
+  "Z3 fuel bay": {
+   "M_lim": 229.49075354905978,
+   "V_lim": 438.5178324438364,
+   "M_ult": 344.2361303235897,
+   "V_ult": 657.7767486657547
+  },
+  "Z4 engine bay": {
+   "M_lim": 219.29169268998257,
+   "V_lim": 930.6450624959593,
+   "M_ult": 328.93753903497384,
+   "V_ult": 1395.967593743939
+  },
+  "Z5 aft structural tube": {
+   "M_lim": 30.171451971048963,
+   "V_lim": 249.90885790730962,
+   "M_ult": 45.25717795657344,
+   "V_ult": 374.8632868609644
+  },
+  "Z6 hot tail tube (Inconel)": {
+   "M_lim": 2.829998242300284,
+   "V_lim": 55.92988697588316,
+   "M_ult": 4.244997363450426,
+   "V_ult": 83.89483046382473
+  }
+ },
+ "cyl": {
+  "Z1 nose + inlet lip": {
+   "t_mm": 0.27999999999999997,
+   "r_max_m": 0.06341915127817194,
+   "sig_bend_MPa": 5.253930348020545,
+   "sig_tension_MPa": 23.000191361946847,
+   "gamma": 0.4507398157990772,
+   "sig_cr_MPa": 60.19894878555729,
+   "tau_MPa": 2.4935505761606582,
+   "tau_cr_MPa": 11.761214225564343,
+   "MS_strength": 14.217264695417487,
+   "MS_buckling": 6.562788694499493,
+   "skin_mass_kg": 0.053774309439084275
+  },
+  "Z2 avionics + canard": {
+   "t_mm": 0.27999999999999997,
+   "face_mm": 0.13999999999999999,
+   "core_mm": 1.0,
+   "r_max_m": 0.09102435932588798,
+   "sig_bend_MPa": 21.664118014544776,
+   "sig_tension_MPa": 34.028421594367174,
+   "gamma": 0.3,
+   "sig_cr_MPa": 162.0567803808777,
+   "tau_MPa": 9.539954414800727,
+   "tau_cr_MPa": 90.0,
+   "MS_strength": 9.285519680346752,
+   "MS_buckling": 5.9004463815150014,
+   "MS_core_crush": 7.888888888888889,
+   "skin_mass_kg": 0.15327423720560204
+  },
+  "Z3 fuel bay": {
+   "t_mm": 0.27999999999999997,
+   "face_mm": 0.13999999999999999,
+   "core_mm": 1.2,
+   "r_max_m": 0.122876522457868,
+   "sig_bend_MPa": 25.918551302607423,
+   "sig_tension_MPa": 35.077768941192645,
+   "gamma": 0.3,
+   "sig_cr_MPa": 162.0567803808777,
+   "tau_MPa": 6.085576160232946,
+   "tau_cr_MPa": 90.0,
+   "MS_strength": 8.977829564553259,
+   "MS_buckling": 5.078763922777934,
+   "MS_core_crush": 7.888888888888889,
+   "skin_mass_kg": 0.2501816680683027
+  },
+  "Z4 engine bay": {
+   "t_mm": 0.27999999999999997,
+   "face_mm": 0.13999999999999999,
+   "core_mm": 1.2,
+   "r_max_m": 0.125,
+   "sig_bend_MPa": 23.93235899698257,
+   "sig_tension_MPa": 23.93235899698257,
+   "gamma": 0.3,
+   "sig_cr_MPa": 160.79999999999998,
+   "tau_MPa": 12.69572245373981,
+   "tau_cr_MPa": 90.0,
+   "MS_strength": 13.624550803542961,
+   "MS_buckling": 4.926557644702294,
+   "MS_core_crush": 7.888888888888889,
+   "skin_mass_kg": 0.2646804181610375
+  },
+  "Z5 aft structural tube": {
+   "t_mm": 0.4,
+   "r_max_m": 0.08682486486486488,
+   "sig_bend_MPa": 4.777375451592941,
+   "sig_tension_MPa": 4.777375451592941,
+   "gamma": 0.6,
+   "sig_cr_MPa": 183.95652011504984,
+   "tau_MPa": 3.43572922229451,
+   "tau_cr_MPa": 48.77226403175726,
+   "MS_strength": 171.68896036314598,
+   "MS_buckling": 31.328418668196015,
+   "skin_mass_kg": 0.13304504305451448
+  },
+  "Z6 hot tail tube (Inconel)": {
+   "t_mm": 0.4,
+   "r_max_m": 0.07465686486486486,
+   "sig_bend_MPa": 0.6060773642985281,
+   "sig_tension_MPa": 0.6060773642985281,
+   "gamma": 0.6,
+   "sig_cr_MPa": 398.70412525196355,
+   "tau_MPa": 0.894243080816678,
+   "tau_cr_MPa": 101.79228607586275,
+   "MS_strength": 683.7310664378955,
+   "MS_buckling": 625.0588329800823,
+   "skin_mass_kg": 0.22056445899577648
+  }
+ },
+ "duct": {
+  "r_m": 0.07877740424162397,
+  "p_inf_kPa": 70.10852557600715,
+  "p_duct_kPa": 130.12811428963053,
+  "dp_internal_kPa": 60.01958871362338,
+  "dp_hammershock_kPa": 119.12709823816223,
+  "by_thickness_mm": {
+   "0.3": {
+    "hoop_ult_MPa": 46.92261787019678,
+    "MS_hoop": 6.459089366416294,
+    "P_collapse_kPa": 27.689960689456505,
+    "MS_collapse": 0.15374836206068765
+   },
+   "0.5": {
+    "hoop_ult_MPa": 28.15357072211807,
+    "MS_hoop": 11.431815610693825,
+    "P_collapse_kPa": 47.18850625360989,
+    "MS_collapse": 0.9661877605670786
+   },
+   "0.75": {
+    "hoop_ult_MPa": 18.76904714807871,
+    "MS_hoop": 17.647723416040737,
+    "P_collapse_kPa": 130.51245432918418,
+    "MS_collapse": 4.4380189303826745
+   }
+  }
+ },
+ "mounts": {
+  "Fz_ult_N": 1107.6611174999998,
+  "Fy_ult_N": 498.4475028749999,
+  "Fx_ult_N": 1979.9999999999998,
+  "ring_stress_MPa": 250.2819664999325,
+  "MS_ring": 2.2962822353412444,
+  "tab_stress_MPa": 27.499999999999996,
+  "MS_tab": 29.000000000000004,
+  "bearing_MPa": 54.99999999999999,
+  "MS_bearing": 6.272727272727273,
+  "ring_mass_each_kg": 0.12625734149141407,
+  "tabs_mass_kg": 0.0191376
+ },
+ "roots": {
+  "wing_lift_per_side_ult_N": 922.6837941256782,
+  "wing_root_moment_ult_Nm": 105.83316960917021,
+  "box_depth_mm": 21.644126148950864,
+  "flange_force_ult_N": 4889.694731995459,
+  "wing_root_chord_m": 0.5411031537237716,
+  "fin_side_force_ult_N": 3455.7519189487725,
+  "fin_root_moment_ult_Nm": 710.2389941290451,
+  "fin_z_cp_m": 0.2055237212586421,
+  "fin_attach_frame_tension_N": 4767.188900518584,
+  "fin_attach_r_m": 0.07449243243243245
+ },
+ "hatches": {
+  "avionics belly 0.25x0.09": {
+   "r_m": 0.06894019288771515,
+   "arc_deg": 74.7984584925102,
+   "arc_frac": 0.20777349581252835,
+   "I_ratio_remaining": 0.9458125267074144,
+   "Kt": 2.0,
+   "note": "stressed door with 4 M3 bolts per side; longerons 8x2 mm CFRP caps at hatch edges restore I"
+  },
+  "engine bay side 0.30x0.08 (x2)": {
+   "r_m": 0.11560054054054056,
+   "arc_deg": 39.650873080815025,
+   "arc_frac": 0.11014131411337508,
+   "I_ratio_remaining": 0.9914167090921178,
+   "Kt": 2.0,
+   "note": "stressed door with 4 M3 bolts per side; longerons 8x2 mm CFRP caps at hatch edges restore I"
+  }
+ },
+ "longerons": {
+  "Z2 avionics + canard": {
+   "cap_load_N": 204.46760469447486,
+   "stress_MPa": 12.77922529340468,
+   "MS": 22.47560146348066,
+   "mass_kg": 0.06448
+  },
+  "Z4 engine bay": {
+   "cap_load_N": 279.57578887351417,
+   "stress_MPa": 17.473486804594636,
+   "MS": 16.1688686611258,
+   "mass_kg": 0.07440000000000001
+  }
+ },
+ "joints": {
+  "x=0.35 m": {
+   "r_m": 0.06341915127817194,
+   "M_ult_Nm": 157.89347336908926,
+   "bolts": 24,
+   "Pb_N": 207.47343952477095,
+   "bearing_MPa": 164.6614599402944,
+   "MS_bearing": 1.429226609220144,
+   "MS_bolt_shear": 17.738402938334673,
+   "pitch_mm": 16.603094979367057
+  },
+  "x=1.00 m": {
+   "r_m": 0.09102435932588798,
+   "M_ult_Nm": 344.2361303235897,
+   "bolts": 24,
+   "Pb_N": 315.1501906311564,
+   "bearing_MPa": 250.1191989136162,
+   "MS_bearing": 0.5992374905140656,
+   "MS_bolt_shear": 11.336089345309826,
+   "pitch_mm": 23.83012154632727
+  },
+  "x=1.75 m": {
+   "r_m": 0.122876522457868,
+   "M_ult_Nm": 344.2361303235897,
+   "bolts": 24,
+   "Pb_N": 233.45667357626004,
+   "bearing_MPa": 185.28307426687306,
+   "MS_bearing": 1.1588588249774978,
+   "MS_bolt_shear": 15.65285831954348,
+   "pitch_mm": 32.16899835435827
+  },
+  "x=2.50 m": {
+   "r_m": 0.08682486486486488,
+   "M_ult_Nm": 328.93753903497384,
+   "bolts": 24,
+   "Pb_N": 315.7098099595237,
+   "bearing_MPa": 250.56334123771722,
+   "MS_bearing": 0.5964027220586414,
+   "MS_bolt_shear": 11.314222701270523,
+   "pitch_mm": 22.7306964673655
+  }
+ },
+ "mass": {
+  "skins": 1.0755201349243175,
+  "ring frames": 0.11779820914018681,
+  "longerons": 0.13888,
+  "engine mount rings x2": 0.20201174638626251,
+  "mount tabs/flexures": 0.0591376,
+  "hatches (3 doors incl. fasteners)": 0.14,
+  "circumferential joints (4 flanges + 96 M3)": 0.14,
+  "canard shaft bulkhead (Al7075)": 0.06,
+  "fin root frame + fittings (wing root frames 0.22 kg counted in wing structure PR #26)": 0.1,
+  "inlet lip ring (Al7075)": 0.04,
+  "Ti radiation foil 0.05 mm + purge slot hardware": 0.09,
+  "duct: 0.3 mm kept, 12 stiffening rings 0.12 m pitch": 0.035,
+  "total": 2.198347690450767
+ },
+ "frames": {
+  "Z1 nose + inlet lip": {
+   "n": 1,
+   "mass_kg": 0.008247681315349564
+  },
+  "Z2 avionics + canard": {
+   "n": 1,
+   "mass_kg": 0.016220668245281827
+  },
+  "Z3 fuel bay": {
+   "n": 1,
+   "mass_kg": 0.021597576011100225
+  },
+  "Z4 engine bay": {
+   "n": 2,
+   "mass_kg": 0.04341846685611056
+  },
+  "Z5 aft structural tube": {
+   "n": 0,
+   "mass_kg": 0.0
+  },
+  "Z6 hot tail tube (Inconel)": {
+   "n": 1,
+   "mass_kg": 0.028313816712344637
+  }
+ },
+ "f_bending_Hz": [
+  58.63577675340461,
+  122.95272140370221,
+  229.72752272710008,
+  369.77406456511574
+ ],
+ "mass_budget_kg": {
+  "shell_frames_allowance": 1.0526,
+  "inlet_duct": 0.259,
+  "firewall_tailpipe_nozzle": 0.85
+ }
+}

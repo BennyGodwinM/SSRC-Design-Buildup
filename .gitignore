@@ -16,5 +16,9 @@ fea/*.dat
 exports/*.af*
 cfd/openfoam/axi_*/
 cfd/openfoam/*/VTK/
+lowspeed/dust/*/Output/
+lowspeed/dust/*/Postprocessing/*.h5
+lowspeed/dust/*/geo_input.h5
+lowspeed/dust/*/log.*
 cfd/openfoam/af_*/
 cad/aerofast/*.stl

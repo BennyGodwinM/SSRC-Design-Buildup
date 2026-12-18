@@ -1,0 +1,341 @@
+{
+ "id": "mass",
+ "title": "Mass, CG and inertia (bottom-up)",
+ "owner": "Build bottom-up mass and inertia model",
+ "status": "draft",
+ "abstract": "Component-level roll-up of 95 items gives 59.02 lb (26.77 kg) against the 54.89 lb (24.9 kg) cap: 4.13 lb (1.87 kg) over with 3 % contingency, after folding in the gear (1.69 kg), fuselage structure (2.20 kg lean2), fuel system (0.75 kg), avionics and engine inputs from the other threads. CG is 6.06 ft (1.847 m) aft of the nose at launch and moves aft as fuel burns. With risk-weighted growth by data maturity the margin is -5.68 lb (-2.58 kg). The engine is 12.15 kg (11.35 core plus 0.8 external), and avionics/actuators follow the avionics parts list (PR #21). Roll inertia is about 5 times below the legacy placeholder, and the fuel volume does not fit around the inlet duct as modelled.",
+ "results": [
+  {
+   "name": "Total mass, launch",
+   "us": "59.02 lb",
+   "si": "26.77 kg",
+   "source": "analysis/massprops_revE.json"
+  },
+  {
+   "name": "Margin to cap (flat 3 % contingency; negative = over)",
+   "us": "-4.13 lb",
+   "si": "-1.87 kg",
+   "source": "analysis/massprops_revE.json"
+  },
+  {
+   "name": "Margin with maturity-weighted growth",
+   "us": "-5.68 lb",
+   "si": "-2.58 kg",
+   "source": "massprops/model.py GROWTH (assumed)"
+  },
+  {
+   "name": "CG launch / dash (60 % fuel) / landing (15 %)",
+   "us": "6.06 / 6.22 / 6.43 ft",
+   "si": "1.847 / 1.896 / 1.959 m",
+   "source": "analysis/massprops_revE.json"
+  },
+  {
+   "name": "Ixx / Iyy / Izz (launch)",
+   "us": "0.217 / 9.52 / 9.50 slug ft2",
+   "si": "0.294 / 12.91 / 12.88 kg m2",
+   "source": "analysis/massprops_revE.json"
+  },
+  {
+   "name": "P(mass <= cap), sigma by maturity",
+   "us": "0.0 %",
+   "si": "",
+   "source": "Monte-Carlo, 20,000 samples"
+  }
+ ],
+ "tables": [
+  {
+   "caption": "CG and inertia versus fuel remaining",
+   "head": [
+    "Fuel %",
+    "Mass lb",
+    "CG ft",
+    "Ixx slug ft2",
+    "Iyy slug ft2",
+    "Izz slug ft2",
+    "Ixz slug ft2"
+   ],
+   "rows": [
+    [
+     "100",
+     "59.0",
+     "6.060",
+     "0.217",
+     "9.52",
+     "9.50",
+     "-0.159"
+    ],
+    [
+     "90",
+     "58.2",
+     "6.098",
+     "0.217",
+     "9.24",
+     "9.22",
+     "-0.160"
+    ],
+    [
+     "80",
+     "57.4",
+     "6.138",
+     "0.216",
+     "8.97",
+     "8.95",
+     "-0.160"
+    ],
+    [
+     "70",
+     "56.6",
+     "6.179",
+     "0.216",
+     "8.70",
+     "8.68",
+     "-0.161"
+    ],
+    [
+     "60",
+     "55.8",
+     "6.221",
+     "0.216",
+     "8.45",
+     "8.43",
+     "-0.161"
+    ],
+    [
+     "50",
+     "54.9",
+     "6.264",
+     "0.215",
+     "8.20",
+     "8.18",
+     "-0.162"
+    ],
+    [
+     "40",
+     "54.1",
+     "6.309",
+     "0.215",
+     "7.96",
+     "7.94",
+     "-0.163"
+    ],
+    [
+     "30",
+     "53.3",
+     "6.355",
+     "0.215",
+     "7.71",
+     "7.69",
+     "-0.163"
+    ],
+    [
+     "20",
+     "52.5",
+     "6.402",
+     "0.214",
+     "7.47",
+     "7.45",
+     "-0.164"
+    ],
+    [
+     "15",
+     "52.1",
+     "6.426",
+     "0.214",
+     "7.34",
+     "7.32",
+     "-0.165"
+    ],
+    [
+     "10",
+     "51.7",
+     "6.451",
+     "0.214",
+     "7.22",
+     "7.20",
+     "-0.165"
+    ],
+    [
+     "5",
+     "51.3",
+     "6.476",
+     "0.214",
+     "7.09",
+     "7.07",
+     "-0.165"
+    ],
+    [
+     "0",
+     "50.9",
+     "6.501",
+     "0.214",
+     "6.96",
+     "6.94",
+     "-0.166"
+    ]
+   ]
+  },
+  {
+   "caption": "Reconciliation with the legacy roll-up",
+   "head": [
+    "Row",
+    "Legacy lb",
+    "Bottom-up lb",
+    "CG shift mm"
+   ],
+   "rows": [
+    [
+     "Engine (dry+ECU)",
+     "27.67",
+     "25.02",
+     "-99.7"
+    ],
+    [
+     "Engine accessories (pump,valves,battery)",
+     "0.66",
+     "1.54",
+     "30.9"
+    ],
+    [
+     "Fuselage shell + frames",
+     "2.32",
+     "4.79",
+     "73.3"
+    ],
+    [
+     "Inlet duct",
+     "0.57",
+     "0.65",
+     "1.2"
+    ],
+    [
+     "Firewall, tailpipe, nozzle (Ti)",
+     "1.87",
+     "1.43",
+     "-21.5"
+    ],
+    [
+     "Wing (CFRP sandwich, 2 panels + carry-through)",
+     "2.48",
+     "1.94",
+     "-19.3"
+    ],
+    [
+     "Vertical tail",
+     "1.67",
+     "1.67",
+     "1.8"
+    ],
+    [
+     "Gear (A) / belly skid (B)",
+     "0.77",
+     "3.73",
+     "86.9"
+    ],
+    [
+     "Control servos (tail x2, rudder, flaps, gear)",
+     "0.88",
+     "1.29",
+     "21.8"
+    ],
+    [
+     "Avionics (FC, GNSS, air data x2, RC/telem, FTS, battery)",
+     "2.43",
+     "2.68",
+     "8.5"
+    ],
+    [
+     "Fuel system (lines, filters, vent)",
+     "0.44",
+     "1.66",
+     "19.9"
+    ],
+    [
+     "Recovery chute (brake) + hardware",
+     "0.88",
+     "0.88",
+     "-0.3"
+    ],
+    [
+     "Fasteners, paint, wiring",
+     "0.77",
+     "0.77",
+     "0.0"
+    ],
+    [
+     "Fuel",
+     "8.16",
+     "8.16",
+     "0.0"
+    ],
+    [
+     "Contingency",
+     "1.31",
+     "1.48",
+     "12.1"
+    ],
+    [
+     "Canard + servo",
+     "1.01",
+     "1.06",
+     "0.4"
+    ],
+    [
+     "Wing elevons: hinges/actuators (roll control, no tail)",
+     "0.33",
+     "0.27",
+     "-2.6"
+    ],
+    [
+     "TOTAL",
+     "54.23",
+     "59.02",
+     "-40.0"
+    ]
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "path": "figures/fig1_1_mass_groups.png",
+   "caption": "Mass by group and data maturity",
+   "source": "src/ssrc/massprops/report.py"
+  },
+  {
+   "path": "figures/fig1_2_cg_travel.png",
+   "caption": "CG travel with fuel burn",
+   "source": "report.py"
+  },
+  {
+   "path": "figures/fig1_3_inertia.png",
+   "caption": "Inertia versus fuel",
+   "source": "report.py"
+  },
+  {
+   "path": "figures/fig1_4_mc.png",
+   "caption": "Mass Monte-Carlo against the cap",
+   "source": "report.py"
+  }
+ ],
+ "animations": [],
+ "body_md": "Workbook SSRC1_RevE_MassProperties.xlsx holds live formulas; edit Components and the other sheets recompute. Full report: SSRC1_RevE_MassProperties.html. Structure rows are areal density x area from params/ssrc1_revE.json; engine from the JetCat P1000-PRO data sheet (about 11 kg); flight controller from the PX4 Pixhawk 6X page.",
+ "sources": [
+  {
+   "key": "JetCat P1000",
+   "cite": "JetCat P1000-PRO data sheet V1.2",
+   "url": "https://hepf.com/mediafiles/downloads/JetCat/DataSheet-P1000-PRO-Versions_V1.2.pdf"
+  },
+  {
+   "key": "PX4 6X",
+   "cite": "PX4 documentation, Holybro Pixhawk 6X",
+   "url": "https://docs.px4.io/v1.14/en/flight_controller/pixhawk6x.html"
+  }
+ ],
+ "open_items": [
+  "Engine 12.15 kg (was 12.55 kg in engine.py): engine.py and Rev E mass should adopt it. Dash/landing CG are -47/-57 mm aft of the Rev E handoff values.",
+  "Mass closure: 1.87 kg over the cap; decision needed (fuselage thermal design, gear concept, engine).",
+  "Fuel volume does not fit (3.6 L available at 3 mm shell vs 4.6 L needed).",
+  "Roll inertia 5.0x lower than legacy: rerun roll SAS.",
+  "Weigh real parts to replace ASSUMED rows (9.2 lb).",
+  "Avionics masses are mostly ASSUMED in PR #21; weigh the parts."
+ ]
+}

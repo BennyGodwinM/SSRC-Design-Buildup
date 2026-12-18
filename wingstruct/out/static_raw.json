@@ -1,0 +1,827 @@
+{
+ "cases": [
+  {
+   "name": "LC1 +6g M0.29 SL (corner)",
+   "n": 6.0,
+   "M": 0.29,
+   "q": 5965.00536316571,
+   "cp": 0.3,
+   "defl": 0.0,
+   "F_half_limit": 578.938851216112,
+   "frac_exposed": 0.4513064054166626,
+   "F_exposed_limit": 261.27881189839553,
+   "elevon": null,
+   "desc": "Subsonic maneuver corner; CP at 30 % local chord"
+  },
+  {
+   "name": "LC2 +6g M1.1 SL, elevon (hinge-capped)",
+   "n": 6.0,
+   "M": 1.1,
+   "q": 85822.27500000001,
+   "cp": 0.48,
+   "defl": 4.0,
+   "F_half_limit": 578.938851216112,
+   "frac_exposed": 0.4513064054166626,
+   "F_exposed_limit": 261.27881189839553,
+   "elevon": {
+    "cn": 0.11928933692981976,
+    "area": 0.011789772727272727,
+    "N": 120.69994731823405,
+    "mean_chord": 0.07456506982783394,
+    "hinge_moment_Nm": 4.5,
+    "p_Pa": 10237.682278558648,
+    "defl_eff_deg": 1.566043815106373
+   },
+   "desc": "Supersonic pull-up with elevon at the scheduled deflection limit; Ackeret CP 48 % chord"
+  },
+  {
+   "name": "LC3 -3g M0.50 SL",
+   "n": -3.0,
+   "M": 0.5,
+   "q": 17731.875,
+   "cp": 0.3,
+   "defl": -2.0,
+   "F_half_limit": -289.469425608056,
+   "frac_exposed": 0.4513064054166626,
+   "F_exposed_limit": -130.63940594919777,
+   "elevon": {
+    "cn": -0.10130166680469435,
+    "area": 0.011789772727272727,
+    "N": -21.17759729048532,
+    "mean_chord": 0.07456506982783394,
+    "hinge_moment_Nm": -0.7895545103753924,
+    "p_Pa": -1796.2684930724897,
+    "defl_eff_deg": -2.0
+   },
+   "desc": "Negative maneuver; reversed pressure"
+  },
+  {
+   "name": "LC4 dive M1.3 SL gust, elevon (hinge-capped)",
+   "n": 5.055266202726454,
+   "M": 1.3,
+   "q": 120000.0,
+   "cp": 0.5,
+   "defl": 4.0,
+   "F_half_limit": 487.78166799968153,
+   "frac_exposed": 0.4513064054166626,
+   "F_exposed_limit": 220.1389912130802,
+   "elevon": {
+    "cn": 0.08531401898798874,
+    "area": 0.011789772727272727,
+    "N": 120.69994731823405,
+    "mean_chord": 0.07456506982783394,
+    "hinge_moment_Nm": 4.5,
+    "p_Pa": 10237.682278558648,
+    "defl_eff_deg": 2.030194203063112
+   },
+   "desc": "Dive-speed gust: delta-n from Pratt/Ackeret, q = qmax (SL M1.3)"
+  },
+  {
+   "name": "LC5 servo stall hinge moment, 1g",
+   "n": 1.0,
+   "M": 1.1,
+   "q": 85822.27500000001,
+   "cp": 0.5,
+   "defl": 0.0,
+   "F_half_limit": 96.48980853601864,
+   "frac_exposed": 0.4513064054166626,
+   "F_exposed_limit": 43.54646864973258,
+   "elevon": {
+    "cn": 0.0,
+    "area": 0.011789772727272727,
+    "N": 160.93326309097873,
+    "mean_chord": 0.07456506982783394,
+    "hinge_moment_Nm": 6.0,
+    "p_Pa": 13650.243038078195,
+    "defl_eff_deg": 0.0
+   },
+   "desc": "Hinge/servo sizing: servo stalls against the surface (6 N.m), 1 g wing load"
+  }
+ ],
+ "results": {
+  "LC1 +6g M0.29 SL (corner)": {
+   "sum_RF": [
+    0.0,
+    0.0,
+    -381.5
+   ],
+   "tip_dz_mm": 0.42,
+   "elevon_dz_mm": 0.41,
+   "root_RFy_upper_N": 1755.2,
+   "root_RFy_lower_N": -1755.3,
+   "fi_by_kind": {
+    "skin_u": 0.109,
+    "skin_l": 0.11,
+    "cap_u": 0.093,
+    "cap_l": 0.149,
+    "spar_f": 0.019,
+    "spar_r": 0.142,
+    "rib": 0.051,
+    "elev_u(alone)": 0.331,
+    "elev_l(alone)": 0.283,
+    "elev_rib(alone)": 0.426
+   },
+   "env_MPa": {
+    "skin_u": [
+     8.9,
+     14.1,
+     4.0
+    ],
+    "skin_l": [
+     8.9,
+     14.2,
+     3.9
+    ],
+    "cap_u": [
+     6.3,
+     16.9,
+     5.6
+    ],
+    "cap_l": [
+     12.1,
+     16.1,
+     7.0
+    ],
+    "spar_f": [
+     6.5,
+     1.2,
+     1.4
+    ],
+    "spar_r": [
+     22.0,
+     23.4,
+     6.4
+    ],
+    "rib": [
+     2.8,
+     4.4,
+     1.7
+    ],
+    "elev_u": [
+     106.7,
+     148.9,
+     72.1
+    ],
+    "elev_l": [
+     112.3,
+     180.0,
+     63.3
+    ],
+    "elev_rib": [
+     288.8,
+     313.6,
+     25.1
+    ]
+   },
+   "root_Mx_Nm": -74.46,
+   "root_My_Nm": 8.55,
+   "fi_max": 0.426,
+   "MS_min": 1.35,
+   "ev_fi": {
+    "elev_u": 0.331,
+    "elev_l": 0.283,
+    "elev_rib": 0.426
+   },
+   "ev_env_MPa": {
+    "elev_u": [
+     41.2,
+     51.6,
+     11.2
+    ],
+    "elev_l": [
+     42.0,
+     46.3,
+     11.7
+    ],
+    "elev_rib": [
+     73.4,
+     79.5,
+     6.6
+    ]
+   },
+   "ev_hinge_RF_N": [
+    0.0,
+    0.0,
+    1.7
+   ],
+   "ev_hinge_RFz_max_N": 66.4
+  },
+  "LC2 +6g M1.1 SL, elevon (hinge-capped)": {
+   "sum_RF": [
+    0.0,
+    -0.0,
+    -562.5
+   ],
+   "tip_dz_mm": 0.98,
+   "elevon_dz_mm": 2.44,
+   "root_RFy_upper_N": 2575.5,
+   "root_RFy_lower_N": -2575.5,
+   "fi_by_kind": {
+    "skin_u": 0.202,
+    "skin_l": 0.209,
+    "cap_u": 0.223,
+    "cap_l": 0.357,
+    "spar_f": 0.022,
+    "spar_r": 0.182,
+    "rib": 0.111,
+    "elev_u(alone)": 2.674,
+    "elev_l(alone)": 2.281,
+    "elev_rib(alone)": 3.429
+   },
+   "env_MPa": {
+    "skin_u": [
+     14.2,
+     27.3,
+     9.2
+    ],
+    "skin_l": [
+     23.2,
+     39.2,
+     8.7
+    ],
+    "cap_u": [
+     15.2,
+     39.2,
+     15.7
+    ],
+    "cap_l": [
+     32.9,
+     38.5,
+     15.8
+    ],
+    "spar_f": [
+     7.8,
+     3.3,
+     1.3
+    ],
+    "spar_r": [
+     33.2,
+     29.1,
+     15.1
+    ],
+    "rib": [
+     8.7,
+     15.7,
+     4.6
+    ],
+    "elev_u": [
+     390.2,
+     472.6,
+     213.9
+    ],
+    "elev_l": [
+     421.5,
+     578.0,
+     192.5
+    ],
+    "elev_rib": [
+     936.0,
+     926.3,
+     82.3
+    ]
+   },
+   "root_Mx_Nm": -109.02,
+   "root_My_Nm": 53.58,
+   "fi_max": 3.429,
+   "MS_min": -0.71,
+   "ev_fi": {
+    "elev_u": 2.674,
+    "elev_l": 2.281,
+    "elev_rib": 3.429
+   },
+   "ev_env_MPa": {
+    "elev_u": [
+     332.8,
+     416.2,
+     90.3
+    ],
+    "elev_l": [
+     337.5,
+     372.8,
+     94.2
+    ],
+    "elev_rib": [
+     590.4,
+     635.5,
+     53.5
+    ]
+   },
+   "ev_hinge_RF_N": [
+    -0.0,
+    0.0,
+    37.7
+   ],
+   "ev_hinge_RFz_max_N": 532.8
+  },
+  "LC3 -3g M0.50 SL": {
+   "sum_RF": [
+    -0.0,
+    0.0,
+    222.5
+   ],
+   "tip_dz_mm": -0.28,
+   "elevon_dz_mm": -0.48,
+   "root_RFy_upper_N": -1019.2,
+   "root_RFy_lower_N": 1019.2,
+   "fi_by_kind": {
+    "skin_u": 0.069,
+    "skin_l": 0.078,
+    "cap_u": 0.104,
+    "cap_l": 0.067,
+    "spar_f": 0.01,
+    "spar_r": 0.041,
+    "rib": 0.032,
+    "elev_u(alone)": 0.36,
+    "elev_l(alone)": 0.476,
+    "elev_rib(alone)": 0.737
+   },
+   "env_MPa": {
+    "skin_u": [
+     4.4,
+     8.5,
+     2.4
+    ],
+    "skin_l": [
+     6.2,
+     9.8,
+     2.3
+    ],
+    "cap_u": [
+     4.3,
+     11.3,
+     4.1
+    ],
+    "cap_l": [
+     8.7,
+     11.0,
+     4.5
+    ],
+    "spar_f": [
+     3.3,
+     0.7,
+     0.7
+    ],
+    "spar_r": [
+     10.9,
+     12.0,
+     4.3
+    ],
+    "rib": [
+     1.7,
+     3.7,
+     1.2
+    ],
+    "elev_u": [
+     91.1,
+     117.2,
+     54.6
+    ],
+    "elev_l": [
+     97.5,
+     142.5,
+     48.6
+    ],
+    "elev_rib": [
+     226.2,
+     237.1,
+     20.1
+    ]
+   },
+   "root_Mx_Nm": 43.27,
+   "root_My_Nm": -9.2,
+   "fi_max": 0.737,
+   "MS_min": 0.36,
+   "ev_fi": {
+    "elev_u": 0.36,
+    "elev_l": 0.476,
+    "elev_rib": 0.737
+   },
+   "ev_env_MPa": {
+    "elev_u": [
+     61.0,
+     76.4,
+     16.6
+    ],
+    "elev_l": [
+     62.0,
+     68.5,
+     17.3
+    ],
+    "elev_rib": [
+     108.4,
+     116.9,
+     9.8
+    ]
+   },
+   "ev_hinge_RF_N": [
+    -0.0,
+    -0.0,
+    -5.6
+   ],
+   "ev_hinge_RFz_max_N": 97.9
+  },
+  "LC4 dive M1.3 SL gust, elevon (hinge-capped)": {
+   "sum_RF": [
+    -0.0,
+    -0.0,
+    -502.5
+   ],
+   "tip_dz_mm": 0.9,
+   "elevon_dz_mm": 2.35,
+   "root_RFy_upper_N": 2298.2,
+   "root_RFy_lower_N": -2298.2,
+   "fi_by_kind": {
+    "skin_u": 0.187,
+    "skin_l": 0.192,
+    "cap_u": 0.21,
+    "cap_l": 0.33,
+    "spar_f": 0.021,
+    "spar_r": 0.158,
+    "rib": 0.102,
+    "elev_u(alone)": 2.587,
+    "elev_l(alone)": 2.207,
+    "elev_rib(alone)": 3.317
+   },
+   "env_MPa": {
+    "skin_u": [
+     13.3,
+     25.0,
+     8.5
+    ],
+    "skin_l": [
+     21.6,
+     36.9,
+     8.2
+    ],
+    "cap_u": [
+     14.0,
+     36.1,
+     14.6
+    ],
+    "cap_l": [
+     30.6,
+     35.6,
+     14.6
+    ],
+    "spar_f": [
+     7.3,
+     3.1,
+     1.1
+    ],
+    "spar_r": [
+     30.5,
+     25.1,
+     13.9
+    ],
+    "rib": [
+     8.4,
+     14.8,
+     4.3
+    ],
+    "elev_u": [
+     368.6,
+     443.4,
+     200.0
+    ],
+    "elev_l": [
+     398.6,
+     542.7,
+     180.3
+    ],
+    "elev_rib": [
+     880.8,
+     865.9,
+     77.4
+    ]
+   },
+   "root_Mx_Nm": -97.29,
+   "root_My_Nm": 51.03,
+   "fi_max": 3.317,
+   "MS_min": -0.7,
+   "ev_fi": {
+    "elev_u": 2.587,
+    "elev_l": 2.207,
+    "elev_rib": 3.317
+   },
+   "ev_env_MPa": {
+    "elev_u": [
+     322.0,
+     402.7,
+     87.4
+    ],
+    "elev_l": [
+     326.5,
+     360.6,
+     91.1
+    ],
+    "elev_rib": [
+     571.2,
+     614.7,
+     51.8
+    ]
+   },
+   "ev_hinge_RF_N": [
+    0.0,
+    0.0,
+    36.8
+   ],
+   "ev_hinge_RFz_max_N": 515.4
+  },
+  "LC5 servo stall hinge moment, 1g": {
+   "sum_RF": [
+    -0.0,
+    -0.0,
+    -305.0
+   ],
+   "tip_dz_mm": 0.61,
+   "elevon_dz_mm": 2.27,
+   "root_RFy_upper_N": 1370.8,
+   "root_RFy_lower_N": -1370.7,
+   "fi_by_kind": {
+    "skin_u": 0.134,
+    "skin_l": 0.152,
+    "cap_u": 0.175,
+    "cap_l": 0.266,
+    "spar_f": 0.015,
+    "spar_r": 0.085,
+    "rib": 0.072,
+    "elev_u(alone)": 2.614,
+    "elev_l(alone)": 2.231,
+    "elev_rib(alone)": 3.352
+   },
+   "env_MPa": {
+    "skin_u": [
+     10.5,
+     17.7,
+     6.4
+    ],
+    "skin_l": [
+     16.5,
+     30.6,
+     7.4
+    ],
+    "cap_u": [
+     10.2,
+     25.9,
+     11.1
+    ],
+    "cap_l": [
+     23.1,
+     29.3,
+     10.3
+    ],
+    "spar_f": [
+     5.9,
+     2.7,
+     0.5
+    ],
+    "spar_r": [
+     22.8,
+     16.0,
+     9.7
+    ],
+    "rib": [
+     8.3,
+     12.9,
+     3.5
+    ],
+    "elev_u": [
+     317.9,
+     364.2,
+     159.8
+    ],
+    "elev_l": [
+     346.4,
+     447.1,
+     145.5
+    ],
+    "elev_rib": [
+     739.0,
+     691.0,
+     64.4
+    ]
+   },
+   "root_Mx_Nm": -58.33,
+   "root_My_Nm": 42.01,
+   "fi_max": 3.352,
+   "MS_min": -0.7,
+   "ev_fi": {
+    "elev_u": 2.614,
+    "elev_l": 2.231,
+    "elev_rib": 3.352
+   },
+   "ev_env_MPa": {
+    "elev_u": [
+     325.4,
+     406.9,
+     88.4
+    ],
+    "elev_l": [
+     330.0,
+     364.5,
+     92.1
+    ],
+    "elev_rib": [
+     577.4,
+     620.9,
+     52.3
+    ]
+   },
+   "ev_hinge_RF_N": [
+    -0.0,
+    0.0,
+    37.7
+   ],
+   "ev_hinge_RFz_max_N": 520.5
+  },
+  "LC6 landing inertia 3g": {
+   "sum_RF": [
+    -0.0,
+    -0.0,
+    8.8
+   ],
+   "tip_dz_mm": -0.01,
+   "elevon_dz_mm": -0.02,
+   "root_RFy_upper_N": -38.2,
+   "root_RFy_lower_N": 38.2,
+   "fi_by_kind": {
+    "skin_u": 0.003,
+    "skin_l": 0.003,
+    "cap_u": 0.005,
+    "cap_l": 0.003,
+    "spar_f": 0.0,
+    "spar_r": 0.002,
+    "rib": 0.001,
+    "elev_u": 0.026,
+    "elev_l": 0.029,
+    "elev_rib": 0.044
+   },
+   "env_MPa": {
+    "skin_u": [
+     0.2,
+     0.4,
+     0.1
+    ],
+    "skin_l": [
+     0.3,
+     0.4,
+     0.1
+    ],
+    "cap_u": [
+     0.2,
+     0.5,
+     0.2
+    ],
+    "cap_l": [
+     0.4,
+     0.5,
+     0.2
+    ],
+    "spar_f": [
+     0.1,
+     0.0,
+     0.0
+    ],
+    "spar_r": [
+     0.6,
+     0.6,
+     0.2
+    ],
+    "rib": [
+     0.1,
+     0.1,
+     0.1
+    ],
+    "elev_u": [
+     3.5,
+     4.6,
+     2.2
+    ],
+    "elev_l": [
+     3.7,
+     5.6,
+     1.9
+    ],
+    "elev_rib": [
+     8.8,
+     9.5,
+     0.8
+    ]
+   },
+   "root_Mx_Nm": 1.67,
+   "root_My_Nm": -0.57,
+   "fi_max": 0.044,
+   "MS_min": 21.73
+  },
+  "LC7 tip strike (0.5W up, 0.25W*0.5 aft)": {
+   "sum_RF": [
+    22.6,
+    -0.0,
+    -90.5
+   ],
+   "tip_dz_mm": 1.01,
+   "elevon_dz_mm": 0.2,
+   "root_RFy_upper_N": 1115.4,
+   "root_RFy_lower_N": -1115.7,
+   "fi_by_kind": {
+    "skin_u": 0.179,
+    "skin_l": 0.253,
+    "cap_u": 0.149,
+    "cap_l": 0.18,
+    "spar_f": 0.03,
+    "spar_r": 0.275,
+    "rib": 0.047,
+    "elev_u": 1.075,
+    "elev_l": 1.361,
+    "elev_rib": 1.966
+   },
+   "env_MPa": {
+    "skin_u": [
+     20.4,
+     37.9,
+     10.6
+    ],
+    "skin_l": [
+     15.5,
+     32.0,
+     9.2
+    ],
+    "cap_u": [
+     8.5,
+     26.8,
+     10.1
+    ],
+    "cap_l": [
+     14.7,
+     20.5,
+     14.1
+    ],
+    "spar_f": [
+     12.6,
+     5.5,
+     1.0
+    ],
+    "spar_r": [
+     48.9,
+     47.1,
+     10.9
+    ],
+    "rib": [
+     4.7,
+     5.7,
+     3.3
+    ],
+    "elev_u": [
+     104.7,
+     140.9,
+     71.6
+    ],
+    "elev_l": [
+     104.2,
+     184.2,
+     62.7
+    ],
+    "elev_rib": [
+     279.5,
+     306.5,
+     24.2
+    ]
+   },
+   "root_Mx_Nm": -28.6,
+   "root_My_Nm": 18.33,
+   "fi_max": 1.966,
+   "MS_min": -0.49
+  }
+ },
+ "mass": {
+  "skin": 0.09366316834829037,
+  "cap": 0.04516610418212585,
+  "web": 0.005743403597084632,
+  "rib": 0.008648105147543642,
+  "elev": 0.02746247866873517,
+  "elev_rib": 0.004421102973132437,
+  "foam": 0.018814265069863185,
+  "anc": 0.0053483336540858595
+ },
+ "servo": {
+  "n_w": 170,
+  "n_e": 180,
+  "arm": 0.03756411765636969,
+  "k": 212605.6836266352,
+  "pad_nodes": 3
+ },
+ "hinge_pairs": [
+  [
+   92,
+   94
+  ],
+  [
+   209,
+   211
+  ],
+  [
+   326,
+   328
+  ]
+ ]
+}

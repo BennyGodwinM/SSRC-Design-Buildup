@@ -1,0 +1,14 @@
+{
+ "_doc": "Blow-in (auxiliary inlet) doors for SSRC-1 Rev E; proposed params block `inlet.doors`. Sized from results/doors.json (throat Mach <= 0.6 at SL static and 16,400 ft M0.6: 12-14 cm2). Mass is an ESTIMATE (flap 2 g, hinge+spring 3 g, frame/seat 3 g each, plus 8 g fasteners/sealant).",
+ "count": 4,
+ "width_m": 0.03,
+ "length_m": 0.012,
+ "x_hinge_m": 0.08,
+ "x_cg_m": 0.086,
+ "radial_pos_m": 0.05204871865177593,
+ "area_each_m2": 0.00035999999999999997,
+ "area_total_m2": 0.0014399999999999999,
+ "mass_total_kg": 0.04,
+ "opens_when": "duct static pressure < ambient (low speed); spring-closed above about M0.5",
+ "location": "ring around the cowl just aft of the lip, circumferentially at 45, 135, 225, 315 deg, hinged on the forward edge"
+}

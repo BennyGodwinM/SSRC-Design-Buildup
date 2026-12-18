@@ -2,7 +2,7 @@
  "meta": {
   "title": "SSRC-1 Program Gantt",
   "subtitle": "Supersonic RC plane for the Boom Supersonic prize (25 kg MTOW, M>=1.0 for 5 s, two flights same day)",
-  "updated": "2026-12-18T11:00Z",
+  "updated": "2026-12-18T12:00Z",
   "status_date": "2026-12-18",
   "repo": "https://github.com/BennyGodwinM/SSRC-Design-Buildup",
   "chief_engineer": "Benny",
@@ -851,7 +851,7 @@
    "name": "3-D CFD of Rev E (canard-delta), second order",
    "start": "2026-12-18",
    "end": "2027-01-02",
-   "percent": 70,
+   "percent": 72,
    "status": "in-progress",
    "owner": "Claude (CFD)",
    "deps": [
@@ -863,7 +863,7 @@
    "deliverables": [
     "PR #34"
    ],
-   "notes": "Rev E case running; folds into PR #12. Inviscid Euler; refinement study to follow. 252k-cell mesh; M1.1 alpha 0 baseline CD 0.0358. Restarts of 10 ms not converged (CL drifts), so runs use 16 ms and report spread. Queue: alpha, beta and control deflections. Percent from thread status 2026-12-18 06:55Z. M1.1 alpha -2/0/4/8 and beta 4 done (first look CL_alpha 2.8/rad, Cm_alpha -1.0/rad). Static margin disagrees with the Rev E model (+36% CFD vs +2.9%); extending runs to 56 ms to test convergence. Time-convergence done: alpha 0 settles by 20 ms, alpha 4/-2 by about 52 ms; converged CL_alpha 2.56/rad, NP about 2.175 m, SM about +35% at M1.1. Extending alpha 8 and beta 4, then Cl_beta, canard-off sweep, mesh study, control increments. Converged at 56 ms (M1.1): CL_alpha 2.56/rad, NP 2.175 m (SM +35%), Cl_beta -0.565/rad, Cn_beta +1.12/rad. Canard-off alpha -2 shows the canard adds little (CL -0.118 vs -0.123). Tip-fin geometry added; queue: canard-off alpha +4, canard +10, tip-fin baseline with beta and control increments, M0.9; mesh study, canard hinge moments and low-speed cases remain (about 40 min per case). Canard-off NP 2.22 m (vs 2.175 m with canard); canard +10 deg gives dCm +0.044. Tip-fin baseline running (20 of 56 ms), then beta, elevon, aileron, rudder, alpha pair, M0.9.",
+   "notes": "Rev E case running; folds into PR #12. Inviscid Euler; refinement study to follow. 252k-cell mesh; M1.1 alpha 0 baseline CD 0.0358. Restarts of 10 ms not converged (CL drifts), so runs use 16 ms and report spread. Queue: alpha, beta and control deflections. Percent from thread status 2026-12-18 06:55Z. M1.1 alpha -2/0/4/8 and beta 4 done (first look CL_alpha 2.8/rad, Cm_alpha -1.0/rad). Static margin disagrees with the Rev E model (+36% CFD vs +2.9%); extending runs to 56 ms to test convergence. Time-convergence done: alpha 0 settles by 20 ms, alpha 4/-2 by about 52 ms; converged CL_alpha 2.56/rad, NP about 2.175 m, SM about +35% at M1.1. Extending alpha 8 and beta 4, then Cl_beta, canard-off sweep, mesh study, control increments. Converged at 56 ms (M1.1): CL_alpha 2.56/rad, NP 2.175 m (SM +35%), Cl_beta -0.565/rad, Cn_beta +1.12/rad. Canard-off alpha -2 shows the canard adds little (CL -0.118 vs -0.123). Tip-fin geometry added; queue: canard-off alpha +4, canard +10, tip-fin baseline with beta and control increments, M0.9; mesh study, canard hinge moments and low-speed cases remain (about 40 min per case). Canard-off NP 2.22 m (vs 2.175 m with canard); canard +10 deg gives dCm +0.044. Tip-fin baseline running (20 of 56 ms), then beta, elevon, aileron, rudder, alpha pair, M0.9. Found a tip-fin geometry bug in the CFD builder (down-fin sweep 27 vs 45.7 deg) and fixed it; earlier tip-fin rows superseded. Now running the corrected tip-fin baseline at 4.5% t/c (43 of 56 ms), then 3.5% and 3.0% t/c with per-patch force split.",
    "risks": [
     "R01",
     "R13"
@@ -1376,8 +1376,8 @@
    "name": "Outboard tip fins vs centre fin: roll authority trade",
    "start": "2026-12-18",
    "end": "2027-01-09",
-   "percent": 100,
-   "status": "done",
+   "percent": 80,
+   "status": "in-progress",
    "owner": "Claude (fin)",
    "deps": [
     "W12",
@@ -1389,10 +1389,12 @@
    "deliverables": [
     "PR #40"
    ],
-   "notes": "Started 2026-12-18. Up/down tip fins at 70% span as Rev E baseline; decide centre fin keep/shrink/delete; structure, mass, wing-joint stiffness, flutter, ground clearance with dolly/skid. Percent from thread status 2026-12-18 09:00Z. RESOLVED: up/down tip fin pairs adopted in the Rev E baseline with a 5 km / about 50 kPa dash limit (PR #40, decision D13). Tip-fin baseline (PR #40) in the Rev E.4 design; flutter reconciled (see W22).",
+   "notes": "Started 2026-12-18. Up/down tip fins at 70% span as Rev E baseline; decide centre fin keep/shrink/delete; structure, mass, wing-joint stiffness, flutter, ground clearance with dolly/skid. Percent from thread status 2026-12-18 09:00Z. RESOLVED: up/down tip fin pairs adopted in the Rev E baseline with a 5 km / about 50 kPa dash limit (PR #40, decision D13). Tip-fin baseline (PR #40) in the Rev E.4 design; flutter reconciled (see W22). REOPENED 12:00Z: tip-fin drag about 226 N (CFD) is high. Proposed fix: thin tip fins from 4.5% to 3.5% t/c (expected about 137 N if drag scales with (t/c)^2; needs CFD check): mass +0.044 kg, flutter screen 1.30, first mode 143 Hz vs 67 Hz required, T/D about 1.07 at 4 km and 1.10 at 5 km. Hybrid centre fin plus tip pairs does not help. E.4 dash Cl_beta is -0.207, so roll hold at dash is 0.64 deg, not 1 deg; reaching 1 deg needs |Cl_beta| <= 0.132 or a larger elevon panel.",
    "risks": [
+    "R01",
     "R10",
-    "R11"
+    "R11",
+    "R14"
    ]
   },
   {
@@ -1415,7 +1417,7 @@
    "deliverables": [
     "PR #12"
    ],
-   "notes": "Integration folds PR #40 (tip fins), #43 (balanced elevon panels) and the converged CFD calibration into Rev E.4; mass-cap decision D14 still open. Percent estimated 2026-12-18 10:00Z.",
+   "notes": "Integration folds PR #40 (tip fins), #43 (balanced elevon panels) and the converged CFD calibration into Rev E.4; mass-cap decision D14 still open. Percent estimated 2026-12-18 10:00Z. Layout decision and full chain re-run held until the corrected CFD lands. Roll hold at M1.1 (servo limit -> hold): 3 km 38% panel 2.75 deg -> 0.63 deg; 38% panel + second servo 5.5 -> 1.27 deg; 5 km 3.56 -> 0.82 deg, with second servo 7.1 -> 1.64 deg. A second servo is the cheapest lever. Tip-fin Cl_beta now -0.208 from the Stab model, matching the fin thread (-0.207).",
    "risks": [
     "R10"
    ]
@@ -1755,6 +1757,14 @@
    "impact": "low",
    "detail": "Closed 2026-12-18: converged CFD calibration adopted (dash SM about +63%). The earlier +2.9% came from unconverged runs.",
    "mitigation": "Keep SAS robust over the SM family; re-check after the full CFD sweep."
+  },
+  {
+   "id": "R14",
+   "name": "Tip-fin drag and weak roll hold at dash",
+   "likelihood": "high",
+   "impact": "medium",
+   "detail": "Tip-fin drag about 226 N (CFD, with a geometry bug since fixed) vs about 137 N expected at 3.5% t/c. Dash Cl_beta -0.207 limits roll hold to 0.64 deg (38% panel, servo limit 2.75 deg).",
+   "mitigation": "Thin fins to 3.5% t/c (CFD check pending), second elevon servo, corrected CFD tip-fin baseline."
   }
  ]
 }

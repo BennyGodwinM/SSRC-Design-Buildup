@@ -1,0 +1,8 @@
+{
+ "_doc": "Gear workstream inputs. ASSUMED unless a source is named. Geometry frame: x aft from nose tip (m), y right, z up from fuselage centerline. Rev E aircraft data are read live from params/ssrc1_revE.json.",
+ "ground": {"mu_roll_hard": 0.025, "mu_roll_grass": 0.07, "mu_brake_hard": 0.40, "mu_brake_wet": 0.25, "slope_deg": 0.0, "src": "Raymer, Aircraft Design: A Conceptual Approach, Table 17.1 (rolling/braking friction); RC jet field practice"},
+ "aero_low_speed": {"Kp": 2.30, "Kv": 3.0, "alpha_max_deg": 14.0, "CD0_clean": 0.030, "CD_gear_blister_dCD": 0.0, "k_induced": 0.35, "ground_effect_CL_gain": 0.06, "src": "Kp = Rev E VLM CLa at M0.15 (2.30/rad); Kv Polhamus leading-edge suction analogy for AR 1.6 delta (NASA TN D-3767) ASSUMED"},
+ "mass": {"landing_fuel_frac": 0.15, "sink_design_mps": 3.05, "sink_taxi_bump_g": 2.0},
+ "geometry": {"x_main": 2.12, "half_track": 0.24, "x_nose": 0.80, "H_cl": 0.30, "main_wheel_d": 0.100, "main_wheel_w": 0.030, "nose_wheel_d": 0.080, "nose_wheel_w": 0.028, "main_stroke": 0.040, "nose_stroke": 0.030},
+ "chute": {"CdA_m2": 0.40, "deploy_delay_s": 1.0, "mass_kg": 0.35, "src": "ASSUMED 1.2 m ring-slot drag chute; Knacke, Parachute Recovery Systems Design Manual"}
+}

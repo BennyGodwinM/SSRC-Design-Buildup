@@ -4,6 +4,7 @@ axisymmetric Mach table and the fin-on-cylinder table.  Lift: see lift_fit()."""
 import json, os, copy, numpy as np
 from . import data
 from .model import FastAero, ward_DoQ, DEFAULT_CAL, CAL_PATH
+from .surfaces import cla_surface, cp_x
 from ..design import ROOT
 from ..aero import Aero
 
@@ -29,7 +30,7 @@ def drag_fit():
     out["rows"] = rows; out["E_body3D_M1.1"] = Eb3; out["J_M1.1"] = Jst; out["k_fin_M1.1"] = kf; out["k_hz_M1.1"] = kh
     tab = [a for a in ax if a["tag"].startswith("tab")]; ref = [a for a in tab if a["M"] == 1.1][0]["cfd"]
     shape_b = {a["M"]: a["cfd"]/ref for a in tab}
-    ft = data.load_E()["cfd_wing_tail"]["fin_table"]; shape_f = {float(k): v/ft["1.1"] for k, v in ft.items()}
+    ft = data.reve_cfd_params()["cfd_wing_tail"]["fin_table"]; shape_f = {float(k): v/ft["1.1"] for k, v in ft.items()}
     out["shape_body"] = shape_b; out["shape_fin"] = shape_f
     Ms = [1.02, 1.1, 1.2, 1.3]
     tables = dict(E_body=dict(M=Ms, v=[Ea["mean"]*shape_b[m] for m in Ms], rel_sd=Ea["rel_sd"]),
@@ -54,36 +55,20 @@ def _classify(rows):
     return out
 
 def lift_fit(rows=None):
-    """CFD lift groups -> calibration nodes.  Groups: body alone, wing+carry-over (= no-canard total - body alone), canard group (= full - no-canard).
-    Centres of pressure from moment balance about the CG (nose-up positive in the CFD post-processing)."""
-    from ..reve import load_E, RevE
-    rows = rows or data.lift_rows(); tab = _classify(rows)
-    P = load_E(); P.pop("cfd_pitch_cal", None); R = RevE(P, 1.0); R.set_fuel(1.0, 0.6)
-    F = FastAero(P, xcg=R.ms["x_cg"], cal=copy.deepcopy(DEFAULT_CAL)); S = F.S; out = {}; xcg = R.ms["x_cg"]
-    for (M, kind), full in sorted(tab.items()):
-        if kind != "full": continue
-        q = full["q"]; a = np.radians(full["alpha"]); f = lambda r: r["L_N"]/(q*S*a)                 # CLa on S
-        xnp = lambda r: r["x_np"]
-        o = dict(M=M, CLa_full=f(full), x_np_full=xnp(full), SM_pct_full=full["SM_pct"])
-        bo, nc = tab.get((M, "body")), tab.get((M, "nocanard"))
-        if bo is not None:
-            o.update(CLa_B=f(bo), x_B=xnp(bo), kappa_B=f(bo)*S/(2*F.A_max)-2*F.A_end/(2*F.A_max))
-        if bo is not None and nc is not None:
-            LWB = f(nc)-f(bo); o.update(CLa_nc=f(nc), x_np_nc=xnp(nc), CLa_WB=LWB, x_WB=(xnp(nc)*f(nc)-xnp(bo)*f(bo))/LWB)
-            wa = F.wing_alone(M); o["eta_wb"] = LWB/wa; o["wing_alone_theory"] = wa; o["tau"] = F.tau
-            LC = f(full)-f(nc); o.update(CLa_C=LC, x_C=(xnp(full)*f(full)-xnp(nc)*f(nc))/LC if abs(LC) > 1e-6 else None)
-            cs = F.ctrl; cl = cla_surface(M, cs)*cs["area"]/S; o["eta_c"] = LC/cl; o["ctrl_theory"] = cl
-        out[M] = o
-    return out
-
-from .surfaces import cla_surface, cp_x
-
+    """M1.1 lift groups from the offset-free sweep slopes (data.sweep_groups): body (in presence of wing/canard), exposed wing, canard, fin; each with CLa on S and centre of pressure."""
+    from ..reve import RevE
+    P = data.reve_cfd_params(); P.pop("cfd_pitch_cal", None); R = RevE(P, 1.0); R.set_fuel(1.0, 0.6)
+    F = FastAero(P, xcg=R.ms["x_cg"], cal=copy.deepcopy(DEFAULT_CAL)); S = F.S; g = data.sweep_groups(1.1); wa = F.wing_alone(1.1); cs = F.ctrl
+    o = dict(M=1.1, source="analysis/aerofast/cfd_sweep_runs.jsonl (alpha -2/+4 deg)", CLa_full=g["total"]["CLa"], x_np_full=g["total"]["xcp"], CLa_B=g["body"]["CLa"], x_B=g["body"]["xcp"],
+             kappa_B=g["body"]["CLa"]*S/(2*F.A_max)-F.A_end/F.A_max, CLa_WB=g["wing"]["CLa"], x_WB=g["wing"]["xcp"], eta_wb=g["wing"]["CLa"]/wa, wing_alone_theory=wa, tau=F.tau,
+             CLa_C=g["canard"]["CLa"], x_C=g["canard"]["xcp"], ctrl_theory=cla_surface(1.1, cs)*cs["area"]/S, CLa_fin=g["fin"]["CLa"])
+    o["eta_c"] = o["CLa_C"]/o["ctrl_theory"]; return {1.1: o}
 
 def lift_tables(fit=None):
     """Build the lift/pitch node tables.  M1.1 has all three CFD groups; other Mach nodes have the full aircraft only, so body, canard-group and their centres are held at the M1.1
     values (ASSUMED) and eta_wb, dx_wb are solved from the CFD CLa and neutral point.  Subsonic nodes are theory + the weak AeroBuildup check (see docs)."""
     from ..reve import load_E, RevE
-    fit = fit or lift_fit(); g = fit[1.1]; P = load_E(); P.pop("cfd_pitch_cal", None); F = FastAero(P, xcg=1.94, cal=copy.deepcopy(DEFAULT_CAL))
+    fit = fit or lift_fit(); g = fit[1.1]; P = data.reve_cfd_params(); P.pop("cfd_pitch_cal", None); F = FastAero(P, xcg=1.94, cal=copy.deepcopy(DEFAULT_CAL))
     B, xB, C, xC = g["CLa_B"], g["x_B"], g["CLa_C"], g["x_C"]; Ms = sorted(fit); sol = {}
     for M in Ms:
         r = fit[M]; wa = F.wing_alone(M)

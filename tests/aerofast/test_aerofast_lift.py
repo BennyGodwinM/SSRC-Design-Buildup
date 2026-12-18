@@ -9,25 +9,33 @@ from ssrc.reve import load_E
 XCG = 1.9432518280464408        # Rev E dash CG used by the CFD post-processing (60 % fuel)
 
 @pytest.fixture(scope="module")
-def F(): P = load_E(); P.pop("cfd_pitch_cal", None); return FastAero(P, xcg=XCG)
+def F(): P = data.reve_cfd_params(); P.pop("cfd_pitch_cal", None); return FastAero(P, xcg=XCG)
 
-def _cfd(M, tag_has):
-    rows = [r for r in data.lift_rows() if abs(float(r.get("M", 1.1))-M) < 1e-6 and abs(r["alpha"]-3) < 1e-6 and tag_has(r["tag"]) and "dx" not in r["tag"] and "ref" not in r["tag"]]
-    return rows[0] if rows else None
+def test_reproduces_sweep_m11(F):
+    """M1.1 groups come from the CFD thread's offset-free alpha -2/+4 sweep slopes (CLa 2.84, NP 2.185 m)."""
+    g = data.sweep_groups(1.1); p = F.pitch(1.1)
+    assert p["CLa"] == pytest.approx(g["total"]["CLa"], rel=0.02); assert p["x_np"] == pytest.approx(g["total"]["xcp"], abs=0.02)
 
-@pytest.mark.parametrize("M", [1.1, 1.2])
-def test_reproduces_cfd_full_aircraft(F, M):
-    r = _cfd(M, lambda t: "body" not in t and "nocanard" not in t)
-    p = F.pitch(M); assert p["CLa"] == pytest.approx(r["CLa"], rel=0.03); assert p["x_np"] == pytest.approx(r["x_np"], abs=0.03)
+def test_converged_histories_alpha_pairs():
+    """From the 56 ms histories, pairs (-2,4) and (-2,8) agree on NP within 0.03 m and CLa within 15 % (mild nonlinearity)."""
+    import json, os
+    H = lambda a: json.load(open(os.path.join(data.ROOT, "analysis", "aerofast", "cfd_hist", f"history_revE_mesh_L3_M110_a{a}_b0.json")))[-1]
+    lo = H("-2")
+    def sl(a, da):
+        hi = H(a); dF = hi["F"][2]-lo["F"][2]; return dF/da, -(hi["M0"][1]-lo["M0"][1])/dF
+    (f4, n4), (f8, n8) = sl("4", 6.0), sl("8", 10.0)
+    assert n4 == pytest.approx(n8, abs=0.03); assert f4 == pytest.approx(f8, rel=0.15)
 
-@pytest.mark.parametrize("M", [1.1, 1.2])
-def test_cfd_inside_model_band(F, M):
-    r = _cfd(M, lambda t: "body" not in t and "nocanard" not in t); b = bounds(F, M)
-    assert b["CLa"][1] <= r["CLa"] <= b["CLa"][2] and b["x_np"][1] <= r["x_np"] <= b["x_np"][2]
+def test_cfd_inside_model_band(F):
+    g = data.sweep_groups(1.1); b = bounds(F, 1.1)
+    assert b["CLa"][1] <= g["total"]["CLa"] <= b["CLa"][2] and b["x_np"][1] <= g["total"]["xcp"] <= b["x_np"][2]
+
+def test_supersonic_trend_monotone_cla(F):
+    assert F.pitch(1.2)["CLa"] <= F.pitch(1.1)["CLa"]+1e-6 and F.pitch(1.4)["CLa"] < F.pitch(1.2)["CLa"]
 
 def test_supersonic_slope_well_below_old_overprediction(F):
-    """Old model: 4.32 at M1.1 (CFD 3.03). The calibrated model must stay within 10 % of the CFD value."""
-    assert 2.7 < F.pitch(1.1)["CLa"] < 3.35
+    """Old model: 4.32 at M1.1 (offset-free CFD 2.84). The calibrated model must stay within 10 % of the CFD value."""
+    assert 2.55 < F.pitch(1.1)["CLa"] < 3.1
 
 def test_subsonic_wing_matches_corrected_vlm(F):
     for M in (0.3, 0.6):

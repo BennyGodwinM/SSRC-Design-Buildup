@@ -95,7 +95,11 @@ def build(P, fuel_kg=None, fuel_frac=1.0):
     fm = fin_mass(P); v = d.vtail
     fpoly = [(v["x_le"], 0), (v["x_le"]+np.tan(v["sweep_le"])*v["semi"], v["semi"]), (v["x_le"]+np.tan(v["sweep_le"])*v["semi"]+v["ct"], v["semi"]), (v["x_le"]+v["cr"], 0)]
     cxf, czf, Af, Iyf, Izf = _poly_own(fpoly, 1.0, "xz")
-    for i, n, k, st in (("S26", "Fin skins (CFRP)", fm["skin"], "CALC"), ("S27", "Fin core (foam)", fm["core"], "CALC"), ("S28", "Fin spar cap strips", fm["spar"], "CALC"), ("S29", "Fin root fitting, hinge, ribs, rudder allowance", fm["allowance"], "ASSUMED")):
+    tf = P.get("tipfins")
+    if tf:   # outboard fin pairs (fin thread PR #40) replace the centre fin structure rows S26-S29
+        for j, f in enumerate(tf["fins"]):
+            R(_row("S3%d" % (5+j), "Structure", "Tip fin %s %s (CFRP shell, caps, webs, rudder on up fins)" % (f["role"], "L" if f["side"] < 0 else "R"), f["mass_kg"], "CALC", "fin thread PR #40 params/tipfins.json", f["x_le_root_m"]+0.45*f["root_chord_m"], f["y_station_m"], f["vertical_sign"]*0.4*f["height_m"], "BOX", (f["root_chord_m"], 0.01, f["height_m"])))
+    for i, n, k, st in (() if tf else (("S26", "Fin skins (CFRP)", fm["skin"], "CALC"), ("S27", "Fin core (foam)", fm["core"], "CALC"), ("S28", "Fin spar cap strips", fm["spar"], "CALC"), ("S29", "Fin root fitting, hinge, ribs, rudder allowance", fm["allowance"], "ASSUMED"))):
         R(_row(i, "Structure", n, k, st, "flutter.fin_mass layup (params fin_structure)", cxf, 0.0, czf, "POLY_XZ", (Af, 0, 0), own=(k*Iyf, k*Izf)))   # own = (m<x2>, m<z2>)
     # Landing gear: retractable tricycle in 3 external bays, bottom-up build-up from the gear thread (PR #22, gear/chapter.json; range 1.12-2.51 kg). Replaces the 0.35 kg belly skid.
     LB_ = 0.45359237; xm, xn, ym = 2.12, 0.80, 0.24
@@ -123,6 +127,7 @@ def build(P, fuel_kg=None, fuel_frac=1.0):
          ("Y06", "Avionics packs x2, 7S1P Molicel P28A (0.351 kg each)", 0.702, "EST", "Molicel P28A datasheet via avionics PR #21", 0.45, 0.0, -0.03, (0.18, 0.08, 0.05))]
     for i, n, k, st, sr, xx, yy, zz, dm in A:
         R(_row(i, "Systems", n, k, st, sr, xx, yy, zz, "BOX", dm))
+    R(_row("Y92", "Systems", "Balanced pivoting elevons: DA 26 x2 and aero-balance hinge (vs ServoMax20HD baseline)", 0.228, "EST", "avionics thread PR #39 (+0.228 kg for the pair; holds +-5 deg to 74 kPa, +-4.3 deg at 85.8 kPa)", 0.82*L, shape="BOX", dims=(0.1, 0.5, 0.02)))
     R(_row("Y91", "Systems", "Blow-in doors x4 (inlet, spring flaps, 2.2 in2 total)", 0.040, "EST", "inlet/nozzle thread PR #27 inlet_nozzle/params_doors.json", 0.086, shape="CYL", dims=(0.02, 0.052, 0)))
     R(_row("T91", "Structure", "Tailpipe sleeve (10 mm blanket sleeve, option A) for 0.5 m tailpipe", 0.12, "EST", "fuel/thermal thread PR #25 (aft shell option A +0.12 kg)", L-0.25, shape="CYL", dims=(0.5, 0.08, 0)))
     R(_row("Y23", "Systems", "Canard shaft angle sensor", 0.005, "ASSUMED", "avionics PR #21 update (anti-backlash spring dropped)", cs["x_le"]+0.15, 0.0, 0.0, "BOX", (0.02, 0.02, 0.02)))

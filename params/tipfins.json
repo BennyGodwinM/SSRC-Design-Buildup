@@ -1,0 +1,118 @@
+{
+ "_doc": "Rev E baseline outboard fin pairs (replace the centre fin). Overlay for params/ssrc1_revE.json: apply by deleting/zeroing `vtail` (area 0) and adding these four fins. Source: fin/tipbase.py, fin/tipbase_struct.py (2026-12-18).",
+ "centre_fin": {
+  "action": "delete",
+  "provision": "hardpoint for a dorsal stub of 0.033 m2 if CFD shows the tip-fin lift slope 30 percent below the model"
+ },
+ "eta": 0.7,
+ "wing_semi_m": 0.31622776601683794,
+ "fins": [
+  {
+   "role": "up",
+   "side": -1,
+   "y_station_m": -0.22135943621178655,
+   "height_m": 0.27796753097668625,
+   "root_chord_m": 0.2393269229172887,
+   "tip_chord_m": 0.09573076916691547,
+   "area_m2": 0.04656757970169651,
+   "taper": 0.4,
+   "tc": 0.045,
+   "sweep_le_deg": 27.320571610636733,
+   "x_te_m": 2.6638096627767065,
+   "x_le_root_m": 2.424482739859418,
+   "vertical_sign": 1,
+   "rudder_cf": 0.32,
+   "skin_mm": 0.5,
+   "cap_root_mm": 0.6,
+   "web_root_mm_each": 1.3946591457235693,
+   "mass_kg": 0.23352182780982453,
+   "flutter_ratio": 1.4270126137260273
+  },
+  {
+   "role": "up",
+   "side": 1,
+   "y_station_m": 0.22135943621178655,
+   "height_m": 0.27796753097668625,
+   "root_chord_m": 0.2393269229172887,
+   "tip_chord_m": 0.09573076916691547,
+   "area_m2": 0.04656757970169651,
+   "taper": 0.4,
+   "tc": 0.045,
+   "sweep_le_deg": 27.320571610636733,
+   "x_te_m": 2.6638096627767065,
+   "x_le_root_m": 2.424482739859418,
+   "vertical_sign": 1,
+   "rudder_cf": 0.32,
+   "skin_mm": 0.5,
+   "cap_root_mm": 0.6,
+   "web_root_mm_each": 1.3946591457235693,
+   "mass_kg": 0.23352182780982453,
+   "flutter_ratio": 1.4270126137260273
+  },
+  {
+   "role": "down",
+   "side": -1,
+   "y_station_m": -0.22135943621178655,
+   "height_m": 0.14,
+   "root_chord_m": 0.2393269229172887,
+   "tip_chord_m": 0.09573076916691547,
+   "area_m2": 0.023454038445894294,
+   "taper": 0.4,
+   "tc": 0.045,
+   "sweep_le_deg": 45.72650276456645,
+   "x_te_m": 2.6638096627767065,
+   "x_le_root_m": 2.424482739859418,
+   "vertical_sign": -1,
+   "rudder_cf": 0.0,
+   "skin_mm": 0.5,
+   "cap_root_mm": 0.6,
+   "web_root_mm_each": 0.2676587932626156,
+   "mass_kg": 0.1579323552767467,
+   "flutter_ratio": 3.514478314924392
+  },
+  {
+   "role": "down",
+   "side": 1,
+   "y_station_m": 0.22135943621178655,
+   "height_m": 0.14,
+   "root_chord_m": 0.2393269229172887,
+   "tip_chord_m": 0.09573076916691547,
+   "area_m2": 0.023454038445894294,
+   "taper": 0.4,
+   "tc": 0.045,
+   "sweep_le_deg": 45.72650276456645,
+   "x_te_m": 2.6638096627767065,
+   "x_le_root_m": 2.424482739859418,
+   "vertical_sign": -1,
+   "rudder_cf": 0.0,
+   "skin_mm": 0.5,
+   "cap_root_mm": 0.6,
+   "web_root_mm_each": 0.2676587932626156,
+   "mass_kg": 0.1579323552767467,
+   "flutter_ratio": 3.514478314924392
+  }
+ ],
+ "total_fin_area_m2": 0.14004323629518162,
+ "rudders": {
+  "on": "up fins",
+  "cf": 0.32,
+  "balance": 0.25,
+  "servo": "1 x 70 kgf-cm class per rudder, 3:1 horn",
+  "hinge_moment_limit_Nm": 5.1915148579553785
+ },
+ "down_fin_fold": {
+  "needed_for": "belly-skid / dolly concept",
+  "mass_kg_each": 0.06
+ },
+ "mass": {
+  "fin_structure_kg": 0.7829083661731424,
+  "servos_kg": 0.166,
+  "net_vs_centre_tricycle_kg": -0.0022630097946861882,
+  "net_vs_centre_belly_kg": 0.11773699020531381
+ },
+ "drag": {
+  "extra_N_M1p1_3km": 30.04323629518163,
+  "TD_M1p1_3km": 1.023096287481962
+ },
+ "coordinate_frame": "x aft from nose, y right, z up from fuselage axis; wing plane z=0"
+}

@@ -83,7 +83,7 @@ def build(P, fuel_kg=None, fuel_frac=1.0):
     WS = "wing structure thread PR #26 (wingstruct/out/wing_structure_results.json 'mass')"; xr = wg["x_le"]+0.45*wg["cr"]
     R(_row("S22", "Structure", "Wing panels: skins, spar caps, webs, ribs, foam, elevon (8-ply CFRP over Rohacell 71)", 0.41853, "CALC", WS, cx, 0.0, 0.0, "POLY_XY", (A, 0, 0), own=(0.41853*Iyy_, 0.41853*Ixx_)))
     R(_row("S23", "Structure", "Wing root bolts", 0.072, "CALC", WS, xr, 0.0, 0.0, "BOX", (0.30, 0.10, 0.02)))
-    R(_row("S24", "Structure", "Wing root doublers", 0.1674, "CALC", WS, xr, 0.0, 0.0, "BOX", (0.35, 0.20, 0.02)))
+    R(_row("S24", "Structure", "Wing root doublers (+0.035 kg: root patch 6 to 8 extra 0-deg plies for variant-b fins, PR #43)", 0.2024, "CALC", WS, xr, 0.0, 0.0, "BOX", (0.35, 0.20, 0.02)))
     R(_row("S33", "Structure", "Wing root frames (in fuselage)", 0.22, "CALC", WS+"; fuselage thread to confirm no overlap with T07", xr, 0.0, 0.0, "CYL", (0.35, 0.115, 0)))
     R(_row("S30", "Structure", "Elevon hinges, hinge pins, horn linkage", 0.124, "CALC", WS+" (replaces the 0.15 kg elevon hardware row)", wg["x_le"]+0.9*wg["cr"], 0, 0, "BOX", (0.05, 0.40, 0.02)))
     # canard

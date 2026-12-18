@@ -44,6 +44,8 @@ class Design:
 
         self.x_eng_face = self.L - P["engine"].get("tail_gap", 0.10) - self.engine.length
         self.r = np.maximum(self._r_knots, self.r_min(baseline=True))   # OML is always defined by the baseline duct, so a diffuser change (inlet.diffuser_half_angle_deg) never moves the outer mold line
+        _b = self.p["fuselage"].get("shell_bump_dr_m", 0.0)   # shell radius growth for fuel volume, added after the max (fuel thread PR #25 / master PR #32): ramps in over 0.25-0.30 m, ends at the 0.15 m stop ahead of the engine face
+        if _b: self.r = self.r + _b*np.clip((self.x-0.25)/0.05, 0, 1)*np.clip((self.x_eng_face-0.15-self.x)/0.05+1, 0, 1)*(self.x <= self.x_eng_face-0.10)
 
     # ---- geometry helpers
     @property

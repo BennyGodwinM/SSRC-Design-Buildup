@@ -5,12 +5,12 @@ md = open(os.path.join(H, "REPORT.md")).read()
 mc = R["fin_mc"]; rows = mc["rows"]
 def pr(r0): s = [x for x in rows if x["r"] >= r0]; return sum(x["worst"] >= 1.15 for x in s)/max(len(s), 1)
 ch = dict(id="flutter", title="Aeroelasticity and flutter", owner="Clear Rev E flutter and aeroelastics", status="draft",
- abstract="Ritz plate modes validated against CalculiX (within 5 %) feed corrected-piston and quasi-steady line-load flutter models. The fin is the critical surface: it clears the 1.15 speed margin if its installed first mode is at least 67 Hz (0.90 of 74 Hz clamped) and loses it near 63 Hz. The wing shows no flutter, divergence or reversal; the canard shows none either, but a pivot at 30 % chord needs 26 lbf-ft (35 N-m) of servo torque at 10 deg, so a 55 % pivot is recommended. SAS-fuselage coupling is benign for fuselage f1 of at least 60 Hz.",
+ abstract="Ritz plate modes validated against CalculiX (within 5 %) feed corrected-piston and quasi-steady line-load flutter models. The fin is the critical surface: it clears the 1.15 speed margin if its installed first mode is at least 67 Hz (0.90 of 74 Hz clamped) and loses it near 63 Hz. The wing shows no flutter, divergence or reversal; the canard shows none either, but a pivot at 30 % chord needs 26 lbf-ft (35 N-m) of servo torque at 10 deg, so a pivot at 0.35 to 0.45 of exposed MAC (x about 0.75 to 0.76 m) is recommended. SAS-fuselage coupling is benign for fuselage f1 of at least 60 Hz.",
  results=[dict(name="Fin first mode, clamped / required installed", us="74 Hz / 67 Hz", si="74 Hz / 67 Hz", source="analysis/aeroelastics/results.json"),
           dict(name="Fin Martin TN 4197 margin, sea level / 10,000 ft", us="1.43 / 1.44", si="", source="ssrc/flutter.py"),
           dict(name="Fin flutter pass probability, installed ratio >= 0.90 / 0.85 / all", us=f"{pr(0.9)*100:.0f} % / {pr(0.85)*100:.0f} % / {mc['P_ge_req']*100:.0f} %", si="", source="Monte-Carlo N=150"),
           dict(name="Wing first mode (exposed panel)", us="377 Hz", si="377 Hz", source="analysis/aeroelastics/results.json"),
-          dict(name="Canard hinge moment, 10 deg, M1.3, 10,000 ft (30 % / 55 % pivot)", us="26.2 / 11.1 lbf-ft", si="35.5 / 15.1 N-m", source="analysis/aeroelastics/results.json"),
+          dict(name="Canard hinge moment, 10 deg, worst case M0.9-1.3 (root-chord 30 % pivot at M1.3 / 0.45 MAC pivot)", us="26.2 / 3.8 lbf-ft", si="35.5 / 5.2 N-m", source="analysis/aeroelastics/results.json"),
           dict(name="Fuselage mode 1 (t_eff 0.4 to 1.2 mm)", us="64 to 111 Hz", si="", source="ae_beam.py"),
           dict(name="SAS loop gain at fuselage mode 1, worst case", us="-10.5 dB", si="", source="ae_beam.py"),
           dict(name="Placard recommended", us="M1.3 above 10,000 ft; q <= 1,775 psf below", si="85 kPa", source="REPORT.md R5")],

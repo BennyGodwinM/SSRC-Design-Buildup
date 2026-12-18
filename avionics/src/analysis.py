@@ -43,7 +43,7 @@ piv_opt = float(pivs[int(np.argmin(worst))])
 can_rows = [dict(case=n, M=M, h=h, q=q_of(M, h), defl=DEFL_CAN[n], **{k: float(v) for k, v in canard_torque(M, h, DEFL_CAN[n], piv_opt).items() if k in ("cna", "T_nom", "T_hi")}) for n, M, h in CASES]
 T_can = max(r["T_hi"] for r in can_rows if r["case"] in [c[0] for c in mission])
 # elevon and rudder: design deflection at nominal dash q, plain flap (arm 0.5 c) and balanced (arm 0.30 c)
-DES = dict(elevon=1.5, rudder=1.0)
+DES = dict(elevon=1.5, rudder=0.8)
 surf = {}
 for kind in ("elevon", "rudder"):
     for arm in (0.5, 0.3):
@@ -66,7 +66,7 @@ ACT = [   # actuator list adopted
  dict(surface="Canard (all-moving, 1 piece)", servo=can_servo["key"], n=1, T=T_can, defl=3.0, auth=authority(can_servo, "canard", None)),
  dict(surface="Elevon L", servo=surf["elevon_0.5"]["servo"], n=1, T=surf["elevon_0.5"]["T"], defl=1.5, auth=authority(SV[surf["elevon_0.5"]["servo"]], "elevon", 0.5)),
  dict(surface="Elevon R", servo=surf["elevon_0.5"]["servo"], n=1, T=surf["elevon_0.5"]["T"], defl=1.5, auth=authority(SV[surf["elevon_0.5"]["servo"]], "elevon", 0.5)),
- dict(surface="Rudder", servo=surf["rudder_0.3"]["servo"], n=1, T=surf["rudder_0.3"]["T"], defl=1.0, auth=authority(SV[surf["rudder_0.3"]["servo"]], "rudder", 0.3)),
+ dict(surface="Rudder", servo=surf["rudder_0.5"]["servo"], n=1, T=surf["rudder_0.5"]["T"], defl=0.8, auth=authority(SV[surf["rudder_0.5"]["servo"]], "rudder", 0.5)),
 ]
 act_kg = sum(SV[a["servo"]]["kg"] for a in ACT)
 # CNa sensitivity of canard torque and frequency/rate requirement at 24 Hz

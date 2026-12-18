@@ -101,7 +101,7 @@ def reconcile(P):
     for lr in leg:
         key = sorted([k for k in LEGACY_MAP if lr[0].startswith(k)], key=len, reverse=True)
         if not key or lr[1] == 0: continue
-        ids = LEGACY_MAP[key[0]]; lr = [lr[0], float(lr[1]), float(lr[2])]; m = sum(by[i]["kg"] for i in ids); x = sum(by[i]["kg"]*by[i]["x"] for i in ids)/m
+        ids = [i for i in LEGACY_MAP[key[0]] if i in by]; lr = [lr[0], float(lr[1]), float(lr[2])]; m = sum(by[i]["kg"] for i in ids); x = sum(by[i]["kg"]*by[i]["x"] for i in ids)/m
         out.append([lr[0], round(lr[1], 3), round(lr[2], 3), round(m, 3), round(x, 3), round(m-lr[1], 3), float(round((m*x-lr[1]*lr[2])/M, 4))])
     out.append(["TOTAL", round(float(R.ms["mass"]), 3), round(float(R.ms["x_cg"]), 3), round(s["mass"], 3), round(s["x_cg"], 3), round(float(s["mass"]-R.ms["mass"]), 3), round(float(s["x_cg"]-R.ms["x_cg"]), 4)])
     return out

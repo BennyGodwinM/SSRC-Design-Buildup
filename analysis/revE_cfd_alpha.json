@@ -85,5 +85,11 @@
   "CLa": 2.6523944000000004,
   "x_np": 2.1674740679591236,
   "CLa_canard": 0.0
+ },
+ {
+  "tag": "revE_tip2_M090",
+  "source": "CFD thread, variant b 3.0% t/c, M0.9 3 km (revE_win_M090_*): CLa 3.18, Cma -1.10 about 2.0066 m, NP 2.174 m; alpha0 CL +0.037 Cm -0.0435 (relay 2026-12-18 19:54Z)",
+  "CLa": 3.18,
+  "x_np": 2.174
  }
 ]

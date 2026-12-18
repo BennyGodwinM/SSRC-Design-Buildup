@@ -25,23 +25,23 @@
   "case": "M0.95",
   "rate_limit_dps": 400.0,
   "servo_wa": 150.0,
-  "peak_defl_deg": 0.9604820430661484,
-  "peak_rate_dps": 27.039239936048077,
-  "peak_alpha_total_deg": 1.9964397224364112,
-  "final_alpha_total_deg": 1.6148761095013953e-06,
+  "peak_defl_deg": 2.899997341704461,
+  "peak_rate_dps": 104.66745606627013,
+  "peak_alpha_total_deg": 1.9955231774857747,
+  "final_alpha_total_deg": 4.5919004199035385e-07,
   "settled": true,
-  "peak_overshoot_deg": -0.0035602775635887873
+  "peak_overshoot_deg": -0.00447682251422532
  },
  {
   "case": "M0.95",
   "rate_limit_dps": 150.0,
   "servo_wa": 150.0,
-  "peak_defl_deg": 0.9604820430661484,
-  "peak_rate_dps": 27.039239936048077,
-  "peak_alpha_total_deg": 1.9964397224364112,
-  "final_alpha_total_deg": 1.6148761095013953e-06,
+  "peak_defl_deg": 2.899997341704461,
+  "peak_rate_dps": 104.66745606627013,
+  "peak_alpha_total_deg": 1.9955231774857747,
+  "final_alpha_total_deg": 4.5919004199035385e-07,
   "settled": true,
-  "peak_overshoot_deg": -0.0035602775635887873
+  "peak_overshoot_deg": -0.00447682251422532
  },
  {
   "case": "M1.1, 16,400 ft",

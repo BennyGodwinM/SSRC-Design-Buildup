@@ -106,7 +106,13 @@ class RevE(Layout):
             if "dx_np_nc_m" in cal:   # two-point calibration (canard on / canard off CFD), linear in canard area
                 w = float(np.clip(self.P["layout"]["canard"]["area"]/cal["canard_ref_m2"], 0, 1.5)); dxn = cal["dx_np_nc_m"]+(cal["dx_np_m"]-cal["dx_np_nc_m"])*w; csc = cal["CLa_scale_nc"]+(cal["CLa_scale"]-cal["CLa_scale_nc"])*w
             else: dxn, csc = cal["dx_np_m"], cal["CLa_scale"]
-            np_n = np_m+g*dxn; cla_n = D["CLa"]*(1+g*(csc-1))
+            if "m09" in cal:   # second anchor at M0.9 (CFD): offset faded in 0.6->0.9, then blended to the M1.1 anchor over 0.9->1.1
+                a9 = float(np.clip((M-0.6)/0.3, 0, 1)); a9 = a9*a9*(3-2*a9); sb = float(np.clip((M-0.9)/0.2, 0, 1)); sb = sb*sb*(3-2*sb)
+                dx9, cs9 = cal["m09"]["dx_np_m"], cal["m09"]["CLa_scale"]
+                if M <= 0.9: dxe, cse = a9*dx9, 1+a9*(cs9-1)
+                else: dxe, cse = dx9+sb*(dxn-dx9), cs9+sb*(csc-cs9)
+                np_n = np_m+dxe; cla_n = D["CLa"]*cse
+            else: np_n = np_m+g*dxn; cla_n = D["CLa"]*(1+g*(csc-1))
             D.update(CLa=cla_n, SM=(np_n-xcg)/c, Cm_a=-((np_n-xcg)/c)*cla_n, cal_g=g)
             # CFD control run (variant b, M1.1, canard +10 deg): dCL +0.0024 (wing downwash cancels the canard lift), dCm +0.0579 about 2.0066 m -> calibrate on Cm
             sc = cal.get("canard_scale", dict(cm=cal.get("canard_auth_scale", 1.0), cl=cal.get("canard_auth_scale", 1.0), force=cal.get("canard_auth_scale", 1.0)))
@@ -125,6 +131,9 @@ def calibrate(tag="revE_tip2_sweep", tag_nc="revE_tip2_nocanard_derived"):
     P["cfd_pitch_cal"] = dict(canard_scale=dict(cm=0.43, cl=0.041, force=0.365), enabled=True, M_on=[0.9, 1.05], canard_ref_m2=S0, dx_np_m=float(r["x_np"]-npm), CLa_scale=float(r["CLa"]/cm), dx_np_nc_m=float(rn["x_np"]-npn), CLa_scale_nc=float(rn["CLa"]/cn),
                               np_model_m=float(npm), np_cfd_m=float(r["x_np"]), np_model_nc_m=float(npn), np_cfd_nc_m=float(rn["x_np"]), CLa_model=float(cm), CLa_cfd=float(r["CLa"]),
                               source=f"analysis/revE_cfd_alpha.json:{tag},{tag_nc} (3-D Euler, M1.1, 3 km, alpha 3 deg); applied at M>=0.9 with smoothstep, held constant above M1.1 (ASSUMED); canard-area dependence linear between the two CFD points (ASSUMED)")
+    if "revE_tip2_M090" in rows:   # M0.9 anchor (raw model on the reference geometry, same canard area)
+        Q = copy.deepcopy(Pref); R9 = RevE(Q, 1.0); R9.set_fuel(1.0, 0.6); D9 = R9.pitch(0.9, 3000.0); np9 = R9.ms["x_cg"]+D9["SM"]*R9.d.wing["mac"]; r9 = rows["revE_tip2_M090"]
+        P["cfd_pitch_cal"]["m09"] = dict(dx_np_m=float(r9["x_np"]-np9), CLa_scale=float(r9["CLa"]/D9["CLa"]), np_model_m=float(np9), np_cfd_m=float(r9["x_np"]), CLa_model=float(D9["CLa"]), CLa_cfd=float(r9["CLa"]))
     json.dump(P, open(PARAMS_E, "w"), indent=1); return P["cfd_pitch_cal"]
 
 if __name__ == "__main__":

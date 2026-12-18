@@ -37,7 +37,7 @@ def build(P, fuel_kg=None, fuel_frac=1.0):
     fuel_total = P["mass_kg"]["fuel"] if fuel_kg is None else fuel_kg
     # ---------------- propulsion
     R(_row("P01", "Propulsion", "JetCat P1000-PRO turbojet incl. ECU, pumps, solenoids, filter, starter", 11.35, "VENDOR", SRC["jc"]+"; coordinator/propulsion: ECU, pumps, valves, filter, starter integrated in 11.35 kg", xe, shape="CYL", dims=(eng.length, Re, 0)))
-    ext = [("P02", "Engine battery 4S LiPo (external)", 0.45, -0.05, 0.12, 0.06, 0.04), ("P03", "Engine oil system (external)", 0.10, 0.05, 0.05, 0.06, 0.04), ("P04", "Fuel lines, filter, relief valve (external)", 0.15, 0.0, 0.40, 0.03, 0.03), ("P05", "Engine wiring (external)", 0.10, 0.0, 0.50, 0.02, 0.02)]
+    ext = [("P02", "Engine battery 4S LiPo (external)", 0.45, -0.05, 0.12, 0.06, 0.04), ("P03", "Engine oil system (external)", 0.10, 0.05, 0.05, 0.06, 0.04), ("P04", "Engine-side relief valve and short fuel lines (filter counted in F03)", 0.05, 0.0, 0.40, 0.03, 0.03), ("P05", "Engine wiring (external)", 0.10, 0.0, 0.50, 0.02, 0.02)]
     for i, n, k, y_, a_, b_, c_ in ext:
         R(_row(i, "Propulsion", n, k, "EST", "propulsion thread (PR #18): JetCat V1.2 p.1, Basic Technical Info 2023 p.3/p.7, PRO Engines 2024 table: ECU, pumps, solenoids, filter, starter are inside the 11.35 kg; externals ~0.8 kg", xe-0.25 if i == "P02" else xe-0.1, y_, -0.05 if i == "P02" else 0.04, "BOX", (a_, b_, c_)))
     tg = P["engine"].get("tail_gap", 0.1); tp = mm.get("tailpipe_kg_per_m", 0.0)*max(tg-mm.get("tailpipe_ref_gap_m", 0.1), 0.0)
@@ -47,15 +47,17 @@ def build(P, fuel_kg=None, fuel_frac=1.0):
     R(_row("P07", "Propulsion", "Nozzle shell (hollow Ti, MR2)", max(fw-0.30, 0.0), "ASSUMED", SRC["legacy"], xn+0.05, shape="SHELL", dims=(0.10, 0.06, 0)))
     # P08 tailpipe extension removed: covered by the fuselage thread Z5 Ti aft tube (0.20 kg, x 2.5-2.8 m), agreed with that thread
     # ---------------- fuel system
-    R(_row("F01", "Fuel", "Fuel bladder / tank cell", 0.10, "ASSUMED", SRC["legacy"]+" (fuel system 0.35 kg less MR3 0.15 = 0.20 kg)", 0.36*L, shape="SHELL", dims=(1.2, 0.05, 0)))
-    R(_row("F02", "Fuel", "Tank vent, fill/drain fittings (engine-side lines and filter are in P04)", 0.05, "ASSUMED", SRC["legacy"]+"; reduced 0.05 kg to avoid double count with P04", 0.5*L, shape="CYL", dims=(1.4, 0.01, 0)))
+    FT = "fuel/thermal thread PR #25 (fuel_thermal/chapter.json 'Bottom-up fuel system mass', 0.75 kg)"
+    for i, n, k, xx, dm in (("F01", "Bladder bags, 4 compartments (0.20 mm TPU)", 0.442, 0.36*L, (1.2, 0.05, 0)), ("F02", "Collector/hopper 0.25 L (PA12, vane, level pins)", 0.060, 0.45*L, (0.15, 0.04, 0)), ("F03", "Feed line, filter, shutoff, fittings", 0.100, 0.5*L, (1.4, 0.01, 0)),
+                            ("F04", "Vent, relief, ground fill and drain fittings", 0.040, 0.36*L, (0.3, 0.02, 0)), ("F05", "Fuel-level sensor + wiring", 0.030, 0.36*L, (0.2, 0.01, 0)), ("F06", "Compartment bulkheads/lids (CFRP 0.4 mm)", 0.080, 0.36*L, (1.2, 0.09, 0))):
+        R(_row(i, "Fuel", n, k, "CALC", FT, xx, shape="CYL", dims=dm))
     # ---------------- airframe structure (areal-density rows)
     # Fuselage structure from the fuselage thread (PR #23, fuselage/SSRC1_Fuselage_Structure.xlsx 'Mass' sheet): 3.089 kg vs the 1.053 kg legacy shell+frames allocation. Static values; refresh from that workbook when it changes.
-    FS = "fuselage thread PR #23, lean2 variant (fuselage/data/sizing_lean2.json, 2.10 kg)"; wet = d.fus_wetted(); k_shell = 0.97/wet
+    FS = "fuselage thread PR #23, lean2 variant (fuselage/data/sizing_lean2.json, 2.22 kg)"; wet = d.fus_wetted(); k_shell = 1.09/wet
     xs = np.linspace(0.04, L-0.04, 14); dxs = (xs[1]-xs[0])
     rr = np.interp(xs, d.x, d.r); circ = 2*np.pi*rr; w = circ/circ.sum()
     for j, (xx, ww, r_) in enumerate(zip(xs, w, rr)):
-        R(_row("S%02d" % (j+1), "Structure", "Fuselage skin slice %d (sandwich CFRP; Ti aft tube spread over slices)" % (j+1), 0.97*ww, "CALC", FS+" (lean2 recommended: sandwich Z2-Z4, Ti aft tube 0.20 kg incl.); 0.97 kg split by circumference", xx, shape="SHELL", dims=(dxs, r_, 0)))
+        R(_row("S%02d" % (j+1), "Structure", "Fuselage skin slice %d (sandwich CFRP; Ti aft tube spread over slices)" % (j+1), 1.09*ww, "CALC", FS+" (lean2 update: sandwich Z2-Z4, Ti 0.4 mm + Inconel 0.4 mm aft tube 0.354 kg incl.; total structure 2.22 kg); 1.09 kg split by circumference", xx, shape="SHELL", dims=(dxs, r_, 0)))
     kfr = 0.11/6
     for j, f_ in enumerate((0.10, 0.25, 0.45, 0.62, 0.78, 0.90)):
         R(_row("S%02d" % (15+j), "Structure", "Ring frame %d (%.2f L)" % (j+1, f_), kfr, "CALC", FS+"; ring frames 0.11 kg split equally", f_*L, shape="CYL", dims=(0.01, float(np.interp(f_*L, d.x, d.r)), 0)))

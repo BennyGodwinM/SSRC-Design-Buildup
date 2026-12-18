@@ -1,0 +1,27 @@
+"""Servo / hinge-moment limits from the avionics workstream (PR #21, analysis/sas/inputs/avionics_actuators_PR21.json).
+Deflection authority is torque-limited: dmax(q) = (T_peak/SF) / (k_hinge q) with k_hinge fitted to the PR #21 table (hinge moment per degree is proportional to q).
+Rate limits = servo rated no-load-to-rated speed (conservative: rated); bandwidth wa = 2 pi 24 Hz (150 rad/s) per avionics' 24 Hz requirement (linear small-signal, ASSUMED, to be confirmed by bench frequency response)."""
+import json, os, numpy as np
+_J = json.load(open(os.path.join(os.path.dirname(__file__), "..", "..", "..", "analysis", "sas", "inputs", "avionics_actuators_PR21.json")))
+SF = _J["SF"]
+def _fit(idx):
+    a = _J["actuators"][idx]; k = np.mean([r["per_deg"]/r["q"] for r in a["auth"]]); Tpk = np.mean([r["dmax"]*r["per_deg"] for r in a["auth"]])*SF
+    return k, Tpk
+KC, TC = _fit(0); KE, TE = _fit(1); KR, TR = _fit(3)
+SERVO = dict(canard=dict(name="Volz DA 26-30-5024", k=KC, Tpeak=TC, rate_dps=200.0, wa=150.0, mech_deg=20.0),
+             elevon=dict(name="ControMax ServoMax20HD", k=KE, Tpeak=TE, rate_dps=242.0, wa=150.0, mech_deg=20.0),
+             rudder=dict(name="ControMax ServoMax25AD", k=KR, Tpeak=TR, rate_dps=170.0, wa=150.0, mech_deg=20.0))
+_IDX = dict(canard=0, elevon=1, rudder=3)
+def dmax_deg(surface, q):
+    """interpolate the PR #21 authority table (deflection a servo can hold at its peak torque / SF) in log q; beyond the table extrapolate with dmax ~ 1/q"""
+    a = _J["actuators"][_IDX[surface]]["auth"]; qs = np.array([r["q"] for r in a]); dm = np.array([r["dmax"] for r in a]); o = np.argsort(qs); qs, dm = qs[o], dm[o]
+    q = max(q, 1.0)
+    if q <= qs[0]: v = dm[0]
+    elif q >= qs[-1]: v = dm[-1]*qs[-1]/q
+    else: v = float(np.exp(np.interp(np.log(q), np.log(qs), np.log(dm))))
+    v = float(min(SERVO[surface]["mech_deg"], v))
+    if surface == "rudder": v = 5.0 if q < 35000.0 else 3.0                      # avionics/fin thread (PR #28): structural limit
+    if surface == "elevon" and q >= 35000.0: v = min(v, 1.5 if q < 70000.0 else 1.4)      # avionics note: 1.5 deg at M1.1 4 km, 1.4 deg at M1.1 SL
+    return v
+if __name__ == "__main__":
+    for s in SERVO: print(s, {k: (round(v, 6) if isinstance(v, float) else v) for k, v in SERVO[s].items()}, [round(dmax_deg(s, q), 2) for q in (1200, 17667, 52209, 85822, 102136)])

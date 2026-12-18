@@ -1,0 +1,129 @@
+{
+ "_doc": "Rev E delta-wing structure parameters. Geometry (area, AR, taper, t/c, x_le) comes from params/ssrc1_revE.json; this file holds only structural choices. All SI internally.",
+ "materials": {
+  "cfrp_ud": {
+   "_src": "Toray T700S data sheet (toraycma.com, 4.22.2025): 0deg tens 2860 MPa, comp 1450 MPa, E 134 GPa, 90deg tens 81 MPa, IPS 136 MPa (normalised 60% Vf, lot averages). Transverse/shear moduli and Xc/Yc/S design values are ASSUMED typical for T700/epoxy; knock-down below.",
+   "E1": 134000000000.0,
+   "E2": 8500000000.0,
+   "G12": 4500000000.0,
+   "nu12": 0.3,
+   "t_ply": 0.000125,
+   "rho": 1550.0,
+   "Xt": 2860000000.0,
+   "Xc": 1450000000.0,
+   "Yt": 81000000.0,
+   "Yc": 200000000.0,
+   "S": 90000000.0,
+   "knock_down": 0.55
+  },
+  "foam": {
+   "_src": "ROHACELL 71 IG-F (Evonik via rockwestcomposites.com table): rho 75, Ec 92 MPa, G 29 MPa, comp 1.5 MPa, shear 1.3 MPa",
+   "rho": 75.0,
+   "E": 92000000.0,
+   "G": 29000000.0,
+   "Fc": 1500000.0,
+   "Fs": 1300000.0
+  },
+  "al7075": {
+   "_src": "MMPDS-typical 7075-T6 (ASSUMED A-basis-like): Ftu 524 MPa, Fty 455 MPa, Fsu 303 MPa, Fbru(e/D=1.5) 800 MPa",
+   "E": 71700000000.0,
+   "nu": 0.33,
+   "rho": 2810.0,
+   "Ftu": 524000000.0,
+   "Fty": 455000000.0,
+   "Fsu": 303000000.0,
+   "Fbru": 800000000.0
+  },
+  "bolt_a286": {
+   "_src": "A-286 / 304 SS socket-head cap screw class, ASSUMED shear ultimate 620 MPa",
+   "Fsu": 620000000.0,
+   "Ftu": 1000000000.0
+  }
+ },
+ "layup": {
+  "_doc": "Plies bottom-to-top; angle 0 = spanwise (y). Skins are symmetric about the laminate midplane; the foam core separates upper and lower skins.",
+  "skin": [
+   45,
+   -45,
+   0,
+   0,
+   0,
+   0,
+   -45,
+   45
+  ],
+  "skin_cap_extra": [
+   0,
+   0
+  ],
+  "web": [
+   45,
+   -45,
+   0,
+   0,
+   -45,
+   45
+  ],
+  "rib": [
+   45,
+   -45,
+   -45,
+   45
+  ],
+  "elevon_skin": [
+   45,
+   -45,
+   0,
+   0,
+   -45,
+   45
+  ],
+  "cap_halfwidth_frac": 0.05,
+  "elev_rib": [
+   45,
+   -45,
+   0,
+   0,
+   -45,
+   45
+  ]
+ },
+ "structure": {
+  "spar_front_xi": 0.3,
+  "spar_rear_xi": 0.75,
+  "n_ribs_in_box": 3,
+  "root_rib_t_mm": 3.0,
+  "y_body": 0.12,
+  "elevon": {
+   "eta_in": 0.4,
+   "eta_out": 0.9,
+   "chord_frac": 0.25,
+   "n_hinges": 3,
+   "hinge_pin_d_mm": 2.0,
+   "horn_xi_elev": 0.45,
+   "servo_k_rot_Nm_per_rad": 300.0,
+   "servo_stall_Nm": 6.0,
+   "hinge_cap_Nm": 4.5,
+   "_doc": "Servo stall 6 N.m and schedule cap 4.5 N.m limit hinge moment are ASSUMED (digital high-torque 1/4-scale servo class); elevon deflection command is limited by gain scheduling so hinge moment <= cap."
+  },
+  "attach": {
+   "bolt_d_mm": 3.0,
+   "n_per_row": 6,
+   "rows": 2,
+   "doubler_t_mm": 1.5
+  }
+ },
+ "loads": {
+  "n_pos": 6.0,
+  "n_neg": -3.0,
+  "ult": 1.5,
+  "wing_lift_share": 0.8,
+  "q_dive_Pa": 120000.0,
+  "Ude_cruise_mps": 7.6,
+  "Ude_dive_mps": 3.8,
+  "CL_max_wing_body": 1.0,
+  "elevon_defl_deg_max": 4.0,
+  "landing_n": 3.0,
+  "tip_strike_frac_W": 0.5
+ }
+}

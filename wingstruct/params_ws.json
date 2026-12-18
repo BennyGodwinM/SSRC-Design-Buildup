@@ -133,7 +133,7 @@
    "chord_frac": 0.38,
    "y_in_gap_m": 0.0,
    "eta_out": 0.97,
-   "n_hinges": 3,
+   "n_hinges": 2,
    "hinge_pin_d_mm": 2.0,
    "lug_t_mm": 2.0,
    "servo_k_rot_Nm_per_rad": 300.0,
@@ -142,7 +142,11 @@
    "servo_SF": 1.25,
    "arm_nom": 0.1,
    "arm_unc": 0.07,
-   "horn_xi_elev": 0.45
+   "horn_xi_elev": 0.45,
+   "slot_m": [
+    0.214,
+    0.228
+   ]
   },
   "attach": {
    "bolt_d_mm": 3.0,
@@ -150,7 +154,44 @@
    "rows": 2,
    "doubler_t_mm": 1.5
   },
-  "pivot_xi": 0.75
+  "pivot_xi": 0.75,
+  "tipfin": {
+   "y_m": 0.2214,
+   "xi_lo": 0.12,
+   "xi_hi": 0.62,
+   "x_ref_m": 2.5441,
+   "up": {
+    "F": [
+     69.9,
+     1228,
+     -17.1
+    ],
+    "M": [
+     -153.6,
+     9.0,
+     5.0
+    ],
+    "mass_kg": 0.194,
+    "x": 2.557,
+    "z": 0.119
+   },
+   "down": {
+    "F": [
+     35.2,
+     235.6,
+     10.4
+    ],
+    "M": [
+     14.8,
+     -2.4,
+     1.0
+    ],
+    "mass_kg": 0.118,
+    "x": 2.557,
+    "z": -0.06
+   },
+   "wing_doubler_kg": 0.04
+  }
  },
  "loads": {
   "n_pos": 6.0,

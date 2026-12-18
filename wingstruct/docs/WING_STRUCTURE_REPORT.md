@@ -25,11 +25,11 @@ Elevon loads use Ackeret theory, dCp = 4 delta / beta, with a 0.5 effectiveness 
 | Case | n (g) | Mach | q psf (Pa) | Exposed panel force lbf (N), limit | Elevon force lbf (N) | Hinge moment lbf-in (N-m) | Description |
 |---|---|---|---|---|---|---|---|
 | LC1 +6g M0.29 SL (corner) | 6.00 | 0.29 | 125 (5,965) | 67 (296) | - | - | Subsonic maneuver corner; CP at 30 % local chord |
-| LC2 +6g M1.1 SL, panel at servo-limited deflection | 6.00 | 1.10 | 1792 (85,822) | 67 (296) | 49.3 (219) | 21 (2.4) | Supersonic pull-up, panel deflection scheduled to the DA 26 peak torque; Ackeret CP 48 % chord |
-| LC3 -3g M0.50 SL | -3.00 | 0.50 | 370 (17,732) | -33 (-148) | -20.2 (-90) | -9 (-1.0) | Negative maneuver; reversed pressure, panel -5 deg |
-| LC4 dive M1.3 SL gust, panel servo-limited | 4.59 | 1.30 | 2506 (120,000) | 51 (227) | 49.3 (219) | 21 (2.4) | Dive-speed gust: delta-n from Pratt/Ackeret, q = qmax (SL M1.3) |
-| LC5 servo stall hinge moment, 1g | 1.00 | 1.10 | 1792 (85,822) | 11 (49) | 104.8 (466) | 44 (5.0) | Hinge/servo sizing: servo stalls against the surface (DA 26 peak 5 N.m), 1 g wing load |
-| LC8 roll: panel +5 deg, n=3, M1.1 4 km (52 kPa) | 3.00 | 1.10 | 1090 (52,209) | 33 (148) | 89.5 (398) | 38 (4.3) | Full +-5 deg roll command at the test condition (needs a servo bigger than DA 26, see report) |
+| LC2 +6g M1.1 SL, panel at servo-limited deflection | 6.00 | 1.10 | 1792 (85,822) | 67 (296) | 49.1 (218) | 21 (2.4) | Supersonic pull-up, panel deflection scheduled to the DA 26 peak torque; Ackeret CP 48 % chord |
+| LC3 -3g M0.50 SL | -3.00 | 0.50 | 370 (17,732) | -33 (-148) | -18.8 (-84) | -8 (-0.9) | Negative maneuver; reversed pressure, panel -5 deg |
+| LC4 dive M1.3 SL gust, panel servo-limited | 4.59 | 1.30 | 2506 (120,000) | 51 (227) | 49.1 (218) | 21 (2.4) | Dive-speed gust: delta-n from Pratt/Ackeret, q = qmax (SL M1.3) |
+| LC5 servo stall hinge moment, 1g | 1.00 | 1.10 | 1792 (85,822) | 11 (49) | 104.3 (464) | 44 (5.0) | Hinge/servo sizing: servo stalls against the surface (DA 26 peak 5 N.m), 1 g wing load |
+| LC8 roll: panel +5 deg, n=3, M1.1 4 km (52 kPa) | 3.00 | 1.10 | 1090 (52,209) | 33 (148) | 83.2 (370) | 35 (4.0) | Full +-5 deg roll command at the test condition (needs a servo bigger than DA 26, see report) |
 
 **TBL 2.1** Load cases. LC6 (landing inertia, 3 g on the wing mass) and LC7 (tip strike, 0.5 W up and 0.125 W aft at the tip) are ground cases and are run separately.
 
@@ -59,7 +59,7 @@ Laminate stiffness is computed by classical laminate theory (`laminate.py`): Q-b
 - **Spars**: front spar 6-ply web [45/-45/0/0/-45/45] 0.030 in (0.75 mm); rear spar (62 %c) and pivot beam (75 %c) 10-ply webs 1.25 mm. Front-spar web depth is 0.63 in (16 mm) at the root and tapers to 0.10 in (2.4 mm) at the tip (the 4 % section is thin; this is the main reason the wing is stiffness-limited rather than strength-limited).
 - **Ribs**: 4-ply 0.020 in (0.5 mm) CFRP webs at the root (full chord, bonded to the root fitting), at the three hinge stations (box only) and at the tip.
 - **Foam core**: Rohacell 71 IG-F fills the box and the leading edge; it also stabilises the skins against wrinkling and carries local pressure to the ribs.
-- **Balanced pivoting panel** (replaces the hinged elevon, Rev E.3): 38 % chord, from 4.72 in to 12.08 in span (120-307 mm), 0.216 ft2 (0.0200 m2) per side, foam-core CFRP closed box pivoting about a spanwise axis at 75 % wing chord (34 % of panel chord, nose in the slot), 3 pin bearings in lugs on the pivot beam at y = 5.2, 8.4, 11.6 in. One servo drives the panel through a horn at the middle bearing. Hinge moment = normal force x arm x mean chord, arm 0.10 c nominal plus 0.07 c centre-of-pressure uncertainty. The exposed panel is only 0.0186 m2 per side because the body covers the inboard 0.12 m.
+- **Balanced pivoting panel** (replaces the hinged elevon, Rev E.3): 38 % chord, from 4.72 in to 12.08 in span (120-307 mm), 0.200 ft2 (0.0186 m2) per side, foam-core CFRP closed box pivoting about a spanwise axis at 75 % wing chord (34 % of panel chord, nose in the slot), two panels per side (inboard y 0.12-0.214 m, outboard 0.228-0.307 m, 15 mm slot at y = 0.221 m for the tip-fin root), 2 pin bearings per panel on the pivot beam at y = 5.2, 8.0, 9.4, 11.6 in. One servo per panel drives it through a horn near the panel centre. Hinge moment = normal force x arm x mean chord, arm 0.10 c nominal plus 0.07 c centre-of-pressure uncertainty. The exposed panel is only 0.0186 m2 per side because the body covers the inboard 0.12 m.
 - **Wing-fuselage attachment**: each panel ends in a root rib bonded to a CFRP/7075 root fitting and bolted to two fuselage frames: bending couple through two rows of 6 M3 bolts in the upper and lower skin doublers, vertical shear through two M3 pins at the spar lines. The engine is 9.2 in (0.234 m) in diameter and passes between the frames, so the wing does not cross the engine bay: the two panels are independent cantilevers, with no carry-through spar. The roughly 0.22 lb of frame reinforcement is an estimate for the fuselage thread to confirm.
 
 ![FIG 3.1](figs/fig3_fields.png)
@@ -68,7 +68,7 @@ Laminate stiffness is computed by classical laminate theory (`laminate.py`): Q-b
 
 ## 8.W.5 Finite-element model
 
-CalculiX 2.21 (`ccx`), 546 nodes and 484 elements. Skins, spar webs and ribs are 4-node shell elements (S4; S3 at the sharp edges) with membrane-equivalent orthotropic properties from the laminate; the foam is not meshed, its mass is lumped on the skin nodes (55 % fill, ASSUMED) plus bond/paint 0.1 kg/m2 (ASSUMED). Upper and lower skins sit on the biconvex surface, so the box depth is real. The root rib is fully clamped. The elevon is a separate set of shells hinged to the wing along the lower hinge line (x and z tied at every station, y tied at the middle) and driven through three springs in series with the servo rotational stiffness (300 N-m/rad, ASSUMED). Pressure is applied as nodal forces on both skins (half and half) and scaled so the integrated force equals 1.5 times the limit load of each case.
+CalculiX 2.21 (`ccx`), 589 nodes and 548 elements. Skins, spar webs and ribs are 4-node shell elements (S4; S3 at the sharp edges) with membrane-equivalent orthotropic properties from the laminate; the foam is not meshed, its mass is lumped on the skin nodes (55 % fill, ASSUMED) plus bond/paint 0.1 kg/m2 (ASSUMED). Upper and lower skins sit on the biconvex surface, so the box depth is real. The root rib is fully clamped. The elevon is a separate set of shells hinged to the wing along the lower hinge line (x and z tied at every station, y tied at the middle) and driven through three springs in series with the servo rotational stiffness (300 N-m/rad, ASSUMED). Pressure is applied as nodal forces on both skins (half and half) and scaled so the integrated force equals 1.5 times the limit load of each case.
 
 Post-processing rotates surface stresses to each element's laminate axes and evaluates the first-ply failure index per ply angle. Spar and rib sliver elements below 0.12 in (3 mm) of web height are excluded (they are foam- and bond-governed).
 
@@ -78,55 +78,58 @@ Post-processing rotates surface stresses to each element's laminate axes and eva
 
 | Load case (ultimate = 1.5 x limit) | Min MS | Governing member | Tip dz in (mm) | Elevon TE dz in (mm) | Root shear lbf (N) | Root bending lbf-in (N-m) |
 |---|---|---|---|---|---|---|
-| LC1 +6g M0.29 SL (corner) | +5.41 | cap_l | 0.024 (0.62) | 0.019 (0.49) | 96 (427) | 742 (83.9) |
-| LC2 +6g M1.1 SL, panel at servo-limited deflection | +1.80 | cap_l | 0.076 (1.94) | 0.117 (2.96) | 171 (760) | 1309 (147.9) |
-| LC3 -3g M0.50 SL | +5.67 | cap_u | -0.029 (-0.74) | -0.041 (-1.03) | 78 (348) | 601 (67.9) |
-| LC4 dive M1.3 SL gust, panel servo-limited | +2.16 | cap_l | 0.069 (1.75) | 0.109 (2.76) | 148 (659) | 1134 (128.1) |
-| LC5 servo stall hinge moment, 1g | +1.04 | rib | 0.094 (2.40) | 0.167 (4.24) | 173 (771) | 1315 (148.5) |
-| LC8 roll: panel +5 deg, n=3, M1.1 4 km (52 kPa) | +1.19 | rib | 0.093 (2.36) | 0.157 (3.99) | 183 (813) | 1391 (157.2) |
-| LC6 landing inertia 3g | +199.00 | cap_u | -0.001 (-0.02) | -0.001 (-0.02) | 3 (12) | 20 (2.2) |
-| LC7 tip strike (0.5W up, 0.25W*0.5 aft) | +5.58 | cap_l | 0.047 (1.19) | 0.017 (0.42) | 23 (103) | 287 (32.4) |
+| LC1 +6g M0.29 SL (corner) | +1.65 | skin_u | 0.024 (0.62) | 0.016 (0.40) | 96 (427) | 748 (84.5) |
+| LC2 +6g M1.1 SL, panel at servo-limited deflection | +1.70 | cap_l | 0.073 (1.86) | 0.102 (2.58) | 171 (758) | 1299 (146.7) |
+| LC3 -3g M0.50 SL | +5.29 | cap_u | -0.027 (-0.69) | -0.033 (-0.85) | 76 (339) | 583 (65.9) |
+| LC4 dive M1.3 SL gust, panel servo-limited | +2.11 | cap_l | 0.066 (1.67) | 0.095 (2.41) | 148 (658) | 1123 (126.8) |
+| LC5 servo stall hinge moment, 1g | +1.42 | skin_l | 0.089 (2.25) | 0.148 (3.76) | 173 (768) | 1288 (145.6) |
+| LC8 roll: panel +5 deg, n=3, M1.1 4 km (52 kPa) | +1.67 | cap_l | 0.083 (2.11) | 0.131 (3.32) | 173 (770) | 1303 (147.2) |
+| LC6 landing inertia 3g | +141.86 | skin_u | -0.001 (-0.02) | -0.001 (-0.02) | 3 (12) | 21 (2.3) |
+| LC7 tip strike (0.5W up, 0.25W*0.5 aft) | +3.41 | skin_l | 0.049 (1.25) | 0.012 (0.31) | 23 (103) | 284 (32.0) |
+| FIN+LC2 +6g M1.1 SL, panel at servo-limited deflection | +0.27 | skin_u | 0.023 (0.58) | 0.101 (2.56) | 169 (752) | 44 (4.9) |
+| FIN+LC3 -3g M0.50 SL | +0.41 | cap_l | 0.023 (0.59) | -0.033 (-0.83) | 75 (332) | 672 (75.9) |
+| FIN+LC8 roll: panel +5 deg, n=3, M1.1 4 km (52 kPa) | -0.01 | skin_u | 0.033 (0.83) | 0.130 (3.30) | 172 (764) | 48 (5.4) |
 
-**TBL 5.1** Static results at ultimate load. Minimum margin over all wing members across load cases 1-5 and 7 is **+1.04**. The governing member is the lower spar-cap band in the supersonic cases. Tip deflection never exceeds 0.04 in (1 mm); wing strength is not the sizing driver.
+**TBL 5.1** Static results at ultimate load. Minimum margin over all wing members across load cases 1-5 and 7 is **-0.01**. The governing member is the lower spar-cap band in the supersonic cases. Tip deflection never exceeds 0.04 in (1 mm); wing strength is not the sizing driver.
 
 | Check | Allowable | Applied | MS | Basis |
 |---|---|---|---|---|
-| Skin wrinkling (Hoff-Mautner 0.5 coeff.) | 38.5 ksi (265 MPa) | 7.5 ksi (52 MPa) | +4.11 | ultimate; foam 75 kg/m3 |
-| Foam core shear (Rohacell 71 IG-F) | 0.2 ksi (1 MPa) | 0.0 ksi (0 MPa) | +6.16 | V_ult/(depth*box width at root), static strength not fatigue |
-| Spar web shear buckling (root, h=14.3 mm) | 66.7 ksi (460 MPa) | 0.9 ksi (6 MPa) | +75.66 | ks pi^2 D/b^2, D knocked down 0.6 (ASSUMED) |
-| Root bolts M3 single shear (6/row, load/bolt 724 N) | 985 lbf (4383 N) | 163 lbf (724 N) | +5.05 | A286-class, root skin-doubler rows |
-| Root bolt bearing in CFRP skin+doubler | 501 lbf (2228 N) | 163 lbf (724 N) | +2.08 | 450 MPa quasi-iso bearing (ASSUMED) x knock-down 0.55; e/D>=3 |
-| Root shear pins (2x M3, double shear) | 1970 lbf (8765 N) | 114 lbf (508 N) | +16.25 | V_ult/2 x1.25 |
-| Pivot pin 2 mm double shear (middle bearing, R=437 N ult) | 876 lbf (3896 N) | 98 lbf (437 N) | +7.91 | N_ult x 0.625 on 3 bearings |
-| Pivot lug bearing in CFRP (2 mm pin, 2.0 mm lug) | 223 lbf (990 N) | 98 lbf (437 N) | +1.27 | 450 MPa bearing ASSUMED x kd 0.55 |
-| Servo pushrod 3 mm (peak 5 N.m x SF, horn arm 36 mm) | 397 lbf (1767 N) | 58 lbf (260 N) | +5.80 | yield screen, 250 MPa ASSUMED |
-| Panel spanwise bending between bearings (ls=93 mm, depth 8.5 mm, N_ult 699 N) | 38.5 ksi (265 MPa) | 0.7 ksi (5 MPa) | +54.35 | w ls^2/10 continuous beam; allowable min(wrinkling, 0.5 Xt kd) |
-| Panel chordwise strip (longer side of pivot, 71 mm, p_ult 46.9 kPa) | 38.5 ksi (265 MPa) | 2.7 ksi (19 MPa) | +13.33 | cantilever from pivot beam |
-| Panel foam core shear | 0.2 ksi (1 MPa) | 0.1 ksi (0 MPa) | +2.31 | V/depth |
+| Skin wrinkling (Hoff-Mautner 0.5 coeff.) | 38.5 ksi (265 MPa) | 18.1 ksi (125 MPa) | +1.12 | ultimate; foam 75 kg/m3 |
+| Foam core shear (Rohacell 71 IG-F) | 0.2 ksi (1 MPa) | 0.0 ksi (0 MPa) | +6.56 | V_ult/(depth*box width at root), static strength not fatigue |
+| Spar web shear buckling (root, h=14.3 mm) | 66.7 ksi (460 MPa) | 1.7 ksi (12 MPa) | +37.65 | ks pi^2 D/b^2, D knocked down 0.6 (ASSUMED) |
+| Root bolts M3 single shear (6/row, load/bolt 1525 N) | 985 lbf (4383 N) | 343 lbf (1525 N) | +1.87 | A286-class, root skin-doubler rows |
+| Root bolt bearing in CFRP skin+doubler | 501 lbf (2228 N) | 343 lbf (1525 N) | +0.46 | 450 MPa quasi-iso bearing (ASSUMED) x knock-down 0.55; e/D>=3 |
+| Root shear pins (2x M3, double shear) | 1970 lbf (8765 N) | 108 lbf (482 N) | +17.20 | V_ult/2 x1.25 |
+| Pivot pin 2 mm double shear (middle bearing, R=435 N ult) | 876 lbf (3896 N) | 98 lbf (435 N) | +7.95 | N_ult x 0.625 on 3 bearings |
+| Pivot lug bearing in CFRP (2 mm pin, 2.0 mm lug) | 223 lbf (990 N) | 98 lbf (435 N) | +1.28 | 450 MPa bearing ASSUMED x kd 0.55 |
+| Servo pushrod 3 mm (peak 5 N.m x SF, horn arm 57 mm) | 397 lbf (1767 N) | 37 lbf (163 N) | +9.81 | yield screen, 250 MPa ASSUMED |
+| Panel spanwise bending between bearings (ls=43 mm, depth 8.5 mm, N_ult 696 N) | 38.5 ksi (265 MPa) | 0.2 ksi (1 MPa) | +240.51 | w ls^2/10 continuous beam; allowable min(wrinkling, 0.5 Xt kd) |
+| Panel chordwise strip (longer side of pivot, 71 mm, p_ult 49.4 kPa) | 38.5 ksi (265 MPa) | 2.8 ksi (19 MPa) | +12.61 | cantilever from pivot beam |
+| Panel foam core shear | 0.2 ksi (1 MPa) | 0.1 ksi (0 MPa) | +2.15 | V/depth |
 | Panel torsion box at horn (A=394 mm2, T=3.8 N.m one side) | 7.2 ksi (50 MPa) | 0.9 ksi (6 MPa) | +6.81 | Bredt-Batho, half the stall torque each side |
 
-**TBL 5.2** Hand checks. Minimum hand-check margin +1.27 (elevon foam core shear).
+**TBL 5.2** Hand checks. Minimum hand-check margin +0.46 (elevon foam core shear).
 
 ![FIG 5.1](figs/fig5_margins.png)
 
 **FIG 5.1** All margins of safety.
 
-Root attachment loads from the FE reactions at ultimate (worst case LC2): shear 171 lbf (760 N), bending moment 1309 lbf-in (148 N-m) reacted by an axial couple of about 781 lbf (3475 N) between the upper and lower skin bolt rows, and torque 725 lbf-in about the root mid-chord.
+Root attachment loads from the FE reactions at ultimate (worst case LC2): shear 171 lbf (758 N), bending moment 1299 lbf-in (147 N-m) reacted by an axial couple of about 1646 lbf (7322 N) between the upper and lower skin bolt rows, and torque 721 lbf-in about the root mid-chord.
 
 ## 8.W.7 Modes and flutter screen
 
 | Mode | Frequency Hz | Character |
 |---|---|---|
-| 1 | 167 | Pivoting panel rotation on the servo spring (300 N-m/rad, ASSUMED) |
-| 2 | 226 | Wing first bending with panel (223 Hz with servo 100x stiffer) |
-| 3 | 576 | Wing second bending / first torsion coupled |
-| 4 | 708 | Higher bending-torsion with outboard elevon |
+| 1 | 183 | Pivoting panel rotation on the servo spring (300 N-m/rad, ASSUMED) |
+| 2 | 201 | Wing first bending with panel (201 Hz with servo 100x stiffer) |
+| 3 | 229 | Wing second bending / first torsion coupled |
+| 4 | 409 | Higher bending-torsion with outboard elevon |
 
 **TBL 6.1** Natural frequencies, root clamped.
 
 ![FIG 6.1](figs/fig6_modes.png)
 
-**FIG 6.1** Mode shapes. Wing first bending is 226 Hz, well above the 82-111 Hz of the Rev C/D fin, so flutter is unlikely to start with the wing. The servo-limited elevon mode at 167 Hz sits below it; the servo spring is an assumed value, and control-surface free-play would lower this mode and is the usual flutter trigger. The Rev E aeroelastics thread (PR #24, REPORT.md 3.6) finds no elevon flutter or reversal with the 0.5 degree datasheet servo backlash when the hinge arm is 0.5 cf or the surface is mass-balanced; with an aero-balanced hinge (arm 0.3 cf) the elevon needs about 44 g of lead per panel. The 0.1 degree figure used in an earlier draft was a placeholder and is superseded.
+**FIG 6.1** Mode shapes. Wing first bending is 201 Hz, well above the 82-111 Hz of the Rev C/D fin, so flutter is unlikely to start with the wing. The servo-limited elevon mode at 183 Hz sits below it; the servo spring is an assumed value, and control-surface free-play would lower this mode and is the usual flutter trigger. The Rev E aeroelastics thread (PR #24, REPORT.md 3.6) finds no elevon flutter or reversal with the 0.5 degree datasheet servo backlash when the hinge arm is 0.5 cf or the surface is mass-balanced; with an aero-balanced hinge (arm 0.3 cf) the elevon needs about 44 g of lead per panel. The 0.1 degree figure used in an earlier draft was a placeholder and is superseded.
 
 NACA TN 4197 (Martin 1958) screen, the same method as `flutter.py`: V_f/a = sqrt(G_E / (1.337 AR^3 (lam+1) P / (2 (AR+2) (t/c)^3))), with G_E = 0.8 x (8/3) G t_s / h from the skin shear modulus 24.5 GPa, skin 0.039 in and mean thickness h = 0.57 in. Wing AR 1.6, taper 0.1, t/c 0.04, requirement Mf at least 1.15 MD (MIL-A-8870C style) at the project flutter design speeds (Mach 1.2 sea level, Mach 1.3 at 3 km).
 
@@ -141,10 +144,10 @@ NACA TN 4197 (Martin 1958) screen, the same method as `flutter.py`: V_f/a = sqrt
 
 | Skin layup | Two panels lb (kg) | Min MS (FE) | Flutter ratio, SL M1.2 | Wing 1B Hz | Tip dz LC1 in (mm) |
 |---|---|---|---|---|---|
-| 5 plies [45,-45,0,-45,45] | 0.845 (0.383) | -0.11 | 0.947 | 207 | 0.039 (0.99) |
-| 6 plies [45,-45,0,0,-45,45] | 0.902 (0.409) | +0.90 | 0.962 | 203 | 0.039 (0.99) |
-| 8 plies (baseline) | 1.017 (0.461) | +0.93 | 0.991 | 200 | 0.037 (0.93) |
-| 10 plies | 1.132 (0.513) | +0.95 | 1.019 | 198 | 0.035 (0.89) |
+| 5 plies [45,-45,0,-45,45] | 0.870 (0.395) | -0.55 | 0.947 | 186 | 0.039 (0.99) |
+| 6 plies [45,-45,0,0,-45,45] | 0.930 (0.422) | -0.08 | 0.962 | 186 | 0.039 (1.00) |
+| 8 plies (baseline) | 1.050 (0.476) | -0.20 | 0.991 | 186 | 0.037 (0.94) |
+| 10 plies | 1.170 (0.531) | +0.25 | 1.019 | 186 | 0.035 (0.89) |
 
 **TBL 7.1** Skin layup trade (all other members fixed). The 5- and 6-ply skins fail the first-ply index in the supersonic cases or the 1.15 flutter margin at sea level; 8 plies is the lightest layup that passes both. Going to 10 plies adds 0.14 lb (0.065 kg) for 3 points of flutter margin. Flutter, not strength, picks the skin.
 
@@ -154,18 +157,24 @@ NACA TN 4197 (Martin 1958) screen, the same method as `flutter.py`: V_f/a = sqrt
 
 | Item | lb (kg) |
 |---|---|
-| Two exposed panels: skins, caps, webs, ribs, elevons, foam, bond/paint | 1.247 (0.566) |
+| Two exposed panels: skins, caps, webs, ribs, elevons, foam, bond/paint | 1.290 (0.585) |
 | Root bolts and nuts (24) | 0.159 (0.072) |
-| CFRP root doublers | 0.369 (0.167) |
+| CFRP root doublers | 0.545 (0.247) |
 | Elevon hinge hardware | 0.079 (0.036) |
 | Horn and pushrod | 0.132 (0.060) |
 | Hinge pins | 0.066 (0.030) |
 | Root frame reinforcement (7075, ESTIMATE, fuselage thread to confirm) | 0.485 (0.220) |
-| **Total wing structure** | 2.537 (1.151) |
+| **Total wing structure** | 2.757 (1.250) |
 | Rev E budget, wing line | 2.478 (1.124) |
-| Margin to wing budget | -0.059 (-0.027) |
+| Margin to wing budget | -0.278 (-0.126) |
 
-**TBL 8.1** Mass roll-up. The 12-ply wing structure including hardware is 2.54 lb (1.15 kg), 0.06 lb (0.027 kg) OVER the wing line of the Rev E budget (2.48 lb); the separate 0.33 lb elevon actuator line is untouched, and the 0.088 kg mass-balance lead (avionics PR #39) is not counted here. The 0.027 kg excess comes from the eight +-45 skin plies the flutter screen needs (an 8-ply skin is 0.10 kg lighter but screens at ratio 0.99); the integration thread should weigh that against the DLM flutter result, which may allow fewer plies. Foam fill, doubler size and the frame estimate are the soft numbers.
+**TBL 8.1** Mass roll-up. The 12-ply wing structure including hardware is 2.76 lb (1.25 kg), 0.28 lb (0.126 kg) OVER the wing line of the Rev E budget (2.48 lb); the separate 0.33 lb elevon actuator line is untouched, and the 0.088 kg mass-balance lead (avionics PR #39) is not counted here. The 0.027 kg excess comes from the eight +-45 skin plies the flutter screen needs (an 8-ply skin is 0.10 kg lighter but screens at ratio 0.99); the integration thread should weigh that against the DLM flutter result, which may allow fewer plies. Foam fill, doubler size and the frame estimate are the soft numbers.
+
+## 8.W.9b Tip-fin pair attachment (PR 40, params/tipfins.json)
+
+The Rev E.3 tip fins (up and down, 70 % span, y = 0.2214 m) replace the centre fin. The fin root is trimmed to 10-62 % of the local chord and bolted to the 30-62 % wing box; the box's rear spar line is extended through the fin root and a double rib sits at each slot edge (y = 0.214 and 0.228 m). The aft part of the fin passes through a 15 mm slot in the pivoting panel (2.1 mm clearance each side). Ultimate fin loads per wing (up + down): Fy 1464 N, Mx -139 N-m (reverse sign for the opposite side force), Fx 105 N, Fz -7 N. The FE applies them as a minimum-norm statically equivalent force set on the slot-edge nodes, superposed on LC2 (+6 g, Mach 1.1), LC3 (-3 g) and LC8 (roll). Fin and wing-doubler masses (0.312 kg + 0.040 kg per wing) are in the modal model. Results are in TBL 5.1 as the FIN+ cases.
+
+**Finding.** Without the fin, the minimum margin is about +1.4. With the fin load the roll case (FIN+LC8) falls to a failure index of 0.83 on the upper skin beside the slot (margin about -0.01 with the combined 0.83 plus unmodelled load-introduction effects; treat as zero), and FIN+LC3 reaches +0.41 (lower cap). The 0.040 kg fin doubler per wing is not in the FE skin; it needs to add about two 0-degree plies to the upper skin and caps between y = 0.19 and 0.25 m, and the fin-root load introduction (single-element nodal loads, ignored within 0.03 m of the fin) needs a local fitting design. Elements within 0.03 m of the fin station are excluded from the FIN+ margins for that reason.
 
 ## 8.W.10 Limitations and open items
 
@@ -182,7 +191,7 @@ NACA TN 4197 (Martin 1958) screen, the same method as `flutter.py`: V_f/a = sqrt
 ## 8.W.11 Interfaces for other workstreams
 
 - Fuselage thread: root frame loads above, two frames at x = 86 and 100 in; engine bay heat at the wing root.
-- Rev E integration: wing structure mass 1.151 kg (budget line 1.124 kg), CG at about x = 2.36 m, first bending 226 Hz.
+- Rev E integration: wing structure mass 1.250 kg (budget line 1.124 kg), CG at about x = 2.36 m, first bending 201 Hz.
 - Control systems: panel hinge moment at +-5 deg, M1.1, 4 km (52 kPa) is about 4.3 N-m nominal and 7.3 N-m with the +0.07 c CP shift, above the 5.0 N-m DA 26 peak (so DA 26 holds about 3 deg at that condition); the structure is checked to the 5 N-m stall, free-play 0.5 degree acceptable per PR #24 (mass-balance if hinge arm is 0.3 cf); the structure holds a rotational stiffness of 300 N-m/rad at the horn.
 - Aero: loads here use CLmax 1.0 and the wing-share 0.80; please supply wing surface pressure at alpha = 3 degrees.
 

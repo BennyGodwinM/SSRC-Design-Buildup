@@ -32,3 +32,9 @@ Solid hinge/horn model; thermal check at wing root; CFD surface pressures to rep
 - Results: FE min MS +1.04 (LC5 rib), hand checks min +1.27 (lug bearing), flutter ratio 1.36 SL / 1.51 at 3 km, wing 1B ~229 Hz (panel-on-servo 167 Hz), mass 1.151 kg vs 1.124 kg line (+0.027).
 - Exposed panel is 0.0186 m2/side; roll-model panel area 0.038 m2 is ~2x too large. Hinge moment at +-5 deg M1.1 4 km: 4.3 N.m nominal / 7.3 with CP shift > DA 26 peak.
 - Rerun: `python3 -m wingstruct.analysis --sweep`, then figures, cad, build_docs. Modal sweep takes ~10 min.
+
+## Tip-fin pair interface (2026-12-18, PR 40)
+- params_ws.json: elevon.slot_m [0.214,0.228], 2 bearings/panel, structure.tipfin (loads, masses, root 10-62 % c). FEM: `pv()`, `fin_loads()`, `fin_masses()`; run_static adds FIN+LC2/LC3/LC8.
+- Result: FIN+LC8 MS ~ -0.01 (upper skin beside slot), FIN+LC3 +0.41, FIN+LC2 +0.27; needs +2 0-deg plies / fin doubler in the FE skin and a root fitting design. Elements within 0.03 m of the fin station and sub-1.5 mm-deep LE/TE skin slivers are excluded from FI.
+- Modal with fin mass: panels 183/194 Hz, wing 1B ~201-229 Hz.
+- CAD (cad.py) still draws one unsplit panel; split it next.

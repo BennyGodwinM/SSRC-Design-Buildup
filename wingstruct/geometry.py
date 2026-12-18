@@ -27,7 +27,9 @@ class WingGeom:
         e = s["elevon"]; self.ev = e; self.y_e1 = self.y_b+e["y_in_gap_m"]; self.y_e2 = e["eta_out"]*self.semi
         self.xi_s = 1.0-e["chord_frac"]; self.xi_h = s["pivot_xi"]   # slot front (panel nose) 62 % c = rear box spar; pivot line 75 % c
         assert abs(self.xi_s-self.xi_r) < 1e-9
-        n = e["n_hinges"]; self.y_hinge = list(np.linspace(self.y_e1+0.012, self.y_e2-0.012, n))
+        n = e["n_hinges"]; self.slot = tuple(e.get("slot_m", ())) or None
+        segs = [(self.y_e1, self.y_e2)] if not self.slot else [(self.y_e1, self.slot[0]), (self.slot[1], self.y_e2)]
+        self.panels = segs; self.y_hinge = [float(v) for a, b in segs for v in np.linspace(a+0.012, b-0.012, n)]
     def chord(self, y): return self.cr-self.tanL*y
     def xle(self, y): return self.x0+self.tanL*y
     def th(self, y, xi): return 4*self.tc*self.chord(y)*xi*(1-xi)
@@ -35,18 +37,18 @@ class WingGeom:
     def area_exposed(self): 
         y = self.y_b; return 0.5*(self.chord(y)+self.ct)*(self.semi-y)
     def span_stations(self):
-        s = self.ws["structure"]; ys = {self.y_b, self.semi, self.y_e1, self.y_e2}; ys.update(self.y_hinge)
+        s = self.ws["structure"]; ys = {self.y_b, self.semi, self.y_e1, self.y_e2}; ys.update(self.y_hinge); ys.update(self.slot or ())
         for k in np.linspace(self.y_b, self.semi, 10): ys.add(round(float(k), 4))
         ys = sorted(ys); out = [ys[0]]
         for v in ys[1:]:
             if v-out[-1] > 0.006: out.append(v)
         out[-1] = self.semi
         # ensure hinge/elevon stations present exactly
-        for v in [self.y_e1, self.y_e2]+self.y_hinge:
+        for v in [self.y_e1, self.y_e2]+self.y_hinge+list(self.slot or ()):
             if not any(abs(v-o) < 1e-9 for o in out): out.append(v)
         out = sorted(set(out)); 
         # drop near-duplicates but protect required
-        req = {self.y_b, self.semi, self.y_e1, self.y_e2, *self.y_hinge}
+        req = {self.y_b, self.semi, self.y_e1, self.y_e2, *self.y_hinge, *(self.slot or ())}
         res = [out[0]]
         for v in out[1:]:
             if v-res[-1] < 0.006 and v not in req: continue
@@ -56,11 +58,14 @@ class WingGeom:
     def xi_stations(self):
         return [0, 0.06, 0.12, 0.18, 0.24, 0.30, 0.375, 0.45, 0.535, 0.62, 0.685, 0.75, 0.8125, 0.875, 0.9375, 1.0]
     def rib_stations(self):
-        s = self.ws["structure"]; ys = [self.y_b]+list(self.y_hinge)+[self.semi]
+        s = self.ws["structure"]; ys = [self.y_b]+list(self.y_hinge)+list(self.slot or ())+[self.semi]
         return sorted(set(ys))
+    def panel_span(self): return sum(b-a for a, b in self.panels)
     def elevon_area(self):
-        a = 0; ys = np.linspace(self.y_e1, self.y_e2, 200)
-        return float(np.trapezoid([self.ev["chord_frac"]*self.chord(y) for y in ys], ys))
+        tot = 0.0
+        for a, b in self.panels:
+            ys = np.linspace(a, b, 200); tot += float(np.trapezoid([self.ev["chord_frac"]*self.chord(y) for y in ys], ys))
+        return tot
 if __name__ == "__main__":
     g = WingGeom(); print(g.w["area"], g.semi, g.cr, g.ct, g.span_stations(), g.rib_stations(), g.elevon_area(), g.area_exposed())
     print(g.w["wing_mass_budget_kg"], g.w["elevon_sys_budget_kg"], g.w["W_N"], g.w["fus_r_at_root"])

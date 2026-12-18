@@ -36,7 +36,7 @@ def hand_checks(g, ws, st, fem):
     arm = st["servo"]["arm"]; Fp = ev["servo_peak_Nm"]*ev["servo_SF"]/arm*1.5; Ap = np.pi*(1.5e-3)**2
     res.append(dict(item=f"Servo pushrod 3 mm (peak {ev['servo_peak_Nm']:.0f} N.m x SF, horn arm {arm*1e3:.0f} mm)", allow_N=250e6*Ap, applied_N=Fp, MS=250e6*Ap/Fp-1, basis="yield screen, 250 MPa ASSUMED"))
     # panel analytic checks: FE shell stresses in the panel are not credible, so check as spanwise continuous beam between bearings + torsion box
-    lam_e = fem.lam["elev"]; ym = 0.5*(g.y_e1+g.y_e2); Lp = g.y_e2-g.y_e1; cm = g.elevon_area()/Lp; ls = Lp/2.0
+    lam_e = fem.lam["elev"]; ym = 0.5*(g.y_e1+g.y_e2); Lp = g.panel_span(); cm = g.elevon_area()/Lp; ls = Lp/4.0
     h_e = g.th(ym, g.xi_h); w_ = Nev/Lp; M = w_*ls**2/10.0; sig = M/(lam_e.t*h_e*cm)   # two skins, couple arm h
     sig_wr_e = 0.5*(lam_e.E1*m["foam"]["E"]*m["foam"]["G"])**(1/3); Fall = m["cfrp_ud"]["Xt"]*m["cfrp_ud"]["knock_down"]
     res.append(dict(item=f"Panel spanwise bending between bearings (ls={ls*1e3:.0f} mm, depth {h_e*1e3:.1f} mm, N_ult {Nev:.0f} N)", allow_MPa=min(sig_wr_e, 0.5*Fall)/1e6, applied_MPa=sig/1e6, MS=min(sig_wr_e, 0.5*Fall)/sig-1, basis="w ls^2/10 continuous beam; allowable min(wrinkling, 0.5 Xt kd)"))
@@ -63,7 +63,7 @@ def flutter_screen(g, ws, fem, hz):
 
 def mass_account(g, ws, fem, mb):
     ex = sum(mb.values()); full = 2*ex; at = ws["structure"]["attach"]; m = ws["materials"]
-    bolts = 2*at["rows"]*at["n_per_row"]*0.003; doublers = 2*at["rows"]*0.45*0.04*at["doubler_t_mm"]*1e-3*1550  # CFRP doublers
+    bolts = 2*at["rows"]*at["n_per_row"]*0.003; doublers = 2*at["rows"]*0.45*0.04*at["doubler_t_mm"]*1e-3*1550 + 2*ws["structure"]["tipfin"]["wing_doubler_kg"]  # CFRP root doublers + tip-fin attachment doublers
     hinges = 2*3*0.006; horn = 2*0.03; pins = 2*3*0.005
     frames = 0.22   # wing-root frame reinforcement: 2 partial 7075 ring frames, 2.5 mm x 25 mm band (ESTIMATE; fuselage thread to confirm)
     return dict(panels_kg=full, breakdown_half={k: round(v, 4) for k, v in mb.items()}, bolts_kg=bolts, doublers_kg=doublers, hinges_kg=hinges, horn_linkage_kg=horn, hinge_pins_kg=pins, root_frames_kg=frames,

@@ -51,11 +51,11 @@ def elevon_loads(g, q, M, defl_deg, ws, cap=True):
     if M > 1.05: cn = 0.5*4*d/np.sqrt(M**2-1)
     elif M < 0.9: cn = 0.5*2*np.pi*0.8*d/np.sqrt(1-M**2)
     else: cn = 0.5*4*d/np.sqrt(0.21)
-    area = g.elevon_area(); cm = area/(g.y_e2-g.y_e1); N = q*cn*area; Hn = N*ev["arm_nom"]*cm; Hw = N*(ev["arm_nom"]+ev["arm_unc"])*cm; lim = ev["servo_peak_Nm"]/ev["servo_SF"]
+    area = g.elevon_area(); cm = area/g.panel_span(); N = q*cn*area; Hn = N*ev["arm_nom"]*cm; Hw = N*(ev["arm_nom"]+ev["arm_unc"])*cm; lim = ev["servo_peak_Nm"]/ev["servo_SF"]
     if cap and abs(Hw) > lim: k = lim/abs(Hw); cn *= k; N *= k; Hn *= k; Hw *= k; defl_deg = defl_deg*k
     return dict(cn=float(cn), area=area, N=float(N), mean_chord=cm, hinge_moment_Nm=float(Hn), hinge_moment_worst_Nm=float(Hw), p_Pa=float(q*cn), defl_eff_deg=float(defl_deg))
 def elevon_stall(g, ws):
-    ev = ws["structure"]["elevon"]; s = ev["servo_peak_Nm"]; area = g.elevon_area(); cm = area/(g.y_e2-g.y_e1); N = s/(ev["arm_nom"]*cm)
+    ev = ws["structure"]["elevon"]; s = ev["servo_peak_Nm"]; area = g.elevon_area(); cm = area/g.panel_span(); N = s/(ev["arm_nom"]*cm)
     return dict(cn=0.0, area=area, N=float(N), mean_chord=cm, hinge_moment_Nm=float(s), hinge_moment_worst_Nm=float(s), p_Pa=float(N/area), defl_eff_deg=0.0)
 
 def build_cases(g, W, ws, vn_sl):

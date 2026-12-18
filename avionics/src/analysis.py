@@ -63,11 +63,16 @@ def authority(servo, kind, arm):
     return out
 SV = {s["key"]: s for s in SERVOS}
 roll_need = 0.45     # deg for 180 deg/s at M1.1 3 km (analysis/revE_results.json roll)
-ACT = [   # actuator list adopted
+import panels as PNL
+def panel_auth(servo, share):
+    return [dict(case=n, q=q_of(M, h), per_deg=float(PNL.per_deg["worst"]*share*q_of(M, h)/PNL.Q), dmax=float(servo["peak"]/SF/(PNL.per_deg["worst"]*share*q_of(M, h)/PNL.Q))) for n, M, h in CASES]
+SV["DA15N"]["kg"] = 0.030
+ACT = [   # actuator list adopted (Rev E.5: rudder dropped; 4 elevon panels, one servo each)
  dict(surface="Canard (all-moving, 1 piece)", servo=can_servo["key"], n=1, T=T_can, defl=3.0, auth=authority(can_servo, "canard", None)),
- dict(surface="Elevon L", servo=surf["elevon_0.3"]["servo"], n=1, T=surf["elevon_0.3"]["T"], defl=1.5, auth=authority(SV[surf["elevon_0.3"]["servo"]], "elevon", 0.3)),
- dict(surface="Elevon R", servo=surf["elevon_0.3"]["servo"], n=1, T=surf["elevon_0.3"]["T"], defl=1.5, auth=authority(SV[surf["elevon_0.3"]["servo"]], "elevon", 0.3)),
- dict(surface="Rudder", servo="BLS70", n=2, T=16.3, defl=3.0, auth=[dict(case=n, q=q_of(M, h), per_deg=0.0, dmax=(5.0 if q_of(M, h) < 35e3 else 3.0)) for n, M, h in CASES]),
+ dict(surface="Elevon inboard L", servo="DA26", n=1, T=PNL.per_deg["worst"]*PNL.sh_in*3.0, defl=3.0, auth=panel_auth(SV["DA26"], PNL.sh_in)),
+ dict(surface="Elevon inboard R", servo="DA26", n=1, T=PNL.per_deg["worst"]*PNL.sh_in*3.0, defl=3.0, auth=panel_auth(SV["DA26"], PNL.sh_in)),
+ dict(surface="Elevon outboard L", servo="DA15N", n=1, T=PNL.per_deg["worst"]*PNL.sh_out*3.0, defl=3.0, auth=panel_auth(SV["DA15N"], PNL.sh_out)),
+ dict(surface="Elevon outboard R", servo="DA15N", n=1, T=PNL.per_deg["worst"]*PNL.sh_out*3.0, defl=3.0, auth=panel_auth(SV["DA15N"], PNL.sh_out)),
 ]
 act_kg = sum(SV[a["servo"]]["kg"] for a in ACT)
 # CNa sensitivity of canard torque and frequency/rate requirement at 24 Hz
@@ -97,14 +102,14 @@ servo_avg_frac = 0.20     # average torque as fraction of design worst-case duri
 srv = []
 for a in ACT:
     s = SV[a["servo"]]; Iavg = servo_I(s, servo_avg_frac*a["T"]); Ipk = servo_I(s, a["T"]*SF)
-    srv.append(dict(name=a["surface"], servo=s["name"], Iavg=Iavg, Ipk=Ipk, Wavg=Iavg*28, Wpk=Ipk*28))
+    srv.append(dict(name=a["surface"], servo=s["name"], Iavg=Iavg, Ipk=Ipk, Wavg=Iavg*(12 if s['key']=='DA15N' else 28), Wpk=Ipk*(12 if s['key']=='DA15N' else 28)))
 P_avg = sum(l[1] for l in LOADS) + sum(x["Wavg"] for x in srv)/0.9*0.0 + sum(x["Wavg"] for x in srv)
 P_pk = sum(l[2] for l in LOADS) + sum(x["Wpk"] for x in srv)
 eff = 0.90                                                    # 5 V DC-DC efficiency applied to logic loads
 P_logic = sum(l[1] for l in LOADS)/eff; P_srv = sum(x["Wavg"] for x in srv)
 P_tot_avg = P_logic + P_srv; P_tot_pk = sum(l[2] for l in LOADS)/eff + sum(x["Wpk"] for x in srv)
 T_ground = 30.0/60; T_flight = 20.0/60                       # h: pre-flight checks + engine start + taxi/launch (30 min), flight 20 min (ASSUMED)
-P_ground = P_logic + sum(servo_I(SV[a["servo"]], 0.0)*28 for a in ACT)      # servos at standby
+P_ground = P_logic + sum(servo_I(SV[a["servo"]], 0.0)*(12 if a['servo']=='DA15N' else 28) for a in ACT)      # servos at standby
 E_need = P_ground*T_ground + P_tot_avg*T_flight
 RES = 2.0
 CELLS = dict(P28A=dict(Wh=10.3, kg=0.046, Imax=35.0, Rdc=0.020, price=7.99), P42A=dict(Wh=15.5, kg=0.070, Imax=45.0, Rdc=0.016, price=None))
@@ -138,10 +143,10 @@ BOM = [ # id, system, item, qty, kg each, price each USD, mass basis, price basi
  ("PDB", "Power", "Power distribution board: ideal-diode A/B OR, fuses, V/I sensors", 1, 0.035, 150, "ASSUMED", "ASSUMED", ""),
  ("BATT", "Power", "Pack A/B: 7S1P Molicel INR18650-P28A (322 g cells + wrap/BMS)", 2, round(pack_kg, 3), round(7*7.99*1.5+60, 0), "46 g/cell (Molicel datasheet) x7 x1.10", "$7.99/cell (18650BatteryStore) x1.5 + BMS ASSUMED", "Molicel P28A datasheet; 18650BatteryStore"),
  ("SRV-C", "Actuation", SV[ACT[0]["servo"]]["name"]+" (canard)", 1, SV[ACT[0]["servo"]]["kg"], 1800, "datasheet", "ASSUMED (quote)", SV[ACT[0]["servo"]]["src"]),
- ("SRV-E", "Actuation", SV[ACT[1]["servo"]]["name"]+" (elevons)", 2, SV[ACT[1]["servo"]]["kg"], 1500, "datasheet", "ASSUMED (quote)", SV[ACT[1]["servo"]]["src"]),
+ ("SRV-EI", "Actuation", "Volz DA 26-30-5024 (inboard elevon panels)", 2, 0.270, 1800, "datasheet", "ASSUMED (quote)", "Volz DA 26 datasheet"),
+ ("SRV-EO", "Actuation", "Volz DA 15-N-12 (outboard elevon panels, 12 V)", 2, 0.030, 600, "datasheet 30 g +/-10 %", "ASSUMED (quote)", "Volz DA 15-N datasheet"),
  ("BAL", "Actuation", "Lead mass balance for aero-balanced elevons (44 g per panel, aeroelastic thread PR #24 section 3.6)", 2, 0.044, 10, "PR #24 REPORT.md 3.6", "ASSUMED", "PR #24"),
- ("SRV-R", "Actuation", "9imod BLS-HV70KG 70 kgf-cm HV brushless servo, rudder, 2 off push-pull through 3:1 horn (fin thread PR #28)", 2, 0.083, 60, "fin thread: 83 g each", "ASSUMED", "PR #28 fin/build_chapter.py (listing)"),
- ("DC12", "Power", "28 V to 12 V DC-DC for rudder servos (HV hobby servo rail 10-15 V)", 1, 0.020, 40, "ASSUMED", "ASSUMED", ""),
+ ("DC12", "Power", "28 V to 12 V DC-DC for the two outboard DA 15-N-12 servos (rail 10-16 V, about 2 A burst)", 1, 0.015, 30, "ASSUMED", "ASSUMED", "Volz DA 15-N datasheet"),
  ("ANG", "Actuation", "Canard shaft angle sensor (non-contact magnetic encoder) for surface-angle feedback", 1, 0.005, 40, "ASSUMED", "ASSUMED", "SAS thread suggestion"),
  ("LNK", "Actuation", "Horns, pushrods, hinges, canard shaft bearings (elevon hardware already 0.15 kg)", 1, 0.100, 120, "ASSUMED", "ASSUMED", ""),
  ("WIRE", "Power", "Avionics harness: DroneCAN, PWM/RS-485, 18 AWG power (inside 'fasteners, paint, wiring')", 1, 0.0, 0, "carried in 0.35 kg wiring line", "", ""),

@@ -13,3 +13,6 @@ Most prices and small-part masses are ASSUMED (flagged in BOM).
 
 ## SAS failure management (2026-12-18, SAS PR #38 E.4)
 Cube triple IMU covers single-chip faults, not common-mode. Added 2 CAN-fed independent MEMS IMUs on air-data nodes (+0.006 kg) for gyro vote/common-mode/roll-bias monitor. Thresholds ASSUMED; HIL fault injection needed. 10 Hz servo bandwidth does not change torque-driven servo picks; it makes the 4 x HV70 hobby option (0.332 kg) credible pending bench test.
+
+## Rev E.5 (2026-12-18 17:10Z)
+Rudder dropped (servos 0.166 kg + 12 V DC-DC removed). Baseline: canard DA 26, 4 elevon panels (2 x DA 26 inboard, 2 x DA 15-N-12 outboard, one servo each), 12 V converter 0.015 kg for outboard pair. Pitch servo bandwidth >= 60 rad/s (target 150). Net +0.323 kg vs Rev E allocation (margin -0.021 kg incl. 0.088 kg lead); recovery options: lead shrink for 75 % balanced panels, canard SM20HD (-0.114), 2nd GNSS (-0.058).

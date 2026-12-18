@@ -64,8 +64,8 @@ SV = {s["key"]: s for s in SERVOS}
 roll_need = 0.45     # deg for 180 deg/s at M1.1 3 km (analysis/revE_results.json roll)
 ACT = [   # actuator list adopted
  dict(surface="Canard (all-moving, 1 piece)", servo=can_servo["key"], n=1, T=T_can, defl=3.0, auth=authority(can_servo, "canard", None)),
- dict(surface="Elevon L", servo=surf["elevon_0.5"]["servo"], n=1, T=surf["elevon_0.5"]["T"], defl=1.5, auth=authority(SV[surf["elevon_0.5"]["servo"]], "elevon", 0.5)),
- dict(surface="Elevon R", servo=surf["elevon_0.5"]["servo"], n=1, T=surf["elevon_0.5"]["T"], defl=1.5, auth=authority(SV[surf["elevon_0.5"]["servo"]], "elevon", 0.5)),
+ dict(surface="Elevon L", servo=surf["elevon_0.3"]["servo"], n=1, T=surf["elevon_0.3"]["T"], defl=1.5, auth=authority(SV[surf["elevon_0.3"]["servo"]], "elevon", 0.3)),
+ dict(surface="Elevon R", servo=surf["elevon_0.3"]["servo"], n=1, T=surf["elevon_0.3"]["T"], defl=1.5, auth=authority(SV[surf["elevon_0.3"]["servo"]], "elevon", 0.3)),
  dict(surface="Rudder", servo=surf["rudder_0.5"]["servo"], n=1, T=surf["rudder_0.5"]["T"], defl=0.8, auth=authority(SV[surf["rudder_0.5"]["servo"]], "rudder", 0.5)),
 ]
 act_kg = sum(SV[a["servo"]]["kg"] for a in ACT)
@@ -137,6 +137,7 @@ BOM = [ # id, system, item, qty, kg each, price each USD, mass basis, price basi
  ("BATT", "Power", "Pack A/B: 7S1P Molicel INR18650-P28A (322 g cells + wrap/BMS)", 2, round(pack_kg, 3), round(7*7.99*1.5+60, 0), "46 g/cell (Molicel datasheet) x7 x1.10", "$7.99/cell (18650BatteryStore) x1.5 + BMS ASSUMED", "Molicel P28A datasheet; 18650BatteryStore"),
  ("SRV-C", "Actuation", SV[ACT[0]["servo"]]["name"]+" (canard)", 1, SV[ACT[0]["servo"]]["kg"], 1800, "datasheet", "ASSUMED (quote)", SV[ACT[0]["servo"]]["src"]),
  ("SRV-E", "Actuation", SV[ACT[1]["servo"]]["name"]+" (elevons)", 2, SV[ACT[1]["servo"]]["kg"], 1500, "datasheet", "ASSUMED (quote)", SV[ACT[1]["servo"]]["src"]),
+ ("BAL", "Actuation", "Lead mass balance for aero-balanced elevons (44 g per panel, aeroelastic thread PR #24 section 3.6)", 2, 0.044, 10, "PR #24 REPORT.md 3.6", "ASSUMED", "PR #24"),
  ("SRV-R", "Actuation", SV[ACT[3]["servo"]]["name"]+" (rudder)", 1, SV[ACT[3]["servo"]]["kg"], 1800, "datasheet", "ASSUMED (quote)", SV[ACT[3]["servo"]]["src"]),
  ("LNK", "Actuation", "Horns, pushrods, hinges, canard shaft bearings (elevon hardware already 0.15 kg)", 1, 0.100, 120, "ASSUMED", "ASSUMED", ""),
  ("WIRE", "Power", "Avionics harness: DroneCAN, PWM/RS-485, 18 AWG power (inside 'fasteners, paint, wiring')", 1, 0.0, 0, "carried in 0.35 kg wiring line", "", ""),

@@ -64,8 +64,8 @@ def build(P, fuel_kg=None, fuel_frac=1.0):
         R(_row("S%02d" % (15+j), "Structure", "Ring frame %d (%.2f L)" % (j+1, f_), kfr, "CALC", FS+"; ring frames 0.11 kg split equally", f_*L, shape="CYL", dims=(0.01, float(np.interp(f_*L, d.x, d.r)), 0)))
     xf = d.x_eng_face
     for i, n, k, xx, shp, dm in (("T01", "Longerons", 0.14384, 0.45*L, "CYL", (1.2, 0.09, 0)), ("T02", "Engine mount rings x2 (Ti)", 0.20, xf+0.25, "CYL", (0.5, 0.117, 0)), ("T03", "Mount tabs / flexures", 0.06, xf+0.25, "CYL", (0.3, 0.117, 0)),
-                                 ("T04", "Hatches x3 incl. fasteners", 0.14, 0.45*L, "CYL", (1.5, 0.08, 0)), ("T05", "Circumferential joints", 0.14, 0.55*L, "CYL", (1.6, 0.11, 0)), ("T06", "Canard shaft bulkhead (Al 7075)", 0.06, P["layout"]["canard"]["x_le"]+0.15, "CYL", (0.02, 0.08, 0)),
-                                 ("T07", "Fin root frame + fittings (wing root frames are S33)", 0.10, d.wing["x_le"]+0.4, "CYL", (0.4, 0.12, 0)), ("T08", "Inlet lip ring (Al 7075)", 0.04, 0.03, "CYL", (0.01, 0.05, 0)), ("T09", "Ti radiation foil + purge hardware (wraps casing)", 0.09, xf+0.25, "SHELL", (0.5, 0.12, 0))):
+                                 ("T04", "Hatches x3 incl. fasteners", 0.14, 0.45*L, "CYL", (1.5, 0.08, 0)), ("T05", "Circumferential joints (24 of 96 flange bolts deleted per joints PR #41)", 0.14-0.0336, 0.55*L, "CYL", (1.6, 0.11, 0)), ("T06", "Canard shaft bulkhead (Al 7075)", 0.06, P["layout"]["canard"]["x_le"]+0.15, "CYL", (0.02, 0.08, 0)),
+                                 ("T08", "Inlet lip ring (Al 7075)", 0.04, 0.03, "CYL", (0.01, 0.05, 0)), ("T09", "Ti radiation foil + purge hardware (wraps casing)", 0.09, xf+0.25, "SHELL", (0.5, 0.12, 0))):
         R(_row(i, "Structure", n, k, "CALC", FS, xx, shape=shp, dims=dm))
     xd = 0.5*(d.x_eng_face-0.15); dw = np.pi*(0.05+0.117)*(d.x_eng_face-0.15)*0.98
     duct = mm["duct_kg_m2"]*dw-mr.get("MR1", {}).get("kg", 0.0)
@@ -127,6 +127,12 @@ def build(P, fuel_kg=None, fuel_frac=1.0):
     R(_row("Y22", "Systems", "12 V DC-DC for rudder servos", 0.020, "ASSUMED", "avionics PR #21 update", v["x_le"]+0.3*v["cr"], 0.0, 0.0, "BOX", (0.04, 0.03, 0.02)))
     for sgn, sd in ((-1, "L"), (1, "R")):
         R(_row("Y07"+sd, "Systems", "Elevon lead mass balance "+sd+" (balanced-elevon option)", 0.044, "EST", "avionics thread note (PR #21, balanced-elevon option): 2 x 0.044 kg", wg["x_le"]+0.9*wg["cr"]-0.02, sgn*0.25, 0.0, "PT", (0, 0, 0)))
+    # Joint detail FEA (PR #41, joints/out/mass_delta.json): net +0.285 kg; fin root frame line (T07, 0.10) deleted above, 24 flange bolts removed from T05.
+    JS = "joint FEA thread PR #41 (joints/out/mass_delta.json)"; xj = 2.50
+    for i, n, k, xx, yy, shp, dm in (("J01", "Belly hatch local face-ply patch (2-ply faces)", 0.021528, 0.45*L, 0.0, "CYL", (0.33, 0.08, 0)), ("J02", "Side hatch local face-ply patches x2 (3-ply faces)", 0.119787, 0.50*L, 0.0, "CYL", (0.38, 0.08, 0)), ("J03", "Hatch hoop bands (2.5 mm CFRP)", 0.00837, 0.48*L, 0.0, "CYL", (0.3, 0.08, 0)),
+                                 ("J04", "Aft-tube lap collar (Ti 0.4 mm x 20 mm)", 0.018905, xj, 0.0, "SHELL", (0.02, 0.11, 0)), ("J05", "BMI 4-ply lap doubler (70 mm)", 0.016729, xj, 0.0, "SHELL", (0.07, 0.11, 0)), ("J06", "48 x M3 Ti bolts at the hot joint", 0.0528, xj, 0.0, "SHELL", (0.02, 0.11, 0)),
+                                 ("J07", "Wing aft root stand-offs x4 (Ti post + polyimide break)", 0.044559, 2.62, 0.0, "BOX", (0.05, 0.30, 0.04)), ("J08", "Fin saddle stand-offs x8", 0.125584, v["x_le"]+0.1, 0.0, "BOX", (0.20, 0.06, 0.04)), ("J09", "Elevon horn blades Al7075 x2", 0.009891, wg["x_le"]+0.95*wg["cr"], 0.0, "BOX", (0.03, 0.40, 0.02))):
+        R(_row(i, "Structure", n, k, "CALC", JS, xx, yy, 0.0 if i != "J08" else 0.05, shp, dm))
     R(_row("Y91", "Systems", "Blow-in doors x4 (inlet, spring flaps, 2.2 in2 total)", 0.040, "EST", "inlet/nozzle thread PR #27 inlet_nozzle/params_doors.json", 0.086, shape="CYL", dims=(0.02, 0.052, 0)))
     R(_row("T91", "Structure", "Tailpipe sleeve (10 mm blanket sleeve, option A) for 0.5 m tailpipe", 0.12, "EST", "fuel/thermal thread PR #25 (aft shell option A +0.12 kg)", L-0.25, shape="CYL", dims=(0.5, 0.08, 0)))
     R(_row("Y20", "Systems", "Recovery parachute (brake/recovery) pack", 0.25, "EST", SRC["legacy"]+" (parachute 0.4 kg)", 0.94*L, 0, 0.1, "BOX", (0.15, 0.10, 0.10)))

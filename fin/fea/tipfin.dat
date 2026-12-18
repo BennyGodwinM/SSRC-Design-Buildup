@@ -1,0 +1,126 @@
+
+                        S T E P       1
+
+
+                                INCREMENT     1
+
+
+ displacements (vx,vy,vz) for set TIPLE and time  0.1000000E+01
+
+       701 -5.624647E-10 -3.314762E-04  1.437006E-08
+
+ displacements (vx,vy,vz) for set TIPTE and time  0.1000000E+01
+
+       725  5.334788E-09 -5.032271E-04  1.710244E-08
+
+                        S T E P       2
+
+
+     E I G E N V A L U E   O U T P U T
+
+ MODE NO    EIGENVALUE                       FREQUENCY   
+                                     REAL PART            IMAGINARY PART
+                           (RAD/TIME)      (CYCLES/TIME     (RAD/TIME)
+
+      1   0.1902122E+08   0.4361333E+04   0.6941277E+03   0.0000000E+00
+      2   0.1130486E+09   0.1063243E+05   0.1692204E+04   0.0000000E+00
+      3   0.2796848E+09   0.1672378E+05   0.2661672E+04   0.0000000E+00
+      4   0.5004067E+09   0.2236977E+05   0.3560260E+04   0.0000000E+00
+      5   0.1016135E+10   0.3187687E+05   0.5073362E+04   0.0000000E+00
+      6   0.1226795E+10   0.3502564E+05   0.5574504E+04   0.0000000E+00
+
+     P A R T I C I P A T I O N   F A C T O R S
+
+MODE NO.   X-COMPONENT     Y-COMPONENT     Z-COMPONENT     X-ROTATION      Y-ROTATION      Z-ROTATION
+
+      1   0.1586381E-04  -0.1639641E+00  -0.5433890E-05   0.1547752E-01  -0.1428461E-13  -0.4242733E+00
+      2   0.1642164E-04  -0.4771756E-01   0.1791098E-04   0.3843407E-02   0.1085681E-13  -0.1157918E+00
+      3   0.6016988E-05  -0.9310166E-01  -0.5150985E-05   0.2779653E-02  -0.3336439E-14  -0.2390703E+00
+      4  -0.1119702E-04   0.4517242E-01  -0.1585997E-04  -0.1788042E-02   0.1097836E-13   0.1105495E+00
+      5  -0.8006193E-05   0.4089526E-01  -0.5946683E-05  -0.9113177E-03  -0.3081682E-13   0.1018021E+00
+      6   0.3472023E-05  -0.3668357E-01  -0.1029435E-04   0.6772015E-03  -0.4262552E-12  -0.9324001E-01
+
+     E F F E C T I V E   M O D A L   M A S S
+
+MODE NO.   X-COMPONENT     Y-COMPONENT     Z-COMPONENT     X-ROTATION      Y-ROTATION      Z-ROTATION
+
+      1   0.2516604E-09   0.2688422E-01   0.2952716E-10   0.2395538E-03   0.2040501E-27   0.1800078E+00
+      2   0.2696702E-09   0.2276966E-02   0.3208033E-09   0.1477178E-04   0.1178703E-27   0.1340774E-01
+      3   0.3620415E-10   0.8667919E-02   0.2653265E-10   0.7726468E-05   0.1113183E-28   0.5715463E-01
+      4   0.1253733E-09   0.2040548E-02   0.2515386E-09   0.3197094E-05   0.1205244E-27   0.1222120E-01
+      5   0.6409913E-10   0.1672422E-02   0.3536304E-10   0.8305000E-06   0.9496766E-27   0.1036366E-01
+      6   0.1205494E-10   0.1345685E-02   0.1059736E-09   0.4586019E-06   0.1816935E-24   0.8693699E-02
+TOTAL     0.7590620E-09   0.4288776E-01   0.7697384E-09   0.2665382E-03   0.1830968E-24   0.2818487E+00
+
+     T O T A L   E F F E C T I V E   M A S S
+
+MODE NO.   X-COMPONENT     Y-COMPONENT     Z-COMPONENT     X-ROTATION      Y-ROTATION      Z-ROTATION
+
+          0.5549825E-01   0.5615078E-01   0.5549793E-01   0.2678387E-03   0.3632962E+00   0.3672002E+00
+
+
+                    E I G E N V A L U E    N U M B E R     1
+
+
+ displacements (vx,vy,vz) for set TIPLE and time  0.2000000E+01
+
+       701 -6.827698E-14 -8.253512E+00  1.030807E-13
+
+ displacements (vx,vy,vz) for set TIPTE and time  0.2000000E+01
+
+       725 -1.335824E-13 -1.348736E+01  5.426458E-13
+
+                    E I G E N V A L U E    N U M B E R     2
+
+
+ displacements (vx,vy,vz) for set TIPLE and time  0.2000000E+01
+
+       701  4.229811E-13 -1.220879E+01  4.855838E-14
+
+ displacements (vx,vy,vz) for set TIPTE and time  0.2000000E+01
+
+       725  5.148798E-13  1.415483E+01 -7.060004E-13
+
+                    E I G E N V A L U E    N U M B E R     3
+
+
+ displacements (vx,vy,vz) for set TIPLE and time  0.2000000E+01
+
+       701 -1.530581E-13  4.646483E+00  3.785861E-14
+
+ displacements (vx,vy,vz) for set TIPTE and time  0.2000000E+01
+
+       725 -1.592615E-13  1.775677E+01 -2.223222E-14
+
+                    E I G E N V A L U E    N U M B E R     4
+
+
+ displacements (vx,vy,vz) for set TIPLE and time  0.2000000E+01
+
+       701  3.089378E-13 -1.141780E+01 -3.193279E-14
+
+ displacements (vx,vy,vz) for set TIPTE and time  0.2000000E+01
+
+       725  3.995415E-13  2.132412E+01 -6.225159E-13
+
+                    E I G E N V A L U E    N U M B E R     5
+
+
+ displacements (vx,vy,vz) for set TIPLE and time  0.2000000E+01
+
+       701 -1.055656E-12  2.568887E+00  1.812578E-13
+
+ displacements (vx,vy,vz) for set TIPTE and time  0.2000000E+01
+
+       725 -1.182332E-12 -7.389112E+00  1.095124E-12
+
+                    E I G E N V A L U E    N U M B E R     6
+
+
+ displacements (vx,vy,vz) for set TIPLE and time  0.2000000E+01
+
+       701 -2.136127E-11  1.683996E+01  1.653788E-12
+
+ displacements (vx,vy,vz) for set TIPTE and time  0.2000000E+01
+
+       725 -2.198569E-11  1.301589E+01  1.357707E-11

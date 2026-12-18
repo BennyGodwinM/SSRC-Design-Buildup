@@ -3,7 +3,7 @@
 
 # Inlet, duct, nozzle and hot-section integration
 
-**Abstract.** A pitot (normal-shock) nose inlet is the right inlet for M1.0 to 1.3: a spike could recover at most the 0.11 % total-pressure loss of a normal shock at M1.1, and cannot attach below about 6 deg cone angle. The loss that matters is in the duct. A marched friction-plus-diffusion model gives 4.6 % total-pressure loss for the Rev E duct at M1.1 and 9,840 ft (5.2 % at 16,400 ft), against the 1.5 % built into the Rev E engine model. That is 49 N of installed thrust (0.05 in T/D). Shortening the constant-area throat from 0.20 m to 0.05 m recovers about 21 N, costs no measurable body drag in axisymmetric CFD (-0.7 N) and adds fuselage volume. The fixed convergent nozzle should stay: nozzle pressure ratio is only 3.4 to 3.9, so a convergent-divergent nozzle gains at most 1.8 % and loses up to 7 % at takeoff. The capture area is exactly large enough for supersonic flight and too small for takeoff and low-speed climb: the throat is at Mach 0.83 static at sea level and chokes below M0.3 at 9,840 ft, so spring-loaded blow-in doors of about 1.8 in² (12 cm²) are needed. The hot section fits the 8 mm (0.31 in) Rev E wall with a titanium shell and a 4 mm blanket, but only in flight: a still-air ground run drives the skin to 621 F, so the aft skin must be metal and the engine bay needs ground cooling air. **The engine casing must taper:** the Rev E envelope is only 3.18 in (radius, 81 mm) at the engine exit against a 4.61 in casing radius; the drag numbers assume it.
+**Abstract.** A pitot (normal-shock) nose inlet is the right inlet for M1.0 to 1.3: a spike could recover at most the 0.11 % total-pressure loss of a normal shock at M1.1, and cannot attach below about 6 deg cone angle. The loss that matters is in the duct. A viscous axisymmetric RANS of the Rev E duct gives 2.0 % total-pressure loss at M1.1 and 9,840 ft (smooth wall, thin lip layer, incompressible: optimistic), and a conservative marched friction-plus-diffusion model gives 4.6 %, against the 1.5 % built into the Rev E engine model. That is 9 to 49 N of installed thrust (0.01 to 0.05 in T/D), so the thrust rig must measure it. The 2.8 deg half-angle proposed by the fuel/thermal thread does not separate in the RANS and loses nothing. Shortening the constant-area throat from 0.20 m to 0.05 m cuts the RANS loss from 2.0 % to 0.6 % (about 22 N); at 2.4 deg it costs no measurable body drag in axisymmetric CFD (-0.7 N), at 2.8 deg +12 N. The fixed convergent nozzle should stay: nozzle pressure ratio is only 3.4 to 3.9, so a convergent-divergent nozzle gains at most 1.8 % and loses up to 7 % at takeoff. The capture area is exactly large enough for supersonic flight and too small for takeoff and low-speed climb: the throat is at Mach 0.83 static at sea level and chokes below M0.3 at 9,840 ft, so spring-loaded blow-in doors of about 1.8 in² (12 cm²) are needed. The hot section fits the 8 mm (0.31 in) Rev E wall with a titanium shell and a 4 mm blanket, but only in flight: a still-air ground run drives the skin to 621 F, so the aft skin must be metal and the engine bay needs ground cooling air. **The engine casing must taper:** the Rev E envelope is only 3.18 in (radius, 81 mm) at the engine exit against a 4.61 in casing radius; the drag numbers assume it.
 
 ## 1. Results at a glance
 
@@ -11,9 +11,10 @@
 |---|---|---|
 | Inlet type | Pitot, sharp lip, capture dia 3.86 in (98 mm), area 11.7 in² | inlet_analysis.json |
 | Normal-shock recovery M1.1 / M1.2 | 0.9989 / 0.9928 (model uses 0.9966 / 0.9915) | NACA 1135 relations |
-| Duct loss, Rev E, M1.1, 9,840 ft | 4.6 % (5.2 % at 16,400 ft); model assumes 1.5 % | duct_design.json |
-| Thrust vs Rev E model, M1.1, 9,840 ft | -49 N (-4.9 %), T/D -0.052 | thrust_effects.json |
-| Short throat (0.05 m) + 2.8 deg | loss 3.3 %, +21 N, body drag -0.7 N (CFD) | duct_design.json, inlet_cfd.json |
+| Duct loss, Rev E, M1.1, 9,840 ft | 2.0 % viscous RANS (optimistic) to 4.6 % 1-D (conservative); model assumes 1.5 % | duct_simple_*.json, duct_design.json |
+| Thrust vs Rev E model, M1.1, 9,840 ft | -9 N to -49 N, T/D -0.009 to -0.052 | thrust_effects.json |
+| Diffuser 2.8 deg (fuel/thermal proposal) | no separation in RANS; loss 2.0 % vs 2.0 % at 2.4 deg | duct_simple_i28.json |
+| Short throat (0.05 m) | RANS loss 0.6 % vs 2.0 %, +22 N; body drag -0.7 N at 2.4 deg, +12.3 N at 2.8 deg (CFD) | duct_simple_i28s.json, inlet_cfd.json |
 | Throat Mach, sea level static | 0.83; chokes below M0.3 at 9,840 ft, M0.5 at 16,400 ft | inlet_analysis.json |
 | Blow-in doors (throat Mach 0.6) | 1.8 in² static to 2.2 in² at 16,400 ft M0.6 | doors.json |
 | Additive (spillage) drag, M1.1, 9,840 ft | 26 N theory, no lip suction (0.89 mass-flow ratio) | inlet_analysis.json |
@@ -40,6 +41,7 @@
 ![FIG 1.4](figs/fig_recovery.png)
 
 **Findings.**
+
 1. At M1.1 the normal shock loses 0.11 % of total pressure. A spike can recover at most that. At M1.2 the prize is 0.72 %; at M1.3 2.1 %.
 2. In the cycle model, putting recovery at 1.0 (isentropic, impossible) changes installed thrust by only 5 N at M1.1 and 14 N at M1.2 (9,840 ft). The model's fit is slightly pessimistic versus the true normal shock at M1.1 to 1.2 and optimistic at M1.3.
 3. A 2-D wedge cannot hold an attached shock at M1.1 above about 1.5 deg; the cone needs about 6 deg or more. Both add spike mass, wave drag, and a worse low-speed inlet. **Decision: pitot.**
@@ -62,7 +64,7 @@ The Rev E capture area is the engine's mass flow at M1.0 to 1.3, 9,840 ft, times
 | 3 km M0.5 | 13.7 in² | 2.0 in² (12.9 cm²) | 17 % |
 | 5 km M0.6 | 13.9 in² | 2.2 in² (14.4 cm²) | 19 % |
 
-Doors this small (2.2 in² at most) fit on the nose ahead of x = 24 in. Alternative: enlarge the fixed capture by 20 %: additive drag at M1.1 rises from 26 N to 123 N (Ac x 1.25), which costs 0.14 in T/D. Doors win.
+Doors this small (2.2 in² at most) fit as a ring just aft of the lip (x about 2.4 to 6 in), ahead of the tank zone. Alternative: enlarge the fixed capture by 20 %: additive drag at M1.1 rises from 26 N to 123 N (Ac x 1.25), which costs 0.14 in T/D. Doors win.
 
 **Additive drag and CFD.** Theory (stream-tube momentum balance, no lip suction credited, so an upper bound):
 
@@ -87,21 +89,31 @@ Friction is marched along the Rev E duct on the Mach number implied by the engin
 | Rev E + 2.8 deg (fuel/thermal proposal) | 4.4 % | 945 N | -45 N (-4.6 %) | -0.049 |
 | short throat 0.03 m, 2.8 deg | 3.3 % | 963 N | -28 N (-2.8 %) | -0.030 |
 | short throat 0.03 m, 3.0 deg | 3.2 % | 964 N | -27 N (-2.7 %) | -0.028 |
+| RANS i243 (2.4 deg, throat 200 mm) | 2.0 % | 982 N | -9 N (-0.9 %) | -0.009 |
+| RANS i28 (2.8 deg, throat 200 mm) | 2.0 % | 983 N | -8 N (-0.8 %) | -0.008 |
+| RANS i28s (2.8 deg, throat 50 mm) | 0.6 % | 1005 N | +14 N (+1.4 %) | +0.015 |
+| RANS i35 (3.5 deg, throat 200 mm) | 2.0 % | 983 N | -8 N (-0.8 %) | -0.008 |
 
 **Findings.**
-1. The Rev E duct (constant-area 7.9 in, then 2.4 deg to the casing radius) loses about 4.6 %, not 1.5 %, mostly because the first 8 in run at Mach 0.66. That is the largest inlet-system item: 49 N, 0.05 T/D. **The Rev E T/D of 1.06 (9,840 ft) and 1.15 (16,400 ft) at M1.1 are therefore optimistic by this much unless the loss is measured to be lower.** The thrust rig should measure engine-face total pressure.
-2. **Fuel/thermal proposal (2.4 to 2.8 deg half-angle):** this model gives 4.4 % against 4.6 %, a small gain (+3 N), not a loss: the steeper wall drops Mach sooner and shortens the length run at high Mach. The screening estimate of -1.2 % does not appear. The risk is separation, which this model does not predict (see below).
-3. **Better: shorten the constant-area throat to 2.0 in (50 mm).** With 2.8 deg: loss 3.3 %, +21 N. Axisymmetric CFD of the 0.05 m throat at 2.4 deg gives body force 234.3 N against 235.0 N, no penalty, and the outer mold line grows by up to 0.2 in (5 mm) near x = 12 in, adding 2.5 L of fuselage volume.
+
+1. The Rev E duct (constant-area 7.9 in, then 2.4 deg to the casing radius) loses between 2.0 % (viscous RANS, smooth wall, thin layer from the lip, incompressible) and 4.6 % (1-D friction with assumed diffusion effectiveness, conservative), not 1.5 %. That is 9 to 49 N, 0.01 to 0.05 T/D. The truth is likely in between, since the RANS has no lip, shock, bellmouth or distortion loss and the 1-D model's factors are assumptions. **The Rev E T/D of 1.06 (9,840 ft) and 1.15 (16,400 ft) at M1.1 should carry this uncertainty.** The thrust rig should measure engine-face total pressure.
+2. **Fuel/thermal proposal (2.4 to 2.8 deg half-angle):** both models say it is neutral to slightly better (4.4 % vs 4.6 % 1-D; 2.0 % vs 2.0 % RANS), and the RANS shows no reverse flow (below). The screening estimate of -1.2 % does not appear.
+3. **Better: shorten the constant-area throat to 2.0 in (50 mm).** The viscous RANS at 2.8 deg and 50 mm gives 0.6 % loss against 2.0 % with the 200 mm throat, so +22 N; the 1-D model gives +21 N. Body CFD (axisymmetric, M1.1, 9,840 ft, outer mold line follows the duct bore plus the fixed 8 mm wall): 50 mm throat at 2.4 deg 234.3 N against 235.0 N, **no drag change**; at 2.8 deg the body is fatter from x = 12 in to 57 in and the force is 247.3 N (+12.3 N). **Recommendation: 50 mm throat at 2.4 deg** (full thrust gain, no drag cost). The extra OML (up to 0.2 in near x = 12 in) is duct interior, **not tank volume**: the wall annulus stays 8 mm, and extra fuel volume needs a thicker wall in the tank zone independent of the duct.
 
 **Separation and distortion (requested check).** The Euler CFD above has no boundary layer and cannot show separation. Two viscous checks were attempted:
-- A boundary-layer integral method (Head's entrainment method with axisymmetric terms) was coded and gave separation for every case, including 1.4 deg. It is not credible for this deceleration (Mach 0.66 to 0.09, area ratio 5.7 over 60 in) and is **not used**. I do not trust it as a pass/fail test.
-- Viscous axisymmetric RANS (rhoSimpleFoam, k-omega SST, y+ about 1, 500 x 80 cells) of the duct from capture plane to engine face. Status below.
 
-| Case | Half-angle (deg) | Throat length (in) | Total-pressure loss | Reverse-flow cell fraction | Mass flow / demand |
-|---|---|---|---|---|---|
-| t24 | 2.4 | 7.87 | 1.93% | nan | 2.19 |
+- A boundary-layer integral method (Head's entrainment method with axisymmetric terms) was coded and gave separation for every case, including 1.4 deg. It is not credible for this deceleration (Mach 0.66 to 0.09, area ratio 5.7 over 60 in) and is **not used**.
+- Compressible RANS (rhoSimpleFoam, fixed outlet pressure, then mass-flow outlet) would not converge or ran away (mass flow 2 to 5 times demand, residuals stuck). **Not used.**
+- **Incompressible viscous axisymmetric RANS** (simpleFoam, k-omega SST, y+ about 1, 500 x 80 cells, converged to 1e-9): duct from the capture plane to the 4.6 in casing radius, inlet velocity set to the real throat velocity (Mach 0.66, 233 m/s) and viscosity from the throat state, so Reynolds number and area ratio (5.69) match; compressibility is neglected. Thin boundary layer starting at the lip (optimistic: no shock-induced or lip-separated layer). Throat length 7.9 in, 9,840 ft M1.1 demand.
 
-If mass flow / demand is not near 1.00 the run is not converged; treat loss and reverse-flow fraction as indicative only.
+| Half-angle (deg) | Throat length (in) | Cp recovered | Cp ideal | Reverse-flow cells | Loss / inlet dynamic head | Exit wall-layer velocity / mean |
+|---|---|---|---|---|---|---|
+| 2.43 | 7.87 | 0.866 | 0.969 | 0 | 0.09 | 0.68 |
+| 2.80 | 7.87 | 0.869 | 0.969 | 0 | 0.09 | 0.73 |
+| 2.80 | 1.97 | 0.901 | 0.969 | 0 | 0.03 | 0.75 |
+| 3.50 | 7.87 | 0.870 | 0.969 | 0 | 0.09 | 0.77 |
+
+**Result: no separation at 2.43, 2.8 or 3.5 deg half-angle in this model, and the viscous loss is about 2 % of total pressure (0.09 inlet dynamic heads).** Recovered pressure rise is 0.87 of the ideal 0.97 for all three, and the exit near-wall velocity is 0.68 (2.43 deg), 0.73 (2.8 deg) and 0.77 (3.5 deg) of the mean: the exit profile is fuller at the steeper angles because the area is gained earlier where the boundary layer is thin. **The 2.8 deg proposal passes this check.** Limits: no distortion at angle of attack, no thick inlet layer, incompressible.
 
 Empirical context, trend only: conical diffusers stall at higher angles when short; at 2.4 to 2.8 deg half-angle (4.8 to 5.6 deg included) the wall angle is below the usual 7 to 8 deg onset for unstalled flow with thin inlet boundary layers (Reneau, Johnston and Kline 1967; chart values not re-read). The area ratio of 5.7 over a length of 33 throat radii is a high ratio for that length, so this is not conclusive. **Not covered:** circumferential distortion at angle of attack, canard-wake ingestion at the nose, lip separation at takeoff. Those need a 3-D RANS case at 3 to 5 deg alpha; listed as open.
 

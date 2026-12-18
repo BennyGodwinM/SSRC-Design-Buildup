@@ -32,9 +32,10 @@ def make(tag, L0, th_deg, M, h, nx=500, nr=80, x0=0.03, x1=None):
     w(f"{case}/constant/turbulenceProperties", "dictionary", "turbulenceProperties", "simulationType RAS; RAS { RASModel kOmegaSST; turbulence on; printCoeffs off; }")
     def fld(name, cls, dim, val, inl, out, wall, extra_w=""):
         w(f"{case}/0/{name}", cls, name, f"dimensions {dim}; internalField uniform {val}; boundaryField {{ inlet {{ {inl} }} outlet {{ {out} }} wall {{ {wall} }} front {{ type wedge; }} back {{ type wedge; }} }}")
-    fld("p", "volScalarField", "[1 -1 -2 0 0 0 0]", f"{pe:.2f}", "type zeroGradient;", f"type fixedValue; value uniform {pe:.2f};", "type zeroGradient;")
-    fld("T", "volScalarField", "[0 0 0 1 0 0 0]", f"{Ti:.3f}", f"type fixedValue; value uniform {Ti:.3f};", "type zeroGradient;", "type zeroGradient;")
-    fld("U", "volVectorField", "[0 1 -1 0 0 0 0]", f"({0.3*Ui:.3f} 0 0)", f"type fixedValue; value uniform ({Ui:.3f} 0 0);", "type zeroGradient;", "type noSlip;")
+    # mass-flow controlled: total pressure/temperature at the inlet, prescribed mass flow at the outlet (wedge = 1/72 of the annulus)
+    fld("p", "volScalarField", "[1 -1 -2 0 0 0 0]", f"{pe:.2f}", f"type totalPressure; p0 uniform {pt:.2f}; value uniform {pi_:.2f};", "type zeroGradient;", "type zeroGradient;")
+    fld("T", "volScalarField", "[0 0 0 1 0 0 0]", f"{Ti:.3f}", f"type totalTemperature; T0 uniform {Tt:.3f}; gamma 1.4; value uniform {Ti:.3f};", "type zeroGradient;", "type zeroGradient;")
+    fld("U", "volVectorField", "[0 1 -1 0 0 0 0]", f"({0.3*Ui:.3f} 0 0)", "type pressureInletVelocity; value uniform (%.3f 0 0);" % Ui, f"type flowRateOutletVelocity; massFlowRate constant {md/72:.6f}; rho rho; value uniform (50 0 0);", "type noSlip;")
     fld("k", "volScalarField", "[0 2 -2 0 0 0 0]", f"{k:.4f}", f"type fixedValue; value uniform {k:.4f};", "type zeroGradient;", "type kqRWallFunction; value uniform %.4f;" % k)
     fld("omega", "volScalarField", "[0 0 -1 0 0 0 0]", f"{om:.2f}", f"type fixedValue; value uniform {om:.2f};", "type zeroGradient;", "type omegaWallFunction; value uniform %.2f;" % om)
     fld("nut", "volScalarField", "[0 2 -1 0 0 0 0]", "1e-5", "type calculated; value uniform 1e-5;", "type calculated; value uniform 1e-5;", "type nutLowReWallFunction; value uniform 0;")

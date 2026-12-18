@@ -9,7 +9,7 @@ Outputs: `results/*.json`, `figs/`, `drawings/`, `cad/` (STEP/STL), `REPORT.html
 
 ## Key findings (details in REPORT.md)
 1. Pitot inlet stays. Spike gains <=0.11 % recovery at M1.1.
-2. Duct loss is about 4.6 % (Rev E), not the 1.5 % in the engine model: -49 N, T/D -0.05 at M1.1, 9,840 ft. Constant-area throat 0.05 m instead of 0.20 m recovers about 21 N with no CFD body-drag penalty.
+2. Duct loss is 2.0 % (viscous RANS, optimistic) to 4.6 % (1-D, conservative) for Rev E, not the 1.5 % in the engine model: -8 to -49 N, T/D -0.01 to -0.05 at M1.1, 9,840 ft. 2.8 deg half-angle does not separate (RANS, `duct_simple.py`). In the 1-D model a constant-area throat 0.05 m instead of 0.20 m recovers about 21 N with no CFD body-drag penalty (duct interior grows 3 L, not tank volume).
 3. Throat chokes at low speed at altitude; blow-in doors ~1.8-2.2 in2 needed.
 4. Keep fixed convergent nozzle (NPR 3.4-3.9).
 5. Aft skin must be titanium; ground run is the thermal case (skin 620 F with 4 mm blanket and no cooling air). Layers fit 5.9 mm of 6.0 mm aft.
@@ -20,4 +20,4 @@ Outputs: `results/*.json`, `figs/`, `drawings/`, `cad/` (STEP/STL), `REPORT.html
 - Euler CFD engine-face recovery is not converged (24 ms); only forces and mass-flow ratio are used.
 - Head boundary-layer separation screen (`diffuser_bl.py`) gave separation everywhere and is NOT credible; kept for the record only.
 - STEP/STL import not tested in FreeCAD.
-- Separation/distortion at 2.8 deg: see REPORT.md section 4 for the RANS status.
+- Separation at 2.8 deg: none in incompressible RANS (thin layer, no alpha, no distortion). `duct_rans.py` (compressible) did not converge; do not use.

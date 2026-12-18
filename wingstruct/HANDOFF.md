@@ -38,3 +38,4 @@ Solid hinge/horn model; thermal check at wing root; CFD surface pressures to rep
 - Result: FIN+LC8 MS ~ -0.01 (upper skin beside slot), FIN+LC3 +0.41, FIN+LC2 +0.27; needs +2 0-deg plies / fin doubler in the FE skin and a root fitting design. Elements within 0.03 m of the fin station and sub-1.5 mm-deep LE/TE skin slivers are excluded from FI.
 - Modal with fin mass: panels 183/194 Hz, wing 1B ~201-229 Hz.
 - CAD split into elevon_panel_0/1 with the slot open; fin patch (4 extra 0-deg plies y 0.19-0.25) in FE; fitting = 4 M3 per slot edge. FIN+LC8 MS +0.55. Mass 1.306 kg, 4 servos.
+- 2026-12-18 late: lightest layup search (PR 46 flutter margins 2.1 for 6 plies): skin 6 plies + fin patch (patch_extra 6 zeros, y 0.10-0.25, new FE kind patch_u/l) + doubler 1.625 mm; min MS +0.20 (FIN+LC2), mass 1.215 kg. Trial driver idea: vary layup.skin/patch_extra/tipfin.patch and run run_static.run.

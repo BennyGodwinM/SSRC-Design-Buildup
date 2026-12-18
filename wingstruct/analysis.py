@@ -9,7 +9,7 @@ def hand_checks(g, ws, st, fem):
     m = ws["materials"]; res = []; ev = ws["structure"]["elevon"]; at = ws["structure"]["attach"]
     # --- sandwich skin wrinkling (Hoff-Mautner, coefficient 0.5; foam Rohacell 71 IG-F)
     Ef = fem.lam["skin"].E1; Ec, Gc = m["foam"]["E"], m["foam"]["G"]; sig_wr = 0.5*(Ef*Ec*Gc)**(1/3)
-    smax = max(max(abs(v["env_MPa"][k][0]) for k in ("skin_u", "skin_l", "cap_u", "cap_l")) for v in st["results"].values())*1e6
+    smax = max(max(abs(v["env_MPa"][k][0]) for k in ("skin_u", "skin_l", "cap_u", "cap_l", "patch_u", "patch_l") if k in v["env_MPa"]) for v in st["results"].values())*1e6
     res.append(dict(item="Skin wrinkling (Hoff-Mautner 0.5 coeff.)", allow_MPa=sig_wr/1e6, applied_MPa=smax/1e6, MS=sig_wr/smax-1, basis="ultimate; foam 75 kg/m3"))
     # --- foam core shear: shear flow from vertical shear at root (V / (box width)), conservative using min foam depth
     V = max(abs(v["sum_RF"][2]) for v in st["results"].values()); depth = g.th(g.y_b, 0.5); width = 0.5*g.chord(g.y_b)

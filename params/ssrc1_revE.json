@@ -53,7 +53,7 @@
   "aspect_ratio": 1.6,
   "taper": 0.1,
   "tc": 0.04,
-  "x_le_root_frac": 0.7290359040073267,
+  "x_le_root_frac": 0.7290359042071121,
   "mac_x_ref": 0.0
  },
  "htail": {
@@ -209,7 +209,7 @@
  "cfd_wing_tail": {
   "_doc": "Rev C 3-D second-order Euler CFD at M1.1, 3 km (255k cells, 12.5 mm). other_DoQ = horizontal surfaces (74.1 N) + body-junction interference (63.3 N, Rev B run minus axisymmetric body), scaled 1/beta. fin_table = fin-on-cylinder CFD at M1.02/1.1/1.2 scaled by 1.057 (full aircraft / cylinder at M1.1). Mesh-refinement correction not yet applied. Rev D (2026-12-13): rescaled with the same-pipeline 3-D run revD_L3 (fin 88.1 -> 108.3 N, horizontal surfaces 74.1 -> 84.4 N; body-junction interference term held at 63.3 N). The 3-D body drag fell 273 N (axisymmetric: 182 N); the larger 3-D body drop is NOT credited.",
   "M": 1.1,
-  "other_DoQ": 0.0025209976411867036,
+  "other_DoQ": 0.002485746172874492,
   "fin_table": {
    "1.02": 0.0020114347190952732,
    "1.1": 0.0018403015555717545,
@@ -219,14 +219,14 @@
  "layout": {
   "kind": "canard",
   "canard": {
-   "area": 0.035,
+   "area": 0.028,
    "ar": 1.8,
    "taper": 0.4,
    "x_le": 0.62,
    "tc": 0.04
   },
-  "fuel_x_fwd_frac": 0.36,
-  "fuel_x_aft_frac": 0.36,
+  "fuel_x_fwd_frac": 0.16,
+  "fuel_x_aft_frac": 0.16,
   "fuel_policy": "forward",
   "interference_k": 1.0,
   "_doc": "Rev E: canard-delta, chosen by the layout trade (trade/ + analysis/trade_score.json). htail block is a 0.004 m2 placeholder (no tail)."
@@ -237,12 +237,17 @@
    0.9,
    1.05
   ],
-  "dx_np_m": -0.3184015939874163,
+  "canard_ref_m2": 0.035,
+  "dx_np_m": -0.31961076142625666,
   "CLa_scale": 0.7009778796901988,
-  "np_model_m": 2.24133982309503,
+  "dx_np_nc_m": -0.36514504897897027,
+  "CLa_scale_nc": 0.6929466580781283,
+  "np_model_m": 2.2425489905338702,
   "np_cfd_m": 1.9229382291076136,
+  "np_model_nc_m": 2.3645904661728365,
+  "np_cfd_nc_m": 1.9994454171938663,
   "CLa_model": 4.318820222683365,
   "CLa_cfd": 3.027397442459737,
-  "source": "analysis/revE_cfd_alpha.json:revE_a3 (3-D Euler, M1.1, 3 km, alpha 3 deg); applied at M>=0.9 with smoothstep, held constant above M1.1 (ASSUMED)"
+  "source": "analysis/revE_cfd_alpha.json:revE_a3,revE_nocanard_a3 (3-D Euler, M1.1, 3 km, alpha 3 deg); applied at M>=0.9 with smoothstep, held constant above M1.1 (ASSUMED); canard-area dependence linear between the two CFD points (ASSUMED)"
  }
 }

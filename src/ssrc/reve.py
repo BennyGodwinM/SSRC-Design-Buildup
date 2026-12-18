@@ -9,8 +9,8 @@ from . import vlm
 
 PARAMS_E = os.path.join(ROOT, "params", "ssrc1_revE.json")
 # --- Rev E design choices (see docs/revE/REVE.md). Fuel tanks: forward (x_fwd) and aft (x_aft) with transfer pump.
-REVE = dict(canard=dict(area=0.035, ar=1.8, taper=0.4, x_le=0.62, tc=0.04), wing=dict(area=0.25, aspect_ratio=1.6, taper=0.10),
-            sm_target_low=0.03, fuel_policy="forward", sm_target_landing=0.0, wing_te_clear_m=0.04, fin_area=0.11, fuel_x_fwd_frac=0.36, fuel_x_aft_frac=0.62, interference_k=1.0)
+REVE = dict(canard=dict(area=0.028, ar=1.8, taper=0.4, x_le=0.62, tc=0.04), wing=dict(area=0.25, aspect_ratio=1.6, taper=0.10),
+            sm_target_low=0.03, fuel_policy="forward", sm_target_landing=None, wing_te_clear_m=0.04, fin_area=0.11, fuel_x_fwd_frac=0.16, fuel_x_aft_frac=0.62, interference_k=1.0)
 
 def spec_C():
     s = copy.deepcopy([x for x in SPEC if x["key"] == "C"][0]); s["wing"].update(REVE["wing"]); s["canard"] = dict(REVE["canard"]); s["sm"] = REVE["sm_target_low"]; s["elevon_kg"] = 0.15; s["fuel_transfer_kg"] = 0.25 if REVE["fuel_policy"] == "transfer" else 0.0
@@ -29,13 +29,14 @@ def build(base=None, write=True):
     # MR7: wing skin 0.66 -> 0.55 mm per face (flutter screen needs only 0.2 mm; strength margin >10x), -0.088 kg (2 faces x 0.25 m2 x 0.11 mm x 1600 kg/m3)
     P["mass_reductions"] = list(P["mass_reductions"])+[dict(id="MR7", row="Wing", kg=0.088, text="Rev E: wing skin per face 0.66 to 0.55 mm (flutter screen requires 0.2 mm)", risk="Skin buckling and panel flutter; rerun FEA with the new wing position")]
     P["wing_structure"]["ts_mm"] = 0.55
-    P = place_wing(P, REVE["sm_target_landing"])
+    P = place_wing(P, REVE["sm_target_landing"])   # sm_target_landing = None pins the wing at the aft (TE) limit: the CFD shows supersonic stability needs the neutral point as far aft as possible
     if write: json.dump(P, open(PARAMS_E, "w"), indent=1)
     return P
 
 def place_wing(P, sm_target, aft=0.0, frac=0.15, mode="nominal"):
     """Bisect wing root LE so that SM(M0.3, sea level) = sm_target in the stated fuel state (default: landing, 15 % fuel in the forward tank = most aft CG at low speed)."""
     P = copy.deepcopy(P); L0 = P["fuselage"]["length"]; cr = Design(P).wing["cr"]; lo, hi = 0.30*L0, L0-REVE["wing_te_clear_m"]-cr      # wing trailing edge must stay inside the airframe
+    if sm_target is None: P["wing"]["x_le_root_frac"] = hi/L0; return P
     for _ in range(30):
         m = 0.5*(lo+hi); P["wing"]["x_le_root_frac"] = m/L0; R = RevE(P, aft, mode=mode); R.set_fuel(aft, frac)
         if R.pitch(0.3, 0.0)["SM"] < sm_target: lo = m
@@ -89,18 +90,25 @@ class RevE(Layout):
         cal = self.P.get("cfd_pitch_cal")
         if cal and cal.get("enabled", True):
             t = float(np.clip((M-cal["M_on"][0])/(cal["M_on"][1]-cal["M_on"][0]), 0, 1)); g = t*t*(3-2*t)
-            np_m = xcg+D["SM"]*c; np_n = np_m+g*cal["dx_np_m"]; cla_n = D["CLa"]*(1+g*(cal["CLa_scale"]-1))
+            np_m = xcg+D["SM"]*c
+            if "dx_np_nc_m" in cal:   # two-point calibration (canard on / canard off CFD), linear in canard area
+                w = float(np.clip(self.P["layout"]["canard"]["area"]/cal["canard_ref_m2"], 0, 1.5)); dxn = cal["dx_np_nc_m"]+(cal["dx_np_m"]-cal["dx_np_nc_m"])*w; csc = cal["CLa_scale_nc"]+(cal["CLa_scale"]-cal["CLa_scale_nc"])*w
+            else: dxn, csc = cal["dx_np_m"], cal["CLa_scale"]
+            np_n = np_m+g*dxn; cla_n = D["CLa"]*(1+g*(csc-1))
             D.update(CLa=cla_n, SM=(np_n-xcg)/c, Cm_a=-((np_n-xcg)/c)*cla_n, cal_g=g)
         D["Cm_q"] = -2*cla_c*arm**2-0.6*(st.VB/(S*c))*0.5-1.0*CLa_wb*(((xcg-x_ac)/c)**2+1/12.0)
         return D
 
-def calibrate(tag="revE_a3"):
-    """Store the M1.1 CFD pitch calibration (neutral-point shift and CLa scale vs the uncalibrated model) in the parameter file."""
-    P = load_E(); P.pop("cfd_pitch_cal", None); row = [x for x in json.load(open(os.path.join(ROOT, "analysis", "revE_cfd_alpha.json"))) if x["tag"] == tag][0]
-    R = RevE(P, 1.0); R.set_fuel(1.0, 0.6); D = R.pitch(1.1, 3000.0); c = R.d.wing["mac"]; xcg = R.ms["x_cg"]
-    np_model = xcg+D["SM"]*c
-    P["cfd_pitch_cal"] = dict(enabled=True, M_on=[0.9, 1.05], dx_np_m=float(row["x_np"]-np_model), CLa_scale=float(row["CLa"]/D["CLa"]), np_model_m=float(np_model), np_cfd_m=float(row["x_np"]),
-                              CLa_model=float(D["CLa"]), CLa_cfd=float(row["CLa"]), source=f"analysis/revE_cfd_alpha.json:{tag} (3-D Euler, M1.1, 3 km, alpha 3 deg); applied at M>=0.9 with smoothstep, held constant above M1.1 (ASSUMED)")
+def calibrate(tag="revE_a3", tag_nc="revE_nocanard_a3"):
+    """Store the M1.1 CFD pitch calibration in the parameter file: neutral-point shift and CLa scale vs the uncalibrated model, at the reference canard (CFD tag) and with the canard removed (CFD tag_nc); interpolated linearly in canard area."""
+    import copy
+    P = load_E(); P.pop("cfd_pitch_cal", None); rows = {x["tag"]: x for x in json.load(open(os.path.join(ROOT, "analysis", "revE_cfd_alpha.json")))}
+    def model(ac):
+        Q = copy.deepcopy(Pref); Q["layout"]["canard"]["area"] = ac; R = RevE(Q, 1.0); R.set_fuel(1.0, 0.6); D = R.pitch(1.1, 3000.0); return R.ms["x_cg"]+D["SM"]*R.d.wing["mac"], D["CLa"]
+    S0 = 0.035; Pref = copy.deepcopy(P); Pref["wing"]["x_le_root_frac"] = 0.7290359040073267; npm, cm = model(S0); npn, cn = model(0.0005); r, rn = rows[tag], rows[tag_nc]
+    P["cfd_pitch_cal"] = dict(enabled=True, M_on=[0.9, 1.05], canard_ref_m2=S0, dx_np_m=float(r["x_np"]-npm), CLa_scale=float(r["CLa"]/cm), dx_np_nc_m=float(rn["x_np"]-npn), CLa_scale_nc=float(rn["CLa"]/cn),
+                              np_model_m=float(npm), np_cfd_m=float(r["x_np"]), np_model_nc_m=float(npn), np_cfd_nc_m=float(rn["x_np"]), CLa_model=float(cm), CLa_cfd=float(r["CLa"]),
+                              source=f"analysis/revE_cfd_alpha.json:{tag},{tag_nc} (3-D Euler, M1.1, 3 km, alpha 3 deg); applied at M>=0.9 with smoothstep, held constant above M1.1 (ASSUMED); canard-area dependence linear between the two CFD points (ASSUMED)")
     json.dump(P, open(PARAMS_E, "w"), indent=1); return P["cfd_pitch_cal"]
 
 if __name__ == "__main__":

@@ -2,14 +2,15 @@
 import json, os, sys, csv, itertools
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-from p1000_deck import P1000, DS, ROOT
+from p1000_deck import P1000, DS, ROOT, duct_revE, duct_short
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 N2LBF = 0.2248089; KG2LB = 2.2046226; M2FT = 3.28084
 BLUE, AMB, TEAL, COR, VIO = "#2F6FEB", "#E0900A", "#139C84", "#D8492F", "#7A63DB"
 plt.rcParams.update({"font.family": "DejaVu Sans", "axes.edgecolor": "#E3E5E9", "axes.grid": True, "grid.color": "#E3E5E9", "axes.spines.top": False, "axes.spines.right": False, "figure.dpi": 110})
 INST = json.load(open(os.path.join(ROOT, "params", "ssrc1_revE.json")))["engine"]["install_loss"]
 Ms = [round(x, 2) for x in np.arange(0.0, 1.31, 0.1)] + [1.02]; Ms = sorted(set(Ms)); Hs = [0, 1000, 2000, 3000, 4000, 5000, 6000, 8000]
-base = P1000()
+base = P1000(duct=duct_revE)        # primary deck: Rev E duct loss (4.6-5.2 %), see inlet_nozzle PR #27
+base_old = P1000(); base_short = P1000(duct=duct_short)
 grid = []
 for h in Hs:
     for M in Ms:
@@ -28,10 +29,10 @@ table = []
 for h, M in pts:
     Fs = []; E = []
     for fe, ec in cases:
-        e = P1000(flow_exp=fe, eta_c=ec); p = e.point(M, h)
+        e = P1000(flow_exp=fe, eta_c=ec, duct=duct_revE); p = e.point(M, h)
         if not np.isnan(p["F"]): Fs.append(p["F"]); E.append(p["egt_C"])
-    b = base.point(M, h); D = Dm.get((float(h), M))
-    table.append(dict(h=h, M=M, F_base=b["F"], F_min=min(Fs), F_max=max(Fs), egt_base=b["egt_C"], egt_max=max(E), D=D,
+    b = base.point(M, h); D = Dm.get((float(h), M)); Fo = base_old.point(M, h)['F']; Fs_ = base_short.point(M, h)['F']
+    table.append(dict(F_old=Fo, F_short=Fs_, TD_old=Fo*INST/D if D else None, TD_short=Fs_*INST/D if D else None, h=h, M=M, F_base=b["F"], F_min=min(Fs), F_max=max(Fs), egt_base=b["egt_C"], egt_max=max(E), D=D,
                       TD_base=b["F"]*INST/D if D else None, TD_lo=min(Fs)*INST/D if D else None, TD_hi=max(Fs)*INST/D if D else None, n_ok=len(Fs), n_cases=len(cases)))
 # installation sweep T/D at M1.1
 inst_sweep = []

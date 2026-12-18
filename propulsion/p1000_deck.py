@@ -23,7 +23,9 @@ DS = dict(F=1100.0, mdot=1.8, PR=4.0, sfc=0.136/3600, egt_C=750.0, egt_start_C=9
           ops_max_mach=0.9, ops_max_alt_m=10000.0, start_max_alt_m=6000.0, start_max_v=150.0)
 
 class P1000:
-    def __init__(s, flow_exp=1.2, egt_cap_C=750.0, sfc=None, eta_c=0.74, pr0=None, mdot=None, n_idle=19000/61500):
+    def __init__(s, flow_exp=1.2, egt_cap_C=750.0, sfc=None, eta_c=0.74, pr0=None, mdot=None, n_idle=19000/61500, duct=None):
+        # duct: None = static-calibration value 0.985 everywhere (original Rev E model); else callable h_m -> total-pressure recovery of the flight duct (M>0)
+        s.duct = duct
         s.flow_exp = flow_exp; s.cap = egt_cap_C+273.15; s.eta_c = eta_c
         s.sfc = sfc or DS["sfc"]; s.pr0 = pr0 or DS["PR"]; s.md0 = mdot or DS["mdot"]
         s.n_idle = n_idle
@@ -35,7 +37,7 @@ class P1000:
         T0, p0, rho0, a0, _ = isa(h); T0, p0, a0 = float(T0), float(p0), float(a0)
         V0 = M*a0; Tt2 = T0*(1+0.2*M*M); pt0 = p0*(1+0.2*M*M)**3.5
         eta_r = 1 - 0.075*(M-1)**1.35 if M > 1 else 1.0     # MIL-E-5008B fit [S6]; UNVERIFIED primary
-        pt2 = pt0*eta_r*0.985; th2 = Tt2/288.15
+        pt2 = pt0*eta_r*(0.985 if (M == 0 or s.duct is None) else s.duct(h)); th2 = Tt2/288.15
         if rig: pt2, Tt2, p0, V0 = rig; th2 = Tt2/288.15      # test-rig plenum: (pt2 [Pa], Tt2 [K], exhaust ambient p0 [Pa], V0 = 0)
         Nc = n/np.sqrt(th2)
         x0 = s.pr0**0.2857-1; PR = (1+x0*Nc**2)**(1/0.2857)
@@ -100,8 +102,15 @@ if __name__ == "__main__":
     for M, h in [(0, 0), (0.6, 0), (0.9, 3000), (1.1, 4000), (1.1, 5000), (1.2, 5000)]:
         p = e.point(M, h); print(M, h, "F %.0f mf %.4f EGT %.0f T4 %.0f n %.3f PR %.2f lim %s" % (p["F"], p["mf"], p["egt_C"], p["T4_C"], p["n"], p["PR"], p["egt_limited"]))
 
-def rig_point(e, pt2_bar, Tt2_K, p0_Pa=101325.0, n=1.0):
+def rig_point(e, pt2_bar, Tt2_K, p0_Pa=101325.0, n=1.0):  # pt2_bar = plenum total pressure upstream of a bellmouth with 0.985 recovery
     """Predicted bare-engine result on a pressurised-plenum rig (no ram drag, exhaust to sea-level ambient)."""
     rig = (pt2_bar*1e5*0.985, Tt2_K, p0_Pa, 0.0)   # 0.985 = same duct/bellmouth loss as the static calibration point
     T4 = e._solve_T4(0, 0, n, rig=rig); st = e._state(T4, 0, 0, n, rig=rig)
     return dict(F=e._thrust(st), mf=st["f"]*st["md"], md=st["md"], egt_C=st["Tt5"]-e.d_egt-273.15, PR=st["PR"], Nc=st["Nc"])
+
+
+# ---- duct recovery scenarios (inlet_nozzle workstream, PR #27: inlet_nozzle/results/duct_design.json, REPORT.md Sec. 3) ----
+# Loss 4.6 % at 3 km (9,840 ft) and 5.2 % at 5 km (16,400 ft) for the Rev E duct; 3.3 % at 3 km with a 0.05 m throat and 2.8 deg half-angle.
+# Linear in altitude (outside 3-5 km held at the nearest end value is NOT assumed: extrapolated linearly, clipped to 0-8 %). ASSUMED screening model, +/-25 % on the thrust effect.
+def duct_revE(h): return 1-min(max(0.046+(h-3000)/2000*0.006, 0.0), 0.08)
+def duct_short(h): return 1-min(max(0.033*(1+(h-3000)/2000*0.13), 0.0), 0.08)

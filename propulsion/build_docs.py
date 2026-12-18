@@ -2,11 +2,11 @@
 import json, os, sys, base64, datetime
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-from p1000_deck import P1000, DS, ROOT, rig_point
+from p1000_deck import P1000, DS, ROOT, rig_point, duct_revE, duct_short
 from ssrc.atmos import isa
 S = json.load(open(os.path.join(HERE, "deck", "p1000_summary.json"))); C = S["calib"]; INST = C["inst"]
 N2L = 0.2248089; FT = 3.28084; KG2LB = 2.2046226
-e = P1000(); Dm = {(r["h"], r["M"]): r["D_cfd"] for r in json.load(open(os.path.join(ROOT, "analysis", "revE_perf.json")))["rows"]}
+e = P1000(duct=duct_revE); Dm = {(r["h"], r["M"]): r["D_cfd"] for r in json.load(open(os.path.join(ROOT, "analysis", "revE_perf.json")))["rows"]}
 T = {(r["h"], r["M"]): r for r in S["table"]}
 def lbf(x): return "%.0f lbf (%.0f N)" % (x*N2L, x)
 def F(x, d=0): return ("%." + str(d) + "f") % x
@@ -14,11 +14,12 @@ def fF(c): return "%.0f F (%.0f C)" % (c*1.8+32, c)
 # ---- flight-equivalent rig conditions
 def flight_state(M, h):
     T0, p0, _, a0, _ = isa(h); T0, p0 = float(T0), float(p0); eta = 1-0.075*(M-1)**1.35 if M > 1 else 1.0
-    return p0*(1+0.2*M*M)**3.5*eta/1e5, T0*(1+0.2*M*M), p0
+    # face pressure incl. Rev E duct loss; /0.985 undoes rig_point's bellmouth factor
+    return p0*(1+0.2*M*M)**3.5*eta*duct_revE(h)/0.985/1e5, T0*(1+0.2*M*M), p0
 rows_rig = []
 for lab, M, h in (("B2", 0.9, 4000), ("B3", 1.02, 5000), ("B4", 1.1, 5000), ("B5", 1.1, 4000), ("B6", 1.2, 4000), ("B7", 1.2, 3000)):
     pt, Tt, p0 = flight_state(M, h); r = rig_point(e, pt, Tt); V0 = M*float(isa(h)[3]); fl = e.point(M, h)
-    rows_rig.append(dict(lab=lab, M=M, h=h, pt=pt, Tt=Tt, F=r["F"], md=r["md"], mf=r["mf"], egt=r["egt_C"], ram=r["md"]*V0, Fnet_flight=fl["F"], egt_fl=fl["egt_C"], air_kW=r["md"]*1005*Tt*0+r["md"]*1005*288.15*(((pt/1.01325))**.2857-1)/0.75/1000))
+    rows_rig.append(dict(lab=lab, M=M, h=h, pt=pt, Tt=Tt, F=r["F"], md=r["md"], mf=r["mf"], egt=r["egt_C"], ram=r["md"]*V0, Fnet_flight=fl["F"], egt_fl=fl["egt_C"], air_kW=max(0.0, r["md"]*1005*288.15*(((pt/1.01325))**.2857-1)/0.75/1000)))
 # unlimited vs limited thrust
 lim = {}
 for h in (3000, 4000, 5000, 6000):
@@ -40,7 +41,7 @@ with open(os.path.join(HERE, "SOURCES.md"), "w") as f:
     f.write("# Propulsion workstream sources\n\nAll [S#] tags in propulsion/ and docs/thrust_rig_test_plan.md refer to this list. UNVERIFIED = not read from a primary source in this workstream.\n\n")
     for k, t, u in src: f.write("- **%s** %s  \n  %s\n" % (k, t, u))
 # ---- installation budget (ASSUMED allocation)
-inst_items = [("Inlet total-pressure recovery (normal shock + MIL-E-5008B fit + 0.985 duct loss)", "inside cycle model (0.985 x shock)", "M1.1: 0.994 x 0.985 = 0.979 of free-stream pt", "S6, S7"),
+inst_items = [("Inlet total-pressure recovery (normal shock fit + duct loss)", "inside cycle model: shock fit x Rev E duct (0.954 at 3 km, 0.951 at 5 km)", "duct loss 3.3 % (short throat) to 4.6-5.2 % (Rev E); original model 1.5 %", "S6, S7; inlet_nozzle PR #27"),
  ("Jet-pipe friction and nozzle contraction (engine tail-cone envelope)", "2.5 %", "1.5-4 %", "ASSUMED"),
  ("Aft-body / boat-tail pressure on nozzle exit and base", "1.0 %", "0-3 %", "ASSUMED (CFD axisymmetric includes jet; see Rev D)"),
  ("Inlet distortion and unsteadiness at compressor face", "1.5 %", "0.5-4 %", "ASSUMED, rig Phase C"),
@@ -89,14 +90,14 @@ html = """<!doctype html><html><head><meta charset=utf-8><title>SSRC-1 P1000 pro
 <ul>
 <li><b>The 842 C versus 750 C EGT problem is mostly a definition problem, not a verdict.</b> The datasheet 750 C is a thermocouple (probe) reading [S1,S2]. The old model printed turbine-exit <i>total</i> temperature, which was 842 C. Calibrating thrust and SFC to the datasheet puts total temperature at <span class=key>%.0f C</span> and leaves a probe-to-total offset of about <span class=key>%.0f K</span>, a plausible size for probe error, wall radiation and cooling-air mixing but <b>unmeasured</b>. The thrust rig must measure it (Sec. 8).</li>
 <li><b>EGT is already pinned at the limit at full rpm.</b> The calibrated engine sits at 750 C static and stays within 735-750 C across M1.0-1.2 at 4-6 km. There is no margin: if the real offset is smaller, the ECU will trim fuel and thrust drops (Sec. 4).</li>
-<li><b>Thrust at the design point barely moves versus Rev E:</b> installed %s at M1.1, 4 km (T/D %.2f) and %s at 5 km (T/D %.2f), using Rev E CFD-corrected drag. The old model gave the same within 1 %%.</li>
+<li><b>Thrust at the design point barely moves versus Rev E:</b> installed %s at M1.1, 4 km (T/D %.2f) and %s at 5 km (T/D %.2f), using Rev E CFD-corrected drag. With the original 1.5 %% duct loss the same engine would give %.2f and %.2f; the Rev E duct loss (4.6 %% at 9,840 ft, 5.2 %% at 16,400 ft, inlet workstream PR #27) costs about 50 N and 0.05 T/D, and the shorter 2.0 in throat recovers about 20 N (T/D %.2f and %.2f).</li>
 <li><b>New, larger risk: compressor-map uncertainty.</b> Varying the corrected-flow exponent (1.15-1.6) and compressor efficiency (0.70-0.78) moves uninstalled thrust at M1.1, 5 km by %.0f%% to %.0f%% of baseline, i.e. T/D %.2f to %.2f. A flow exponent near 1.0 has no consistent solution (EGT runs away), so the real engine lies between about 1.1 and 1.6.</li>
 <li><b>The manufacturer envelope stops at Mach 0.9</b> for operation and 6,000 m / 150 m/s for start [S2]. M1.1 is outside what JetCat states. Written vendor confirmation (ram pressure, compressor-face temperature to about %.0f C, bearing and fuel-pump limits) is a go/no-go item.</li>
 <li>Rig plan rewritten with design numbers, predicted results per run, and a corrected acceptance logic: a pressurised-plenum rig measures <i>gross</i> thrust, and ram drag must be subtracted (Sec. 8).</li></ul>
 <h2><span class=tag>Section 1</span><br>Sourced engine data</h2>
 %s<div class=cap>TBL 1.1 &nbsp; Datasheet values used. Sources: [S1] V1.2 07/2025, [S2] 2023-01-02, [S3]. The datasheets disagree in places (SFC 0.127 vs 0.136; max fuel 2,900 vs 3,200 mL/min; EGT range top 720 vs 750 C; max EGT t4 800 vs 750 C continuous). The newest sheet [S1] is used; 0.136 SFC at 1,100 N gives 3,120 mL/min, which agrees with its 3,200 mL/min.</div>
 <h2><span class=tag>Section 2</span><br>Cycle deck method</h2>
-<p>Stand-alone single-spool model <code>propulsion/p1000_deck.py</code>. The existing <code>src/ssrc/engine.py</code> is untouched. Differences: (1) turbine efficiency and T4 are calibrated to thrust and SFC at the datasheet static point for a chosen compressor efficiency (0.74 baseline; residuals below 1e-7); (2) the fixed-area choked exhaust nozzle is enforced at every flight condition so T4 and EGT result from matching instead of being held at the static value; (3) the ECU reduces rpm if probe EGT would exceed 750 C. Static calibration result: eta_c %.2f (assumed), eta_t %.3f, T4 %.0f C (%.0f F), Tt5 %.0f C. Inlet recovery follows the MIL-E-5008B fit [S6, unverified] times a 0.985 duct loss; the compressor map is a one-parameter corrected-speed/flow law (exponent 1.2 baseline).</p>
+<p>Stand-alone single-spool model <code>propulsion/p1000_deck.py</code>. The existing <code>src/ssrc/engine.py</code> is untouched. Differences: (1) turbine efficiency and T4 are calibrated to thrust and SFC at the datasheet static point for a chosen compressor efficiency (0.74 baseline; residuals below 1e-7); (2) the fixed-area choked exhaust nozzle is enforced at every flight condition so T4 and EGT result from matching instead of being held at the static value; (3) the ECU reduces rpm if probe EGT would exceed 750 C. Static calibration result: eta_c %.2f (assumed), eta_t %.3f, T4 %.0f C (%.0f F), Tt5 %.0f C. Inlet recovery follows the MIL-E-5008B fit [S6, unverified] times a duct recovery: 0.985 at the static calibration point, and in flight the Rev E duct value from the inlet workstream (loss 4.6 %% at 3 km rising to 5.2 %% at 5 km; ASSUMED screening model, PR #27); the compressor map is a one-parameter corrected-speed/flow law (exponent 1.2 baseline).</p>
 <p class=cap>Not modelled: compressor surge line, bearing temperature, fuel-system vapour at altitude, Reynolds-number effects, and part-throttle behaviour except as below. Idle: 45 N at 19,000 rpm; above idle thrust and fuel follow datasheet-anchored power laws F ~ n^%.2f and fuel ~ n^%.2f (idle and max points only; spool dynamics 5 s idle to max [S2]).</p>
 <h2><span class=tag>Section 3</span><br>Deck results</h2>
 <img src="%s"><div class=cap>FIG 1 &nbsp; Installed thrust and fuel flow versus Mach and altitude. Full table: <code>propulsion/deck/p1000_deck_baseline.csv</code> and workbook <code>p1000_deck.xlsx</code> (120 rows, 0-1.3 M, 0-26,200 ft).</div>
@@ -107,6 +108,7 @@ html = """<!doctype html><html><head><meta charset=utf-8><title>SSRC-1 P1000 pro
 <p><b>Reading it.</b> Baseline T/D clears 1.0 at M1.1 from 3 km (%.2f), but the low end of the map-uncertainty range falls below 1.0 until about %s. The model cannot narrow this; a measurement can (Sec. 8). Where the ECU EGT cap is active (the rpm column below 100 %%), thrust is lost compared with the unconstrained model: at M1.1, 4 km the cap costs %.0f N.</p>
 <h2><span class=tag>Section 5</span><br>Installation losses</h2>
 %s<div class=cap>TBL 5.1 &nbsp; Allocation of the 0.935 installed/uninstalled thrust factor in Rev E. Only the inlet row is computed; every other row is an engineering assumption and the allocation is a budget for the rig and CFD to test, not a result.</div>
+%s<div class=cap>TBL 5.1b &nbsp; Duct-recovery scenarios (installation factor 0.935, Rev E CFD-corrected drag). Loss values from inlet_nozzle/REPORT.md; the 4.6 and 5.2 %% losses are the inlet workstream's screening estimates and the engine-face recovery is not yet measured (rig Phase B/C).</div>
 %s<div class=cap>TBL 5.2 &nbsp; T/D at M1.1 versus installation factor (Rev E drag). Each 1 %% of installation loss is worth about %.3f T/D.</div>
 <h2><span class=tag>Section 6</span><br>ECU, start, electrical and fuel requirements</h2>
 %s<div class=cap>TBL 6.1 &nbsp; From [S1, S2]. Flagged items are decisions for the airframe design.</div>
@@ -124,17 +126,18 @@ ecu_rows = [["Supply", "10-35 V DC; 3-4S LiPo 5,000 mAh ideal; start needs >400 
 inst_html = tbl(["Item", "Budget", "Range", "Basis"], inst_items)
 sw = {}
 for r in S["inst_sweep"]: sw.setdefault(r["inst"], {})[r["h"]] = r["TD"]
+dscen = tbl(["Altitude", "Mach", "T/D, 1.5 % duct loss (old model)", "T/D, Rev E duct (primary)", "T/D, short 2.0 in throat"], [["%d ft" % round(h*FT, -2), "%.2f" % M, "%.3f" % T[(h, M)]["TD_old"], "%.3f" % T[(h, M)]["TD_base"], "%.3f" % T[(h, M)]["TD_short"]] for h in (3000, 4000, 5000, 6000) for M in (1.02, 1.1, 1.2)])
 inst_sw = tbl(["Install factor", "T/D at M1.1, 4 km", "T/D at M1.1, 5 km"], [["%.3f" % k, "%.3f" % v[4000], "%.3f" % v[5000]] for k, v in sorted(sw.items())])
 slope = (sw[0.97][5000]-sw[0.9][5000])/7.0
 a41 = lim[(4000, 1.1)]
 alt_lo = "6 km" if T[(6000, 1.1)]["TD_lo"] >= 1 else "above 6 km"
-out = html % (css, today, C["Tt5_static_C"], C["d_egt_K"], lbf(Tt41["F_base"]*INST), Tt41["TD_base"], lbf(Tt51["F_base"]*INST), Tt51["TD_base"],
+out = html % (css, today, C["Tt5_static_C"], C["d_egt_K"], lbf(Tt41["F_base"]*INST), Tt41["TD_base"], lbf(Tt51["F_base"]*INST), Tt51["TD_base"], Tt41["TD_old"], Tt51["TD_old"], Tt41["TD_short"], Tt51["TD_short"],
               100*(Tt51["F_min"]/Tt51["F_base"]-1), 100*(Tt51["F_max"]/Tt51["F_base"]-1), Tt51["TD_lo"], Tt51["TD_hi"], (rows_rig[2]["Tt"]-273.15)*1.0,
               tbl(["Quantity", "Value", "Source"], ds_rows), C["eta_c"], C["eta_t"], C["T4_static_C"], C["T4_static_C"]*1.8+32, C["Tt5_static_C"], S["part_throttle"]["bF"], S["part_throttle"]["bM"],
               img("fig1_thrust_fuel.png"), tbl(["Condition", "Installed thrust", "Fuel flow", "Fuel volume", "EGT", "rpm"], fuel_rows),
               img("fig2_egt_td.png"), INST, tbl(["Altitude", "Mach", "Net thrust (uninstalled)", "Map range", "EGT", "rpm", "Rev E drag", "T/D", "T/D range"], td_rows), INST,
               T[(3000, 1.1)]["TD_base"], alt_lo, a41[1]-a41[0],
-              inst_html, inst_sw, abs(slope)/1.0*0.01*7/7*1.0 if False else (sw[0.97][5000]-sw[0.9][5000])/7.0,
+              inst_html, dscen, inst_sw, abs(slope)/1.0*0.01*7/7*1.0 if False else (sw[0.97][5000]-sw[0.9][5000])/7.0,
               tbl(["Area", "Engine data", "Airframe requirement / note"], ecu_rows),
               tbl(["Run", "Flight equivalent", "Plenum pt", "Plenum Tt", "Air flow", "Predicted gross thrust", "Ram drag to subtract", "Predicted EGT", "Air supply kW"], rig_rows),
               "".join("<li><b>%s</b> %s &nbsp; <code>%s</code></li>" % x for x in src), today)

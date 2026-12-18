@@ -7,9 +7,9 @@ Status: DRAFT for Benny's review. Supersedes the 2026-12-11 draft. Applies to th
 Hobby turbojets publish static sea-level data only [S1, S2, S5]. JetCat's stated operating envelope is 0 to 0.9 Mach and 0 to 32,800 ft (10,000 m), with starts only to 19,700 ft (6,000 m) and 490 ft/s (150 m/s) [S2]. SSRC-1 needs M1.1 at 13,000 to 16,400 ft, outside that envelope. Revision 2 adds:
 
 1. **EGT definition.** The datasheet 750 C is a probe reading. The cycle deck, calibrated to datasheet thrust and SFC, predicts a turbine-exit total temperature of about 862 C (1,584 F), a probe-to-total offset of about 112 K (the old model's "842 C" was this same total temperature). The offset is unmeasured; it decides how much EGT margin exists at M1.1.
-2. **Correct acceptance logic.** A plenum rig measures **gross** thrust at elevated face pressure. Gross thrust rises 21 % (B5) to 58 % (B7) above static at flight-equivalent conditions; it is not "thrust ratio at least 0.95". Net flight thrust is gross minus ram drag (air flow times flight speed), then the installation factor. The pass criterion is agreement with the predicted gross thrust, air flow, fuel flow and EGT (Sec. 6), not a ratio to static.
+2. **Correct acceptance logic.** A plenum rig measures **gross** thrust at elevated face pressure. Gross thrust rises 14 % (B5) to 50 % (B7) above static at flight-equivalent conditions; it is not "thrust ratio at least 0.95". Net flight thrust is gross minus ram drag (air flow times flight speed), then the installation factor. The pass criterion is agreement with the predicted gross thrust, air flow, fuel flow and EGT (Sec. 6), not a ratio to static.
 3. **Compressor-map uncertainty** (corrected-flow exponent 1.15 to 1.6) puts M1.1 thrust at 16,400 ft up to 15 % below baseline; the plenum rig measures it directly.
-4. **Cost driver identified:** air supply power for the plenum (last column of TBL 4.1), up to about 150 kW at the M1.2 points.
+4. **Cost driver identified:** air supply power for the plenum (last column of TBL 4.1), up to about 130 kW at the M1.2 points.
 
 ## 2. Questions, in priority order
 
@@ -19,7 +19,7 @@ Hobby turbojets publish static sea-level data only [S1, S2, S5]. JetCat's stated
 | Q2 | Probe EGT versus true turbine-exit total temperature (offset) | 112 K, unmeasured | How much EGT margin exists in flight; whether ECU trims thrust |
 | Q3 | Gross thrust, air flow, fuel flow and EGT at flight-equivalent face pressure and temperature (Sec. 4) | TBL 4.1 | Whether installed thrust supports M1.1 at 13,000 to 16,400 ft |
 | Q4 | ECU behaviour at high face temperature (up to 163 F, 346 K): EGT trimming, rpm hold, surge margin | rpm held, EGT pinned at 750 C | Whether thrust is ECU-limited (potential -10 to -15 % below 16,400 ft) |
-| Q5 | Inlet distortion and unsteadiness tolerance (normal-shock pitot inlet) | recovery 0.994 x 0.985 | Plain pitot versus ramp inlet |
+| Q5 | Inlet distortion and unsteadiness tolerance (normal-shock pitot inlet) | recovery 0.994 x Rev E duct 0.95 | Plain pitot versus ramp inlet |
 | Q6 | Tail-pipe and tail-cone effect on thrust (installed aft body) | 6.5 % total installation loss assumed | Aft-body design, vendor drawing |
 | Q7 | Start, restart and fuel feed at rail attitude, 8 g lateral, cold-soak | start 35 s typical [S2] | Launch cradle design, no in-flight restart assumption |
 | Q8 | Spool-up and spool-down times and surge at throttle snaps | 5 s idle to max [S2] | Dash and SAS design |
@@ -45,7 +45,7 @@ A sealed plenum replaces the bellmouth. The engine face sees controlled total pr
 
 - **Plenum:** cylindrical, 0.5 m (20 in) diameter, flow Mach below 0.1; flow straightener and fine screen, total-pressure rake (4 probes) and 3 total-temperature probes 1 duct diameter upstream of the engine face; convergent bellmouth into the engine inlet.
 - **Thrust stand momentum balance:** the air feed connects to the plenum through a flexible bellows or a **pressure-balanced flow-through coupling** so the stand does not read the plenum pressure force (standard practice, [S9] UNVERIFIED; check against Walsh and Fletcher).
-- **Air supply:** TBL 4.1 last column. Options, cheapest first: (a) rented blower/compressor package up to 1.5 bar and 2.5 kg/s (5.5 lb/s) for B2 to B5 (about 90 kW at B4); (b) a screw compressor bank plus air heater for B6 and B7 (150 kW class; cost driver); (c) a university or industrial facility with a large compressed-air source (blow-down). If neither (b) nor (c) is available, limit the campaign to B2 to B5 (M1.1 at 16,400 ft or better) and state the residual risk for M1.2.
+- **Air supply:** TBL 4.1 last column. Options, cheapest first: (a) rented blower/compressor package up to 1.5 bar and 2.5 kg/s (5.5 lb/s) for B2 to B5 (about 50 kW at B5); (b) a screw compressor bank plus air heater for B6 and B7 (130 kW class; cost driver); (c) a university or industrial facility with a large compressed-air source (blow-down). If neither (b) nor (c) is available, limit the campaign to B2 to B5 (M1.1 at 16,400 ft or better) and state the residual risk for M1.2.
 - **Temperature:** flight Tt2 is 305 to 346 K (89 to 163 F). Compression heating covers most of it; an inline heater trims the remainder.
 - **Exhaust:** to ambient at sea level. Rig NPR is lower than flight, but the convergent nozzle is choked in both (second-order effect on gross thrust; predictions use sea-level ambient).
 
@@ -71,16 +71,16 @@ Engine, duct, firewall, tail cone and fuel system in an airframe bay section on 
 
 ### Phase B (flight-equivalent plenum conditions; predictions from the calibrated deck)
 
-Flight-equivalent face total pressure and temperature are computed from M and altitude with the MIL-E-5008B recovery fit [S6, UNVERIFIED] and the 0.985 duct loss. Exhaust to sea-level ambient, so predicted gross thrust here is higher than in flight.
+Flight-equivalent face total pressure and temperature are computed from M and altitude with the MIL-E-5008B recovery fit [S6, UNVERIFIED] and the Rev E duct recovery (0.954 at 3 km to 0.951 at 5 km, inlet workstream PR #27, assumed; the plenum value includes 0.985 for the bellmouth). Exhaust to sea-level ambient, so predicted gross thrust here is higher than in flight.
 
 | Run | Flight equivalent | Plenum pt | Plenum Tt | Predicted air flow | Predicted gross thrust | Ram drag to subtract | Predicted EGT (probe) | Air supply kW |
 |---|---|---|---|---|---|---|---|---|
-| B2 | M0.90 at 13100 ft | 1.04 bar (15.1 psia) | 305 K (89 F) | 1.72 kg/s (3.8 lb/s) | 235 lbf (1045 N) | 113 lbf (501 N) | 1398 F | 5 |
-| B3 | M1.02 at 16400 ft | 1.05 bar (15.2 psia) | 309 K (96 F) | 1.70 kg/s (3.7 lb/s) | 230 lbf (1023 N) | 125 lbf (555 N) | 1397 F | 6 |
-| B4 | M1.10 at 16400 ft | 1.15 bar (16.7 psia) | 318 K (112 F) | 1.81 kg/s (4.0 lb/s) | 256 lbf (1140 N) | 143 lbf (637 N) | 1389 F | 26 |
-| B5 | M1.10 at 13100 ft | 1.31 bar (19.0 psia) | 326 K (126 F) | 2.01 kg/s (4.4 lb/s) | 299 lbf (1331 N) | 161 lbf (716 N) | 1374 F | 59 |
-| B6 | M1.20 at 13100 ft | 1.48 bar (21.5 psia) | 338 K (148 F) | 2.18 kg/s (4.8 lb/s) | 337 lbf (1498 N) | 191 lbf (848 N) | 1344 F | 97 |
-| B7 | M1.20 at 9800 ft | 1.69 bar (24.4 psia) | 346 K (163 F) | 2.41 kg/s (5.3 lb/s) | 390 lbf (1733 N) | 214 lbf (951 N) | 1319 F | 146 |
+| B2 | M0.90 at 13100 ft | 1.01 bar (14.6 psia) | 305 K (89 F) | 1.66 kg/s (3.7 lb/s) | 220 lbf (980 N) | 109 lbf (484 N) | 1398 F | 0 |
+| B3 | M1.02 at 16400 ft | 1.01 bar (14.6 psia) | 309 K (96 F) | 1.63 kg/s (3.6 lb/s) | 214 lbf (953 N) | 120 lbf (534 N) | 1397 F | 0 |
+| B4 | M1.10 at 16400 ft | 1.11 bar (16.0 psia) | 318 K (112 F) | 1.74 kg/s (3.8 lb/s) | 240 lbf (1066 N) | 138 lbf (613 N) | 1389 F | 17 |
+| B5 | M1.10 at 13100 ft | 1.27 bar (18.4 psia) | 326 K (126 F) | 1.94 kg/s (4.3 lb/s) | 282 lbf (1255 N) | 156 lbf (692 N) | 1374 F | 49 |
+| B6 | M1.20 at 13100 ft | 1.43 bar (20.8 psia) | 338 K (148 F) | 2.10 kg/s (4.6 lb/s) | 319 lbf (1417 N) | 184 lbf (819 N) | 1344 F | 84 |
+| B7 | M1.20 at 9800 ft | 1.63 bar (23.7 psia) | 346 K (163 F) | 2.34 kg/s (5.1 lb/s) | 371 lbf (1651 N) | 207 lbf (921 N) | 1319 F | 132 |
 
 Also run B1 (ambient, repeat of Phase A) and:
 
@@ -123,8 +123,8 @@ Hold time 15 to 20 s each at full rpm; cool down between runs per ECU. **Stop ru
 
 ## 7. Schedule, cost placeholders and decisions for Benny
 
-Budget is a variable. Phase A is 2 days with an engine and a stand (stand cost is small; the engine dominates). Phase B takes about 2 weeks to build the plenum and instrumentation; the air supply is the cost driver (TBL 4.1: about 90 kW at M1.1/16,400 ft, 150 kW at M1.2/13,100 ft). Phase C depends on facility access. Phases A and B can run on the first purchased unit before any airframe commitment.
+Budget is a variable. Phase A is 2 days with an engine and a stand (stand cost is small; the engine dominates). Phase B takes about 2 weeks to build the plenum and instrumentation; the air supply is the cost driver (TBL 4.1: about 50 kW at M1.1/13,100 ft, 130 kW at M1.2/9,800 ft). Phase C depends on facility access. Phases A and B can run on the first purchased unit before any airframe commitment.
 
-Decisions for Benny: (1) request the vendor's written statement on operation above Mach 0.9 before purchase; (2) choose between a rented compressor package (B2 to B5) and a facility with 150 kW class air supply (B6, B7); (3) site and range permissions for a static run of a 1,100 N (247 lbf) turbojet.
+Decisions for Benny: (1) request the vendor's written statement on operation above Mach 0.9 before purchase; (2) choose between a rented compressor package (B2 to B5) and a facility with 130 kW class air supply (B6, B7); (3) site and range permissions for a static run of a 1,100 N (247 lbf) turbojet.
 
 Sources: [S1] JetCat P1000-PRO datasheet V1.2; [S2] JetCat P1000-PRO basic technical information; [S5] AMT/MDPI; [S6] MIL-E-5008B fit (UNVERIFIED); [S9] standard test practice (UNVERIFIED); full list in `propulsion/SOURCES.md`.

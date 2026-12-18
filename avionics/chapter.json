@@ -454,6 +454,11 @@
    "url": "https://ardupilot.org/plane/docs/common-pitot-considerations.html"
   },
   {
+   "key": "Volz DA 30",
+   "cite": "Volz Servos, DA 30 datasheet (16 N\u00b7m peak, 8 N\u00b7m rated, 640 g, 24-32 V, backlash \u2264 0.5\u00b0).",
+   "url": "https://www.unmannedsystemstechnology.com/wp-content/uploads/2016/01/DA-30-Datasheet.pdf"
+  },
+  {
    "key": "Harmonic Drive FHA-mini",
    "cite": "Harmonic Drive LLC, FHA-8C/14C mini actuators (zero backlash, 1.8 N\u00b7m max at ratio 30, 0.40 kg).",
    "url": "https://www.harmonicdrive.net/products/miniature-products/miniature-actuators/fha-mini"
@@ -513,6 +518,7 @@
   "Servo bandwidth bench test (no vendor publishes it)",
   "q-scheduled control deflection limits in the SAS",
   "Canard backlash: 0.5 deg accepted by the SAS thread (no limit cycle, PD law); preload spring (+0.020 kg, +12 W) is an option; measure ServoMax20HD backlash for a -0.114 kg swap",
+  "Elevon +/-5 deg at 85 kPa: needs ~0.10 c balance (all-moving outboard panel) + DA 26 (+0.228 kg); deflected-elevon CFD and feasibility on a 4 % wing",
   "Hinge moments: CFD or tunnel (model +/-30 %)",
   "Air-data probe placement CFD and Rayleigh-Mach firmware",
   "Thermal environment of aft servos near tailpipe",

@@ -36,10 +36,10 @@ def build(P, fuel_kg=None, fuel_frac=1.0):
     eng = d.engine; xe = d.x_eng_face+eng.length/2; Re = eng.diameter/2
     fuel_total = P["mass_kg"]["fuel"] if fuel_kg is None else fuel_kg
     # ---------------- propulsion
-    R(_row("P01", "Propulsion", "JetCat P1000-PRO turbojet incl. ECU, pump, valves, harness (data sheet ~11 kg with accessories)", 11.0, "VENDOR", SRC["jc"]+"; propulsion thread (PR #18) reads the V1.2 sheet as ~11,000 g WITH accessories, so the legacy 11.35 + 1.2 kg allowance double counted", xe, shape="CYL", dims=(eng.length, Re, 0)))
-    R(_row("P02", "Propulsion", "Engine mounting straps, thrust-frame fittings, fuel/exhaust-gas-temperature connectors", 0.20, "ASSUMED", "not in data sheet; replace by mount design", xe-0.05, 0.0, 0.06, "BOX", (0.15, 0.08, 0.06)))
-    ab = 0.50-mr.get("MR6", {}).get("kg", 0.0)
-    R(_row("P05", "Propulsion", "Engine battery + BEC (engine-mounted pump variant, MR6)", ab, "ASSUMED", SRC["legacy"]+" 0.5 kg less MR6 0.2 kg", xe-0.25, 0.0, -0.05, "BOX", (0.12, 0.06, 0.04)))
+    R(_row("P01", "Propulsion", "JetCat P1000-PRO turbojet incl. ECU, pumps, solenoids, filter, starter", 11.35, "VENDOR", SRC["jc"]+"; coordinator/propulsion: ECU, pumps, valves, filter, starter integrated in 11.35 kg", xe, shape="CYL", dims=(eng.length, Re, 0)))
+    ext = [("P02", "Engine battery 4S LiPo (external)", 0.45, -0.05, 0.12, 0.06, 0.04), ("P03", "Engine oil system (external)", 0.10, 0.05, 0.05, 0.06, 0.04), ("P04", "Fuel lines, filter, relief valve (external)", 0.15, 0.0, 0.40, 0.03, 0.03), ("P05", "Engine wiring (external)", 0.10, 0.0, 0.50, 0.02, 0.02)]
+    for i, n, k, y_, a_, b_, c_ in ext:
+        R(_row(i, "Propulsion", n, k, "EST", "propulsion thread (PR #18): JetCat V1.2 p.1, Basic Technical Info 2023 p.3/p.7, PRO Engines 2024 table: ECU, pumps, solenoids, filter, starter are inside the 11.35 kg; externals ~0.8 kg", xe-0.25 if i == "P02" else xe-0.1, y_, -0.05 if i == "P02" else 0.04, "BOX", (a_, b_, c_)))
     tg = P["engine"].get("tail_gap", 0.1); tp = mm.get("tailpipe_kg_per_m", 0.0)*max(tg-mm.get("tailpipe_ref_gap_m", 0.1), 0.0)
     fw = mm["firewall_nozzle_kg"]-mr.get("MR2", {}).get("kg", 0.0)
     xn = d.x_eng_face+eng.length
@@ -48,7 +48,7 @@ def build(P, fuel_kg=None, fuel_frac=1.0):
     R(_row("P08", "Propulsion", "Tailpipe extension (tail gap %.2f m, 1.0 kg/m over 0.1 m ref)" % tg, tp, "EST", "params mass_model.tailpipe_kg_per_m", xn+0.1+0.5*(tg-0.1), shape="SHELL", dims=(max(tg-0.1, 0.01), 0.06, 0)))
     # ---------------- fuel system
     R(_row("F01", "Fuel", "Fuel bladder / tank cell", 0.10, "ASSUMED", SRC["legacy"]+" (fuel system 0.35 kg less MR3 0.15 = 0.20 kg)", 0.36*L, shape="SHELL", dims=(1.2, 0.05, 0)))
-    R(_row("F02", "Fuel", "Fuel lines, filter, vent, fittings", 0.10, "ASSUMED", SRC["legacy"], 0.5*L, shape="CYL", dims=(1.4, 0.01, 0)))
+    R(_row("F02", "Fuel", "Tank vent, fill/drain fittings (engine-side lines and filter are in P04)", 0.05, "ASSUMED", SRC["legacy"]+"; reduced 0.05 kg to avoid double count with P04", 0.5*L, shape="CYL", dims=(1.4, 0.01, 0)))
     # ---------------- airframe structure (areal-density rows)
     wet = d.fus_wetted(); k_shell = 0.85*mm["fuselage_shell_kg_m2"]
     xs = np.linspace(0.04, L-0.04, 14); dxs = (xs[1]-xs[0])
@@ -88,16 +88,18 @@ def build(P, fuel_kg=None, fuel_frac=1.0):
     R(_row("S32", "Structure", "Fasteners, paint, sealant, potting", mm["fasteners_paint_kg"], "ASSUMED", SRC["legacy"], 0.55*L, shape="CYL", dims=(1.5, 0.08, 0)))
     # ---------------- systems
     xs_ = d.x_eng_face+eng.length
-    R(_row("Y01", "Systems", "Elevon servo, left (24 g class digital HV, high torque)", 0.14, "EST", "catalog class; legacy servos 0.6-0.2 (MR5) = 0.4 kg split", wg["x_le"]+0.8*wg["cr"], -0.12, 0, "BOX", (0.04, 0.02, 0.04)))
-    R(_row("Y02", "Systems", "Elevon servo, right", 0.14, "EST", "same", wg["x_le"]+0.8*wg["cr"], 0.12, 0, "BOX", (0.04, 0.02, 0.04)))
-    R(_row("Y03", "Systems", "Rudder servo", 0.12, "EST", "same", v["x_le"]+0.5*v["cr"], 0, 0.02, "BOX", (0.04, 0.02, 0.04)))
-    R(_row("Y04", "Systems", "Canard actuator (servo)", 0.25, "EST", "layout_trade canard +0.25 kg servo allowance", cs["x_le"]+0.15, 0, 0, "BOX", (0.06, 0.04, 0.04)))
-    av = [("Y10", "Flight controller FMU (Pixhawk 6X class)", 0.023, "VENDOR", SRC["px4"], 0.10), ("Y11", "FC baseboard (standard)", 0.051, "VENDOR", SRC["px4"], 0.10),
-          ("Y12", "GNSS + magnetometer", 0.05, "EST", "catalog class", 0.20), ("Y13", "Air-data probes x2 + hoses (nose boom)", 0.15, "EST", "catalog class", 0.03),
-          ("Y14", "RC receivers x2 + telemetry radio", 0.15, "EST", "catalog class", 0.50), ("Y15", "Flight-termination / failsafe unit", 0.15, "ASSUMED", SRC["legacy"], 0.60),
-          ("Y16", "Avionics battery (2S LiPo class, ~2 Ah) + switch", 0.34, "EST", "catalog class", 0.45), ("Y17", "Harness, connectors, power distribution", 0.186, "ASSUMED", SRC["legacy"]+" (avionics 1.1 kg remainder)", 0.80)]
-    for i, n, k, st, sr, xx in av:
-        R(_row(i, "Systems", n, k, st, sr, xx, 0.02 if i in ("Y10", "Y11") else 0.0, 0.0, "BOX", (0.08, 0.05, 0.03)))
+    # Avionics thread (PR #21, avionics/out/avionics.json): qty x unit mass; datasheet masses for servos, cells, GNSS; others ASSUMED there
+    A = [("Y01", "Elevon servo L, ControMax ServoMax20HD (28 V)", 0.156, "VENDOR", "datasheet (avionics PR #21)", wg["x_le"]+0.8*wg["cr"], -0.12, 0.0, (0.04, 0.02, 0.04)), ("Y02", "Elevon servo R, ControMax ServoMax20HD", 0.156, "VENDOR", "datasheet (avionics PR #21)", wg["x_le"]+0.8*wg["cr"], 0.12, 0.0, (0.04, 0.02, 0.04)),
+         ("Y03", "Rudder servo, ControMax ServoMax25AD", 0.26, "VENDOR", "datasheet (avionics PR #21)", v["x_le"]+0.5*v["cr"], 0.0, 0.02, (0.04, 0.02, 0.04)), ("Y04", "Canard actuator, Volz DA 26-30-5024", 0.27, "VENDOR", "datasheet (avionics PR #21)", cs["x_le"]+0.15, 0.0, 0.0, (0.06, 0.04, 0.04)),
+         ("Y05", "Horns, pushrods, hinges, canard shaft bearings", 0.10, "ASSUMED", "avionics PR #21 LNK (elevon hardware S30 kept separate)", wg["x_le"]+0.9*wg["cr"], 0.0, 0.0, (0.10, 0.30, 0.02)),
+         ("Y10", "Flight computer CubePilot Cube Orange+ + carrier", 0.080, "ASSUMED", "avionics PR #21 (module mass not listed)", 0.10, 0.0, 0.0, (0.09, 0.05, 0.03)),
+         ("Y12", "GNSS Holybro H-RTK F9P Helical x2", 0.116, "VENDOR", "Holybro spec 58 g each", 0.20, 0.0, 0.0, (0.08, 0.06, 0.03)), ("Y13", "Air-data nodes x2 (STM32 + 2x MS5803)", 0.024, "ASSUMED", "avionics PR #21", 0.06, 0.0, 0.0, (0.05, 0.03, 0.02)),
+         ("Y14", "Pitot-static probes x2 (stainless)", 0.050, "ASSUMED", "avionics PR #21", 0.03, 0.0, 0.0, (0.05, 0.04, 0.02)), ("Y15", "ExpressLRS receivers x3 (2x 900 MHz, 1x 2.4 GHz)", 0.013, "ASSUMED", "avionics PR #21", 0.50, 0.0, 0.0, (0.03, 0.03, 0.01)),
+         ("Y16", "Antennas x3", 0.024, "ASSUMED", "avionics PR #21", 2.55, 0.0, 0.05, (0.05, 0.05, 0.02)), ("Y17", "Flight-termination board", 0.025, "ASSUMED", "avionics PR #21", 0.60, 0.0, 0.0, (0.05, 0.04, 0.02)),
+         ("Y18", "DC-DC converters x2 (28 V to 5.3 V)", 0.040, "ASSUMED", "avionics PR #21", 0.45, 0.0, 0.0, (0.05, 0.04, 0.02)), ("Y19", "Power distribution board", 0.035, "ASSUMED", "avionics PR #21", 0.45, 0.0, 0.0, (0.06, 0.05, 0.02)),
+         ("Y06", "Avionics packs x2, 7S1P Molicel P28A (46 g/cell x7 x1.10)", 0.732, "EST", "Molicel P28A datasheet via avionics PR #21", 0.45, 0.0, -0.03, (0.18, 0.08, 0.05))]
+    for i, n, k, st, sr, xx, yy, zz, dm in A:
+        R(_row(i, "Systems", n, k, st, sr, xx, yy, zz, "BOX", dm))
     R(_row("Y20", "Systems", "Recovery parachute (brake/recovery) pack", 0.25, "EST", SRC["legacy"]+" (parachute 0.4 kg)", 0.94*L, 0, 0.1, "BOX", (0.15, 0.10, 0.10)))
     R(_row("Y21", "Systems", "Parachute deployment hardware", 0.15, "ASSUMED", SRC["legacy"], 0.94*L-0.05, 0, 0.1, "BOX", (0.10, 0.05, 0.05)))
     # ---------------- fuel (usable + unusable)

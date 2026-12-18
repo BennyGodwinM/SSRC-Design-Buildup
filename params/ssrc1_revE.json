@@ -458,16 +458,16 @@
    1.05
   ],
   "canard_ref_m2": 0.035,
-  "dx_np_m": -0.06776796301309052,
-  "CLa_scale": 0.5927544718241186,
-  "dx_np_nc_m": -0.14982517480680668,
-  "CLa_scale_nc": 0.593849301979967,
+  "dx_np_m": -0.11176796301309055,
+  "CLa_scale": 0.629801626313126,
+  "dx_np_nc_m": -0.19736014843900263,
+  "CLa_scale_nc": 0.631971643162894,
   "np_model_m": 2.2427679630130903,
-  "np_cfd_m": 2.175,
+  "np_cfd_m": 2.131,
   "np_model_nc_m": 2.364834216398126,
-  "np_cfd_nc_m": 2.2150090415913195,
+  "np_cfd_nc_m": 2.1674740679591236,
   "CLa_model": 4.318820222683365,
-  "CLa_cfd": 2.56,
-  "source": "analysis/revE_cfd_alpha.json:revE_sweep_converged,revE_sweep_nocanard_derived (3-D Euler, M1.1, 3 km, alpha 3 deg); applied at M>=0.9 with smoothstep, held constant above M1.1 (ASSUMED); canard-area dependence linear between the two CFD points (ASSUMED)"
+  "CLa_cfd": 2.72,
+  "source": "analysis/revE_cfd_alpha.json:revE_tip2_sweep,revE_tip2_nocanard_derived (3-D Euler, M1.1, 3 km, alpha 3 deg); applied at M>=0.9 with smoothstep, held constant above M1.1 (ASSUMED); canard-area dependence linear between the two CFD points (ASSUMED)"
  }
 }

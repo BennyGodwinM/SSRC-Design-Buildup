@@ -25,44 +25,44 @@
   "case": "M0.95",
   "rate_limit_dps": 400.0,
   "servo_wa": 150.0,
-  "peak_defl_deg": 1.090828906915767,
-  "peak_rate_dps": 31.182302570684527,
-  "peak_alpha_total_deg": 1.9964775487205828,
-  "final_alpha_total_deg": -1.8753557502471097e-06,
+  "peak_defl_deg": 1.0067253580681852,
+  "peak_rate_dps": 28.317047707115186,
+  "peak_alpha_total_deg": 1.9964397224364112,
+  "final_alpha_total_deg": 1.9090495726459267e-06,
   "settled": true,
-  "peak_overshoot_deg": -0.0035224512794171936
+  "peak_overshoot_deg": -0.0035602775635887873
  },
  {
   "case": "M0.95",
   "rate_limit_dps": 150.0,
   "servo_wa": 150.0,
-  "peak_defl_deg": 1.090828906915767,
-  "peak_rate_dps": 31.182302570684527,
-  "peak_alpha_total_deg": 1.9964775487205828,
-  "final_alpha_total_deg": -1.8753557502471097e-06,
+  "peak_defl_deg": 1.0067253580681852,
+  "peak_rate_dps": 28.317047707115186,
+  "peak_alpha_total_deg": 1.9964397224364112,
+  "final_alpha_total_deg": 1.9090495726459267e-06,
   "settled": true,
-  "peak_overshoot_deg": -0.0035224512794171936
+  "peak_overshoot_deg": -0.0035602775635887873
  },
  {
   "case": "M1.1, 16,400 ft",
   "rate_limit_dps": 400.0,
   "servo_wa": 150.0,
-  "peak_defl_deg": 7.069714090458043,
-  "peak_rate_dps": 283.6478376243761,
-  "peak_alpha_total_deg": 1.9952278211858072,
-  "final_alpha_total_deg": -2.57343742537941e-06,
+  "peak_defl_deg": 6.082666304021563,
+  "peak_rate_dps": 236.64163009720113,
+  "peak_alpha_total_deg": 1.9949295600099202,
+  "final_alpha_total_deg": 7.30879585741917e-08,
   "settled": true,
-  "peak_overshoot_deg": -0.0047721788141927846
+  "peak_overshoot_deg": -0.005070439990079834
  },
  {
   "case": "M1.1, 16,400 ft",
   "rate_limit_dps": 150.0,
   "servo_wa": 150.0,
-  "peak_defl_deg": 6.2365691786509485,
+  "peak_defl_deg": 5.746637205132578,
   "peak_rate_dps": 150.0,
-  "peak_alpha_total_deg": 1.9952278211858072,
-  "final_alpha_total_deg": -3.3904238518900343e-06,
+  "peak_alpha_total_deg": 1.9949295600099202,
+  "final_alpha_total_deg": -1.737879320451441e-07,
   "settled": true,
-  "peak_overshoot_deg": -0.0047721788141927846
+  "peak_overshoot_deg": -0.005070439990079834
  }
 ]

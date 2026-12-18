@@ -113,7 +113,7 @@ class RevE(Layout):
         D["Cm_q"] = -2*cla_c*arm**2-0.6*(st.VB/(S*c))*0.5-1.0*CLa_wb*(((xcg-x_ac)/c)**2+1/12.0)
         return D
 
-def calibrate(tag="revE_sweep_converged", tag_nc="revE_sweep_nocanard_derived"):
+def calibrate(tag="revE_tip2_sweep", tag_nc="revE_tip2_nocanard_derived"):
     """Store the M1.1 CFD pitch calibration in the parameter file: neutral-point shift and CLa scale vs the uncalibrated model, at the reference canard (CFD tag) and with the canard removed (CFD tag_nc); interpolated linearly in canard area."""
     import copy
     P = load_E(); P.pop("cfd_pitch_cal", None); rows = {x["tag"]: x for x in json.load(open(os.path.join(ROOT, "analysis", "revE_cfd_alpha.json")))}

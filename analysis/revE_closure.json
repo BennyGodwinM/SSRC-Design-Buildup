@@ -11,8 +11,8 @@
    "margin_after_growth_kg": -3.809624282276342,
    "x_cg_full": 1.7185409207339004,
    "x_cg_dash": 1.7666653689124912,
-   "SM_M11_dash_pct": 61.68880119313612,
-   "SM_M105_dash_pct": 52.612482467124046
+   "SM_M11_dash_pct": 52.58827888895426,
+   "SM_M105_dash_pct": 43.511960162942174
   },
   {
    "label": "L1: Jettisonable launch dolly + belly skid instead of retractable tricycle gear",
@@ -23,8 +23,8 @@
    "margin_after_growth_kg": -2.2489398111613426,
    "x_cg_full": 1.7147085609329202,
    "x_cg_dash": 1.7651573536064245,
-   "SM_M11_dash_pct": 62.0007040778613,
-   "SM_M105_dash_pct": 52.92438535184921
+   "SM_M11_dash_pct": 52.90018177367942,
+   "SM_M105_dash_pct": 43.823863047667345
   },
   {
    "label": "L2: Rail or catapult launch, no gear (launch lug 0.15 kg)",
@@ -35,8 +35,8 @@
    "margin_after_growth_kg": -2.0289398111613437,
    "x_cg_full": 1.71803772328614,
    "x_cg_dash": 1.7691398525484767,
-   "SM_M11_dash_pct": 61.17700361312204,
-   "SM_M105_dash_pct": 52.10068488710996
+   "SM_M11_dash_pct": 52.07648130894017,
+   "SM_M105_dash_pct": 43.000162582928084
   },
   {
    "label": "L3: Lean operations: 4.5 kg load cut by 0.25 kg (45 s ground idle, engine-off descent, 60 deg climb cap; mission PR #37 ladder 3.9 to 3.75 kg burn)",
@@ -47,8 +47,8 @@
    "margin_after_growth_kg": -3.547124282276343,
    "x_cg_full": 1.7248509609554292,
    "x_cg_dash": 1.7709764310407616,
-   "SM_M11_dash_pct": 60.79714398738524,
-   "SM_M105_dash_pct": 51.72082526137315
+   "SM_M11_dash_pct": 51.69662168320336,
+   "SM_M105_dash_pct": 42.62030295719128
   },
   {
    "label": "L4: Share the engine battery with avionics (delete P02, +0.2 kg on the avionics pack)",
@@ -59,8 +59,8 @@
    "margin_after_growth_kg": -3.5346242822763436,
    "x_cg_full": 1.708467290710267,
    "x_cg_dash": 1.756356230645768,
-   "SM_M11_dash_pct": 63.82104080070904,
-   "SM_M105_dash_pct": 54.74472207469696
+   "SM_M11_dash_pct": 54.72051849652716,
+   "SM_M105_dash_pct": 45.64419977051508
   },
   {
    "label": "L5: Replace flat 3 % contingency by status-weighted growth only (already counted in the margin check)",
@@ -71,8 +71,8 @@
    "margin_after_growth_kg": -3.8096242822763386,
    "x_cg_full": 1.7184810817845035,
    "x_cg_dash": 1.7678866162860876,
-   "SM_M11_dash_pct": 61.43621053490118,
-   "SM_M105_dash_pct": 52.35989180888909
+   "SM_M11_dash_pct": 52.3356882307193,
+   "SM_M105_dash_pct": 43.259369504707216
   },
   {
    "label": "L1+L3+L4+L5",
@@ -83,8 +83,8 @@
    "margin_after_growth_kg": -1.7114398111613411,
    "x_cg_full": 1.7103667045884845,
    "x_cg_dash": 1.7598706977478575,
-   "SM_M11_dash_pct": 63.09414338593907,
-   "SM_M105_dash_pct": 54.017824659926994
+   "SM_M11_dash_pct": 53.99362108175719,
+   "SM_M105_dash_pct": 44.917302355745115
   },
   {
    "label": "L2+L3+L4+L5",
@@ -95,8 +95,8 @@
    "margin_after_growth_kg": -1.4914398111613423,
    "x_cg_full": 1.7138171866307164,
    "x_cg_dash": 1.7639910984338893,
-   "SM_M11_dash_pct": 62.24192069627092,
-   "SM_M105_dash_pct": 53.165601970258834
+   "SM_M11_dash_pct": 53.141398392089044,
+   "SM_M105_dash_pct": 44.06507966607696
   },
   {
    "label": "L3+L4+L5 (no requirement change)",
@@ -107,8 +107,8 @@
    "margin_after_growth_kg": -3.272124282276341,
    "x_cg_full": 1.714585598016708,
    "x_cg_dash": 1.7617265807651359,
-   "SM_M11_dash_pct": 62.71029100428693,
-   "SM_M105_dash_pct": 53.633972278274854
+   "SM_M11_dash_pct": 53.609768700105064,
+   "SM_M105_dash_pct": 44.533449974092974
   }
  ],
  "volume": {

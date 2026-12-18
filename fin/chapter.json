@@ -394,6 +394,7 @@
   }
  ],
  "open_items": [
+  "THERMAL (from fuselage thread): the 6 mm CFRP root tongue (x 2.46-2.77 m) sits over the Ti/Inconel aft tube at 530-680 F; epoxy CFRP is not acceptable there. Needs a thermal break (ceramic/G10 washers, Ti stand-off) or a Ti/BMI tongue; root K and bolt margins to be re-run once chosen. Tube bearing needs 1.0 mm Ti doublers under each bolt row (fuselage thread, +0.03 kg)",
   "Euler CFD omits viscous side force and has one beta (3 deg) and one Mach (1.1); repeat at M1.2 and M0.95",
   "Rudder hinge-moment coefficients are flat-plate estimates with ASSUMED relief; need a CFD with deflected rudder or wind-tunnel/ground load test",
   "Root stiffness K >= 13 kN m/rad is a requirement on the fuselage structure; unverified, needs a root static test and installed GVT",

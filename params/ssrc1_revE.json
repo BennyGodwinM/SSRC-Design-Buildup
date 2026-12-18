@@ -451,7 +451,11 @@
   "no_rudder": true
  },
  "cfd_pitch_cal": {
-  "canard_auth_scale": 0.255,
+  "canard_scale": {
+   "cm": 0.43,
+   "cl": 0.041,
+   "force": 0.365
+  },
   "enabled": true,
   "M_on": [
    0.9,

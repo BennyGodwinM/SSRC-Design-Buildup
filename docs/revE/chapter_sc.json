@@ -3,11 +3,11 @@
  "title": "Stability and control",
  "owner": "Rev E integration thread",
  "status": "draft",
- "abstract": "Rev E (canard-delta) static margin is 16 % at Mach 0.3 and 61 % at Mach 1.1 with 60 % fuel; at 15 % fuel it is 3 % subsonic and 48 % at Mach 1.1, so the transonic crossing (Mach 1.05) needs about 60 % fuel or more and the Mach 1.1 dash more than about 25 %. The supersonic neutral point is calibrated to 3-D Euler CFD, which is unconverged (20 ms) and disagrees with the 3-D CFD thread sweep (+36 %), so the margin is a bounded estimate. Landing trims to CLmax 0.92 (approach 104 kt, 53 m/s).",
+ "abstract": "Rev E (canard-delta) static margin is 17 % at Mach 0.3 and 61 % at Mach 1.1 with 60 % fuel; at 15 % fuel it is 3 % subsonic and 48 % at Mach 1.1, so the transonic crossing (Mach 1.05) needs about 60 % fuel or more and the Mach 1.1 dash more than about 25 %. The supersonic neutral point is calibrated to 3-D Euler CFD, which is unconverged (20 ms) and disagrees with the 3-D CFD thread sweep (+36 %), so the margin is a bounded estimate. Landing trims to CLmax 0.92 (approach 104 kt, 53 m/s).",
  "results": [
   {
    "name": "Static margin M0.3, 60 % fuel",
-   "us": "16 %",
+   "us": "17 %",
    "si": "",
    "source": "analysis/revE_results.json sm_table"
   },
@@ -31,8 +31,8 @@
   },
   {
    "name": "Wing root LE",
-   "us": "6.38 ft",
-   "si": "1.944 m",
+   "us": "6.36 ft",
+   "si": "1.937 m",
    "source": "params/ssrc1_revE.json"
   },
   {
@@ -58,8 +58,8 @@
    "rows": [
     [
      "Full fuel",
-     "61.8 lb (28.05 kg)",
-     "5.67 ft (1.727 m)",
+     "61.4 lb (27.86 kg)",
+     "5.65 ft (1.721 m)",
      "27 %",
      "46 %",
      "62 %",
@@ -68,9 +68,9 @@
     ],
     [
      "60 % fuel (dash)",
-     "57.9 lb (26.25 kg)",
-     "5.83 ft (1.776 m)",
-     "16 %",
+     "57.5 lb (26.06 kg)",
+     "5.81 ft (1.769 m)",
+     "17 %",
      "36 %",
      "52 %",
      "61 %",
@@ -78,8 +78,8 @@
     ],
     [
      "15 % fuel (landing)",
-     "53.4 lb (24.23 kg)",
-     "6.03 ft (1.839 m)",
+     "53.0 lb (24.04 kg)",
+     "6.01 ft (1.833 m)",
      "3 %",
      "22 %",
      "39 %",

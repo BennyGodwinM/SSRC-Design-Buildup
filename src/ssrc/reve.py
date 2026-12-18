@@ -27,6 +27,7 @@ def build(base=None, write=True):
     P["inlet"]["throat_len_m"] = REVE["inlet_throat_len_m"]   # PR #27: 0.05 m throat, ~2.4 deg diffuser; blow-in doors ~2 in2 aft of the lip needed (not modelled)
     P["name"] = "SSRC-1 Rev E (canard-delta)"; P["layout"] = dict(kind="canard", canard=s["canard"], fuel_x_fwd_frac=REVE["fuel_x_fwd_frac"], fuel_x_aft_frac=(REVE["fuel_x_aft_frac"] if REVE["fuel_policy"] == "transfer" else REVE["fuel_x_fwd_frac"]), fuel_policy=REVE["fuel_policy"], interference_k=REVE["interference_k"],
                                                               _doc="Rev E: canard-delta, chosen by the layout trade (trade/ + analysis/trade_score.json). htail block is a 0.004 m2 placeholder (no tail).")
+    P["layout"]["no_rudder"] = True   # SAS thread PR #38: no rudder, yaw by differential elevon (rudder servos and 12 V DC-DC dropped from the bill of mass)
     # fin: 0.09 -> 0.11 m2 (landing Dutch roll: Cn_beta 0.09 at 15 % fuel is unstable, 0.33 is not); fin CFD table scales with area (drag ~ area x (t/c)^2)
     k = REVE["fin_area"]/P["vtail"]["area"]; P["vtail"]["area"] = REVE["fin_area"]
     P["cfd_wing_tail"]["fin_table"] = {m: v*k for m, v in P["cfd_wing_tail"]["fin_table"].items()}

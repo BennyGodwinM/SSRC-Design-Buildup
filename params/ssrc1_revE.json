@@ -54,7 +54,7 @@
   "aspect_ratio": 1.6,
   "taper": 0.1,
   "tc": 0.04,
-  "x_le_root_frac": 0.6944603102855772,
+  "x_le_root_frac": 0.6918522539862539,
   "mac_x_ref": 0.0
  },
  "htail": {
@@ -447,7 +447,8 @@
   "fuel_x_aft_frac": 0.364,
   "fuel_policy": "forward",
   "interference_k": 1.0,
-  "_doc": "Rev E: canard-delta, chosen by the layout trade (trade/ + analysis/trade_score.json). htail block is a 0.004 m2 placeholder (no tail)."
+  "_doc": "Rev E: canard-delta, chosen by the layout trade (trade/ + analysis/trade_score.json). htail block is a 0.004 m2 placeholder (no tail).",
+  "no_rudder": true
  },
  "cfd_pitch_cal": {
   "enabled": true,
@@ -456,13 +457,13 @@
    1.05
   ],
   "canard_ref_m2": 0.035,
-  "dx_np_m": -0.06766197723776068,
+  "dx_np_m": -0.06776796301309052,
   "CLa_scale": 0.5927544718241186,
-  "dx_np_nc_m": -0.1497165079118914,
+  "dx_np_nc_m": -0.14982517480680668,
   "CLa_scale_nc": 0.593849301979967,
-  "np_model_m": 2.2426619772377605,
+  "np_model_m": 2.2427679630130903,
   "np_cfd_m": 2.175,
-  "np_model_nc_m": 2.364725549503211,
+  "np_model_nc_m": 2.364834216398126,
   "np_cfd_nc_m": 2.2150090415913195,
   "CLa_model": 4.318820222683365,
   "CLa_cfd": 2.56,

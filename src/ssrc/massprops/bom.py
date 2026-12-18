@@ -125,13 +125,15 @@ def build(P, fuel_kg=None, fuel_frac=1.0):
          ("Y16", "Antennas x3", 0.024, "ASSUMED", "avionics PR #21", 2.55, 0.0, 0.05, (0.05, 0.05, 0.02)), ("Y17", "Flight-termination board", 0.025, "ASSUMED", "avionics PR #21", 0.60, 0.0, 0.0, (0.05, 0.04, 0.02)),
          ("Y18", "DC-DC converters x2 (28 V to 5.3 V)", 0.040, "ASSUMED", "avionics PR #21", 0.45, 0.0, 0.0, (0.05, 0.04, 0.02)), ("Y19", "Power distribution board", 0.035, "ASSUMED", "avionics PR #21", 0.45, 0.0, 0.0, (0.06, 0.05, 0.02)),
          ("Y06", "Avionics packs x2, 7S1P Molicel P28A (0.351 kg each)", 0.702, "EST", "Molicel P28A datasheet via avionics PR #21", 0.45, 0.0, -0.03, (0.18, 0.08, 0.05))]
+    NORUD = bool(P.get("layout", {}).get("no_rudder", False))   # SAS thread PR #38: yaw by differential elevon, rudder servos/DC-DC removed
     for i, n, k, st, sr, xx, yy, zz, dm in A:
+        if NORUD and i == "Y03": continue
         R(_row(i, "Systems", n, k, st, sr, xx, yy, zz, "BOX", dm))
     R(_row("Y92", "Systems", "Balanced pivoting elevons: DA 26 x2 and aero-balance hinge (vs ServoMax20HD baseline)", 0.228, "EST", "avionics thread PR #39 (+0.228 kg for the pair; holds +-5 deg to 74 kPa, +-4.3 deg at 85.8 kPa)", 0.82*L, shape="BOX", dims=(0.1, 0.5, 0.02)))
     R(_row("Y91", "Systems", "Blow-in doors x4 (inlet, spring flaps, 2.2 in2 total)", 0.040, "EST", "inlet/nozzle thread PR #27 inlet_nozzle/params_doors.json", 0.086, shape="CYL", dims=(0.02, 0.052, 0)))
     R(_row("T91", "Structure", "Tailpipe sleeve (10 mm blanket sleeve, option A) for 0.5 m tailpipe", 0.12, "EST", "fuel/thermal thread PR #25 (aft shell option A +0.12 kg)", L-0.25, shape="CYL", dims=(0.5, 0.08, 0)))
     R(_row("Y23", "Systems", "Canard shaft angle sensor", 0.005, "ASSUMED", "avionics PR #21 update (anti-backlash spring dropped)", cs["x_le"]+0.15, 0.0, 0.0, "BOX", (0.02, 0.02, 0.02)))
-    R(_row("Y22", "Systems", "12 V DC-DC for rudder servos", 0.020, "ASSUMED", "avionics PR #21 update", v["x_le"]+0.3*v["cr"], 0.0, 0.0, "BOX", (0.04, 0.03, 0.02)))
+    if not NORUD: R(_row("Y22", "Systems", "12 V DC-DC for rudder servos", 0.020, "ASSUMED", "avionics PR #21 update", v["x_le"]+0.3*v["cr"], 0.0, 0.0, "BOX", (0.04, 0.03, 0.02)))
     for sgn, sd in ((-1, "L"), (1, "R")):
         R(_row("Y07"+sd, "Systems", "Elevon lead mass balance "+sd+" (balanced-elevon option)", 0.044, "EST", "avionics thread note (PR #21, balanced-elevon option): 2 x 0.044 kg", wg["x_le"]+0.9*wg["cr"]-0.02, sgn*0.25, 0.0, "PT", (0, 0, 0)))
     R(_row("Y20", "Systems", "Recovery parachute (brake/recovery) pack", 0.25, "EST", SRC["legacy"]+" (parachute 0.4 kg)", 0.94*L, 0, 0.1, "BOX", (0.15, 0.10, 0.10)))

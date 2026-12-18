@@ -61,15 +61,15 @@
  },
  {
   "tag": "revE_sweep_converged",
-  "source": "PR #30 aero calibration, converged 3-D CFD alpha sweep, M1.1 3 km (coordinator relay 2026-12-18 07:50Z)",
-  "CLa": 2.84,
-  "x_np": 2.185,
-  "CLa_canard": 0.075
+  "source": "3-D CFD thread converged 56 ms, M1.1 3 km, centre-fin geometry (coordinator relay 2026-12-18 08:54Z): CLa 2.56, Cma -0.893, NP 2.175 m; beta 4 deg: CYb -2.12, Clb -0.565, Cnb +1.12",
+  "CLa": 2.56,
+  "x_np": 2.175,
+  "CLa_canard": 0.06760563380281691
  },
  {
   "tag": "revE_sweep_nocanard_derived",
-  "source": "derived: remove canard lift slope 0.075 at x 0.70 m from the converged sweep",
-  "CLa": 2.7649999999999997,
-  "x_np": 2.2252802893309225
+  "source": "derived: canard lift-slope share (0.075/2.84 from the earlier sweep) removed at x 0.70 m",
+  "CLa": 2.4923943661971832,
+  "x_np": 2.2150090415913195
  }
 ]

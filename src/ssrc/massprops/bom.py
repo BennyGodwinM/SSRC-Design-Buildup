@@ -95,7 +95,11 @@ def build(P, fuel_kg=None, fuel_frac=1.0):
     fm = fin_mass(P); v = d.vtail
     fpoly = [(v["x_le"], 0), (v["x_le"]+np.tan(v["sweep_le"])*v["semi"], v["semi"]), (v["x_le"]+np.tan(v["sweep_le"])*v["semi"]+v["ct"], v["semi"]), (v["x_le"]+v["cr"], 0)]
     cxf, czf, Af, Iyf, Izf = _poly_own(fpoly, 1.0, "xz")
-    for i, n, k, st in (("S26", "Fin skins (CFRP)", fm["skin"], "CALC"), ("S27", "Fin core (foam)", fm["core"], "CALC"), ("S28", "Fin spar cap strips", fm["spar"], "CALC"), ("S29", "Fin root fitting, hinge, ribs, rudder allowance", fm["allowance"], "ASSUMED")):
+    tf = P.get("tipfins")
+    if tf:   # outboard fin pairs (fin thread PR #40) replace the centre fin structure rows S26-S29
+        for j, f in enumerate(tf["fins"]):
+            R(_row("S3%d" % (5+j), "Structure", "Tip fin %s %s (CFRP shell, caps, webs, rudder on up fins)" % (f["role"], "L" if f["side"] < 0 else "R"), f["mass_kg"], "CALC", "fin thread PR #40 params/tipfins.json", f["x_le_root_m"]+0.45*f["root_chord_m"], f["y_station_m"], f["vertical_sign"]*0.4*f["height_m"], "BOX", (f["root_chord_m"], 0.01, f["height_m"])))
+    for i, n, k, st in (() if tf else (("S26", "Fin skins (CFRP)", fm["skin"], "CALC"), ("S27", "Fin core (foam)", fm["core"], "CALC"), ("S28", "Fin spar cap strips", fm["spar"], "CALC"), ("S29", "Fin root fitting, hinge, ribs, rudder allowance", fm["allowance"], "ASSUMED"))):
         R(_row(i, "Structure", n, k, st, "flutter.fin_mass layup (params fin_structure)", cxf, 0.0, czf, "POLY_XZ", (Af, 0, 0), own=(k*Iyf, k*Izf)))   # own = (m<x2>, m<z2>)
     # Landing gear: retractable tricycle in 3 external bays, bottom-up build-up from the gear thread (PR #22, gear/chapter.json; range 1.12-2.51 kg). Replaces the 0.35 kg belly skid.
     LB_ = 0.45359237; xm, xn, ym = 2.12, 0.80, 0.24

@@ -33,21 +33,38 @@ def _surf(s, name, kind, **kw):
 # The Rev E baseline (x0 = 0.20 m, diffuser ending 0.15 m ahead of the face, 2.43 deg) is kept as the reference option.
 INLET_DEFAULT = dict(throat_length_m=0.05, diffuser_half_angle_deg=2.4)      # param keys: inlet.throat_len_m, inlet.diffuser_half_angle_deg (Rev E.3 naming)      # used when neither params nor overrides give a selection
 INLET_OPTIONS = {"RevE baseline (x0 0.20 m)": None, "inlet thread: 0.05 m throat, 2.4 deg": (0.05, 2.4), "0.05 m throat, 2.8 deg": (0.05, 2.8), "0.05 m throat, 3.5 deg": (0.05, 3.5), "fuel thread: 2.8 deg, diffuser ends 0.15 m ahead of face": ("end", 2.8)}
-def _duct(d, P, sel, xs):
-    """Duct inner-radius profile for selection sel = None (Rev E baseline) or (x0, theta_deg)."""
+# Fuel-thread net annulus (ft_fuel.annulus_volume, constants ASSUMED there): conformal bag between duct wall and skin over x in [0.30, x_face-0.15]
+FUEL_NET = dict(t_skin=1.0e-3, t_duct=0.6e-3, clear=0.5e-3, pack=0.88, x0=0.30)
+SHELL_BUMP_DEFAULT = dict(dr_m=0.00225, x0=0.30)          # Rev E decision 2026-12-18 (+2.25 mm shell radius over the tank length); not yet in the params file on this branch
+
+def _net_L(d, r, rd, x1, bump):
+    c = FUEL_NET; m = (d.x >= c["x0"]) & (d.x <= x1); g = np.maximum(r+bump*m-rd-c["t_skin"]-c["t_duct"]-2*c["clear"], 0.0); rm = rd+c["t_duct"]+c["clear"]+g/2
+    return float(np.trapezoid((2*np.pi*rm*g*c["pack"])[m], d.x[m])*1000.0)
+
+OML_RULES = {"follow_duct": "OML = max(Rev E knots, duct radius + wall) (Design.r_min with the selected duct, as in the inlet thread's body CFD): wall annulus stays 8 mm, OML grows where the duct is fatter",
+             "hold_revE": "OML held at the Rev E outline while the duct changes: annulus shrinks; needs a new body CFD (not what the inlet thread checked)"}
+
+def _duct(d, P, sel, xs, r_hold):
+    """Duct inner-radius profile for selection sel = None (Rev E baseline) or (x0, theta_deg), with the OML under both rules (r_hold = Rev E OML array)."""
     rc = float(np.sqrt(d.inlet_capture_area(P["mission"]["altitude_test_m"])/np.pi)); rcas = float(d.r_eng_casing); x1 = float(d.x_eng_face-0.15)
-    rd = np.array(d.duct_radius(baseline=True), float)
+    rd0 = np.array(d.duct_radius(baseline=True), float); wall = np.array(d.r_min(baseline=True), float)-rd0; rd = rd0.copy()
     if sel is not None:
         x0, th = sel
         if x0 == "end": x0 = max(x1-(rcas-rc)/np.tan(np.radians(th)), 0.20)       # fuel-thread definition: shorter diffuser ending at the same station as Rev E
-        rn = np.minimum(rc+np.maximum(d.x-x0, 0.0)*np.tan(np.radians(th)), rcas); rd = np.where(d.x < x1, np.where(d.x < x0, rc, rn), rd)
+        th = max(float(th), float(np.degrees(np.arctan((rcas-rc)/max(x1-x0, 1e-9)))))      # steepen if needed so the casing radius is reached by the 0.15 m stop (Rev E.3 engine position)
+        rn = np.minimum(rc+np.maximum(d.x-x0, 0.0)*np.tan(np.radians(th)), rcas); rd = np.where(d.x < x1, np.where(d.x < x0, rc, rn), rd0)
         ang = float(th); xs0 = float(x0); xe = float(min(x0+(rcas-rc)/np.tan(np.radians(th)), x1))
     else:
         xs0 = 0.2; xe = x1; ang = float(np.degrees(np.arctan((rcas-rc)/(x1-xs0))))
-    vol_free = float(np.trapezoid(np.maximum(d.fus_area()-np.pi*rd**2, 0), d.x))
-    mb = (d.x >= 0.30) & (d.x <= x1); vol_bay = float(np.trapezoid(np.maximum(d.fus_area()-np.pi*rd**2, 0)[mb], d.x[mb]))
-    return dict(half_angle_deg=ang, free_annulus_fuel_bay_m3=vol_bay, x_throat_end_m=xs0, x_diffuser_end_m=xe, throat_radius_m=rc, casing_radius_m=rcas, free_annulus_volume_m3=vol_free,
-                stations=[[float(x), float(np.interp(x, d.x, rd))] for x in xs])
+    r_follow = np.maximum(d._r_knots, rd+wall)
+    mb = (d.x >= 0.30) & (d.x <= x1)
+    def ann(r): g = np.maximum(np.pi*r**2-np.pi*rd**2, 0); return float(np.trapezoid(g, d.x)), float(np.trapezoid(g[mb], d.x[mb]))
+    (vf, bf), (vh, bh) = ann(r_follow), ann(r_hold)
+    bump = float(P.get("_shell_bump_dr_m", 0.0))
+    return dict(half_angle_deg=ang, fuel_net_annulus_L=dict(no_bump_follow=_net_L(d, r_follow, rd, x1, 0.0), bump_follow=_net_L(d, r_follow, rd, x1, bump), no_bump_hold=_net_L(d, r_hold, rd, x1, 0.0), bump_hold=_net_L(d, r_hold, rd, x1, bump), bump_m=bump, stop_x_m=x1), x_throat_end_m=xs0, x_diffuser_end_m=xe, throat_radius_m=rc, casing_radius_m=rcas,
+                annulus_follow_duct=dict(whole_body_m3=vf, fuel_bay_m3=bf, oml_growth_max_m=float(np.max(r_follow-r_hold)), fuselage_volume_delta_m3=float(np.trapezoid(np.pi*(r_follow**2-r_hold**2), d.x))),
+                annulus_hold_revE_oml=dict(whole_body_m3=vh, fuel_bay_m3=bh),
+                stations=[[float(x), float(np.interp(x, d.x, rd))] for x in xs], _r_follow=r_follow)
 
 def _doors(P):
     """Blow-in doors (inlet workstream): params block inlet.doors if present, else the snapshot of inlet_nozzle/params_doors.json. Flush in the cowl wall: no OML change."""
@@ -60,12 +77,14 @@ def _doors(P):
     D = {k: v for k, v in D.items() if not k.startswith("_")}
     n = int(D["count"]); D["angles_deg"] = [45.0+360.0/n*i for i in range(n)]; D["source"] = src; return D
 
-def _inlet(P, d, xs, sel, sel_source):
-    sd = _duct(d, P, sel, xs); oml = np.interp(xs, d.x, d.r)
+def _public(dct): return {k: v for k, v in dct.items() if not k.startswith('_')}
+
+def _inlet(P, d, xs, sel, sel_source, r_hold, rule):
+    sd = _duct(d, P, sel, xs, r_hold); oml = np.interp(xs, d.x, d.r)
     return dict(x_lip_m=0.0, capture_area_m2=float(d.inlet_capture_area(P["mission"]["altitude_test_m"])), design_altitude_m=P["mission"]["altitude_test_m"],
                 lip_edge_m=P["inlet"].get("lip_edge_m"), lip_bevel_m=P["inlet"].get("lip_bevel_m"), selection=dict(throat_length_m=(sel[0] if sel else 0.20), half_angle_deg=(sel[1] if sel else None), source=sel_source),
-                duct=sd, duct_to_oml_gap_stations=[[float(x), float(g)] for x, g in zip(xs, oml-np.array([q[1] for q in sd["stations"]]))], doors=_doors(P),
-                diffuser_options={k: _duct(d, P, v, xs) for k, v in INLET_OPTIONS.items()})
+                duct=_public(sd), duct_to_oml_gap_stations=[[float(x), float(g)] for x, g in zip(xs, oml-np.array([q[1] for q in sd["stations"]]))], doors=_doors(P),
+                oml_rule=dict(selected=rule, definitions=OML_RULES), diffuser_options={k: _public(_duct(d, P, v, xs, r_hold)) for k, v in INLET_OPTIONS.items()})
 
 def _hot_section():
     """Aft hot-section layers from the inlet/nozzle workstream (cad_dims.json, thermal study; ASSUMED values): Ti shell, blanket, foil."""
@@ -106,8 +125,14 @@ def resolve(P=None, overrides=None):
     inl = P.get("inlet", {}); th = inl.get("diffuser_half_angle_deg"); x0 = inl.get("throat_len_m", inl.get("throat_length_m"))
     if th is None and x0 is None: sel, src = (INLET_DEFAULT["throat_length_m"], INLET_DEFAULT["diffuser_half_angle_deg"]), "default = inlet thread recommendation (PR #27)"
     else: sel, src = (x0 if x0 is not None else 0.05, th if th is not None else 2.4), "params/overrides"
-    P = copy.deepcopy(P); P["inlet"] = {k: v for k, v in inl.items() if k not in ("diffuser_half_angle_deg", "throat_length_m", "throat_len_m", "doors")}     # Design must keep the baseline duct/OML
-    g, d, can, R = _geom(P); A = Aero(d)
+    P = copy.deepcopy(P); P["inlet"] = {k: v for k, v in inl.items() if k not in ("diffuser_half_angle_deg", "throat_length_m", "throat_len_m", "doors", "oml_rule")}     # Design must keep the baseline duct/OML
+    rule = inl.get("oml_rule", "follow_duct"); assert rule in OML_RULES, rule
+    fu_ = P.get("fuselage", {}); bump_dr = float(fu_.get("shell_bump_dr_m", SHELL_BUMP_DEFAULT["dr_m"])); P["_shell_bump_dr_m"] = bump_dr
+    g, d, can, R = _geom(P); r_hold = np.array(d.r, float)
+    if rule == "follow_duct": d.r = _duct(d, P, sel, np.linspace(0, d.L, 3), r_hold)["_r_follow"]       # OML follows the selected duct (inlet-thread body CFD geometry)
+    if bump_dr:                                      # shell-radius bump over the tank length (0.30 m to the 0.15 m stop ahead of the engine face)
+        mk = (d.x >= SHELL_BUMP_DEFAULT["x0"]) & (d.x <= d.x_eng_face-0.15); d.r = d.r+bump_dr*mk
+    A = Aero(d)
     xs = np.linspace(0, d.L, 121)
     fus = dict(length_m=float(d.L), stations=[[float(x), float(np.interp(x, d.x, d.r))] for x in xs],
                max_radius_m=float(d.r.max()), wetted_m2=float(d.fus_wetted()), volume_m3=float(d.fus_volume()))
@@ -115,7 +140,7 @@ def resolve(P=None, overrides=None):
     S_net = [[float(x), float(np.interp(x, d.x, np.asarray(A.S_net_closed)))] for x in xs]
     eng = dict(model=g["engine"]["model"], x_face_m=g["engine"]["x_face"], length_m=g["engine"]["length"], diameter_m=g["engine"]["diameter"],
                x_exit_m=g["engine"]["x_face"]+g["engine"]["length"], jet_radius_m=float(d.r_jet))
-    inlet = _inlet(P, d, xs, sel, src)
+    inlet = _inlet(P, d, xs, sel, src, r_hold, rule)
     out = dict(schema=SCHEMA_VERSION, name=P["name"], params_file="params/ssrc1_revE.json", params_hash=H, overrides=overrides or {}, frame="x aft from nose tip, y starboard, z up, origin at nose tip",
                units="SI (m, kg, deg); US customary conversions are done by consumers", design_mach=P["mission"]["mach_target"], design_altitude_m=P["mission"]["altitude_test_m"],
                reference=dict(S_ref_m2=float(d.wing["area"]), c_ref_m=float(d.wing["mac"]), b_ref_m=float(d.wing["span"])),
@@ -136,6 +161,9 @@ def load_master(path=MASTER_PATH, check=True):
 if __name__ == "__main__":
     ov = {}
     if "--diffuser" in sys.argv: ov["inlet.diffuser_half_angle_deg"] = float(sys.argv[sys.argv.index("--diffuser")+1])
+    if "--oml-rule" in sys.argv: ov["inlet.oml_rule"] = sys.argv[sys.argv.index("--oml-rule")+1]
+    if "--layout-e3" in sys.argv: ov.update({"engine.tail_gap": 0.5, "engine.aft_taper_frac": 0.45})      # Rev E.3: engine 0.2 m forward, aft taper 45 % (not yet in the params file)
+    if "--no-bump" in sys.argv: ov["fuselage.shell_bump_dr_m"] = 0.0
     if "--throat" in sys.argv: ov["inlet.throat_len_m"] = float(sys.argv[sys.argv.index("--throat")+1])
     ov = ov or None
     m = write(overrides=ov); print("wrote", MASTER_PATH, "hash", m["params_hash"], "surfaces", [s["name"] for s in m["surfaces"]])

@@ -1,0 +1,155 @@
+{
+ "abstract": "Component roll-up against the 24.9 kg cap.",
+ "results": [
+  {
+   "name": "Total",
+   "us": "54.23 lb",
+   "si": "24.60 kg",
+   "source": "analysis/revE_eval.json"
+  }
+ ],
+ "tables": [
+  {
+   "caption": "Mass roll-up (dash state)",
+   "head": [
+    "Item",
+    "lb",
+    "kg",
+    "x (ft)",
+    "x (m)"
+   ],
+   "rows": [
+    [
+     "Engine (dry+ECU)",
+     "27.67",
+     "12.550",
+     "7.30",
+     "2.225"
+    ],
+    [
+     "Engine accessories (pump,valves,battery)",
+     "0.66",
+     "0.300",
+     "6.48",
+     "1.975"
+    ],
+    [
+     "Fuselage shell + frames",
+     "2.32",
+     "1.053",
+     "4.59",
+     "1.400"
+    ],
+    [
+     "Inlet duct",
+     "0.57",
+     "0.259",
+     "2.95",
+     "0.900"
+    ],
+    [
+     "Firewall, tailpipe, nozzle (Ti)",
+     "1.87",
+     "0.850",
+     "8.54",
+     "2.604"
+    ],
+    [
+     "Wing (CFRP sandwich, 2 panels + carry-through)",
+     "2.48",
+     "1.124",
+     "7.76",
+     "2.365"
+    ],
+    [
+     "Horizontal tail (all-moving)",
+     "0.00",
+     "0.000",
+     "9.03",
+     "2.752"
+    ],
+    [
+     "Vertical tail",
+     "1.67",
+     "0.756",
+     "8.56",
+     "2.609"
+    ],
+    [
+     "Gear (A) / belly skid (B)",
+     "0.77",
+     "0.350",
+     "5.70",
+     "1.736"
+    ],
+    [
+     "Control servos (tail x2, rudder, flaps, gear)",
+     "0.88",
+     "0.400",
+     "7.72",
+     "2.352"
+    ],
+    [
+     "Avionics (FC, GNSS, air data x2, RC/telem, FTS, battery)",
+     "2.43",
+     "1.100",
+     "1.56",
+     "0.476"
+    ],
+    [
+     "Fuel system (lines, filters, vent)",
+     "0.44",
+     "0.200",
+     "4.59",
+     "1.400"
+    ],
+    [
+     "Recovery chute (brake) + hardware",
+     "0.88",
+     "0.400",
+     "8.64",
+     "2.632"
+    ],
+    [
+     "Fasteners, paint, wiring",
+     "0.77",
+     "0.350",
+     "5.05",
+     "1.540"
+    ],
+    [
+     "Fuel",
+     "8.16",
+     "3.700",
+     "3.31",
+     "1.008"
+    ],
+    [
+     "Contingency",
+     "1.31",
+     "0.596",
+     "5.05",
+     "1.540"
+    ],
+    [
+     "Canard + servo",
+     "1.01",
+     "0.460",
+     "2.53",
+     "0.770"
+    ],
+    [
+     "Wing elevons: hinges/actuators (roll control, no tail)",
+     "0.33",
+     "0.150",
+     "8.82",
+     "2.688"
+    ]
+   ]
+  }
+ ],
+ "id": "mass",
+ "owner": "integration seed",
+ "status": "draft",
+ "figures": []
+}

@@ -2,7 +2,7 @@
  "meta": {
   "title": "SSRC-1 Program Gantt",
   "subtitle": "Supersonic RC plane for the Boom Supersonic prize (25 kg MTOW, M>=1.0 for 5 s, two flights same day)",
-  "updated": "2026-12-18T15:05Z",
+  "updated": "2026-12-18T16:10Z",
   "status_date": "2026-12-18",
   "repo": "https://github.com/BennyGodwinM/SSRC-Design-Buildup",
   "chief_engineer": "Benny",
@@ -828,8 +828,8 @@
    "name": "SAS: pitch SAS and yaw damper design, servo bandwidth",
    "start": "2026-12-18",
    "end": "2027-01-16",
-   "percent": 100,
-   "status": "done",
+   "percent": 90,
+   "status": "in-progress",
    "owner": "Claude (Rev E S&C)",
    "deps": [
     "W01"
@@ -840,9 +840,10 @@
    "deliverables": [
     "PR #38"
    ],
-   "notes": "Pitch SAS and yaw damper first-pass designed. Supersonic pitch dynamics need a fast servo (R09). Plant models, notch at 59 Hz, 6-DOF sim written; 136-optimization batch running (~30 min), then gain schedule and gust, nz, limit-cycle scenarios. Percent from thread status 2026-12-18 06:55Z. Production run on the merged Rev E.3 baseline: pitch design per Mach node over SM -10% to +34%, roll/yaw per point; gain schedule and 6-DOF scenarios next. Scheduled pitch/roll/yaw control law and servo requirements delivered as draft PR #38 (SM family -10% to +34%). SAS in PR #38. Rerun on the Rev E.4 tip-fin baseline: landing Dutch roll combined law zeta 0.5; pitch, lateral, gain table, 6-DOF scenarios, roll authority at the split-elevon limit, turbulence and sensor-failure cases rerun. Report and PR #38 update in progress. Rev E.4 rerun finished and pushed to PR #38 (report, chapter, handoff, sim export).",
+   "notes": "Pitch SAS and yaw damper first-pass designed. Supersonic pitch dynamics need a fast servo (R09). Plant models, notch at 59 Hz, 6-DOF sim written; 136-optimization batch running (~30 min), then gain schedule and gust, nz, limit-cycle scenarios. Percent from thread status 2026-12-18 06:55Z. Production run on the merged Rev E.3 baseline: pitch design per Mach node over SM -10% to +34%, roll/yaw per point; gain schedule and 6-DOF scenarios next. Scheduled pitch/roll/yaw control law and servo requirements delivered as draft PR #38 (SM family -10% to +34%). SAS in PR #38. Rerun on the Rev E.4 tip-fin baseline: landing Dutch roll combined law zeta 0.5; pitch, lateral, gain table, 6-DOF scenarios, roll authority at the split-elevon limit, turbulence and sensor-failure cases rerun. Report and PR #38 update in progress. Rev E.4 rerun finished and pushed to PR #38 (report, chapter, handoff, sim export). Needs a re-check of SAS gains and margins with the tip-fin Cn_beta of +0.42/rad (62% lower); SAS must supply yaw stiffness. Weigh against dropping the rudder.",
    "risks": [
-    "R09"
+    "R09",
+    "R15"
    ]
   },
   {
@@ -851,7 +852,7 @@
    "name": "3-D CFD of Rev E (canard-delta), second order",
    "start": "2026-12-18",
    "end": "2027-01-02",
-   "percent": 80,
+   "percent": 85,
    "status": "in-progress",
    "owner": "Claude (CFD)",
    "deps": [
@@ -863,7 +864,7 @@
    "deliverables": [
     "PR #34"
    ],
-   "notes": "Rev E case running; folds into PR #12. Inviscid Euler; refinement study to follow. 252k-cell mesh; M1.1 alpha 0 baseline CD 0.0358. Restarts of 10 ms not converged (CL drifts), so runs use 16 ms and report spread. Queue: alpha, beta and control deflections. Percent from thread status 2026-12-18 06:55Z. M1.1 alpha -2/0/4/8 and beta 4 done (first look CL_alpha 2.8/rad, Cm_alpha -1.0/rad). Static margin disagrees with the Rev E model (+36% CFD vs +2.9%); extending runs to 56 ms to test convergence. Time-convergence done: alpha 0 settles by 20 ms, alpha 4/-2 by about 52 ms; converged CL_alpha 2.56/rad, NP about 2.175 m, SM about +35% at M1.1. Extending alpha 8 and beta 4, then Cl_beta, canard-off sweep, mesh study, control increments. Converged at 56 ms (M1.1): CL_alpha 2.56/rad, NP 2.175 m (SM +35%), Cl_beta -0.565/rad, Cn_beta +1.12/rad. Canard-off alpha -2 shows the canard adds little (CL -0.118 vs -0.123). Tip-fin geometry added; queue: canard-off alpha +4, canard +10, tip-fin baseline with beta and control increments, M0.9; mesh study, canard hinge moments and low-speed cases remain (about 40 min per case). Canard-off NP 2.22 m (vs 2.175 m with canard); canard +10 deg gives dCm +0.044. Tip-fin baseline running (20 of 56 ms), then beta, elevon, aileron, rudder, alpha pair, M0.9. Found a tip-fin geometry bug in the CFD builder (down-fin sweep 27 vs 45.7 deg) and fixed it; earlier tip-fin rows superseded. Now running the corrected tip-fin baseline at 4.5% t/c (43 of 56 ms), then 3.5% and 3.0% t/c with per-patch force split. Corrected tip-fin CFD at M1.1, 3 km: total 662 N at 4.5% t/c, 611 N at 3.5% t/c, vs 564 N for the centre-fin Rev E (+98 N and +47 N). Patch split 4.5% to 3.5%: up fins 101 to 67 N, down fins 37 to 23 N, wing 140 to 131 N, body 380 to 386 N. Fin drag follows t^2 but wing interference barely changes with thickness. 3.0% run finishing, then variants a, b, c (about 35 min each). Tip-fin variant (a) (up-fin taper 0.20, LE sweep 33.8 deg, 4.5% t/c): 642 N vs 662 N original; wing interference unchanged (142 vs 140 N). 3.0% t/c total 585 N. Variants (b) and (c) running (about 35 min each). 3.0% t/c is the baseline. Next: variant b (aft 60% root) at 3.0% t/c, then sideslip (beta 4) and elevon, aileron, rudder runs on the winning 3.0% geometry.",
+   "notes": "Rev E case running; folds into PR #12. Inviscid Euler; refinement study to follow. 252k-cell mesh; M1.1 alpha 0 baseline CD 0.0358. Restarts of 10 ms not converged (CL drifts), so runs use 16 ms and report spread. Queue: alpha, beta and control deflections. Percent from thread status 2026-12-18 06:55Z. M1.1 alpha -2/0/4/8 and beta 4 done (first look CL_alpha 2.8/rad, Cm_alpha -1.0/rad). Static margin disagrees with the Rev E model (+36% CFD vs +2.9%); extending runs to 56 ms to test convergence. Time-convergence done: alpha 0 settles by 20 ms, alpha 4/-2 by about 52 ms; converged CL_alpha 2.56/rad, NP about 2.175 m, SM about +35% at M1.1. Extending alpha 8 and beta 4, then Cl_beta, canard-off sweep, mesh study, control increments. Converged at 56 ms (M1.1): CL_alpha 2.56/rad, NP 2.175 m (SM +35%), Cl_beta -0.565/rad, Cn_beta +1.12/rad. Canard-off alpha -2 shows the canard adds little (CL -0.118 vs -0.123). Tip-fin geometry added; queue: canard-off alpha +4, canard +10, tip-fin baseline with beta and control increments, M0.9; mesh study, canard hinge moments and low-speed cases remain (about 40 min per case). Canard-off NP 2.22 m (vs 2.175 m with canard); canard +10 deg gives dCm +0.044. Tip-fin baseline running (20 of 56 ms), then beta, elevon, aileron, rudder, alpha pair, M0.9. Found a tip-fin geometry bug in the CFD builder (down-fin sweep 27 vs 45.7 deg) and fixed it; earlier tip-fin rows superseded. Now running the corrected tip-fin baseline at 4.5% t/c (43 of 56 ms), then 3.5% and 3.0% t/c with per-patch force split. Corrected tip-fin CFD at M1.1, 3 km: total 662 N at 4.5% t/c, 611 N at 3.5% t/c, vs 564 N for the centre-fin Rev E (+98 N and +47 N). Patch split 4.5% to 3.5%: up fins 101 to 67 N, down fins 37 to 23 N, wing 140 to 131 N, body 380 to 386 N. Fin drag follows t^2 but wing interference barely changes with thickness. 3.0% run finishing, then variants a, b, c (about 35 min each). Tip-fin variant (a) (up-fin taper 0.20, LE sweep 33.8 deg, 4.5% t/c): 642 N vs 662 N original; wing interference unchanged (142 vs 140 N). 3.0% t/c total 585 N. Variants (b) and (c) running (about 35 min each). 3.0% t/c is the baseline. Next: variant b (aft 60% root) at 3.0% t/c, then sideslip (beta 4) and elevon, aileron, rudder runs on the winning 3.0% geometry. Sideslip on the winner (variant b, 3.0% t/c; M1.1, 3 km, beta 4 deg, 36 ms so a few % uncertain): CY_beta -1.66, Cl_beta -0.19, Cn_beta +0.42 per rad vs centre fin -2.12, -0.565, +1.12. Tip fins cut dihedral effect by about 2/3 and directional stability by 62%. Elevon, aileron, rudder +10 deg runs follow (about an hour).",
    "risks": [
     "R01",
     "R13"
@@ -1389,12 +1390,13 @@
    "deliverables": [
     "PR #40"
    ],
-   "notes": "Started 2026-12-18. Up/down tip fins at 70% span as Rev E baseline; decide centre fin keep/shrink/delete; structure, mass, wing-joint stiffness, flutter, ground clearance with dolly/skid. Percent from thread status 2026-12-18 09:00Z. RESOLVED: up/down tip fin pairs adopted in the Rev E baseline with a 5 km / about 50 kPa dash limit (PR #40, decision D13). Tip-fin baseline (PR #40) in the Rev E.4 design; flutter reconciled (see W22). REOPENED 12:00Z: tip-fin drag about 226 N (CFD) is high. Proposed fix: thin tip fins from 4.5% to 3.5% t/c (expected about 137 N if drag scales with (t/c)^2; needs CFD check): mass +0.044 kg, flutter screen 1.30, first mode 143 Hz vs 67 Hz required, T/D about 1.07 at 4 km and 1.10 at 5 km. Hybrid centre fin plus tip pairs does not help. E.4 dash Cl_beta is -0.207, so roll hold at dash is 0.64 deg, not 1 deg; reaching 1 deg needs |Cl_beta| <= 0.132 or a larger elevon panel. Corrected CFD: tip-fin baseline costs +98 N over the centre fin at 4.5% t/c and +47 N at 3.5%; wing interference depends on geometry, so the aft-root variant (b) and sweep of (a) are the real tests. 3.0% run and variants a, b, c pending. 3.0% t/c tip fins adopted as provisional baseline for the chain re-run (PR #40): CFD total 585 N, only +21 N over the centre fin (564 N). Up fin skin 0.93 mm, 0.287 kg each, total fin mass +0.108 kg vs 4.5%; first mode 110 Hz vs 67 Hz required; strength margin 1.7; coupled flutter margin 3.7 (3.0 with softened skin) vs 1.15 (1.53 with transonic dip); loads unchanged (1228 N up, 236 N down). T/D estimate about 1.05-1.06 at 4 km. Open: 7 mm root needs a thin foam-and-rib build; sideslip CFD at 3.0% to confirm Cn_beta; no wing-fin flutter interference. Variants a/b/c replace it only if below 585 N.",
+   "notes": "Started 2026-12-18. Up/down tip fins at 70% span as Rev E baseline; decide centre fin keep/shrink/delete; structure, mass, wing-joint stiffness, flutter, ground clearance with dolly/skid. Percent from thread status 2026-12-18 09:00Z. RESOLVED: up/down tip fin pairs adopted in the Rev E baseline with a 5 km / about 50 kPa dash limit (PR #40, decision D13). Tip-fin baseline (PR #40) in the Rev E.4 design; flutter reconciled (see W22). REOPENED 12:00Z: tip-fin drag about 226 N (CFD) is high. Proposed fix: thin tip fins from 4.5% to 3.5% t/c (expected about 137 N if drag scales with (t/c)^2; needs CFD check): mass +0.044 kg, flutter screen 1.30, first mode 143 Hz vs 67 Hz required, T/D about 1.07 at 4 km and 1.10 at 5 km. Hybrid centre fin plus tip pairs does not help. E.4 dash Cl_beta is -0.207, so roll hold at dash is 0.64 deg, not 1 deg; reaching 1 deg needs |Cl_beta| <= 0.132 or a larger elevon panel. Corrected CFD: tip-fin baseline costs +98 N over the centre fin at 4.5% t/c and +47 N at 3.5%; wing interference depends on geometry, so the aft-root variant (b) and sweep of (a) are the real tests. 3.0% run and variants a, b, c pending. 3.0% t/c tip fins adopted as provisional baseline for the chain re-run (PR #40): CFD total 585 N, only +21 N over the centre fin (564 N). Up fin skin 0.93 mm, 0.287 kg each, total fin mass +0.108 kg vs 4.5%; first mode 110 Hz vs 67 Hz required; strength margin 1.7; coupled flutter margin 3.7 (3.0 with softened skin) vs 1.15 (1.53 with transonic dip); loads unchanged (1228 N up, 236 N down). T/D estimate about 1.05-1.06 at 4 km. Open: 7 mm root needs a thin foam-and-rib build; sideslip CFD at 3.0% to confirm Cn_beta; no wing-fin flutter interference. Variants a/b/c replace it only if below 585 N. FINAL planform: variant b (aft 60% root) at 3.0% t/c is the CFD winner, in params/tipfins.json (PR #40): up fin 0.292 m tall, 0.16 m root chord; down fin 0.14 m; total area 0.097 m2. Fins 0.857 kg (+0.074 kg vs E.4, up-fin skin 1.5 mm; the standard 1.30 flutter screen would need 1.94 mm, +0.164 kg). First mode 71 Hz vs 67 Hz required; strength margin 0.61 at 1.5 mm; coupled FE flutter margin 2.6-2.8. Wing-root moment per panel 131 N m; wing joint stiffness 6.5 kN m/rad (was 7.4). OPEN: the up-fin root is 4.8 mm thick so the rudder servo no longer fits; needs a servo-in-wing/fuselage with torque tube or dropping the rudder for differential-elevon yaw from the SAS. Also pending: flutter rerun with wing-fin interference, wing-root recheck.",
    "risks": [
     "R01",
     "R10",
     "R11",
-    "R14"
+    "R14",
+    "R15"
    ]
   },
   {
@@ -1765,6 +1767,14 @@
    "impact": "medium",
    "detail": "Corrected CFD (M1.1, 3 km): tip fins 662 N at 4.5% t/c, 611 N at 3.5%, 585 N at 3.0% vs 564 N centre fin (+98 / +47 / +21 N). Wing interference barely changes with thickness or taper. Dash Cl_beta -0.207 limits roll hold to 0.64 deg (38% panel, servo limit 2.75 deg). The earlier 226 N figure came from a geometry bug.",
    "mitigation": "Thin fins to 3.5% t/c (CFD check pending), second elevon servo, corrected CFD tip-fin baseline."
+  },
+  {
+   "id": "R15",
+   "name": "Weak directional stability and no room for rudder servo",
+   "likelihood": "high",
+   "impact": "medium",
+   "detail": "Tip-fin variant b gives Cn_beta +0.42/rad (62% below the centre fin) and Cl_beta -0.19/rad. The 4.8 mm up-fin root can no longer hold the rudder servo.",
+   "mitigation": "SAS yaw stiffness, re-check gains and margins; choose a servo-in-wing/fuselage torque tube or differential-elevon yaw (rudder dropped)."
   }
  ]
 }

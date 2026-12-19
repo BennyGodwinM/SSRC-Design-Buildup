@@ -62,9 +62,11 @@ def _tipfin(side, up, rudder):
     return fin.translate((0, side * t["y"], 0))
 
 
-def build(canard=0.0, elevon=0.0, aileron=0.0, rudder=0.0, out=None, canard_off=False, tipfins=False, tipfin_tc=None, tipvar=None, params=None, tip_dx=0.0, wing_frac=None, canard_area=None):
-    global TIP_DX
+def build(canard=0.0, elevon=0.0, aileron=0.0, rudder=0.0, out=None, canard_off=False, tipfins=False, tipfin_tc=None, tipvar=None, params=None, tip_dx=0.0, wing_frac=None, canard_area=None, elevon_cf=None, elevon_span=None):
+    global TIP_DX, ELEVON_CF, ELEVON_Y0
     TIP_DX = tip_dx
+    if elevon_cf: ELEVON_CF = elevon_cf
+    if elevon_span: ELEVON_Y0 = 1.0 - elevon_span
     if tipfin_tc: TIP["tc"] = tipfin_tc
     if tipvar:
         VARIANT.clear(); VARIANT["fins"] = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "tipfins_variants.json")))[tipvar]; VARIANT["tc"] = tipfin_tc or VARIANT["fins"][0]["tc"]

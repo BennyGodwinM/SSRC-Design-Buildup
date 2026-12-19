@@ -1,5 +1,7 @@
 # SSRC-1: supersonic RC plane design buildup
 
+> **PROJECT PAUSED** by Benny on 2026-12-18 (21:09 PT) until Wednesday 2026-12-23. On Wednesday work resumes with new threads only; the old ones are not restarted. Hourly status refresh is stopped until then.
+
 Design of a 25 kg (55 lb) air-breathing RC aircraft for the Boom Supersonic prize, taken from conceptual design to per-component design, test and flight. Chief engineer: Benny. Units: US customary with SI in parentheses in text; model code is SI.
 
 **Live pages:** [Program Gantt](https://bennygodwinm.github.io/SSRC-Design-Buildup/) · [Layout trade study](https://bennygodwinm.github.io/SSRC-Design-Buildup/trade/) · [Concept wiki](https://bennygodwinm.github.io/SSRC-Design-Buildup/trade/wiki/) · [Rev E design: airplane page, slides, full report](https://bennygodwinm.github.io/SSRC-Design-Buildup/design/) (published from `deliver/site/` once the deliverables pipeline, draft PR #15, is merged; until then this link 404s)
@@ -9,7 +11,7 @@ Design of a 25 kg (55 lb) air-breathing RC aircraft for the Boom Supersonic priz
 ## Status snapshot
 
 <!-- BEGIN GENERATED:status -->
-Status date **2026-12-18** (data updated 2026-12-19T04:35Z). Baseline: SSRC-1 Rev E.4 (canard-delta, layout C, up/down tip fin pairs, 5 km / ~50 kPa dash limit): single JetCat P1000-class turbojet (1100 N / 247 lbf static), L 2.8 m (9.2 ft), mass 27.96 kg baseline at full fuel (25.24 kg best case with rail launch and mass levers, 25.44 kg with dolly + skid) vs the 25.0 kg Boom rule and our 24.9 kg target, design point M1.1, test altitude 4-5 km (13-16 kft).
+Status date **2026-12-19** (data updated 2026-12-19T05:15Z). Baseline: SSRC-1 Rev E.4 (canard-delta, layout C, up/down tip fin pairs, 5 km / ~50 kPa dash limit): single JetCat P1000-class turbojet (1100 N / 247 lbf static), L 2.8 m (9.2 ft), mass 28.46 kg Rev E.6 baseline (25.72 kg best case with rail launch and levers L3-L5, 25.92 kg with dolly + skid) vs the 25.0 kg Boom rule and our 24.9 kg target, design point M1.1, test altitude 4-5 km (13-16 kft).
 
 - Tasks: **33 of 62 done**, 16 in progress, 1 on hold, 11 planned, 1 cancelled. Mean completion 72 %.
 - Next milestone: **2027-01-16 Configuration frozen, models verified**.
@@ -44,6 +46,7 @@ Status date **2026-12-18** (data updated 2026-12-19T04:35Z). Baseline: SSRC-1 Re
 - 2026-12-18: Decided by integration (PR #12, 1147963): elevon panels are 38% balanced pivoting panels on DA 26, limited to 2.7-3.6 deg; baseline now uses up/down tip fin pairs plus a 5 km / about 50 kPa dash limit (PR #40). (Rev E integration)
 - 2026-12-18: DECIDED 2026-12-18 10:13 PT by Benny: check the Boom rule and seek a waiver; design continues at about 25.5 kg. Benny SENT the PR #57 mass-cap email to Boom on 2026-12-18 (about 15:45 PT); awaiting Boom reply. Design continues at about 25.5 kg meanwhile. (Benny)
 - 2026-12-18: Rev E.5: no-rudder baseline adopted; yaw handled by the elevon SAS (bfa9889 on the PR #12 branch). (Rev E integration)
+- 2026-12-18: DECIDED by Benny: pause all work until Wednesday 2026-12-23. On Wednesday pick up the pace and start only NEW threads, not old ones. Hourly Gantt/README refresh stopped; resumes then. (Benny)
 - 2026-12-13: Rev C fin accepted (Cn_beta 0.10); aft-body redesign and engine-thrust study approved. US customary units in deliverables. (Benny)
 - 2026-12-13: Rev D wing/tail layout rejected; layout to be chosen by trade study using Constraint-Optimization repo. PR #5 not merged until layout settled. (Benny)
 - 2026-12-13: Coordinator and threads may merge or close PRs at their discretion. (Benny)

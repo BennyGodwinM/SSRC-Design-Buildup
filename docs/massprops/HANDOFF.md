@@ -3,5 +3,5 @@
 - Outputs: `docs/massprops/SSRC1_RevE_MassProperties.{xlsx,html}`, `analysis/massprops_revE.json`.
 - Other threads: edit blue cells in the workbook `Components` sheet (or `bom.py`), log in `Change log`. Workbook formulas verified vs Python to 5 digits via LibreOffice recalculation.
 - Body axes: x aft from nose, y right, z up; Ixz = +sum(m x_fwd z) (tensor entry is -Ixz).
-- Findings: on Rev E.3 params + joints #41 + tip fins #40 + wing rework #43 (1.215 kg, 4 elevon servos 0.600 kg per avionics #39): see analysis/massprops_revE.json (over cap by ~2.6 kg). Inputs PR #21,#22,#23 lean2,#25,#26/#43,#40,#41, doors and tailpipe sleeve are static in bom.py (refresh when source PRs change); fuel station from params layout.fuel_x_fwd_frac.
+- Findings: unified bill on Rev E.6 params (2026-12-19): see analysis/massprops_revE.json (28.36 kg, 3.46 kg over cap, fuel 4.5 kg). bom.py is param-driven for tip fins (params tipfins) and no-rudder switch (layout.no_rudder); other inputs (PR #21,#22,#23 lean2,#25,#26/#43,#39,#41, doors, tailpipe sleeve) are static. Reconciled against Rev E chain 27.92 kg: delta list in report section 2.
 - Open: weigh real parts; fuel tank location/volume owner; aft-settling fuel CG; feed CG/inertia into reve.py/stability (not done: Rev E thread owns it).

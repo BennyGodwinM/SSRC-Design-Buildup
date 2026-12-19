@@ -18,15 +18,16 @@ def planform(g, fem):
     ax.fill_betweenx([g.xle(0)*IN, (g.xle(0)+g.cr)*IN], 0, g.y_b*IN, color=BD, alpha=0.9, zorder=0)
     ax.text(g.y_b*IN/2, (g.xle(0)+0.5*g.cr)*IN, "fuselage\n(engine bay)", ha="center", va="center", fontsize=7, color=MU, rotation=90)
     yy = np.linspace(g.y_b, g.semi, 30)
-    for xi, lab, c in ((g.xi_f, "front spar 30 %c", BL), (g.xi_r, "rear spar / hinge line 75 %c", CO)):
-        ax.plot(yy*IN, [g.pt(y, xi)[0]*IN for y in yy], color=c, lw=1.8, label=lab)
+    for xi, lab, c in ((g.xi_f, "front spar 30 %c", BL), (g.xi_s, "slot-front rear spar 62 %c", CO), (g.xi_h, "pivot beam 75 %c", "#7A63DB")):
+        yv = yy if xi != g.xi_h else np.linspace(g.y_e1, g.y_e2, 20)
+        ax.plot(yv*IN, [g.pt(y, xi)[0]*IN for y in yv], color=c, lw=1.8, label=lab)
     for y in g.rib_stations(): ax.plot([y*IN]*2, [g.pt(y, 0.0)[0]*IN, g.pt(y, 1.0)[0]*IN], color=MU, lw=0.8, ls="--")
     ye = np.linspace(g.y_e1, g.y_e2, 20)
-    ax.fill(np.r_[ye, ye[::-1]]*IN, np.r_[[g.pt(y, g.xi_h)[0] for y in ye], [g.pt(y, 1.0)[0] for y in ye][::-1]]*IN, color=AM, alpha=0.45, label="elevon (25 %c)")
+    ax.fill(np.r_[ye, ye[::-1]]*IN, np.r_[[g.pt(y, g.xi_s)[0] for y in ye], [g.pt(y, 1.0)[0] for y in ye][::-1]]*IN, color=AM, alpha=0.45, label="pivoting panel (38 %c)")
     for y in g.y_hinge: ax.plot(y*IN, g.pt(y, g.xi_h)[0]*IN, "o", color=TX, ms=3.5)
     ax.set_xlabel("span station y, in (mm)"); ax.set_ylabel("fuselage station x, in"); ax.invert_yaxis(); ax.set_aspect("equal"); ax.legend(frameon=False, fontsize=7, loc="upper right")
-    ax.set_title("FIG 1.1  Structural layout, right panel", loc="left", fontsize=9); ax.text(0.98, 0.45, f"S = {g.w['area']*10.7639:.2f} ft2 (total)\nexposed {g.area_exposed()*10.7639:.2f} ft2/side\nelevon {g.elevon_area()*10.7639:.3f} ft2/side", transform=ax.transAxes, ha="right", fontsize=7, color=MU, family="monospace")
-    save(fig, "fig1_layout.png", "Source: params/ssrc1_revE.json + wingstruct/params_ws.json; dashed = ribs; dots = hinge stations")
+    ax.set_title("FIG 1.1  Structural layout, right panel", loc="left", fontsize=9); ax.text(0.98, 0.45, f"S = {g.w['area']*10.7639:.2f} ft2 (total)\nexposed {g.area_exposed()*10.7639:.2f} ft2/side\npanel {g.elevon_area()*10.7639:.3f} ft2/side", transform=ax.transAxes, ha="right", fontsize=7, color=MU, family="monospace")
+    save(fig, "fig1_layout.png", "Source: params/ssrc1_revE.json + wingstruct/params_ws.json; dashed = ribs; dots = pivot bearings")
 
 def vn(res):
     v = res["vn"]; fig, ax = plt.subplots(figsize=(6.4, 3.8)); V = np.array(v["V"])*1.94384

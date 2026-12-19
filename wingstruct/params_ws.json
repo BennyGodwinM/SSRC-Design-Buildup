@@ -47,12 +47,12 @@
    -45,
    0,
    0,
-   0,
-   0,
    -45,
    45
   ],
   "skin_cap_extra": [
+   0,
+   0,
    0,
    0
   ],
@@ -67,6 +67,10 @@
   "rib": [
    45,
    -45,
+   0,
+   0,
+   0,
+   0,
    -45,
    45
   ],
@@ -86,31 +90,121 @@
    0,
    -45,
    45
+  ],
+  "web_rear": [
+   45,
+   -45,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   -45,
+   45
+  ],
+  "web_pivot": [
+   45,
+   -45,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   -45,
+   45
+  ],
+  "patch_extra": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
   ]
  },
  "structure": {
   "spar_front_xi": 0.3,
-  "spar_rear_xi": 0.75,
+  "spar_rear_xi": 0.62,
   "n_ribs_in_box": 3,
   "root_rib_t_mm": 3.0,
   "y_body": 0.12,
   "elevon": {
-   "eta_in": 0.4,
-   "eta_out": 0.9,
-   "chord_frac": 0.25,
-   "n_hinges": 3,
+   "_doc": "Rev E.3 balanced pivoting elevon panel (PR #12 6d46dd4): 38 % local chord, outboard of the body side, +-5 deg, pivot at 75 % wing chord (34 % of panel chord) so the arm to CP is <= 0.10 c. Servo = Volz DA 26 (avionics PR #39): peak 5.0 N.m, SF 1.25 (ASSUMED/avionics); worst hinge-moment arm = 0.10 c + 0.07 c CP uncertainty (avionics UNC). Servo rotational stiffness 300 N.m/rad ASSUMED.",
+   "chord_frac": 0.38,
+   "y_in_gap_m": 0.0,
+   "eta_out": 0.97,
+   "n_hinges": 2,
    "hinge_pin_d_mm": 2.0,
-   "horn_xi_elev": 0.45,
+   "lug_t_mm": 2.0,
    "servo_k_rot_Nm_per_rad": 300.0,
-   "servo_stall_Nm": 6.0,
-   "hinge_cap_Nm": 4.5,
-   "_doc": "Servo stall 6 N.m and schedule cap 4.5 N.m limit hinge moment are ASSUMED (digital high-torque 1/4-scale servo class); elevon deflection command is limited by gain scheduling so hinge moment <= cap."
+   "de_max_deg": 5.0,
+   "servo_peak_Nm": 5.0,
+   "servo_SF": 1.25,
+   "arm_nom": 0.1,
+   "arm_unc": 0.07,
+   "horn_xi_elev": 0.45,
+   "slot_m": [
+    0.214,
+    0.228
+   ]
   },
   "attach": {
    "bolt_d_mm": 3.0,
    "n_per_row": 6,
    "rows": 2,
-   "doubler_t_mm": 1.5
+   "doubler_t_mm": 1.625
+  },
+  "pivot_xi": 0.75,
+  "tipfin": {
+   "y_m": 0.2214,
+   "xi_lo": 0.34,
+   "xi_hi": 0.62,
+   "x_ref_m": 2.5691,
+   "up": {
+    "F": [
+     49.001,
+     1123.891,
+     -22.341
+    ],
+    "M": [
+     -147.929,
+     6.643,
+     3.074
+    ],
+    "mass_kg": 0.2531,
+    "x": 2.5778,
+    "z": 0.1254
+   },
+   "down": {
+    "F": [
+     23.454,
+     262.02,
+     8.432
+    ],
+    "M": [
+     16.507,
+     -1.551,
+     0.717
+    ],
+    "mass_kg": 0.0955,
+    "x": 2.5778,
+    "z": -0.06
+   },
+   "wing_doubler_kg": 0.06,
+   "fitting": {
+    "n_bolts_per_edge": 4,
+    "bolt_d_mm": 3.0,
+    "Ftu_MPa": 1000.0
+   },
+   "patch": {
+    "y0": 0.1,
+    "y1": 0.25
+   },
+   "variant": "b (PR 40, 2026-12-18 16:00Z)"
   }
  },
  "loads": {
@@ -122,7 +216,7 @@
   "Ude_cruise_mps": 7.6,
   "Ude_dive_mps": 3.8,
   "CL_max_wing_body": 1.0,
-  "elevon_defl_deg_max": 4.0,
+  "elevon_defl_deg_max": 5.0,
   "landing_n": 3.0,
   "tip_strike_frac_W": 0.5
  }

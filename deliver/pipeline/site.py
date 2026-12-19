@@ -57,6 +57,7 @@ document.querySelectorAll('.bar i').forEach(i=>setTimeout(()=>i.style.width=i.da
     secs = ""
     for c in chs:
         sec = f'<section id="{c["id"]}" class="reveal"><h2>{c["num"]} {e(c["title"])}</h2><span class="pill {"am" if c["status"]=="skeleton" else ""}">{c["status"]}</span><span class="tag">{e(c.get("owner","-"))}</span>'
+        if c.get("banner"): sec += f'<p class="banner">{e(c["banner"])}</p>'
         sec += f'<p class="scope">{e(c["scope"])}</p>' if c["status"] == "skeleton" else f'<p>{e(c.get("abstract",""))}</p>'
         if c.get("results"): sec += table(["Quantity", "US", "SI", "Source"], [[r["name"], r.get("us", ""), r.get("si", ""), r.get("source", "")] for r in c["results"]])
         for t in c.get("tables", []): sec += f'<div class="cap">{e(t["caption"])}</div>' + table(t["head"], t["rows"])
@@ -74,7 +75,7 @@ document.querySelectorAll('.bar i').forEach(i=>setTimeout(()=>i.style.width=i.da
     slides = ""
     for c in chs:
         items = "".join(f'<li>{e(r["name"])}: <b>{e(r.get("us",""))}</b> {e(r.get("si",""))}</li>' for r in c.get("results", [])[:8])
-        slides += f'<div class="sl"><div class="tag">{c["num"]} · {c["status"]}</div><h2 style="border:0;margin:4px 0">{e(c["title"])}</h2><p>{e(c.get("abstract") or c["scope"])}</p><ul>{items}</ul></div>'
+        slides += f'<div class="sl"><div class="tag">{c["num"]} · {c["status"]}</div><h2 style="border:0;margin:4px 0">{e(c["title"])}</h2><p>{e(c.get("abstract") or c["scope"])}</p>{('<p class="banner">'+e(c["banner"])+'</p>') if c.get("banner") else ""}<ul>{items}</ul></div>'
         for f in c.get("figures", []):
             u = data_uri(c, f["path"])
             if u: slides += f'<div class="sl"><div class="tag">{c["num"]} · figure</div><h3>{e(f["caption"])}</h3><img src="{u}" style="max-height:70vh;max-width:100%"></div>'

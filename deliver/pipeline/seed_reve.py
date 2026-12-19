@@ -23,6 +23,7 @@ def main():
         "results": [
           {"name": "Mass, full bill (Rev E.6 chain)", "us": f"{ev['mass']*LB:.1f} lb", "si": f"{ev['mass']:.2f} kg", "source": src_eval},
           {"name": "Margin to 24.9 kg cap", "us": f"{ev['margin']*LB:.1f} lb", "si": f"{ev['margin']:.2f} kg", "source": src_eval + " (negative: over cap)"},
+          {"name": "Mass, bottom-up bill (mass chapter, 95 items, 3 % contingency)", "us": "59.0 lb", "si": "26.77 kg (1.87 kg over)", "source": "deliver mass chapter (PR #17 model)"},
           {"name": "Best-case closure (rail launch)", "us": "55.8 lb", "si": "25.3 kg vs 25.0 kg rule", "source": "docs/HANDOFF.md Rev E.6; analysis/revE_closure.json"},
           {"name": "T/D at M1.1, 9,840 ft", "us": f"{td[(3000.0,1.1)]['TD_cfd']:.2f}", "si": "3 km", "source": "analysis/revE_perf.json (3-D CFD drag)"},
           {"name": "T/D at M1.1, 16,400 ft", "us": f"{td[(5000.0,1.1)]['TD_cfd']:.2f}", "si": "5 km", "source": "analysis/revE_perf.json"},

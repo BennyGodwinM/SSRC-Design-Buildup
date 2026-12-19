@@ -1,0 +1,389 @@
+{
+ "id": "structures",
+ "title": "Structures and FEA",
+ "owner": "integration rollup",
+ "status": "draft",
+ "abstract": "Structural design of each component with CalculiX FEA: wing, fuselage shell, hot-zone joints and fittings, fin, canard, and the flutter checks that size them. Minimum margins and masses are collected below; each component chapter carries its load cases.",
+ "results": [],
+ "tables": [
+  {
+   "caption": "Key results collected from component chapters",
+   "head": [
+    "Component",
+    "Quantity",
+    "US customary",
+    "SI",
+    "Source"
+   ],
+   "rows": [
+    [
+     "Delta wing structure and FEA (Rev E)",
+     "Wing structure mass (incl. hardware, frames)",
+     "2.21 lb",
+     "1.002 kg",
+     "wingstruct/out/wing_structure_results.json"
+    ],
+    [
+     "Delta wing structure and FEA (Rev E)",
+     "Min margin of safety, FE load cases (ultimate)",
+     "+1.80",
+     "",
+     "TBL 5.1"
+    ],
+    [
+     "Delta wing structure and FEA (Rev E)",
+     "Min margin of safety, hand checks",
+     "+1.71",
+     "",
+     "TBL 5.2"
+    ],
+    [
+     "Delta wing structure and FEA (Rev E)",
+     "Wing first bending",
+     "291 Hz",
+     "",
+     "CalculiX *FREQUENCY"
+    ],
+    [
+     "Fuselage shell, frames, mounts and joints",
+     "Fuselage structure mass (lean2, recommended)",
+     "4.85 lb",
+     "2.20 kg",
+     "fuselage/data/sizing_lean2.json"
+    ],
+    [
+     "Fuselage shell, frames, mounts and joints",
+     "Fuselage structure mass (base monocoque)",
+     "6.81 lb",
+     "3.09 kg",
+     "fuselage/data/sizing.json"
+    ],
+    [
+     "Fuselage shell, frames, mounts and joints",
+     "Engine-bay skin buckling MS (analytic)",
+     "0.46",
+     "",
+     "fus_size.cyl_checks"
+    ],
+    [
+     "Fuselage shell, frames, mounts and joints",
+     "CCX linear buckling factor (6 g limit)",
+     "8.0",
+     "",
+     "fuselage/data/fea_results.json"
+    ],
+    [
+     "Structural joints and hot-zone fittings",
+     "Belly hatch open, face VM",
+     "44.2 ksi (305 MPa)",
+     "",
+     "joints/out/hatch_results_belly_side.json"
+    ],
+    [
+     "Structural joints and hot-zone fittings",
+     "Side hatch open, face VM",
+     "69.3 ksi (478 MPa)",
+     "",
+     "joints/out/hatch_results_belly_side.json"
+    ],
+    [
+     "Structural joints and hot-zone fittings",
+     "Wing lug underside T (Ti bolt, 18 mm post, 8 mm break)",
+     "253 F (123 C)",
+     "",
+     "joints/out/unit_results.json"
+    ],
+    [
+     "Structural joints and hot-zone fittings",
+     "Fin root K (saddle, 8 posts, series with fuselage)",
+     "19 kip-ft/rad",
+     "25 kN m/rad",
+     "joints/build_docs.py"
+    ],
+    [
+     "Vertical fin and rudder",
+     "Fin area / aspect ratio / taper / t/c",
+     "1.18 ft2 / 2.4 / 0.3 / 4.5 %",
+     "0.110 m2; span 0.514 m; root chord 0.329 m",
+     "params/ssrc1_revE.json (kept; see Sizing)"
+    ],
+    [
+     "Vertical fin and rudder",
+     "Cn_beta at dash M1.1, 9,840 ft, CFD-calibrated",
+     "0.59 per rad (model 0.93)",
+     "",
+     "fin/results/cfd_beta.json (3-D Euler, beta 3 deg), fin/results/calibration.json"
+    ],
+    [
+     "Vertical fin and rudder",
+     "CFD fin term / body term vs model",
+     "x0.94 / x1.28",
+     "",
+     "fin/calibrate.py"
+    ],
+    [
+     "Vertical fin and rudder",
+     "Cn_beta landing (M0.25, 15 % fuel)",
+     "0.27 per rad; open-loop Dutch-roll zeta 0.06",
+     "",
+     "stability.py (subsonic, not CFD-checked)"
+    ],
+    [
+     "All-moving canard: structure, pivot and actuation",
+     "Canard pivot axis (x, absolute)",
+     "29.80 in",
+     "0.757 m",
+     "analysis/canard/sizing.json; params/canard_act.json"
+    ],
+    [
+     "All-moving canard: structure, pivot and actuation",
+     "Pivot as fraction of exposed MAC",
+     "0.41 MAC",
+     "",
+     "CFD, analysis/canard/cfd_body.json"
+    ],
+    [
+     "All-moving canard: structure, pivot and actuation",
+     "Exposed-panel CP vs Mach",
+     "0.40 to 0.42 MAC at M0.8 to 1.3",
+     "x = 0.755 to 0.758 m",
+     "cfd_body.json (3-D Euler, body + canard)"
+    ],
+    [
+     "All-moving canard: structure, pivot and actuation",
+     "Worst hinge torque, both panels, mission cases (incl. CP +/-0.07 MAC, CFD x1.3)",
+     "9 lbf\u00b7in",
+     "1.03 N\u00b7m",
+     "sizing.json"
+    ],
+    [
+     "Aeroelasticity and flutter",
+     "Fin first mode, clamped / required installed",
+     "74 Hz / 67 Hz",
+     "74 Hz / 67 Hz",
+     "analysis/aeroelastics/results.json"
+    ],
+    [
+     "Aeroelasticity and flutter",
+     "Fin Martin TN 4197 margin, sea level / 10,000 ft",
+     "1.43 / 1.44",
+     "",
+     "ssrc/flutter.py"
+    ],
+    [
+     "Aeroelasticity and flutter",
+     "Fin flutter pass probability, installed ratio >= 0.90 / 0.85 / all",
+     "100 % / 86 % / 45 %",
+     "",
+     "Monte-Carlo N=150"
+    ],
+    [
+     "Aeroelasticity and flutter",
+     "Wing first mode (exposed panel)",
+     "377 Hz",
+     "377 Hz",
+     "analysis/aeroelastics/results.json"
+    ],
+    [
+     "Flutter verification: doublet-lattice analysis",
+     "Fin installed first mode (FE) / flutter",
+     "80.7 Hz / none to Mach 0.95",
+     "",
+     "analysis/aeroelastics/dlm_results.json"
+    ],
+    [
+     "Flutter verification: doublet-lattice analysis",
+     "Fin flutter onset (installed f1 ratio to 89.7 Hz)",
+     "0.74 (66 Hz), margin 1.82",
+     "",
+     "dlm_results2.json"
+    ],
+    [
+     "Flutter verification: doublet-lattice analysis",
+     "Rudder, balanced / unbalanced (k 200)",
+     "1.9 to 2.1 / 1.47",
+     "",
+     "dlm_results6_p*.json"
+    ],
+    [
+     "Flutter verification: doublet-lattice analysis",
+     "Elevon (arm 0.10) lead for zero unbalance, per panel",
+     "1.25 oz",
+     "35 g",
+     "dlm_results3_arm0.1.json"
+    ]
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "path": "rollup_fuselage_structure_layout_loads.png",
+   "caption": "Fuselage shell, frames, mounts and joints: FIG 1.1 Zones, frames, mounts and bending moment",
+   "source": "chapter X8"
+  },
+  {
+   "path": "rollup_fuselage_structure_thermal.png",
+   "caption": "Fuselage shell, frames, mounts and joints: FIG 4.1 Engine-bay shell temperature options",
+   "source": "chapter X8"
+  },
+  {
+   "path": "rollup_joints_fittings_fig_hatch.png",
+   "caption": "Structural joints and hot-zone fittings: Hatch stress and buckling",
+   "source": "chapter X11"
+  },
+  {
+   "path": "rollup_joints_fittings_fig_slip.png",
+   "caption": "Structural joints and hot-zone fittings: Slip joint Ti stress",
+   "source": "chapter X11"
+  },
+  {
+   "path": "rollup_canard_fig1_planform.png",
+   "caption": "All-moving canard: structure, pivot and actuation: FIG 3.1 Canard planform, exposed panel, CFD centre of pressure and pivot candidates.",
+   "source": "chapter X2"
+  },
+  {
+   "path": "rollup_canard_fig2_pivot_torque.png",
+   "caption": "All-moving canard: structure, pivot and actuation: FIG 3.2 Worst-case hinge torque against pivot position.",
+   "source": "chapter X2"
+  },
+  {
+   "path": "rollup_flutter_fig9_1_vg_fin.png",
+   "caption": "Aeroelasticity and flutter: Fin V-g and V-f, nominal and 0.85 installed stiffness",
+   "source": "chapter 9"
+  },
+  {
+   "path": "rollup_flutter_fig9_2_fin_attach.png",
+   "caption": "Aeroelasticity and flutter: Fin margin versus installed stiffness",
+   "source": "chapter 9"
+  },
+  {
+   "path": "rollup_flutter_dlm_fig_dlm_valid.png",
+   "caption": "Flutter verification: doublet-lattice analysis: DLM validation: steady lift slope and plunge lift",
+   "source": "chapter X6"
+  },
+  {
+   "path": "rollup_flutter_dlm_fig_dlm_fin.png",
+   "caption": "Flutter verification: doublet-lattice analysis: Fin margin vs installed first mode",
+   "source": "chapter X6"
+  }
+ ],
+ "sources": [
+  {
+   "key": "Toray T700S",
+   "cite": "Toray Composite Materials America, T700S Standard Modulus Carbon Fiber data sheet (4.22.2025): fibre and normalized composite properties.",
+   "url": "https://www.toraycma.com/wp-content/uploads/T700S-Data-Sheet-4.22.2025.pdf"
+  },
+  {
+   "key": "Rohacell IG-F",
+   "cite": "Evonik ROHACELL IG / IG-F mechanical properties table (71 IG-F: 75 kg/m3, G 29 MPa, shear 1.3 MPa, compression 1.5 MPa).",
+   "url": "https://www.rockwestcomposites.com/media/downloads/ROHACELL-IG-IG-F-mechanical-properties-EN.pdf"
+  },
+  {
+   "key": "Martin 1958",
+   "cite": "Martin, D.J., Summary of Flutter Experiences as a Guide to the Preliminary Design of Lifting Surfaces on Missiles, NACA TN 4197, 1958 (used via ssrc/flutter.py).",
+   "url": ""
+  },
+  {
+   "key": "HexPly8552",
+   "cite": "Hexcel HexPly 8552 datasheet",
+   "url": "https://hexcel.com/wp-content/uploads/2026/01/HexPly_8552_us_DataSheet.pdf"
+  },
+  {
+   "key": "P1000",
+   "cite": "JetCat P1000-PRO data sheet V1.2",
+   "url": "https://hepf.com/mediafiles/downloads/JetCat/DataSheet-P1000-PRO-Versions_V1.2.pdf"
+  },
+  {
+   "key": "SP8007",
+   "cite": "NASA SP-8007 Buckling of thin-walled circular cylinders",
+   "url": "https://ntrs.nasa.gov/citations/20240000391"
+  },
+  {
+   "key": "MMPDS-class",
+   "cite": "Ti-6Al-4V and Al7075 typical allowables as used in fus_core.MAT",
+   "url": ""
+  },
+  {
+   "key": "Vespel",
+   "cite": "DuPont Vespel SP-1 data (k 0.35 W/mK)",
+   "url": ""
+  },
+  {
+   "key": "Martin1958",
+   "cite": "Martin, D. J., Summary of Flutter Experiences as a Guide to the Preliminary Design of Lifting Surfaces on Missiles, NACA TN 4197, 1958",
+   "url": "https://ntrs.nasa.gov/citations/19930084835"
+  },
+  {
+   "key": "Hoff1945",
+   "cite": "Hoff, N. J., Mautner, S. E., The Buckling of Sandwich-Type Panels, J. Aeronautical Sciences 12(3), 1945 (wrinkling stress 0.5 (Es Ec Gc)^(1/3))",
+   "url": ""
+  },
+  {
+   "key": "Rohacell71",
+   "cite": "Evonik, ROHACELL IG/IG-F datasheet (E 92 MPa, G 29 MPa, shear strength 1.3 MPa, nominal 75 kg/m3)",
+   "url": "https://www.rohacell.com"
+  },
+  {
+   "key": "Volz DA 26",
+   "cite": "Volz Servos, DA 26 datasheet (2.7 N\u00b7m rated, 5.0 N\u00b7m peak, 290 deg/s no load, 200 deg/s rated, backlash <= 0.5 deg, 270 g; bandwidth and stiffness not published).",
+   "url": "https://www.unmannedsystemstechnology.com/wp-content/uploads/2016/01/DA-26-Datasheet.pdf"
+  },
+  {
+   "key": "SKF 61800",
+   "cite": "SKF 61800, 10x19x5 mm deep-groove ball bearing, RS Components listing (static load rating 830 N table / 585 N description; lower used).",
+   "url": "https://uk.rs-online.com/web/p/ball-bearings/2867451"
+  },
+  {
+   "key": "OpenFOAM",
+   "cite": "OpenFOAM v1912 rhoCentralFoam, snappyHexMesh; second-order vanLeer after a first-order start (project cfd_run.py).",
+   "url": ""
+  },
+  {
+   "key": "Martin1958",
+   "cite": "Martin, D. J., NACA TN 4197, Summary of Flutter Experiences as a Guide to the Preliminary Design of Lifting Surfaces on Missiles, 1958",
+   "url": ""
+  },
+  {
+   "key": "Ashley1956",
+   "cite": "Ashley, H. and Zartarian, G., Piston Theory, J. Aeronautical Sciences 23(12), 1956",
+   "url": ""
+  },
+  {
+   "key": "Yates1988",
+   "cite": "Yates, E. C. Jr., AGARD-R-765, AGARD Standard Aeroelastic Configurations, Wing 445.6, 1988",
+   "url": "https://ntrs.nasa.gov/citations/19880001820"
+  },
+  {
+   "key": "Albano1969",
+   "cite": "Albano, E. and Rodden, W. P., A Doublet-Lattice Method for Calculating Lift Distributions on Oscillating Surfaces in Subsonic Flows, AIAA J. 7(2), 1969",
+   "url": ""
+  },
+  {
+   "key": "Rodden1998",
+   "cite": "Rodden, W. P., Taylor, P. F., McIntosh, S. C., Further Refinement of the Subsonic Doublet-Lattice Method, J. Aircraft 35(5), 1998",
+   "url": ""
+  },
+  {
+   "key": "Theodorsen1935",
+   "cite": "Theodorsen, T., General Theory of Aerodynamic Instability and the Mechanism of Flutter, NACA Report 496, 1935",
+   "url": ""
+  }
+ ],
+ "open_items": [
+  "[Delta wing structure and FEA (Rev E)] Solid-element hinge bracket and horn model (elevon shell stresses not credible)",
+  "[Delta wing structure and FEA (Rev E)] Thermal check of the wing root next to the hot engine bay",
+  "[Fuselage shell, frames, mounts and joints] Vendor casing drawing and temperatures",
+  "[Fuselage shell, frames, mounts and joints] Local FEA: hatches, root frames, slip joint",
+  "[Structural joints and hot-zone fittings] Radiation to lugs",
+  "[Structural joints and hot-zone fittings] Polyimide data at 500 F",
+  "[Vertical fin and rudder] THERMAL (from fuselage thread): the 6 mm CFRP root tongue (x 2.46-2.77 m) sits over the Ti/Inconel aft tube at 530-680 F; epoxy CFRP is not acceptable there. Needs a thermal break (ceramic/G10 washers, Ti stand-off) or a Ti/BMI tongue; root K and bolt margins to be re-run once chosen. Tube bearing needs 1.0 mm Ti doublers under each bolt row (fuselage thread, +0.03 kg)",
+  "[Vertical fin and rudder] Euler CFD omits viscous side force and has one beta (3 deg) and one Mach (1.1); repeat at M1.2 and M0.95",
+  "[All-moving canard: structure, pivot and actuation] CFD is inviscid on a coarse mesh (L1, 0.6 M cells); one mesh-refinement run at M1.1 is still owed. The CP band +/-0.07 MAC covers an uncertainty of about 0.3 in (7 mm).",
+  "[All-moving canard: structure, pivot and actuation] Real-gas / boundary-layer and shock-induced CP shifts at M0.95 to 1.05 are bounded by the M0.8, 0.95, 1.1 CFD points only; wind-tunnel or finer CFD is needed to close it.",
+  "[Aeroelasticity and flutter] Doublet-lattice / CFD-coupled flutter check M0.8 to 1.3 (0.75 dip knock-down is assumed)",
+  "[Aeroelasticity and flutter] Wing FEA with engine cut-out and carry-through",
+  "[Flutter verification: doublet-lattice analysis] Tip-fin flutter: FE-coupled model, interference, real attachment",
+  "[Flutter verification: doublet-lattice analysis] Wing engine cut-out FE"
+ ],
+ "body_md": "**Delta wing structure and FEA (Rev E)** (chapter X14). The exposed delta-wing panel is an 8-ply T700-class carbon/epoxy skin over Rohacell 71 foam, with spars at 30 and 75 percent chord, five ribs and a 25 percent-chord elevon on a continuous hinge.\n\n**Fuselage shell, frames, mounts and joints** (chapter X8). Five-zone fuselage structure (3-ply 0.0165 in CFRP skins, ring frames, Ti engine mount rings, Inconel aft tube, 3 hatches, bolted joints), loads, buckling, engine-bay thermal and CalculiX shell FEA.\n\n**Structural joints and hot-zone fittings** (chapter X11). Local CalculiX FEA of hatches, the hot/cold joint at 8.2 ft, the wing aft lug and fin root over the hot tube, and the elevon hinge and horn.\n\n**Vertical fin and rudder** (chapter X3). The Rev E fin stays at 1.18 ft2 (0.11 m2), AR 2.4.\n\n**All-moving canard: structure, pivot and actuation** (chapter X2). 3-D Euler CFD with the real fuselage shows the exposed canard panel's centre of pressure sits at 0.41 of its MAC (x about 0.755 m) and barely moves from M0.8 to M1.3, so the pivot is set at x = 0.757 m (29.8 in).\n\n**Aeroelasticity and flutter** (chapter 9). Ritz plate modes validated against CalculiX (within 5 %) feed corrected-piston and quasi-steady line-load flutter models.\n\n**Flutter verification: doublet-lattice analysis** (chapter X6). A doublet-lattice flutter model (validated against Helmbold lift slopes and Theodorsen plunge lift) built on the structures threads' FE modes replaces the piston-theory screening for Mach 0.3 to 0.95."
+}

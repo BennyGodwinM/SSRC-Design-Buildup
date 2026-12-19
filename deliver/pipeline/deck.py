@@ -11,7 +11,7 @@ def txt(sl, x, y, w, h, lines, font="IBM Plex Sans", size=14, bold=False, color=
         p = tf.paragraphs[0] if i == 0 else tf.add_paragraph(); p.text = l; p.space_after = Pt(4)
         for r in p.runs: r.font.name = font; r.font.size = Pt(size); r.font.bold = bold; r.font.color.rgb = color
 def base(prs, tag, title, meta):
-    sl = prs.slides.add_slide(prs.slide_layouts[6]); txt(sl, .5, .3, 9, .3, tag.upper(), "IBM Plex Mono", 10, color=BL); txt(sl, .5, .55, 12.3, .9, title, "IBM Plex Serif", 24)
+    sl = prs.slides.add_slide(prs.slide_layouts[6]); txt(sl, .5, .3, 9, .3, tag.upper(), "IBM Plex Mono", 10, color=BL); txt(sl, .5, .55, 12.3, .8, title if len(title) < 120 else title[:117] + "...", "IBM Plex Serif", 24 if len(title) < 55 else 18 if len(title) < 90 else 14)
     r = sl.shapes.add_shape(1, Inches(.5), Inches(1.35), Inches(.7), Emu(19050)); r.fill.solid(); r.fill.fore_color.rgb = RGBColor(0x2F,0x6F,0xEB); r.line.fill.background()
     txt(sl, .5, 7.05, 8, .3, f"Benny   {meta['date']}   SSRC-1 Rev E.6 · DRAFT", "IBM Plex Mono", 9, color=MU); return sl
 def build_deck(chs, outdir, meta):
@@ -22,21 +22,29 @@ def build_deck(chs, outdir, meta):
     txt(sl, .5, 1.6, 12, 5, [f"{c['num']:>3}  {c['title']}   [{c['status']}]" for c in chs], "IBM Plex Mono", 12)
     for c in chs:
         sl = base(prs, f"{c['num']} · {c['status']}", c["title"], meta)
-        lines = [c.get("abstract") or c["scope"]] + [f"{r['name']}: {r.get('us','')} ({r.get('si','')})" if r.get("si") else f"{r['name']}: {r.get('us','')}" for r in c.get("results", [])[:8]]
-        txt(sl, .5, 1.6, 12.2, 5, lines, size=15)
-        if c.get("open_items"): txt(sl, .5, 5.9, 12, 1, ["Open: " + "; ".join(c["open_items"][:3])], size=11, color=AM)
+        res = [f"{r['name']}: {r.get('us','')} ({r.get('si','')})" if r.get("si") else f"{r['name']}: {r.get('us','')}" for r in c.get("results", [])]
+        txt(sl, .5, 1.6, 12.2, 1.2, [c.get("abstract") or c["scope"]], size=13 if len(c.get("abstract") or "") < 500 else 11)
+        if c.get("banner"): txt(sl, .5, 6.1, 12.2, .8, [c["banner"]], "IBM Plex Mono", 9, color=AM)
+        for k in range(0, len(res), 9):
+            tgt = sl if k == 0 else base(prs, f"{c['num']} · results (cont.)", c["title"], meta)
+            txt(tgt, .5, 3.0 if k == 0 else 1.6, 12.2, 3.1, res[k:k+9], size=12)
+        if c.get("open_items"): txt(sl, .5, 6.6, 12.2, .4, ["Open: " + "; ".join(c["open_items"][:2])[:230]], size=9, color=MU)
         for f in c.get("figures", []):
             p = os.path.join(c["_dir"], f["path"])
             if not os.path.exists(p): continue
-            s2 = base(prs, f"{c['num']} · figure", f["caption"], meta); s2.shapes.add_picture(p, Inches(1), Inches(1.6), height=Inches(5.3))
+            s2 = base(prs, f"{c['num']} · figure", f["caption"], meta); pic = s2.shapes.add_picture(p, Inches(1), Inches(1.6), height=Inches(5.3))
+            if pic.width > Inches(11.3): r_ = Inches(11.3) / pic.width; pic.width = Inches(11.3); pic.height = int(pic.height * r_)
         for t in c.get("tables", []):
-            s2 = base(prs, f"{c['num']} · table", t["caption"], meta); rows = t["rows"][:16]
-            tb = s2.shapes.add_table(len(rows)+1, len(t["head"]), Inches(.5), Inches(1.6), Inches(12.3), Inches(.3)*(len(rows)+1)).table
-            for j, h in enumerate(t["head"]): tb.cell(0, j).text = str(h)
-            for i, r in enumerate(rows):
-                for j, v in enumerate(r): tb.cell(i+1, j).text = str(v)
-            for row in tb.rows:
-                for cell in row.cells:
-                    for p in cell.text_frame.paragraphs:
-                        for r in p.runs: r.font.size = Pt(10); r.font.name = "IBM Plex Sans"
+            for k in range(0, len(t["rows"]), 12):
+                rows = t["rows"][k:k+12]; cap = t["caption"] + (f" (rows {k+1}-{k+len(rows)})" if len(t["rows"]) > 12 else "")
+                s2 = base(prs, f"{c['num']} · table", cap, meta); nc = len(t["head"])
+                tb = s2.shapes.add_table(len(rows)+1, nc, Inches(.5), Inches(1.6), Inches(12.3), Inches(.3)*(len(rows)+1)).table
+                for j, h in enumerate(t["head"]): tb.cell(0, j).text = str(h)[:40]
+                for i, r in enumerate(rows):
+                    for j, v in enumerate(r[:nc]): tb.cell(i+1, j).text = str(v)[:120]
+                for ri, row in enumerate(tb.rows):
+                    for cell in row.cells:
+                        cell.fill.solid(); cell.fill.fore_color.rgb = RGBColor(0x2F,0x6F,0xEB) if ri == 0 else RGBColor(0xFF,0xFF,0xFF) if ri % 2 else RGBColor(0xF6,0xF7,0xF9)
+                        for p_ in cell.text_frame.paragraphs:
+                            for r_ in p_.runs: r_.font.size = Pt(9 if nc > 5 else 10); r_.font.name = "IBM Plex Mono" if ri == 0 else "IBM Plex Sans"; r_.font.color.rgb = RGBColor(255,255,255) if ri == 0 else TX
     p = os.path.join(outdir, "SSRC1_RevE_Design_Review.pptx"); prs.save(p); return p

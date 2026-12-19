@@ -1,0 +1,196 @@
+{
+ "id": "lowspeed",
+ "title": "Low-speed aerodynamics: takeoff, landing, climb (VLM; DUST pending)",
+ "owner": "Model Rev E low-speed aero in DUST",
+ "status": "draft",
+ "abstract": "A validated 3-D vortex-lattice model (1.3 % from Helmbold on a rectangular wing) of the Rev E canard-delta gives a wing lift slope of 1.90/rad in the canard wake, ground effect that raises lift about 25 % at 0.82 ft (0.25 m) CG height, and a static margin of about -28 % at 15 % fuel and -1 % at takeoff (SAS needed at both). With a 12 deg scrape-limited attitude the aircraft lifts off near 91 kt (47 m/s) after 88 ft (27 m) but touches down near 111 kt and needs a drag chute. A DUST 0.7 vortex-lattice cross-check (free wake) gives 7-19 % less CL than the VLM (14 % less at 12 deg), so a DUST-scaled sensitivity is also reported.",
+ "results": [
+  {
+   "name": "Wing CL_alpha in canard wake (VLM, M0.15)",
+   "us": "1.90 /rad",
+   "si": "",
+   "source": "analysis/lowspeed/lowspeed_results.json"
+  },
+  {
+   "name": "Wing lift factor in canard wake eta_w",
+   "us": "0.87",
+   "si": "",
+   "source": "VLM; earlier ssrc.vlm gave 0.80"
+  },
+  {
+   "name": "Whole-aircraft CL_alpha (wing+canard, no body)",
+   "us": "2.31 /rad",
+   "si": "",
+   "source": "VLM"
+  },
+  {
+   "name": "Static margin, lattice + Munk body, landing 15 % fuel, free air",
+   "us": "-28 %",
+   "si": "",
+   "source": "VLM + Munk (Allen & Perkins)"
+  },
+  {
+   "name": "Static margin, takeoff full fuel, free air",
+   "us": "-1 %",
+   "si": "",
+   "source": "VLM + Munk"
+  },
+  {
+   "name": "Ground effect on SM (h=0.82 ft)",
+   "us": "+13 pts",
+   "si": "",
+   "source": "VLM image method"
+  },
+  {
+   "name": "Polhamus Kp / Kv",
+   "us": "1.90 / 1.18",
+   "si": "",
+   "source": "Polhamus NASA TN D-3767"
+  },
+  {
+   "name": "Trimmed CL at 12 deg, free air / in ground effect",
+   "us": "0.56 / 0.69",
+   "si": "",
+   "source": "lowspeed_perf.json"
+  },
+  {
+   "name": "Trimmed CLmax (wing breakdown, 35 deg)",
+   "us": "1.31",
+   "si": "",
+   "source": "Wentz & Kohlman 1971 (assumed)"
+  },
+  {
+   "name": "Liftoff speed (12 deg rotation limit)",
+   "us": "91 kt",
+   "si": "47 m/s",
+   "source": "lowspeed_perf.json"
+  },
+  {
+   "name": "Takeoff ground roll / to 50 ft",
+   "us": "88 / 225 ft",
+   "si": "27 / 69 m",
+   "source": "1100 N static thrust, assumed lapse"
+  },
+  {
+   "name": "Touchdown speed, 15 % fuel",
+   "us": "111 kt",
+   "si": "57 m/s",
+   "source": "12 deg attitude limit"
+  },
+  {
+   "name": "Landing roll, brakes only / with drag chute",
+   "us": "1035 / 197 ft",
+   "si": "316 / 60 m",
+   "source": "mu_brake 0.35, chute CdS 0.8 m2 (assumed)"
+  },
+  {
+   "name": "DUST CL (wing+canard) at 12 deg vs VLM",
+   "us": "0.465 vs 0.541",
+   "si": "",
+   "source": "analysis/lowspeed/dust_vs_vlm.json"
+  },
+  {
+   "name": "DUST canard effectiveness dCm/ddelta vs VLM",
+   "us": "1.0 vs 1.28 /rad",
+   "si": "",
+   "source": "dust_vs_vlm.json"
+  },
+  {
+   "name": "Liftoff speed / touchdown speed with DUST-scaled lift",
+   "us": "98 kt / 123 kt",
+   "si": "50 m/s / 63 m/s",
+   "source": "lowspeed_perf.json sens_dust_scaled"
+  }
+ ],
+ "tables": [
+  {
+   "caption": "Landing roll vs attitude limit and drag chute (15 % fuel)",
+   "head": [
+    "Max attitude (deg)",
+    "Touchdown (kt)",
+    "Roll, brakes only (ft)",
+    "Roll, chute (ft)"
+   ],
+   "rows": [
+    [
+     12,
+     "111",
+     "1035",
+     "197"
+    ],
+    [
+     15,
+     "99",
+     "843",
+     "183"
+    ],
+    [
+     20,
+     "87",
+     "655",
+     "166"
+    ]
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "path": "lowspeed/figs/trim_vlm.png",
+   "caption": "VLM trim: CL and canard incidence vs alpha, free air and ground effect",
+   "source": "ssrc.lowspeed.figs"
+  },
+  {
+   "path": "lowspeed/figs/cl_alpha.png",
+   "caption": "Trimmed CL with Polhamus vortex lift",
+   "source": "ssrc.lowspeed.figs"
+  },
+  {
+   "path": "lowspeed/figs/landing_roll.png",
+   "caption": "Landing roll vs attitude limit",
+   "source": "ssrc.lowspeed.figs"
+  },
+  {
+   "path": "lowspeed/figs/dust_vs_vlm.png",
+   "caption": "DUST vs VLM lift and pitching moment, wing + canard",
+   "source": "ssrc.lowspeed.dust_reve, figs"
+  }
+ ],
+ "body_md": "Method. Horseshoe vortex lattice in wind axes, flat wake, Prandtl-Glauert (M0.15), ground effect by image lattice, canard incidence for trim, fuselage Munk moment added (lattice has no body). Vortex lift for the 64 deg delta from the Polhamus leading-edge-suction analogy, continued to vortex breakdown at about 35 deg. Takeoff and landing are time-stepped point-mass runs.\n\nDUST. DUST 0.7.2 was built from the Politecnico di Milano public source and run on Rev E wing + canard (vortex lattice, free wake, 99 kt, 15 % fuel CG, 9 cases). It is a potential-flow solver: CL stays linear in alpha to 20 deg because it has no leading-edge separation, so it does NOT show vortex lift, canard stall or departure. It agrees with the VLM within 7-19 % in CL (DUST lower as the free wake rolls up) and about 20 % lower in canard pitch effectiveness. The fin gave NaN in DUST and was left out. Canard stall and departure remain unresolved and need a separated-flow CFD case.\n\nFindings. Ground effect adds nose-up lift and makes the aircraft more stable at rotation; the landing state (15 % fuel, aft CG) is unstable, consistent with the main model (SAS mandatory). Landing speed is high because the 12 deg tail-scrape attitude limit caps CL near 0.56; raising the limit to 20 deg or fitting a drag chute shortens the roll sharply. Runway length of about 330 ft (100 m) is enough for takeoff; landing with brakes only needs 1,000 ft (300 m) or more.",
+ "sources": [
+  {
+   "key": "Katz",
+   "cite": "Katz, J. and Plotkin, A., Low-Speed Aerodynamics, 2nd ed., Cambridge Univ. Press, 2001, Ch. 12",
+   "url": ""
+  },
+  {
+   "key": "Polhamus",
+   "cite": "Polhamus, E.C., A Concept of the Vortex Lift of Sharp-Edge Delta Wings Based on a Leading-Edge-Suction Analogy, NASA TN D-3767, 1966",
+   "url": "https://ntrs.nasa.gov/citations/19670003842"
+  },
+  {
+   "key": "Wentz",
+   "cite": "Wentz, W.H. and Kohlman, D.L., Vortex Breakdown on Slender Sharp-Edged Wings, J. Aircraft 8(3), 1971",
+   "url": ""
+  },
+  {
+   "key": "Allen",
+   "cite": "Allen, H.J. and Perkins, E.W., Characteristics of Flow over Inclined Bodies of Revolution, NACA RM A50L07, 1951 (Munk moment)",
+   "url": ""
+  },
+  {
+   "key": "Helmbold",
+   "cite": "Helmbold lift-curve formula as in Raymer, Aircraft Design: A Conceptual Approach",
+   "url": ""
+  }
+ ],
+ "open_items": [
+  "Canard stall/departure not resolved by DUST or VLM (needs separated-flow CFD)",
+  "Fin component returns NaN in DUST (zero-thickness vertical surface in plane flow); lateral-directional not studied",
+  "Confirm tail-pipe scrape angle and gear geometry in CAD",
+  "Landing gear and drag chute not designed",
+  "Thrust lapse and CD0 are assumptions"
+ ],
+ "source": {
+  "path": "/home/user/repo/lowspeed/chapter.json"
+ }
+}

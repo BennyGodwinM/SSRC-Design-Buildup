@@ -3,17 +3,17 @@
  "title": "Flight control, SAS and servos",
  "owner": "Rev E integration thread",
  "status": "draft",
- "abstract": "A rate-and-alpha pitch SAS with a second-order servo and 15 ms latency stabilises every Rev E flight point; peak sensitivity is 1.9 or lower and the stable gain window is at least 1.5x at the transonic and dash points. A yaw damper is recommended because open-loop Dutch-roll damping is about zero at low speed after the engine moved forward. The dynamic Monte-Carlo (40 runs per altitude, SAS-style autopilot) passes the Boom run (Mach above 1.02 for 5 s, altitude held) 78 / 92 / 92 % at 3 / 4 / 5 km.",
+ "abstract": "A rate-and-alpha pitch SAS with a second-order servo and 15 ms latency stabilises every Rev E flight point; peak sensitivity is 2.0 or lower and the stable gain window is at least 1.5x at the transonic and dash points. A yaw damper is recommended because open-loop Dutch-roll damping is about zero at low speed after the engine moved forward. The dynamic Monte-Carlo (40 runs per altitude, SAS-style autopilot) passes the Boom run (Mach above 1.02 for 5 s, altitude held) 75 / 90 / 92 % at 3 / 4 / 5 km.",
  "results": [
   {
    "name": "Peak sensitivity Ms (worst point)",
-   "us": "1.93",
+   "us": "2.02",
    "si": "",
    "source": "analysis/revE_results.json sas_long"
   },
   {
    "name": "MC pass 3/4/5 km",
-   "us": "78/92/92 %",
+   "us": "75/90/92 %",
    "si": "",
    "source": "analysis/revE_mc.json"
   }
@@ -34,83 +34,83 @@
     [
      "M0.3, 0 ft",
      "takeoff, fuel fwd",
-     "24 %",
-     "6.2",
+     "37 %",
+     "7.4",
      "0.50",
-     "1.17",
-     "0.092"
+     "1.23",
+     "0.097"
     ],
     [
      "M0.3, 0 ft",
      "landing, 15 % fuel fwd",
-     "3 %",
-     "2.8",
+     "14 %",
+     "5.2",
      "0.50",
-     "1.00",
-     "0.001"
+     "1.11",
+     "0.034"
     ],
     [
      "M0.6, 9,843 ft",
      "climb, fuel fwd",
-     "23 %",
-     "10.4",
-     "0.51",
-     "1.35",
-     "0.056"
+     "39 %",
+     "14.2",
+     "0.50",
+     "1.66",
+     "0.065"
     ],
     [
      "M0.8, 9,843 ft",
      "accel, fuel fwd",
-     "22 %",
-     "14.0",
-     "0.50",
-     "1.52",
-     "0.038"
+     "46 %",
+     "21.7",
+     "0.35",
+     "1.33",
+     "0.031"
     ],
     [
      "M0.9, 9,843 ft",
      "fuel transfer aft",
-     "28 %",
-     "18.3",
-     "0.50",
-     "1.93",
-     "0.040"
+     "58 %",
+     "29.0",
+     "0.35",
+     "1.62",
+     "0.034"
     ],
     [
      "M0.95, 9,843 ft",
      "transonic, fuel aft",
-     "23 %",
-     "18.3",
-     "0.50",
-     "1.81",
-     "0.033"
+     "64 %",
+     "33.4",
+     "0.35",
+     "1.83",
+     "0.040"
     ],
     [
      "M1.1, 9,843 ft",
      "dash 3 km, fuel aft",
-     "9 %",
-     "15.0",
-     "0.50",
-     "1.23",
-     "0.011"
+     "56 %",
+     "33.8",
+     "0.35",
+     "1.64",
+     "0.052"
     ],
     [
      "M1.2, 9,843 ft",
      "dash 3 km, fuel aft",
-     "15 %",
-     "21.4",
+     "63 %",
+     "41.2",
      "0.35",
-     "1.08",
-     "0.006"
+     "2.02",
+     "0.053"
     ],
     [
      "M1.1, 16,404 ft",
      "dash 5 km, fuel aft",
-     "9 %",
-     "13.0",
-     "0.50",
-     "1.24",
-     "0.015"
+     "56 %",
+     "29.6",
+     "0.35",
+     "1.54",
+     "0.062"
     ]
    ]
   },
@@ -124,18 +124,18 @@
    "rows": [
     [
      "9,843 ft (3 km)",
-     "78 %",
+     "75 %",
      "28 %"
     ],
     [
      "13,123 ft (4 km)",
-     "92 %",
-     "35 %"
+     "90 %",
+     "32 %"
     ],
     [
      "16,404 ft (5 km)",
      "92 %",
-     "35 %"
+     "38 %"
     ]
    ]
   }

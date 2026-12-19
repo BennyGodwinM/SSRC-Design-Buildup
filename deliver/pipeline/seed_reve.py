@@ -19,15 +19,19 @@ def main():
     ev = J("revE_eval.json"); o = J("revE_results.json"); pf = J("revE_perf.json"); td = {(r["h"], r["M"]): r for r in pf["rows"]}
     src_eval = "analysis/revE_eval.json"
     sm = lambda fr, af, M: [r for r in o["sm_table"] if r["mode"] == "nominal" and r["fuel_frac"] == fr and r["aft"] == af][0]["SM"][str(M)]
-    put("summary", {"abstract": "SSRC-1 Rev E is a single-turbojet canard-delta RC aircraft sized to the 24.9 kg (54.9 lb) Boom prize cap with a Mach 1.1 design point tested at 4 to 5 km. This report assembles the per-component design from the parallel workstreams; chapters marked skeleton are still waiting on results.",
+    put("summary", {"abstract": "SSRC-1 Rev E.6 is a single-turbojet canard-delta RC aircraft for the Boom prize (24.9 kg / 54.9 lb cap, Mach 1.1 design point tested at 4 to 5 km). Benny adopted option A1 (wing 0.10 m / 3.9 in forward, canard 0.045 m2 / 0.48 ft2, tip fins moving with the wing, no rudder). The dash is stable and the landing floor is set at 110 kt, but the current bill of mass is about 3 kg (6.7 lb) over the cap and closure options are still open. This report assembles the per-component design from the parallel workstreams.",
         "results": [
-          {"name": "Mass (dash, 60 % fuel)", "us": f"{ev['mass']*LB:.2f} lb", "si": f"{ev['mass']:.2f} kg", "source": src_eval},
-          {"name": "Mass margin to cap", "us": f"{ev['margin']*LB:.2f} lb", "si": f"{ev['margin']:.2f} kg", "source": src_eval},
-          {"name": "T/D at M1.1, 9,840 ft", "us": f"{td[(3000.0,1.1)]['TD_cfd']:.2f}", "si": "3 km", "source": "analysis/revE_perf.json (3-D Euler CFD drag)"},
+          {"name": "Mass, full bill (Rev E.6 chain)", "us": f"{ev['mass']*LB:.1f} lb", "si": f"{ev['mass']:.2f} kg", "source": src_eval},
+          {"name": "Margin to 24.9 kg cap", "us": f"{ev['margin']*LB:.1f} lb", "si": f"{ev['margin']:.2f} kg", "source": src_eval + " (negative: over cap)"},
+          {"name": "Best-case closure (rail launch)", "us": "55.8 lb", "si": "25.3 kg vs 25.0 kg rule", "source": "docs/HANDOFF.md Rev E.6; analysis/revE_closure.json"},
+          {"name": "T/D at M1.1, 9,840 ft", "us": f"{td[(3000.0,1.1)]['TD_cfd']:.2f}", "si": "3 km", "source": "analysis/revE_perf.json (3-D CFD drag)"},
           {"name": "T/D at M1.1, 16,400 ft", "us": f"{td[(5000.0,1.1)]['TD_cfd']:.2f}", "si": "5 km", "source": "analysis/revE_perf.json"},
-          {"name": "Static margin M1.1, 60 % fuel", "us": f"{sm(0.6,1.0,1.1):.0f} %", "si": "", "source": "analysis/revE_results.json (CFD-calibrated); SAS-stabilised"}],
-        "open_items": ["Dash static margin about -4 %: Rev E integration thread is fixing it; numbers will change.", "Engine EGT over datasheet limit in cycle model: thrust rig must settle it."]},
-        [("fig_E1_planform.png", "Planform and side view of Rev E from params/ssrc1_revE.json.")])
+          {"name": "Static margin M1.1, 60 % fuel", "us": f"{sm(0.6,1.0,1.1):.0f} %", "si": "", "source": "analysis/revE_results.json; HANDOFF Rev E.6 (dash +56 %)"},
+          {"name": "Landing static margin / CLmax", "us": "+27 % / 0.69", "si": "", "source": "HANDOFF Rev E.6 (low-speed RANS anchors)"},
+          {"name": "Approach / touchdown floor", "us": "125 kt / 110 kt", "si": "", "source": "HANDOFF alpha limiter section (SAS PR #38 sec. 8)"},
+          {"name": "Monte-Carlo P(boom) at 3 / 4 / 5 km", "us": "75 / 90 / 93 %", "si": "", "source": "HANDOFF Rev E.6"}],
+        "open_items": ["Mass closure: 3 kg over cap on the full bill; best case 25.3 kg needs launch-method and gear decisions.", "Wing-root frames and the no-rudder SAS are not fully in the bill of mass.", "Engine EGT over datasheet limit in the cycle model: thrust rig must settle it."]},
+        [("fig_E1_planform.png", "Planform and side view from params/ssrc1_revE.json (planform figure predates E.6; see the interactive airplane page for current geometry).")])
     put("sc", {"abstract": "Static margin, trim and control power for the canard-delta, using a validated vortex-lattice canard-wake model and a 3-D CFD pitch calibration at Mach 1.1.",
         "results": [{"name": f"SM at {lab}", "us": f"{sm(fr,af,M):.0f} %", "si": "", "source": "analysis/revE_results.json"} for lab, fr, af, M in (("M0.3 full fuel", 1.0, 0.0, 0.3), ("M1.1 60 % fuel", 0.6, 1.0, 1.1), ("M0.3 landing 15 % fuel", 0.15, 0.0, 0.3))],
         "sources": [{"key": "Katz", "cite": "Katz and Plotkin, Low-Speed Aerodynamics, 2nd ed., Cambridge, 2001, Ch. 12 (vortex lattice)."}]},

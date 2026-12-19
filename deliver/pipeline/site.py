@@ -29,7 +29,7 @@ def build_site(chs, out, meta):
     cards = "".join(f'<div class="card reveal"><b>{e(r.get("us","")).split(" ")[0]}<small style="font-size:13px"> {e(" ".join(r.get("us","").split(" ")[1:]))}</small></b><span>{e(r["name"])}</span></div>' for r in summ.get("results", []))
     prog = "".join(f'<tr><td><a href="review.html#{c["id"]}">{c["num"]} {e(c["title"])}</a></td><td style="width:40%"><div class="bar"><i data-w="{STATUS_PCT[c["status"]]}"></i></div></td><td>{c["status"]}</td></tr>' for c in chs)
     gal = "".join(f'<img loading="lazy" src="{data_uri(c, f["path"])}" alt="{e(f["caption"])}" title="{e(f["caption"])}">' for c in chs for f in c.get("figures", []) if data_uri(c, f["path"]))
-    body = f'''<main><div class="tag">SSRC-1 · Rev E · canard-delta · {meta["date"]}</div><h1>The airplane</h1><div class="rule"></div>
+    body = f'''<main><div class="tag">SSRC-1 · Rev E.6 · canard-delta · {meta["date"]}</div><h1>The airplane</h1><div class="rule"></div>
 <p>{e(summ.get("abstract",""))}</p><div class="cards">{cards}</div>
 <h2>Interactive planform: shock angle vs Mach</h2><p>Drag the slider. The Mach lines from the nose and canard show the shock cone half-angle, μ = asin(1/M), against the wing leading edge: a leading edge inside the Mach cone is subsonic-edge (lower wave drag). Geometry is read from <code>params/ssrc1_revE.json</code>.</p>
 <div class="plan"><svg id="svg" viewBox="-0.1 -0.8 3.3 1.6"></svg></div>

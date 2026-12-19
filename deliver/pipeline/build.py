@@ -9,7 +9,7 @@ def main(argv):
         from . import ingest; ingest.main(["--tree"] + (["--prs"] if "--prs" in argv else []))
     chs = load_all(); st = summary_stats(chs)
     build = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
-    meta = {"date": today(), "build": build, "abstract": "Per-component design of SSRC-1 Rev E, a single-turbojet canard-delta RC aircraft for the Boom supersonic prize (24.9 kg cap, Mach 1.1 design point). Chapters are assembled automatically from workstream results; skeleton chapters list the scope still to be delivered."}
+    meta = {"date": today(), "build": build, "abstract": "Per-component design of SSRC-1 Rev E.6, a single-turbojet canard-delta RC aircraft for the Boom supersonic prize (24.9 kg cap, Mach 1.1 design point). Chapters are assembled automatically from workstream results; skeleton chapters list the scope still to be delivered."}
     hp = report.build_report(chs, out, meta)
     try: report.to_pdf(hp, os.path.join(out, "SSRC1_RevE_Technical_Report.pdf"))
     except Exception as ex: print("PDF skipped:", ex)

@@ -1,40 +1,65 @@
 {
- "abstract": "SSRC-1 Rev E is a single-turbojet canard-delta RC aircraft sized to the 24.9 kg (54.9 lb) Boom prize cap with a Mach 1.1 design point tested at 4 to 5 km. This report assembles the per-component design from the parallel workstreams; chapters marked skeleton are still waiting on results.",
+ "abstract": "SSRC-1 Rev E.6 is a single-turbojet canard-delta RC aircraft for the Boom prize (24.9 kg / 54.9 lb cap, Mach 1.1 design point tested at 4 to 5 km). Benny adopted option A1 (wing 0.10 m / 3.9 in forward, canard 0.045 m2 / 0.48 ft2, tip fins moving with the wing, no rudder). The dash is stable and the landing floor is set at 110 kt, but the current bill of mass is about 3 kg (6.7 lb) over the cap and closure options are still open. This report assembles the per-component design from the parallel workstreams.",
  "results": [
   {
-   "name": "Mass (dash, 60 % fuel)",
-   "us": "54.23 lb",
-   "si": "24.60 kg",
+   "name": "Mass, full bill (Rev E.6 chain)",
+   "us": "61.6 lb",
+   "si": "27.92 kg",
    "source": "analysis/revE_eval.json"
   },
   {
-   "name": "Mass margin to cap",
-   "us": "0.67 lb",
-   "si": "0.30 kg",
-   "source": "analysis/revE_eval.json"
+   "name": "Margin to 24.9 kg cap",
+   "us": "-6.7 lb",
+   "si": "-3.02 kg",
+   "source": "analysis/revE_eval.json (negative: over cap)"
+  },
+  {
+   "name": "Best-case closure (rail launch)",
+   "us": "55.8 lb",
+   "si": "25.3 kg vs 25.0 kg rule",
+   "source": "docs/HANDOFF.md Rev E.6; analysis/revE_closure.json"
   },
   {
    "name": "T/D at M1.1, 9,840 ft",
-   "us": "1.06",
+   "us": "1.09",
    "si": "3 km",
-   "source": "analysis/revE_perf.json (3-D Euler CFD drag)"
+   "source": "analysis/revE_perf.json (3-D CFD drag)"
   },
   {
    "name": "T/D at M1.1, 16,400 ft",
-   "us": "1.15",
+   "us": "1.19",
    "si": "5 km",
    "source": "analysis/revE_perf.json"
   },
   {
    "name": "Static margin M1.1, 60 % fuel",
-   "us": "-4 %",
+   "us": "56 %",
    "si": "",
-   "source": "analysis/revE_results.json (CFD-calibrated); SAS-stabilised"
+   "source": "analysis/revE_results.json; HANDOFF Rev E.6 (dash +56 %)"
+  },
+  {
+   "name": "Landing static margin / CLmax",
+   "us": "+27 % / 0.69",
+   "si": "",
+   "source": "HANDOFF Rev E.6 (low-speed RANS anchors)"
+  },
+  {
+   "name": "Approach / touchdown floor",
+   "us": "125 kt / 110 kt",
+   "si": "",
+   "source": "HANDOFF alpha limiter section (SAS PR #38 sec. 8)"
+  },
+  {
+   "name": "Monte-Carlo P(boom) at 3 / 4 / 5 km",
+   "us": "75 / 90 / 93 %",
+   "si": "",
+   "source": "HANDOFF Rev E.6"
   }
  ],
  "open_items": [
-  "Dash static margin about -4 %: Rev E integration thread is fixing it; numbers will change.",
-  "Engine EGT over datasheet limit in cycle model: thrust rig must settle it."
+  "Mass closure: 3 kg over cap on the full bill; best case 25.3 kg needs launch-method and gear decisions.",
+  "Wing-root frames and the no-rudder SAS are not fully in the bill of mass.",
+  "Engine EGT over datasheet limit in the cycle model: thrust rig must settle it."
  ],
  "id": "summary",
  "owner": "integration seed",
@@ -42,7 +67,7 @@
  "figures": [
   {
    "path": "fig_E1_planform.png",
-   "caption": "Planform and side view of Rev E from params/ssrc1_revE.json.",
+   "caption": "Planform and side view from params/ssrc1_revE.json (planform figure predates E.6; see the interactive airplane page for current geometry).",
    "source": "figures/revE"
   }
  ]

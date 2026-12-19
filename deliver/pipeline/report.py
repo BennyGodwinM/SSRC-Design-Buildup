@@ -27,8 +27,8 @@ def build_report(chs, outdir, meta):
     st = summary_stats(chs)
     body = "".join(chapter_html(c, None) for c in chs)
     rl = "".join(f'<li><span class="k">[{e(s.get("key", i+1))}]</span> {e(s["cite"])}' + (f' <a href="{e(s["url"])}">{e(s["url"])}</a>' if s.get("url") else "") + "</li>" for i, s in enumerate(refs))
-    html_ = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>SSRC-1 Rev E Technical Report</title><style>{CSS}</style></head><body><main>
-<div class="docpage"><div class="tag">SSRC-1 TECHNICAL REPORT · REV E · {e(meta["date"])}</div><h1>SSRC-1 Supersonic RC Aircraft: Rev E Per-Component Design</h1><div class="rule"></div>
+    html_ = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>SSRC-1 Rev E.6 Technical Report</title><style>{CSS}</style></head><body><main>
+<div class="docpage"><div class="tag">SSRC-1 TECHNICAL REPORT · REV E.6 · {e(meta["date"])}</div><h1>SSRC-1 Supersonic RC Aircraft: Rev E.6 Per-Component Design</h1><div class="rule"></div>
 <table class="ntrs"><tr><th>Report no.</th><td>SSRC1-TR-E-{meta["date"].replace("-","")}</td><th>Status</th><td>DRAFT, {st["complete_pct"]} % of chapters complete</td></tr>
 <tr><th>Author</th><td>Benny (chief engineer) with Claude workstreams</td><th>Units</th><td>US customary, SI in parentheses</td></tr>
 <tr><th>Repository</th><td colspan="3">BennyGodwinM/SSRC-Design-Buildup, deliver/ pipeline build {e(meta["build"])}</td></tr></table>

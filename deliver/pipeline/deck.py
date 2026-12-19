@@ -13,11 +13,11 @@ def txt(sl, x, y, w, h, lines, font="IBM Plex Sans", size=14, bold=False, color=
 def base(prs, tag, title, meta):
     sl = prs.slides.add_slide(prs.slide_layouts[6]); txt(sl, .5, .3, 9, .3, tag.upper(), "IBM Plex Mono", 10, color=BL); txt(sl, .5, .55, 12.3, .9, title, "IBM Plex Serif", 24)
     r = sl.shapes.add_shape(1, Inches(.5), Inches(1.35), Inches(.7), Emu(19050)); r.fill.solid(); r.fill.fore_color.rgb = RGBColor(0x2F,0x6F,0xEB); r.line.fill.background()
-    txt(sl, .5, 7.05, 8, .3, f"Benny   {meta['date']}   SSRC-1 Rev E · DRAFT", "IBM Plex Mono", 9, color=MU); return sl
+    txt(sl, .5, 7.05, 8, .3, f"Benny   {meta['date']}   SSRC-1 Rev E.6 · DRAFT", "IBM Plex Mono", 9, color=MU); return sl
 def build_deck(chs, outdir, meta):
     prs = Presentation(); prs.slide_width = Inches(13.333); prs.slide_height = Inches(7.5)
     sl = prs.slides.add_slide(prs.slide_layouts[6]); txt(sl, .8, 2.2, 11, 1, "Benny", "Instrument Sans", 48, True)
-    txt(sl, .8, 3.5, 11.5, 1, "SSRC-1 Rev E: full design report", "IBM Plex Serif", 32); txt(sl, .8, 4.5, 11, .5, f"Canard-delta supersonic RC aircraft · {meta['date']} · DRAFT", "IBM Plex Mono", 12, color=MU)
+    txt(sl, .8, 3.5, 11.5, 1, "SSRC-1 Rev E.6: full design report", "IBM Plex Serif", 32); txt(sl, .8, 4.5, 11, .5, f"Canard-delta supersonic RC aircraft · {meta['date']} · DRAFT", "IBM Plex Mono", 12, color=MU)
     st = summary_stats(chs); sl = base(prs, "Status", f"Report status: {st['complete_pct']} % complete", meta)
     txt(sl, .5, 1.6, 12, 5, [f"{c['num']:>3}  {c['title']}   [{c['status']}]" for c in chs], "IBM Plex Mono", 12)
     for c in chs:

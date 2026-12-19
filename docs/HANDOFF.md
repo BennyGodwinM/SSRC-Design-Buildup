@@ -121,3 +121,7 @@ Layout C (canard-delta) adopted by the coordinator per the trade study (Benny as
 - Wing LE 1.837 m (0.10 m forward), canard 0.045 m2, tip fins moved with the wing (REVE wing_x_le_m, params/ssrc1_revE.json). CFD A1 drag 537 N vs 534 N (A0).
 - Low-speed CFD anchors (M0.6 and M0.12 RANS) are ON by default in the pitch model (cfd_pitch_cal.m06/m012; SSRC_M06=0 disables). tip2 anchors are referenced to the A0 geometry (wing LE 1.9372, canard 0.035).
 - Results: landing SM +27 %, CLmax 0.69, Vapp 119 kt (was 144 kt); dash SM +56 %, continuous g about 5 at 3 km; MC P(boom) 75/90/93 % at 3/4/5 km; closure best case 25.3 kg (rail) vs 25.0 kg rule. Wing-root frames +0.013 kg and the no-rudder SAS (PR #38) are not yet in the bill of mass beyond the rudder servo removal.
+
+## Alpha limiter and 110 kt floor (SAS thread PR #38 section 8, folded in 2026-12-19)
+- Low-speed RANS shows pitch-up above about 9-10 deg alpha (local SM +2..7 % below 4 deg, -10 % at 8-10, -31 % at 12-15, -112 % at 25-30; canard authority fades above 12 deg). SAS alpha limiter (nz taper 8-12 deg, canard alpha feedback above 8, elevon nose-down above 10) holds flare to 11 deg, touchdown 12.7 deg, rotation under 10.5 deg; recovery from 15 deg needs elevons.
+- 1 g at 12 deg alpha needs about 110 kt, so rotation and touchdown >= 110 kt, approach about 125 kt. Landing roll about 316 m (1,036 ft) braked, no chute; takeoff roll about 39 m, 50 ft at about 85 m. See analysis/revE_landing_floor.json (distances scaled from PR #20, ASSUMED V^2 scaling).

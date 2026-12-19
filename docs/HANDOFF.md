@@ -116,3 +116,8 @@ Layout C (canard-delta) adopted by the coordinator per the trade study (Benny as
 
 ## Risk added 2026-12-18 (Rev E.7)
 - **Approach speed 144 kt (stall 111 kt, touchdown 127 kt) at 15 % fuel**: low-speed RANS (M0.12) puts the landing NP at 2.026 m, i.e. landing SM about +42 % (not the +3 % design target), so trim-limited CLmax is 0.48 (was assumed 0.9). Mitigations under study (analysis/revE_wingtrade.json): wing forward 0.10-0.20 m with canard 0.045 m2 (CLmax ~0.73, approach ~115 kt), at the cost of tip-fin arm (landing Cn_beta 0.01 / -0.12), engine-face packaging, and unquantified wave drag. Decision with Benny pending. Case geometries: params/ssrc1_revE_caseA1_w-0.10_c0.045.json, ..._caseA2_w-0.20_c0.035.json.
+
+## Rev E.6 (2026-12-19): A1 adopted by Benny
+- Wing LE 1.837 m (0.10 m forward), canard 0.045 m2, tip fins moved with the wing (REVE wing_x_le_m, params/ssrc1_revE.json). CFD A1 drag 537 N vs 534 N (A0).
+- Low-speed CFD anchors (M0.6 and M0.12 RANS) are ON by default in the pitch model (cfd_pitch_cal.m06/m012; SSRC_M06=0 disables). tip2 anchors are referenced to the A0 geometry (wing LE 1.9372, canard 0.035).
+- Results: landing SM +27 %, CLmax 0.69, Vapp 119 kt (was 144 kt); dash SM +56 %, continuous g about 5 at 3 km; MC P(boom) 75/90/93 % at 3/4/5 km; closure best case 25.3 kg (rail) vs 25.0 kg rule. Wing-root frames +0.013 kg and the no-rudder SAS (PR #38) are not yet in the bill of mass beyond the rudder servo removal.

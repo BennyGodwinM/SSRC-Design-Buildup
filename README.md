@@ -9,7 +9,7 @@ Design of a 25 kg (55 lb) air-breathing RC aircraft for the Boom Supersonic priz
 ## Status snapshot
 
 <!-- BEGIN GENERATED:status -->
-Status date **2026-12-18** (data updated 2026-12-19T01:30Z). Baseline: SSRC-1 Rev E.4 (canard-delta, layout C, up/down tip fin pairs, 5 km / ~50 kPa dash limit): single JetCat P1000-class turbojet (1100 N / 247 lbf static), L 2.8 m (9.2 ft), mass 27.96 kg baseline at full fuel (25.24 kg best case with rail launch and mass levers, 25.44 kg with dolly + skid) vs the 25.0 kg Boom rule and our 24.9 kg target, design point M1.1, test altitude 4-5 km (13-16 kft).
+Status date **2026-12-18** (data updated 2026-12-19T02:30Z). Baseline: SSRC-1 Rev E.4 (canard-delta, layout C, up/down tip fin pairs, 5 km / ~50 kPa dash limit): single JetCat P1000-class turbojet (1100 N / 247 lbf static), L 2.8 m (9.2 ft), mass 27.96 kg baseline at full fuel (25.24 kg best case with rail launch and mass levers, 25.44 kg with dolly + skid) vs the 25.0 kg Boom rule and our 24.9 kg target, design point M1.1, test altitude 4-5 km (13-16 kft).
 
 - Tasks: **33 of 62 done**, 16 in progress, 1 on hold, 11 planned, 1 cancelled. Mean completion 72 %.
 - Next milestone: **2027-01-16 Configuration frozen, models verified**.

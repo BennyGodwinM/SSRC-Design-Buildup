@@ -52,6 +52,10 @@ def nr_rows():
             r = o["res"]; g = o["g"]; rows.append([n.replace("_", " "), "%+.1f" % float(c), "%.2f" % o["open_zeta"] if "open_zeta" in o else "", "%.2f" % r["zeta"], "%.1f / %.1f / %.0f" % (min(r["GM_dn"], 99), min(r["GM_up"], 99), r["PM"]), "%.2f / %.2f" % (o["elevon_per_deg_beta"], o["elevon_limit"]), "%.3f / %.3f / %.2f / %.3f" % tuple(g)])
     return rows
 
+def pu_rows():
+    P = json.load(open(os.path.join(D, "pitchup.json")))
+    return [[k.split(" | ")[0], k.split(" | ")[1], "%.1f" % v["alpha_max"], "%.2f / %.2f" % (v["nz_max"], v["nz_min"]), "%.1f" % v["dc_max"], "%.1f" % v["de_max"], "" if v.get("t_to_12deg") is None else "%.1f" % v["t_to_12deg"]] for k, v in P.items()]
+
 def fp_rows():
     rows = []
     for k, v in BM.items():
@@ -159,6 +163,8 @@ def build():
     sec7 = "**TBL 5.10 Dryden turbulence, linear closed loops, 60 s, seed fixed.** sigma m/s / L m; nz rms / peak g; peak surface command vs authority (deg); roll-rate rms; sideslip rms. The surface commands are before the servo; none reaches its limit.\n\n"+tbl(["Point", "sigma / L", "nz rms / pk", "canard pk / lim", "elevon pk / lim", "rudder pk / lim", "p rms deg/s", "beta rms deg"], turb_rows())+"\n\n"
     sec7 += "**TBL 5.11 Sensor-loss cases (closed-loop damping of the worst oscillatory mode).** 'stable' allows the structural zero eigenvalue of the integrator states.\n\n"+tbl(["Point", "Case", "zeta", "Stable"], fail_rows())+"\n\nBias cases at M1.1: a 5 deg/s pitch-gyro bias moves the canard 0.14 deg and nz 0.24 g transiently and returns to zero; a 5 deg/s roll-gyro bias leaves a 5 deg/s roll drift (elevon 0.06 deg), so the roll rate needs a monitor.\n\n"
     parts.append(("7", "Turbulence and sensor failures", sec7))
+    sec8 = "**TBL 5.12 Low-speed pitch-up (Rev E.6 RANS table, 3-DOF nonlinear sim).** Cm(alpha) at canard 0 from the M0.12 CFD, CLalpha 1.88, local SM -10 % at alpha 8 to 10 deg and -112 % at 25 to 30. Assumed (not CFD): CL0 giving alpha 10 deg at 119 kt, canard effectiveness fading to 0.3 at 25 deg, elevon Cm_de -0.45 /rad, 12 deg canard and 20 deg elevon stops. Without the limiter, the g-command law drives the aircraft into pitch-up departure in the flare, rotation and touchdown cases (alpha above 50 deg). Limiter: nz command tapered to zero between 8 and 12 deg, alpha feedback to the canard above 8 deg (2.5 rad/rad), and elevon nose-down above 10 deg (3 rad/rad) plus pitch-rate. 1-g flight at alpha 12 deg needs about 110 kt (13 deg: 108 kt), so rotation and touchdown speeds must stay at or above that.\n\n"+tbl(["Case", "Law", "alpha max deg", "nz max / min", "canard max deg", "elevon max deg", "Time to alpha < 12 deg s"], pu_rows())+"\n\n"
+    parts.append(("8", "Low-speed pitch-up", sec8))
     sec5 = "**TBL 5.8** Free-play check on the canard at M1.1, 3,000 m, scheduled gains, 6 s simulation from a 0.5 deg disturbance; amplitudes in the last 2 s. SM is the plant static margin; PD = nz integral removed.\n\n"+tbl(["Point", "Plant", "SM %", "Law", "Gap deg", "alpha amp deg", "nz amp g", "canard amp deg"], fp_rows())+"\n\nAmplitudes scale with the gap. Hunting appears only when the nz integral meets a statically near-neutral or unstable airframe.\n\n"
     sec5 += "**TBL 5.9** Nonlinear 6-DOF cases (servo rate and torque limits, 7.7 ms delay, notch, sensor lags, rate-limited actuators, auto-throttle). The nz step with SM +15 points starts from a trim computed for the model SM, hence the initial transient.\n\n"+tbl(["Case", "max alpha deg", "nz max / min g", "max beta deg", "max p deg/s", "max canard deg", "max elevon deg", "max rudder deg", "max canard rate deg/s"], scen_rows())+"\n\n![FIG 5.5](figures/fig5_5_scenarios.png)\n\n![FIG 5.4](figures/fig5_4_gain_schedule.png)\n\n"
     parts.append(("5", "Free-play and nonlinear checks", sec5))

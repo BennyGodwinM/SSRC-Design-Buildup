@@ -3,29 +3,29 @@
  "title": "Stability and control",
  "owner": "Rev E integration thread",
  "status": "draft",
- "abstract": "Rev E (canard-delta) static margin is 27 % at Mach 0.3 and 56 % at Mach 1.1 with 60 % fuel; at 15 % fuel it is 14 % subsonic and 43 % at Mach 1.1, so the transonic crossing (Mach 1.05) needs about 60 % fuel or more and the Mach 1.1 dash more than about 25 %. The supersonic neutral point is calibrated to 3-D Euler CFD, which is unconverged (20 ms) and disagrees with the 3-D CFD thread sweep (+36 %), so the margin is a bounded estimate. Landing trims to CLmax 0.69 (approach 119 kt, 61 m/s).",
+ "abstract": "Rev E (canard-delta) static margin is 25 % at Mach 0.3 and 54 % at Mach 1.1 with 60 % fuel; at 15 % fuel it is 12 % subsonic and 41 % at Mach 1.1, so the transonic crossing (Mach 1.05) needs about 60 % fuel or more and the Mach 1.1 dash more than about 25 %. The supersonic neutral point is calibrated to 3-D Euler CFD, which is unconverged (20 ms) and disagrees with the 3-D CFD thread sweep (+36 %), so the margin is a bounded estimate. Landing trims to CLmax 0.71 (approach 119 kt, 61 m/s).",
  "results": [
   {
    "name": "Static margin M0.3, 60 % fuel",
-   "us": "27 %",
+   "us": "25 %",
    "si": "",
    "source": "analysis/revE_results.json sm_table"
   },
   {
    "name": "Static margin M1.1, 60 % fuel",
-   "us": "56 %",
+   "us": "54 %",
    "si": "",
    "source": "analysis/revE_results.json sm_table (CFD-calibrated)"
   },
   {
    "name": "Static margin M1.05 (transonic dip), 60 % fuel",
-   "us": "54 %",
+   "us": "53 %",
    "si": "",
    "source": "analysis/revE_results.json"
   },
   {
    "name": "Landing trimmed CLmax",
-   "us": "0.69",
+   "us": "0.71",
    "si": "",
    "source": "analysis/revE_eval.json"
   },
@@ -58,33 +58,33 @@
    "rows": [
     [
      "Full fuel",
-     "61.6 lb (27.92 kg)",
-     "5.61 ft (1.710 m)",
-     "37 %",
-     "71 %",
+     "62.5 lb (28.36 kg)",
+     "5.64 ft (1.718 m)",
+     "36 %",
+     "70 %",
+     "63 %",
      "64 %",
-     "66 %",
-     "73 %"
+     "71 %"
     ],
     [
      "60 % fuel (dash)",
-     "57.6 lb (26.12 kg)",
-     "5.77 ft (1.757 m)",
-     "27 %",
-     "61 %",
+     "58.6 lb (26.56 kg)",
+     "5.79 ft (1.765 m)",
+     "25 %",
+     "59 %",
+     "53 %",
      "54 %",
-     "56 %",
-     "63 %"
+     "61 %"
     ],
     [
      "15 % fuel (landing)",
-     "53.1 lb (24.10 kg)",
-     "5.97 ft (1.819 m)",
-     "14 %",
-     "48 %",
+     "54.1 lb (24.54 kg)",
+     "5.99 ft (1.827 m)",
+     "12 %",
+     "46 %",
+     "40 %",
      "41 %",
-     "43 %",
-     "50 %"
+     "48 %"
     ]
    ]
   }

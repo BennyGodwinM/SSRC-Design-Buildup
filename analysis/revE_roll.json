@@ -7,20 +7,20 @@
    "note": "area 0.110 m2, centroid height 0.21 m",
    "area": 0.11,
    "M0.3": {
-    "Cn_b_fin": 1.6231657890051947,
+    "Cn_b_fin": 1.6084018102786692,
     "Cl_b_fin": -0.3836882329503933,
     "Cl_da": 0.09690582556284576,
     "beta_hold_deg": 0.3788459636265727,
     "de_per_deg_beta": 3.959392850965005,
-    "Cl_over_Cn": -0.2363826514514873
+    "Cl_over_Cn": -0.23855247519518524
    },
    "M1.1": {
-    "Cn_b_fin": 2.2727249192782586,
+    "Cn_b_fin": 2.2520526856797227,
     "Cl_b_fin": -0.5372327424388623,
     "Cl_da": 0.10190236509798567,
     "beta_hold_deg": 0.28452016337104286,
     "de_per_deg_beta": 5.272034087945638,
-    "Cl_over_Cn": -0.23638265145148735
+    "Cl_over_Cn": -0.23855247519518522
    }
   },
   {
@@ -28,20 +28,20 @@
    "note": "lower height, lower lift slope",
    "area": 0.11,
    "M0.3": {
-    "Cn_b_fin": 1.099036664724338,
+    "Cn_b_fin": 1.0890400555993973,
     "Cl_b_fin": -0.1995268510495883,
     "Cl_da": 0.09690582556284576,
     "beta_hold_deg": 0.7285171774105867,
     "de_per_deg_beta": 2.0589768457231745,
-    "Cl_over_Cn": -0.18154703792310145
+    "Cl_over_Cn": -0.18321350993813595
    },
    "M1.1": {
-    "Cn_b_fin": 1.2632856658804175,
+    "Cn_b_fin": 1.2517950819715407,
     "Cl_b_fin": -0.22934577069130258,
     "Cl_da": 0.10190236509798567,
     "beta_hold_deg": 0.6664764176214877,
     "de_per_deg_beta": 2.2506422738154495,
-    "Cl_over_Cn": -0.18154703792310142
+    "Cl_over_Cn": -0.18321350993813595
    }
   },
   {
@@ -49,20 +49,20 @@
    "note": "ventral fin limited by ground clearance: bellies skid/dolly only",
    "area": 0.11,
    "M0.3": {
-    "Cn_b_fin": 1.2904606030049388,
+    "Cn_b_fin": 1.278722841514869,
     "Cl_b_fin": -0.24374382627379976,
     "Cl_da": 0.09690582556284576,
     "beta_hold_deg": 0.5963586465611064,
     "de_per_deg_beta": 2.515264947778873,
-    "Cl_over_Cn": -0.18888126123821458
+    "Cl_over_Cn": -0.1906150561798387
    },
    "M1.1": {
-    "Cn_b_fin": 1.792643125722064,
+    "Cn_b_fin": 1.7763376163577784,
     "Cl_b_fin": -0.3435775054675152,
     "Cl_da": 0.10190236509798567,
     "beta_hold_deg": 0.4448881117493026,
     "de_per_deg_beta": 3.3716342612572667,
-    "Cl_over_Cn": -0.19165973446562298
+    "Cl_over_Cn": -0.19341903380506584
    }
   },
   {
@@ -70,20 +70,20 @@
    "note": "tip-fin flutter and loads not assessed; lift slope per area lower at low AR",
    "area": 0.11,
    "M0.3": {
-    "Cn_b_fin": 0.7507055547701956,
+    "Cn_b_fin": 0.7438772930389623,
     "Cl_b_fin": -0.09364842848204447,
     "Cl_da": 0.09690582556284576,
     "beta_hold_deg": 1.5521748810994598,
     "de_per_deg_beta": 0.966385951908652,
-    "Cl_over_Cn": -0.12474721665102362
+    "Cl_over_Cn": -0.12589230691457523
    },
    "M1.1": {
-    "Cn_b_fin": 0.9351634254179046,
+    "Cn_b_fin": 0.926657373225198,
     "Cl_b_fin": -0.11665903443472073,
     "Cl_da": 0.10190236509798567,
     "beta_hold_deg": 1.3102589815494425,
     "de_per_deg_beta": 1.1448118434007453,
-    "Cl_over_Cn": -0.12474721665102363
+    "Cl_over_Cn": -0.12589230691457523
    }
   },
   {
@@ -91,7 +91,7 @@
    "note": "net rolling arm about zero; ventral tip fins strike ground (needs dolly launch and belly landing)",
    "area": 0.11,
    "M0.3": {
-    "Cn_b_fin": 0.7507055547701956,
+    "Cn_b_fin": 0.7438772930389623,
     "Cl_b_fin": 0.0,
     "Cl_da": 0.09690582556284576,
     "beta_hold_deg": Infinity,
@@ -99,7 +99,7 @@
     "Cl_over_Cn": 0.0
    },
    "M1.1": {
-    "Cn_b_fin": 0.9351634254179046,
+    "Cn_b_fin": 0.926657373225198,
     "Cl_b_fin": 0.0,
     "Cl_da": 0.10190236509798567,
     "beta_hold_deg": Infinity,
@@ -112,20 +112,20 @@
    "note": "needs about 3x elevon torque; check PR #21 servo",
    "area": 0.11,
    "M0.3": {
-    "Cn_b_fin": 1.6231657890051947,
+    "Cn_b_fin": 1.6084018102786692,
     "Cl_b_fin": -0.3836882329503933,
     "Cl_da": 0.09690582556284576,
     "beta_hold_deg": 1.262819878755242,
     "de_per_deg_beta": 3.959392850965005,
-    "Cl_over_Cn": -0.2363826514514873
+    "Cl_over_Cn": -0.23855247519518524
    },
    "M1.1": {
-    "Cn_b_fin": 2.2727249192782586,
+    "Cn_b_fin": 2.2520526856797227,
     "Cl_b_fin": -0.5372327424388623,
     "Cl_da": 0.10190236509798567,
     "beta_hold_deg": 0.9484005445701429,
     "de_per_deg_beta": 5.272034087945638,
-    "Cl_over_Cn": -0.23638265145148735
+    "Cl_over_Cn": -0.23855247519518522
    }
   },
   {
@@ -133,20 +133,20 @@
    "note": "combined",
    "area": 0.11,
    "M0.3": {
-    "Cn_b_fin": 0.7507055547701956,
+    "Cn_b_fin": 0.7438772930389623,
     "Cl_b_fin": -0.09364842848204447,
     "Cl_da": 0.09690582556284576,
     "beta_hold_deg": 5.1739162703315325,
     "de_per_deg_beta": 0.966385951908652,
-    "Cl_over_Cn": -0.12474721665102362
+    "Cl_over_Cn": -0.12589230691457523
    },
    "M1.1": {
-    "Cn_b_fin": 0.9351634254179046,
+    "Cn_b_fin": 0.926657373225198,
     "Cl_b_fin": -0.11665903443472073,
     "Cl_da": 0.10190236509798567,
     "beta_hold_deg": 4.367529938498142,
     "de_per_deg_beta": 1.1448118434007453,
-    "Cl_over_Cn": -0.12474721665102363
+    "Cl_over_Cn": -0.12589230691457523
    }
   }
  ],
@@ -170,8 +170,8 @@
    "Cl_da": -0.04799170258852147,
    "de_limit_deg": 2.7452799910742876,
    "fin": "up/down tip pairs (Stab model, Rev E.4)",
-   "Cl_b": -0.20001228247828173,
-   "beta_hold_deg": 0.6587128511378405
+   "Cl_b": -0.20008935352376056,
+   "beta_hold_deg": 0.6584591260534546
   },
   {
    "point": "M1.1 3 km (q 59 kPa)",
@@ -192,8 +192,8 @@
    "Cl_da": -0.06314697709015982,
    "de_limit_deg": 2.7452799910742876,
    "fin": "up/down tip pairs (Stab model, Rev E.4)",
-   "Cl_b": -0.20001228247828173,
-   "beta_hold_deg": 0.8667274357076846
+   "Cl_b": -0.20008935352376056,
+   "beta_hold_deg": 0.86639358691244
   },
   {
    "point": "M1.1 3 km (q 59 kPa)",
@@ -214,8 +214,8 @@
    "Cl_da": -0.04799170258852147,
    "de_limit_deg": 5.490559982148575,
    "fin": "up/down tip pairs (Stab model, Rev E.4)",
-   "Cl_b": -0.20001228247828173,
-   "beta_hold_deg": 1.317425702275681
+   "Cl_b": -0.20008935352376056,
+   "beta_hold_deg": 1.3169182521069092
   },
   {
    "point": "M1.1 5 km (q 46 kPa)",
@@ -236,8 +236,8 @@
    "Cl_da": -0.04799170258852147,
    "de_limit_deg": 3.562901428282755,
    "fin": "up/down tip pairs (Stab model, Rev E.4)",
-   "Cl_b": -0.20001228247828173,
-   "beta_hold_deg": 0.8548960272823806
+   "Cl_b": -0.20008935352376056,
+   "beta_hold_deg": 0.8545667357461845
   },
   {
    "point": "M1.1 5 km (q 46 kPa)",
@@ -258,8 +258,8 @@
    "Cl_da": -0.06314697709015982,
    "de_limit_deg": 3.562901428282755,
    "fin": "up/down tip pairs (Stab model, Rev E.4)",
-   "Cl_b": -0.20001228247828173,
-   "beta_hold_deg": 1.1248631937926057
+   "Cl_b": -0.20008935352376056,
+   "beta_hold_deg": 1.1244299154555055
   },
   {
    "point": "M1.1 5 km (q 46 kPa)",
@@ -280,8 +280,8 @@
    "Cl_da": -0.04799170258852147,
    "de_limit_deg": 7.12580285656551,
    "fin": "up/down tip pairs (Stab model, Rev E.4)",
-   "Cl_b": -0.20001228247828173,
-   "beta_hold_deg": 1.7097920545647611
+   "Cl_b": -0.20008935352376056,
+   "beta_hold_deg": 1.709133471492369
   },
   {
    "point": "M1.1 3 km (q 59 kPa)",
@@ -290,8 +290,8 @@
    "Cl_da": -0.114,
    "de_limit_deg": 2.7452799910742876,
    "fin": "up/down tip pairs (Stab model, Rev E.4)",
-   "Cl_b": -0.20001228247828173,
-   "beta_hold_deg": 1.5647135021143097,
+   "Cl_b": -0.20008935352376056,
+   "beta_hold_deg": 1.5641108008543025,
    "source": "CFD thread elevon run, M1.1 3 km (applied at both altitudes)"
   },
   {
@@ -301,8 +301,8 @@
    "Cl_da": -0.114,
    "de_limit_deg": 5.490559982148575,
    "fin": "up/down tip pairs (Stab model, Rev E.4)",
-   "Cl_b": -0.20001228247828173,
-   "beta_hold_deg": 3.1294270042286194,
+   "Cl_b": -0.20008935352376056,
+   "beta_hold_deg": 3.128221601708605,
    "source": "CFD thread elevon run, M1.1 3 km (applied at both altitudes)"
   },
   {
@@ -312,8 +312,8 @@
    "Cl_da": -0.114,
    "de_limit_deg": 3.562901428282755,
    "fin": "up/down tip pairs (Stab model, Rev E.4)",
-   "Cl_b": -0.20001228247828173,
-   "beta_hold_deg": 2.0307291021907017,
+   "Cl_b": -0.20008935352376056,
+   "beta_hold_deg": 2.0299468995785497,
    "source": "CFD thread elevon run, M1.1 3 km (applied at both altitudes)"
   },
   {
@@ -323,8 +323,8 @@
    "Cl_da": -0.114,
    "de_limit_deg": 7.12580285656551,
    "fin": "up/down tip pairs (Stab model, Rev E.4)",
-   "Cl_b": -0.20001228247828173,
-   "beta_hold_deg": 4.061458204381403,
+   "Cl_b": -0.20008935352376056,
+   "beta_hold_deg": 4.059893799157099,
    "source": "CFD thread elevon run, M1.1 3 km (applied at both altitudes)"
   }
  ],

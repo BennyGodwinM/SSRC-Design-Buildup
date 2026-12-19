@@ -462,36 +462,36 @@
    1.05
   ],
   "canard_ref_m2": 0.035,
-  "dx_np_m": -0.0017801584719174812,
+  "dx_np_m": -0.0015658053010891848,
   "CLa_scale": 0.6298105220917483,
-  "dx_np_nc_m": -0.07900218866896447,
+  "dx_np_nc_m": -0.07878306028199678,
   "CLa_scale_nc": 0.6319726521751837,
-  "np_model_m": 2.1327801584719173,
+  "np_model_m": 2.132565805301089,
   "np_cfd_m": 2.131,
-  "np_model_nc_m": 2.246476256628088,
+  "np_model_nc_m": 2.2462571282411203,
   "np_cfd_nc_m": 2.1674740679591236,
   "CLa_model": 4.318759221370648,
   "CLa_cfd": 2.72,
   "source": "analysis/revE_cfd_alpha.json:revE_tip2_sweep,revE_tip2_nocanard_derived (3-D Euler, M1.1, 3 km, alpha 3 deg); applied at M>=0.9 with smoothstep, held constant above M1.1 (ASSUMED); canard-area dependence linear between the two CFD points (ASSUMED)",
   "m09": {
-   "dx_np_m": 0.2760987291687369,
+   "dx_np_m": 0.27645699545351077,
    "CLa_scale": 1.2306772030954167,
-   "np_model_m": 1.897901270831263,
+   "np_model_m": 1.8975430045464892,
    "np_cfd_m": 2.174,
    "CLa_model": 2.583943207854683,
    "CLa_cfd": 3.18
   },
   "m06": {
-   "dx_np_m": 0.20492444852003655,
+   "dx_np_m": 0.2053183018879341,
    "CLa_scale": 1.110417165222411,
-   "np_model_m": 1.8580755514799636,
+   "np_model_m": 1.857681698112066,
    "np_cfd_m": 2.063,
    "flag": "ON by default (m06_on); disable with env SSRC_M06=0"
   },
   "m012": {
-   "dx_np_m": 0.17872087705854156,
+   "dx_np_m": 0.17910943413364522,
    "CLa_scale": 0.8161871799732809,
-   "np_model_m": 1.8472791229414582,
+   "np_model_m": 1.8468905658663546,
    "np_cfd_m": 2.026
   },
   "m06_on": true

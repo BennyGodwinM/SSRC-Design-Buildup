@@ -125,3 +125,6 @@ Layout C (canard-delta) adopted by the coordinator per the trade study (Benny as
 ## Alpha limiter and 110 kt floor (SAS thread PR #38 section 8, folded in 2026-12-19)
 - Low-speed RANS shows pitch-up above about 9-10 deg alpha (local SM +2..7 % below 4 deg, -10 % at 8-10, -31 % at 12-15, -112 % at 25-30; canard authority fades above 12 deg). SAS alpha limiter (nz taper 8-12 deg, canard alpha feedback above 8, elevon nose-down above 10) holds flare to 11 deg, touchdown 12.7 deg, rotation under 10.5 deg; recovery from 15 deg needs elevons.
 - 1 g at 12 deg alpha needs about 110 kt, so rotation and touchdown >= 110 kt, approach about 125 kt. Landing roll about 316 m (1,036 ft) braked, no chute; takeoff roll about 39 m, 50 ft at about 85 m. See analysis/revE_landing_floor.json (distances scaled from PR #20, ASSUMED V^2 scaling).
+
+## Mass basis (2026-12-19, PR #17 merged into the Rev E branch)
+- bom.py is now the single param-driven PR #17 file. E.6 baseline bill of mass 28.46 kg (4.5 kg fuel). Closure (analysis/revE_closure.json) vs the 25.0 kg Boom rule: best case rail + L3 + L4 + L5 25.72 kg (-0.72 kg; -1.88 kg after growth); dolly + skid 25.92 kg; no launch change 27.26 kg. Compare like with like: waiver basis figures quoted without growth/contingency are not the same as the 28.4 kg full bill.

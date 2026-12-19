@@ -1,5 +1,5 @@
 """Low-speed pitch-up (Rev E.6 RANS table, M0.12): 3-DOF longitudinal nonlinear sim of approach, flare, takeoff rotation, with and without an alpha limiter and an elevon nose-down recovery.  python3 -m ssrc.sas.pitchup -> analysis/sas/pitchup.json
-CFD table (canard 0): Cm(alpha) below; CLalpha 1.88 /rad.  ASSUMED here: CL0 chosen so alpha = 10 deg at 119 kt, CL capped at 1.6, canard effectiveness fades linearly 1.0 at 12 deg -> 0.3 at 25 deg (CFD only says it fades above 12 deg), elevon Cm_de = -0.45 /rad (placeholder), canard 12 deg stop, elevon 20 deg stop."""
+CFD table (canard 0): Cm(alpha) below; CLalpha 1.88 /rad.  ASSUMED here: CL0 chosen so alpha = 10 deg at 119 kt, CL capped at 1.6, canard effectiveness fades linearly 1.0 at 12 deg -> 0.3 at 25 deg (CFD only says it fades above 12 deg), elevon Cm_de -0.66 /rad and CL_de +0.88 /rad from the numoco CFD, canard 12 deg stop, elevon 20 deg stop."""
 import json, os, numpy as np
 from .plant import envelope
 from ..design import ROOT
@@ -10,7 +10,7 @@ V_AP = 119*KT; CL_AP = M*G0/(0.5*RHO*V_AP**2*S); ALPHA0 = np.radians(10.0)-CL_AP
 def cm0(a): return float(np.interp(np.degrees(a), AL, CM, right=CM[-1]+0.0))
 def fade(a): return float(np.interp(np.degrees(a), [0, 12, 25, 90], [1.0, 1.0, 0.3, 0.3]))
 def cl(a): return float(min(CLA*(a-ALPHA0), 1.6)) if a > ALPHA0 else float(CLA*(a-ALPHA0))
-CMDE = -0.45
+CMDE = -0.66; CLDE = 0.88   # CFD (numoco, PR #34): +10 deg TE-down gives dCm -0.118 and dCL +0.158 at alpha 8, -0.103 / +0.130 at alpha 20; about 12 % less authority at 20 deg
 def lim(x, l): return max(-l, min(l, x))
 
 class Ctl:
@@ -35,7 +35,7 @@ def sim(ctl, a0_deg=10.0, V0=V_AP, gam0=-3.0, T=12.0, nz_cmd=lambda t: 1.0, gust
     q_ = 0.5*RHO*V**2; trim = -cm0(a)/(CMD*fade(a)); dcs = trim; ctl.xi = 0.0
     for i in range(n):
         t = i*dt; ae = a+gust(t); q_ = 0.5*RHO*V**2
-        CL = cl(ae)+CMD*0*0+0.4068*dcs*fade(ae); CD = 0.05+0.25*CL**2; L = q_*S*CL; D = q_*S*CD; nz = L/(M*G0)
+        CL = cl(ae)+0.4068*dcs*fade(ae)+CLDE*dels; CD = 0.05+0.25*CL**2; L = q_*S*CL; D = q_*S*CD; nz = L/(M*G0)
         qc = None if qcmd is None else qcmd(t, th)
         dc_c, de_c = ctl.step(dt, ae, q, nz, nz_cmd(t), qc, trim)
         # servo: rate-limited first order lag

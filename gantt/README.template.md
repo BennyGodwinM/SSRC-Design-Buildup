@@ -1,5 +1,7 @@
 # SSRC-1: supersonic RC plane design buildup
 
+> **PROJECT PAUSED** by Benny on 2026-12-18 (21:09 PT) until Wednesday 2026-12-23. On Wednesday work resumes with new threads only; the old ones are not restarted. Hourly status refresh is stopped until then.
+
 Design of a 25 kg (55 lb) air-breathing RC aircraft for the Boom Supersonic prize, taken from conceptual design to per-component design, test and flight. Chief engineer: Benny. Units: US customary with SI in parentheses in text; model code is SI.
 
 **Live pages:** [Program Gantt](https://bennygodwinm.github.io/SSRC-Design-Buildup/) · [Layout trade study](https://bennygodwinm.github.io/SSRC-Design-Buildup/trade/) · [Concept wiki](https://bennygodwinm.github.io/SSRC-Design-Buildup/trade/wiki/) · [Rev E design: airplane page, slides, full report](https://bennygodwinm.github.io/SSRC-Design-Buildup/design/) (published from `deliver/site/` once the deliverables pipeline, draft PR #15, is merged; until then this link 404s)

@@ -1,13 +1,13 @@
 {
   "meta": {
     "title": "SSRC-1 Program Gantt",
-    "subtitle": "Supersonic RC plane for the Boom Supersonic prize (25 kg MTOW, M>=1.0 for 5 s, two flights same day)",
-    "updated": "2026-12-19T04:35Z",
-    "status_date": "2026-12-18",
+    "subtitle": "PAUSED by Benny 2026-12-18 21:09 PT until Wednesday 2026-12-23. Supersonic RC plane for the Boom Supersonic prize (25 kg MTOW, M>=1.0 for 5 s, two flights same day)",
+    "updated": "2026-12-19T05:15Z",
+    "status_date": "2026-12-19",
     "repo": "https://github.com/BennyGodwinM/SSRC-Design-Buildup",
     "chief_engineer": "Benny",
     "units_note": "US customary with SI in parentheses where quoted in text. Dates after the status date are planning estimates, not commitments.",
-    "baseline": "SSRC-1 Rev E.4 (canard-delta, layout C, up/down tip fin pairs, 5 km / ~50 kPa dash limit): single JetCat P1000-class turbojet (1100 N / 247 lbf static), L 2.8 m (9.2 ft), mass 27.96 kg baseline at full fuel (25.24 kg best case with rail launch and mass levers, 25.44 kg with dolly + skid) vs the 25.0 kg Boom rule and our 24.9 kg target, design point M1.1, test altitude 4-5 km (13-16 kft)."
+    "baseline": "SSRC-1 Rev E.4 (canard-delta, layout C, up/down tip fin pairs, 5 km / ~50 kPa dash limit): single JetCat P1000-class turbojet (1100 N / 247 lbf static), L 2.8 m (9.2 ft), mass 28.46 kg Rev E.6 baseline (25.72 kg best case with rail launch and levers L3-L5, 25.92 kg with dolly + skid) vs the 25.0 kg Boom rule and our 24.9 kg target, design point M1.1, test altitude 4-5 km (13-16 kft)."
   },
   "groups": [
     {
@@ -1694,6 +1694,13 @@
         "W02",
         "W26"
       ]
+    },
+    {
+      "id": "D16",
+      "date": "2026-12-18",
+      "text": "DECIDED by Benny: pause all work until Wednesday 2026-12-23. On Wednesday pick up the pace and start only NEW threads, not old ones. Hourly Gantt/README refresh stopped; resumes then.",
+      "by": "Benny",
+      "tasks": []
     }
   ],
   "risks": [

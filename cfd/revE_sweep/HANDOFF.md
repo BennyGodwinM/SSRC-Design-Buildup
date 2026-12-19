@@ -19,3 +19,6 @@ Branch `claude/project-thread-numoco`, PR #34 (stacked on the Rev E branch). Rep
 
 ## Open
 - Low-speed canard -10 runs; transonic mesh study on fine mesh; M1.02/M1.2 (aero-calibration thread); contours for more cases.
+
+## Paused 2026-12-19 (Benny: pause until Wednesday)
+Low-speed canard -10 batch (`ls_batch.py`) was stopped mid-run; it resumes from `results/runs_lowspeed.jsonl`. Transonic mesh study and M1.02/M1.2 not started. Per Benny, do not restart this thread on Wednesday; start a new thread from this note.

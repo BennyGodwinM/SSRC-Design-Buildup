@@ -23,6 +23,14 @@ for line in open(sys.argv[1]):
             M,a=float(w[1]),float(w[2]); tg=f"revE_win_M{int(round(M*100)):03d}"; nm=f"{tg}_{w[3]}"; d={k:float(v) for k,v in (kv.split('=') for kv in w[4].split(','))}
             if done(nm): continue
             case,t=S.run_control(os.path.join(S.CASES,tg+"_base"),nm,M,a,dict(tipfins=1,tipvar="b_aft60",tipfin_tc=0.030,**d),dt=float(w[5]) if len(w)>5 else 0.036); S.post(case,nm,M,a,0,extra=dict(defl=d,geometry="tipfins_winner"),wall_s=t); S.shutil.rmtree(os.path.join(case,'VTK'),ignore_errors=True)
+        elif w[0]=="gcase":
+            M,a=float(w[1]),float(w[2]); nm=f"revE_g_M{int(round(M*100)):03d}_{w[3]}"
+            def cv(v):
+                try: return float(v)
+                except ValueError: return v
+            d={k:cv(v) for k,v in (kv.split('=',1) for kv in w[4].split(','))}
+            if done(nm): continue
+            case,t=S.run_control(os.path.join(S.CASES,"revE_tip2_M110_vb30"),nm,M,a,d); S.post(case,nm,M,a,0,extra=dict(defl={k:str(v) for k,v in d.items()},geometry="gcase"),wall_s=t); S.shutil.rmtree(os.path.join(case,'VTK'),ignore_errors=True)
         elif w[0]=="mbase":
             M=float(w[1]); md=w[2]; tg=f"{md}_M{int(round(M*100)):03d}"; nm=tg+"_a0_b0"; t_end=float(w[3])
             if done(nm): continue

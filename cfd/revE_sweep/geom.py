@@ -39,14 +39,15 @@ TIP = dict(y=0.22135943621178655, up_h=0.27796753097668625, dn_h=0.14, cr=0.2393
 
 
 VARIANT = {}
+TIP_DX = 0.0
 
 
 def _tipfin(side, up, rudder):
     t = TIP; h = t["up_h"] if up else t["dn_h"]
-    sf = dict(cr=t["cr"], ct=t["ct"], semi=h, tc=t["tc"], x_le=t["x_le"], sweep_le=math.radians(t["sweep_deg"] if up else t["dn_sweep_deg"]))
+    sf = dict(cr=t["cr"], ct=t["ct"], semi=h, tc=t["tc"], x_le=t["x_le"] + TIP_DX, sweep_le=math.radians(t["sweep_deg"] if up else t["dn_sweep_deg"]))
     if VARIANT:
         f = [q for q in VARIANT["fins"] if q["role"] == ("up" if up else "down")][0]
-        h = f["height_m"]; sf = dict(cr=f["root_chord_m"], ct=f["tip_chord_m"], semi=h, tc=t["tc"] if not VARIANT.get("tc") else VARIANT["tc"], x_le=f["x_le_root_m"], sweep_le=math.radians(f["sweep_le_deg"]))
+        h = f["height_m"]; sf = dict(cr=f["root_chord_m"], ct=f["tip_chord_m"], semi=h, tc=t["tc"] if not VARIANT.get("tc") else VARIANT["tc"], x_le=f["x_le_root_m"] + TIP_DX, sweep_le=math.radians(f["sweep_le_deg"]))
     fin = surface_solid(sf, 0, vertical=True)
     if abs(rudder) > 1e-9:
         tanle = math.tan(sf["sweep_le"])
@@ -61,11 +62,19 @@ def _tipfin(side, up, rudder):
     return fin.translate((0, side * t["y"], 0))
 
 
-def build(canard=0.0, elevon=0.0, aileron=0.0, rudder=0.0, out=None, canard_off=False, tipfins=False, tipfin_tc=None, tipvar=None):
+def build(canard=0.0, elevon=0.0, aileron=0.0, rudder=0.0, out=None, canard_off=False, tipfins=False, tipfin_tc=None, tipvar=None, params=None, tip_dx=0.0, wing_frac=None, canard_area=None):
+    global TIP_DX
+    TIP_DX = tip_dx
     if tipfin_tc: TIP["tc"] = tipfin_tc
     if tipvar:
         VARIANT.clear(); VARIANT["fins"] = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "tipfins_variants.json")))[tipvar]; VARIANT["tc"] = tipfin_tc or VARIANT["fins"][0]["tc"]
-    P = load_E(); d = Design(P); A = Aero(d); can = canard_surface(P); w = d.wing; vt = d.vtail
+    if params:
+        P = json.load(open(params))
+        if wing_frac is not None: P['wing']['x_le_root_frac'] = wing_frac
+        if canard_area is not None: P['layout']['canard']['area'] = canard_area
+    else:
+        P = load_E()
+    d = Design(P); A = Aero(d); can = canard_surface(P); w = d.wing; vt = d.vtail
     body = _body(d, A)
     # ---- wing with elevons
     wing = surface_solid(w, 0)

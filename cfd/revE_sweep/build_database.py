@@ -43,12 +43,23 @@ add("centre fin (Rev E)", "revE_mesh_L3_M1.1_a0_b0")
 for lab, n in (("tip 4.5%","revE_tip2_M110_a0_b0"),("tip 3.5%","revE_tip2_M110_tc35"),("tip 3.0%","revE_tip2_M110_tc30"),("(a) taper 0.20","revE_tip2_M110_va"),("(b) aft 60%","revE_tip2_M110_vb"),("(c) a + 3.5%","revE_tip2_M110_vc"),("(b) at 3.0% [winner]","revE_tip2_M110_vb30")): add(lab, n)
 db["drag_table_M1p1_alpha0"] = tab
 # other Mach
-for tag in ("revE_win_M090",):
+for tag in ("revE_win_M090","revE_win_M060"):
     ks = [n for n in R if n.startswith(tag)]
     if ks:
         d = {n.split("_", 3)[3]: {k: R[n][k] for k in ("CL","CD","Cm","CY","Cl","Cn")} for n in ks}
         db["configs"][tag] = d
         if "a4_b0" in d and "a-2_b0" in d: p = deriv(d["a-2_b0"], d["a4_b0"], 6); p["x_np_m"] = np_(p); p["SM_pct"] = (p["x_np_m"]-XCG)/CBAR*100; d["pitch"] = p
+# case A and centre-fin on current geometry (36 ms mapped, M1.1, alpha 0)
+ca = []
+for lab, n in (("centre fin, current geometry", "revE_g_M110_cnow"), ("A0 tip fins, current baseline", "revE_g_M110_A0"), ("A1 wing -0.10 m, canard 0.045", "revE_g_M110_A1"), ("A2 wing -0.20 m", "revE_g_M110_A2")):
+    if n in R: r = R[n]; ca.append(dict(config=lab, CD=r["CD"], drag_N=r["CD"]*r["q"]*SREF, CL=r["CL"], Cm=r["Cm"], **{k: v["F"][0] for k, v in r["comp"].items()}))
+db["case_A_M1p1_alpha0"] = ca
+# low speed
+try:
+    L = [json.loads(l) for l in open("results/runs_lowspeed.jsonl")]; d = {r["alpha"]: r for r in L if r["name"].startswith("ls_c0_")}
+    lo, hi = d[-2], d[4]; p = deriv(lo, hi, 6); p["x_np_m"] = np_(p); p["SM_pct"] = (p["x_np_m"]-XCG)/CBAR*100
+    db["lowspeed_40mps_winner"] = dict(pitch_minus2_to_4=p, alpha_Cm={str(a): d[a]["Cm"] for a in sorted(d)}, alpha_CL={str(a): d[a]["CL"] for a in sorted(d)})
+except Exception as e: print("lowspeed skipped", e)
 json.dump(db, open("results/database.json", "w"), indent=1, default=float)
 print(json.dumps({k: {kk: (vv if not isinstance(vv, dict) else {a: round(b, 4) for a, b in vv.items() if not isinstance(b, dict)}) for kk, vv in v.items() if kk in ("pitch","pitch_canard_off","sideslip_per_rad","Cl_da_per_rad_each_elevon")} for k, v in db["configs"].items()}, indent=1, default=float))
 # figures

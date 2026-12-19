@@ -7,6 +7,10 @@ G0 = 9.80665; KT = 0.514444
 AL = np.array([0, 8, 12, 15, 20, 25, 30.0]); CM = np.array([-0.005, -0.033, -0.013, 0.026, 0.139, 0.278, 0.452])
 p0 = envelope()["landing_app"]; M, IYY, S, C, CMQ, CMD = p0.m, p0.Iyy, p0.S, p0.c, p0.Cm_q, p0.Cm_d; CLA = 1.88; RHO = 1.225
 V_AP = 119*KT; CL_AP = M*G0/(0.5*RHO*V_AP**2*S); ALPHA0 = np.radians(10.0)-CL_AP/CLA     # zero-lift angle from alpha=10 deg at approach
+import os
+if os.environ.get("CM_REF") == "numoco":      # numoco CFD table about x=2.0066 m, transferred to the CG: Cm_cg = Cm_ref - CL (x_ref - x_cg)/MAC
+    XCG = float(os.environ.get("XCG", p0.x_cg)); A_ = np.array([0, 8, 12, 15, 20, 25, 30.0]); CL_ = np.array([0.0, 0.302, 0.474, 0.601, 0.800, 1.0, 1.15]); CMREF = np.array([0.0, 0.052, 0.108, 0.168, 0.321, 0.474, 0.63])   # 0, 25, 30 deg extrapolated
+    CM = CMREF-CL_*(2.0066-XCG)/C; AL = A_
 def cm0(a): return float(np.interp(np.degrees(a), AL, CM, right=CM[-1]+0.0))
 def fade(a): return float(np.interp(np.degrees(a), [0, 12, 25, 90], [1.0, 1.0, 0.3, 0.3]))
 def cl(a): return float(min(CLA*(a-ALPHA0), 1.6)) if a > ALPHA0 else float(CLA*(a-ALPHA0))
@@ -65,6 +69,6 @@ def main():
         for a0 in (15.0, 20.0, 25.0):
             o = sim(Ctl(**kw), a0_deg=a0, V0=50.0, gam0=0.0, T=8.0, h0=100.0); s = summ(o); k = np.where(np.array(o["alpha"]) < 12.0)[0]; s["t_to_12deg"] = float(o["t"][k[0]]) if len(k) else None
             R["recovery from alpha %d deg, 50 m/s | %s" % (a0, lab)] = s
-    json.dump(R, open(os.path.join(ROOT, "analysis", "sas", "pitchup.json"), "w"), indent=1, default=float)
+    json.dump(R, open(os.path.join(ROOT, "analysis", "sas", "pitchup%s.json" % ("_numoco_cg" if os.environ.get("CM_REF") else "")), "w"), indent=1, default=float)
     for k, v in R.items(): print(k, {a: (round(b, 1) if isinstance(b, float) else b) for a, b in v.items()})
 if __name__ == "__main__": main()

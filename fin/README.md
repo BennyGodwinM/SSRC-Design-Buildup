@@ -24,3 +24,9 @@ R6 Servo torque >= 2 x limit hinge moment.
 ## Key results
 Fin 0.11 m2 (1.18 ft2) AR 2.4 kept. Dash Cn_beta 0.59 (CFD) vs 0.93 (model). Structure 0.685 kg + two servos 0.166 kg. Installed f1 >= 67 Hz needs root K >= 9.6 kN m/rad; design K >= 13 kN m/rad.
 Details and every assumption: `chapter.json` (`body_md`, `open_items`). Material allowables, bolt stiffness, rudder hinge relief factors are ASSUMED.
+
+## Outboard fins and roll authority (2026-12-18 follow-up)
+Chapter `fintips/chapter.json`. Run: `python3 -m fin.tipfins` (layouts at equal Cn_beta), `python3 -m fin.tipfin_struct` (structure, flutter, mass, drag), `python3 -m fin.centre_scan`, `python3 -m fin.tip_figs` (figures + chapter). `TIPFIN_KUP=1.0 TIPFIN_OUT=tipfins_kup1.json python3 -m fin.tipfins` for the endplate-factor sensitivity.
+
+## Baseline tip-fin system
+`tipbase.py` (sizing, clearance), `tipbase_struct.py` (fin structure/mass), `tipwing_fea.py` (coupled wing+fin FE), `tipbase_report.py` (params overlay, figures, finbase/chapter.json). Overlay: `params/tipfins.json`.

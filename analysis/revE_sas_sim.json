@@ -3,66 +3,66 @@
   "case": "M0.3 landing",
   "rate_limit_dps": 400.0,
   "servo_wa": 60.0,
-  "peak_defl_deg": 0.002652375445194575,
-  "peak_rate_dps": 0.012621366618642308,
-  "peak_alpha_total_deg": 1.9985065099033523,
-  "final_alpha_total_deg": -0.2072438678015489,
+  "peak_defl_deg": 0.18034857996557885,
+  "peak_rate_dps": 1.586216573751088,
+  "peak_alpha_total_deg": 1.998673636510318,
+  "final_alpha_total_deg": 0.009213476385151242,
   "settled": false,
-  "peak_overshoot_deg": -0.001493490096647676
+  "peak_overshoot_deg": -0.0013263634896820697
  },
  {
   "case": "M0.3 landing",
   "rate_limit_dps": 150.0,
   "servo_wa": 60.0,
-  "peak_defl_deg": 0.002652375445194575,
-  "peak_rate_dps": 0.012621366618642308,
-  "peak_alpha_total_deg": 1.9985065099033523,
-  "final_alpha_total_deg": -0.2072438678015489,
+  "peak_defl_deg": 0.18034857996557885,
+  "peak_rate_dps": 1.586216573751088,
+  "peak_alpha_total_deg": 1.998673636510318,
+  "final_alpha_total_deg": 0.009213476385151242,
   "settled": false,
-  "peak_overshoot_deg": -0.001493490096647676
+  "peak_overshoot_deg": -0.0013263634896820697
  },
  {
   "case": "M0.95",
   "rate_limit_dps": 400.0,
-  "servo_wa": 60.0,
-  "peak_defl_deg": 0.7820529870504096,
-  "peak_rate_dps": 15.105125618158588,
-  "peak_alpha_total_deg": 1.9962901559499286,
-  "final_alpha_total_deg": -3.004994093114277e-06,
+  "servo_wa": 150.0,
+  "peak_defl_deg": 2.0811641952467888,
+  "peak_rate_dps": 73.78042214271875,
+  "peak_alpha_total_deg": 1.9956828285980153,
+  "final_alpha_total_deg": -9.909874250091377e-07,
   "settled": true,
-  "peak_overshoot_deg": -0.0037098440500713536
+  "peak_overshoot_deg": -0.004317171401984732
  },
  {
   "case": "M0.95",
   "rate_limit_dps": 150.0,
-  "servo_wa": 60.0,
-  "peak_defl_deg": 0.7820529870504096,
-  "peak_rate_dps": 15.105125618158588,
-  "peak_alpha_total_deg": 1.9962901559499286,
-  "final_alpha_total_deg": -3.004994093114277e-06,
+  "servo_wa": 150.0,
+  "peak_defl_deg": 2.0811641952467888,
+  "peak_rate_dps": 73.78042214271875,
+  "peak_alpha_total_deg": 1.9956828285980153,
+  "final_alpha_total_deg": -9.909874250091377e-07,
   "settled": true,
-  "peak_overshoot_deg": -0.0037098440500713536
+  "peak_overshoot_deg": -0.004317171401984732
  },
  {
   "case": "M1.1, 16,400 ft",
   "rate_limit_dps": 400.0,
   "servo_wa": 150.0,
-  "peak_defl_deg": 0.14761960422635964,
-  "peak_rate_dps": 4.010680915994876,
-  "peak_alpha_total_deg": 1.994147388994826,
-  "final_alpha_total_deg": 8.325168237455216e-06,
+  "peak_defl_deg": 3.404650936653706,
+  "peak_rate_dps": 140.22702454736307,
+  "peak_alpha_total_deg": 1.9948427246880962,
+  "final_alpha_total_deg": -2.9354021036098743e-07,
   "settled": true,
-  "peak_overshoot_deg": -0.00585261100517398
+  "peak_overshoot_deg": -0.005157275311903797
  },
  {
   "case": "M1.1, 16,400 ft",
   "rate_limit_dps": 150.0,
   "servo_wa": 150.0,
-  "peak_defl_deg": 0.14761960422635964,
-  "peak_rate_dps": 4.010680915994876,
-  "peak_alpha_total_deg": 1.994147388994826,
-  "final_alpha_total_deg": 8.325168237455216e-06,
+  "peak_defl_deg": 3.404650936653706,
+  "peak_rate_dps": 140.22702454736307,
+  "peak_alpha_total_deg": 1.9948427246880962,
+  "final_alpha_total_deg": -2.9354021036098743e-07,
   "settled": true,
-  "peak_overshoot_deg": -0.00585261100517398
+  "peak_overshoot_deg": -0.005157275311903797
  }
 ]

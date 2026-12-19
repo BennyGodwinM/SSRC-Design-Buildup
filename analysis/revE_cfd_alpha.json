@@ -97,5 +97,11 @@
   "source": "CFD thread, variant b 3.0% t/c, M0.6 3 km (revE_win_M060_*), alpha -2/0/+4: CLa 2.61, Cma -0.307 about 2.0066 m, NP 2.063 m (relay 2026-12-18 22:18Z)",
   "CLa": 2.61,
   "x_np": 2.063
+ },
+ {
+  "tag": "revE_tip2_lowspeed_rans",
+  "source": "CFD thread low-speed RANS (about 40 m/s, M0.12), variant b: landing-condition NP 2.026 m absolute (relay 2026-12-18 23:19Z); CLa 1.84-1.91/rad (relay 23:26Z), NP 2.026 m, Cm_a -0.075 about 2.0066 m",
+  "x_np": 2.026,
+  "CLa": 1.875
  }
 ]

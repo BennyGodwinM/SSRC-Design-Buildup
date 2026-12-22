@@ -2,7 +2,7 @@
  "meta": {
   "title": "SSRC-1 Program Gantt",
   "subtitle": "RESTARTED 2026-12-21 20:00 PT (pause lifted early). Goal: full build-ready detailed design package, MTOW under 55 lb (25 kg) with plenty of margin. Supersonic RC plane for the Boom Supersonic prize (M>=1.0 for 5 s, two flights same day)",
-  "updated": "2026-12-22T06:08Z",
+  "updated": "2026-12-22T06:20Z",
   "status_date": "2026-12-22",
   "repo": "https://github.com/BennyGodwinM/SSRC-Design-Buildup",
   "chief_engineer": "Benny",
@@ -48,6 +48,10 @@
   {
    "id": "g-revf",
    "name": "Rev F: build-ready package (restart 2026-12-21)"
+  },
+  {
+   "id": "g-prog",
+   "name": "Program estimate: build and test (ESTIMATE, PR #84, team of 3 at 20 h/week, option D-F)"
   }
  ],
  "tasks": [
@@ -570,7 +574,7 @@
    "start": "2027-01-09",
    "end": "2027-02-20",
    "percent": 0,
-   "status": "planned",
+   "status": "cancelled",
    "owner": "Benny + Claude",
    "deps": [
     "T40",
@@ -578,7 +582,7 @@
    ],
    "pr": [],
    "deliverables": [],
-   "notes": "Budget is a variable. Do not buy before layout and tail-cone envelope are settled.",
+   "notes": "Budget is a variable. Do not buy before layout and tail-cone envelope are settled. | 2026-12-21 22:12 PT: superseded by the Rev F program estimate (group Program estimate, P-WP tasks, PR #84).",
    "risks": [
     "R03"
    ]
@@ -590,14 +594,14 @@
    "start": "2027-02-20",
    "end": "2027-03-13",
    "percent": 0,
-   "status": "planned",
+   "status": "cancelled",
    "owner": "Benny + Claude",
    "deps": [
     "T41"
    ],
    "pr": [],
    "deliverables": [],
-   "notes": "Output: measured thrust, mass flow, EGT, installation loss. Gate for the M1.1 thrust margin (T4 -50 K or installation 0.90 removes it at 3 km).",
+   "notes": "Output: measured thrust, mass flow, EGT, installation loss. Gate for the M1.1 thrust margin (T4 -50 K or installation 0.90 removes it at 3 km). | 2026-12-21 22:12 PT: superseded by the Rev F program estimate (group Program estimate, P-WP tasks, PR #84).",
    "risks": [
     "R03"
    ]
@@ -609,14 +613,14 @@
    "start": "2027-02-20",
    "end": "2027-04-24",
    "percent": 0,
-   "status": "planned",
+   "status": "cancelled",
    "owner": "Benny",
    "deps": [
     "T36"
    ],
    "pr": [],
    "deliverables": [],
-   "notes": "All build methods available per Benny.",
+   "notes": "All build methods available per Benny. | 2026-12-21 22:12 PT: superseded by the Rev F program estimate (group Program estimate, P-WP tasks, PR #84).",
    "risks": [
     "R04"
    ]
@@ -628,7 +632,7 @@
    "start": "2027-04-24",
    "end": "2027-05-15",
    "percent": 0,
-   "status": "planned",
+   "status": "cancelled",
    "owner": "Benny + Claude",
    "deps": [
     "T43",
@@ -637,7 +641,7 @@
    ],
    "pr": [],
    "deliverables": [],
-   "notes": "GVT closes the flutter screen.",
+   "notes": "GVT closes the flutter screen. | 2026-12-21 22:12 PT: superseded by the Rev F program estimate (group Program estimate, P-WP tasks, PR #84).",
    "risks": [
     "R04"
    ]
@@ -649,14 +653,14 @@
    "start": "2027-01-16",
    "end": "2027-04-24",
    "percent": 0,
-   "status": "planned",
+   "status": "cancelled",
    "owner": "Benny",
    "deps": [
     "T02"
    ],
    "pr": [],
    "deliverables": [],
-   "notes": "Supersonic needs about 12 km straight track. Regulatory: 14 CFR 91.817/818, 55 lb line.",
+   "notes": "Supersonic needs about 12 km straight track. Regulatory: 14 CFR 91.817/818, 55 lb line. | 2026-12-21 22:12 PT: superseded by the Rev F program estimate (group Program estimate, P-WP tasks, PR #84).",
    "risks": [
     "R05"
    ]
@@ -668,7 +672,7 @@
    "start": "2027-05-15",
    "end": "2027-06-30",
    "percent": 0,
-   "status": "planned",
+   "status": "cancelled",
    "owner": "Benny",
    "deps": [
     "T44",
@@ -677,7 +681,7 @@
    ],
    "pr": [],
    "deliverables": [],
-   "notes": "Subsonic first, then step up in Mach. Design point M1.1, M1.2 is a stretch needing about 5 km.",
+   "notes": "Subsonic first, then step up in Mach. Design point M1.1, M1.2 is a stretch needing about 5 km. | 2026-12-21 22:12 PT: superseded by the Rev F program estimate (group Program estimate, P-WP tasks, PR #84).",
    "risks": [
     "R01",
     "R05"
@@ -1471,7 +1475,7 @@
     74
    ],
    "deliverables": [],
-   "notes": "Wave 1, launched 2026-12-21 20:00 PT. Owner of the Rev F baseline. Target: MTOW under 25 kg with plenty of margin (Benny 2026-12-21: \"find a way under 55 with plenty of margin\"). Starting point: Rev E.6 28.46 kg baseline, 25.72 kg best case. Percent is a launch estimate, not measured. Dates are planning estimates. | 2026-12-21 20:50 PT: Rev F mass PR #74: best case 24.56 kg with retractable gear, zero margin after growth, three high-risk levers. Packaging-driven layout study under way. | 2026-12-21 22:03 PT: Rev F.1 is the baseline, frozen at a7795f5 (branch claude/project-thread-ayqwgu, PR #74): bill 26.60 kg (58.6 lb), MC P50 26.8 kg, 3.6 lb over the 55 lb rule. Weight cutting continues as the design matures; no Boom waiver contact. Living docs in docs/revF/.",
+   "notes": "Wave 1, launched 2026-12-21 20:00 PT. Owner of the Rev F baseline. Target: MTOW under 25 kg with plenty of margin (Benny 2026-12-21: \"find a way under 55 with plenty of margin\"). Starting point: Rev E.6 28.46 kg baseline, 25.72 kg best case. Percent is a launch estimate, not measured. Dates are planning estimates. | 2026-12-21 20:50 PT: Rev F mass PR #74: best case 24.56 kg with retractable gear, zero margin after growth, three high-risk levers. Packaging-driven layout study under way. | 2026-12-21 22:03 PT: Rev F.1 is the baseline, frozen at a7795f5 (branch claude/project-thread-ayqwgu, PR #74): bill 26.60 kg (58.6 lb), MC P50 26.8 kg, 3.6 lb over the 55 lb rule. Weight cutting continues as the design matures; no Boom waiver contact. Living docs in docs/revF/. | 2026-12-21 22:12 PT: Rev F.2 in work: larger canard and deflection limit for takeoff, tank for about 5.2 kg fuel.",
    "risks": [
     "R10",
     "R01",
@@ -1713,7 +1717,7 @@
    ],
    "pr": [],
    "deliverables": [],
-   "notes": "Wave 2, planned. One report, US customary units, sources cited. Dates are planning estimates.",
+   "notes": "Wave 2, planned. One report, US customary units, sources cited. Dates are planning estimates. | 2026-12-21 22:12 PT: Scope per Benny (see F17): NTRS-style report with theory, sectioned deck, HTML master with sub-sections, many pictures.",
    "risks": []
   },
   {
@@ -1730,7 +1734,7 @@
    ],
    "pr": [],
    "deliverables": [],
-   "notes": "Wave 2, planned. Slide deck from the integrated report. Dates are planning estimates.",
+   "notes": "Wave 2, planned. Slide deck from the integrated report. Dates are planning estimates. | 2026-12-21 22:12 PT: Scope per Benny (see F17): NTRS-style report with theory, sectioned deck, HTML master with sub-sections, many pictures.",
    "risks": []
   },
   {
@@ -1749,7 +1753,7 @@
    ],
    "pr": [],
    "deliverables": [],
-   "notes": "Wave 2, planned. Excel workbook and HTML review site with figures and animations. Dates are planning estimates.",
+   "notes": "Wave 2, planned. Excel workbook and HTML review site with figures and animations. Dates are planning estimates. | 2026-12-21 22:12 PT: Scope per Benny (see F17): NTRS-style report with theory, sectioned deck, HTML master with sub-sections, many pictures.",
    "risks": []
   },
   {
@@ -1758,15 +1762,230 @@
    "name": "Estimate program cost and schedule (team of 3)",
    "start": "2026-12-21",
    "end": "2027-01-09",
-   "percent": 10,
+   "percent": 90,
    "status": "in-progress",
    "owner": "Claude (program)",
    "deps": [
     "F01"
    ],
+   "pr": [
+    84
+   ],
+   "deliverables": [],
+   "notes": "Required in the final deliverable (Benny 2026-12-21): cost and program time for a team of 3, with Monte-Carlo and sensitivity analysis. Percent is an estimate. | 2026-12-21 22:12 PT: Draft done in PR #84 (cost P50 $209k; schedule in group Program estimate).",
+   "risks": []
+  },
+  {
+   "id": "F17",
+   "group": "g-revf",
+   "name": "Assemble detailed design package (HTML master and sub-sections, NTRS-style report, sectioned deck)",
+   "start": "2026-12-21",
+   "end": "2027-01-16",
+   "percent": 5,
+   "status": "in-progress",
+   "owner": "Claude (documentation)",
+   "deps": [
+    "F01"
+   ],
    "pr": [],
    "deliverables": [],
-   "notes": "Required in the final deliverable (Benny 2026-12-21): cost and program time for a team of 3, with Monte-Carlo and sensitivity analysis. Percent is an estimate.",
+   "notes": "Benny 2026-12-21: deliverables in HTML with master and sub sections; NTRS-style NASA release for the detailed design; comprehensive slide deck split into sections if large; full detail including theory; plenty of pictures. Umbrella for F13-F15. Percent is an estimate.",
+   "risks": []
+  },
+  {
+   "id": "P-WP1",
+   "group": "g-prog",
+   "name": "Design release (estimate)",
+   "start": "2026-12-28",
+   "end": "2027-03-05",
+   "percent": 0,
+   "status": "planned",
+   "owner": "Team of 3 (estimate)",
+   "deps": [
+    "F01"
+   ],
+   "pr": [
+    84
+   ],
+   "deliverables": [
+    "cost/out/schedule.json (PR #84)"
+   ],
+   "notes": "ESTIMATE from the Monte-Carlo program schedule in PR #84 (option D-F: dry engine, full test; 3 people x 20 h/week). Bar ends at P50; P80 end 2027-03-20. Tasks: T01 Rev F freeze, design-package review, mass decision; T02 Release drawings, BOM, vendor quote loop, purchase orders. Schedule is crew-limited; planning estimate, not a commitment.",
+   "risks": []
+  },
+  {
+   "id": "P-WP2",
+   "group": "g-prog",
+   "name": "Procurement (estimate)",
+   "start": "2027-03-08",
+   "end": "2027-06-29",
+   "percent": 0,
+   "status": "planned",
+   "owner": "Team of 3 (estimate)",
+   "deps": [
+    "P-WP1"
+   ],
+   "pr": [
+    84
+   ],
+   "deliverables": [
+    "cost/out/schedule.json (PR #84)"
+   ],
+   "notes": "ESTIMATE from the Monte-Carlo program schedule in PR #84 (option D-F: dry engine, full test; 3 people x 20 h/week). Bar ends at P50; P80 end 2027-07-30. Tasks: T03 Engine order and delivery; T04 Composite and metal stock order and delivery; T05 Outsourced parts (Ti/IN625 blanks, mount rings, waterjet, bladders, CNC fittings); T06 COTS avionics, FPV, servos, gear order and delivery; T07 Rig Phase A materials order and delivery; T07b Phase B air-supply booking and plenum parts. Schedule is crew-limited; planning estimate, not a commitment.",
+   "risks": []
+  },
+  {
+   "id": "P-WP3",
+   "group": "g-prog",
+   "name": "Regulatory (estimate)",
+   "start": "2027-01-11",
+   "end": "2027-10-14",
+   "percent": 0,
+   "status": "planned",
+   "owner": "Team of 3 (estimate)",
+   "deps": [
+    "P-WP1"
+   ],
+   "pr": [
+    84
+   ],
+   "deliverables": [
+    "cost/out/schedule.json (PR #84)"
+   ],
+   "notes": "ESTIMATE from the Monte-Carlo program schedule in PR #84 (option D-F: dry engine, full test; 3 people x 20 h/week). Bar ends at P50; P80 end 2027-12-27. Tasks: T08 Supersonic airspace route and hosting-range agreement, legal opinion; T08a Local turbine test site, insurance, subsonic flight approvals. Schedule is crew-limited; planning estimate, not a commitment.",
+   "risks": []
+  },
+  {
+   "id": "P-WP4",
+   "group": "g-prog",
+   "name": "Tooling (estimate)",
+   "start": "2027-03-08",
+   "end": "2027-07-19",
+   "percent": 0,
+   "status": "planned",
+   "owner": "Team of 3 (estimate)",
+   "deps": [
+    "P-WP1",
+    "P-WP2"
+   ],
+   "pr": [
+    84
+   ],
+   "deliverables": [
+    "cost/out/schedule.json (PR #84)"
+   ],
+   "notes": "ESTIMATE from the Monte-Carlo program schedule in PR #84 (option D-F: dry engine, full test; 3 people x 20 h/week). Bar ends at P50; P80 end 2027-09-04. Tasks: T10 Shop set-up: oven, vacuum, freezer, thermocouple map; T11 Molds and jigs: wing, canard, fins, fuselage zones, duct mandrel; T12 Coupon build and test (skin allowables). Schedule is crew-limited; planning estimate, not a commitment.",
+   "risks": []
+  },
+  {
+   "id": "P-WP5",
+   "group": "g-prog",
+   "name": "Thrust rig (estimate)",
+   "start": "2027-04-23",
+   "end": "2029-03-15",
+   "percent": 0,
+   "status": "planned",
+   "owner": "Team of 3 (estimate)",
+   "deps": [
+    "P-WP2"
+   ],
+   "pr": [
+    84
+   ],
+   "deliverables": [
+    "cost/out/schedule.json (PR #84)"
+   ],
+   "notes": "ESTIMATE from the Monte-Carlo program schedule in PR #84 (option D-F: dry engine, full test; 3 people x 20 h/week). Bar ends at P50; P80 end 2029-10-21. Tasks: T20 Thrust rig Phase A build (pad, stand, DAQ, safety); T21 Rig Phase A engine runs, EGT offset, acceptance; T22 Rig Phase B plenum build; T23 Rig Phase B ram-air runs (M1.1 points). Schedule is crew-limited; planning estimate, not a commitment.",
+   "risks": []
+  },
+  {
+   "id": "P-WP7",
+   "group": "g-prog",
+   "name": "Airframe build (estimate)",
+   "start": "2027-07-30",
+   "end": "2028-06-28",
+   "percent": 0,
+   "status": "planned",
+   "owner": "Team of 3 (estimate)",
+   "deps": [
+    "P-WP2",
+    "P-WP4"
+   ],
+   "pr": [
+    84
+   ],
+   "deliverables": [
+    "cost/out/schedule.json (PR #84)"
+   ],
+   "notes": "ESTIMATE from the Monte-Carlo program schedule in PR #84 (option D-F: dry engine, full test; 3 people x 20 h/week). Bar ends at P50; P80 end 2028-11-12. Tasks: T30 Wing and canard build; T31 Fin and tip-fin build; T32 Fuselage zones, duct liner, frames; T33 Hot section: aft tube, mounts, firewall, blankets. Schedule is crew-limited; planning estimate, not a commitment.",
+   "risks": []
+  },
+  {
+   "id": "P-WP8",
+   "group": "g-prog",
+   "name": "Systems (estimate)",
+   "start": "2027-05-03",
+   "end": "2028-07-16",
+   "percent": 0,
+   "status": "planned",
+   "owner": "Team of 3 (estimate)",
+   "deps": [
+    "P-WP2",
+    "P-WP7"
+   ],
+   "pr": [
+    84
+   ],
+   "deliverables": [
+    "cost/out/schedule.json (PR #84)"
+   ],
+   "notes": "ESTIMATE from the Monte-Carlo program schedule in PR #84 (option D-F: dry engine, full test; 3 people x 20 h/week). Bar ends at P50; P80 end 2028-12-04. Tasks: T34 Fuel system: bladders, plumbing, leak test; T35 Retractable gear bench build, cycling, drop test; T36 Avionics: harness, flight-control firmware, SAS gains, FPV, HIL. Schedule is crew-limited; planning estimate, not a commitment.",
+   "risks": []
+  },
+  {
+   "id": "P-WP9",
+   "group": "g-prog",
+   "name": "Ground test (estimate)",
+   "start": "2028-04-13",
+   "end": "2028-12-11",
+   "percent": 0,
+   "status": "planned",
+   "owner": "Team of 3 (estimate)",
+   "deps": [
+    "P-WP3",
+    "P-WP5",
+    "P-WP7",
+    "P-WP8"
+   ],
+   "pr": [
+    84
+   ],
+   "deliverables": [
+    "cost/out/schedule.json (PR #84)"
+   ],
+   "notes": "ESTIMATE from the Monte-Carlo program schedule in PR #84 (option D-F: dry engine, full test; 3 people x 20 h/week). Bar ends at P50; P80 end 2029-06-04. Tasks: T37 Structural proof tests (wing, fin, aft tube); T40 Integration: engine, fuel, avionics, gear, thermal, rigging; T41 Weigh, CG, GVT, servo frequency response; T42 Taxi, brake, retract, engine-in-airframe ground runs; T43 Flight readiness and range safety review. Schedule is crew-limited; planning estimate, not a commitment.",
+   "risks": []
+  },
+  {
+   "id": "P-WP10",
+   "group": "g-prog",
+   "name": "Flight test (estimate)",
+   "start": "2028-12-15",
+   "end": "2029-06-16",
+   "percent": 0,
+   "status": "planned",
+   "owner": "Team of 3 (estimate)",
+   "deps": [
+    "P-WP3",
+    "P-WP9"
+   ],
+   "pr": [
+    84
+   ],
+   "deliverables": [
+    "cost/out/schedule.json (PR #84)"
+   ],
+   "notes": "ESTIMATE from the Monte-Carlo program schedule in PR #84 (option D-F: dry engine, full test; 3 people x 20 h/week). Bar ends at P50; P80 end 2029-12-19. Tasks: T50 Flight test A: subsonic envelope (8 / 14 flights); T51 Flight test B: transonic and supersonic ladder (6 / 11 flights); T51n Give Boom the 30-day notice; schedule witnesses and range; T52 Boom attempt: two qualifying flights in one day, reserve days. Schedule is crew-limited; planning estimate, not a commitment.",
    "risks": []
   }
  ],
@@ -1867,10 +2086,17 @@
    ]
   },
   {
+   "id": "M14",
+   "date": "2027-03-05",
+   "name": "Design release (drawings, BOM, POs) (P50 estimate; P80 2027-03-20)",
+   "status": "planned",
+   "tasks": []
+  },
+  {
    "id": "M06",
    "date": "2027-03-13",
-   "name": "Engine tests done: thrust margin confirmed or redesign",
-   "status": "planned",
+   "name": "Engine tests done: thrust margin confirmed or redesign [superseded by Rev F program estimate]",
+   "status": "cancelled",
    "tasks": [
     "T42"
    ]
@@ -1878,19 +2104,70 @@
   {
    "id": "M07",
    "date": "2027-05-15",
-   "name": "Airframe ready for flight",
-   "status": "planned",
+   "name": "Airframe ready for flight [superseded by Rev F program estimate]",
+   "status": "cancelled",
    "tasks": [
     "T44"
    ]
   },
   {
+   "id": "M15",
+   "date": "2027-06-29",
+   "name": "Engine on hand (P50 estimate; P80 2027-07-30)",
+   "status": "planned",
+   "tasks": []
+  },
+  {
    "id": "M08",
    "date": "2027-06-30",
-   "name": "Supersonic flight attempt window closes (estimate)",
-   "status": "planned",
+   "name": "Supersonic flight attempt window closes (estimate) [superseded by Rev F program estimate]",
+   "status": "cancelled",
    "tasks": [
     "T46"
+   ]
+  },
+  {
+   "id": "M17",
+   "date": "2028-06-04",
+   "name": "Airframe structures proof-tested (P50 estimate; P80 2028-10-10)",
+   "status": "planned",
+   "tasks": []
+  },
+  {
+   "id": "M16",
+   "date": "2028-06-11",
+   "name": "Rig Phase A complete, engine accepted (P50 estimate; P80 2028-11-05)",
+   "status": "planned",
+   "tasks": []
+  },
+  {
+   "id": "M18",
+   "date": "2028-12-11",
+   "name": "Ground tests complete, aircraft ready (P50 estimate; P80 2029-06-04)",
+   "status": "planned",
+   "tasks": []
+  },
+  {
+   "id": "M19",
+   "date": "2029-03-06",
+   "name": "Subsonic flight test complete (P50 estimate; P80 2029-08-30)",
+   "status": "planned",
+   "tasks": []
+  },
+  {
+   "id": "M20",
+   "date": "2029-05-16",
+   "name": "Supersonic ladder complete (P50 estimate; P80 2029-11-13)",
+   "status": "planned",
+   "tasks": []
+  },
+  {
+   "id": "M21",
+   "date": "2029-06-16",
+   "name": "Boom attempt complete (P50 estimate; P80 2029-12-19)",
+   "status": "planned",
+   "tasks": [
+    "P-WP10"
    ]
   }
  ],
@@ -2142,6 +2419,28 @@
    "tasks": [
     "F01",
     "F02"
+   ]
+  },
+  {
+   "id": "D27",
+   "date": "2026-12-21",
+   "text": "Deliverables: HTML with master and sub-sections; NTRS-style NASA release for the detailed design; comprehensive slide deck in sections if large; full detail including theory; plenty of pictures.",
+   "by": "Benny",
+   "tasks": [
+    "F17",
+    "F13",
+    "F14",
+    "F15"
+   ]
+  },
+  {
+   "id": "D28",
+   "date": "2026-12-22",
+   "text": "Program estimate (PR #84, option D-F, team of 3 at 20 h/week): cost P50 $209k, P80 $224k; Boom attempt complete P50 2029-06-16, P80 2029-12-24. Lean dry option D-L: $148k, P50 2028-12-19. Reheat adds about $9k and 8 weeks. Estimates only; 58% of the core bill is assumed.",
+   "by": "Cost thread",
+   "tasks": [
+    "F16",
+    "P-WP10"
    ]
   }
  ],

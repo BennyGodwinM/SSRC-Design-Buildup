@@ -1,0 +1,550 @@
+{
+ "base": {
+  "servo_canard": 0.27,
+  "servo_in": 0.54,
+  "servo_out": 0.06,
+  "hardware": 0.1,
+  "fc": 0.08,
+  "gnss": 0.116,
+  "adn": 0.024,
+  "probes": 0.05,
+  "rx": 0.013,
+  "ant": 0.024,
+  "fts": 0.025,
+  "dcdc": 0.04,
+  "pdb": 0.035,
+  "packs": 0.702,
+  "angle": 0.005,
+  "gyros": 0.006,
+  "lead": 0.088
+ },
+ "base_total": 2.178,
+ "req": {
+  "canard": 2.5,
+  "elevon_in": 4.434015804597701,
+  "elevon_out": 0.8102370689655172
+ },
+ "energy": {
+  "servo_hv70_W": 33.60788973638186,
+  "servo_da15_W": 4.902712643678161,
+  "logic_W": 9.318181818181817,
+  "P_avg": 47.828784198241834,
+  "P_pk": 121.2840909090909
+ },
+ "E_flight": 19.928660082600764,
+ "E_need": 29.892990123901146,
+ "T_flight_h": 0.4166666666666667,
+ "packs": {
+  "(3, 1)": {
+   "S": 3,
+   "P": 1,
+   "kg": 0.17700000000000005,
+   "Wh_nom": 36.599999999999994,
+   "Wh_use": 33.048
+  },
+  "(3, 2)": {
+   "S": 3,
+   "P": 2,
+   "kg": 0.3420000000000001,
+   "Wh_nom": 73.19999999999999,
+   "Wh_use": 66.096
+  },
+  "(4, 1)": {
+   "S": 4,
+   "P": 1,
+   "kg": 0.23200000000000004,
+   "Wh_nom": 48.8,
+   "Wh_use": 44.064
+  },
+  "(7, 1)": {
+   "S": 7,
+   "P": 1,
+   "kg": 0.3970000000000001,
+   "Wh_nom": 85.39999999999999,
+   "Wh_use": 77.11200000000001
+  }
+ },
+ "harness": {
+  "rows": [
+   {
+    "id": "H01",
+    "frm": "Pack A/B",
+    "to": "PDB (2 runs)",
+    "length_m": 0.5,
+    "cond": [
+     [
+      16,
+      4
+     ]
+    ],
+    "kg": 0.030277591382027538,
+    "note": "ideal-diode OR, 2 x (+,-)"
+   },
+   {
+    "id": "H02",
+    "frm": "PDB",
+    "to": "Servo trunk L (bay to wing root L)",
+    "length_m": 1.95,
+    "cond": [
+     [
+      18,
+      2
+     ]
+    ],
+    "kg": 0.03849325686665944,
+    "note": "12 V rail, ~12 A peak"
+   },
+   {
+    "id": "H03",
+    "frm": "PDB",
+    "to": "Servo trunk R (bay to wing root R)",
+    "length_m": 1.95,
+    "cond": [
+     [
+      18,
+      2
+     ]
+    ],
+    "kg": 0.03849325686665944,
+    "note": "12 V rail"
+   },
+   {
+    "id": "H04",
+    "frm": "Wing root L",
+    "to": "Inboard elevon L servo",
+    "length_m": 0.35,
+    "cond": [
+     [
+      20,
+      2
+     ],
+     [
+      24,
+      1
+     ]
+    ],
+    "kg": 0.005379211716570791,
+    "note": "power + PWM"
+   },
+   {
+    "id": "H05",
+    "frm": "Wing root R",
+    "to": "Inboard elevon R servo",
+    "length_m": 0.35,
+    "cond": [
+     [
+      20,
+      2
+     ],
+     [
+      24,
+      1
+     ]
+    ],
+    "kg": 0.005379211716570791,
+    "note": ""
+   },
+   {
+    "id": "H06",
+    "frm": "Wing root L",
+    "to": "Outboard elevon L servo",
+    "length_m": 0.45,
+    "cond": [
+     [
+      22,
+      2
+     ],
+     [
+      24,
+      2
+     ]
+    ],
+    "kg": 0.006147799524981416,
+    "note": "power + PWM + position feedback"
+   },
+   {
+    "id": "H07",
+    "frm": "Wing root R",
+    "to": "Outboard elevon R servo",
+    "length_m": 0.45,
+    "cond": [
+     [
+      22,
+      2
+     ],
+     [
+      24,
+      2
+     ]
+    ],
+    "kg": 0.006147799524981416,
+    "note": ""
+   },
+   {
+    "id": "H08",
+    "frm": "FC PWM out",
+    "to": "Wing root L/R (signals)",
+    "length_m": 2.05,
+    "cond": [
+     [
+      24,
+      4
+     ]
+    ],
+    "kg": 0.022161452755229735,
+    "note": "4 PWM, 2 ground returns shared"
+   },
+   {
+    "id": "H09",
+    "frm": "PDB",
+    "to": "Canard servo",
+    "length_m": 0.55,
+    "cond": [
+     [
+      20,
+      2
+     ],
+     [
+      24,
+      1
+     ]
+    ],
+    "kg": 0.008453046983182673,
+    "note": ""
+   },
+   {
+    "id": "H10",
+    "frm": "FC",
+    "to": "Canard shaft angle sensor",
+    "length_m": 0.55,
+    "cond": [
+     [
+      26,
+      4
+     ]
+    ],
+    "kg": 0.00392628242108906,
+    "note": "I2C/SPI or analog + 5 V"
+   },
+   {
+    "id": "H11",
+    "frm": "FC CAN1",
+    "to": "Air-data nodes x2 + CAN gyros x2",
+    "length_m": 0.6,
+    "cond": [
+     [
+      24,
+      4
+     ]
+    ],
+    "kg": 0.006486278855189192,
+    "note": "twisted pair + 5 V + GND"
+   },
+   {
+    "id": "H12",
+    "frm": "FC",
+    "to": "GNSS A and B (UART)",
+    "length_m": 0.35,
+    "cond": [
+     [
+      26,
+      8
+     ]
+    ],
+    "kg": 0.0049970867177497125,
+    "note": "2 x (TX,RX,5V,GND)"
+   },
+   {
+    "id": "H13",
+    "frm": "FC",
+    "to": "ELRS RX x3 (CRSF/SBUS)",
+    "length_m": 0.4,
+    "cond": [
+     [
+      26,
+      9
+     ]
+    ],
+    "kg": 0.006424825779963916,
+    "note": ""
+   },
+   {
+    "id": "H14",
+    "frm": "FC TELEM",
+    "to": "Telemetry radio",
+    "length_m": 0.3,
+    "cond": [
+     [
+      26,
+      4
+     ]
+    ],
+    "kg": 0.002141608593321305,
+    "note": ""
+   },
+   {
+    "id": "H15",
+    "frm": "FC",
+    "to": "Engine ECU serial/PWM + kill (aft to engine)",
+    "length_m": 1.7,
+    "cond": [
+     [
+      24,
+      4
+     ]
+    ],
+    "kg": 0.01837779008970271,
+    "note": "throttle, kill, RS-232 telemetry"
+   },
+   {
+    "id": "H16",
+    "frm": "PDB",
+    "to": "FTS board (bay)",
+    "length_m": 0.2,
+    "cond": [
+     [
+      22,
+      2
+     ],
+     [
+      26,
+      2
+     ]
+    ],
+    "kg": 0.0023651783996784213,
+    "note": ""
+   },
+   {
+    "id": "H17",
+    "frm": "FTS",
+    "to": "Fuel valve (fuel bay)",
+    "length_m": 0.9,
+    "cond": [
+     [
+      22,
+      2
+     ]
+    ],
+    "kg": 0.007430889908570938,
+    "note": ""
+   },
+   {
+    "id": "H18",
+    "frm": "FTS",
+    "to": "Parachute release / pyro (aft, x = 2.63 m)",
+    "length_m": 2.2,
+    "cond": [
+     [
+      20,
+      4
+     ]
+    ],
+    "kg": 0.055732864630947856,
+    "note": "2 x (fire,return), redundant"
+   },
+   {
+    "id": "H19",
+    "frm": "FC 5 V rail",
+    "to": "Backup receiver / buzzer / status LED",
+    "length_m": 0.4,
+    "cond": [
+     [
+      26,
+      4
+     ]
+    ],
+    "kg": 0.0028554781244284075,
+    "note": ""
+   },
+   {
+    "id": "H20",
+    "frm": "PDB",
+    "to": "Two 12 V to 5.3 V BECs",
+    "length_m": 0.25,
+    "cond": [
+     [
+      22,
+      4
+     ]
+    ],
+    "kg": 0.004128272171428299,
+    "note": ""
+   },
+   {
+    "id": "H21",
+    "frm": "Ground umbilical",
+    "to": "PDB external power + CAN ground link",
+    "length_m": 0.5,
+    "cond": [
+     [
+      18,
+      2
+     ],
+     [
+      24,
+      2
+     ]
+    ],
+    "kg": 0.012572682052908176,
+    "note": "keeps pre-flight power off the packs"
+   }
+  ],
+  "wire_kg": 0.28837186508184126,
+  "coax_kg": 0.006719999999999999,
+  "conn_kg": 0.0461,
+  "sleeve_kg": 0.02,
+  "total_kg": 0.3611918650818413,
+  "conn": [
+   [
+    "JST GH 4/6/8-pin pairs (FC, GNSS, RX, CAN)",
+    14,
+    0.55
+   ],
+   [
+    "Molex Micro-Fit 3.0 2-pin power pairs (servos, PDB, BEC)",
+    12,
+    1.3
+   ],
+   [
+    "XT30 pack connectors pairs x2",
+    2,
+    3.0
+   ],
+   [
+    "Wing-root separable connector pair, 15 pos micro-D class, per side",
+    2,
+    6.0
+   ],
+   [
+    "Aft pyro / ECU in-line connectors",
+    4,
+    1.2
+   ]
+  ],
+  "coax": [
+   [
+    "RX 900 MHz to antenna x2 (RG-178, ~1.4 g/m ASSUMED)",
+    4.2,
+    1.4
+   ],
+   [
+    "2.4 GHz RX to antenna",
+    0.6,
+    1.4
+   ]
+  ],
+  "g_per_m": {
+   "16": 12.615663075844807,
+   "18": 8.225054886038343,
+   "20": 5.277733393082183,
+   "22": 3.4402268095235824,
+   "24": 2.252180158051803,
+   "26": 1.487228189806462,
+   "28": 0.9708912894227645
+  }
+ },
+ "levers": [
+  {
+   "id": "L1",
+   "name": "Canard (now one servo per panel, 2 x 0.083) + two inboard elevon servos: Volz DA 26 (3 x 0.270) to 9imod BLS-HV70KG (4 x 0.083 kg), 12 V bus",
+   "dkg": -0.47800000000000004,
+   "risk": "HIGH (hobby part, backlash/stiffness/life unknown)",
+   "confidence": "medium",
+   "evidence": "Peak torque 6.4 N m at 12 V vs need 2.5 (canard, 6 deg limit x1.25) and 4.4 N m (inboard, 3 deg, 50 kPa, x1.25); DA 26 has 5.0 N m",
+   "needs": "Bench backlash <=0.5 deg and stiffness >=35 N m/rad per panel; envelope 40x20x40.5 mm vs 18 mm wing; idle current 0.4 A each"
+  },
+  {
+   "id": "L1b",
+   "name": "Fallback: canard only on Volz DA 22-30-4128 (0.132 kg, 3.0 N m, 20-30 V), elevons stay DA 26",
+   "dkg": -0.138,
+   "risk": "LOW (Volz family, same 0.5 deg backlash)",
+   "confidence": "medium",
+   "evidence": "3.0 N m vs 2.5 N m needed at 6 deg limit; fails at the 10 deg M1.3 case (2.9 x1.25=3.6)",
+   "needs": "Needs 28 V bus (cancels L2); Volz datasheet to confirm"
+  },
+  {
+   "id": "L2",
+   "name": "Avionics packs: 2 x 7S1P P28A (0.702 kg) to 2 x 3S1P Samsung INR18650-35E (50 g, 3.4 Ah, 8 A) on a 12 V servo bus (no 28 V, no 12 V converter)",
+   "dkg": -0.34799999999999986,
+   "risk": "MEDIUM (usable 33 Wh vs need 30 Wh at 1.5x; 3S sag under servo stall)",
+   "confidence": "medium",
+   "evidence": "Flight load 48 W avg, 19.9 Wh for 25 min, x1.5 = 29.9 Wh; 3S1P 35E usable 33.0 Wh each (alone)",
+   "needs": "Bench current of HV70 (idle spec 0.4 A); ground umbilical for pre-flight; cell-level cutoff at 3.4 V/cell"
+  },
+  {
+   "id": "L2b",
+   "name": "Two 28 V to 5.3 V DC-DC (0.040 kg) replaced by two 12 V to 5.3 V BECs (0.024 kg ASSUMED)",
+   "dkg": -0.016,
+   "risk": "LOW",
+   "confidence": "low",
+   "evidence": "ASSUMED masses",
+   "needs": "Select BEC part, weigh"
+  },
+  {
+   "id": "L3",
+   "name": "GNSS: 2 x Holybro F9P Helical (0.116 kg) to 2 x Matek SAM-M10Q-5883 (0.015 kg), keep two receivers",
+   "dkg": -0.101,
+   "risk": "MEDIUM (5 Hz, no RTK; Boom verification source unknown)",
+   "confidence": "high",
+   "evidence": "7.5 g each (retailer); SAM-M10Q limit 500 m/s, 80 km (u-blox datasheet) covers M1.2 at 5 km (about 360 m/s)",
+   "needs": "Boom M&V: confirm they use their own tracking; flight test for lock at supersonic speed"
+  },
+  {
+   "id": "L3b",
+   "name": "Drop second GNSS entirely (only if L3 is rejected)",
+   "dkg": -0.058,
+   "risk": "MEDIUM-HIGH",
+   "confidence": "high",
+   "evidence": "Holybro 58 g each",
+   "needs": "Not recommended on top of L3 (saves only another 0.008 kg)"
+  },
+  {
+   "id": "L4",
+   "name": "Y05 hardware line 0.100 to 0.040 kg: elevon hinges/horns are in S30 (0.126 kg) and canard shaft, bearings, housings and horn are in S25 / canard PR #35 (0.060 housings)",
+   "dkg": -0.06,
+   "risk": "LOW (double-count removal)",
+   "confidence": "medium",
+   "evidence": "bom.py: S30 'Elevon pivot bearings, hinges, pins, horns and linkage', S25 'Canard incl. shaft'; canard/REPORT.md 3.6 lists bearings 0.010 and housings/horn 0.060 inside the 0.416 kg",
+   "needs": "Mass thread to confirm S25 value 0.27 includes the 0.060 housing allowance"
+  },
+  {
+   "id": "L5",
+   "name": "Elevon lead: remove 2 x 0.044 kg by shifting the hinge aft ~13 mm per panel (unbalance 0.00034 kg m / 0.027 kg panel) or trimming lead to the 71 g per pair the DLM needs",
+   "dkg": -0.088,
+   "risk": "MEDIUM (flutter F4 requires zero static unbalance)",
+   "confidence": "low",
+   "evidence": "DLM REPORT sec 5: as-built unbalance 0.00034 kg m per panel, 35.4 g lead per panel (old arm 0.10 geometry); E.3 rework hinge at 75 %% chord needs re-run",
+   "needs": "Wing thread + DLM rerun on E.6 geometry; GVT F4. Partial credit 0 to -0.088 kg"
+  },
+  {
+   "id": "L6b",
+   "name": "Second canard angle sensor (one per panel)",
+   "dkg": 0.003,
+   "risk": "LOW",
+   "confidence": "low",
+   "evidence": "AS5600-class, ASSUMED 3 g",
+   "needs": ""
+  },
+  {
+   "id": "L6",
+   "name": "Flight computer: Cube Orange+ standard carrier (0.080 kg ASSUMED) to Cube Orange+ Mini carrier",
+   "dkg": -0.02,
+   "risk": "LOW",
+   "confidence": "low",
+   "evidence": "Cube module keeps triple IMU (ArduPilot overview); weights unpublished",
+   "needs": "Weigh both carriers"
+  },
+  {
+   "id": "L7",
+   "name": "Harness: bottom-up wire, coax, connectors and sleeving, NOT in the bom (S32 is fasteners/paint/potting)",
+   "dkg": 0.3611918650818413,
+   "risk": "HIGH if left out (+0.2 kg is real)",
+   "confidence": "medium",
+   "evidence": "21 wire runs x NEPP finished diameters (+20 %% splices) plus coax and connectors",
+   "needs": "Mass thread must add a harness line; trim by moving receivers aft with their antennas"
+  }
+ ],
+ "gross": -1.1079999999999999,
+ "net_with_harness": -0.7468081349181586,
+ "sag_V": 0.9000000000000001
+}

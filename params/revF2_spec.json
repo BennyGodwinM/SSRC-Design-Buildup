@@ -1,0 +1,34 @@
+{
+ "length_m": 2.5,
+ "sS": 1.0,
+ "REVE": {
+  "wing_x_le_m": 1.6404,
+  "canard": {
+   "area": 0.068,
+   "ar": 1.8,
+   "taper": 0.4,
+   "x_le": 0.554,
+   "tc": 0.04
+  },
+  "wing": {
+   "area": 0.25,
+   "aspect_ratio": 1.6,
+   "taper": 0.1
+  },
+  "fin_area": 0.11,
+  "fuel_kg": 5.2,
+  "fuel_bulge_m": 0.0055
+ },
+ "note": "Rev F.2: F.1 plus canard 0.068 m2 (x1.5: six-DOF PR #80 gives 125 kt liftoff; deflection limited about 4.4 deg above 50 kPa, 20 deg at low q; single DA 26), fuel 5.2 kg (six-DOF: 5.0-5.4 kg needed), mains x 1.72 m, nose 0.30 m, 0.4 m2 drag chute kept (+0.26 kg), hot section -0.61 kg, pod rim +0.12 kg. Shell bulge 5.5 mm gives about 6.8 L annulus at 3 mm wall for 5.2 kg + 3 % ullage (4 mm: 5.8 L); drag about +4 N over F.1 bulge (fuel thread: +6 N per 2.25 mm).",
+ "levers_exclude": [
+  "X1"
+ ],
+ "main_x_m": 1.72,
+ "levers_add": [
+  "N1",
+  "N2",
+  "N3",
+  "N4",
+  "N5"
+ ]
+}

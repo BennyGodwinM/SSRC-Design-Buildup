@@ -44,17 +44,23 @@ L = [
  ("S4", "Engine pack 3S P28A (26 Wh) for ground start + one relight (21 Wh)", 0.224, 0.174, "P550 ECU/pump minimum voltage 11.1 V; starter peak", "CREDIBLE"),
  ("S5", "Flat FC (36x36x5, Matek class) + standby flat FC instead of Cube Orange+", 0.060, 0.007+0.007, "independent IMU/processor review; ArduPilot param/sensor bring-up", "CREDIBLE"),
  ("S6", "Harness on G.2 layout (shorter runs to chute, FPV, canard, controller; 20 AWG 8 V trunks)", 0.356, H_total, "weigh the built harness", "BOOK"),
- ("S7", "Shared 8 V rail with ER-200 controller (one buck, not two)", 0.024+0.020, 0.024, "gear thread confirms ER-200 current", "CREDIBLE"),
  ("C", "Engine controller G.2: 8 % rating, staged reheat valves (+2 valves 0.050, vibration accel 0.010) on the G.0 control set", 0.395, 0.395+0.060, "bench spin-up on the sacrificial engine", "BOOK"),
 ]
+RC6 = [  # additions forced by rc6 (kg, + heavier)
+ ("R1", "Rudder servos: 2 x KST X10 + levers in the 235 mm fins + 0.5 m wiring each (rudder hinge moment ASSUMED 2.8 N m with SF at 28 kPa; 3:1 lever gives 3.39)", 0.080),
+ ("R2", "Separate 8 V rails: flight servos 2 bucks (one per pack, diode-OR) + gear 1 buck, instead of one shared buck (gear motors must not brown out the landing SAS)", 0.055),
+]
+R_OPT = [("R3", "Dual X10 per canard panel for fail-operational pitch at landing (CG 0.03 m aft of NP)", 0.060)]
+rc6_add = sum(x[2] for x in RC6)
 tot_book = sum(a-b for k, _, a, b, _, s in L if s == "BOOK" and k != "C")
 tot_cred = sum(a-b for k, _, a, b, _, s in L if s == "CREDIBLE")
 ctrl = L[-1][3]-L[-1][2]
-res = dict(S=S, need=need, cap=cap, CAN=CAN, lever=LEVER, H_total=H_total, H_lower=H_lower, H_wire=Hw, P_avg=P_avg, E_need=E_need, P28_Wh=P28_Wh, P42_Wh=P42_Wh, ENG_WH=ENG_WH, ENG4=ENG4, ENG3=ENG3,
+res = dict(rc6=RC6, rc6_opt=R_OPT, rc6_add=rc6_add, net_book=tot_book-ctrl-rc6_add, net_credible=tot_book+tot_cred-ctrl-rc6_add-0.020+0.020, S=S, need=need, cap=cap, CAN=CAN, lever=LEVER, H_total=H_total, H_lower=H_lower, H_wire=Hw, P_avg=P_avg, E_need=E_need, P28_Wh=P28_Wh, P42_Wh=P42_Wh, ENG_WH=ENG_WH, ENG4=ENG4, ENG3=ENG3,
   ledger=[(k, d, a, b, round(a-b, 3), gate, st) for k, d, a, b, gate, st in L], book_savings=tot_book, credible_extra=tot_cred, controller_added=ctrl)
 json.dump(res, open(os.path.join(os.path.dirname(__file__), "..", "out", "g2set.json"), "w"), indent=1)
 if __name__ == "__main__":
     print({k: round(v, 2) for k, v in need.items()}, {k: round(v, 2) for k, v in cap.items()})
     print("harness %.3f (lower %.3f) wire %.3f; P_avg %.1f E_need %.1f vs P28 %.1f P42 %.1f; eng %.1f vs 4S %.1f 3S %.1f" % (H_total, H_lower, Hw, P_avg, E_need, P28_Wh, P42_Wh, ENG_WH, ENG4, ENG3))
     for r in res["ledger"]: print(r[0], r[4], r[6])
+    print("rc6 add %.3f net book %.3f net credible(all gates but S4,S5 dropped) %.3f" % (rc6_add, tot_book-ctrl-rc6_add, tot_book+(tot_cred-0.050-0.046)-ctrl-rc6_add))
     print("book %.3f credible extra %.3f controller +%.3f" % (tot_book, tot_cred, ctrl))

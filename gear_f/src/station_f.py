@@ -5,11 +5,11 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "src")); 
 from geom_f import evaluate
 from rotation_f import vn, OUT
 from ssrc.atmos import G0
-KT = 0.514444; FT = 3.28084; RHO = 1.225
+XN = float(os.environ.get("XN", 0.30)); KT = 0.514444; FT = 3.28084; RHO = 1.225
 cmd = json.load(open(os.path.join(OUT, "rotation_f.json")))["cmd_scale"]
 rows = []
 for xm, H in itertools.product(np.arange(float(os.environ.get('XM0', 1.93)), float(os.environ.get('XM1', 2.011)), 0.01), (0.28, 0.30, 0.32, 0.34)):
-    g = evaluate(float(xm), 0.30, float(H)); r = vn(float(xm), float(H), 1.0, cmd)
+    g = evaluate(float(xm), XN, float(H)); r = vn(float(xm), float(H), 1.0, cmd, xn=XN)
     rows.append(dict(xm=round(float(xm), 3), H=H, V_nose_kt=r["V_nose_lift"]/KT if r["V_nose_lift"] else None, V_lof_kt=r["V_lof"]/KT if r["V_lof"] else None, x_lof_ft=r["x_lof"]*FT if r["x_lof"] else None,
                      tipback_light=g["tipback"], nose_min=g["nose_min"], nose_max=g["nose_max"], scrape=min(g["ts_body"], g["ts_fin"]), turn=g["turn"]))
 feas = [r for r in rows if r["tipback_light"] >= 15.0 and r["nose_max"] <= 0.20 and r["scrape"] >= 14.0 and r["turn"] <= 63.0 and r["nose_min"] >= 0.03]

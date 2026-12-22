@@ -8,14 +8,15 @@ from openpyxl import load_workbook
 HERE = os.path.join(os.path.dirname(__file__), ".."); OUT = os.path.join(HERE, "out"); FIG = os.path.join(HERE, "figs")
 BL, AM, TE, CO, VI, TX, MU, GR = "#2F6FEB", "#E0900A", "#139C84", "#D8492F", "#7A63DB", "#0B0C0E", "#5B6068", "#E3E5E9"
 plt.rcParams.update({"axes.edgecolor": MU, "axes.labelcolor": TX, "xtick.color": MU, "ytick.color": MU})
-H = 0.31; XM = 1.72; XN = 0.30; YM = 0.24; R_W = 0.04125; R_N = 0.025; STROKE = 0.090
-cad = dict(_doc="Rev F.1 gear CAD input. Frame: x aft from nose tip (m), y right, z up from fuselage centerline. Ground plane z = -H. Static ride height shown; strut extended length from pivot to axle 0.24 m; stroke 0.090 m.",
+G0 = os.environ.get('SSRC_REV') == 'G'
+H = 0.33 if G0 else 0.31; XM = 1.67 if G0 else 1.72; XN = 0.34 if G0 else 0.30; YM = 0.24; R_W = 0.04125; R_N = 0.025; STROKE = 0.090
+cad = dict(_doc="Rev %s gear CAD input. Frame: x aft from nose tip (m), y right, z up from fuselage centerline. Ground plane z = -H. Static ride height shown; strut extended length from pivot to axle 0.24 m; stroke 0.090 m.",
            H=H, ground_z=-H, main=dict(x=XM, y_axle=YM, pivot_y=0.120, pivot_z=-0.060, splay_deg=18.0, wheel_d=0.0825, wheel_w=0.027, axle_z=-H+R_W, strut_extended_len=0.24, stroke=STROKE, retract="ER-200 85 deg, folds inboard-forward into blister",
                                        bay=dict(l=0.39, w=0.092, h=0.042, x_center=XM, y_center=0.155, z_bottom=-0.115)),
-           nose=dict(x=XN, y=0.0, wheel_d=0.050, axle_z=-H+R_N, strut_len=0.27, retract="ER-200 unit, forward-retracting", bay=dict(l=0.30, w=0.06, h=0.032, x_lo=0.04, x_hi=0.34)),
+           nose=dict(x=XN, y=0.0, wheel_d=0.050, axle_z=-H+R_N, strut_len=H-0.055-R_N, retract="ER-200 unit, forward-retracting", bay=dict(l=0.30, w=0.06, h=0.034, x_lo=XN-0.26, x_hi=XN+0.04)),
            hardpoints=dict(main_bearing_spacing=0.060, main_bolts="2 x M4 A2-70 per bearing", main_frame_doubler="1.5 mm CFRP, 50 x 80 mm at wing-root frame"),
            chute=dict(canister=dict(x_lo=2.05, x_hi=2.30, side="dorsal", od=0.075), hardpoint=dict(x=2.36, z=0.05, side="dorsal", rating_kN=3.0), riser_len_m=1.5, CdA=0.40, note="keep canopy out of the exhaust plume; tailpipe exit at x 2.5"),
-           pod=dict(x_lo=0.40, x_hi=0.92, side="ventral", w=0.070, proud=0.024), CG=dict(full=1.530, light=1.641))
+           pod=dict(x_lo=0.40, x_hi=0.92, side="ventral", w=0.070, proud=0.024), CG=dict(full=1.434, light=1.574) if G0 else dict(full=1.530, light=1.641))
 json.dump(cad, open(os.path.join(HERE, "cad_input.json"), "w"), indent=1)
 def foot(ax, t): ax.figure.text(0.01, 0.005, t, fontsize=6.5, color=MU, family="monospace")
 

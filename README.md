@@ -11,7 +11,7 @@ Design of a 25 kg (55 lb) air-breathing RC aircraft for the Boom Supersonic priz
 ## Status snapshot
 
 <!-- BEGIN GENERATED:status -->
-Status date **2026-12-22** (data updated 2026-12-22T22:15Z). Baseline: SSRC-1 Rev E.6 (Rev F integration now closing mass; was Rev E.4) (canard-delta, layout C, up/down tip fin pairs, 5 km / ~50 kPa dash limit): single JetCat P1000-class turbojet (1100 N / 247 lbf static), L 2.8 m (9.2 ft), mass 28.46 kg Rev E.6 baseline (25.72 kg best case with rail launch and levers L3-L5, 25.92 kg with dolly + skid) vs the 25.0 kg Boom rule and our 24.9 kg target, design point M1.1, test altitude 4-5 km (13-16 kft).
+Status date **2026-12-22** (data updated 2026-12-22T22:55Z). Baseline: SSRC-1 Rev E.6 (Rev F integration now closing mass; was Rev E.4) (canard-delta, layout C, up/down tip fin pairs, 5 km / ~50 kPa dash limit): single JetCat P1000-class turbojet (1100 N / 247 lbf static), L 2.8 m (9.2 ft), mass 28.46 kg Rev E.6 baseline (25.72 kg best case with rail launch and levers L3-L5, 25.92 kg with dolly + skid) vs the 25.0 kg Boom rule and our 24.9 kg target, design point M1.1, test altitude 4-5 km (13-16 kft).
 
 - Tasks: **44 of 96 done**, 10 in progress, 16 on hold, 19 planned, 7 cancelled. Mean completion 65 %.
 - Next milestone: **2026-12-30 Rev F mass closed under 55 lb with margin (estimate)**.
@@ -37,6 +37,7 @@ Status date **2026-12-22** (data updated 2026-12-22T22:15Z). Baseline: SSRC-1 Re
 | W19 | Deliverables: Rev E report, deck, workbook, HTML review | on-hold | 95 | Claude (docs) |
 | W25 | Outboard tip fins vs centre fin: roll authority trade | on-hold | 95 | Claude (fin) |
 | W26 | Rev E.4 integration: tip-fin baseline, dash limit, chapter rebuild | on-hold | 85 | Claude (Rev E integration) |
+| F01 | Close mass under 55 lb as Rev F integration | in-progress | 95 | Claude (Rev F integration) |
 | F03 | Lighten wing, fuselage and joints | in-progress | 90 | Claude (structures) |
 | F07 | Build six-DOF flight simulation | in-progress | 99 | Claude (flight dynamics) |
 | F09 | Design thrust rig and engine tests | in-progress | 75 | Claude (propulsion) |
@@ -44,8 +45,7 @@ Status date **2026-12-22** (data updated 2026-12-22T22:15Z). Baseline: SSRC-1 Re
 | F17 | Assemble detailed design package (HTML master and sub-sections, NTRS-style report, sectioned deck) | in-progress | 90 | Claude (documentation) |
 | F19 | Architecture-level mass closure study | in-progress | 5 | Claude (mass) |
 | F20 | Design custom lightweight engine | in-progress | 88 | Claude (concept) |
-| F22 | Rev G.0 parameters and analysis chain | in-progress | 90 | Claude (Rev G) |
-| F25 | Prove wing-root wheel well structure | in-progress | 5 | Claude (structures) |
+| F25 | Prove wing-root wheel well structure | in-progress | 20 | Claude (structures) |
 
 **Decisions** (latest first)
 
@@ -63,6 +63,7 @@ Status date **2026-12-22** (data updated 2026-12-22T22:15Z). Baseline: SSRC-1 Re
 - 2026-12-22: rc6 freeze held until a main-gear fairing shape with an acceptable neutral point exists (four alternatives, gear_a to gear_d, under low-speed CFD). (Coordinator)
 - 2026-12-22: Main gear: modified wing-root gear "d2" chosen (neutral point 1.54-1.56 m, aft surface no longer needed). Custom skew-axis retract unit to be developed; first-flight crosswind limit 5 m/s. (Coordinator)
 - 2026-12-22: Rev G.2 rc6 frozen (07e3ac5, SSRC_REV=G2E): bill 23.998 kg, MTOW P50 25.03 kg (24.42 kg audited). Main gear gear_d3 wing-root stowage, 1.68 kg with chute. Cost on rc6 $299k P50 / $336k P80. (Coordinator)
+- 2026-12-22: Baseline is rc6.1 (7fde814, G2E): bill 24.14 kg, gear gear_d3b. Weight recovery for rc7 passed to new thread "Recover weight for Rev G.2 rc7". (Coordinator)
 - 2026-12-21: Pause lifted early by Benny: full speed, as many threads as needed; new threads only (old ones stay closed). Goal: full detailed, build-ready design package. (Benny)
 - 2026-12-21: Benny: landing gear must be retractable. Rail, dolly and skid launch options dropped; gear task is now lightest retractable gear. (Benny)
 - 2026-12-21: Design must be manufacturable in amateur workshops. (Benny)
@@ -279,7 +280,7 @@ Interactive version: [Gantt chart](https://bennygodwinm.github.io/SSRC-Design-Bu
 
 | ID | Task | Start | End | Progress | Status | Depends on | PRs |
 |---|---|---|---|---|---|---|---|
-| F01 | Close mass under 55 lb as Rev F integration | 2026-12-21 | 2026-12-26 | `██████████` 100 % | done | - | #74 |
+| F01 | Close mass under 55 lb as Rev F integration | 2026-12-21 | 2026-12-26 | `██████████` 95 % | in-progress | - | #74 |
 | F02 | Merge workstreams into one baseline | 2026-12-21 | 2026-12-24 | `██████████` 100 % | done | - | #75 |
 | F03 | Lighten wing, fuselage and joints | 2026-12-21 | 2026-12-26 | `█████████░` 90 % | in-progress | F01 | #76 |
 | F04 | Lighten avionics, servos and power | 2026-12-21 | 2026-12-26 | `██████████` 100 % | done | F01 | #78 |
@@ -300,10 +301,10 @@ Interactive version: [Gantt chart](https://bennygodwinm.github.io/SSRC-Design-Bu
 | F19 | Architecture-level mass closure study | 2026-12-22 | 2026-12-31 | `░░░░░░░░░░` 5 % | in-progress | F01 | - |
 | F20 | Design custom lightweight engine | 2026-12-21 | 2027-01-09 | `█████████░` 88 % | in-progress | F01, F09 | #92 |
 | F21 | Invent ways to hit 55 lb (Rev G concept) | 2026-12-21 | 2027-01-09 | `██████████` 100 % | done | F01 | #91 |
-| F22 | Rev G.0 parameters and analysis chain | 2026-12-22 | 2027-01-09 | `█████████░` 90 % | in-progress | F21 | #77, #96 |
+| F22 | Rev G.0 parameters and analysis chain | 2026-12-22 | 2027-01-09 | `██████████` 100 % | done | F21 | #77, #96 |
 | F23 | Fly high-altitude dash and return | 2026-12-22 | 2027-01-09 | `██████████` 100 % | done | F07, F21 | - |
 | F24 | Cut transonic drag with CFD experiments | 2026-12-22 | 2027-01-02 | `██████████` 100 % | done | F06 | #100 |
-| F25 | Prove wing-root wheel well structure | 2026-12-22 | 2027-01-09 | `░░░░░░░░░░` 5 % | in-progress | F05, F03 | #76 |
+| F25 | Prove wing-root wheel well structure | 2026-12-22 | 2027-01-09 | `██░░░░░░░░` 20 % | in-progress | F05, F03 | #76 |
 
 **Program estimate: build and test (ESTIMATE, PR #84, team of 3 at 20 h/week, option D-F)**
 
@@ -360,6 +361,7 @@ Interactive version: [Gantt chart](https://bennygodwinm.github.io/SSRC-Design-Bu
 | R35 | Canard saturates near alpha 12 on landing trim | medium / medium | Checked in the six-DOF (F07); alpha limiter and 14 deg limiter. |
 | R36 | Main-gear fairing neutral-point shift (fix found: gear d2) | low / medium | Model d2 in CAD, run dash drag CFD; rc6 waits on both. Aft surface no longer needed. |
 | R37 | Custom skew-axis retract unit is a new development item | medium / medium | Three-coupon proof test as a gate (F25); belly stowage fallback. |
+| R38 | CFD OML versus CAD skin mismatch and +1.13 kg CAD-versus-bill upside | medium / medium | CAD conflict closure; skin decision and mass-recovery pass in rc7; rerun CFD on the CAD OML. |
 <!-- END GENERATED:schedule -->
 
 ## Pull requests

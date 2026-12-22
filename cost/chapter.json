@@ -3,59 +3,59 @@
  "title": "Program cost and schedule (team of three)",
  "owner": "Estimate program cost and schedule",
  "status": "draft",
- "abstract": "Costed bill of materials (98 lines: 19 sourced, 59 class, 20 assumed), labour by work package and a resource-levelled schedule for a team of three building SSRC-1 Rev G.2 (provisional, P550 + dash reheat, gates A and B) in an amateur workshop. Baseline (full test, 2 airframes): $285,458 P50 / $316,299 P80, program over 2030-07-08 P50 / 2031-03-31 P80 at 20 h per person per week. Monte-Carlo with sensitivity tornadoes for cost and date.",
+ "abstract": "Costed bill of materials (99 lines: 19 sourced, 59 class, 21 assumed), labour by work package and a resource-levelled schedule for a team of three building SSRC-1 Rev G.2 (rc5, P550 + dash reheat, gates A and B) in an amateur workshop. Baseline (full test, 2 airframes): $288,223 P50 / $322,045 P80, program over 2030-05-23 P50 / 2031-03-16 P80 at 20 h per person per week. Monte-Carlo with sensitivity tornadoes for cost and date.",
  "results": [
   {
    "name": "Cost P10 / P50 / P80, G-L",
-   "us": "$126,372 / $231,490 / $258,673",
+   "us": "$122,070 / $235,598 / $266,174",
    "si": "",
    "source": "cost/out/results.json"
   },
   {
    "name": "Cost P10 / P50 / P80, G-L2",
-   "us": "$131,195 / $265,617 / $295,975",
+   "us": "$125,752 / $269,365 / $301,385",
    "si": "",
    "source": "cost/out/results.json"
   },
   {
    "name": "Cost P10 / P50 / P80, G-F",
-   "us": "$135,632 / $285,458 / $316,299",
+   "us": "$136,047 / $288,223 / $322,045",
    "si": "",
    "source": "cost/out/results.json"
   },
   {
    "name": "Cost P10 / P50 / P80, G-F3",
-   "us": "$142,343 / $313,014 / $347,712",
+   "us": "$139,662 / $314,034 / $352,266",
    "si": "",
    "source": "cost/out/results.json"
   },
   {
    "name": "Program over P50 / P80, G-L",
-   "us": "2029-08-10 / 2030-03-18",
-   "si": "136 / 168 weeks",
+   "us": "2029-07-05 / 2030-03-08",
+   "si": "132 / 166 weeks",
    "source": "cost/model.py"
   },
   {
    "name": "Program over P50 / P80, G-L2",
-   "us": "2030-03-23 / 2030-11-29",
-   "si": "169 / 204 weeks",
+   "us": "2030-02-16 / 2030-11-04",
+   "si": "164 / 201 weeks",
    "source": "cost/model.py"
   },
   {
    "name": "Program over P50 / P80, G-F",
-   "us": "2030-07-08 / 2031-03-31",
-   "si": "184 / 222 weeks",
+   "us": "2030-05-23 / 2031-03-16",
+   "si": "177 / 220 weeks",
    "source": "cost/model.py"
   },
   {
    "name": "Program over P50 / P80, G-F3",
-   "us": "2031-01-10 / 2031-11-10",
-   "si": "210 / 254 weeks",
+   "us": "2030-11-11 / 2031-10-10",
+   "si": "202 / 250 weeks",
    "source": "cost/model.py"
   },
   {
    "name": "Person-hours P50 / P80 (G-F)",
-   "us": "6,267 / 7,361 h",
+   "us": "6,135 / 7,272 h",
    "si": "",
    "source": "Labour sheet"
   },
@@ -85,31 +85,31 @@
    "rows": [
     [
      "Cost P50",
-     "$231,490",
-     "$265,617",
-     "$285,458",
-     "$313,014"
+     "$235,598",
+     "$269,365",
+     "$288,223",
+     "$314,034"
     ],
     [
      "Cost P80",
-     "$258,673",
-     "$295,975",
-     "$316,299",
-     "$347,712"
+     "$266,174",
+     "$301,385",
+     "$322,045",
+     "$352,266"
     ],
     [
      "Done P50",
-     "2029-08-10",
-     "2030-03-23",
-     "2030-07-08",
-     "2031-01-10"
+     "2029-07-05",
+     "2030-02-16",
+     "2030-05-23",
+     "2030-11-11"
     ],
     [
      "Done P80",
-     "2030-03-18",
-     "2030-11-29",
-     "2031-03-31",
-     "2031-11-10"
+     "2030-03-08",
+     "2030-11-04",
+     "2031-03-16",
+     "2031-10-10"
     ]
    ]
   },
@@ -130,51 +130,51 @@
     ],
     [
      "Engine on hand",
-     "2027-05-28",
-     "2027-07-06",
-     "2027-08-07"
+     "2027-05-29",
+     "2027-07-05",
+     "2027-08-06"
     ],
     [
      "Rig Phase A complete, engine accepted",
-     "2027-06-23",
-     "2027-08-11",
-     "2027-09-19"
+     "2027-06-21",
+     "2027-08-10",
+     "2027-09-18"
     ],
     [
      "Gate A: burner bench decision",
-     "2027-11-13",
-     "2028-02-12",
-     "2028-05-08"
+     "2027-11-12",
+     "2028-02-11",
+     "2028-05-06"
     ],
     [
      "Gate B: rating test decision",
-     "2028-02-16",
-     "2028-05-28",
-     "2028-08-28"
+     "2028-02-13",
+     "2028-05-29",
+     "2028-08-27"
     ],
     [
      "Airframe structures proof-tested",
-     "2028-06-14",
-     "2028-12-24",
-     "2029-06-15"
+     "2028-06-13",
+     "2028-12-20",
+     "2029-06-16"
     ],
     [
      "Ground tests complete, aircraft ready",
-     "2028-10-23",
-     "2029-06-25",
-     "2030-01-27"
+     "2028-10-24",
+     "2029-06-21",
+     "2030-02-04"
     ],
     [
      "Flight campaign through dash build-up (S0-S7)",
-     "2029-09-11",
-     "2030-07-03",
-     "2031-03-14"
+     "2029-09-05",
+     "2030-07-06",
+     "2031-03-11"
     ],
     [
      "Boom attempt flown or program ended",
-     "2028-03-12",
-     "2030-07-08",
-     "2031-03-31"
+     "2028-01-26",
+     "2030-05-23",
+     "2031-03-16"
     ]
    ]
   }

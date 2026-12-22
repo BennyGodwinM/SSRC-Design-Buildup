@@ -47,3 +47,9 @@ Replace CLASS/ASSUMED rows with quotes (engine, Volz DA 15, hot tubes, air suppl
 - Shortening (scenarios.py rerun for G.2, includes early-airframe lever): P6 (lean, 2 airframes, COTS gear, outsourcing, early airframe) $325k P50, 2029-10, 30%; P7 (1 airframe) $279k, 2029-03, 11%. Starting airframe before gate A saves no time (crew-limited).
 - Gate order study (scenarios.gate_orders, no-go = gate A fail or rating 0%): Parallel decides soonest (P50 2028-03-22) and cheapest (mean spend $138k), B-first 2028-03-30, A-first 2028-05-09 ($144k). Differences small; rating odds assumed.
 - Rerun: python3 cost/build_cost.py 3000 (~12 min, background), python3 cost/build_report.py.
+
+## Update: Rev G.2 rc5 (2026-12-22 16:13Z, 7965e52, SSRC_REV=G2D)
+- Changes vs the provisional run: flame-holding prior 0.85 (fail 15%; was 0.94), efficiency 0.92, wall 0.99 (gate A pass 0.77, any fail ends the program); dash chance 0.98 (k 1.1, 6% rating); mass P(<=25 kg) 55% policy / 80% audited as compliance rows; AB16 added so the afterburner module parts reach ~$33k (PR #92). Tank 4.75 kg and nose leg +60 mm do not change the bill. Previous provisional results in cost/out/results_G2p.json.
+- Results G-F (3000 runs): cost P50 $288k / P80 $322k, program over 2030-05 P50 / 2031-03 P80, P(attempt flown) 30%, P(stop at gate A) ~23%; flown and under 25 kg 17% (policy) / 24% (audited), independence assumed. Gate A P50 2028-02, gate B 2028-05. Airframes 1-5 (full): 13/31/40/48/54% (modal given gate A passed 20/45/60/69/75%), cost P50 $255k/$289k/$314k/$337k/$358k.
+- Still ASSUMED: gate B rating odds (6/4/0% = .45/.30/.25) and dash multipliers (x.93, x.45), controller incompatibility .25, per-flight loss/repeat rates, P550 prices, range/legal lines. Gate A priors are rc5 analysis, not measurements.
+- Shortening and gate order rerun: P6 $329k 2029-09 29%; P7 $281k 2029-03 12%; Parallel gates decide soonest (2028-03-19, mean spend $136k), A-first 2028-05-04 ($145k).

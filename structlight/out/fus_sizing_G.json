@@ -1,0 +1,360 @@
+{
+ "zones": {
+  "Z1 nose + inlet lip": {
+   "x0": 0.0,
+   "x1": 0.35,
+   "skin": "CFRP_QI",
+   "plies": 2,
+   "pitch": 0.35,
+   "fr": [
+    0.006,
+    0.006,
+    0.001,
+    "CFRP_QI"
+   ],
+   "notes": "Al7075 knife-edge lip ring x<0.15 (CNC); sharp-lip 1 mm bevel per design.r_min"
+  },
+  "Z2 avionics + canard": {
+   "x0": 0.35,
+   "x1": 1.0,
+   "skin": "CFRP_QI",
+   "plies": 1,
+   "pitch": 0.55,
+   "fr": [
+    0.006,
+    0.007,
+    0.001,
+    "CFRP_QI"
+   ],
+   "notes": "belly avionics hatch 0.25x0.09 m; canard shaft frame at x=0.70 (Al7075 bulkhead)",
+   "core": 0.001
+  },
+  "Z3 fuel bay": {
+   "x0": 1.0,
+   "x1": 1.434,
+   "skin": "CFRP_QI",
+   "plies": 1,
+   "pitch": 0.55,
+   "fr": [
+    0.006,
+    0.007,
+    0.001,
+    "CFRP_QI"
+   ],
+   "notes": "annular fuel bladders between shell and duct, 8 mm annulus; skid mount at x=1.74",
+   "core": 0.0012
+  },
+  "Z4 engine bay": {
+   "x0": 1.434,
+   "x1": 1.85,
+   "skin": "CFRP_QI",
+   "plies": 1,
+   "pitch": 0.35,
+   "fr": [
+    0.006,
+    0.008,
+    0.001,
+    "CFRP_QI"
+   ],
+   "notes": "BMI/high-Tg skin + 3 mm aerogel (thermal option E); Ti mount rings; side access hatches x2",
+   "core": 0.0012
+  },
+  "Z5 aft structural tube": {
+   "x0": 1.85,
+   "x1": 2.5,
+   "skin": "SS321",
+   "plies": 0,
+   "pitch": 0.15,
+   "fr": [
+    0.006,
+    0.006,
+    0.0005,
+    "SS321"
+   ],
+   "notes": "Ti 0.4 mm forward part of the aft tube",
+   "t_metal": 0.0009
+  }
+ },
+ "loads": {
+  "Z1 nose + inlet lip": {
+   "M_lim": 18.84733816734642,
+   "V_lim": 148.17515844489694,
+   "M_ult": 28.271007251019633,
+   "V_ult": 222.2627376673454
+  },
+  "Z2 avionics + canard": {
+   "M_lim": 162.02208616951955,
+   "V_lim": 1009.4476729749904,
+   "M_ult": 243.03312925427934,
+   "V_ult": 1514.1715094624856
+  },
+  "Z3 fuel bay": {
+   "M_lim": 228.2360173460842,
+   "V_lim": 586.4906659935054,
+   "M_ult": 342.3540260191263,
+   "V_ult": 879.7359989902582
+  },
+  "Z4 engine bay": {
+   "M_lim": 237.14289922174592,
+   "V_lim": 656.7489412432693,
+   "M_ult": 355.7143488326189,
+   "V_ult": 985.123411864904
+  },
+  "Z5 aft structural tube": {
+   "M_lim": 157.34873353673652,
+   "V_lim": 696.0501086327267,
+   "M_ult": 236.02310030510478,
+   "V_ult": 1044.07516294909
+  }
+ },
+ "cyl": {
+  "Z1 nose + inlet lip": {
+   "t_mm": 0.27999999999999997,
+   "r_max_m": 0.0624,
+   "sig_bend_MPa": 8.253994945367884,
+   "sig_tension_MPa": 17.272046322484208,
+   "gamma": 0.4534191398045352,
+   "sig_cr_MPa": 61.54583516257072,
+   "tau_MPa": 4.049246035358886,
+   "tau_cr_MPa": 11.904990071118752,
+   "MS_strength": 19.26395676952192,
+   "MS_buckling": 3.0032047084655664,
+   "skin_mass_kg": 0.048731714640912145
+  },
+  "Z2 avionics + canard": {
+   "t_mm": 0.27999999999999997,
+   "face_mm": 0.13999999999999999,
+   "core_mm": 1.0,
+   "r_max_m": 0.08486199396691776,
+   "sig_bend_MPa": 38.36463854494886,
+   "sig_tension_MPa": 44.99571542197145,
+   "gamma": 0.3,
+   "sig_cr_MPa": 162.0567803808777,
+   "tau_MPa": 20.28401552372338,
+   "tau_cr_MPa": 90.0,
+   "MS_strength": 6.778518392644441,
+   "MS_buckling": 2.4778858394011825,
+   "MS_core_crush": 7.888888888888889,
+   "skin_mass_kg": 0.14262631684493876
+  },
+  "Z3 fuel bay": {
+   "t_mm": 0.27999999999999997,
+   "face_mm": 0.13999999999999999,
+   "core_mm": 1.2,
+   "r_max_m": 0.09756000000000001,
+   "sig_bend_MPa": 40.89064415842146,
+   "sig_tension_MPa": 46.658647499258464,
+   "gamma": 0.3,
+   "sig_cr_MPa": 162.0567803808777,
+   "tau_MPa": 10.251151881273522,
+   "tau_cr_MPa": 90.0,
+   "MS_strength": 6.501289016265687,
+   "MS_buckling": 2.7693669144122484,
+   "MS_core_crush": 7.888888888888889,
+   "skin_mass_kg": 0.12620230414354908
+  },
+  "Z4 engine bay": {
+   "t_mm": 0.27999999999999997,
+   "face_mm": 0.13999999999999999,
+   "core_mm": 1.2,
+   "r_max_m": 0.10784850417362271,
+   "sig_bend_MPa": 34.76684074340061,
+   "sig_tension_MPa": 34.76684074340061,
+   "gamma": 0.3,
+   "sig_cr_MPa": 162.0567803808777,
+   "tau_MPa": 10.384093989409212,
+   "tau_cr_MPa": 90.0,
+   "MS_strength": 9.067063688162017,
+   "MS_buckling": 3.3889061153397995,
+   "MS_core_crush": 7.888888888888889,
+   "skin_mass_kg": 0.12897879925059966
+  },
+  "Z5 aft structural tube": {
+   "t_mm": 0.9,
+   "r_max_m": 0.08321015384615386,
+   "sig_bend_MPa": 12.056173206768555,
+   "sig_tension_MPa": 12.056173206768555,
+   "gamma": 0.6,
+   "sig_cr_MPa": 757.7572818406036,
+   "tau_MPa": 4.437752297769193,
+   "tau_cr_MPa": 243.45378503068622,
+   "MS_strength": 16.003737129863833,
+   "MS_buckling": 15.617309027691611,
+   "skin_mass_kg": 1.9175675292961807
+  }
+ },
+ "duct": {
+  "r_m": 0.07248241437780431,
+  "p_inf_kPa": 70.10852557600715,
+  "p_duct_kPa": 130.12811428963053,
+  "dp_internal_kPa": 60.01958871362338,
+  "dp_hammershock_kPa": 119.12709823816223,
+  "by_thickness_mm": {
+   "0.3": {
+    "hoop_ult_MPa": 43.17309849061938,
+    "MS_hoop": 7.106900181742752,
+    "P_collapse_kPa": 31.34060375283013,
+    "MS_collapse": 0.3058584897012555
+   },
+   "0.5": {
+    "hoop_ult_MPa": 25.90385909437163,
+    "MS_hoop": 12.511500302904587,
+    "P_collapse_kPa": 53.432102662119505,
+    "MS_collapse": 1.2263376109216462
+   },
+   "0.75": {
+    "hoop_ult_MPa": 17.26923939624775,
+    "MS_hoop": 19.26725045435688,
+    "P_collapse_kPa": 147.7583788488001,
+    "MS_collapse": 5.156599118700004
+   }
+  }
+ },
+ "mounts": {
+  "Fz_ult_N": 776.68668,
+  "Fy_ult_N": 349.509006,
+  "Fx_ult_N": 989.9999999999999,
+  "ring_stress_MPa": 175.49651834258214,
+  "MS_ring": 3.7009479606287075,
+  "tab_stress_MPa": 13.749999999999998,
+  "MS_tab": 59.00000000000001,
+  "bearing_MPa": 27.499999999999996,
+  "MS_bearing": 13.545454545454547,
+  "ring_mass_each_kg": 0.12625734149141407,
+  "tabs_mass_kg": 0.0191376
+ },
+ "roots": {
+  "wing_lift_per_side_ult_N": 935.4495425072373,
+  "wing_root_moment_ult_Nm": 109.43763977040742,
+  "box_depth_mm": 21.71501022496536,
+  "flange_force_ult_N": 5039.723151711386,
+  "wing_root_chord_m": 0.5428752556241341,
+  "fin_side_force_ult_N": 3455.7519189487725,
+  "fin_root_moment_ult_Nm": 710.2389941290451,
+  "fin_z_cp_m": 0.2055237212586421,
+  "fin_attach_frame_tension_N": 7267.507716611873,
+  "fin_attach_r_m": 0.048864
+ },
+ "hatches": {
+  "avionics belly 0.25x0.09": {
+   "r_m": 0.06552000000000001,
+   "arc_deg": 78.70299383665153,
+   "arc_frac": 0.21861942732403203,
+   "I_ratio_remaining": 0.9374518721688295,
+   "Kt": 2.0,
+   "note": "stressed door with 4 M3 bolts per side; longerons 8x2 mm CFRP caps at hatch edges restore I"
+  },
+  "engine bay side 0.30x0.08 (x2)": {
+   "r_m": 0.0673580828402367,
+   "arc_deg": 68.04918085210868,
+   "arc_frac": 0.18902550236696855,
+   "I_ratio_remaining": 0.9585915131827629,
+   "Kt": 2.0,
+   "note": "stressed door with 4 M3 bolts per side; longerons 8x2 mm CFRP caps at hatch edges restore I"
+  }
+ },
+ "longerons": {
+  "Z2 avionics + canard": {
+   "cap_load_N": 344.1013329688872,
+   "stress_MPa": 21.50633331055545,
+   "MS": 12.949379267397386,
+   "mass_kg": 0.06448
+  },
+  "Z4 engine bay": {
+   "cap_load_N": 347.1061171278483,
+   "stress_MPa": 21.694132320490517,
+   "MS": 12.82862405225787,
+   "mass_kg": 0.04126720000000001
+  }
+ },
+ "joints": {
+  "x=0.35 m": {
+   "r_m": 0.0624,
+   "M_ult_Nm": 243.03312925427934,
+   "bolts": 24,
+   "Pb_N": 324.5634738972748,
+   "bearing_MPa": 257.59005864863076,
+   "MS_bearing": 0.5528549591489689,
+   "MS_bolt_shear": 10.978306930643228,
+   "pitch_mm": 16.33628179866692
+  },
+  "x=1.00 m": {
+   "r_m": 0.08486199396691776,
+   "M_ult_Nm": 342.3540260191263,
+   "bolts": 24,
+   "Pb_N": 336.18703538102517,
+   "bearing_MPa": 266.8151074452581,
+   "MS_bearing": 0.49916548515554804,
+   "MS_bolt_shear": 10.564160719080474,
+   "pitch_mm": 22.216818067954183
+  },
+  "x=1.75 m": {
+   "r_m": 0.096,
+   "M_ult_Nm": 355.7143488326189,
+   "bolts": 24,
+   "Pb_N": 308.77981669498166,
+   "bearing_MPa": 245.06334658331878,
+   "MS_bearing": 0.632231035676339,
+   "MS_bolt_shear": 11.590592709165737,
+   "pitch_mm": 25.132741228718345
+  },
+  "x=1.85 m": {
+   "r_m": 0.08321015384615386,
+   "M_ult_Nm": 355.7143488326189,
+   "bolts": 24,
+   "Pb_N": 356.2409277301005,
+   "bearing_MPa": 282.7308950238893,
+   "MS_bearing": 0.4147728707405749,
+   "MS_bolt_shear": 9.913178711916084,
+   "pitch_mm": 21.78436733559612
+  }
+ },
+ "mass": {
+  "skins": 2.3641066641761803,
+  "ring frames": 0.14867742652071939,
+  "longerons": 0.10574720000000001,
+  "engine mount rings x2": 0.20201174638626251,
+  "mount tabs/flexures": 0.0591376,
+  "hatches (3 doors incl. fasteners)": 0.14,
+  "circumferential joints (4 flanges + 96 M3)": 0.14,
+  "canard shaft bulkhead (Al7075)": 0.06,
+  "fin root frame + fittings (wing root frames 0.22 kg counted in wing structure PR #26)": 0.1,
+  "inlet lip ring (Al7075)": 0.04,
+  "Ti radiation foil 0.05 mm + purge slot hardware": 0.09,
+  "duct: 0.3 mm kept, 12 stiffening rings 0.12 m pitch": 0.035,
+  "total": 3.4846806370831622
+ },
+ "frames": {
+  "Z1 nose + inlet lip": {
+   "n": 1,
+   "mass_kg": 0.006486132192601488
+  },
+  "Z2 avionics + canard": {
+   "n": 1,
+   "mass_kg": 0.014994538022824749
+  },
+  "Z3 fuel bay": {
+   "n": 0,
+   "mass_kg": 0.0
+  },
+  "Z4 engine bay": {
+   "n": 1,
+   "mass_kg": 0.019274525442975157
+  },
+  "Z5 aft structural tube": {
+   "n": 4,
+   "mass_kg": 0.10792223086231799
+  }
+ },
+ "f_bending_Hz": [
+  50.95133089062324,
+  127.305904539411,
+  260.203711198507,
+  431.02152333629124
+ ],
+ "mass_budget_kg": {
+  "shell_frames_allowance": 1.0526,
+  "inlet_duct": 0.259,
+  "firewall_tailpipe_nozzle": 0.85
+ }
+}

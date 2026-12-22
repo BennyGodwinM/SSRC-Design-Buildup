@@ -30,3 +30,6 @@ Branch same (claude/project-thread-ygzap4, PR #76), F.2 (b0fae18) merged. Run wi
 
 ### Follow-ups closed (2026-12-22 07:10Z)
 `structbuild/followups.py` -> `out/followups.json`: canard bearing SKF 6000 (C0 1.96 kN, RS listing; +0.068 kg), fin angle channel + 3-ply wrap strap (MS +0.30 with 0.5 peel factor; +0.023 kg), slip joint: the 716-762 MPa bolt-zone value is a point-tie singularity; real thin item is the BMI doubler bearing (MS +0.02) -> 5-ply doubler (MS +0.27, +6 g). Wing-lug unit stack rerun with `UNIT_FAX_SCALE=1.13 UNIT_FLAT_SCALE=1.03 python3 -m joints.unit wing` (stresses +3-8 %, lug T 123 C unchanged). BUILD_STRUCTURE.md Sec. 9 = ground-run fan and cool-down requirement (propulsion lug_temps.json).
+
+## Thread 3, Rev G.0 pass (08:15Z)
+Files: fus_g.py, fusG.py, g_fin_trials.py, g_fin_q28.py, g_skin_q28.py, structbuild/aft_thermal_G.py; BUILD_STRUCTURE.md Sec. 10. Findings: fin case fails at old q (−0.55), +0.16 at 28 kPa up-fin only; pod corner radius ≥10 mm; Ti frames at hot module; blanket 2 mm; savings table TBL 10.3 (net −0.35 kg conditional). Open: G.0 sideslip CFD load, fin MC rerun at 28 kPa, canard/elevon servo downsizing, module-shell-as-structure with engine thread, rebuild figures with SSRC_REV=G. After FE runs: git checkout fuselage wingstruct/out/lc2_fields.json.

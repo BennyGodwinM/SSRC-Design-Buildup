@@ -172,3 +172,58 @@ Source: propulsion thread, `propulsion/weight/out/lug_temps.json` (PR #82, b1fc0
 Any bolt or post that touches the shroud or frame sees the hot wall, 1,000 F (540 C), which is the hot-face temperature of the stand-off stack (Sec. 3.4). Operating checklist items: fan positioned and running before start, skin thermocouple reading logged, cool-down cycle completed before the cowl is touched, post-run inspection of the lug stack for discoloured polyimide washers. These belong in the ground-test and flight-test procedures.
 
 `Benny` · 2026-12-22 · FIG/TBL numbers refer to `structbuild/figs/`
+
+---
+
+## 10. Rev G.0 delta (frozen 6e808b9): what changes in the build
+
+`SSRC_REV=G`. Wing 0.20 m² at x_le 1.6745 m, one P550 (engine x 1.434–1.85 m) plus afterburner module (x 1.85–2.5 m, SS321 0.9 mm outer shell). Sources: `structlight/fus_g.py`, `g_fin_q28.py`, `g_skin_q28.py`, `structbuild/aft_thermal_G.py`; outputs in `structlight/out/`, `structbuild/out/`.
+
+### 10.1 Operating requirement: q ≤ 28 kPa (587 psf)
+The F-geometry fin load (Mx 148 N·m = 109 lbf·ft) was derived at q ≈ 59 kPa (M1.1, 3 km). G.0 dashes M1.05 at 8–9 km (q 24–27 kPa). With the Rev G envelope cap of **28 kPa** (SAS and flight plan must hold it in climb and descent) fin loads are scaled by 28/59 = 0.475 (ASSUMED linear in q; CFD sideslip load on G.0 will replace it).
+
+| TBL 10.1 Wing fin case, 6-ply skin, ultimate | MS fin | MS non-fin | patch/half |
+|---|---|---|---|
+| Old q (148 N·m), both fins, 8 plies | −0.55 | +0.87 | 0.045 kg |
+| 28 kPa, both fins, 8 plies | −0.05 | +0.87 | 0.045 kg |
+| **28 kPa, up fin only, 8 plies** | **+0.16** | +0.87 | 0.045 kg |
+| 28 kPa, up only, 6 / 4 / 0 plies | +0.08 / +0.02 / −0.54 | | 0.039 / 0.032 / 0.019 kg |
+
+The up fin carries the moment (148 vs 16.5 N·m for the down fin), so the down-fin deletion helps by about 0.2 of margin, not by half. **Build: 8-ply patch (kept), up fins only.** No hard point needed at 28 kPa. Margin +0.16 is thin and rests on the load scaling: re-confirm with the G.0 sideslip CFD, and re-run the fin Monte-Carlo.
+Skin cannot be thinned: 4 plies [45,−45,−45,45] gives MS −0.42 (fin) and −0.04 (non-fin); [45,0,0,45] −0.86 fin. Wing shell is driven by n = 6 g, not by q.
+
+### 10.2 Fuselage and aft module
+- Pod cut-out: FE peak 488 MPa (rim 16×4; 20×5 455; 24×6 439; no pod 66) is a sharp-corner singularity. Build with ≥ 10 mm corner radius and a 2-ply face doubler (+~0.01 kg). Hand check net section ×1.8×Kt 2.5 ≈ 170 MPa vs 350 allowable.
+- Both wing-root spar frames (x 1.87, 2.07 m) sit on the hot module: **Ti-6Al-4V frames** (+~0.04 kg each, 7075 is limited to ~120 °C). Chute hardpoint moves to the x 1.85 m frame (cold side).
+- Z5 module shell: SS321 0.9 mm, buckling MS +15.6 on loads M 236 N·m, V 1044 N. It is over-strength by an order of magnitude (thermal and stiffness set it, not strength).
+- Skin temperature (analytic, liner 1100 K wet / 1050 K dry, blanket k 0.05 W/m·K ASSUMED, `aft_thermal_G.json`):
+
+| TBL 10.2 Outer shell °C (°F) | bare | 2 mm blanket | 4 mm |
+|---|---|---|---|
+| Flight M1.05, 9 km | 131 (268) | 66 (151) | 37 (99) |
+| Flight dry M1.1, 4 km | 110 (230) | 72 (162) | 52 (126) |
+| Ground, 25 m/s fan | 378 (712) | 219 (426) | 148 (298) |
+| Ground, still air | 551 (1024) | 387 (729) | 306 (583) |
+Build: 2 mm aerogel blanket on the module shell (+0.09 kg). Ground-run fan (≥25 m/s) and 60 s cool-down stay mandatory (Sec. 9): still-air ground case exceeds BMI and Ti-adhesive limits even with the blanket.
+
+### 10.3 Joints
+- Slip joint moves to the engine/module interface x ≈ 1.85 m; flux 14 kN/m vs 23.4 before (R 0.0875, M 330 N·m). FE bolt-zone peak is the point-tie singularity (539 MPa Ti at the finger root, not a margin). Hand bearing on the BMI doubler: MS +0.02 at old flux scales to ≈ +0.70, so the F.2 5-ply doubler (+6 g) is not needed: **back to 4 plies (−0.006 kg)**.
+- Wing-lug stack: spar frames now Ti; lug temperature set by module shell (blanketed 66 °C in flight): lug stack rerun not needed beyond the Ti-frame change. Re-check when the CAD thread fixes frame stations.
+- Side hatches: see 10.4.
+
+### 10.4 Saving candidates, each tested
+| TBL 10.3 | Verdict | kg | Basis |
+|---|---|---|---|
+| Delete side hatches | **Confirm, conditional** | −0.17 | Uncut shell buckling factor 3.8 vs 1.39 capped; engine access by splitting the x 1.434 / 1.85 joints (needs ops check) |
+| Delete down tip fins | Confirm structurally | −0.15 (Rev G figure) | Up-only fin case +0.16 vs −0.05; stability check by six-DOF |
+| Module shell as structural aft body (drop separate Ti Z5 tube 0.35 kg, add flange/blanket 0.15) | **Conditional on engine thread** | −0.20 | Shell strength margin +15.6; module mass book shows only 0.26 kg partial tube |
+| Slip doubler 5→4 ply | Confirm | −0.006 | Flux ×0.6 |
+| Thin-ply faces | **Reject** | 0 | 4-ply skins fail (MS −0.04/−0.42); thin-ply tape is not COTS or amateur-friendly; wing skin already 6 plies at 0.125 mm |
+| Paint-free finish | **Reject as extra** | 0 | 0.10 kg paint/fastener allowance already taken (S8); bare epoxy needs UV and moisture protection |
+| Lattice / printed brackets | **Reject** | < 0.03 | Only cold-zone brackets qualify; metal lattice not amateur-feasible |
+| 8→6 patch plies | Hold | −0.012 | MS +0.16 → +0.08, not worth it |
+| Items added | | +0.09 blanket, +0.08 Ti frames, +0.01 corner doubler | |
+
+Net: −0.17 −0.15 −0.006 −0.20 + 0.18 = **−0.35 kg** if all conditional items hold (−0.18 kg without the module-shell item; hatch and fin savings alone −0.32 gross, +0.18 adds).
+### 10.5 Items oversized by the lower q (not yet quantified)
+Elevon pivot bearings (0.126 kg, LC4 at 120 kPa now excluded), canard stub-shaft and servos (12.7 N·m sized at the old q; ESTIMATE torque ×0.475 may allow a smaller COTS servo, ~0.02–0.03 kg per panel, avionics thread), flutter margins (flutter q margin grows ×2). Wing skins, spars and fuselage are NOT released: they are set by 6 g and thermal rules.

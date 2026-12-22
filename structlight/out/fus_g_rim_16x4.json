@@ -1,0 +1,229 @@
+{
+ "lc1_pullup": {
+  "SHELL_vm_max_MPa": 91.89,
+  "SHELL_vm_el": 1548,
+  "SHELL_vm_x_m": 1.946,
+  "MR_vm_max_MPa": 4.81,
+  "MR_vm_el": 2398,
+  "zone_vm_MPa": {
+   "Z1 nose + inlet lip": 3.1,
+   "Z2 avionics + canard": 487.6,
+   "Z3 fuel bay": 60.7,
+   "Z4 engine bay": 90.0,
+   "Z5 aft structural tube": 91.9
+  },
+  "zone_s_min_max_MPa": {
+   "Z1 nose + inlet lip": [
+    -2.8,
+    3.1
+   ],
+   "Z2 avionics + canard": [
+    -151.8,
+    818.8
+   ],
+   "Z3 fuel bay": [
+    -71.7,
+    72.1
+   ],
+   "Z4 engine bay": [
+    -100.4,
+    101.0
+   ],
+   "Z5 aft structural tube": [
+    -88.7,
+    88.9
+   ]
+  },
+  "ccx_ok": true,
+  "az_g": 5.000000000000001,
+  "Lw": 1121.93499792398,
+  "Lc": 197.98852904540826,
+  "eng_force_N": -882.0988947195889,
+  "residual_sum_N": -3.289812866569264e-12,
+  "residual_moment_Nm": -118.58273700012488,
+  "alpha": 149.57923367818978,
+  "n_nodes": 2016,
+  "n_shell": 1992,
+  "n_beams": 418,
+  "frames": 14
+ },
+ "lc3_engine": {
+  "SHELL_vm_max_MPa": 30.31,
+  "SHELL_vm_el": 1454,
+  "SHELL_vm_x_m": 1.854,
+  "MR_vm_max_MPa": 2.24,
+  "MR_vm_el": 2400,
+  "zone_vm_MPa": {
+   "Z1 nose + inlet lip": 0.7,
+   "Z2 avionics + canard": 207.8,
+   "Z3 fuel bay": 23.7,
+   "Z4 engine bay": 32.9,
+   "Z5 aft structural tube": 30.3
+  },
+  "zone_s_min_max_MPa": {
+   "Z1 nose + inlet lip": [
+    -0.4,
+    0.7
+   ],
+   "Z2 avionics + canard": [
+    -79.1,
+    66.3
+   ],
+   "Z3 fuel bay": [
+    -19.9,
+    28.2
+   ],
+   "Z4 engine bay": [
+    -36.8,
+    31.8
+   ],
+   "Z5 aft structural tube": [
+    -31.6,
+    27.0
+   ]
+  },
+  "ccx_ok": true,
+  "Fz": 776.68668,
+  "Fy": 233.00600399999996,
+  "Fx": 989.9999999999999,
+  "n_nodes": 2016,
+  "n_shell": 1992,
+  "n_beams": 418,
+  "frames": 14
+ },
+ "lc_wing": {
+  "SHELL_vm_max_MPa": 490.88,
+  "SHELL_vm_el": 1471,
+  "SHELL_vm_x_m": 1.862,
+  "MR_vm_max_MPa": 83.55,
+  "MR_vm_el": 2390,
+  "zone_vm_MPa": {
+   "Z1 nose + inlet lip": 1.1,
+   "Z2 avionics + canard": 67.0,
+   "Z3 fuel bay": 15.6,
+   "Z4 engine bay": 93.4,
+   "Z5 aft structural tube": 490.9
+  },
+  "zone_s_min_max_MPa": {
+   "Z1 nose + inlet lip": [
+    -1.1,
+    0.9
+   ],
+   "Z2 avionics + canard": [
+    -14.3,
+    62.8
+   ],
+   "Z3 fuel bay": [
+    -18.6,
+    18.6
+   ],
+   "Z4 engine bay": [
+    -103.7,
+    103.7
+   ],
+   "Z5 aft structural tube": [
+    -227.5,
+    227.5
+   ]
+  },
+  "ccx_ok": true,
+  "Lw": 935.4495425072374,
+  "Mroot": 111.85198641780029,
+  "Fflange": 5084.181200809105,
+  "n_nodes": 2016,
+  "n_shell": 1992,
+  "n_beams": 418,
+  "frames": 14
+ },
+ "lc_gear": {
+  "SHELL_vm_max_MPa": 44.85,
+  "SHELL_vm_el": 1452,
+  "SHELL_vm_x_m": 1.854,
+  "MR_vm_max_MPa": 16.02,
+  "MR_vm_el": 2371,
+  "zone_vm_MPa": {
+   "Z1 nose + inlet lip": 0.7,
+   "Z2 avionics + canard": 174.9,
+   "Z3 fuel bay": 30.9,
+   "Z4 engine bay": 131.4,
+   "Z5 aft structural tube": 44.8
+  },
+  "zone_s_min_max_MPa": {
+   "Z1 nose + inlet lip": [
+    -0.7,
+    0.3
+   ],
+   "Z2 avionics + canard": [
+    -281.8,
+    79.9
+   ],
+   "Z3 fuel bay": [
+    -32.3,
+    30.8
+   ],
+   "Z4 engine bay": [
+    -93.2,
+    83.0
+   ],
+   "Z5 aft structural tube": [
+    -47.2,
+    46.1
+   ]
+  },
+  "ccx_ok": true,
+  "Fz": 1098.8351324999999,
+  "Fx": 274.70878312499997,
+  "n_nodes": 2016,
+  "n_shell": 1992,
+  "n_beams": 418,
+  "frames": 14
+ },
+ "buckle": {
+  "buckling_factors": [
+   5.324628,
+   10.46883,
+   10.87151,
+   11.53475,
+   12.99866,
+   14.35201
+  ],
+  "ccx_ok": true
+ },
+ "thermal_flight": {
+  "SHELL_vm_max_MPa": 29.55,
+  "SHELL_vm_el": 1441,
+  "SHELL_vm_x_m": 1.854,
+  "MR_vm_max_MPa": 18.12,
+  "MR_vm_el": 2292,
+  "zone_vm_MPa": {
+   "Z1 nose + inlet lip": 0.0,
+   "Z2 avionics + canard": 0.0,
+   "Z3 fuel bay": 5.1,
+   "Z4 engine bay": 133.4,
+   "Z5 aft structural tube": 29.6
+  },
+  "zone_s_min_max_MPa": {
+   "Z1 nose + inlet lip": [
+    -0.0,
+    0.0
+   ],
+   "Z2 avionics + canard": [
+    -0.0,
+    0.0
+   ],
+   "Z3 fuel bay": [
+    -1.3,
+    5.2
+   ],
+   "Z4 engine bay": [
+    -21.9,
+    118.1
+   ],
+   "Z5 aft structural tube": [
+    -25.6,
+    25.7
+   ]
+  },
+  "ccx_ok": true
+ }
+}

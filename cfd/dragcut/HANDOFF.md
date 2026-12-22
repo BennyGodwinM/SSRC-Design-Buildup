@@ -12,3 +12,10 @@ apt repo https://dl.openfoam.com/repos/deb (key https://dl.openfoam.com/pubkey.g
 - E3 fillet solid (dc_geom.fillet_item) valid in OCC but STL has 36 open edges; config dc_fil20 not yet runnable.
 
 ## Results: see results table in cfd/dragcut/RESULTS.md
+
+## State at 21:30Z (update this file as cases land)
+- Done: baseline, control, plumes (C/X/D), pointed nose, E1 fin 40/45, 235 mm swept fin, E2 x0.75, E5 dorsal, sideslip 3 deg for baseline, 235 mm swept, dorsal (beta_dc.py). RESULTS.md has the tables.
+- Queued unattended (cfd/dragcut_queue8.sh then queue9.sh): dc_fin235s (235 mm straight fin, 18.1 deg) at alpha 0 and beta 3, then dc_gear_d2 (gear_d2 files as of 2026-12-22 21:18Z, nose pocket NOT included) and dc_gear_c, all `fmap` from the g2c baseline (`--base-cfg g2c`). Results land in cfd/converge/results/runs_dragcut.jsonl; run `python3 split_dc.py <case> 8000 1.05` and `python3 beta_dc.py <case> 8000 1.05 3 tip|dorsal` for splits; sum body+canard+wing+fin+base for the airframe number; Cm is in the run row (about x 2.0066 m).
+- Not done: E3 fillet (dc_geom.fillet_item valid, STL not watertight: fix by building the fillet with a tangent-free arc or different union order, config dc_fil20), E4 fairing A2 vs plain and 2.70 m body (radius tables in /mnt/project-files/invention/p550/bodyopt/), flow-through inlet on G.2 (hollow OML, engine-face outflow, lip refinement; estimated more than 2 h), canard-only 3% (low priority), combined E1+E2.
+- Known quirks: run.py arest restores a missing variant mesh and re-converts a binary state; any split/beta script run on a case re-reconstructs its fields in binary, which is why arest removes a stale `.ascii` marker. Do not run CAD builds while a case is running.
+- Sideslip: CFD Cn_beta about x 1.55 m is +0.58 baseline, +0.42 swept 235 mm, +0.17 dorsal (Euler, per rad).

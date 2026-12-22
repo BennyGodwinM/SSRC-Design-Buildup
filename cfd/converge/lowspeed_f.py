@@ -52,8 +52,14 @@ def run_one(tag, cfg, level, alpha, canard, params, iters=int(os.environ.get("LS
         p = np.asarray(b.cell_data["p"]); A = np.asarray(b.cell_data["Area"]); n = np.asarray(b.cell_data["Normals"]); c = b.cell_centers().points
         Fp = L.RHO * (p * A)[:, None] * n; F = Fp.sum(0); M0 = np.cross(c, Fp).sum(0)
         co = S.coefficients(F, M0, dict(q=L.Q), alpha, 0.0); co["t"] = t; co["wet"] = float(A.sum()); rows.append(co)
+    # force breakdown by x-bin (0.1 m) and |y| class (body < 0.09 m, root 0.09-0.20 m, outer > 0.20 m) for the last write: lift (wind axes) and Cm contribution about S.X_CG_REF
+    ar = math.radians(alpha); wv = np.array([math.cos(ar), 0, math.sin(ar)]); lv = np.array([0, 0, 1.0]) - wv[2] * wv; lv /= np.linalg.norm(lv)
+    Lc = Fp @ lv; My = (np.cross(c - np.array([S.X_CG_REF, 0, 0]), Fp))[:, 1]; xb = np.clip((c[:, 0] / 0.1).astype(int), 0, 26); yc = np.digitize(np.abs(c[:, 1]), [0.09, 0.20])
+    bins = {"lift_coeff": np.zeros((3, 27)).tolist(), "Cm": np.zeros((3, 27)).tolist()}
+    LB = np.zeros((3, 27)); MB = np.zeros((3, 27))
+    np.add.at(LB, (yc, xb), Lc / (L.Q * S.SREF)); np.add.at(MB, (yc, xb), My / (L.Q * S.SREF * S.CBAR)); bins = {"lift": LB.tolist(), "Cm": MB.tolist(), "x_edges_m": [i * 0.1 for i in range(28)], "y_classes": ["|y|<0.09", "0.09-0.20", ">0.20"]}
     res = open(os.path.join(case, "log.run")).read(); last = re.findall(r"Solving for p, Initial residual = ([0-9.e-]+)", res)
-    rec = dict(name=nm, kind="lowspeed_RANS_cv", tag=tag, cfg=cfg, level=level, alpha=alpha, canard=canard, canard_area=CAREA, canard_off=COFF, elevon=ELEV, V_kt=V_KT, U=U0, q=L.Q, iters=int(tl[-1]) if tl else 0,
+    rec = dict(bins=bins, name=nm, kind="lowspeed_RANS_cv", tag=tag, cfg=cfg, level=level, alpha=alpha, canard=canard, canard_area=CAREA, canard_off=COFF, elevon=ELEV, V_kt=V_KT, U=U0, q=L.Q, iters=int(tl[-1]) if tl else 0,
                p_res_last=float(last[-1]) if last else None, wall_s=w, cells=S.cells(os.path.join(S.CASES, mesh)), x_cg=S.X_CG_REF)
     for k in ("CL", "CD", "Cm"):
         v = np.array([r[k] for r in rows]); rec[k] = float(v.mean()); rec[k + "_spread"] = float(np.ptp(v))

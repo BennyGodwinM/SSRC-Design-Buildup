@@ -80,7 +80,7 @@ def _mod_S(d, S, mods):
     return S
 
 
-CADDIR = "/mnt/project-files/cadasm/g2/oml3d/long"; CADDIR_GEAR = {"cad_gear_d": ("/mnt/project-files/cadasm/g2/oml3d/gear_d", ("MAINGEAR_FAIRING_R", "MAINGEAR_FAIRING_L")), "cad_gear_c": ("/mnt/project-files/cadasm/g2/oml3d/gear_c", ("MAINGEAR_FAIRING_C",)), "cad_gear_d2": ("/mnt/project-files/cadasm/g2/oml3d/gear_d2", ("MAINGEAR_FAIRING_R", "MAINGEAR_FAIRING_L"))}
+CADDIR = "/mnt/project-files/cadasm/g2/oml3d/long"; CADDIR_GEAR = {"cad_gear_d": ("/mnt/project-files/cadasm/g2/oml3d/gear_d", ("MAINGEAR_FAIRING_R", "MAINGEAR_FAIRING_L")), "cad_gear_c": ("/mnt/project-files/cadasm/g2/oml3d/gear_c", ("MAINGEAR_FAIRING_C",)), "cad_gear_d3": ("/mnt/project-files/cadasm/g2/oml3d/gear_d3", ("MAINGEAR_FAIRING_R", "MAINGEAR_FAIRING_L")), "cad_gear_d2": ("/mnt/project-files/cadasm/g2/oml3d/gear_d2", ("MAINGEAR_FAIRING_R", "MAINGEAR_FAIRING_L"))}
 CADPART = dict(cad_wing=("WING_R", "WING_L"), cad_canard=("CANARD_R", "CANARD_L"), cad_fin=("UPFIN_R", "UPFIN_L"), cad_spine=("SPINE",), cad_nose=("NOSEGEAR_POCKET",),
                cad_gear=("MAINGEAR_FAIRING_R", "MAINGEAR_FAIRING_L"), cad_chute=("CHUTE_BLISTER_OPTION_A",))
 

@@ -1,0 +1,32 @@
+{
+ "single panel flap M0.7": {
+  "k_aero_per_q": -8.64640864533429e-05,
+  "q_kPa": 34.75447499999999,
+  "k_aero_Nm_rad": -3.0050139310405437
+ },
+ "single panel flap M0.95": {
+  "k_aero_per_q": -0.0001307919429782165,
+  "q_kPa": 64.01206874999998,
+  "k_aero_Nm_rad": -8.372262845867672
+ },
+ "split panels flap_in M0.7": {
+  "k_aero_per_q": -0.000104225680025933,
+  "q_kPa": 34.75447499999999,
+  "k_aero_Nm_rad": -3.622308790819287
+ },
+ "split panels flap_out M0.7": {
+  "k_aero_per_q": -1.639727890632352e-05,
+  "q_kPa": 34.75447499999999,
+  "k_aero_Nm_rad": -0.5698788198178479
+ },
+ "split panels flap_in M0.95": {
+  "k_aero_per_q": -0.00015461265713786142,
+  "q_kPa": 64.01206874999998,
+  "k_aero_Nm_rad": -9.89707603832896
+ },
+ "split panels flap_out M0.95": {
+  "k_aero_per_q": -3.0246424752334174e-05,
+  "q_kPa": 64.01206874999998,
+  "k_aero_Nm_rad": -1.936136220688116
+ }
+}

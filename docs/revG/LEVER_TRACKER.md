@@ -73,3 +73,16 @@ Structure correction 08:46Z: shell-as-structure credit ST1 is -0.07 kg (deletes 
 CAD check 08:47Z: ABM-1b also does not fit the existing tail (-4.0 mm at x 2.41 m by the afterburner thread's profile; the reported +0.2 mm does not reproduce); 127 mm version -18.3 mm at x 2.35 m. Both need tail growth (about 4 mm for 1b, about 18 mm for 127 mm unless the engine moves forward). Option 2 as stated ("existing tail", no tail drag) is withdrawn: it needs a small tail growth, so give it about +3 N and +0.02 kg as a placeholder (about -2.5 dash points, joint about 36/34/30 %). Option 1 stays baseline; its +10 N tail placeholder is soft until CFD.
 
 Efficiency gates 08:48Z (afterburner thread, MC on assumed spray size): P(eff >= 0.72) 0.92 for 127 mm + O6, 0.69 for ABM-1b. Option 1 joint with the efficiency factor 0.92 (was 1.0): 40/38/34 % (none/mid/full); option 2 about 36/34/30 % with its small tail placeholder. Option 1 is the G.2 baseline. Tail growth: +18.4 mm aft skin radius (127 mm) or +4.4 mm (1b).
+
+## Fuel volume and avionics without the swell (09:20Z; chain Design G.2, `model.volume_check`)
+Need: 5.0 kg at 0.80 kg/L = 6.25 L, 6.44 L with 3 % ullage (6.9 L was the 5.5 kg figure). Annulus outside the duct at 3 mm wall: 4.74 L (0 mm 8.23 L, 6 mm 1.99 L): 1.16 L per mm of wall, about 0.45-0.6 L per mm of outer radius (x 0.15-1.15 / 0.3-1.5). Avionics (0.6 L) inside the annulus would add 0.6 L to the need. Net gap duct-to-skin is 8 mm at x 0.6-1.4 m (13 mm at 0.2-0.4, 16 mm at 1.6), so packs (23 mm) and the flight-computer stack (32 mm) cannot sit in the body; the nose is the inlet (duct radius 35 mm at x 0), and nothing goes aft of x 1.8 (hot).
+Fuel alone, volumes with ramps 0.3 m at both ends, x 0.3-1.4 m:
+| Option | Fuel L | Peak area added | Drag (rate 0.55 N/cm2 of peak area, linear, conservative) |
+|---|---:|---:|---|
+| Wall 3 -> 2 mm only | 5.88 | 0 | 0 (fails: short 0.56 L) |
+| 1 mm bump, wall 3 mm | 5.41 | 6 cm2 | +3 N (short) |
+| 1 mm bump + wall 2 mm | 6.56 | 6 cm2 | +3 N, closes (margin 0.12 L) |
+| 3 mm bump, wall 3 mm | 6.77 | 18 cm2 | +10 N, closes; +0.03 kg skin |
+| 2 mm bump, wall 2 mm | 7.25 | 12 cm2 | +7 N, closes with 0.8 L spare (avionics 0.6 L in annulus then fits volume-wise) |
+Avionics (no swell): (a) ventral pod A' (x 0.215-1.18, gear section 70 x 35 mm, avionics section 92 mm wide, 26 mm proud, 6:1 ramps; 18 cm2 frontal, shares the nose gear): about +13-25 N, rim caps 0.12 kg already in the bill (Y94); (b) local +15 mm bump x 0.4-0.8 (area-rule +13 N from the drag study; 72 cm2 peak, 9.5 L annulus): holds packs with 1 mm to spare (net gap 24 mm vs 23) but not the 32 mm stack (28 mm). A +20 mm bump holds both but costs more (about +20-40 N, unpriced). Recommendation: fuel from a 1-2 mm bump with a 2 mm wall (+3-7 N), avionics in pod A' (+13-25 N): total +16-32 N against +69-84 N for the +30 mm swell, saving 40-60 N, about 10-13 % of the 440 N CFD drag. Needs: structure confirms a 2 mm wall (skin + 0.2 mm TPU bladder + clearance) or accepts the 3 mm bump; CFD prices pod A' with the ramps; thermal and EMI for the pod; nose gear stowage confirmed in the 35 mm gear section.
+Note the dash pressure: drag budget at 9 km is about 360 N chain, 440 N CFD; any item above about 20 N costs about 5 dash points.

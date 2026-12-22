@@ -1,7 +1,7 @@
 ---
 id: propulsion
 num: 6
-title: Propulsion: JetCat P550, 2000 K dash reheat, 6 % rating and the bench-test gates
+title: Propulsion: JetCat P550, ABM-1 R-lite reheat, 6 to 8 % rating and the bench-test gates
 group: Propulsion
 status: draft
 basis: G
@@ -10,13 +10,56 @@ chapters: [inlet_nozzle]
 links: [performance, mass, fuel_thermal, revg]
 reqs: [R3, R5, R6]
 ---
-::key Engine and installation group, Rev G.1 bill | {{mass.engine}}
-::key Reheat module M6 net of relight and controller (hand-typed from REV_G1.md) | 3.32 kg
+::key Reheat module booked, Rev G.2 rc2c (R-lite, G16) | {{g2c.module}}
+::key P(dash) M1.05, 8 km, mid Reynolds, rc2c: 6 % rating / R-lite | {{g2c.dash.a.h8.mid}} / {{g2c.dash.b.h8.mid}}
+::key Engine and installation group, Rev G.1 bill (history) | {{mass.engine}}
+::key Reheat module M6 net of relight and controller, Rev G.1 (history; hand-typed from REV_G1.md) | 3.32 kg
 ::key Wet/dry thrust ratio, M1.1, 9 km, 2000 K (deck) | {{j:ceng:customengine/out/p550.json#geo.9000.ratio|x|2}}
 ::key Reheat fuel flow, 9 km (model) | {{j:ceng:customengine/out/p550.json#fuel.mf_ab_g_s|x|1}} g/s
-::key ABM-1 module, Rev G.2 provisional (hand-typed from REV_G2_PROVISIONAL.md) | {{g2.module}}
-::key P(dash) M1.05, 8 km, Rev G.1, none / mid / full Reynolds loss | {{gd.bill.none}} / {{gd.bill.mid}} / {{gd.bill.full}}
-::status The propulsion is one JetCat P550 turbojet with a dump-type reheat module burning at 2000 K, run at a 6 % rpm rating, for a Mach 1.05 dash at 8 to 9 km. At 9 km and Mach 1.1 the dry engine has T/D well below one (the invention thread's dry T/D is 0.64 to 0.78 at M1.0 to 1.1) and cannot reach Mach 1.0 without reheat; with reheat and the rating the deck gives a wet/dry thrust ratio of {{j:ceng:customengine/out/p550.json#geo.9000.ratio|x|2}} and a thrust-to-drag above one with a probability of {{gd.bill.none}} / {{gd.bill.mid}} / {{gd.bill.full}} at 8 km (no / mid / full Reynolds-index loss, Rev G.1 bill). Nothing here has run on hardware. Two gates decide whether the numbers are real: gate A, a throttled-inlet static test that measures reheat burner efficiency and pressure loss, and gate B, a stepped rating test on a sacrificial engine with an own controller. The P1000 of Rev F.2 is kept in 6.11 as the superseded reference.
+::key ABM-1 module, Rev G.2 provisional (history, superseded by rc2c G16) | {{g2.module}}
+::key P(dash) M1.05, 8 km, Rev G.1 (history), none / mid / full Reynolds loss | {{gd.bill.none}} / {{gd.bill.mid}} / {{gd.bill.full}}
+::status Rev G.2 rc2c propulsion is one JetCat P550 with the ABM-1 R-lite afterburner module ({{g2c.module}} booked; 6 % rating from light-off, 8 % for the dash seconds, 20 s burn lit at Mach 0.9) for a Mach 1.05 dash at 8 km; booking, gates and layout are in 6.0. Dash P(T/D ≥ 1) at 8 km, mid Reynolds weight, is {{g2c.dash.a.h8.mid}} with the 6 % rating alone and {{g2c.dash.b.h8.mid}} with R-lite. Nothing has run on hardware: three gates (A burner stand, B rating, cold-flow nozzle Cv) decide whether the numbers are real. Sections 6.1 to 6.7 are theory valid for any revision; the dash and joint tables in 6.8 and 6.9, the M5/M6 module of 6.10 and the Round 1 and 2 ABM-1 text of 6.12 are Rev G.0/G.1/G.2-provisional history and carry their revision in the heading or caption. The P1000 of Rev F.2 is kept in 6.11 as the reference design.
+
+## 6.0 Rev G.2 rc2c: what the propulsion section now books
+
+**Baseline (this subsection supersedes the Rev G.0/G.1 figures further down).** One JetCat P550 with the ABM-1 R-lite afterburner module, run at a 6 % rpm rating from light-off and an 8 % rating for the dash seconds only (about 8 to 10 s, Gate B), nozzle discharge coefficient 0.99 assumed (cold-flow test pending), 2000 K reheat, **20 s burn limit, lit at Mach 0.9** (burn_time study R3.5 in <code>customengine/abm</code>, afterburner thread, 2026-12-22). Dash Mach 1.05 at 8 km. Booked module mass **{{g2c.module}}** (G16, unconditional; includes 0.10 kg relight and a 0.05 kg engine-controller allowance; 2.80 kg if the rig-gated items clear). Fuel for the 20 s burn is in the {{g2c.tank}} tank of section 15.
+
+| Item | Rev G.2 rc2c | Earlier value (revision) |
+|---|---|---|
+| Engine | one P550, 6 % rating, 8 % for the dash seconds (R-lite) | 6 % only (G.0, G.1); P1000, no reheat (F.2) |
+| Module mass booked | {{g2c.module}} | 3.32 kg (G.1 M6 plus controller); 3.025 kg (G.2 provisional, ABM-1 with O6) |
+| Burn limit and light-off | 20 s, lit at Mach 0.9 | 18 s (G.0 follow-up); 15 s (six-DOF G.0); 13 to 15 s flown |
+| Chain drag at Mach 1.05 | {{g2c.D9}} at 9 km, {{g2c.D8}} at 8 km (chain increment x1.87, CFD-calibrated, k = {{g2c.k}}) | 357 N at 9 km (G.0 chain, before CFD); {{g2c.drag_f2}} at 9 km for F.2 |
+| Bill, ex-C01 | {{g2c.bill}} (+0.55 kg C01 held) | see section 11B for the G.0 and G.1 bills |
+| P(MTOW ≤ 25 kg) | {{g2c.pol.p_le25}} policy growth (P50 {{g2c.pol.p50}}); {{g2c.aud.p_le25}} audited growth (P50 {{g2c.aud.p50}}) | 52 to 57 % (G.2 provisional) |
+
+**Dash and joint probability (Mach 1.05, 8 km, mid Reynolds weight)** from the rc2c chain (<code>revG2/out/rc2.json</code>, <code>docs/revG/REV_G2_RC2.md</code>): P(T/D ≥ 1) is {{g2c.dash.a.h8.mid}} with the 6 % rating and {{g2c.dash.b.h8.mid}} for R-lite (no Reynolds loss {{g2c.dash.b.h8.none}}, full {{g2c.dash.b.h8.full}} for R-lite). Median T/D {{g2c.td.a.h8.mid}} and {{g2c.td.b.h8.mid}}. The joint with the mass cap and the rig priors (flame 0.85, wall 0.99, efficiency 0.92) is {{g2c.joint.a.h8.mid.pol}} (6 %, policy growth) and {{g2c.joint.a.h8.mid.aud}} (6 %, audited growth); {{g2c.joint.b.h8.mid.pol}} and {{g2c.joint.b.h8.mid.aud}} for R-lite. The headline for the propulsion choice is therefore the R-lite joint, and it depends on three unproven things (below).
+
+**What R-lite is worth.** From REPORT_ABM_R3.md (R3.1, 2026-12-22): R-lite = 8 % rating for the dash seconds plus nozzle Cv 0.99 at fixed 2000 K gives +24 N at P50 (P10 +18, P90 +32). The two parts are not equally proven: the 8 % rating contributes about +17 N and can be shown at Gate B; the Cv contribution of about +8 N cannot be shown on the static stand (nozzle pressure ratio about 1.15 against 3.3 to 3.9 in flight) and waits for the cold-flow nozzle test (about $2.2 to 2.8 k, 2 to 3 weeks; buildpack/70). Without Cv the gain is about +17 N, without the 8 % rating about +8 N, without both nothing (REV_G2F_PREP.md, 11:25Z). If Gate B only clears 6 %, the R-lite column collapses toward the 6 % column.
+
+::fig pf:customengine/abm/figL1_levers_8000.png | Thrust levers at Mach 1.05, 8 km: net change in installed thrust (P10 to P90) for each lever against the 492 N P50 baseline. R-lite combines the 8 % rating and the Cv 0.99 nozzle. | Source: customengine/abm/figL1_levers_8000.png (REPORT_ABM_R3.md, PR #92)
+
+**Module as booked for R-lite (R3.2).** Starting from the ABM-1 gross 3.13 kg plus O6 staging and the 26 mm gutter (0.12 kg) and hybrid insulation (0.04 kg), less the removed stock tail pipe and nozzle (0.354 kg), plus 0.10 kg relight, less the 0.08 kg film line, plus the 0.05 kg engine-controller allowance, the net is 3.00 kg. The unconditional trims (diffuser skin, shell as V-band carrier, shared controller board, Cv petal seals +0.03 kg, net of the rest) give **2.96 kg, the booked value**. Items that wait on the rig (second manifold and valve 0.10 kg, nozzle blanket 0.04 kg, second igniter 0.02 kg) would bring it to 2.80 kg; keeping the staging buys flame hold 0.94 instead of 0.82. The controller allowance (0 to 0.10 kg) is an assumption: whether JetCat's own ECU can be re-parameterised for ratings above 83,000 rpm is unpublished.
+
+**Layout in the Rev G.2 tail (R3.3, fit against the actual G.2 long OML table).** Engine exit plane at x 1.85 m, diffuser 0.15 m, burner 0.40 m (Ø127 mm, untapered), convergent nozzle 0.17 m (8 overlapped petals to a Ø90 mm throat), module ends at x 2.57 m. With the earlier 0.20 / 0.40 / 0.12 m split the 127 mm burner is 1.4 mm short of the skin at x 2.45 m; shortening the diffuser to 0.15 m (half-angle 4.4° instead of 3.3°) and lengthening the nozzle to 0.17 m (half-angle 6.2°, Cv unaffected) leaves 0.0 mm slack on the flat (x 2.05 to 2.30 m). The CAD packaging study (section 17) adds 2 mm of skin radius over x 2.05 to 2.45 m as a build tolerance, giving +2.0 mm. Any added insulation, blanket seam or reduced 5 mm gap costs radius directly.
+
+::fig pf:customengine/abm/figG1_g2_tail.png | Rev G.2 tail drawing: ABM-1 127 mm module (diffuser 0.15 m, burner 0.40 m, nozzle 0.17 m) inside the G.2 skin, engine exit plane at x 1.85 m. | Source: customengine/abm/figG1_g2_tail.png (REPORT_ABM_R3.md R3.2/R3.3, PR #92)
+
+::fig pf:customengine/abm/figG2_details.png | Left: flameholder and spray face seen from aft (Ø127 mm bore, 26 mm V-gutter ring, six bars of five orifices, fuel to r ≤ 57 mm). Right: Cv 0.99 one-shot nozzle section (half-angle 6.2°, eight overlapped petals, Ø90 mm wet throat, 170 mm long). Dimensioned CAD input, not CAD. | Source: customengine/abm/figG2_details.png (PR #92)
+
+::fig pf:customengine/abm/figG3_ga.png | General arrangement of the Rev G.2 reheat module and engine in the aft fuselage (FIG G.3). | Source: customengine/abm/figG3_ga.png (PR #92)
+
+**Burn time and light-off (R3.5, burn_time.json).** A 20 s burn at 2000 K costs no liner mass (wall 1,314 K in the hot case against the 1,400 K limit, 0.5 mm Inconel 625 holding 25 s only at the wall limit if the outer layer stays unfuelled, and breaking if the outer-layer factor <i>w</i> exceeds 0.85); the extra fuel is +0.09 kg for 20 s. Light-off at Mach 0.9, 8 km holds with probability 0.83 to 0.87 with the rating on (0.94 at the dash point), needs spark ignition and about 50 % fuel at light-off instead of 15 %, and is marginal at 9 to 10 km. This is the first open item of the afterburner thread: the controller sequence (C5) must be re-run with 50 % light-off fuel and a hard-light check added to Gate A.
+
+::fig pf:customengine/abm/buildpack/figC1_sequence.png | Reheat controller sequence (buildpack 50_CONTROLLER.md): light-off, staging, rating step and shutdown against time. | Source: customengine/abm/buildpack/figC1_sequence.png (PR #92)
+
+**Gates for Rev G.2 (build pack, DRAFT 2026-12-22).** *Gate A* (throttled-inlet static stand at 0.64 and 0.55 bar, stages 0 to 3, 40 to 60 hot runs plus 20 duty runs of 15 s): go if efficiency ≥ 0.72 (amber 0.64 to 0.72), no blow-out above φ = 0.79, light-off 20 of 20, screech < 3 % of p<sub>t7</sub>, p<sub>t7</sub>/p<sub>t5</sub> ≥ 0.87, liner skin ≤ 1,300 K at 15 s, wet/dry thrust ≥ 1.12, outer-layer wall-side rise ≤ 0.8 of bulk; it also decides whether staging (+0.10 kg) is kept. *Gate B* (sacrificial engine, own controller, containment ring): steps +2, +4, +6 % (88,000 rpm) then 10 s holds at +8 % (89,600 rpm) twice, then a proof of 5 s at +11 % (92,100 rpm) on the second engine only; the screen puts the hot Inconel wheel's burst speed near 92,900 rpm. Burst-speed margins (crude centrifugal-stress screen, wheel material unpublished): at 8 % titanium 1.23, aluminium 1.08, hot Inconel 1.04; at 6 % 1.26, 1.10, 1.06. Retire an engine after 150 s above 83,000 rpm (suggested; low-cycle fatigue and creep not computed). If 8 % fails, fly 6 % (R-lite +8 N from Cv only); if even 6 % fails, 4 % and a loss of about 30 dash points (afterburner thread). The cold-flow Cv test (buildpack/70) is the third gate and the only one that can support the 0.99.
+
+**Cost of the programme.** The rig and module bill of materials (rig_bom.csv, estimates except the load-cell and data-acquisition prices from PR #82) totals $32.55 k, $40.7 k with 25 % contingency (afterburner thread; not yet in the cost model of section 19). The Round 1 programme simulation below (de-risk plus flight module, $43 k P50, 14 months P50) is a different, earlier scope and is shown for the schedule spread.
+
+::fig pf:customengine/abm/figs/figR2_cost.png | Cumulative probability of months to complete Gates A and B (left, P50 about 14 months) and programme cost, de-risk plus flight module (right, P50 about $43 k, P10 to P90 $37 to 52 k). | Source: customengine/abm/figs/figR2_cost.png (Round 1 simulation, PR #92; triangular task hours ASSUMED, prices ESTIMATE)
+
+**Unproven or placeholder at rc2c (carried into the risk list of section 25).** (1) Burner efficiency at 127 mm and flame stability at the 26 mm gutter (flame factor 0.85 is a rig prior, reduced from 0.94 for the Mach 0.9 light-off); (2) the 8 % rating and its burst margin (Gate B); (3) nozzle Cv 0.99 at flight pressure ratio (+8 N, cold-flow test); (4) fitted-skin CFD drag and the Reynolds thrust loss exponent (assumed); (5) P550 altitude relight and wheel material (unpublished); (6) the chain-to-CFD calibration of 1.87 is proven only at 9 km, Mach 1.05, and is assumed at 8 km. Sections 6.1 to 6.9 theory stands for every revision; the probability tables in 6.8 and 6.9 and the module in 6.10 are Rev G.0/G.1 history and are labelled where they appear.
 
 ## 6.1 What the engine has to do
 
@@ -161,7 +204,7 @@ At fixed Mach, dynamic pressure is q = ½ γ p M², so drag is proportional to s
 
 The close-out report's reading is that, with the physical Reynolds loss, T/D is flat from 7 to 10 km (1.18 to 1.20 at n = 0.2) and the altitude has almost no dash benefit above 8 km, which is why it recommends flying 7 to 8 km; the Rev G.1 dash probability at 10 km ({{g.pdash.1p05.h10}}) is indeed no better than at 8 km ({{g.pdash.1p05.h8}}) at Mach 1.05 (section 12).
 
-## 6.8 Dash probability against temperature, rating and gain
+## 6.8 Dash probability against temperature, rating and gain (Rev G.0/G.1 tables)
 
 The customengine preliminary study maps P(dash) against reheat temperature and rating at Mach 1.1 (the earlier target) and 9 km. It is a Monte-Carlo with 400 engine draws; the points are 1300, 1400, 1550, 1800 and 2000 K.
 
@@ -192,7 +235,7 @@ The customengine "mid" figure of 96 to 98 % for the design row is not the packag
 
 ::gen p550.meas | Left: 1σ Mach error budget (assumed). Right: 2σ margin each measurement method needs above Mach 1.0, with the Mach 1.03 and 1.05 targets. | ceng:customengine/out/p550c.json
 
-## 6.9 De-risk plan: the two bench-test gates
+## 6.9 De-risk plan: the two bench-test gates (customengine study; G.2 gate criteria in 6.0)
 
 Everything rests on two numbers that are modelled and not measured: the reheat gain (burner efficiency and total-pressure loss at 1.0 to 1.3 bar) and the 6 % rating. The customengine de-risk study (REPORT_P550_DERISK.md) puts a value on each.
 
@@ -242,7 +285,7 @@ The same data re-fit the model's burner efficiency and pressure loss and are fed
 
 ::gen p550.variants | Rev G.1 dash and joint probability at Mach 1.05 and 8 km for the booked bill and the variants (down fins and hatches, the unproven short module M5, smaller tanks), for no, mid and full Reynolds weights. | engine_survey/out/revG_mc.json (variants)
 
-## 6.10 The reheat module M5/M6: design, mass and failure cases (Rev G.1; ABM-1 for Rev G.2 in 6.12)
+## 6.10 The reheat module M5/M6: design, mass and failure cases (Rev G.1 history; ABM-1 R-lite in 6.0 and 6.12)
 
 **Layout.** The module sits in the aft fuselage inside the engine mount tube: a transition diffuser, a film-cooled Inconel 625 liner 97 mm inside diameter (flow area {{j:ceng:customengine/out/p550.json#geo.9000.A_duct_cm2|x|0}} cm²), two V-gutter rings of diameters {{j:ceng:customengine/out/p550.json#flameholder.ring_dias_mm.0|x|0}} mm and 78 mm, four radial spray bars of eight 0.45 mm holes (the injection pressure drop of {{j:ceng:customengine/out/p550.json#fuel.inj_dp_bar|x|2}} bar is low; the report advises 0.30 mm holes or a stepped pump pressure), a surface-discharge igniter with a pilot jet at the first gutter, and a one-shot nozzle.
 
@@ -274,14 +317,14 @@ The booked Rev G.1 module is M6 at 3.02 kg gross plus 0.30 kg relight and contro
 | Surge from pressure spike | core flame-out | ramp rate, nozzle follows fuel, relight |
 | Overspeed or hot-section failure from the rating | rotor burst, loss of aircraft | containment ring (0.5 kg, not booked), overspeed limit in own controller, limited run time |
 
-## 6.11 Superseded reference: JetCat P1000-PRO (Rev F.2)
+## 6.11 Superseded reference: JetCat P1000-PRO (Rev F.2 reference design)
 
 Rev F.2 flew a dry JetCat P1000-PRO of 1,100 N static thrust and 11 kg including accessories, calibrated in the propulsion deck [@JetCatDS; @JetCatTech2023; @JetCat2024] with an installation factor of {{j:prop:propulsion/deck/p1000_summary.json#calib.inst|x|3}}. Its F.2 thrust at Mach 1.1 and 4 km was {{f2.T.h4.m1p1}} against a drag of {{f2.D.h4.m1p1}} (T/D {{f2.td.h4.m1p1}}), the pre-rig Monte-Carlo put P(T/D ≥ 1) there at {{j:prop:propulsion/weight/out/weight.json#mc.4000_1.1.P_TD_ge_1|pct|0}}, and the F.2 engine group was {{f2.mass.engine}} for an airframe of {{f2.mass.total}}, above the 55 lb rule. The closure study and engine survey (section 11B and 25) found no commercial engine that closes 25 kg with a good dry dash probability at 4 km, which is why Rev G changed engine, altitude and thrust augmentation together. The P1000 deck, its EGT-cap analysis (each kelvin of cap worth {{j:prop:propulsion/rig/out/rig.json#egt_sens_N_per_K_4km|x|1}} N at Mach 1.1 and 4 km), the compressor-flow-exponent uncertainty and the thrust-rig plan are the template for the P550 bench tests; the P550 reheat design replaces the P1000 dash-only option (a Rev F.2 study with 1550 K reheat that gave P(T/D ≥ 1) of {{j:base:analysis/revF2_mc_sens.json#dash_dry_vs_reheat.reheat_P_TD_ge_1|pct|0}} against {{j:base:analysis/revF2_mc_sens.json#dash_dry_vs_reheat.dry_P_TD_ge_1|pct|0}} dry for a {{j:base:analysis/revF2_mc_sens.json#dash_dry_vs_reheat.reheat_penalty_kg|kg|1}} penalty). The two Rev F.2 figures below are labelled comparison.
 
 ::gen prop.lapse | [Rev F.2 reference, P1000] Left: bare net thrust against Mach at four altitudes. Right: inlet recovery and ram pressure ratio against Mach. | propulsion/deck (PR #82)
 ::gen prop.mc | [Rev F.2 reference, P1000] Median T/D with P10 to P90 bars against altitude and P(T/D ≥ 1) from the wide pre-rig thrust prior. | propulsion/weight/out/weight.json (PR #82)
 
-## 6.12 The ABM-1 afterburner module (Rev G.2, provisional)
+## 6.12 The ABM-1 afterburner module: Rounds 1 and 2 (Rev G.2 provisional; R-lite booking in 6.0)
 
 PROVISIONAL. Numbers in this subsection are hand-typed from the afterburner thread's reports (<code>customengine/abm/REPORT_ABM.md</code> and <code>REPORT_ABM_R2.md</code>, PR #92, DRAFT REV A, 2026-12-22) and labelled as such; nothing here is a measurement. They replace the M6 design of 6.10 for Rev G.2. The M5/M6 modules of 6.10 are kept as the Rev G.1 history.
 
@@ -331,8 +374,10 @@ PROVISIONAL. Numbers in this subsection are hand-typed from the afterburner thre
 ## 6.13 Open items and source conflicts
 
 ::open Awaiting hardware. No P550 or reheat module has run. The P550 deck is a 0.5 scaling of the P1000 deck (customengine/decks/README.md), not vendor data; the P550 high-altitude envelope, relight limit and wheel material are not published (REPORT_P550_G0.md, REPORT_P550_DERISK.md). Gates A (burner efficiency ≥ 0.72, pt7/pt5 ≥ 0.87) and B (+6 % without vibration or EGT change) are the first two tests of the programme.
-::open Conflict, module mass: bill 3.32 kg (M6 plus controller, Rev G.1), 3.70 kg (Rev G.0), 3.41 kg net and 3.77 kg gross (customengine preliminary design), 2.36 kg for the unproven short module M5. The bill is the booked value; the others are options.
-::open Conflict, reheat duration: 30 s budget (targets and de-risk studies, 0.95 kg of fuel at 45 s), 18 s (follow-up G.0), 13 to 15 s flown in the six-DOF (section 16). The booked tank is {{fuel.tank}} for one dash; two reciprocal runs need two bursts (REV_G0.md disputes).
+::open Conflict, module mass: booked Rev G.2 rc2c {{g2c.module}} (R-lite, G16; 2.80 kg with rig-gated items, 3.00 kg before the unconditional trims); older values 3.025 kg (G.2 provisional), 3.32 kg (M6 plus controller, G.1), 3.70 kg (G.0), 2.79 kg net (ABM-1 Round 1, includes 0.10 relight and 0.10 controller), 2.48 kg (ABM-1b, does not fit), 2.36 kg for the withdrawn short module M5. The bill is the booked value; the others are history or options.
+::open Conflict, reheat duration: Rev G.2 rc2c books a 20 s burn limit (+0.09 kg fuel; 25 s is at the wall limit); earlier figures were 30 s (targets and de-risk studies), 18 s (G.0 follow-up), 15 s (afterburner Round 1 and six-DOF G.0) and 13 to 15 s flown. The booked tank is {{g2c.tank}}; two reciprocal runs need two bursts (REV_G0.md disputes).
+::open Conflict, Rev G.2 dash chance: the chain drag (357 N at 9 km, G.0 chain) was replaced by the CFD-calibrated chain ({{g2c.D9}}), so the 0.83 dash chance of the G.2 provisional set and the 0.99 of the burner-only study no longer hold; rc2c gives {{g2c.dash.a.h8.mid}} (6 %) and {{g2c.dash.b.h8.mid}} (R-lite) at 8 km (REV_G2_SOURCE_CONFLICTS.md, REV_G2_RC2.md). Fitted-skin CFD is still a placeholder.
+::open Source check, R-lite thrust baseline: the afterburner thread quotes 446 N P50 at 9 km (437 N after the owner's rating fix) against the chain's 493 N and the owner's earlier Monte-Carlo 397 N; the largest term is the rating exponent (rating uplift 4 % against 6 % on the deck law), which Gate B measures (REPORT_ABM_R3.md R3.1 section C).
 ::open Conflict, dash probability: 96 to 98 % mid weight in the customengine report against {{gd.bill.mid}} (8 km, mid) in the Rev G.1 Monte-Carlo and 77 % in the Rev G.0 close-out; the differences are the Reynolds weight, drag (customengine model against the Rev G chain with 6 % sigma) and the sampled gain realisation (see section 12). The customengine joint figure of 85 % also uses its own mass distribution (P(≤ 25 kg) 88 %), not the reconciled basis F.
 ::open Conflict, target Mach: the customengine preliminary design sized at Mach 1.1; the project owner chose Mach 1.05 (REPORT_P550_TARGETS.md, REV_G0.md). Several tables above are still at Mach 1.1 and are labelled.
 ::open Conflict, relight: 0.30 kg (G.0 freeze), 0.10 kg (follow-up, through the own controller), rejected in the invention thread's round 3 (no shutdown in the mission); the bill carries 0.30 kg within M6 plus controller.

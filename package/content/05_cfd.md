@@ -4,15 +4,29 @@ num: 5
 title: CFD: OpenFOAM, VLM and DUST
 group: Aerodynamics
 status: draft
-basis: F2
-blurb: Finite-volume Euler method, scheme and mesh choices, verification status, uncertainty bands; low-speed VLM and DUST.
+basis: mixed
+blurb: Finite-volume Euler method, scheme and mesh choices, verification status, uncertainty bands; Rev G.2 rc2c drag story (clean G.0 440 N and F.2 491 N from 3-D Euler against 357 N in the old chain, chain recalibrated x1.87); low-speed canard RANS (PR #95); Rev E sweep as history.
 chapters: [cfd, lowspeed]
 links: [aero, performance]
 ---
 ::key Full-aircraft mesh (Rev E) | 252 to 256 thousand cells, 12.5 mm surface cells (source quote)
 ::key Converged lift slope M1.1 (56 ms, Rev E) | {{j:base:analysis/aerofast/converged_m110.json#CLa|x|2}} per rad
 ::key Neutral point M1.1 (Rev E geometry) | {{j:base:analysis/aerofast/converged_m110.json#NP|m|2}}
-::status The latest converged CFD is Rev E (inviscid Euler, rhoCentralFoam, 252 to 256 thousand cells). The converged Rev F.2 geometry CFD (canard {{f2.geom.canard}}, tip fins, pod, fairing, gear blisters) is in progress in another thread, so every CFD number on this page is a Rev E number, flagged as such. Mesh independence, a second-order scheme at M1.2 and a verification against the Sears-Haack and cone-cylinder benchmarks are not done; the drag uncertainty of about 12 % reflects that.
+::key Clean G.0 drag, 3-D Euler CFD, M1.05, 9 km | {{g2c.drag_g0}}
+::key Clean F.2 drag, same method | {{g2c.drag_f2}}
+::key Old chain drag, G.0 (stale body table) | {{g2c.drag_oldchain}}
+::key Chain calibration on the transonic increment | {{g2c.drag_scale}}
+::key Chain drag at 8 km, M1.05, Rev G.2 rc2c | {{g2c.D8}}
+::status On Rev G.2 rc2c the CFD finding that moved the whole programme is that 3-D Euler CFD of the clean airframe at Mach 1.05, 9 km gives {{g2c.drag_g0}} for G.0 and {{g2c.drag_f2}} for F.2, against {{g2c.drag_oldchain}} from the old evaluation chain, so every earlier dash figure was optimistic. The chain's transonic increment was recalibrated by a factor of {{g2c.drag_scale}} and now gives {{g2c.D8}} at 8 km, Mach 1.05. The calibration is fitted at 9 km, Mach 1.05 only and is assumed at 8 km and Mach 1.1. Drag-reduction experiments (thread "Cut transonic drag with CFD experiments") have delivered one baseline run on the G.2 rc2c geometry and are otherwise pending (5.13). Sections 5.1 to 5.10 are the method, verification and Rev E results and are kept as history and theory; the Rev E numbers are marked as such.
+
+## 5.0 Rev G.2 rc2c: what changed in the CFD basis
+
+1. **Clean-airframe drag.** From cfd/converge (PR #86 branch claude/project-thread-12vjot, 3-D Euler, rhoCentralFoam, medium mesh about 250 thousand cells, 12.5 mm surface cells, 56 ms impulsive start): clean G.0 288 N and clean F.2 303 N of Euler pressure drag at Mach 1.05, 9 km (q 23.7 kPa, S_ref 0.25 m²); friction is added from the chain (G.0 145 N, F.2 180 N, from the converge HANDOFF.md, 2026-12-22). With the chain's friction and the other terms the booked totals are {{g2c.drag_g0}} (G.0) and {{g2c.drag_f2}} (F.2). The old chain gave {{g2c.drag_oldchain}} for G.0.
+2. **Why the chain was low** (docs/revG/REV_G2_SOURCE_CONFLICTS.md and REV_G2F_PREP.md, Rev G.2): the chain's fuselage drag table was a stale Rev D CFD table, 103 N against 215 N in the G.0 CFD body (body pressure drag 215.2 N of 288 N); the CFD body is therefore 112 N higher than the table. Interference of about 98 N between body, wing and fins is the recovery target of the drag-reduction work.
+3. **Recalibration.** The chain's Rev C/D 3-D increment term (wing, fins, canard, junction) is multiplied by `cfd_inc_scale` = {{g2c.drag_scale}}, blended in over Mach 0.95 to 1.0. The fit: F.2 needs 1.90 ((303 - 102.6) / 105.6) and G.0 needs 1.85 ((288 - 102.6) / 100.0), so 1.87 is within 1.5 % of both. Result at Mach 1.05, 9 km: G.2F chain 443.7 N (CFD about 440 N) and F.2 490.0 N (CFD about 491 N); at 8 km the G.2F chain gives 510 N, at Mach 1.10, 9 km 474 N; F.2 gives 563 N at 8 km and 602 N at Mach 1.10 (REV_G2F_PREP.md). The rc2 numbers are 443.8 N at 9 km and 510.3 N at 8 km, k = 1.24 against the 357 N chain (REV_G2_RC2.md).
+4. **Assumed, not demonstrated:** the factor holds for Mach 1.0 and above and at 8 km (only 9 km Mach 1.05 was run); fairing drag 15 N (Euler basis +4 N pending a 3-D run); shaping, fin-sweep and thickness credits are 0 N; the thin-surface and interference drag are not mesh-converged. The Euler CFD has no friction, no inlet spillage and an inlet-subtracted equivalent body, with a plume stand-in only where stated.
+
+::fig base:package/assets/cfd/area_g0_clean.png | Cross-section area distribution of the clean G.0 CFD body against the Sears-Haack ideal (the area-rule picture behind the 215 N body wave drag). | cfd/converge/results/area_g0_clean.png (PR #86, Rev G.0, 2026-12-22)
 
 ## 5.1 What the CFD is for
 
@@ -86,7 +100,7 @@ The uncertainty used downstream is a one-sigma value of about 12 % on drag. It c
 ::gen aero.cfdruns | Pressure drag of the 3-D Euler runs, split by component (M1.1, 3 km, α 0). | analysis/cfd3d_runs.json
 ::gen aero.valid | Fast-model drag error against each CFD run. | analysis/aerofast/validation.json
 
-## 5.6 Rev E results (latest converged CFD)
+## 5.6 Rev E results (history; superseded by 5.11 for drag)
 
 The Rev E sweep covers pitch and sideslip at M1.1, controls (canard and elevon deflection) and a low-speed RANS point. The following are source quotes from the CFD workstream (labelled Rev E; the geometry has the centre fin replaced by tip fins and the canard at the Rev E size):
 
@@ -114,7 +128,57 @@ and the Kutta-Joukowski theorem gives the forces [@Drela; @Raymer]. It has no th
 ::fig base:lowspeed/figs/cl_alpha.png | [Rev E] Low-speed lift curve. | lowspeed/ (Rev E)
 ::fig base:lowspeed/figs/landing_roll.png | [Rev E] Landing roll against touchdown speed. | lowspeed/ (Rev E)
 
-::open Converged Rev F.2 geometry CFD (canard, tip fins, pod, fairing, gear blisters) is in progress in another thread; replace the Rev E tables when it lands.
+## 5.11 Rev G.2 drag story: 3-D Euler CFD against the chain
+
+The Euler pressure drag by component at Mach 1.05, 9 km (cfd/converge split.py, results/split_cv_*_M105_h9_a0_base.json on the PR #86 branch; quoted here because the branch is not in the package alias list):
+
+| Component (Euler pressure drag, N) | G.0 clean | F.2 clean |
+|---|---:|---:|
+| Body (inlet-subtracted equivalent) | 215.2 | 208.4 |
+| Wing | 42.1 | 53.6 |
+| Canard | 8.7 | 21.5 |
+| Tip fins | 22.0 | 19.3 |
+| **Total pressure drag** | **288.0** | **302.8** |
+
+By body station for G.0: nose (x < 0.12 m) 26.6 N, ramp 0.12 to 0.25 m 14.0 N, 0.25 to 0.60 m -3.0 N, 0.60 to 1.10 m 8.2 N, 1.10 to 1.80 m 93.3 N and the aft section 1.80 m to the tail 76.2 N: about 79 % of the body drag (169.5 of 215.2 N) sits at x = 1.10 m and aft, which is where the wing, gear zone and boat-tail interact. The old chain's fuselage table gave 103 N of body wave drag, so it was a stale Rev D table. Mesh convergence of these runs is the coarse/medium/fine family (ratio 1.4, fine about 690 thousand cells) with a Celik GCI tool (gci.py); the Mach 1.05 transonic cases are medium mesh only, so the 12 % drag uncertainty of 5.5 stays.
+
+**Theory: why a body-dominated total is expected.** At Mach 1.05 the wave drag of a slender body follows from the area-rule: with cross-section area S(x), the Ward-Sears-Haack minimum for a given length l and volume is 9&pi;/2 (S_max/l)&sup2; times q, and any departure of the area curve from the Sears-Haack shape (the fairing swell, gear blister, tail cone) adds wave drag. A body-dominated total is therefore a statement about the volume distribution, and the drag-recovery levers are shaping (area distribution, nose bevel, duct ramp) not a smaller wing.
+
+::fig base:package/assets/cfd/area_g0_clean.png | Area distribution of the G.0 clean body against Sears-Haack (repeated from 5.0 for the derivation above). | cfd/converge (PR #86, Rev G.0)
+
+**Effect on the programme** (REV_G2F_PREP.md 11:30Z, Rev G.2). With the CFD-clean 440 N the transonic drag factor is k = 1.23 (440 / 357); with externals (+45 N) and fins out (-9 N) it was 476 N, k = 1.33, which does not close in the six-DOF (break-even k about 1.25 at 8 km). The tank grows with k (+0.86 kg at k 1.33, +0.57 at 1.22). Dash probabilities and mass for the rc2c bill are in section 12; the six-DOF dash matrix is in 16.0.
+
+## 5.12 Low-speed canard CFD (PR #95, Rev F.2 and G.0)
+
+Source: cfd/lowspeed/REPORT.md on branch claude/project-thread-pjkld3 (PR #95, draft, 2026-12-22; figures copied from that branch). Incompressible steady RANS (simpleFoam, k-omega SST, wall functions) at 126 kt (64.8 m/s) sea level, meshes coarse 99 thousand, medium 254 thousand, fine 692 thousand cells (ratio 1.4); force is surface pressure only, so drag is pressure drag. The reference is S 0.25 m², mean chord 0.4835 m and CG x 2.0066 m (the Rev E dash CG, not the G.2 CG); the G.0 wing is 0.20 m² on the same reference, so multiply by 1.25 for wing-referenced values.
+
+Theory: a canard adds lift L_c = q S_c C_Lc at an arm l_c ahead of the CG, so dC_m/d&delta; = (S_c l_c / (S c&#772;)) dC_Lc/d&delta; (1 + a small upwash term). Its wake lowers wing lift (Rev E VLM: 0.80 x), so the net lift changes by at most 0.02 per 10 deg: a moment device, not a lift device. Canard deflection is about a 30 % root-chord pivot, positive trailing edge down.
+
+| Canard effectiveness dC<sub>m</sub> per deg (S 0.25 reference) | &alpha; 0 | &alpha; 4 (medium) | &alpha; 8 | &alpha; 12 | &alpha; 14 |
+|---|---:|---:|---:|---:|---:|
+| F.2 0.068 m², 0 to 10 deg | 0.0086 | 0.0091 | 0.0083 | 0.0048 | 0.0050 |
+| F.2 0.068 m², 10 to 20 deg | 0.0111 | 0.0055 | 0.0001 | 0.0010 | 0.0007 |
+| F.2 0.045 m², 0 to 10 deg | 0.0026 | 0.0034 | 0.0034 | 0.0013 | 0.0012 |
+| F.2 0.045 m², 10 to 20 deg | 0.0055 | 0.0026 | 0.0027 | 0.0015 | 0.0012 |
+| G.0 0.068 m², 0 to 10 deg | 0.0146 | 0.0127 | 0.0135 | 0.0103 | 0.0098 |
+| G.0 0.068 m², 10 to 20 deg | 0.0112 | 0.0046 | 0.0018 | 0.0020 | 0.0026 |
+
+Findings (from the report): (a) the 0.068 m² canard gives **2.7 x** the moment of the 0.045 m², more than the 1.5 x area ratio, because the small canard is partly stalled by &alpha; 4 plus 10 deg; (b) **both saturate past about 10 deg**: beyond 10 deg the canard adds little once &alpha; is 4 deg or more; (c) the G.0 slope is larger than F.2 (0.0127 against 0.0091 per deg) partly because the moments use the unchanged reference CG; (d) at 125 kt (q 2,533 Pa) the moment per 10 deg is 27.9 N m (20.6 lbf ft) for F.2 0.068 m², 10.4 N m (7.7 lbf ft) for F.2 0.045 m² and 38.9 N m (28.7 lbf ft) for G.0 0.068 m²; (e) lift is linear to &alpha; 14 (F.2) and 18 (G.0) with **no pitch-up onset found**, unlike Rev E.6 (about 9 deg), but steady RANS can miss unsteady separation, so the SAS alpha limiter stays; (f) the bare airframe is statically unstable at the reference CG (C<sub>m&alpha;</sub> about +0.033 per deg). Grid convergence (F.2, &alpha; 4): C<sub>L</sub> 0.1153 / 0.1465 / 0.1505 coarse/medium/fine, GCI 0.5 % (use 3 %); C<sub>m</sub> 0.1143 / 0.1188 / 0.1210, GCI 2.3 %; coarse C<sub>L</sub> is 23 % low. Uncertainty: use &plusmn;15 % on canard dC<sub>m</sub> in the Monte-Carlo. Not modelled: ground effect, gear down (blisters only) and other speeds.
+
+The report recommends 0.068 m² with a plan for 10 to 12 deg, and asks the six-DOF to confirm; the six-DOF G.2 report applies a x1.40 canard moment re-reference and not yet the x1.59 at M < 0.3 from this CFD (16.0). The earlier gear-thread statement that the six-DOF canard moment was 8 times below CFD is on the Rev E calibration and is superseded by these runs (13.5).
+
+::fig base:package/assets/cfd/ls_g0_canard_eff.png | Rev G.0 canard effectiveness against angle of attack, 0.068 m² (low-speed RANS, 126 kt). | cfd/lowspeed/figs/g0_canard_eff.png (PR #95)
+::fig base:package/assets/cfd/ls_f2_canard_eff.png | Rev F.2 canard effectiveness, 0.045 and 0.068 m². | cfd/lowspeed/figs/f2_canard_eff.png (PR #95)
+::fig base:package/assets/cfd/ls_g0_sweep.png | Rev G.0 lift, moment and drag against angle of attack for canard 0, 10 and 20 deg. | cfd/lowspeed/figs/g0_sweep.png (PR #95)
+::fig base:package/assets/cfd/ls_f2_sweep.png | Rev F.2 lift, moment and drag sweeps. | cfd/lowspeed/figs/f2_sweep.png (PR #95)
+
+## 5.13 Drag-reduction experiments ("Cut transonic drag with CFD experiments")
+
+Status at 2026-12-22: **pending.** The thread's output folder /mnt/project-files/cfd_dragcut/results holds one completed run and a log. Run cv_g2c_g2c_M105_h8_a0 (Rev G.2 rc2c geometry, Mach 1.05, 8 km, q 27.5 kPa, 255 thousand cells, 2,210 s of wall time) gives a Euler pressure drag of {{j:pf:cfd_dragcut/results/runs_dragcut.jsonl#F.0|N|0}} (body 327 N, wing 35 N, canard 5 N, up fins 17 N; down fins deleted). That is pressure drag only; friction and the other chain terms are not included, so it is not comparable with the 510 N chain total at 8 km. A 45 deg fin-sweep variant had meshed (257 thousand cells) when the log ends; no variant result exists yet. No drag reduction (shaping, fin sweep, thickness) is booked: the credit is 0 N in the rc2c tables.
+
+::open Rev E tables in 5.6 are history: the clean G.0 and F.2 Euler drag is in 5.11; the G.2 rc2c baseline at 8 km and the drag-cut variants (5.13) are the next replacements. Fairing and gear-blister CFD on G.2 is still missing (fairing drag 15 N placeholder).
+::open Calibration x1.87 holds only at 9 km, Mach 1.05; check at 8 km and Mach 1.10 and with the G.2 body (2.57 m). Body wave drag in the chain was a stale Rev D table (103 N against 215 N CFD).
+::open Source conflict: PR #95 reports a moment reference CG of 2.0066 m (Rev E dash CG); the rc2c CG differs, so low-speed moments must be re-referenced with C<sub>m</sub>' = C<sub>m</sub> + (x_cg - x_ref)/c&#772; C<sub>N</sub> before use.
 ::open Pitch-up above α of about 9° on the Rev E geometry: confirm on Rev F.2 and with a vortex-breakdown-capable method.
 ::open Mesh independence (fine mesh at M1.1 and M1.2) and a second-order scheme at M1.2.
 ::open Euler verification on a Sears-Haack body and a cone-cylinder (Taylor-Maccoll) to put an error band on the wave drag.

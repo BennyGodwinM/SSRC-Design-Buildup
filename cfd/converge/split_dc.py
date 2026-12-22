@@ -18,7 +18,8 @@ def run(case_name, alt, M, csv="/mnt/project-files/cadasm/g2/area_curve_G2_long.
     lab[ex & (c[:, 0] >= 1.2)] = "wing"
     lab[ex & (c[:, 0] >= 2.1) & (c[:, 2] > 0.035) & (np.abs(c[:, 1]) > 0.17)] = "fin"
     lab[(c[:, 0] >= L - 0.012)] = "plume"
-    out = {"case": case_name, "t": t, "q": fs["q"], "D_total_N": float(Dx.sum()), "by_component_N": {k: float(Dx[lab == k].sum()) for k in ("body", "canard", "wing", "fin", "plume")}, "body_by_x_N": {}}
+    lab[(np.abs(c[:, 0] - L) < 0.0015) & (r > 0.036)] = "base"        # annulus between body end and plume exit (airframe)
+    out = {"case": case_name, "t": t, "q": fs["q"], "D_total_N": float(Dx.sum()), "by_component_N": {k: float(Dx[lab == k].sum()) for k in ("body", "canard", "wing", "fin", "base", "plume")}, "body_by_x_N": {}}
     bd = lab == "body"
     for lo, hi in ((0, .12), (.12, .25), (.25, 1.10), (1.10, 1.80), (1.80, 2.30), (2.30, 2.56), (2.56, 9)):
         m = bd & (c[:, 0] >= lo) & (c[:, 0] < hi); out["body_by_x_N"][f"{lo}-{hi}"] = float(Dx[m].sum())

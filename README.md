@@ -11,9 +11,9 @@ Design of a 25 kg (55 lb) air-breathing RC aircraft for the Boom Supersonic priz
 ## Status snapshot
 
 <!-- BEGIN GENERATED:status -->
-Status date **2026-12-22** (data updated 2026-12-22T10:10Z). Baseline: SSRC-1 Rev E.6 (Rev F integration now closing mass; was Rev E.4) (canard-delta, layout C, up/down tip fin pairs, 5 km / ~50 kPa dash limit): single JetCat P1000-class turbojet (1100 N / 247 lbf static), L 2.8 m (9.2 ft), mass 28.46 kg Rev E.6 baseline (25.72 kg best case with rail launch and levers L3-L5, 25.92 kg with dolly + skid) vs the 25.0 kg Boom rule and our 24.9 kg target, design point M1.1, test altitude 4-5 km (13-16 kft).
+Status date **2026-12-22** (data updated 2026-12-22T11:10Z). Baseline: SSRC-1 Rev E.6 (Rev F integration now closing mass; was Rev E.4) (canard-delta, layout C, up/down tip fin pairs, 5 km / ~50 kPa dash limit): single JetCat P1000-class turbojet (1100 N / 247 lbf static), L 2.8 m (9.2 ft), mass 28.46 kg Rev E.6 baseline (25.72 kg best case with rail launch and levers L3-L5, 25.92 kg with dolly + skid) vs the 25.0 kg Boom rule and our 24.9 kg target, design point M1.1, test altitude 4-5 km (13-16 kft).
 
-- Tasks: **37 of 94 done**, 15 in progress, 16 on hold, 19 planned, 7 cancelled. Mean completion 60 %.
+- Tasks: **38 of 95 done**, 15 in progress, 16 on hold, 19 planned, 7 cancelled. Mean completion 61 %.
 - Next milestone: **2026-12-30 Rev F mass closed under 55 lb with margin (estimate)**.
 
 **Active now**
@@ -37,20 +37,20 @@ Status date **2026-12-22** (data updated 2026-12-22T10:10Z). Baseline: SSRC-1 Re
 | W19 | Deliverables: Rev E report, deck, workbook, HTML review | on-hold | 95 | Claude (docs) |
 | W25 | Outboard tip fins vs centre fin: roll authority trade | on-hold | 95 | Claude (fin) |
 | W26 | Rev E.4 integration: tip-fin baseline, dash limit, chapter rebuild | on-hold | 85 | Claude (Rev E integration) |
-| F01 | Close mass under 55 lb as Rev F integration | in-progress | 80 | Claude (Rev F integration) |
+| F01 | Close mass under 55 lb as Rev F integration | in-progress | 85 | Claude (Rev F integration) |
 | F03 | Lighten wing, fuselage and joints | in-progress | 80 | Claude (structures) |
-| F05 | Design lightest retractable landing gear | in-progress | 75 | Claude (gear) |
-| F06 | Converge transonic and low-speed CFD | in-progress | 60 | Claude (CFD) |
+| F05 | Design lightest retractable landing gear | in-progress | 90 | Claude (gear) |
+| F06 | Converge transonic and low-speed CFD | in-progress | 70 | Claude (CFD) |
 | F07 | Build six-DOF flight simulation | in-progress | 90 | Claude (flight dynamics) |
 | F09 | Design thrust rig and engine tests | in-progress | 75 | Claude (propulsion) |
 | F12 | Flight test plan | in-progress | 60 | Claude (flight test) |
 | F17 | Assemble detailed design package (HTML master and sub-sections, NTRS-style report, sectioned deck) | in-progress | 55 | Claude (documentation) |
 | F18 | Run low-speed canard and takeoff CFD | in-progress | 5 | Claude (CFD) |
 | F19 | Architecture-level mass closure study | in-progress | 5 | Claude (mass) |
-| F20 | Design custom lightweight engine | in-progress | 50 | Claude (concept) |
-| F21 | Invent ways to hit 55 lb (Rev G concept) | in-progress | 50 | Claude (concept) |
-| F22 | Rev G.0 parameters and analysis chain | in-progress | 50 | Claude (Rev G) |
+| F20 | Design custom lightweight engine | in-progress | 75 | Claude (concept) |
+| F22 | Rev G.0 parameters and analysis chain | in-progress | 70 | Claude (Rev G) |
 | F23 | Fly high-altitude dash and return | in-progress | 5 | Claude (Rev G) |
+| F24 | Cut transonic drag with CFD experiments | in-progress | 10 | Claude (CFD) |
 
 **Decisions** (latest first)
 
@@ -58,6 +58,7 @@ Status date **2026-12-22** (data updated 2026-12-22T10:10Z). Baseline: SSRC-1 Re
 - 2026-12-22: Program estimate (PR #84, option D-F, team of 3 at 20 h/week): cost P50 $209k, P80 $224k; Boom attempt complete P50 2029-06-16, P80 2029-12-24. Lean dry option D-L: $148k, P50 2028-12-19. Reheat adds about $9k and 8 weeks. Estimates only; 58% of the core bill is assumed. (Cost thread)
 - 2026-12-22: Provisional Rev G.2 is the working baseline (e540b34): P550 plus 127 mm dash afterburner, bill 23.82 kg, MTOW P50 24.85 kg, dash M1.05 at 8 km. (Coordinator)
 - 2026-12-22: Rev G.2 rc1 is the working baseline (47aba85): fuselage 2.57 m, bill 24.07 kg, MTOW P50 25.11 kg. Supersedes the provisional G.2 (e540b34). (Coordinator)
+- 2026-12-22: Dash criterion defined from the six-DOF: at least 5 s above M1.02 within a 20 s afterburner burn lit from M0.9 at 8 km. Design-chain drag recalibrated to CFD; thrust model corrected upward. (Coordinator)
 - 2026-12-21: Pause lifted early by Benny: full speed, as many threads as needed; new threads only (old ones stay closed). Goal: full detailed, build-ready design package. (Benny)
 - 2026-12-21: Benny: landing gear must be retractable. Rail, dolly and skid launch options dropped; gear task is now lightest retractable gear. (Benny)
 - 2026-12-21: Design must be manufacturable in amateur workshops. (Benny)
@@ -271,12 +272,12 @@ Interactive version: [Gantt chart](https://bennygodwinm.github.io/SSRC-Design-Bu
 
 | ID | Task | Start | End | Progress | Status | Depends on | PRs |
 |---|---|---|---|---|---|---|---|
-| F01 | Close mass under 55 lb as Rev F integration | 2026-12-21 | 2026-12-26 | `████████░░` 80 % | in-progress | - | #74 |
+| F01 | Close mass under 55 lb as Rev F integration | 2026-12-21 | 2026-12-26 | `████████░░` 85 % | in-progress | - | #74 |
 | F02 | Merge workstreams into one baseline | 2026-12-21 | 2026-12-24 | `██████████` 100 % | done | - | #75 |
 | F03 | Lighten wing, fuselage and joints | 2026-12-21 | 2026-12-26 | `████████░░` 80 % | in-progress | F01 | #76 |
 | F04 | Lighten avionics, servos and power | 2026-12-21 | 2026-12-26 | `██████████` 100 % | done | F01 | #78 |
-| F05 | Design lightest retractable landing gear | 2026-12-21 | 2026-12-26 | `████████░░` 75 % | in-progress | F01 | #81 |
-| F06 | Converge transonic and low-speed CFD | 2026-12-21 | 2026-12-30 | `██████░░░░` 60 % | in-progress | - | #91, #92 |
+| F05 | Design lightest retractable landing gear | 2026-12-21 | 2026-12-26 | `█████████░` 90 % | in-progress | F01 | #81 |
+| F06 | Converge transonic and low-speed CFD | 2026-12-21 | 2026-12-30 | `███████░░░` 70 % | in-progress | - | #91, #92 |
 | F07 | Build six-DOF flight simulation | 2026-12-21 | 2026-12-31 | `█████████░` 90 % | in-progress | F06 | #80 |
 | F08 | Build CAD assembly and drawing set | 2026-12-21 | 2027-01-02 | `██████████` 100 % | done | F02 | #77 |
 | F09 | Design thrust rig and engine tests | 2026-12-21 | 2026-12-28 | `████████░░` 75 % | in-progress | - | #82, #92 |
@@ -290,10 +291,11 @@ Interactive version: [Gantt chart](https://bennygodwinm.github.io/SSRC-Design-Bu
 | F17 | Assemble detailed design package (HTML master and sub-sections, NTRS-style report, sectioned deck) | 2026-12-21 | 2027-01-16 | `██████░░░░` 55 % | in-progress | F01 | #87 |
 | F18 | Run low-speed canard and takeoff CFD | 2026-12-22 | 2026-12-31 | `░░░░░░░░░░` 5 % | in-progress | F06 | - |
 | F19 | Architecture-level mass closure study | 2026-12-22 | 2026-12-31 | `░░░░░░░░░░` 5 % | in-progress | F01 | - |
-| F20 | Design custom lightweight engine | 2026-12-21 | 2027-01-09 | `█████░░░░░` 50 % | in-progress | F01, F09 | #92 |
-| F21 | Invent ways to hit 55 lb (Rev G concept) | 2026-12-21 | 2027-01-09 | `█████░░░░░` 50 % | in-progress | F01 | #91 |
-| F22 | Rev G.0 parameters and analysis chain | 2026-12-22 | 2027-01-09 | `█████░░░░░` 50 % | in-progress | F21 | #77, #96 |
+| F20 | Design custom lightweight engine | 2026-12-21 | 2027-01-09 | `████████░░` 75 % | in-progress | F01, F09 | #92 |
+| F21 | Invent ways to hit 55 lb (Rev G concept) | 2026-12-21 | 2027-01-09 | `██████████` 100 % | done | F01 | #91 |
+| F22 | Rev G.0 parameters and analysis chain | 2026-12-22 | 2027-01-09 | `███████░░░` 70 % | in-progress | F21 | #77, #96 |
 | F23 | Fly high-altitude dash and return | 2026-12-22 | 2027-01-09 | `░░░░░░░░░░` 5 % | in-progress | F07, F21 | - |
+| F24 | Cut transonic drag with CFD experiments | 2026-12-22 | 2027-01-02 | `█░░░░░░░░░` 10 % | in-progress | F06 | - |
 
 **Program estimate: build and test (ESTIMATE, PR #84, team of 3 at 20 h/week, option D-F)**
 
@@ -345,7 +347,8 @@ Interactive version: [Gantt chart](https://bennygodwinm.github.io/SSRC-Design-Bu
 | R30 | Rev G resize drag saving unconfirmed | high / high | CFD at Rev G geometry, M1.05 (F06). |
 | R31 | Landing from high altitude not reliable in the sim | medium / high | Dash-and-return study (F23). |
 | R32 | Flight above 18,000 ft needs a range and 20 km links | high / high | Range access and FAA path (T45); link design in avionics. |
-| R33 | Clean Rev G drag 440 N vs 357 N in chain: dash chance under 10 % | high / high | Area-rule shaping and extra reheat thrust (PR #91, PR #92); F.2 comparison CFD; recalibrate design chain drag. |
+| R33 | Transonic drag under-predicted: joint dash and mass probability 3-8 % | high / high | Cut transonic drag with CFD experiments (F24): fin sweep, thinner surfaces, junction fillets. Body area-rule shaping gives at most 10-15 N. |
+| R34 | Touchdown up to 154 kt and 2,800-3,000 ft strip needed without chute | high / medium | Range and site selection (T45); chute carried. |
 <!-- END GENERATED:schedule -->
 
 ## Pull requests

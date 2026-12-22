@@ -1,0 +1,63 @@
+# G.2 CG travel without ballast (13:30Z) — interim, NOT rebooked
+CG from the rc4 mass table (G2C, 23.96 kg incl. contingency, tank 4.95 kg at centroid x 0.935 m); landing = 0.45 kg left (0.30 reserve + 0.15 unusable). Six-DOF trim window (their numbers): CG 1.50-1.60 m, neutral point about 1.54 m (low-speed CFD, medium mesh, free air, interim). The chain stability model gives a neutral point about 0.29 m further aft (1.83 m at M0.3), so it cannot be used for the absolute window; its derivative with wing position is usable (wing +0.06 m gives NP +0.056 m).
+
+## Finding: the reheat module is booked at x = 2.60 m (beyond the 2.57 m tail)
+Row P08 (revf.py, Rev F placeholder, ASSUMED) has the 2.96 kg module at x 2.60 m. The module is 0.72 m long behind the engine (tail gap 0.72 m), so spans about x 1.85-2.57 and its centroid is about 2.2-2.3 m (nozzle and flame holder aft). Using 2.25 m moves the CG 0.043 m forward at full and 0.053 m forward at landing. This one correction is most of the gap, and it is a booking error in my own table, not a design change.
+
+| Option (cumulative where marked +) | Full CG | Landing CG | Travel |
+|---|---|---|---|
+| As booked (module at 2.60) | 1.496 | 1.626 | 0.130 |
+| Module at its real centroid 2.25 | 1.453 | 1.573 | 0.120 |
+| + reserve fuel in the nose cell (x 0.30) | 1.453 | 1.558 | 0.105 |
+| + tank centroid aft to 1.05 | 1.477 | 1.573 | 0.096 |
+| + 0.75 kg ballast at x 0.3 (the six-DOF fix) | 1.418 | 1.526 | 0.108 |
+| + engine and module forward 0.07 m | 1.429 | 1.543 | 0.114 |
+| + 0.7 kg avionics from x 0.45 to 0.15 | 1.444 | 1.562 | 0.118 |
+| No module move: reserve nose + tank 1.05 + avionics | 1.511 | 1.601 | 0.089 |
+| No module move: 0.75 kg ballast | 1.460 | 1.577 | 0.117 |
+
+## Reading
+- Fuel sequencing and tank shape reduce travel (not position): emptying the aft cells first and keeping the reserve in the nose cell gives -0.015 m at landing, free in mass. Moving the tank centroid aft from 0.935 to 1.05 m (a fuller aft annulus, x 0.9-1.28 m has only about a third of the volume, so 1.0-1.05 is the practical limit) reduces travel by 0.01 m and raises the full CG 0.024 m.
+- Travel cannot be cut below about 0.09 m without moving mass; the window is 0.10 m, so the CG must be placed accurately; the lever that places it is the fuel centroid (full CG) and the module/engine/avionics position (empty CG).
+- With the module at its real position the landing CG is 1.56-1.57 m, inside the window with the sequencing change, but the full CG falls to 1.45-1.48, below the 1.50 lower limit (canard saturated at takeoff rotation). Then aft ballast-free options are: tank centroid aft (+0.024 m), wing position, or accept the module at 2.4 m. Net: the window can be met with no ballast if the module is 2.25-2.40 m, the reserve is in the nose and the tank centroid is 1.0-1.05 m; ballast is not needed.
+- Wing aft by 0.06 m moves NP about +0.056 m (chain derivative), equivalent to moving the whole window aft; it costs nose-gear load margin (axle limit +0.03 to +0.085 m), puts the rear spar frame deeper in the hot bay, and changes the fin arm. Keep as second lever.
+- Costs: module position change 0 kg; nose-cell reserve plumbing (a separate 0.10 L sump with a pickup) about +0.02 kg; tank reshaping 0 to +0.03 kg; avionics move needs harness length (+0.02 kg) and nose space (nose gear at 0.30 m); engine forward 0.07 m is +14 N tail drag (rejected earlier).
+
+## Check needed
+Module mass distribution (liner, flame holder, nozzle, controller, pump) from the afterburner thread; real x of each; the engine x (1.642 is the casing centre at the master station); the six-DOF CG window re-derived with the corrected CG and the fine-mesh neutral point. I have not rebooked P08's x.
+
+## 13:40Z: reply to the six-DOF target (full 1.49-1.50, landing 1.54-1.55, travel <= 0.06 m, floor 1.48 m)
+Fixed mass cannot change travel. Travel = F_burn x (x_landing - x_fuel_centroid) / M_full, so only the fuel centroid and the burn change it; moving batteries, avionics or the chute aft or forward slides both ends together. For 0.06 m travel with landing CG 1.55 m the fuel centroid must be at 1.23 m (F_burn 4.5 kg, M 24 kg): the tank annulus ends at x 1.21-1.28 m (the engine casing starts at about 1.4 m), so the centroid is at most about 1.0-1.05 m and the floor is travel 0.08 m with the reserve in the nose cell. Wing aft moves NP and the whole window together (window width unchanged), so it does not close a width problem; it only slides it.
+Layout that gets close (module at 2.25 m, tank centroid 1.05 m, reserve 0.45 kg in the nose cell, 0.7 kg avionics 0.45 -> 0.15 m): full CG 1.466 m, landing 1.547 m, travel 0.081 m. Landing meets the 1.55 m target; full tank is 0.014 m below the 1.48 m floor.
+Closing the last 0.015-0.03 m: the canard. From the six-DOF trim figures (+14.8 deg at 1.45, +10.0 at 1.48, -2.8 at 1.56) the canard needs 1.6 deg per cm of CG. A canard 1.3x area (0.090 m2) brings the floor to 1.46 m and 1.64x (0.112 m2) to 1.44 m (deflection scales with 1/area, saturation 10 deg kept); cost +0.08 / +0.15 kg (3.5 kg/m2), canard pressure drag +2 / +5 N (8 N at 0.068 m2), the bigger canard also moves the NP forward by an unknown amount (landing limit tighter), a larger servo load, and ground-effect and fine-mesh numbers can change it. A longer travel does not help (CFD: the canard saturates near 10 deg). Draw the layout from: tank centroid 1.0-1.05 m (needs the aft annulus filled first, 0.00-0.03 kg), nose reserve sump +0.02 kg, avionics forward +0.02 kg harness, canard 0.090-0.112 m2 (+0.08-0.15 kg). Total mass +0.12 to +0.22 kg, drag +2 to +5 N, versus 0.75 kg ballast (+0.75 kg).
+
+## 13:50Z: module rebooked at x 2.16 m (G18, rc5 prep); layout proposal
+Component data (customengine/abm/CG_ITEMS.md): module net 2.956 kg at 2.16 m. G18 sets P08 x = 2.16 (mass 2.96 as booked). Bill CG now full 1.441 m, landing (0.45 kg left) 1.558 m, travel 0.117 m.
+| Layout | Full CG | Landing CG | Travel |
+|---|---|---|---|
+| Booked (G18) | 1.441 | 1.558 | 0.117 |
+| + reserve in nose sump + tank centroid 1.05 m | 1.464 | 1.543 | 0.078 |
+| + avionics 0.7 kg forward 0.45 -> 0.15 m | 1.456 | 1.532 | 0.076 |
+| (reserve + tank 1.05) + 0.5 kg battery pack moved aft 0.45 -> 0.90 m | about 1.473 | about 1.554 | 0.078 |
+| Target (six-DOF) | 1.49-1.50 | 1.54-1.55 | <= 0.06 |
+Proposal: nose reserve sump, aft-first tank (centroid 1.0-1.05 m), battery pack (0.5 kg) behind the nose gear bay at x 0.9 m instead of 0.45 m, avionics where they are: full 1.47, landing 1.55, travel 0.078. The 0.06 m target is not reachable (the fuel centroid would have to be 1.23 m). Remaining gap to the 1.48 m floor is 0.01 m: canard 0.079 m2 (x1.16, +0.04 kg, +1 N) by the 1.6 deg per cm slope. Mass cost of the layout: sump +0.02, harness +0.02, canard +0.04 = +0.08 kg, which is NOT booked. Needs: battery position vs nose-gear stowage and the CG-in-nose-gear-load check; fuel tank aft-first plumbing; NP shift with the larger canard.
+
+## 15:40Z REWORK on the revised target (six-DOF 15:15Z): full >= 1.48 (1.49-1.50 wanted), landing 1.55-1.58 (aim 1.57-1.58), canard 0.068 m2 unchanged
+The aft end is stability-limited, the canard is linear and unsaturated nose-down. Window 0.08-0.10 m vs travel floor 0.078 m: slide the whole range aft. From the booked 1.441 / 1.558 m (G18), a fixed-mass moment of about +0.6 kg.m is needed after the nose sump and the tank centroid at 1.05 m (which give 1.464 / 1.543 m).
+| Option | Full | Landing | Travel | Mass cost | Notes |
+|---|---|---|---|---|---|
+| A0 nose sump + aft-first tank (centroid 1.05) | 1.464 | 1.543 | 0.078 | +0.02 | |
+| A1 + battery packs and ECU pack (0.70 kg) 0.45 -> 1.15 m | 1.485 | 1.568 | 0.083 | +0.04 | harness, insulation |
+| A2 + small avionics (Y96, Y97, DC-DC, PDB, RX, FTB, 0.14 kg) to 1.15 m | 1.487 | 1.571 | 0.084 | +0.04 | |
+| B engine, module, firewall, chute aft 0.07 m (fuselage 2.64 m), with A0 | 1.487 | 1.570 | 0.084 | +0.04 to +0.07 | |
+| B' B + tank annulus extended aft by 0.07 m (centroid 1.085) | 1.494 | 1.570 | 0.076 | +0.05 to +0.08 | |
+| B 0.13 m (fuselage 2.70 m, the carried shaping option) with A0 | 1.507 | 1.595 | 0.088 | +0.07 to +0.10 | landing too far aft |
+Recommendation: B' (or B). Moving the engine and module aft 0.07 m is a tail lengthening of 0.07 m (fuselage 2.64 m), the same measure as the carried 2.70 m shaping option at 54% of its length; it needs no battery relocation, keeps the avionics in the pod, and costs +0.05 to +0.08 kg (skin and frames +0.05, duct liner +0.01, sump 0.02) with drag about neutral (friction +4-5 N at 8 km (65 N/m), against the shaping credit of -5 to -7 N scaled from the 2.7 m plug's -10 to -14 N Euler number; not booked). It gives full 1.49, landing 1.57, travel 0.076-0.084. Fallback A2: packs and small avionics aft to x 1.15 m behind the tank bulkhead (+0.04 kg harness and insulation), but it takes 0.3-0.6 L of annulus volume (tank margin is 0.43 L at 6.87 L CAD vs 6.44 L needed) and puts Li packs 0.25 m from the engine face (casing hot): needs a thermal check.
+Moves that do NOT help: wing station (wing + root frames + gear ring about 1.9 kg: +0.005 m CG per 0.06 m), chute (already at 2.42 m), batteries forward (the earlier proposal, reversed now).
+Check items: nose-gear load fraction with mains axle at 1.67 m: 13% at full and 7% at landing CG 1.57 (was 8% at 1.558); with 7% the steering margin is thin, verify with gear thread; module/engine move against the CAD rear spar frame x 2.09 m and the chute hardpoint x 1.85 m; six-DOF takeoff runs at 1.49 m and the landing runs at 1.57-1.58 m. Not booked.
+
+## 15:50Z: gear thread on B' (CG 1.494 / 1.570 m)
+Mains axle stays at x 1.67 m (nose load 14.4% full, 8.2% landing, as already accepted; tipback 18.1 deg); leg height 0.33 -> 0.35 m for tail scrape with the 2.64 m body (+0.01 kg, add to B' cost: +0.06 to +0.09 kg); fairing and fold unchanged; steering by differential brake first, nose wheel second. OPEN RISK: takeoff rotation with the weak canard and a 0.176 m arm from CG to mains may need far more than 117 kt (rough scaling about 175 kt, unsimulated); six-DOF runs rotation at CG 1.49 m first. B' is the planned layout for rc5, NOT booked until that result is in; fixes if rotation fails: elevon assist, ground incidence, axle position, canard (the 0.079 m2 option returns).
+
+## 16:00Z: rc5 planned layout = B' + nose leg +60 mm (not booked)
+Six-DOF takeoff at CG 1.49 m with the canard limited by stall (about 16 deg local incidence, ASSUMED, low-speed CFD to verify): liftoff 128/132/133 kt (P50/P90/P99) as is; nose leg +60 mm 118/121/123 kt; +30 mm 122/125/127; axle 1.652 m 124/126/129; canard x1.16 124/125/127. Gear thread: nose leg +60 mm with mains height 0.35 m: gear plus chute 1.96 kg (+0.02 on 1.94, includes the +0.01 for leg height), nose pocket aft edge 0.725 -> 0.765 m (0.04 L tank volume), bay drag +0.3 N, nose load 13.3% full / 7.1% landing, tail strike margins unchanged (16.7 / 16.3 deg), nose wheel bearing spin test to 32,000 rpm; up to +100 mm possible (0.07 L). B' total mass cost: body +0.05 to +0.08, sump 0.02, gear +0.02 = +0.09 to +0.12 kg, drag about neutral.

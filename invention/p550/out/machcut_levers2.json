@@ -1,0 +1,26 @@
+{
+ "A fairings 100 mm forward (wing fixed)": {
+  "SM10": 392.9,
+  "SM25": 237.6
+ },
+ "B fairings 100 mm aft": {
+  "SM10": 319.5,
+  "SM25": 189.6
+ },
+ "C fairings 40 % longer, same volume (slender)": {
+  "SM10": 223.6,
+  "SM25": 116.0
+ },
+ "D fairings 50 % lower and 20 % narrower": {
+  "SM10": 249.2,
+  "SM25": 136.5
+ },
+ "E fairings 30 % lower and 40 % longer": {
+  "SM10": 224.3,
+  "SM25": 116.0
+ },
+ "F fairings 30 % lower and 20 mm inboard": {
+  "SM10": 275.0,
+  "SM25": 156.8
+ }
+}

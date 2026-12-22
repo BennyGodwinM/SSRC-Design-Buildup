@@ -1,0 +1,63 @@
+{
+ "dash": {
+  "swell 0 %": {
+   "7000": 0.83365,
+   "8000": 0.852725
+  },
+  "swell +0.8 % (15 mm radius)": {
+   "7000": 0.8117,
+   "8000": 0.835575
+  },
+  "swell +1.7 % (30 mm radius)": {
+   "7000": 0.77935,
+   "8000": 0.80555
+  }
+ },
+ "rows": [
+  {
+   "case": "G.0 as frozen",
+   "shift": 0.0,
+   "P50": 25.77,
+   "Pmass": 0.259,
+   "dash": 0.77,
+   "joint": 0.19943000000000002,
+   "joint_swell30": 0.19943000000000002
+  },
+  {
+   "case": "+ analysed levers (down fins, hatches) + analytic fuel levers - gear/chute +0.5 - swell skin 0.1",
+   "shift": 0.5500000000000002,
+   "P50": 25.22,
+   "Pmass": 0.4311428571428575,
+   "dash": 0.835575,
+   "joint": 0.3602521928571431,
+   "joint_swell30": 0.34730712857142887
+  },
+  {
+   "case": "+ conditional: lighter reheat module -1.34, servos -0.2, fin skin -0.05",
+   "shift": 2.14,
+   "P50": 23.63,
+   "Pmass": 0.77440625,
+   "dash": 0.835575,
+   "joint": 0.64707450234375,
+   "joint_swell30": 0.6238229546874999
+  },
+  {
+   "case": "+ conditional + idle-flow credit 0.15",
+   "shift": 2.29,
+   "P50": 23.48,
+   "Pmass": 0.8012195121951218,
+   "dash": 0.835575,
+   "joint": 0.6694789939024388,
+   "joint_swell30": 0.6454223780487803
+  },
+  {
+   "case": "same, but module stays 3.7 kg (burner efficiency fails)",
+   "shift": 0.9500000000000002,
+   "P50": 24.82,
+   "Pmass": 0.5516521739130432,
+   "dash": 0.835575,
+   "joint": 0.4609467652173911,
+   "joint_swell30": 0.44438340869565196
+  }
+ ]
+}

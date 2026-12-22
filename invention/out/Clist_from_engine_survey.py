@@ -1,0 +1,18 @@
+C = [
+ ("P1000", "JetCat P1000-PRO (baseline)", 1, 1100, 11.00, 0.0, .444, .234, .1265, 4.0, 0.0, "hobby dealers; quote", "JetCat datasheet V1.2 / 2024 table"),
+ ("TJ80_120", "PBS TJ80-120", 1, 1200, 12.80, 0.8, .636, .235, .125, 4.0, 0.04, "OEM/defence; quote", "PBS brochure 24-01 (900-1200 N, 12.8 kg)"),
+ ("TJ100", "PBS TJ100", 1, 1175, 17.60, 0.8, .636, .272, .126, 4.0, 0.04, "OEM/defence; quote", "PBS brochure 24-01 (1100-1250 N)"),
+ ("TJ150", "PBS TJ150", 1, 1500, 17.10, 0.8, .636, .272, .120, 4.0, 0.04, "OEM/defence; quote", "PBS brochure 24-01"),
+ ("NIKE", "AMT Nike (single)", 1, 784, 8.77, 0.8, .524, .201, .145, 3.8, 0.06, "AMT; quote", "AMT Nike (Wikipedia: 784 N, 8.77 kg dry); SFC ASSUMED"),
+ ("NIKE2", "2 x AMT Nike", 2, 784, 8.77, 0.8, .524, .201, .145, 3.8, 0.06, "AMT; quote", "as above"),
+ ("P550x1", "JetCat P550-GH (single)", 1, 550, 4.90, 0.0, .416, .1786, .144, 3.8, 0.0, "hobby dealers", "JetCat 2024 table"),
+ ("P550x2", "2 x JetCat P550-PRO-GH", 2, 550, 4.90, 0.0, .416, .1786, .144, 3.8, 0.0, "hobby dealers", "JetCat 2024 table"),
+ ("P500x2", "2 x JetCat P500-PRO-GH", 2, 492, 4.90, 0.0, .416, .1786, .145, 3.8, 0.0, "hobby dealers", "JetCat 2024 table"),
+ ("P400x3", "3 x JetCat P400-PRO-GH-LN", 3, 425, 4.14, 0.0, .376, .1484, .147, 3.8, 0.0, "hobby dealers", "JetCat 2024 table"),
+ ("P300x4", "4 x JetCat P300-PRO-GH", 4, 300, 2.87, 0.0, .377, .132, .157, 3.55, 0.0, "hobby dealers", "JetCat 2024 table"),
+ ("TJ40x2", "2 x PBS TJ40-G1", 2, 425, 3.40, 0.5, .304, .147, .147, 3.8, 0.04, "OEM/defence; quote", "PBS brochure 24-01"),
+ ("TJ40x3", "3 x PBS TJ40-G1", 3, 425, 3.40, 0.5, .304, .147, .147, 3.8, 0.04, "OEM/defence; quote", "PBS brochure 24-01"),
+ ("USMT3", "3 x USMT-400", 3, 400, 3.75, 0.5, .355, .150, .150, 3.8, 0.06, "new US maker 2026, no price/dates", "Janes AFA 2026 report; SFC ASSUMED"),
+ ("SW220x5", "5 x Swiwin SW220B", 5, 216, 1.70, 0.4, .275, .116, .183, 3.3, 0.05, "hobby, GBP 2,900 each", "Sussex Model Centre listing (660 g/min)"),
+ ("K260x5", "5 x KingTech K-260G4", 5, 255, 2.20, 0.4, .299, .120, .179, 3.3, 0.05, "hobby, USD 3,730 each (back-order)", "Helidirect listing (760 g/min)"),
+]

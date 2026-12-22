@@ -1,0 +1,82 @@
+[
+ {
+  "name": "1 P1000, 8 km, M1.1, relight at 2 km",
+  "P50": 26.678595542907715,
+  "P25": 0.000475,
+  "dash": 0.9973890339425587,
+  "joint": 0.0004737597911227154,
+  "note": "review-corrected baseline"
+ },
+ {
+  "name": "2 P1000, 8 km, M1.1, dead-stick return",
+  "P50": 25.680034637451172,
+  "P25": 0.108275,
+  "dash": 0.9973890339425587,
+  "joint": 0.10799229765013055,
+  "note": "no relight hardware or procedure; no go-around power"
+ },
+ {
+  "name": "2r same, robustness (drag +6 %)",
+  "P50": 25.680034637451172,
+  "P25": 0.108275,
+  "dash": 0.9921671018276762,
+  "joint": 0.10742689295039164,
+  "note": ""
+ },
+ {
+  "name": "3 + dash at M1.05 (fuel -0.20 kg, mission model 8 km)",
+  "P50": 25.480034637451173,
+  "P25": 0.1942,
+  "dash": 1.0,
+  "joint": 0.1942,
+  "note": "rule reading: nominal indicated M >= 1.02 unverified"
+ },
+ {
+  "name": "4 + P1000 uprate (k 1.12), 6 km, M1.1 (climb fuel -0.18 kg)",
+  "P50": 25.500034637451172,
+  "P25": 0.18475,
+  "dash": 1.0,
+  "joint": 0.18475,
+  "note": "uprate: rpm +4 %, EGT +55 K (PR #92, unproven); 6 km is inside the 6,000 m relight envelope"
+ },
+ {
+  "name": "5 + uprate, 6 km, M1.05, dead-stick",
+  "P50": 25.350034637451174,
+  "P25": 0.267125,
+  "dash": 1.0,
+  "joint": 0.267125,
+  "note": "fuel -0.15 more at 6 km (3.28 -> 3.15)"
+ },
+ {
+  "name": "6 thrust-matched 888 N / 8.9 kg engine, 9 km (hypothetical), dead-stick",
+  "P50": 23.053034637451173,
+  "P25": 0.999875,
+  "dash": 0.8,
+  "joint": 0.7999,
+  "note": "engine -2.1 kg, airframe scaling -0.38 kg (0.18 per 10 %), dash 80 % by construction"
+ },
+ {
+  "name": "7 2 x JetCat P550 (COTS), 9 km, dead-stick",
+  "P50": 25.44847516306156,
+  "P25": 0.2108,
+  "dash": 0.9102902374670184,
+  "joint": 0.19188918205804747,
+  "note": "see engine_alt for installation and fuel"
+ },
+ {
+  "name": "2 x PBS TJ40-G1 , 9 km, dead-stick (OEM quote)",
+  "P50": 23.04848059822114,
+  "P25": 0.999875,
+  "dash": 0.6174142480211082,
+  "joint": 0.6173370712401055,
+  "note": "cycle scaling +-15 %; availability by quote"
+ },
+ {
+  "name": "AMT Nike , 9 km, dead-stick (OEM quote)",
+  "P50": 24.370501949140394,
+  "P25": 0.859125,
+  "dash": 0.6385224274406333,
+  "joint": 0.548570580474934,
+  "note": "cycle scaling +-15 %; availability by quote"
+ }
+]

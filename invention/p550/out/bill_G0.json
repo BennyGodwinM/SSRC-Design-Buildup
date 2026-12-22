@@ -1,0 +1,765 @@
+[
+ {
+  "id": "P01",
+  "group": "Propulsion",
+  "status": "VENDOR",
+  "kg": 5.4,
+  "name": "JetCat P1000-PRO turbojet incl. ECU, pumps, solenoids, filte"
+ },
+ {
+  "id": "P04",
+  "group": "Propulsion",
+  "status": "EST",
+  "kg": 0.038000000000000006,
+  "name": "Engine-side relief valve and short fuel lines (filter counte"
+ },
+ {
+  "id": "P05",
+  "group": "Propulsion",
+  "status": "EST",
+  "kg": 0.07600000000000001,
+  "name": "Engine wiring (external)"
+ },
+ {
+  "id": "P06",
+  "group": "Propulsion",
+  "status": "ASSUMED",
+  "kg": 0.22799999999999998,
+  "name": "Firewall / heat shield (Ti-foil + ceramic)"
+ },
+ {
+  "id": "P07",
+  "group": "Propulsion",
+  "status": "ASSUMED",
+  "kg": 0.0,
+  "name": "Nozzle shell (hollow Ti, MR2)"
+ },
+ {
+  "id": "F01",
+  "group": "Fuel",
+  "status": "CALC",
+  "kg": 0.5402222222222223,
+  "name": "Bladder bags, 4 compartments (0.20 mm TPU)"
+ },
+ {
+  "id": "F02",
+  "group": "Fuel",
+  "status": "CALC",
+  "kg": 0.06,
+  "name": "Collector/hopper 0.25 L (PA12, vane, level pins)"
+ },
+ {
+  "id": "F03",
+  "group": "Fuel",
+  "status": "CALC",
+  "kg": 0.1,
+  "name": "Feed line, filter, shutoff, fittings"
+ },
+ {
+  "id": "F04",
+  "group": "Fuel",
+  "status": "CALC",
+  "kg": 0.04,
+  "name": "Vent, relief, ground fill and drain fittings"
+ },
+ {
+  "id": "F05",
+  "group": "Fuel",
+  "status": "CALC",
+  "kg": 0.03,
+  "name": "Fuel-level sensor + wiring"
+ },
+ {
+  "id": "F06",
+  "group": "Fuel",
+  "status": "CALC",
+  "kg": 0.08,
+  "name": "Compartment bulkheads/lids (CFRP 0.4 mm)"
+ },
+ {
+  "id": "S01",
+  "group": "Structure",
+  "status": "CALC",
+  "kg": 0.037301179000773226,
+  "name": "Fuselage skin slice 1 (sandwich CFRP; Ti aft tube spread ove"
+ },
+ {
+  "id": "S02",
+  "group": "Structure",
+  "status": "CALC",
+  "kg": 0.05341036949231594,
+  "name": "Fuselage skin slice 2 (sandwich CFRP; Ti aft tube spread ove"
+ },
+ {
+  "id": "S03",
+  "group": "Structure",
+  "status": "CALC",
+  "kg": 0.05958432947154284,
+  "name": "Fuselage skin slice 3 (sandwich CFRP; Ti aft tube spread ove"
+ },
+ {
+  "id": "S04",
+  "group": "Structure",
+  "status": "CALC",
+  "kg": 0.0627371303543589,
+  "name": "Fuselage skin slice 4 (sandwich CFRP; Ti aft tube spread ove"
+ },
+ {
+  "id": "S05",
+  "group": "Structure",
+  "status": "CALC",
+  "kg": 0.07033981548758975,
+  "name": "Fuselage skin slice 5 (sandwich CFRP; Ti aft tube spread ove"
+ },
+ {
+  "id": "S06",
+  "group": "Structure",
+  "status": "CALC",
+  "kg": 0.07794250062082055,
+  "name": "Fuselage skin slice 6 (sandwich CFRP; Ti aft tube spread ove"
+ },
+ {
+  "id": "S07",
+  "group": "Structure",
+  "status": "CALC",
+  "kg": 0.0855451857540514,
+  "name": "Fuselage skin slice 7 (sandwich CFRP; Ti aft tube spread ove"
+ },
+ {
+  "id": "S08",
+  "group": "Structure",
+  "status": "CALC",
+  "kg": 0.09073511791938085,
+  "name": "Fuselage skin slice 8 (sandwich CFRP; Ti aft tube spread ove"
+ },
+ {
+  "id": "S09",
+  "group": "Structure",
+  "status": "CALC",
+  "kg": 0.09897007051416695,
+  "name": "Fuselage skin slice 9 (sandwich CFRP; Ti aft tube spread ove"
+ },
+ {
+  "id": "S10",
+  "group": "Structure",
+  "status": "CALC",
+  "kg": 0.09145962158843433,
+  "name": "Fuselage skin slice 10 (sandwich CFRP; Ti aft tube spread ov"
+ },
+ {
+  "id": "S11",
+  "group": "Structure",
+  "status": "CALC",
+  "kg": 0.07505635936099866,
+  "name": "Fuselage skin slice 11 (sandwich CFRP; Ti aft tube spread ov"
+ },
+ {
+  "id": "S12",
+  "group": "Structure",
+  "status": "CALC",
+  "kg": 0.06588361403880803,
+  "name": "Fuselage skin slice 12 (sandwich CFRP; Ti aft tube spread ov"
+ },
+ {
+  "id": "S13",
+  "group": "Structure",
+  "status": "CALC",
+  "kg": 0.05671086871661745,
+  "name": "Fuselage skin slice 13 (sandwich CFRP; Ti aft tube spread ov"
+ },
+ {
+  "id": "S14",
+  "group": "Structure",
+  "status": "CALC",
+  "kg": 0.04753812339442685,
+  "name": "Fuselage skin slice 14 (sandwich CFRP; Ti aft tube spread ov"
+ },
+ {
+  "id": "S15",
+  "group": "Structure",
+  "status": "CALC",
+  "kg": 0.01636904761904762,
+  "name": "Ring frame 1 (0.10 L)"
+ },
+ {
+  "id": "S16",
+  "group": "Structure",
+  "status": "CALC",
+  "kg": 0.01636904761904762,
+  "name": "Ring frame 2 (0.25 L)"
+ },
+ {
+  "id": "S17",
+  "group": "Structure",
+  "status": "CALC",
+  "kg": 0.01636904761904762,
+  "name": "Ring frame 3 (0.45 L)"
+ },
+ {
+  "id": "S18",
+  "group": "Structure",
+  "status": "CALC",
+  "kg": 0.01636904761904762,
+  "name": "Ring frame 4 (0.62 L)"
+ },
+ {
+  "id": "S19",
+  "group": "Structure",
+  "status": "CALC",
+  "kg": 0.01636904761904762,
+  "name": "Ring frame 5 (0.78 L)"
+ },
+ {
+  "id": "S20",
+  "group": "Structure",
+  "status": "CALC",
+  "kg": 0.01636904761904762,
+  "name": "Ring frame 6 (0.90 L)"
+ },
+ {
+  "id": "T01",
+  "group": "Structure",
+  "status": "CALC",
+  "kg": 0.09271428571428571,
+  "name": "Longerons"
+ },
+ {
+  "id": "T02",
+  "group": "Structure",
+  "status": "CALC",
+  "kg": 0.10640000000000001,
+  "name": "Engine mount rings x2 (Ti)"
+ },
+ {
+  "id": "T03",
+  "group": "Structure",
+  "status": "CALC",
+  "kg": 0.0456,
+  "name": "Mount tabs / flexures"
+ },
+ {
+  "id": "T04",
+  "group": "Structure",
+  "status": "CALC",
+  "kg": 0.12500000000000003,
+  "name": "Hatches x3 incl. fasteners"
+ },
+ {
+  "id": "T05",
+  "group": "Structure",
+  "status": "CALC",
+  "kg": 0.09500000000000003,
+  "name": "Circumferential joints (24 of 96 flange bolts deleted per jo"
+ },
+ {
+  "id": "T06",
+  "group": "Structure",
+  "status": "CALC",
+  "kg": 0.06,
+  "name": "Canard shaft bulkhead (Al 7075)"
+ },
+ {
+  "id": "T08",
+  "group": "Structure",
+  "status": "CALC",
+  "kg": 0.04,
+  "name": "Inlet lip ring (Al 7075)"
+ },
+ {
+  "id": "T09",
+  "group": "Structure",
+  "status": "CALC",
+  "kg": 0.0684,
+  "name": "Ti radiation foil + purge hardware (wraps casing)"
+ },
+ {
+  "id": "T10",
+  "group": "Structure",
+  "status": "CALC",
+  "kg": 0.03125000000000001,
+  "name": "Duct stiffening rings (duct stays 0.3 mm)"
+ },
+ {
+  "id": "S21",
+  "group": "Structure",
+  "status": "CALC",
+  "kg": 0.1009775772441164,
+  "name": "Inlet duct liner (integrated shell, MR1)"
+ },
+ {
+  "id": "S22",
+  "group": "Structure",
+  "status": "CALC",
+  "kg": 0.39616,
+  "name": "Wing panels: skins, spar caps, webs, ribs, foam, 2 pivoting "
+ },
+ {
+  "id": "S23",
+  "group": "Structure",
+  "status": "CALC",
+  "kg": 0.06439875775199394,
+  "name": "Wing root bolts"
+ },
+ {
+  "id": "S24",
+  "group": "Structure",
+  "status": "CALC",
+  "kg": 0.1890371868178322,
+  "name": "Wing root doublers, tip-fin fitting and patch (variant-b fin"
+ },
+ {
+  "id": "S33",
+  "group": "Structure",
+  "status": "CALC",
+  "kg": 0.1967739820199815,
+  "name": "Wing root frames (in fuselage)"
+ },
+ {
+  "id": "S30",
+  "group": "Structure",
+  "status": "CALC",
+  "kg": 0.1126978260659894,
+  "name": "Elevon pivot bearings, hinges, pins, horns and linkage (4 be"
+ },
+ {
+  "id": "S25",
+  "group": "Structure",
+  "status": "CALC",
+  "kg": 0.23840000000000006,
+  "name": "Canard (all-moving, CFRP/foam) incl. shaft"
+ },
+ {
+  "id": "S35",
+  "group": "Structure",
+  "status": "CALC",
+  "kg": 0.1678310656501655,
+  "name": "Tip fin up L (CFRP shell, caps, webs, rudder on up fins)"
+ },
+ {
+  "id": "S36",
+  "group": "Structure",
+  "status": "CALC",
+  "kg": 0.1678310656501655,
+  "name": "Tip fin up R (CFRP shell, caps, webs, rudder on up fins)"
+ },
+ {
+  "id": "S37",
+  "group": "Structure",
+  "status": "CALC",
+  "kg": 0.061093467923360255,
+  "name": "Tip fin down L (CFRP shell, caps, webs, rudder on up fins)"
+ },
+ {
+  "id": "S38",
+  "group": "Structure",
+  "status": "CALC",
+  "kg": 0.061093467923360255,
+  "name": "Tip fin down R (CFRP shell, caps, webs, rudder on up fins)"
+ },
+ {
+  "id": "G01L",
+  "group": "Structure",
+  "status": "ASSUMED",
+  "kg": 0.022142822795857994,
+  "name": "Main legs (carbon tube + lugs) L"
+ },
+ {
+  "id": "G01R",
+  "group": "Structure",
+  "status": "ASSUMED",
+  "kg": 0.022142822795857994,
+  "name": "Main legs (carbon tube + lugs) R"
+ },
+ {
+  "id": "G02L",
+  "group": "Structure",
+  "status": "ASSUMED",
+  "kg": 0.07045443616863904,
+  "name": "Main shock units / dampers L"
+ },
+ {
+  "id": "G02R",
+  "group": "Structure",
+  "status": "ASSUMED",
+  "kg": 0.07045443616863904,
+  "name": "Main shock units / dampers R"
+ },
+ {
+  "id": "G03L",
+  "group": "Structure",
+  "status": "ASSUMED",
+  "kg": 0.09863621063609469,
+  "name": "Main wheels + tires, 3.9 in L"
+ },
+ {
+  "id": "G03R",
+  "group": "Structure",
+  "status": "ASSUMED",
+  "kg": 0.09863621063609469,
+  "name": "Main wheels + tires, 3.9 in R"
+ },
+ {
+  "id": "G04L",
+  "group": "Structure",
+  "status": "ASSUMED",
+  "kg": 0.07045443616863904,
+  "name": "Main brakes (disc + caliper) L"
+ },
+ {
+  "id": "G04R",
+  "group": "Structure",
+  "status": "ASSUMED",
+  "kg": 0.07045443616863904,
+  "name": "Main brakes (disc + caliper) R"
+ },
+ {
+  "id": "G05L",
+  "group": "Structure",
+  "status": "ASSUMED",
+  "kg": 0.09796521600591716,
+  "name": "Main retract actuators L"
+ },
+ {
+  "id": "G05R",
+  "group": "Structure",
+  "status": "ASSUMED",
+  "kg": 0.09796521600591716,
+  "name": "Main retract actuators R"
+ },
+ {
+  "id": "G06L",
+  "group": "Structure",
+  "status": "ASSUMED",
+  "kg": 0.05904752745562131,
+  "name": "Main bay fairings and doors L"
+ },
+ {
+  "id": "G06R",
+  "group": "Structure",
+  "status": "ASSUMED",
+  "kg": 0.05904752745562131,
+  "name": "Main bay fairings and doors R"
+ },
+ {
+  "id": "G07",
+  "group": "Structure",
+  "status": "ASSUMED",
+  "kg": 0.24961000242603554,
+  "name": "Nose leg + wheel + steering servo"
+ },
+ {
+  "id": "G08",
+  "group": "Structure",
+  "status": "ASSUMED",
+  "kg": 0.09796521600591716,
+  "name": "Nose retract actuator"
+ },
+ {
+  "id": "G09",
+  "group": "Structure",
+  "status": "ASSUMED",
+  "kg": 0.05904752745562131,
+  "name": "Nose bay fairing and doors"
+ },
+ {
+  "id": "G10",
+  "group": "Structure",
+  "status": "ASSUMED",
+  "kg": 0.19727242127218939,
+  "name": "Gear mount ring / bulkhead + lugs"
+ },
+ {
+  "id": "G11",
+  "group": "Structure",
+  "status": "ASSUMED",
+  "kg": 0.06038951671597633,
+  "name": "Gear wiring, sequence valve, battery share"
+ },
+ {
+  "id": "S32",
+  "group": "Structure",
+  "status": "ASSUMED",
+  "kg": 0.25,
+  "name": "Fasteners, paint, sealant, potting"
+ },
+ {
+  "id": "Y01a",
+  "group": "Systems",
+  "status": "VENDOR",
+  "kg": 0.11066666666666669,
+  "name": "Elevon servo inboard L, Volz DA 26 (28 V)"
+ },
+ {
+  "id": "Y01b",
+  "group": "Systems",
+  "status": "VENDOR",
+  "kg": 0.03,
+  "name": "Elevon servo outboard L, Volz DA 15-N-12"
+ },
+ {
+  "id": "Y02a",
+  "group": "Systems",
+  "status": "VENDOR",
+  "kg": 0.11066666666666669,
+  "name": "Elevon servo inboard R, Volz DA 26"
+ },
+ {
+  "id": "Y02b",
+  "group": "Systems",
+  "status": "VENDOR",
+  "kg": 0.03,
+  "name": "Elevon servo outboard R, Volz DA 15-N-12"
+ },
+ {
+  "id": "Y04",
+  "group": "Systems",
+  "status": "VENDOR",
+  "kg": 0.11066666666666669,
+  "name": "Canard actuator, Volz DA 26-30-5024"
+ },
+ {
+  "id": "Y05",
+  "group": "Systems",
+  "status": "ASSUMED",
+  "kg": 0.04,
+  "name": "Horns, pushrods, hinges, canard shaft bearings"
+ },
+ {
+  "id": "Y10",
+  "group": "Systems",
+  "status": "ASSUMED",
+  "kg": 0.08,
+  "name": "Flight computer CubePilot Cube Orange+ + carrier"
+ },
+ {
+  "id": "Y12",
+  "group": "Systems",
+  "status": "VENDOR",
+  "kg": 0.015,
+  "name": "GNSS Holybro H-RTK F9P Helical x2"
+ },
+ {
+  "id": "Y13",
+  "group": "Systems",
+  "status": "ASSUMED",
+  "kg": 0.024,
+  "name": "Air-data nodes x2 (STM32 + 2x MS5803)"
+ },
+ {
+  "id": "Y14",
+  "group": "Systems",
+  "status": "ASSUMED",
+  "kg": 0.05,
+  "name": "Pitot-static probes x2 (stainless)"
+ },
+ {
+  "id": "Y15",
+  "group": "Systems",
+  "status": "ASSUMED",
+  "kg": 0.013,
+  "name": "ExpressLRS receivers x3 (2x 900 MHz, 1x 2.4 GHz)"
+ },
+ {
+  "id": "Y16",
+  "group": "Systems",
+  "status": "ASSUMED",
+  "kg": 0.024,
+  "name": "Antennas x3"
+ },
+ {
+  "id": "Y17",
+  "group": "Systems",
+  "status": "ASSUMED",
+  "kg": 0.025,
+  "name": "Flight-termination board"
+ },
+ {
+  "id": "Y18",
+  "group": "Systems",
+  "status": "ASSUMED",
+  "kg": 0.0040000000000000036,
+  "name": "DC-DC converters x2 (28 V to 5.3 V)"
+ },
+ {
+  "id": "Y19",
+  "group": "Systems",
+  "status": "ASSUMED",
+  "kg": 0.035,
+  "name": "Power distribution board"
+ },
+ {
+  "id": "Y06",
+  "group": "Systems",
+  "status": "EST",
+  "kg": 0.504,
+  "name": "Avionics packs x2, 7S1P Molicel P28A (0.351 kg each)"
+ },
+ {
+  "id": "Y23",
+  "group": "Systems",
+  "status": "ASSUMED",
+  "kg": 0.005,
+  "name": "Canard shaft angle sensor"
+ },
+ {
+  "id": "Y24",
+  "group": "Systems",
+  "status": "EST",
+  "kg": 0.006,
+  "name": "Independent CAN gyros"
+ },
+ {
+  "id": "Y07L",
+  "group": "Systems",
+  "status": "EST",
+  "kg": 0.044,
+  "name": "Elevon lead mass balance L (balanced-elevon option)"
+ },
+ {
+  "id": "Y07R",
+  "group": "Systems",
+  "status": "EST",
+  "kg": 0.044,
+  "name": "Elevon lead mass balance R (balanced-elevon option)"
+ },
+ {
+  "id": "J01",
+  "group": "Structure",
+  "status": "CALC",
+  "kg": 0.01922142857142857,
+  "name": "Belly hatch local face-ply patch (2-ply faces)"
+ },
+ {
+  "id": "J02",
+  "group": "Structure",
+  "status": "CALC",
+  "kg": 0.10695267857142858,
+  "name": "Side hatch local face-ply patches x2 (3-ply faces)"
+ },
+ {
+  "id": "J03",
+  "group": "Structure",
+  "status": "CALC",
+  "kg": 0.007473214285714287,
+  "name": "Hatch hoop bands (2.5 mm CFRP)"
+ },
+ {
+  "id": "J04",
+  "group": "Structure",
+  "status": "CALC",
+  "kg": 0.018905,
+  "name": "Aft-tube lap collar (Ti 0.4 mm x 20 mm)"
+ },
+ {
+  "id": "J05",
+  "group": "Structure",
+  "status": "CALC",
+  "kg": 0.016729,
+  "name": "BMI 4-ply lap doubler (70 mm)"
+ },
+ {
+  "id": "J06",
+  "group": "Structure",
+  "status": "CALC",
+  "kg": 0.0528,
+  "name": "48 x M3 Ti bolts at the hot joint"
+ },
+ {
+  "id": "J07",
+  "group": "Structure",
+  "status": "CALC",
+  "kg": 0.044559,
+  "name": "Wing aft root stand-offs x4 (Ti post + polyimide break)"
+ },
+ {
+  "id": "Y91",
+  "group": "Systems",
+  "status": "EST",
+  "kg": 0.04,
+  "name": "Blow-in doors x4 (inlet, spring flaps, 2.2 in2 total)"
+ },
+ {
+  "id": "T91",
+  "group": "Structure",
+  "status": "EST",
+  "kg": 0.08142857142857143,
+  "name": "Tailpipe sleeve (10 mm blanket sleeve, option A) for 0.5 m t"
+ },
+ {
+  "id": "Y20",
+  "group": "Systems",
+  "status": "EST",
+  "kg": 0.12109374999999999,
+  "name": "Recovery parachute (brake/recovery) pack"
+ },
+ {
+  "id": "Y21",
+  "group": "Systems",
+  "status": "ASSUMED",
+  "kg": 0.07265624999999998,
+  "name": "Parachute deployment hardware"
+ },
+ {
+  "id": "Y92",
+  "group": "Structure",
+  "status": "EST",
+  "kg": 0.34,
+  "name": "Wiring harness (avionics PR #78: 0.361 kg excludes engine po"
+ },
+ {
+  "id": "Y94",
+  "group": "Structure",
+  "status": "EST",
+  "kg": 0.12,
+  "name": "Avionics pod cut-out rim caps/end frames"
+ },
+ {
+  "id": "Y90",
+  "group": "Structure",
+  "status": "EST",
+  "kg": 0.2,
+  "name": "Avionics pack upsized for engine ECU"
+ },
+ {
+  "id": "AM01",
+  "group": "Structure",
+  "status": "EST",
+  "kg": 0.3,
+  "name": "Amateur-build allowance (DFM review, +0.3 kg net of structur"
+ },
+ {
+  "id": "H01",
+  "group": "Structure",
+  "status": "EST",
+  "kg": 0.10640000000000001,
+  "name": "Hot-section increment over bill (pipe 0.3+0.2, blanket 0.09,"
+ },
+ {
+  "id": "P08",
+  "group": "Structure",
+  "status": "ASSUMED",
+  "kg": 3.7,
+  "name": "Reheat module: liner, flameholder, spray bar, two-position n"
+ },
+ {
+  "id": "Y95",
+  "group": "Structure",
+  "status": "EST",
+  "kg": 0.383,
+  "name": "Booked deltas A1+A2+S2+links (WEIGHT_TRACKER)"
+ },
+ {
+  "id": "U01",
+  "group": "Fuel",
+  "status": "CALC",
+  "kg": 5.5,
+  "name": "Fuel (usable + 3 % unusable), bladder centred"
+ },
+ {
+  "id": "C01",
+  "group": "Margin",
+  "status": "ASSUMED",
+  "kg": 0.5661664305481939,
+  "name": "Contingency (3 % of dry, legacy; positioned at dry CG)"
+ }
+]

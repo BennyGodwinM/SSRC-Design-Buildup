@@ -1,0 +1,58 @@
+{
+ "0 body alone": {
+  "SM10": 212.3,
+  "SM25": 111.7
+ },
+ "1 clean (body, wing, canard, up fins)": {
+  "SM10": 216.6,
+  "SM25": 110.0
+ },
+ "2 BASE = clean + spine + main-gear fairings": {
+  "SM10": 362.9,
+  "SM25": 222.0
+ },
+ "3 base without main-gear fairings": {
+  "SM10": 216.8,
+  "SM25": 109.9
+ },
+ "4 base without up fins": {
+  "SM10": 366.0,
+  "SM25": 221.8
+ },
+ "5 up fins 100 mm inboard": {
+  "SM10": 360.0,
+  "SM25": 221.1
+ },
+ "6 single dorsal fin on centreline (same area)": {
+  "SM10": 364.7,
+  "SM25": 223.1
+ },
+ "7 wing + gear fairings 100 mm aft": {
+  "SM10": 347.3,
+  "SM25": 221.1
+ },
+ "7 wing + gear fairings 200 mm aft": {
+  "SM10": 416.8,
+  "SM25": 251.7
+ },
+ "7b wing + gear fairings 100 mm forward": {
+  "SM10": 392.3,
+  "SM25": 232.1
+ },
+ "8 thickness x0.75 (wing 3 %, canard 3 %, fins 2.25 %)": {
+  "SM10": 354.9,
+  "SM25": 219.4
+ },
+ "9 gear fairings 30 % lower (stow flatter)": {
+  "SM10": 295.6,
+  "SM25": 171.8
+ },
+ "10 up fins 150 mm forward": {
+  "SM10": 376.1,
+  "SM25": 226.3
+ },
+ "11 body +0.13 m (tail stretched, fins aft)": {
+  "SM10": 396.0,
+  "SM25": 220.2
+ }
+}

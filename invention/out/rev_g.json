@@ -1,0 +1,301 @@
+{
+ "ladder": [
+  {
+   "step": "F.2 baseline (growth draw only)",
+   "mean": 27.95711898648626,
+   "p10": 27.477170266740913,
+   "p50": 27.907912347132285,
+   "p80": 28.320340322479503,
+   "p90": 28.52321225748016,
+   "P25": 0.0,
+   "P26": 0.0
+  },
+  {
+   "step": "+ tracker levers only (what the F.2 owner already counts)",
+   "mean": 27.47483845095516,
+   "p10": 26.8796308224672,
+   "p50": 27.44986472054017,
+   "p80": 27.87862746264038,
+   "p90": 28.112612864388616,
+   "P25": 0.0,
+   "P26": 0.0
+  },
+  {
+   "step": "+ 8 km dash, climb fuel, high-altitude package, no fuel policy change",
+   "mean": 28.02773723901735,
+   "p10": 27.40684004951952,
+   "p50": 28.005760565428943,
+   "p80": 28.449202541047473,
+   "p90": 28.68483384617074,
+   "P25": 0.0,
+   "P26": 0.0
+  },
+  {
+   "step": "+ ground idle 40 s, reserve 30 s idle, smaller tank",
+   "mean": 27.527559989467495,
+   "p10": 26.89445671745349,
+   "p50": 27.509358488303857,
+   "p80": 27.95490440136198,
+   "p90": 28.19495041595372,
+   "P25": 0.0,
+   "P26": 0.0001
+  },
+  {
+   "step": "+ engine off in glide, relight ~2 km (policy A)",
+   "mean": 27.01959487793749,
+   "p10": 26.338203747336582,
+   "p50": 27.005101623546768,
+   "p80": 27.477247224879,
+   "p90": 27.725969332775847,
+   "P25": 0.0,
+   "P26": 0.0225
+  },
+  {
+   "step": "+ new levers: ground-power packs, paint-free, thin-ply, lattice",
+   "mean": 26.68996119232766,
+   "p10": 25.966197936758498,
+   "p50": 26.678594983968054,
+   "p80": 27.17250905047295,
+   "p90": 27.431889435055037,
+   "P25": 0.000475,
+   "P26": 0.111625
+  },
+  {
+   "step": "Option B: dead-stick baseline instead of relight (same levers)",
+   "mean": 25.69237715909258,
+   "p10": 24.976680395777098,
+   "p50": 25.6800345829112,
+   "p80": 26.17032431731797,
+   "p90": 26.431964156205918,
+   "P25": 0.108275,
+   "P26": 0.7123
+  }
+ ],
+ "levers": [
+  {
+   "id": "hal",
+   "src": "new*",
+   "text": "MANDATORY high-altitude package: 900 MHz control, 1.3 GHz analog fallback, heated bay, extra cells (HIGH_ALT_LINKS.md +0.19)",
+   "tri": [
+    0.15,
+    0.19,
+    0.25
+   ],
+   "p": 1.0,
+   "E_kg": 0.2119495837950174,
+   "rank_corr": 0.03238737331124211
+  },
+  {
+   "id": "bat",
+   "src": "new",
+   "text": "Ground power until line-up: avionics packs sized for ~11 min, net of the extra cells above (36.3 Wh/pack at 25 min today)",
+   "tri": [
+    -0.3,
+    -0.18,
+    -0.08
+   ],
+   "p": 0.45,
+   "E_kg": -0.09031681656198828,
+   "rank_corr": 0.16467401566160877
+  },
+  {
+   "id": "paint",
+   "src": "new",
+   "text": "Paint-free / in-mould finish (S32 0.25 kg incl. paint ~3.4 m2 x 60-80 g/m2)",
+   "tri": [
+    -0.18,
+    -0.12,
+    -0.06
+   ],
+   "p": 0.6,
+   "E_kg": -0.07752508924418146,
+   "rank_corr": 0.10991972682832483
+  },
+  {
+   "id": "thin",
+   "src": "new",
+   "text": "Thin-ply (30-60 gsm) skins: wing skin 0.55 -> 0.40 mm, shell ~10 % lighter",
+   "tri": [
+    -0.35,
+    -0.22,
+    -0.1
+   ],
+   "p": 0.45,
+   "E_kg": -0.10995837264497992,
+   "rank_corr": 0.198689528715056
+  },
+  {
+   "id": "lat",
+   "src": "new",
+   "text": "Topology-optimised printed fittings / lattice (J-rows 0.27, gear ring 0.24, canard bulkhead 0.06)",
+   "tri": [
+    -0.15,
+    -0.1,
+    -0.04
+   ],
+   "p": 0.5,
+   "E_kg": -0.05183340715868155,
+   "rank_corr": 0.07842256898763912
+  },
+  {
+   "id": "hatch",
+   "src": "tracker",
+   "text": "Consolidate hatches (closure study)",
+   "tri": [
+    -0.17,
+    -0.17,
+    -0.1
+   ],
+   "p": 0.5,
+   "E_kg": -0.07883150935179284,
+   "rank_corr": 0.12985783627853617
+  },
+  {
+   "id": "cont",
+   "src": "tracker",
+   "text": "Weigh-as-built: release contingency C01 as rows are weighed (closure study 0.30, 60 %)",
+   "tri": [
+    -0.45,
+    -0.3,
+    -0.15
+   ],
+   "p": 0.6,
+   "E_kg": -0.19478013304340935,
+   "rank_corr": 0.2730919967734325
+  },
+  {
+   "id": "er150",
+   "src": "tracker",
+   "text": "ER-150 retracts instead of ER-200 (closure study)",
+   "tri": [
+    -0.34,
+    -0.34,
+    -0.2
+   ],
+   "p": 0.35,
+   "E_kg": -0.11104303927795081,
+   "rank_corr": 0.22336272676885172
+  },
+  {
+   "id": "dfin",
+   "src": "tracker",
+   "text": "Delete down tip fins (closure study)",
+   "tri": [
+    -0.15,
+    -0.15,
+    -0.08
+   ],
+   "p": 0.4,
+   "E_kg": -0.05480270021582899,
+   "rank_corr": 0.10483065389858166
+  },
+  {
+   "id": "elen",
+   "src": "tracker",
+   "text": "Engine length / tail-pipe trim (closure study)",
+   "tri": [
+    -0.1,
+    -0.1,
+    -0.04
+   ],
+   "p": 0.5,
+   "E_kg": -0.04282315364211738,
+   "rank_corr": 0.06663611555383507
+  }
+ ],
+ "fuel": {
+  "alt_only": {
+   "mean": 5.500450031556115,
+   "p10": 5.327902510038194,
+   "p90": 5.6734137387039985
+  },
+  "ground": {
+   "mean": 5.059688068822275,
+   "p10": 4.8548768345902324,
+   "p90": 5.265676927435921
+  },
+  "A": {
+   "mean": 4.612062902678333,
+   "p10": 4.311587641776606,
+   "p90": 4.9084160644172075
+  },
+  "B": {
+   "mean": 3.7329782082034306,
+   "p10": 3.4463839085904637,
+   "p90": 4.014386633205085
+  },
+  "save_A": 0.44762516614394243,
+  "save_B": 1.1957231303605818,
+  "relight_vs_altitude": {
+   "1000": 0.821428456835889,
+   "1500": 0.6343045564669432,
+   "2000": 0.44718065609799723,
+   "3000": 0.09224139574494561,
+   "4000": 0.0,
+   "6000": 0.0
+  },
+  "tank_hw_A": -0.07360520199161652
+ },
+ "need_for_P50_25_A": 1.678594983968054,
+ "need_for_P80_25_A": 2.17250905047295,
+ "need_for_P50_25_B": 0.6800345829112011,
+ "sens": {
+  "p_scale_0.6": {
+   "P50": 26.92276471447296,
+   "P25": 5e-05
+  },
+  "p_scale_0.8": {
+   "P50": 26.80127251388675,
+   "P25": 0.00025
+  },
+  "p_scale_1.2": {
+   "P50": 26.515855489083343,
+   "P25": 0.00135
+  },
+  "relight_saving_zero": {
+   "P50": 27.126220150111997,
+   "P25": 0.0
+  },
+  "fuel_need_plus_0.5": {
+   "P50": 27.178594983968054,
+   "P25": 0.0
+  },
+  "fuel_need_minus_0.5": {
+   "P50": 26.178594983968054,
+   "P25": 0.01315
+  },
+  "spiral_1.12": {
+   "P50": 26.650517223166545,
+   "P25": 0.0008
+  }
+ },
+ "stretch": {
+  "engine_minus_0.5": {
+   "P50": 26.14087585323242,
+   "P25": 0.015975,
+   "P50_with_airframe_scaling": 26.059057671414237,
+   "P25_with_airframe_scaling": 0.024325
+  },
+  "engine_minus_1.0": {
+   "P50": 25.602144916389776,
+   "P25": 0.1426,
+   "P50_with_airframe_scaling": 25.43850855275341,
+   "P25_with_airframe_scaling": 0.219575
+  },
+  "engine_minus_1.5": {
+   "P50": 25.063602819369773,
+   "P25": 0.45535,
+   "P50_with_airframe_scaling": 24.818148273915227,
+   "P25_with_airframe_scaling": 0.622825
+  },
+  "engine_minus_2.0": {
+   "P50": 24.525543439720224,
+   "P25": 0.790125,
+   "P50_with_airframe_scaling": 24.198270712447496,
+   "P25_with_airframe_scaling": 0.913675
+  }
+ },
+ "base": {
+  "p50": 27.907912347132285
+ }
+}

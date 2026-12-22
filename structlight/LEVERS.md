@@ -18,6 +18,8 @@ Context: structure is already lean. Fuselage skin is single 0.14 mm faces (MS +5
 | - | Total | about 0.93 (0.85 on skid, no lever 3) | | | |
 | 9 | Delete the two down tip fins (0.272 kg, about 37 N drag) | 0.27 | high (aero) | Cl_beta and Cn_beta loss: Rev F SAS/stability decision | out of structures scope |
 
+| 10 | Option: delete the two engine-bay side hatches (J02 0.12 kg local plies plus about 0.05 kg of T04); engine-bay access then by splitting the x=1.75/2.5 m joints | about 0.15 | med (operations, not strength) | joints PR #41 hatch FE showed the open hatches needed local plies; without them the shell is continuous | NOT proven, decision for Benny/mfg |
+
 Checked and rejected: wing-root frames (7075 band MS +0.47 by hand, no spare capacity), ring frames and frame pitch (0.118 kg total, MS not governing but too small to matter), 6 -> 5 skin plies (flutter screen 0.95, MS +0.13 with fin).
 Not levers: wing skin (6 plies, wing 1B must stay 1.1x the pivot-panel mode), fuselage skin (min gauge), fuselage frames.
 

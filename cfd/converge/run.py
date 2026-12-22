@@ -5,6 +5,7 @@ from common import *
 ap = argparse.ArgumentParser(); ap.add_argument("--params", default=os.path.join(ROOT, "params", "ssrc1_revE.json")); ap.add_argument("--tag", default="e6")
 ap.add_argument("stage"); ap.add_argument("--base-cfg", default="clean"); ap.add_argument("--alt", type=float, default=3000.0); ap.add_argument("--src-alt", type=float, default=None); ap.add_argument("--level", default="medium"); ap.add_argument("--body-csv", default=None); ap.add_argument("--base-tag", default=None); ap.add_argument("rest", nargs="*"); a = ap.parse_args()
 tag = a.tag
+S.DB = os.path.join(HERE, "results", "runs_dragcut.jsonl")      # drag-cut thread keeps its own database (PR #86's runs.jsonl untouched)
 S.H = a.alt; S.freestream.__defaults__ = (a.alt,)      # altitude of the freestream (default 3 km)
 def done(nm): return os.path.exists(S.DB) and any(json.loads(l)["name"] == nm for l in open(S.DB))
 def mesh_dir(lv): return os.path.join(S.CASES, f"cv_{tag}_{lv}")

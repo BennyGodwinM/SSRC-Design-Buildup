@@ -19,7 +19,7 @@ Dpipe = 0.15; Apipe = math.pi/4*Dpipe**2; out["pipe"] = dict(D_mm=150, open_frac
 # thrust at the bench (nozzle ambient, not choked) and loads on cells
 out["loads"] = dict(thrust_dry_N=230, thrust_wet_N=279, cell_range_N=2*500, cell_load_pct=100*279/1000, note="engine, duct and throttle plate ride on the stand together; air enters from still ambient air through a bellmouth, so inlet pressure drop is an internal force and the cells read net thrust directly (tare: duct mass, drag of the bellmouth in still air ~0)")
 # ---------- 2. containment screen for the rating (Gate B): fragment energy
-m_w, r_w, rpm = 0.07, 0.040, 115000.0; w = rpm*2*math.pi/60; I = 0.5*m_w*r_w**2; KE = 0.5*I*w**2; frag = 1/3*m_w; v_tip = w*r_w; E_frag = 0.5*frag*(0.6*v_tip)**2
+m_w, r_w, rpm = 0.07, 0.040, 83000.0; w = rpm*2*math.pi/60; I = 0.5*m_w*r_w**2; KE = 0.5*I*w**2; frag = 1/3*m_w; v_tip = w*r_w; E_frag = 0.5*frag*(0.6*v_tip)**2
 out["containment"] = dict(assumed=dict(wheel_mass_kg=m_w, wheel_radius_m=r_w, rpm=rpm), rotor_KE_kJ=KE/1e3, v_tip_m_s=v_tip, fragment_mass_kg=frag, fragment_energy_kJ=E_frag/1e3, ring="10 mm A36 steel ring, 300 mm ID, 60 mm wide, over the compressor plane + 25 mm gap + 6 mm backup; verify by a drop of a 25 g slug at 250 m/s on a coupon before use",
     exclusion_m=30, remote_m=50, note="wheel mass, radius and rpm are ASSUMED (P550 rotor data unpublished); the ring is sized from fragment energy with a 3x margin on penetration energy (DeMarre-type), not from a burst test")
 # ---------- 3. instrumentation list (ESTIMATE prices; only Loadstar and LabJack are tied to a published page in PR #82)

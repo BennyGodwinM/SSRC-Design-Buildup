@@ -47,12 +47,12 @@
   "assumed": {
    "wheel_mass_kg": 0.07,
    "wheel_radius_m": 0.04,
-   "rpm": 115000.0
+   "rpm": 83000.0
   },
-  "rotor_KE_kJ": 4.060793899692654,
-  "v_tip_m_s": 481.71087355043494,
+  "rotor_KE_kJ": 2.1152974801499207,
+  "v_tip_m_s": 347.66958699727047,
   "fragment_mass_kg": 0.023333333333333334,
-  "fragment_energy_kJ": 0.974590535926237,
+  "fragment_energy_kJ": 0.507671395235981,
   "ring": "10 mm A36 steel ring, 300 mm ID, 60 mm wide, over the compressor plane + 25 mm gap + 6 mm backup; verify by a drop of a 25 g slug at 250 m/s on a coupon before use",
   "exclusion_m": 30,
   "remote_m": 50,

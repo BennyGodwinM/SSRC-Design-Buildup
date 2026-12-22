@@ -1,0 +1,127 @@
+{
+ "plate": {
+  "flight state (0.64 bar, rated mdot 0.58)": {
+   "mdot": 0.58,
+   "p2_kPa": 64.0,
+   "open_area_cm2": 37.881218925304545,
+   "holes_6mm": 134,
+   "dp_kPa": 37.325
+  },
+  "dry corrected 0.64 bar": {
+   "mdot": 0.55,
+   "p2_kPa": 64.0,
+   "open_area_cm2": 35.92184553261639,
+   "holes_6mm": 127,
+   "dp_kPa": 37.325
+  },
+  "M0.8 light-off 0.45 bar": {
+   "mdot": 0.42,
+   "p2_kPa": 45.0,
+   "open_area_cm2": 27.197733621808656,
+   "holes_6mm": 96,
+   "dp_kPa": 56.325
+  },
+  "M0.8 dash start 0.55 bar": {
+   "mdot": 0.5,
+   "p2_kPa": 55.0,
+   "open_area_cm2": 31.890280093561213,
+   "holes_6mm": 113,
+   "dp_kPa": 46.325
+  }
+ },
+ "pipe": {
+  "D_mm": 150,
+  "open_fraction_flight": 0.2143638486154124,
+  "settle_length_mm": 1500,
+  "honeycomb": "6 mm cell, 40 mm long, 20 % blockage",
+  "plate_dp_kPa": 37
+ },
+ "loads": {
+  "thrust_dry_N": 230,
+  "thrust_wet_N": 279,
+  "cell_range_N": 1000,
+  "cell_load_pct": 27.9,
+  "note": "engine, duct and throttle plate ride on the stand together; air enters from still ambient air through a bellmouth, so inlet pressure drop is an internal force and the cells read net thrust directly (tare: duct mass, drag of the bellmouth in still air ~0)"
+ },
+ "containment": {
+  "assumed": {
+   "wheel_mass_kg": 0.07,
+   "wheel_radius_m": 0.04,
+   "rpm": 83000.0
+  },
+  "rotor_KE_kJ": 2.1152974801499207,
+  "v_tip_m_s": 347.66958699727047,
+  "fragment_mass_kg": 0.023333333333333334,
+  "fragment_energy_kJ": 0.507671395235981,
+  "ring": "10 mm A36 steel ring, 300 mm ID, 60 mm wide, over the compressor plane + 25 mm gap + 6 mm backup; verify by a drop of a 25 g slug at 250 m/s on a coupon before use",
+  "exclusion_m": 30,
+  "remote_m": 50,
+  "note": "wheel mass, radius and rpm are ASSUMED (P550 rotor data unpublished); the ring is sized from fragment energy with a 3x margin on penetration energy (DeMarre-type), not from a burst test"
+ },
+ "bom_total_usd": 29600.0,
+ "schedule": {
+  "hours_P10": 1734.5964582193421,
+  "hours_P50": 2441.894416122328,
+  "hours_P90": 3398.5050603685168,
+  "weeks_P50": 54.264320358273956,
+  "months_P10": 10.150907744499452,
+  "months_P50": 13.83510052104225,
+  "months_P90": 18.763097699152848,
+  "cost_P10": 36564.42577091356,
+  "cost_P50": 43018.34602090088,
+  "cost_P90": 52055.954841149,
+  "capacity_h_per_week": 45.0,
+  "gateA_decision_month_P50": 11.346079519558977,
+  "gateA_stock_ecu_month_P50": 9.353758975840531,
+  "tasks": {
+   "ABM-1 detailed design, CAD hand-off, drawings review": {
+    "P50": 160.82856725654176,
+    "mode": 140
+   },
+   "Cold-flow diffuser + plate-flow test on a blower": {
+    "P50": 77.77784612705278,
+    "mode": 70
+   },
+   "Throttled-inlet stand build (reuse PR #82 stand, add duct/plate/containment)": {
+    "P50": 228.14013777841456,
+    "mode": 200
+   },
+   "DAQ + safety interlocks + remote operation": {
+    "P50": 184.5655308506524,
+    "mode": 160
+   },
+   "Own engine/reheat controller (software, drivers, HIL bench)": {
+    "P50": 381.7735621379194,
+    "mode": 330
+   },
+   "Module prototype fabrication x3 (rolling, welding, laser parts)": {
+    "P50": 215.4777583306156,
+    "mode": 190
+   },
+   "Gate A campaign, 12-20 test days incl. data reduction": {
+    "P50": 307.0636011256063,
+    "mode": 260
+   },
+   "Redesign after Gate A (1-2 loops)": {
+    "P50": 254.19691346252466,
+    "mode": 200
+   },
+   "Gate B stepped rating on sacrificial engine + wheel identification": {
+    "P50": 177.86464561358042,
+    "mode": 150
+   },
+   "Back-to-back dry thrust Reynolds test (0.64 bar vs ambient)": {
+    "P50": 61.627025744278455,
+    "mode": 50
+   },
+   "Flight-weight module build + proof (ground reheat x20)": {
+    "P50": 228.25332615235905,
+    "mode": 200
+   },
+   "Reports, deck inputs, reviews": {
+    "P50": 93.58207444959345,
+    "mode": 80
+   }
+  }
+ }
+}

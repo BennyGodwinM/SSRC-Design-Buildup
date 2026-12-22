@@ -1,0 +1,35 @@
+{
+ "source": "JetCat P550-PRO datasheet V1.1 02/2023 (jetcat.de/jetcat/anleitungen/P550-PRO-Datasheet.pdf), page 2 drawing, read by eye at 220 dpi; values marked ~ are scaled from the drawing (+/-5 mm)",
+ "engine": {
+  "body_diameter_mm": 175,
+  "overall_length_mm": 419,
+  "mount_strap_stations_from_front_mm": [
+   148,
+   238
+  ],
+  "mount_strap_width_mm": 12,
+  "mount_bracket_overall_height_mm": [
+   216,
+   230
+  ],
+  "spinner_diameter_mm": 45,
+  "weight_g": 4900,
+  "rpm_range": "26000-83000",
+  "EGT_probe_C": "480-750",
+  "thrust_N": "28-550",
+  "massflow_kg_s": 0.93,
+  "SFC_kg_per_N_h": 0.144
+ },
+ "tail_pipe": {
+  "length_beyond_flange_mm": 108,
+  "flange_diameter_mm_scaled": "~139",
+  "pipe_diameter_mm_scaled": "~107",
+  "exit_diameter_mm": "106 (label on drawing; cone exit not resolved)",
+  "note": "datasheet: different nozzle lengths available, tail pipe can be removed or shortened in many cases (published statement, no vendor contact made)"
+ },
+ "abm_interface_assumptions": {
+  "gas_path_ID_at_flange_mm": 104,
+  "flange_bolt_pattern": "UNKNOWN - measure at receipt",
+  "engine_exit_station_in_G0_CAD_m": 1.85
+ }
+}

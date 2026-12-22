@@ -1,0 +1,39 @@
+{
+ "nasa": {
+  "A_920K": {
+   "premixed_pred": {
+    "f_ab": 0.03,
+    "tau_ext_ms": 0.11799105169524085,
+    "k": 0.6054803968571569
+   },
+   "measured_close_spacing": {
+    "f_ab": 0.012,
+    "tau_ext_ms": null,
+    "k": null
+   },
+   "measured_far_spacing": {
+    "f_ab": 0.018,
+    "tau_ext_ms": 0.7098151930858672,
+    "k": 3.642472701361687
+   }
+  },
+  "C_1255K": {
+   "premixed_pred": {
+    "f_ab": 0.027,
+    "tau_ext_ms": 0.04010999917706052,
+    "k": 0.20582762735596846
+   },
+   "measured_close_spacing": {
+    "f_ab": 0.012,
+    "tau_ext_ms": 0.14346294038562,
+    "k": 0.7361914046104184
+   },
+   "measured_far_spacing": {
+    "f_ab": 0.018,
+    "tau_ext_ms": 0.07615422513257986,
+    "k": 0.3907914184435019
+   }
+  }
+ },
+ "ours": {}
+}

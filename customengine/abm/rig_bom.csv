@@ -1,0 +1,24 @@
+item,part class / example,qty,unit_usd,price basis
+"Load cell, 500 N, 162 Hz stand (2 off, parallel)",Loadstar RAS1-500S (reuse PR #82 stand),2,1400.0,PR #82 published page
+"DAQ, 24-bit, 14 ch + expansion",LabJack T7-Pro + 2 x CB37/ thermocouple board,1,900.0,PR #82 published page
+"Pressure transducer, 0-3 bar abs, 0.1 %, burner pt5, pt7, inlet plenum (4 off)",Honeywell/ Omega PX series class,4,380.0,ESTIMATE
+"Pressure transducer, 0-25 bar, fuel manifold, pump out (2 off)",Omega PX309-class,2,300.0,ESTIMATE
+"Pitot-static rake, 5 point, inlet duct (flow)","custom, 3 mm SS tube",1,150.0,custom
+"Type K sheathed thermocouples 1.5 mm, liner skin (10 off), inlet Tt5 (2 off)",Omega KMQSS-class,12,40.0,ESTIMATE
+"Type B thermocouple 0.5 mm bare bead, Tt7 rake (3 off) with radiation correction",Omega Type B class,3,180.0,ESTIMATE
+"Fuel flow meter, turbine/ gear, 0.5-3 L/min, 0.5 % (2 off: core, reheat)",Max Machinery / Flowmetrics class,2,450.0,ESTIMATE
+"Fuel pump, brushless gear, 2 L/min, 12 bar (reheat circuit)",Fuel pump class used for RC turbines / aircraft,1,350.0,ESTIMATE
+"Solenoid valves, 316, 1/4 in, normally closed (3 off: reheat main, purge, bleed)",Parker/ Burkert class,3,90.0,ESTIMATE
+Perforated throttle plates (3 off) + honeycomb + 150 mm duct 1.5 m,"laser-cut 304, tube",1,600.0,ESTIMATE
+Bellmouth + 2 m intake silencer,spun aluminium,1,250.0,ESTIMATE
+Sound/ muffler on exhaust (engine runs ~120 dB),Tailpipe silencer class,1,400.0,ESTIMATE
+Containment ring 10 mm A36 + frame,"water-jet cut, local fab",1,700.0,ESTIMATE
+"Fire suppression: 2 x CO2 5 lb, remote shut-off fuel valve, UV/IR flame camera",class,1,650.0,ESTIMATE
+High-speed camera / borescope for burner viewing (exit plane),action-camera in cooled housing,1,300.0,ESTIMATE
+"Dynamic pressure transducer for screech/ instability, 100 kHz",PCB 112/ Kistler class (or piezoresistive),1,1200.0,ESTIMATE
+Spark ignition CDI unit + plug,RC engine class,1,90.0,ESTIMATE
+"Rebuilt controller dev board (STM32, 2 kHz loop) + drivers",own PCB,1,400.0,ESTIMATE
+Engine P550 (stand) + P550 (sacrificial for Gate B),JetCat P550 class: price NOT in published lists reviewed,2,6000.0,"ESTIMATE, not sourced"
+"Fuel (Jet-A/ kerosene) per test day, 40 L, 20 days",,20,90.0,ESTIMATE
+"Prototype module hardware, 3 builds (sheet, tube, laser cutting, bars, orifices)","IN625 0.5-1.2 mm sheet, 316 tube, laser-drilled 0.2 mm orifices",3,900.0,ESTIMATE
+TOTAL,,,29600.0,excl. 25 % contingency

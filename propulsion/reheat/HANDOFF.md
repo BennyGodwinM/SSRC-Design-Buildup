@@ -1,0 +1,5 @@
+# Reheat option handoff (2026-12-22, propulsion/reheat/)
+Branch claude/project-thread-8chx8u, PR #82. New files only. Run: `python3 propulsion/reheat/reheat_calc.py; reheat_thermal.py; build_reheat.py` (needs scipy matplotlib openpyxl markdown; under 1 min).
+Outputs: SSRC1_RevE_Reheat_Option.html|md, SSRC1_RevE_Reheat_Workbook.xlsx, out/{reheat,thermal,mass}.json, figs/.
+Key numbers (M1.1, 13,100 ft, 1550 K, eta 0.8): net 899 -> 1169 N (x1.30), +0.039 kg/s fuel, T/D 1.09 -> 1.41; M1.2 at 9,800 ft 0.97 -> 1.33. Hardware 2.42 kg gross, 1.92 kg net of the 0.50 kg dry shroud, +0.78 kg fuel for 20 s. Needs 0.65 m tail gap (+0.15 m), nozzle throat x1.32 in reheat.
+Gating assumptions: vendor allows removing the stock P1000 nozzle; eta_ab 0.8 (range 0.65-0.9, affects fuel only); hot-streak autoignition; ceramic board k 0.25 W/mK; duct Mach at flameholder 0.35 (above usual 0.3). Prices estimates. Liner: 20 s limit per light-up (bare IN625 fails in 10 s; ram air cannot cool). Rev D study: analysis/engine_study.json (3.6 kg module, over cap by 2 kg).

@@ -1,0 +1,26 @@
+# Custom / modified propulsion study handoff (2026-12-22, customengine/)
+Branch claude/project-thread-r9f6yv (base: Rev F.2 branch claude/project-thread-ayqwgu b0fae18 + PR #82 branch merged). Report: `REPORT.md`, `SSRC1_Custom_Propulsion_Study.html`, workbook `SSRC1_Custom_Propulsion_Workbook.xlsx`.
+Run order (from repo root; needs numpy scipy matplotlib openpyxl markdown): `python3 customengine/precompute.py` (20 s, per-draw engine data -> out/pre.npz), `validate.py`, `run_study.py` (concept table, tornado, cost MC -> out/results.json), `sweep.py`, `prelim.py`, `figs.py`, `build_report.py`.
+Files: ramjet.py (ramjet module, numeric + closed form), concepts.py (concept composer: thrust, fuel, mass, MC), precompute.py, validate.py (V1-V6), run_study.py (concept list, WBS cost model), prelim.py (design point of concept A).
+Result: only concept A (custom 0.62-scale core + 2000 K dash reheat + 5 % rpm dash rating) closes: 24.68 kg nominal (P50 24.85), P(dash 4 km) 93 %, P(mass<=25) 64 %. Needs a new 682 N core at 105 N/kg incl. accessories; P50 $231k, 10,100 h, 54 months at 3x20 h/week; P(done by 31 Dec 2030) 34 % (97 % at 40 h/week each).
+Near-term: P1000 dash uprate (rpm +4 %, EGT +55 K, own controller) lifts dash 34 -> 78 % at 4 km for no mass; lite-core -0.5 kg. COTS P550 + ramjet bypass burner 25.4-26.4 kg (module mass 4.1 kg at 0.0055 m2 is ASSUMED, drives the result; no published M1.1 small-ramjet data).
+Caveats: fuel split 1.25/1.69/2.26 of 5.2 kg is an assumption; reheat realisation factor 0.85-1.12 (model -8 % vs J85, -25 % vs TJ-90); rating gain uses k 2.6-3.5 from the P550 datasheet slope (deck slope 5.5 would double it, not used); core mass exponent 1.10 from JetCat fit; water injection likely banned ("steam injection"); no vendor or Boom contact; fuel volume (7.5 L needed vs 4.2 L) unsolved; six-DOF takeoff not rerun with a 0.62 core.
+Next: rig-measure reheat ratio and rpm/EGT rating on a P1000/P550 (PR #82 rig plan); decide staffing (40 h/wk) before committing to the custom core; test a ramjet bypass module in a 1.1 Mach flow.
+
+## Round 2 (Rev G, high-altitude dash 7-10 km)
+- Entry points: `precompute_alt.py` -> `revg.py` (composer, candidate list CAND) -> `run_revg.py` (lapse check, operability, ranking, tornado, cost) -> `build_report_revg.py` (REPORT_REVG.md, SSRC1_RevG_Engine_Ranking.html). Needs PR #91 `invention/out/{dash_alt.json,mtow_G.npy}`. Outputs in `out/revg*.json`, `figs/figR1-4`.
+- Best route: COTS JetCat P550 + 2000 K dash reheat + 4 % rpm rating: 20.5 kg, dash 76/85/89 % at 8/9/10 km, ~$93k, ~17 months P50 at 3x20 h/wk. Hedge: 2xTJ40 + 1400 K reheat (24.4 kg, P25 71 %, dash 87/92/95 %), but outside the TJ40 envelope (M0.8, 9,000 m), availability unknown.
+- Lite P1000 does not close (25.55 kg). Custom 0.85 core + rating: 23.6 kg, $294k, 64 months.
+- Slim-fuselage drag credit from PR #74 survey removed by default (hidden 8 % for single engines); `body_credit` flag restores it.
+- Open: reheat model validated only to -8 % (J85) / -25 % (TJ-90); Reynolds loss extrapolated above 8 km; 4 % rating needs a replacement controller; P550 altitude envelope unstated; six-DOF not re-run; TJ40 engine-out yaw authority unverified.
+
+## Round 3 (P550 + reheat preliminary design)
+- Scripts: `prelim_p550.py` (dash vs Tt7 x rating, burner geometry, liner transient, bottom-up mass, MTOW allocation -> out/p550.json, figs/figP1-4), `p550_accel.py` (M0.8-1.1 acceleration at 9 km, reheat on-time, no-rating options, closed-form gain check, Larson-Miller -> out/p550b.json; needs mission/out/tables_hi.npz built by mission_model_hi), `build_report_p550.py` -> REPORT_P550_PRELIM.md and SSRC1_P550_Reheat_Prelim_Design.html.
+- Result: coolest T with P(dash 9 km) >= 90 % is ~1950 K with 6 % rating (none with 4 %); design 2000 K + 6 %: 94 % at 9 km. Honest MTOW 24.1 kg P50 (45 s reheat, 3.4 kg bottom-up module, relight 0.3, own ECU 0.25), P(<=25 kg) 72 %, joint ~68 %.
+- Open: burner efficiency at this size, rating on a locked ECU, film-cooling bleed cost, six-DOF not re-run, workbook not extended with round-3 sheets.
+- Round 3b: `p550_targets.py` (target Mach 1.03/1.05/1.10 x rating 0/4/6 % x 8/9/10 km, per-case reheat budget, measurement margin -> out/p550c.json), `build_report_targets.py` -> REPORT_P550_TARGETS.md, SSRC1_P550_Dash_Targets.html. Best: 6 % + 2000 K; M1.03 joint 87-89 %, recommended M1.05 joint 83-85 % (MTOW 23.67 kg P50, 30 s reheat). Measurement sigma (ASSUMED): pitot 0.017, GNSS single 0.031, GNSS reciprocal mean 0.011. 4 % rating best joint 66 %, none 48 %.
+- Round 3c (Benny chose M1.05): `p550_derisk.py` (joint vs reheat-gain scale x realised rating, bench-state predicted wet/dry ratio 1.21, burst-margin screen, fallbacks -> out/p550d.json), `build_report_derisk.py` -> REPORT_P550_DERISK.md, SSRC1_P550_Derisk_Plan.html; `make_decks.py` writes the six-DOF engine decks (copied to customengine/decks/). Gates: A burner efficiency >= 0.72 (gain scale >= 0.9); B +6 % rpm without vibration/EGT change. Fallbacks at M1.05, 9 km: 4 % rating joint 65 %, none 37 %, twin TJ40 41 %.
+
+
+## Round 4 (module detail and rig, successor thread)
+See `customengine/abm/HANDOFF.md`: ABM-1 redesign of the reheat module (127 mm, 0.40 m, 18 mm gutter, no film), verification by two methods, throttled-inlet rig, Gates A/B, controller requirements, FMEA, cost/schedule.

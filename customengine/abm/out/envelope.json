@@ -1,0 +1,187 @@
+{
+ "A as booked: D 127 const, L 0.40": {
+  "Dg": 127,
+  "De": 127,
+  "Lb": 0.4,
+  "L_total_m": 0.62,
+  "x_end_m": 2.47,
+  "M_burner_exit": 0.2555027357425797,
+  "choked": false,
+  "booked: 6 mm fibre + 0.2 shield + 15 mm gap": {
+   "worst_margin_mm": -28.361541353383473,
+   "x_worst_m": 2.348796992481203,
+   "req_at_gutter_mm": 85.2,
+   "req_at_burner_exit_mm": 66.94809941520468,
+   "req_nozzle_exit_mm": 49.25,
+   "skin_at_nozzle_exit_mm": 50.44499999999998
+  },
+  "hybrid 4 mm fibre + 2 mm aerogel + 0.2 + 5 mm gap": {
+   "worst_margin_mm": -18.361541353383473,
+   "x_worst_m": 2.348796992481203,
+   "req_at_gutter_mm": 75.2,
+   "req_at_burner_exit_mm": 66.94809941520468,
+   "req_nozzle_exit_mm": 49.25,
+   "skin_at_nozzle_exit_mm": 50.44499999999998
+  },
+  "hybrid + 3 mm gap (skin touching blanket tolerance)": {
+   "worst_margin_mm": -16.361541353383473,
+   "x_worst_m": 2.348796992481203,
+   "req_at_gutter_mm": 73.2,
+   "req_at_burner_exit_mm": 66.94809941520468,
+   "req_nozzle_exit_mm": 49.25,
+   "skin_at_nozzle_exit_mm": 50.44499999999998
+  },
+  "k_crit_26mm_staged": 0.23512538283389092,
+  "u_lip": 201.9587875154084,
+  "wall_nom_K": 1107.8247738238163,
+  "wall_hot_K": 1236.6848110524463
+ },
+ "B D 127 for 0.15 m then taper to 100": {
+  "Dg": 127,
+  "De": 100,
+  "Lb": 0.4,
+  "L_total_m": 0.62,
+  "x_end_m": 2.47,
+  "M_burner_exit": 0.4423137356885413,
+  "choked": false,
+  "booked: 6 mm fibre + 0.2 shield + 15 mm gap": {
+   "worst_margin_mm": -15.2372807017544,
+   "x_worst_m": 2.1001754385964913,
+   "req_at_gutter_mm": 85.2,
+   "req_at_burner_exit_mm": 53.48757309941521,
+   "req_nozzle_exit_mm": 49.25,
+   "skin_at_nozzle_exit_mm": 50.44499999999998
+  },
+  "hybrid 4 mm fibre + 2 mm aerogel + 0.2 + 5 mm gap": {
+   "worst_margin_mm": -5.2372807017544005,
+   "x_worst_m": 2.1001754385964913,
+   "req_at_gutter_mm": 75.2,
+   "req_at_burner_exit_mm": 53.48757309941521,
+   "req_nozzle_exit_mm": 49.25,
+   "skin_at_nozzle_exit_mm": 50.44499999999998
+  },
+  "hybrid + 3 mm gap (skin touching blanket tolerance)": {
+   "worst_margin_mm": -3.2372807017544005,
+   "x_worst_m": 2.1001754385964913,
+   "req_at_gutter_mm": 73.2,
+   "req_at_burner_exit_mm": 53.48757309941521,
+   "req_nozzle_exit_mm": 49.25,
+   "skin_at_nozzle_exit_mm": 50.44499999999998
+  },
+  "k_crit_26mm_staged": 0.23512538283389092,
+  "u_lip": 201.9587875154084,
+  "wall_nom_K": 1131.38691958758,
+  "wall_hot_K": 1257.2807326332486
+ },
+ "C D 115 for 0.15 m then taper to 100": {
+  "Dg": 115,
+  "De": 100,
+  "Lb": 0.4,
+  "L_total_m": 0.62,
+  "x_end_m": 2.47,
+  "M_burner_exit": 0.44774305442264734,
+  "choked": false,
+  "booked: 6 mm fibre + 0.2 shield + 15 mm gap": {
+   "worst_margin_mm": -14.897631578947383,
+   "x_worst_m": 2.348796992481203,
+   "req_at_gutter_mm": 79.2,
+   "req_at_burner_exit_mm": 53.48757309941521,
+   "req_nozzle_exit_mm": 49.25,
+   "skin_at_nozzle_exit_mm": 50.44499999999998
+  },
+  "hybrid 4 mm fibre + 2 mm aerogel + 0.2 + 5 mm gap": {
+   "worst_margin_mm": -4.897631578947383,
+   "x_worst_m": 2.348796992481203,
+   "req_at_gutter_mm": 69.2,
+   "req_at_burner_exit_mm": 53.48757309941521,
+   "req_nozzle_exit_mm": 49.25,
+   "skin_at_nozzle_exit_mm": 50.44499999999998
+  },
+  "hybrid + 3 mm gap (skin touching blanket tolerance)": {
+   "worst_margin_mm": -2.897631578947383,
+   "x_worst_m": 2.348796992481203,
+   "req_at_gutter_mm": 67.2,
+   "req_at_burner_exit_mm": 53.48757309941521,
+   "req_nozzle_exit_mm": 49.25,
+   "skin_at_nozzle_exit_mm": 50.44499999999998
+  },
+  "k_crit_26mm_staged": 0.29002207218879317,
+  "u_lip": 249.1117945078513,
+  "wall_nom_K": 1156.113658338678,
+  "wall_hot_K": 1278.588683876492
+ },
+ "D D 110 for 0.10 m then taper to 95, L 0.35": {
+  "Dg": 110,
+  "De": 95,
+  "Lb": 0.35,
+  "L_total_m": 0.57,
+  "x_end_m": 2.42,
+  "M_burner_exit": 0.5153473196190235,
+  "choked": false,
+  "booked: 6 mm fibre + 0.2 shield + 15 mm gap": {
+   "worst_margin_mm": -9.787500000000009,
+   "x_worst_m": 2.3,
+   "req_at_gutter_mm": 76.7,
+   "req_at_burner_exit_mm": 69.2,
+   "req_nozzle_exit_mm": 49.25,
+   "skin_at_nozzle_exit_mm": 53.082499999999996
+  },
+  "hybrid 4 mm fibre + 2 mm aerogel + 0.2 + 5 mm gap": {
+   "worst_margin_mm": 0.21249999999999147,
+   "x_worst_m": 2.3,
+   "req_at_gutter_mm": 66.7,
+   "req_at_burner_exit_mm": 59.2,
+   "req_nozzle_exit_mm": 49.25,
+   "skin_at_nozzle_exit_mm": 53.082499999999996
+  },
+  "hybrid + 3 mm gap (skin touching blanket tolerance)": {
+   "worst_margin_mm": 2.2124999999999915,
+   "x_worst_m": 2.3,
+   "req_at_gutter_mm": 64.7,
+   "req_at_burner_exit_mm": 57.2,
+   "req_nozzle_exit_mm": 49.25,
+   "skin_at_nozzle_exit_mm": 53.082499999999996
+  },
+  "k_crit_26mm_staged": 0.31921694280537194,
+  "u_lip": 274.1884604143301,
+  "wall_nom_K": 1170.9154291464217,
+  "wall_hot_K": 1289.8878836347021
+ },
+ "E D 100 constant, L 0.35": {
+  "Dg": 100,
+  "De": 100,
+  "Lb": 0.35,
+  "L_total_m": 0.57,
+  "x_end_m": 2.42,
+  "M_burner_exit": 0.45740351155145526,
+  "choked": false,
+  "booked: 6 mm fibre + 0.2 shield + 15 mm gap": {
+   "worst_margin_mm": -12.287500000000009,
+   "x_worst_m": 2.3,
+   "req_at_gutter_mm": 71.7,
+   "req_at_burner_exit_mm": 71.7,
+   "req_nozzle_exit_mm": 49.25,
+   "skin_at_nozzle_exit_mm": 53.082499999999996
+  },
+  "hybrid 4 mm fibre + 2 mm aerogel + 0.2 + 5 mm gap": {
+   "worst_margin_mm": -2.2875000000000085,
+   "x_worst_m": 2.3,
+   "req_at_gutter_mm": 61.7,
+   "req_at_burner_exit_mm": 61.7,
+   "req_nozzle_exit_mm": 49.25,
+   "skin_at_nozzle_exit_mm": 53.082499999999996
+  },
+  "hybrid + 3 mm gap (skin touching blanket tolerance)": {
+   "worst_margin_mm": -0.2875000000000085,
+   "x_worst_m": 2.3,
+   "req_at_gutter_mm": 59.7,
+   "req_at_burner_exit_mm": 59.7,
+   "req_nozzle_exit_mm": 49.25,
+   "skin_at_nozzle_exit_mm": 53.082499999999996
+  },
+  "k_crit_26mm_staged": 0.3945668658744186,
+  "u_lip": 338.9095846038577,
+  "wall_nom_K": 1186.1087633126845,
+  "wall_hot_K": 1302.777655466625
+ }
+}

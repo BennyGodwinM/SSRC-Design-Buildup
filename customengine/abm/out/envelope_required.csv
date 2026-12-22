@@ -1,0 +1,251 @@
+variant,x_m,liner_ID_mm,skin_available_mm,req_blanketed_nozzle_mm,req_bare_nozzle_3mm_mm,section
+"A as booked: D 127 const, L 0.40",1.85,104.0,83.1,63.7,63.7,burner/diffuser
+"A as booked: D 127 const, L 0.40",1.8624,106.9,82.5,65.1,65.1,burner/diffuser
+"A as booked: D 127 const, L 0.40",1.8749,109.7,81.8,66.6,66.6,burner/diffuser
+"A as booked: D 127 const, L 0.40",1.8873,112.6,81.2,68.0,68.0,burner/diffuser
+"A as booked: D 127 const, L 0.40",1.8997,115.4,80.5,69.4,69.4,burner/diffuser
+"A as booked: D 127 const, L 0.40",1.9122,118.3,79.9,70.8,70.8,burner/diffuser
+"A as booked: D 127 const, L 0.40",1.9246,121.2,79.2,72.3,72.3,burner/diffuser
+"A as booked: D 127 const, L 0.40",1.937,124.0,78.6,73.7,73.7,burner/diffuser
+"A as booked: D 127 const, L 0.40",1.9494,126.9,77.9,75.1,75.1,burner/diffuser
+"A as booked: D 127 const, L 0.40",1.9619,127.0,77.2,75.2,75.2,burner/diffuser
+"A as booked: D 127 const, L 0.40",1.9743,127.0,76.6,75.2,75.2,burner/diffuser
+"A as booked: D 127 const, L 0.40",1.9867,127.0,75.9,75.2,75.2,burner/diffuser
+"A as booked: D 127 const, L 0.40",1.9992,127.0,75.3,75.2,75.2,burner/diffuser
+"A as booked: D 127 const, L 0.40",2.0116,127.0,74.6,75.2,75.2,burner/diffuser
+"A as booked: D 127 const, L 0.40",2.024,127.0,74.0,75.2,75.2,burner/diffuser
+"A as booked: D 127 const, L 0.40",2.0365,127.0,73.3,75.2,75.2,burner/diffuser
+"A as booked: D 127 const, L 0.40",2.0489,127.0,72.7,75.2,75.2,burner/diffuser
+"A as booked: D 127 const, L 0.40",2.0613,127.0,72.0,75.2,75.2,burner/diffuser
+"A as booked: D 127 const, L 0.40",2.0738,127.0,71.3,75.2,75.2,burner/diffuser
+"A as booked: D 127 const, L 0.40",2.0862,127.0,70.7,75.2,75.2,burner/diffuser
+"A as booked: D 127 const, L 0.40",2.0986,127.0,70.0,75.2,75.2,burner/diffuser
+"A as booked: D 127 const, L 0.40",2.1111,127.0,69.4,75.2,75.2,burner/diffuser
+"A as booked: D 127 const, L 0.40",2.1235,127.0,68.7,75.2,75.2,burner/diffuser
+"A as booked: D 127 const, L 0.40",2.1359,127.0,68.1,75.2,75.2,burner/diffuser
+"A as booked: D 127 const, L 0.40",2.1483,127.0,67.4,75.2,75.2,burner/diffuser
+"A as booked: D 127 const, L 0.40",2.1608,127.0,66.8,75.2,75.2,burner/diffuser
+"A as booked: D 127 const, L 0.40",2.1732,127.0,66.1,75.2,75.2,burner/diffuser
+"A as booked: D 127 const, L 0.40",2.1856,127.0,65.4,75.2,75.2,burner/diffuser
+"A as booked: D 127 const, L 0.40",2.1981,127.0,64.8,75.2,75.2,burner/diffuser
+"A as booked: D 127 const, L 0.40",2.2105,127.0,64.1,75.2,75.2,burner/diffuser
+"A as booked: D 127 const, L 0.40",2.2229,127.0,63.5,75.2,75.2,burner/diffuser
+"A as booked: D 127 const, L 0.40",2.2354,127.0,62.8,75.2,75.2,burner/diffuser
+"A as booked: D 127 const, L 0.40",2.2478,127.0,62.2,75.2,75.2,burner/diffuser
+"A as booked: D 127 const, L 0.40",2.2602,127.0,61.5,75.2,75.2,burner/diffuser
+"A as booked: D 127 const, L 0.40",2.2727,127.0,60.9,75.2,75.2,burner/diffuser
+"A as booked: D 127 const, L 0.40",2.2851,127.0,60.2,75.2,75.2,burner/diffuser
+"A as booked: D 127 const, L 0.40",2.2975,127.0,59.5,75.2,75.2,burner/diffuser
+"A as booked: D 127 const, L 0.40",2.3099,127.0,58.9,75.2,75.2,burner/diffuser
+"A as booked: D 127 const, L 0.40",2.3224,127.0,58.2,75.2,75.2,burner/diffuser
+"A as booked: D 127 const, L 0.40",2.3348,127.0,57.6,75.2,75.2,burner/diffuser
+"A as booked: D 127 const, L 0.40",2.3472,127.0,56.9,75.2,75.2,burner/diffuser
+"A as booked: D 127 const, L 0.40",2.3597,124.1,56.3,73.8,65.6,nozzle
+"A as booked: D 127 const, L 0.40",2.3721,120.5,55.6,71.9,63.7,nozzle
+"A as booked: D 127 const, L 0.40",2.3845,116.8,55.0,70.1,61.9,nozzle
+"A as booked: D 127 const, L 0.40",2.397,113.1,54.3,68.3,60.1,nozzle
+"A as booked: D 127 const, L 0.40",2.4094,109.4,53.6,66.4,58.2,nozzle
+"A as booked: D 127 const, L 0.40",2.4218,105.8,53.0,64.6,56.4,nozzle
+"A as booked: D 127 const, L 0.40",2.4343,102.1,52.3,62.7,54.5,nozzle
+"A as booked: D 127 const, L 0.40",2.4467,98.4,51.7,60.9,52.7,nozzle
+"A as booked: D 127 const, L 0.40",2.4591,94.7,51.0,59.1,50.9,nozzle
+B D 127 for 0.15 m then taper to 100,1.85,104.0,83.1,63.7,63.7,burner/diffuser
+B D 127 for 0.15 m then taper to 100,1.8624,106.9,82.5,65.1,65.1,burner/diffuser
+B D 127 for 0.15 m then taper to 100,1.8749,109.7,81.8,66.6,66.6,burner/diffuser
+B D 127 for 0.15 m then taper to 100,1.8873,112.6,81.2,68.0,68.0,burner/diffuser
+B D 127 for 0.15 m then taper to 100,1.8997,115.4,80.5,69.4,69.4,burner/diffuser
+B D 127 for 0.15 m then taper to 100,1.9122,118.3,79.9,70.8,70.8,burner/diffuser
+B D 127 for 0.15 m then taper to 100,1.9246,121.2,79.2,72.3,72.3,burner/diffuser
+B D 127 for 0.15 m then taper to 100,1.937,124.0,78.6,73.7,73.7,burner/diffuser
+B D 127 for 0.15 m then taper to 100,1.9494,126.9,77.9,75.1,75.1,burner/diffuser
+B D 127 for 0.15 m then taper to 100,1.9619,127.0,77.2,75.2,75.2,burner/diffuser
+B D 127 for 0.15 m then taper to 100,1.9743,127.0,76.6,75.2,75.2,burner/diffuser
+B D 127 for 0.15 m then taper to 100,1.9867,127.0,75.9,75.2,75.2,burner/diffuser
+B D 127 for 0.15 m then taper to 100,1.9992,127.0,75.3,75.2,75.2,burner/diffuser
+B D 127 for 0.15 m then taper to 100,2.0116,127.0,74.6,75.2,75.2,burner/diffuser
+B D 127 for 0.15 m then taper to 100,2.024,127.0,74.0,75.2,75.2,burner/diffuser
+B D 127 for 0.15 m then taper to 100,2.0365,127.0,73.3,75.2,75.2,burner/diffuser
+B D 127 for 0.15 m then taper to 100,2.0489,127.0,72.7,75.2,75.2,burner/diffuser
+B D 127 for 0.15 m then taper to 100,2.0613,127.0,72.0,75.2,75.2,burner/diffuser
+B D 127 for 0.15 m then taper to 100,2.0738,127.0,71.3,75.2,75.2,burner/diffuser
+B D 127 for 0.15 m then taper to 100,2.0862,127.0,70.7,75.2,75.2,burner/diffuser
+B D 127 for 0.15 m then taper to 100,2.0986,127.0,70.0,75.2,75.2,burner/diffuser
+B D 127 for 0.15 m then taper to 100,2.1111,125.8,69.4,74.6,74.6,burner/diffuser
+B D 127 for 0.15 m then taper to 100,2.1235,124.5,68.7,73.9,73.9,burner/diffuser
+B D 127 for 0.15 m then taper to 100,2.1359,123.1,68.1,73.3,73.3,burner/diffuser
+B D 127 for 0.15 m then taper to 100,2.1483,121.8,67.4,72.6,72.6,burner/diffuser
+B D 127 for 0.15 m then taper to 100,2.1608,120.4,66.8,71.9,71.9,burner/diffuser
+B D 127 for 0.15 m then taper to 100,2.1732,119.1,66.1,71.2,71.2,burner/diffuser
+B D 127 for 0.15 m then taper to 100,2.1856,117.8,65.4,70.6,70.6,burner/diffuser
+B D 127 for 0.15 m then taper to 100,2.1981,116.4,64.8,69.9,69.9,burner/diffuser
+B D 127 for 0.15 m then taper to 100,2.2105,115.1,64.1,69.2,69.2,burner/diffuser
+B D 127 for 0.15 m then taper to 100,2.2229,113.7,63.5,68.6,68.6,burner/diffuser
+B D 127 for 0.15 m then taper to 100,2.2354,112.4,62.8,67.9,67.9,burner/diffuser
+B D 127 for 0.15 m then taper to 100,2.2478,111.0,62.2,67.2,67.2,burner/diffuser
+B D 127 for 0.15 m then taper to 100,2.2602,109.7,61.5,66.5,66.5,burner/diffuser
+B D 127 for 0.15 m then taper to 100,2.2727,108.4,60.9,65.9,65.9,burner/diffuser
+B D 127 for 0.15 m then taper to 100,2.2851,107.0,60.2,65.2,65.2,burner/diffuser
+B D 127 for 0.15 m then taper to 100,2.2975,105.7,59.5,64.5,64.5,burner/diffuser
+B D 127 for 0.15 m then taper to 100,2.3099,104.3,58.9,63.9,63.9,burner/diffuser
+B D 127 for 0.15 m then taper to 100,2.3224,103.0,58.2,63.2,63.2,burner/diffuser
+B D 127 for 0.15 m then taper to 100,2.3348,101.6,57.6,62.5,62.5,burner/diffuser
+B D 127 for 0.15 m then taper to 100,2.3472,100.3,56.9,61.8,61.8,burner/diffuser
+B D 127 for 0.15 m then taper to 100,2.3597,99.3,56.3,61.4,53.2,nozzle
+B D 127 for 0.15 m then taper to 100,2.3721,98.4,55.6,60.9,52.7,nozzle
+B D 127 for 0.15 m then taper to 100,2.3845,97.6,55.0,60.5,52.3,nozzle
+B D 127 for 0.15 m then taper to 100,2.397,96.7,54.3,60.0,51.8,nozzle
+B D 127 for 0.15 m then taper to 100,2.4094,95.8,53.6,59.6,51.4,nozzle
+B D 127 for 0.15 m then taper to 100,2.4218,94.9,53.0,59.2,51.0,nozzle
+B D 127 for 0.15 m then taper to 100,2.4343,94.0,52.3,58.7,50.5,nozzle
+B D 127 for 0.15 m then taper to 100,2.4467,93.2,51.7,58.3,50.1,nozzle
+B D 127 for 0.15 m then taper to 100,2.4591,92.3,51.0,57.8,49.6,nozzle
+C D 115 for 0.15 m then taper to 100,1.85,104.0,83.1,63.7,63.7,burner/diffuser
+C D 115 for 0.15 m then taper to 100,1.8624,105.4,82.5,64.4,64.4,burner/diffuser
+C D 115 for 0.15 m then taper to 100,1.8749,106.7,81.8,65.1,65.1,burner/diffuser
+C D 115 for 0.15 m then taper to 100,1.8873,108.1,81.2,65.8,65.8,burner/diffuser
+C D 115 for 0.15 m then taper to 100,1.8997,109.5,80.5,66.4,66.4,burner/diffuser
+C D 115 for 0.15 m then taper to 100,1.9122,110.8,79.9,67.1,67.1,burner/diffuser
+C D 115 for 0.15 m then taper to 100,1.9246,112.2,79.2,67.8,67.8,burner/diffuser
+C D 115 for 0.15 m then taper to 100,1.937,113.6,78.6,68.5,68.5,burner/diffuser
+C D 115 for 0.15 m then taper to 100,1.9494,114.9,77.9,69.2,69.2,burner/diffuser
+C D 115 for 0.15 m then taper to 100,1.9619,115.0,77.2,69.2,69.2,burner/diffuser
+C D 115 for 0.15 m then taper to 100,1.9743,115.0,76.6,69.2,69.2,burner/diffuser
+C D 115 for 0.15 m then taper to 100,1.9867,115.0,75.9,69.2,69.2,burner/diffuser
+C D 115 for 0.15 m then taper to 100,1.9992,115.0,75.3,69.2,69.2,burner/diffuser
+C D 115 for 0.15 m then taper to 100,2.0116,115.0,74.6,69.2,69.2,burner/diffuser
+C D 115 for 0.15 m then taper to 100,2.024,115.0,74.0,69.2,69.2,burner/diffuser
+C D 115 for 0.15 m then taper to 100,2.0365,115.0,73.3,69.2,69.2,burner/diffuser
+C D 115 for 0.15 m then taper to 100,2.0489,115.0,72.7,69.2,69.2,burner/diffuser
+C D 115 for 0.15 m then taper to 100,2.0613,115.0,72.0,69.2,69.2,burner/diffuser
+C D 115 for 0.15 m then taper to 100,2.0738,115.0,71.3,69.2,69.2,burner/diffuser
+C D 115 for 0.15 m then taper to 100,2.0862,115.0,70.7,69.2,69.2,burner/diffuser
+C D 115 for 0.15 m then taper to 100,2.0986,115.0,70.0,69.2,69.2,burner/diffuser
+C D 115 for 0.15 m then taper to 100,2.1111,114.3,69.4,68.9,68.9,burner/diffuser
+C D 115 for 0.15 m then taper to 100,2.1235,113.6,68.7,68.5,68.5,burner/diffuser
+C D 115 for 0.15 m then taper to 100,2.1359,112.8,68.1,68.1,68.1,burner/diffuser
+C D 115 for 0.15 m then taper to 100,2.1483,112.1,67.4,67.7,67.7,burner/diffuser
+C D 115 for 0.15 m then taper to 100,2.1608,111.4,66.8,67.4,67.4,burner/diffuser
+C D 115 for 0.15 m then taper to 100,2.1732,110.6,66.1,67.0,67.0,burner/diffuser
+C D 115 for 0.15 m then taper to 100,2.1856,109.9,65.4,66.6,66.6,burner/diffuser
+C D 115 for 0.15 m then taper to 100,2.1981,109.1,64.8,66.3,66.3,burner/diffuser
+C D 115 for 0.15 m then taper to 100,2.2105,108.4,64.1,65.9,65.9,burner/diffuser
+C D 115 for 0.15 m then taper to 100,2.2229,107.6,63.5,65.5,65.5,burner/diffuser
+C D 115 for 0.15 m then taper to 100,2.2354,106.9,62.8,65.1,65.1,burner/diffuser
+C D 115 for 0.15 m then taper to 100,2.2478,106.1,62.2,64.8,64.8,burner/diffuser
+C D 115 for 0.15 m then taper to 100,2.2602,105.4,61.5,64.4,64.4,burner/diffuser
+C D 115 for 0.15 m then taper to 100,2.2727,104.6,60.9,64.0,64.0,burner/diffuser
+C D 115 for 0.15 m then taper to 100,2.2851,103.9,60.2,63.6,63.6,burner/diffuser
+C D 115 for 0.15 m then taper to 100,2.2975,103.1,59.5,63.3,63.3,burner/diffuser
+C D 115 for 0.15 m then taper to 100,2.3099,102.4,58.9,62.9,62.9,burner/diffuser
+C D 115 for 0.15 m then taper to 100,2.3224,101.7,58.2,62.5,62.5,burner/diffuser
+C D 115 for 0.15 m then taper to 100,2.3348,100.9,57.6,62.2,62.2,burner/diffuser
+C D 115 for 0.15 m then taper to 100,2.3472,100.2,56.9,61.8,61.8,burner/diffuser
+C D 115 for 0.15 m then taper to 100,2.3597,99.3,56.3,61.4,53.2,nozzle
+C D 115 for 0.15 m then taper to 100,2.3721,98.4,55.6,60.9,52.7,nozzle
+C D 115 for 0.15 m then taper to 100,2.3845,97.6,55.0,60.5,52.3,nozzle
+C D 115 for 0.15 m then taper to 100,2.397,96.7,54.3,60.0,51.8,nozzle
+C D 115 for 0.15 m then taper to 100,2.4094,95.8,53.6,59.6,51.4,nozzle
+C D 115 for 0.15 m then taper to 100,2.4218,94.9,53.0,59.2,51.0,nozzle
+C D 115 for 0.15 m then taper to 100,2.4343,94.0,52.3,58.7,50.5,nozzle
+C D 115 for 0.15 m then taper to 100,2.4467,93.2,51.7,58.3,50.1,nozzle
+C D 115 for 0.15 m then taper to 100,2.4591,92.3,51.0,57.8,49.6,nozzle
+"D D 110 for 0.10 m then taper to 95, L 0.35",1.85,104.0,83.1,63.7,63.7,burner/diffuser
+"D D 110 for 0.10 m then taper to 95, L 0.35",1.8614,104.7,82.5,64.0,64.0,burner/diffuser
+"D D 110 for 0.10 m then taper to 95, L 0.35",1.8729,105.4,81.9,64.4,64.4,burner/diffuser
+"D D 110 for 0.10 m then taper to 95, L 0.35",1.8843,106.1,81.3,64.7,64.7,burner/diffuser
+"D D 110 for 0.10 m then taper to 95, L 0.35",1.8957,106.7,80.7,65.1,65.1,burner/diffuser
+"D D 110 for 0.10 m then taper to 95, L 0.35",1.9071,107.4,80.1,65.4,65.4,burner/diffuser
+"D D 110 for 0.10 m then taper to 95, L 0.35",1.9186,108.1,79.5,65.8,65.8,burner/diffuser
+"D D 110 for 0.10 m then taper to 95, L 0.35",1.93,108.8,78.9,66.1,66.1,burner/diffuser
+"D D 110 for 0.10 m then taper to 95, L 0.35",1.9414,109.5,78.3,66.4,66.4,burner/diffuser
+"D D 110 for 0.10 m then taper to 95, L 0.35",1.9529,110.0,77.7,66.7,66.7,burner/diffuser
+"D D 110 for 0.10 m then taper to 95, L 0.35",1.9643,110.0,77.1,66.7,66.7,burner/diffuser
+"D D 110 for 0.10 m then taper to 95, L 0.35",1.9757,110.0,76.5,66.7,66.7,burner/diffuser
+"D D 110 for 0.10 m then taper to 95, L 0.35",1.9871,110.0,75.9,66.7,66.7,burner/diffuser
+"D D 110 for 0.10 m then taper to 95, L 0.35",1.9986,110.0,75.3,66.7,66.7,burner/diffuser
+"D D 110 for 0.10 m then taper to 95, L 0.35",2.01,110.0,74.7,66.7,66.7,burner/diffuser
+"D D 110 for 0.10 m then taper to 95, L 0.35",2.0214,110.0,74.1,66.7,66.7,burner/diffuser
+"D D 110 for 0.10 m then taper to 95, L 0.35",2.0329,110.0,73.5,66.7,66.7,burner/diffuser
+"D D 110 for 0.10 m then taper to 95, L 0.35",2.0443,110.0,72.9,66.7,66.7,burner/diffuser
+"D D 110 for 0.10 m then taper to 95, L 0.35",2.0557,109.7,72.3,66.5,66.5,burner/diffuser
+"D D 110 for 0.10 m then taper to 95, L 0.35",2.0671,109.0,71.7,66.2,66.2,burner/diffuser
+"D D 110 for 0.10 m then taper to 95, L 0.35",2.0786,108.3,71.1,65.8,65.8,burner/diffuser
+"D D 110 for 0.10 m then taper to 95, L 0.35",2.09,107.6,70.5,65.5,65.5,burner/diffuser
+"D D 110 for 0.10 m then taper to 95, L 0.35",2.1014,106.9,69.9,65.2,65.2,burner/diffuser
+"D D 110 for 0.10 m then taper to 95, L 0.35",2.1129,106.2,69.3,64.8,64.8,burner/diffuser
+"D D 110 for 0.10 m then taper to 95, L 0.35",2.1243,105.5,68.7,64.5,64.5,burner/diffuser
+"D D 110 for 0.10 m then taper to 95, L 0.35",2.1357,104.9,68.1,64.1,64.1,burner/diffuser
+"D D 110 for 0.10 m then taper to 95, L 0.35",2.1471,104.2,67.5,63.8,63.8,burner/diffuser
+"D D 110 for 0.10 m then taper to 95, L 0.35",2.1586,103.5,66.9,63.4,63.4,burner/diffuser
+"D D 110 for 0.10 m then taper to 95, L 0.35",2.17,102.8,66.3,63.1,63.1,burner/diffuser
+"D D 110 for 0.10 m then taper to 95, L 0.35",2.1814,102.1,65.7,62.8,62.8,burner/diffuser
+"D D 110 for 0.10 m then taper to 95, L 0.35",2.1929,101.4,65.1,62.4,62.4,burner/diffuser
+"D D 110 for 0.10 m then taper to 95, L 0.35",2.2043,100.7,64.5,62.1,62.1,burner/diffuser
+"D D 110 for 0.10 m then taper to 95, L 0.35",2.2157,100.1,63.9,61.7,61.7,burner/diffuser
+"D D 110 for 0.10 m then taper to 95, L 0.35",2.2271,99.4,63.3,61.4,61.4,burner/diffuser
+"D D 110 for 0.10 m then taper to 95, L 0.35",2.2386,98.7,62.7,61.0,61.0,burner/diffuser
+"D D 110 for 0.10 m then taper to 95, L 0.35",2.25,98.0,62.0,60.7,60.7,burner/diffuser
+"D D 110 for 0.10 m then taper to 95, L 0.35",2.2614,97.3,61.4,60.4,60.4,burner/diffuser
+"D D 110 for 0.10 m then taper to 95, L 0.35",2.2729,96.6,60.8,60.0,60.0,burner/diffuser
+"D D 110 for 0.10 m then taper to 95, L 0.35",2.2843,95.9,60.2,59.7,59.7,burner/diffuser
+"D D 110 for 0.10 m then taper to 95, L 0.35",2.2957,95.3,59.6,59.3,59.3,burner/diffuser
+"D D 110 for 0.10 m then taper to 95, L 0.35",2.3071,94.8,59.0,59.1,50.9,nozzle
+"D D 110 for 0.10 m then taper to 95, L 0.35",2.3186,94.5,58.4,58.9,50.7,nozzle
+"D D 110 for 0.10 m then taper to 95, L 0.35",2.33,94.1,57.8,58.8,50.6,nozzle
+"D D 110 for 0.10 m then taper to 95, L 0.35",2.3414,93.8,57.2,58.6,50.4,nozzle
+"D D 110 for 0.10 m then taper to 95, L 0.35",2.3529,93.5,56.6,58.4,50.2,nozzle
+"D D 110 for 0.10 m then taper to 95, L 0.35",2.3643,93.1,56.0,58.3,50.1,nozzle
+"D D 110 for 0.10 m then taper to 95, L 0.35",2.3757,92.8,55.4,58.1,49.9,nozzle
+"D D 110 for 0.10 m then taper to 95, L 0.35",2.3871,92.5,54.8,57.9,49.7,nozzle
+"D D 110 for 0.10 m then taper to 95, L 0.35",2.3986,92.1,54.2,57.8,49.6,nozzle
+"D D 110 for 0.10 m then taper to 95, L 0.35",2.41,91.8,53.6,57.6,49.4,nozzle
+"E D 100 constant, L 0.35",1.85,104.0,83.1,63.7,63.7,burner/diffuser
+"E D 100 constant, L 0.35",1.8614,103.5,82.5,63.5,63.5,burner/diffuser
+"E D 100 constant, L 0.35",1.8729,103.1,81.9,63.2,63.2,burner/diffuser
+"E D 100 constant, L 0.35",1.8843,102.6,81.3,63.0,63.0,burner/diffuser
+"E D 100 constant, L 0.35",1.8957,102.2,80.7,62.8,62.8,burner/diffuser
+"E D 100 constant, L 0.35",1.9071,101.7,80.1,62.6,62.6,burner/diffuser
+"E D 100 constant, L 0.35",1.9186,101.3,79.5,62.3,62.3,burner/diffuser
+"E D 100 constant, L 0.35",1.93,100.8,78.9,62.1,62.1,burner/diffuser
+"E D 100 constant, L 0.35",1.9414,100.3,78.3,61.9,61.9,burner/diffuser
+"E D 100 constant, L 0.35",1.9529,100.0,77.7,61.7,61.7,burner/diffuser
+"E D 100 constant, L 0.35",1.9643,100.0,77.1,61.7,61.7,burner/diffuser
+"E D 100 constant, L 0.35",1.9757,100.0,76.5,61.7,61.7,burner/diffuser
+"E D 100 constant, L 0.35",1.9871,100.0,75.9,61.7,61.7,burner/diffuser
+"E D 100 constant, L 0.35",1.9986,100.0,75.3,61.7,61.7,burner/diffuser
+"E D 100 constant, L 0.35",2.01,100.0,74.7,61.7,61.7,burner/diffuser
+"E D 100 constant, L 0.35",2.0214,100.0,74.1,61.7,61.7,burner/diffuser
+"E D 100 constant, L 0.35",2.0329,100.0,73.5,61.7,61.7,burner/diffuser
+"E D 100 constant, L 0.35",2.0443,100.0,72.9,61.7,61.7,burner/diffuser
+"E D 100 constant, L 0.35",2.0557,100.0,72.3,61.7,61.7,burner/diffuser
+"E D 100 constant, L 0.35",2.0671,100.0,71.7,61.7,61.7,burner/diffuser
+"E D 100 constant, L 0.35",2.0786,100.0,71.1,61.7,61.7,burner/diffuser
+"E D 100 constant, L 0.35",2.09,100.0,70.5,61.7,61.7,burner/diffuser
+"E D 100 constant, L 0.35",2.1014,100.0,69.9,61.7,61.7,burner/diffuser
+"E D 100 constant, L 0.35",2.1129,100.0,69.3,61.7,61.7,burner/diffuser
+"E D 100 constant, L 0.35",2.1243,100.0,68.7,61.7,61.7,burner/diffuser
+"E D 100 constant, L 0.35",2.1357,100.0,68.1,61.7,61.7,burner/diffuser
+"E D 100 constant, L 0.35",2.1471,100.0,67.5,61.7,61.7,burner/diffuser
+"E D 100 constant, L 0.35",2.1586,100.0,66.9,61.7,61.7,burner/diffuser
+"E D 100 constant, L 0.35",2.17,100.0,66.3,61.7,61.7,burner/diffuser
+"E D 100 constant, L 0.35",2.1814,100.0,65.7,61.7,61.7,burner/diffuser
+"E D 100 constant, L 0.35",2.1929,100.0,65.1,61.7,61.7,burner/diffuser
+"E D 100 constant, L 0.35",2.2043,100.0,64.5,61.7,61.7,burner/diffuser
+"E D 100 constant, L 0.35",2.2157,100.0,63.9,61.7,61.7,burner/diffuser
+"E D 100 constant, L 0.35",2.2271,100.0,63.3,61.7,61.7,burner/diffuser
+"E D 100 constant, L 0.35",2.2386,100.0,62.7,61.7,61.7,burner/diffuser
+"E D 100 constant, L 0.35",2.25,100.0,62.0,61.7,61.7,burner/diffuser
+"E D 100 constant, L 0.35",2.2614,100.0,61.4,61.7,61.7,burner/diffuser
+"E D 100 constant, L 0.35",2.2729,100.0,60.8,61.7,61.7,burner/diffuser
+"E D 100 constant, L 0.35",2.2843,100.0,60.2,61.7,61.7,burner/diffuser
+"E D 100 constant, L 0.35",2.2957,100.0,59.6,61.7,61.7,burner/diffuser
+"E D 100 constant, L 0.35",2.3071,99.5,59.0,61.4,53.2,nozzle
+"E D 100 constant, L 0.35",2.3186,98.7,58.4,61.0,52.8,nozzle
+"E D 100 constant, L 0.35",2.33,97.9,57.8,60.6,52.4,nozzle
+"E D 100 constant, L 0.35",2.3414,97.1,57.2,60.2,52.0,nozzle
+"E D 100 constant, L 0.35",2.3529,96.3,56.6,59.8,51.6,nozzle
+"E D 100 constant, L 0.35",2.3643,95.4,56.0,59.4,51.2,nozzle
+"E D 100 constant, L 0.35",2.3757,94.6,55.4,59.0,50.8,nozzle
+"E D 100 constant, L 0.35",2.3871,93.8,54.8,58.6,50.4,nozzle
+"E D 100 constant, L 0.35",2.3986,93.0,54.2,58.2,50.0,nozzle
+"E D 100 constant, L 0.35",2.41,92.2,53.6,57.8,49.6,nozzle

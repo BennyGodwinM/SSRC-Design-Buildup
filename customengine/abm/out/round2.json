@@ -1,0 +1,246 @@
+{
+ "options": {
+  "O0 baseline: 1 gutter 18 mm, B 0.30, D 127": {
+   "d_mm": 18.0,
+   "u_lip": 201.9587875154084,
+   "phi_req": 0.79,
+   "k_crit": 0.4926498335134069,
+   "P_hold": 0.689296695069072,
+   "dmass": 0.0,
+   "note": "as ABM-1"
+  },
+  "O1 wide gutter 26 mm (ring dia 46, B 0.30)": {
+   "d_mm": 26.0,
+   "u_lip": 201.9587875154084,
+   "phi_req": 0.79,
+   "k_crit": 0.34106526935433357,
+   "P_hold": 0.8160362150610985,
+   "dmass": 0.02,
+   "note": "fills the centre; less flame-spread path to the wall"
+  },
+  "O2 blockage 0.40, 18 mm": {
+   "d_mm": 18.0,
+   "u_lip": 235.6185854346431,
+   "phi_req": 0.79,
+   "k_crit": 0.5747581390976111,
+   "P_hold": 0.6361673325044362,
+   "dmass": 0.03,
+   "note": "lip velocity up; pt loss up"
+  },
+  "O3 diffuse ahead: 150 mm bulge over 100 mm at the gutter": {
+   "d_mm": 18.0,
+   "u_lip": 143.22377714579645,
+   "phi_req": 0.79,
+   "k_crit": 0.3493741016875609,
+   "P_hold": 0.807740485802796,
+   "dmass": 0.15,
+   "note": "lip 143 m/s; extra liner 0.15 kg"
+  },
+  "O4 staged fuel: 60 % of fuel to the gutter zone (local phi x1.4)": {
+   "d_mm": 18.0,
+   "u_lip": 201.9587875154084,
+   "phi_req": 1.1059999999999999,
+   "k_crit": 0.3396255529812505,
+   "P_hold": 0.8174941792367072,
+   "dmass": 0.1,
+   "note": "second manifold + valve; outer zone leaner (efficiency -)"
+  },
+  "O5 can pilot: 14 mm cup, 25 % duct velocity inside, pilot phi 0.94, 1 g/s": {
+   "d_mm": 14.0,
+   "u_lip": 35.342787815196466,
+   "phi_req": 0.944,
+   "k_crit": 0.07641574942096145,
+   "P_hold": 1.0,
+   "dmass": 0.12,
+   "note": "pilot flame only; main flame still needs spread; sheltered velocity ASSUMED"
+  },
+  "O6 O1 + O4 (26 mm gutter, staged fuel)": {
+   "d_mm": 26.0,
+   "u_lip": 201.9587875154084,
+   "phi_req": 1.1059999999999999,
+   "k_crit": 0.23512538283389092,
+   "P_hold": 0.9442336992265686,
+   "dmass": 0.12,
+   "note": "combination"
+  },
+  "O7 O3 + O1 + O4 (bulge, 26 mm, staged)": {
+   "d_mm": 26.0,
+   "u_lip": 143.22377714579645,
+   "phi_req": 1.1059999999999999,
+   "k_crit": 0.1667446405597596,
+   "P_hold": 1.0,
+   "dmass": 0.27,
+   "note": "most robust, +0.27 kg"
+  },
+  "O8 O6 + can pilot (flame kept lit)": {
+   "d_mm": 26.0,
+   "u_lip": 201.9587875154084,
+   "phi_req": 1.1059999999999999,
+   "k_crit": 0.23512538283389092,
+   "P_hold": 0.9442336992265686,
+   "dmass": 0.24,
+   "note": "pilot adds ignition source; autoignition 0.49 ms at 1216 K adds another"
+  }
+ },
+ "radial": {
+  "0.01": {
+   "w_eff_at_exit": 0.4035624180316108,
+   "w_eff_mean": 0.3014398196421596,
+   "Tw_exit": 1479.9959677815473,
+   "T_center": 2025.6588528921059,
+   "jensen_gross_thrust_factor": 0.9985725834432251,
+   "mean_T": 1940.2161563288544
+  },
+  "0.025": {
+   "w_eff_at_exit": 0.6348385806934782,
+   "w_eff_mean": 0.5352655085745482,
+   "Tw_exit": 1631.2884857630897,
+   "T_center": 2025.6525428594737,
+   "jensen_gross_thrust_factor": 0.9992418923994416,
+   "mean_T": 1935.2705551867737
+  },
+  "0.075": {
+   "w_eff_at_exit": 0.8391744008579055,
+   "w_eff_mean": 0.7670336453470488,
+   "Tw_exit": 1764.957604061709,
+   "T_center": 2015.9138288694082,
+   "jensen_gross_thrust_factor": 0.999756837966075,
+   "mean_T": 1920.6364999190941
+  }
+ },
+ "radial_wall_K": {
+  "0.01": {
+   "nom": 1058.7295291876294,
+   "hot": 1131.5764227652503
+  },
+  "0.025": {
+   "nom": 1145.100417803269,
+   "hot": 1229.1023405592741
+  },
+  "0.075": {
+   "nom": 1222.2921916075807,
+   "hot": 1315.1798602287422
+  }
+ },
+ "confined": {
+  "fueled_area_fraction": 0.8057536115072229,
+  "f_local": 0.04678849646044937,
+  "phi_local": 1.0397706576989554,
+  "Teq_local_eta09": 2277.468065466879,
+  "Teq_uniform_eta09": 2152.6082076263974,
+  "note": "mixing-limited: higher local phi raises equilibrium T by about 124 K but efficiency at phi 1.0-1.05 is lower; net via Jensen factor below"
+ },
+ "insulation": {
+  "6 mm ceramic fibre (booked)": {
+   "outer_K": 786.8102641224535,
+   "q_kW_m2": 6.263794717550929,
+   "interface_K": [
+    786.8102641224536
+   ],
+   "mass_kg": 0.212803946531804,
+   "hot_face_aerogel_K": 1100.0
+  },
+  "12 mm ceramic fibre": {
+   "outer_K": 705.0948559285835,
+   "q_kW_m2": 3.9490514407141655,
+   "interface_K": [
+    705.0948559285835
+   ],
+   "mass_kg": 0.425607893063608,
+   "hot_face_aerogel_K": 1100.0
+  },
+  "2 mm aerogel blanket alone (k 0.03 at 600 K, rated ~920 K)": {
+   "outer_K": 752.8082344852227,
+   "q_kW_m2": 5.20787648272166,
+   "interface_K": [
+    752.8082344852226
+   ],
+   "mass_kg": 0.10529361937771552,
+   "hot_face_aerogel_K": 1100.0
+  },
+  "4 mm fibre inside + 2 mm aerogel outside": {
+   "outer_K": 705.0948559285835,
+   "q_kW_m2": 3.9490514407141655,
+   "interface_K": [
+    968.3649519761944,
+    705.0948559285835
+   ],
+   "mass_kg": 0.24716291706558485,
+   "hot_face_aerogel_K": 968.3649519761944
+  },
+  "6 mm fibre inside + 3 mm aerogel outside": {
+   "outer_K": 658.5087761863998,
+   "q_kW_m2": 2.943274825424001,
+   "interface_K": [
+    952.8362587288,
+    658.5087761863999
+   ],
+   "mass_kg": 0.3707443755983773,
+   "hot_face_aerogel_K": 952.8362587288
+  }
+ },
+ "structure": {
+  "Ti 0.2 mm": {
+   "mass_kg": 0.24550038623330514,
+   "M_cap_Nm": 142.50264276683302,
+   "sigma_cr_MPa": 46.28571428571428
+  },
+  "Ti 0.4 mm": {
+   "mass_kg": 0.4910007724666103,
+   "M_cap_Nm": 570.0105710673321,
+   "sigma_cr_MPa": 92.57142857142856
+  },
+  "Ti 0.6 mm": {
+   "mass_kg": 0.7365011586999154,
+   "M_cap_Nm": 1282.5237849014968,
+   "sigma_cr_MPa": 138.8571428571428
+  }
+ },
+ "stuck_open": [
+  {
+   "M": 0.15,
+   "h": 0.0,
+   "F_closed_N_per_P1000": 982.6905380948464,
+   "F_open_N": 428.14454131698517,
+   "ratio": 0.4356860320920908,
+   "NPR_closed": 1.8143329861472144,
+   "NPR_open": 1.1401433172962607
+  },
+  {
+   "M": 0.25,
+   "h": 1000.0,
+   "F_closed_N_per_P1000": 888.2027308251979,
+   "F_open_N": 408.96243079589266,
+   "ratio": 0.4604381596709797,
+   "NPR_closed": 1.889036372560466,
+   "NPR_open": 1.1870876034051383
+  },
+  {
+   "M": 0.5,
+   "h": 3000.0,
+   "F_closed_N_per_P1000": 755.0712418413126,
+   "F_open_N": 401.65507075499477,
+   "ratio": 0.5319432770019434,
+   "NPR_closed": 2.1534588794811698,
+   "NPR_open": 1.3532531069318998
+  },
+  {
+   "M": 0.8,
+   "h": 9000.0,
+   "F_closed_N_per_P1000": 464.51480512940685,
+   "F_open_N": 312.2082267422681,
+   "ratio": 0.6721168481493105,
+   "NPR_closed": 2.9107528217279177,
+   "NPR_open": 1.8291434942389586
+  },
+  {
+   "M": 1.05,
+   "h": 9000.0,
+   "F_closed_N_per_P1000": 558.7124614897133,
+   "F_open_N": 408.3913402378822,
+   "ratio": 0.7309508349768592,
+   "NPR_closed": 3.593342863798133,
+   "NPR_open": 2.2580892725836303
+  }
+ ]
+}

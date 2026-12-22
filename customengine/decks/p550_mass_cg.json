@@ -1,0 +1,39 @@
+{
+ "engine_P550_incl_accessories_kg": 4.9,
+ "installation_kg": 0.92,
+ "reheat_module_gross_kg": 3.767,
+ "stock_nozzle_credit_kg": 0.354,
+ "reheat_module_net_kg": 3.413,
+ "relight_hardware_kg": 0.3,
+ "own_controller_metering_kg": 0.25,
+ "module_items_kg": {
+  "transition diffuser (SS, 0.5 mm)": 0.14,
+  "liner (IN625 0.8 mm, heat-sink + film slots)": 1.4386663366548664,
+  "outer shell / mounting tube (304 SS 0.9 mm or Ti)": 0.26,
+  "flameholder rings (310 SS 1.0 mm)": 0.08,
+  "spray bars, manifold, fittings": 0.12,
+  "igniter, harness, spark unit": 0.08,
+  "variable nozzle (petals/plug, rod, servo)": 0.45,
+  "fuel pump + valves + filter (dash circuit)": 0.3,
+  "film-cooling bleed line + valve": 0.08,
+  "reheat controller, sensors (EGT, pressure, burn-through)": 0.1,
+  "blanket insulation and aft heat shield": 0.25,
+  "brackets, fasteners, sealant": 0.16
+ },
+ "note": "x positions are offsets from the engine front face (inlet) along the axis, ASSUMED from lengths, not CAD",
+ "offsets_m": {
+  "engine_cg": 0.17,
+  "installation_cg": 0.17,
+  "reheat_module_cg": 0.6799999999999999,
+  "nozzle_servo_and_plug": 1.18,
+  "fuel_pump_valves": 0.2,
+  "controller": 0.1
+ },
+ "reheat_module_geometry": {
+  "duct_dia_mm": 96.89017389071209,
+  "burner_length_m": 0.7,
+  "nozzle_throat_dry_mm": 72.53013355198561,
+  "nozzle_throat_wet_mm": 91.49497700969218,
+  "total_added_length_m": 1.16
+ }
+}

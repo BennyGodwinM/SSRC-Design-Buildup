@@ -1,0 +1,2054 @@
+[
+ {
+  "D": 0.097,
+  "L": 0.5,
+  "dg": 0.01,
+  "liner": "sink",
+  "atom": "plain",
+  "M1": 0.3779406463844112,
+  "u_lip": 391.5483104139719,
+  "t_liner": 1.0,
+  "thermal_ok": true,
+  "thermal_tab": {
+   "0.5": [
+    1363.1621501238876,
+    1524.0019906591892
+   ],
+   "0.6": [
+    1345.125479087456,
+    1515.0254525663488
+   ],
+   "0.8": [
+    1296.5614937849518,
+    1482.6548009551973
+   ],
+   "1.0": [
+    1242.5195210139593,
+    1436.8801762433636
+   ]
+  },
+  "cold": 0.05440454944248337,
+  "cold_parts": {
+   "flameholder": 0.04169260356247985,
+   "diffuser": 0.008388154764356066,
+   "friction": 0.0043237911156474565
+  },
+  "eta_A_med": 0.8669286912350412,
+  "eta_A_p10": 0.6329181893509102,
+  "eta_B": 0.9921771096933266,
+  "thrust_ratio": 1.54121197067935,
+  "rh_scale": 0.9843524501565668,
+  "thr": 0.98,
+  "p_stable_rated": 0.25,
+  "p_stable_dry": 0.16666666666666666,
+  "dash": {
+   "8000": 0.9162162162162162,
+   "9000": 0.9663865546218487,
+   "10000": 0.9792899408284024
+  },
+  "gross": 3.603568255273877,
+  "net": 3.349568255273877,
+  "mtow": 25.087516445906743,
+  "p25": 0.47093076262834943,
+  "items": {
+   "diffuser": 0.14,
+   "liner": 1.3502785136614683,
+   "heat shield + blanket": 0.45,
+   "flameholder rings and struts": 0.10327955589886445,
+   "spray bars, manifold, fittings": 0.14,
+   "igniter, spark unit, harness": 0.08,
+   "one-shot nozzle": 0.3,
+   "fuel pump and valves": 0.3,
+   "controller and sensors": 0.1,
+   "film bleed line and valve": 0.08,
+   "brackets, V-bands, slide mount": 0.3
+  },
+  "joint_9km": 0.11377528929046257
+ },
+ {
+  "D": 0.097,
+  "L": 0.5,
+  "dg": 0.01,
+  "liner": "sink",
+  "atom": "preheat-flash",
+  "M1": 0.3779406463844112,
+  "u_lip": 391.5483104139719,
+  "t_liner": 1.0,
+  "thermal_ok": true,
+  "thermal_tab": {
+   "0.5": [
+    1363.1621501238876,
+    1524.0019906591892
+   ],
+   "0.6": [
+    1345.125479087456,
+    1515.0254525663488
+   ],
+   "0.8": [
+    1296.5614937849518,
+    1482.6548009551973
+   ],
+   "1.0": [
+    1242.5195210139593,
+    1436.8801762433636
+   ]
+  },
+  "cold": 0.05440454944248337,
+  "cold_parts": {
+   "flameholder": 0.04169260356247985,
+   "diffuser": 0.008388154764356066,
+   "friction": 0.0043237911156474565
+  },
+  "eta_A_med": 0.9248236280901114,
+  "eta_A_p10": 0.8657486932414548,
+  "eta_B": 0.9921771096933266,
+  "thrust_ratio": 1.5363826571694925,
+  "rh_scale": 0.9755689293855181,
+  "thr": 0.98,
+  "p_stable_rated": 0.25,
+  "p_stable_dry": 0.16666666666666666,
+  "dash": {
+   "8000": 0.9108108108108108,
+   "9000": 0.9635854341736695,
+   "10000": 0.9763313609467456
+  },
+  "gross": 3.60408560702777,
+  "net": 3.35008560702777,
+  "mtow": 25.0880958798711,
+  "p25": 0.4707386437098467,
+  "items": {
+   "diffuser": 0.14,
+   "liner": 1.3502785136614683,
+   "heat shield + blanket": 0.45,
+   "flameholder rings and struts": 0.10327955589886445,
+   "spray bars, manifold, fittings": 0.14,
+   "igniter, spark unit, harness": 0.08,
+   "one-shot nozzle": 0.3,
+   "fuel pump and valves": 0.3,
+   "controller and sensors": 0.1,
+   "film bleed line and valve": 0.08,
+   "brackets, V-bands, slide mount": 0.3
+  },
+  "joint_9km": 0.11339922509536923
+ },
+ {
+  "D": 0.097,
+  "L": 0.5,
+  "dg": 0.01,
+  "liner": "sink_w",
+  "atom": "plain",
+  "M1": 0.3779406463844112,
+  "u_lip": 391.5483104139719,
+  "t_liner": 0.5,
+  "thermal_ok": true,
+  "thermal_tab": {
+   "0.5": [
+    1237.3976040739153,
+    1365.2076426298481
+   ]
+  },
+  "cold": 0.05440454944248337,
+  "cold_parts": {
+   "flameholder": 0.04169260356247985,
+   "diffuser": 0.008388154764356066,
+   "friction": 0.0043237911156474565
+  },
+  "eta_A_med": 0.8765224085807077,
+  "eta_A_p10": 0.6124568741102877,
+  "eta_B": 0.9921771096933266,
+  "thrust_ratio": 1.5403644778590428,
+  "rh_scale": 0.9828110362940609,
+  "thr": 0.98,
+  "p_stable_rated": 0.25,
+  "p_stable_dry": 0.16666666666666666,
+  "dash": {
+   "8000": 0.9162162162162162,
+   "9000": 0.9663865546218487,
+   "10000": 0.9792899408284024
+  },
+  "gross": 2.8963006840438825,
+  "net": 2.6423006840438825,
+  "mtow": 24.29537676612915,
+  "p25": 0.7214606125401467,
+  "items": {
+   "diffuser": 0.14,
+   "liner": 0.6751392568307342,
+   "heat shield + blanket": 0.45,
+   "flameholder rings and struts": 0.10327955589886445,
+   "spray bars, manifold, fittings": 0.14,
+   "igniter, spark unit, harness": 0.08,
+   "one-shot nozzle": 0.3,
+   "fuel pump and valves": 0.3,
+   "controller and sensors": 0.1,
+   "film bleed line and valve": 0.08,
+   "brackets, V-bands, slide mount": 0.3
+  },
+  "joint_9km": 0.17430245891201024
+ },
+ {
+  "D": 0.097,
+  "L": 0.5,
+  "dg": 0.01,
+  "liner": "sink_w",
+  "atom": "preheat-flash",
+  "M1": 0.3779406463844112,
+  "u_lip": 391.5483104139719,
+  "t_liner": 0.5,
+  "thermal_ok": true,
+  "thermal_tab": {
+   "0.5": [
+    1237.3976040739153,
+    1365.2076426298481
+   ]
+  },
+  "cold": 0.05440454944248337,
+  "cold_parts": {
+   "flameholder": 0.04169260356247985,
+   "diffuser": 0.008388154764356066,
+   "friction": 0.0043237911156474565
+  },
+  "eta_A_med": 0.928996779748053,
+  "eta_A_p10": 0.8768415658131221,
+  "eta_B": 0.9921771096933266,
+  "thrust_ratio": 1.5360593634008242,
+  "rh_scale": 0.9749809249980512,
+  "thr": 0.98,
+  "p_stable_rated": 0.25,
+  "p_stable_dry": 0.16666666666666666,
+  "dash": {
+   "8000": 0.9081081081081082,
+   "9000": 0.9635854341736695,
+   "10000": 0.9763313609467456
+  },
+  "gross": 2.8946286260752743,
+  "net": 2.6406286260752743,
+  "mtow": 24.293504061204306,
+  "p25": 0.7219843689943948,
+  "items": {
+   "diffuser": 0.14,
+   "liner": 0.6751392568307342,
+   "heat shield + blanket": 0.45,
+   "flameholder rings and struts": 0.10327955589886445,
+   "spray bars, manifold, fittings": 0.14,
+   "igniter, spark unit, harness": 0.08,
+   "one-shot nozzle": 0.3,
+   "fuel pump and valves": 0.3,
+   "controller and sensors": 0.1,
+   "film bleed line and valve": 0.08,
+   "brackets, V-bands, slide mount": 0.3
+  },
+  "joint_9km": 0.17392340541601667
+ },
+ {
+  "D": 0.097,
+  "L": 0.5,
+  "dg": 0.01,
+  "liner": "jacket",
+  "atom": "plain",
+  "M1": 0.3779406463844112,
+  "u_lip": 391.5483104139719,
+  "t_liner": 0.5,
+  "thermal_ok": true,
+  "thermal_tab": {
+   "0.5": [
+    1216.7834129508385,
+    1427.3002925651494
+   ]
+  },
+  "cold": 0.05440454944248337,
+  "cold_parts": {
+   "flameholder": 0.04169260356247985,
+   "diffuser": 0.008388154764356066,
+   "friction": 0.0043237911156474565
+  },
+  "eta_A_med": 0.8672861219221365,
+  "eta_A_p10": 0.6430550754383528,
+  "eta_B": 0.9921771096933266,
+  "thrust_ratio": 1.541180035433019,
+  "rh_scale": 0.9842943665596118,
+  "thr": 0.99,
+  "p_stable_rated": 0.25,
+  "p_stable_dry": 0.16666666666666666,
+  "dash": {
+   "8000": 0.9351351351351351,
+   "9000": 0.9775910364145658,
+   "10000": 0.9822485207100592
+  },
+  "gross": 3.276248670411527,
+  "net": 3.022248670411527,
+  "mtow": 24.720918510860912,
+  "p25": 0.5919515249854234,
+  "items": {
+   "diffuser": 0.14,
+   "liner": 0.6751392568307342,
+   "heat shield + blanket": 0.45,
+   "flameholder rings and struts": 0.10327955589886445,
+   "spray bars, manifold, fittings": 0.14,
+   "igniter, spark unit, harness": 0.08,
+   "one-shot nozzle": 0.3,
+   "fuel pump and valves": 0.3,
+   "controller and sensors": 0.1,
+   "film bleed line and valve": 0.08,
+   "brackets, V-bands, slide mount": 0.3,
+   "fuel jacket (wrap, manifolds)": 0.35
+  },
+  "joint_9km": 0.1446716262044207
+ },
+ {
+  "D": 0.097,
+  "L": 0.5,
+  "dg": 0.01,
+  "liner": "jacket",
+  "atom": "preheat-flash",
+  "M1": 0.3779406463844112,
+  "u_lip": 391.5483104139719,
+  "t_liner": 0.5,
+  "thermal_ok": true,
+  "thermal_tab": {
+   "0.5": [
+    1216.7834129508385,
+    1427.3002925651494
+   ]
+  },
+  "cold": 0.05440454944248337,
+  "cold_parts": {
+   "flameholder": 0.04169260356247985,
+   "diffuser": 0.008388154764356066,
+   "friction": 0.0043237911156474565
+  },
+  "eta_A_med": 0.9163418950553741,
+  "eta_A_p10": 0.8671969873420444,
+  "eta_B": 0.9921771096933266,
+  "thrust_ratio": 1.5370494256005185,
+  "rh_scale": 0.9767816430251363,
+  "thr": 0.99,
+  "p_stable_rated": 0.25,
+  "p_stable_dry": 0.16666666666666666,
+  "dash": {
+   "8000": 0.9297297297297298,
+   "9000": 0.9747899159663865,
+   "10000": 0.9792899408284024
+  },
+  "gross": 3.2792185371577744,
+  "net": 3.0252185371577744,
+  "mtow": 24.724244761616706,
+  "p25": 0.590874865879775,
+  "items": {
+   "diffuser": 0.14,
+   "liner": 0.6751392568307342,
+   "heat shield + blanket": 0.45,
+   "flameholder rings and struts": 0.10327955589886445,
+   "spray bars, manifold, fittings": 0.14,
+   "igniter, spark unit, harness": 0.08,
+   "one-shot nozzle": 0.3,
+   "fuel pump and valves": 0.3,
+   "controller and sensors": 0.1,
+   "film bleed line and valve": 0.08,
+   "brackets, V-bands, slide mount": 0.3,
+   "fuel jacket (wrap, manifolds)": 0.35
+  },
+  "joint_9km": 0.14399471521439894
+ },
+ {
+  "D": 0.097,
+  "L": 0.5,
+  "dg": 0.014,
+  "liner": "sink",
+  "atom": "plain",
+  "M1": 0.3779406463844112,
+  "u_lip": 391.5483104139719,
+  "t_liner": 1.0,
+  "thermal_ok": true,
+  "thermal_tab": {
+   "0.5": [
+    1363.1621501238876,
+    1524.0019906591892
+   ],
+   "0.6": [
+    1345.125479087456,
+    1515.0254525663488
+   ],
+   "0.8": [
+    1296.5614937849518,
+    1482.6548009551973
+   ],
+   "1.0": [
+    1242.5195210139593,
+    1436.8801762433636
+   ]
+  },
+  "cold": 0.05440454944248337,
+  "cold_parts": {
+   "flameholder": 0.04169260356247985,
+   "diffuser": 0.008388154764356066,
+   "friction": 0.0043237911156474565
+  },
+  "eta_A_med": 0.8699998754464391,
+  "eta_A_p10": 0.6049756002961361,
+  "eta_B": 0.9921771096933266,
+  "thrust_ratio": 1.5409384877765682,
+  "rh_scale": 0.983855041414681,
+  "thr": 0.98,
+  "p_stable_rated": 0.375,
+  "p_stable_dry": 0.25,
+  "dash": {
+   "8000": 0.9162162162162162,
+   "9000": 0.9663865546218487,
+   "10000": 0.9792899408284024
+  },
+  "gross": 3.6284411228763624,
+  "net": 3.3744411228763624,
+  "mtow": 25.115374057621526,
+  "p25": 0.4617026869281631,
+  "items": {
+   "diffuser": 0.14,
+   "liner": 1.3502785136614683,
+   "heat shield + blanket": 0.45,
+   "flameholder rings and struts": 0.12220201853215575,
+   "spray bars, manifold, fittings": 0.14,
+   "igniter, spark unit, harness": 0.08,
+   "one-shot nozzle": 0.3,
+   "fuel pump and valves": 0.3,
+   "controller and sensors": 0.1,
+   "film bleed line and valve": 0.08,
+   "brackets, V-bands, slide mount": 0.3
+  },
+  "joint_9km": 0.1673187258300591
+ },
+ {
+  "D": 0.097,
+  "L": 0.5,
+  "dg": 0.014,
+  "liner": "sink",
+  "atom": "preheat-flash",
+  "M1": 0.3779406463844112,
+  "u_lip": 391.5483104139719,
+  "t_liner": 1.0,
+  "thermal_ok": true,
+  "thermal_tab": {
+   "0.5": [
+    1363.1621501238876,
+    1524.0019906591892
+   ],
+   "0.6": [
+    1345.125479087456,
+    1515.0254525663488
+   ],
+   "0.8": [
+    1296.5614937849518,
+    1482.6548009551973
+   ],
+   "1.0": [
+    1242.5195210139593,
+    1436.8801762433636
+   ]
+  },
+  "cold": 0.05440454944248337,
+  "cold_parts": {
+   "flameholder": 0.04169260356247985,
+   "diffuser": 0.008388154764356066,
+   "friction": 0.0043237911156474565
+  },
+  "eta_A_med": 0.9150948020016443,
+  "eta_A_p10": 0.8679107651276269,
+  "eta_B": 0.9921771096933266,
+  "thrust_ratio": 1.5371485754283023,
+  "rh_scale": 0.9769619760207074,
+  "thr": 0.98,
+  "p_stable_rated": 0.375,
+  "p_stable_dry": 0.25,
+  "dash": {
+   "8000": 0.9135135135135135,
+   "9000": 0.9663865546218487,
+   "10000": 0.9763313609467456
+  },
+  "gross": 3.6262464267625303,
+  "net": 3.3722464267625303,
+  "mtow": 25.112915997974035,
+  "p25": 0.462516184795115,
+  "items": {
+   "diffuser": 0.14,
+   "liner": 1.3502785136614683,
+   "heat shield + blanket": 0.45,
+   "flameholder rings and struts": 0.12220201853215575,
+   "spray bars, manifold, fittings": 0.14,
+   "igniter, spark unit, harness": 0.08,
+   "one-shot nozzle": 0.3,
+   "fuel pump and valves": 0.3,
+   "controller and sensors": 0.1,
+   "film bleed line and valve": 0.08,
+   "brackets, V-bands, slide mount": 0.3
+  },
+  "joint_9km": 0.16761353335537257
+ },
+ {
+  "D": 0.097,
+  "L": 0.5,
+  "dg": 0.014,
+  "liner": "sink_w",
+  "atom": "plain",
+  "M1": 0.3779406463844112,
+  "u_lip": 391.5483104139719,
+  "t_liner": 0.5,
+  "thermal_ok": true,
+  "thermal_tab": {
+   "0.5": [
+    1237.3976040739153,
+    1365.2076426298481
+   ]
+  },
+  "cold": 0.05440454944248337,
+  "cold_parts": {
+   "flameholder": 0.04169260356247985,
+   "diffuser": 0.008388154764356066,
+   "friction": 0.0043237911156474565
+  },
+  "eta_A_med": 0.8534439261038262,
+  "eta_A_p10": 0.5947098866515266,
+  "eta_B": 0.9921771096933266,
+  "thrust_ratio": 1.5424377594747543,
+  "rh_scale": 0.9865819060250617,
+  "thr": 0.98,
+  "p_stable_rated": 0.375,
+  "p_stable_dry": 0.25,
+  "dash": {
+   "8000": 0.9162162162162162,
+   "9000": 0.9663865546218487,
+   "10000": 0.9792899408284024
+  },
+  "gross": 2.9167277286370803,
+  "net": 2.6627277286370803,
+  "mtow": 24.31825505607353,
+  "p25": 0.7150235229398776,
+  "items": {
+   "diffuser": 0.14,
+   "liner": 0.6751392568307342,
+   "heat shield + blanket": 0.45,
+   "flameholder rings and struts": 0.12220201853215575,
+   "spray bars, manifold, fittings": 0.14,
+   "igniter, spark unit, harness": 0.08,
+   "one-shot nozzle": 0.3,
+   "fuel pump and valves": 0.3,
+   "controller and sensors": 0.1,
+   "film bleed line and valve": 0.08,
+   "brackets, V-bands, slide mount": 0.3
+  },
+  "joint_9km": 0.25912091955279176
+ },
+ {
+  "D": 0.097,
+  "L": 0.5,
+  "dg": 0.014,
+  "liner": "sink_w",
+  "atom": "preheat-flash",
+  "M1": 0.3779406463844112,
+  "u_lip": 391.5483104139719,
+  "t_liner": 0.5,
+  "thermal_ok": true,
+  "thermal_tab": {
+   "0.5": [
+    1237.3976040739153,
+    1365.2076426298481
+   ]
+  },
+  "cold": 0.05440454944248337,
+  "cold_parts": {
+   "flameholder": 0.04169260356247985,
+   "diffuser": 0.008388154764356066,
+   "friction": 0.0043237911156474565
+  },
+  "eta_A_med": 0.9252825864174892,
+  "eta_A_p10": 0.8742200287233036,
+  "eta_B": 0.9921771096933266,
+  "thrust_ratio": 1.5363469494067117,
+  "rh_scale": 0.9755039843627041,
+  "thr": 0.98,
+  "p_stable_rated": 0.375,
+  "p_stable_dry": 0.25,
+  "dash": {
+   "8000": 0.9108108108108108,
+   "9000": 0.9635854341736695,
+   "10000": 0.9763313609467456
+  },
+  "gross": 2.915282121269332,
+  "net": 2.661282121269332,
+  "mtow": 24.31663597582165,
+  "p25": 0.7154813947592064,
+  "items": {
+   "diffuser": 0.14,
+   "liner": 0.6751392568307342,
+   "heat shield + blanket": 0.45,
+   "flameholder rings and struts": 0.12220201853215575,
+   "spray bars, manifold, fittings": 0.14,
+   "igniter, spark unit, harness": 0.08,
+   "one-shot nozzle": 0.3,
+   "fuel pump and valves": 0.3,
+   "controller and sensors": 0.1,
+   "film bleed line and valve": 0.08,
+   "brackets, V-bands, slide mount": 0.3
+  },
+  "joint_9km": 0.2585352939045872
+ },
+ {
+  "D": 0.097,
+  "L": 0.5,
+  "dg": 0.014,
+  "liner": "jacket",
+  "atom": "plain",
+  "M1": 0.3779406463844112,
+  "u_lip": 391.5483104139719,
+  "t_liner": 0.5,
+  "thermal_ok": true,
+  "thermal_tab": {
+   "0.5": [
+    1216.7834129508385,
+    1427.3002925651494
+   ]
+  },
+  "cold": 0.05440454944248337,
+  "cold_parts": {
+   "flameholder": 0.04169260356247985,
+   "diffuser": 0.008388154764356066,
+   "friction": 0.0043237911156474565
+  },
+  "eta_A_med": 0.880524341056353,
+  "eta_A_p10": 0.6401770336620958,
+  "eta_B": 0.9921771096933266,
+  "thrust_ratio": 1.5400167983407957,
+  "rh_scale": 0.9821786792801792,
+  "thr": 0.99,
+  "p_stable_rated": 0.375,
+  "p_stable_dry": 0.25,
+  "dash": {
+   "8000": 0.9351351351351351,
+   "9000": 0.9775910364145658,
+   "10000": 0.9822485207100592
+  },
+  "gross": 3.305085839277236,
+  "net": 3.051085839277236,
+  "mtow": 24.753216139990506,
+  "p25": 0.5814690974952663,
+  "items": {
+   "diffuser": 0.14,
+   "liner": 0.6751392568307342,
+   "heat shield + blanket": 0.45,
+   "flameholder rings and struts": 0.12220201853215575,
+   "spray bars, manifold, fittings": 0.14,
+   "igniter, spark unit, harness": 0.08,
+   "one-shot nozzle": 0.3,
+   "fuel pump and valves": 0.3,
+   "controller and sensors": 0.1,
+   "film bleed line and valve": 0.08,
+   "brackets, V-bands, slide mount": 0.3,
+   "fuel jacket (wrap, manifolds)": 0.35
+  },
+  "joint_9km": 0.21316461662378985
+ },
+ {
+  "D": 0.097,
+  "L": 0.5,
+  "dg": 0.014,
+  "liner": "jacket",
+  "atom": "preheat-flash",
+  "M1": 0.3779406463844112,
+  "u_lip": 391.5483104139719,
+  "t_liner": 0.5,
+  "thermal_ok": true,
+  "thermal_tab": {
+   "0.5": [
+    1216.7834129508385,
+    1427.3002925651494
+   ]
+  },
+  "cold": 0.05440454944248337,
+  "cold_parts": {
+   "flameholder": 0.04169260356247985,
+   "diffuser": 0.008388154764356066,
+   "friction": 0.0043237911156474565
+  },
+  "eta_A_med": 0.9131554072938963,
+  "eta_A_p10": 0.8563661376501073,
+  "eta_B": 0.9921771096933266,
+  "thrust_ratio": 1.5373033411715522,
+  "rh_scale": 0.9772434628443952,
+  "thr": 0.99,
+  "p_stable_rated": 0.375,
+  "p_stable_dry": 0.25,
+  "dash": {
+   "8000": 0.9297297297297298,
+   "9000": 0.9747899159663865,
+   "10000": 0.9792899408284024
+  },
+  "gross": 3.300301942418329,
+  "net": 3.046301942418329,
+  "mtow": 24.74785817550853,
+  "p25": 0.5832122844565185,
+  "items": {
+   "diffuser": 0.14,
+   "liner": 0.6751392568307342,
+   "heat shield + blanket": 0.45,
+   "flameholder rings and struts": 0.12220201853215575,
+   "spray bars, manifold, fittings": 0.14,
+   "igniter, spark unit, harness": 0.08,
+   "one-shot nozzle": 0.3,
+   "fuel pump and valves": 0.3,
+   "controller and sensors": 0.1,
+   "film bleed line and valve": 0.08,
+   "brackets, V-bands, slide mount": 0.3,
+   "fuel jacket (wrap, manifolds)": 0.35
+  },
+  "joint_9km": 0.21319104515847526
+ },
+ {
+  "D": 0.11,
+  "L": 0.5,
+  "dg": 0.01,
+  "liner": "sink",
+  "atom": "plain",
+  "M1": 0.2835802755818606,
+  "u_lip": 295.2798804462016,
+  "t_liner": 0.8,
+  "thermal_ok": true,
+  "thermal_tab": {
+   "0.5": [
+    1320.5224268493446,
+    1490.0856080325484
+   ],
+   "0.6": [
+    1296.8699832808907,
+    1476.652830933902
+   ],
+   "0.8": [
+    1239.7130966531427,
+    1433.9235598263601
+   ]
+  },
+  "cold": 0.031604100923993975,
+  "cold_parts": {
+   "flameholder": 0.024449254231221056,
+   "diffuser": 0.00491895710128138,
+   "friction": 0.0022358895914915363
+  },
+  "eta_A_med": 0.8990345708650114,
+  "eta_A_p10": 0.742812170532701,
+  "eta_B": 0.9966179488622098,
+  "thrust_ratio": 1.584754652705652,
+  "rh_scale": 1.0635475678942206,
+  "thr": 0.98,
+  "p_stable_rated": 0.375,
+  "p_stable_dry": 0.25,
+  "dash": {
+   "8000": 0.9648648648648649,
+   "9000": 0.9775910364145658,
+   "10000": 0.9881656804733728
+  },
+  "gross": 3.6186527228353684,
+  "net": 3.3646527228353684,
+  "mtow": 25.104411049575614,
+  "p25": 0.4653320964792481,
+  "items": {
+   "diffuser": 0.15876288659793816,
+   "liner": 1.224994940228961,
+   "heat shield + blanket": 0.5103092783505154,
+   "flameholder rings and struts": 0.11712114586469163,
+   "spray bars, manifold, fittings": 0.14,
+   "igniter, spark unit, harness": 0.08,
+   "one-shot nozzle": 0.34020618556701027,
+   "fuel pump and valves": 0.3,
+   "controller and sensors": 0.1,
+   "film bleed line and valve": 0.08,
+   "brackets, V-bands, slide mount": 0.3
+  },
+  "joint_9km": 0.17058918242779159
+ },
+ {
+  "D": 0.11,
+  "L": 0.5,
+  "dg": 0.01,
+  "liner": "sink",
+  "atom": "preheat-flash",
+  "M1": 0.2835802755818606,
+  "u_lip": 295.2798804462016,
+  "t_liner": 0.8,
+  "thermal_ok": true,
+  "thermal_tab": {
+   "0.5": [
+    1320.5224268493446,
+    1490.0856080325484
+   ],
+   "0.6": [
+    1296.8699832808907,
+    1476.652830933902
+   ],
+   "0.8": [
+    1239.7130966531427,
+    1433.9235598263601
+   ]
+  },
+  "cold": 0.031604100923993975,
+  "cold_parts": {
+   "flameholder": 0.024449254231221056,
+   "diffuser": 0.00491895710128138,
+   "friction": 0.0022358895914915363
+  },
+  "eta_A_med": 0.9270597584859663,
+  "eta_A_p10": 0.8757255377657777,
+  "eta_B": 0.9966179488622098,
+  "thrust_ratio": 1.58246363350632,
+  "rh_scale": 1.0593806786079631,
+  "thr": 0.98,
+  "p_stable_rated": 0.375,
+  "p_stable_dry": 0.25,
+  "dash": {
+   "8000": 0.9648648648648649,
+   "9000": 0.9775910364145658,
+   "10000": 0.9881656804733728
+  },
+  "gross": 3.614313652377331,
+  "net": 3.360313652377331,
+  "mtow": 25.09955129066261,
+  "p25": 0.4669419076639424,
+  "items": {
+   "diffuser": 0.15876288659793816,
+   "liner": 1.224994940228961,
+   "heat shield + blanket": 0.5103092783505154,
+   "flameholder rings and struts": 0.11712114586469163,
+   "spray bars, manifold, fittings": 0.14,
+   "igniter, spark unit, harness": 0.08,
+   "one-shot nozzle": 0.34020618556701027,
+   "fuel pump and valves": 0.3,
+   "controller and sensors": 0.1,
+   "film bleed line and valve": 0.08,
+   "brackets, V-bands, slide mount": 0.3
+  },
+  "joint_9km": 0.17117933379697048
+ },
+ {
+  "D": 0.11,
+  "L": 0.5,
+  "dg": 0.01,
+  "liner": "sink_w",
+  "atom": "plain",
+  "M1": 0.2835802755818606,
+  "u_lip": 295.2798804462016,
+  "t_liner": 0.5,
+  "thermal_ok": true,
+  "thermal_tab": {
+   "0.5": [
+    1194.4099902087248,
+    1329.3642563960705
+   ]
+  },
+  "cold": 0.031604100923993975,
+  "cold_parts": {
+   "flameholder": 0.024449254231221056,
+   "diffuser": 0.00491895710128138,
+   "friction": 0.0022358895914915363
+  },
+  "eta_A_med": 0.8886220465931267,
+  "eta_A_p10": 0.699457451270079,
+  "eta_B": 0.9966179488622098,
+  "thrust_ratio": 1.585645258754548,
+  "rh_scale": 1.0651673957876329,
+  "thr": 0.98,
+  "p_stable_rated": 0.375,
+  "p_stable_dry": 0.25,
+  "dash": {
+   "8000": 0.9648648648648649,
+   "9000": 0.9803921568627451,
+   "10000": 0.9881656804733728
+  },
+  "gross": 3.134759117664558,
+  "net": 2.880759117664558,
+  "mtow": 24.562450211784306,
+  "p25": 0.6423042588564519,
+  "items": {
+   "diffuser": 0.15876288659793816,
+   "liner": 0.7656218376431005,
+   "heat shield + blanket": 0.5103092783505154,
+   "flameholder rings and struts": 0.11712114586469163,
+   "spray bars, manifold, fittings": 0.14,
+   "igniter, spark unit, harness": 0.08,
+   "one-shot nozzle": 0.34020618556701027,
+   "fuel pump and valves": 0.3,
+   "controller and sensors": 0.1,
+   "film bleed line and valve": 0.08,
+   "brackets, V-bands, slide mount": 0.3
+  },
+  "joint_9km": 0.23614127163840143
+ },
+ {
+  "D": 0.11,
+  "L": 0.5,
+  "dg": 0.01,
+  "liner": "sink_w",
+  "atom": "preheat-flash",
+  "M1": 0.2835802755818606,
+  "u_lip": 295.2798804462016,
+  "t_liner": 0.5,
+  "thermal_ok": true,
+  "thermal_tab": {
+   "0.5": [
+    1194.4099902087248,
+    1329.3642563960705
+   ]
+  },
+  "cold": 0.031604100923993975,
+  "cold_parts": {
+   "flameholder": 0.024449254231221056,
+   "diffuser": 0.00491895710128138,
+   "friction": 0.0022358895914915363
+  },
+  "eta_A_med": 0.9280240656048551,
+  "eta_A_p10": 0.8836880316648276,
+  "eta_B": 0.9966179488622098,
+  "thrust_ratio": 1.5823874298598068,
+  "rh_scale": 1.059242079962294,
+  "thr": 0.98,
+  "p_stable_rated": 0.375,
+  "p_stable_dry": 0.25,
+  "dash": {
+   "8000": 0.9648648648648649,
+   "9000": 0.9775910364145658,
+   "10000": 0.9881656804733728
+  },
+  "gross": 3.1363216912551555,
+  "net": 2.8823216912551555,
+  "mtow": 24.564200294205776,
+  "p25": 0.6417597152715697,
+  "items": {
+   "diffuser": 0.15876288659793816,
+   "liner": 0.7656218376431005,
+   "heat shield + blanket": 0.5103092783505154,
+   "flameholder rings and struts": 0.11712114586469163,
+   "spray bars, manifold, fittings": 0.14,
+   "igniter, spark unit, harness": 0.08,
+   "one-shot nozzle": 0.34020618556701027,
+   "fuel pump and valves": 0.3,
+   "controller and sensors": 0.1,
+   "film bleed line and valve": 0.08,
+   "brackets, V-bands, slide mount": 0.3
+  },
+  "joint_9km": 0.23526695444304394
+ },
+ {
+  "D": 0.11,
+  "L": 0.5,
+  "dg": 0.01,
+  "liner": "jacket",
+  "atom": "plain",
+  "M1": 0.2835802755818606,
+  "u_lip": 295.2798804462016,
+  "t_liner": 0.5,
+  "thermal_ok": true,
+  "thermal_tab": {
+   "0.5": [
+    1167.7466781379412,
+    1390.5651075551232
+   ]
+  },
+  "cold": 0.031604100923993975,
+  "cold_parts": {
+   "flameholder": 0.024449254231221056,
+   "diffuser": 0.00491895710128138,
+   "friction": 0.0022358895914915363
+  },
+  "eta_A_med": 0.9045918654972893,
+  "eta_A_p10": 0.7531702377679511,
+  "eta_B": 0.9966179488622098,
+  "thrust_ratio": 1.58428829299669,
+  "rh_scale": 1.06269935620076,
+  "thr": 0.99,
+  "p_stable_rated": 0.375,
+  "p_stable_dry": 0.25,
+  "dash": {
+   "8000": 0.972972972972973,
+   "9000": 0.9803921568627451,
+   "10000": 0.9881656804733728
+  },
+  "gross": 3.5708700946244454,
+  "net": 3.3168700946244454,
+  "mtow": 25.05089450597938,
+  "p25": 0.4830850959691303,
+  "items": {
+   "diffuser": 0.15876288659793816,
+   "liner": 0.7656218376431005,
+   "heat shield + blanket": 0.5103092783505154,
+   "flameholder rings and struts": 0.11712114586469163,
+   "spray bars, manifold, fittings": 0.14,
+   "igniter, spark unit, harness": 0.08,
+   "one-shot nozzle": 0.34020618556701027,
+   "fuel pump and valves": 0.3,
+   "controller and sensors": 0.1,
+   "film bleed line and valve": 0.08,
+   "brackets, V-bands, slide mount": 0.3,
+   "fuel jacket (wrap, manifolds)": 0.39690721649484534
+  },
+  "joint_9km": 0.17760481469453318
+ },
+ {
+  "D": 0.11,
+  "L": 0.5,
+  "dg": 0.01,
+  "liner": "jacket",
+  "atom": "preheat-flash",
+  "M1": 0.2835802755818606,
+  "u_lip": 295.2798804462016,
+  "t_liner": 0.5,
+  "thermal_ok": true,
+  "thermal_tab": {
+   "0.5": [
+    1167.7466781379412,
+    1390.5651075551232
+   ]
+  },
+  "cold": 0.031604100923993975,
+  "cold_parts": {
+   "flameholder": 0.024449254231221056,
+   "diffuser": 0.00491895710128138,
+   "friction": 0.0022358895914915363
+  },
+  "eta_A_med": 0.9297476606175363,
+  "eta_A_p10": 0.8811389415751734,
+  "eta_B": 0.9966179488622098,
+  "thrust_ratio": 1.5822516440944439,
+  "rh_scale": 1.0589951137862434,
+  "thr": 0.99,
+  "p_stable_rated": 0.375,
+  "p_stable_dry": 0.25,
+  "dash": {
+   "8000": 0.972972972972973,
+   "9000": 0.9803921568627451,
+   "10000": 0.9881656804733728
+  },
+  "gross": 3.570875540656214,
+  "net": 3.316875540656214,
+  "mtow": 25.05090060553496,
+  "p25": 0.4830830699834811,
+  "items": {
+   "diffuser": 0.15876288659793816,
+   "liner": 0.7656218376431005,
+   "heat shield + blanket": 0.5103092783505154,
+   "flameholder rings and struts": 0.11712114586469163,
+   "spray bars, manifold, fittings": 0.14,
+   "igniter, spark unit, harness": 0.08,
+   "one-shot nozzle": 0.34020618556701027,
+   "fuel pump and valves": 0.3,
+   "controller and sensors": 0.1,
+   "film bleed line and valve": 0.08,
+   "brackets, V-bands, slide mount": 0.3,
+   "fuel jacket (wrap, manifolds)": 0.39690721649484534
+  },
+  "joint_9km": 0.17760406984686805
+ },
+ {
+  "D": 0.11,
+  "L": 0.5,
+  "dg": 0.014,
+  "liner": "sink",
+  "atom": "plain",
+  "M1": 0.2835802755818606,
+  "u_lip": 295.2798804462016,
+  "t_liner": 0.8,
+  "thermal_ok": true,
+  "thermal_tab": {
+   "0.5": [
+    1320.5224268493446,
+    1490.0856080325484
+   ],
+   "0.6": [
+    1296.8699832808907,
+    1476.652830933902
+   ],
+   "0.8": [
+    1239.7130966531427,
+    1433.9235598263601
+   ]
+  },
+  "cold": 0.031604100923993975,
+  "cold_parts": {
+   "flameholder": 0.024449254231221056,
+   "diffuser": 0.00491895710128138,
+   "friction": 0.0022358895914915363
+  },
+  "eta_A_med": 0.8943827740585952,
+  "eta_A_p10": 0.7247350487054988,
+  "eta_B": 0.9966179488622098,
+  "thrust_ratio": 1.5851497901820208,
+  "rh_scale": 1.0642662411019181,
+  "thr": 0.98,
+  "p_stable_rated": 0.4583333333333333,
+  "p_stable_dry": 0.3333333333333333,
+  "dash": {
+   "8000": 0.9648648648648649,
+   "9000": 0.9803921568627451,
+   "10000": 0.9881656804733728
+  },
+  "gross": 3.638799185233269,
+  "net": 3.384799185233269,
+  "mtow": 25.12697508746126,
+  "p25": 0.4578655305379885,
+  "items": {
+   "diffuser": 0.15876288659793816,
+   "liner": 1.224994940228961,
+   "heat shield + blanket": 0.5103092783505154,
+   "flameholder rings and struts": 0.1385796086447127,
+   "spray bars, manifold, fittings": 0.14,
+   "igniter, spark unit, harness": 0.08,
+   "one-shot nozzle": 0.34020618556701027,
+   "fuel pump and valves": 0.3,
+   "controller and sensors": 0.1,
+   "film bleed line and valve": 0.08,
+   "brackets, V-bands, slide mount": 0.3
+  },
+  "joint_9km": 0.2057402302254033
+ },
+ {
+  "D": 0.11,
+  "L": 0.5,
+  "dg": 0.014,
+  "liner": "sink",
+  "atom": "preheat-flash",
+  "M1": 0.2835802755818606,
+  "u_lip": 295.2798804462016,
+  "t_liner": 0.8,
+  "thermal_ok": true,
+  "thermal_tab": {
+   "0.5": [
+    1320.5224268493446,
+    1490.0856080325484
+   ],
+   "0.6": [
+    1296.8699832808907,
+    1476.652830933902
+   ],
+   "0.8": [
+    1239.7130966531427,
+    1433.9235598263601
+   ]
+  },
+  "cold": 0.031604100923993975,
+  "cold_parts": {
+   "flameholder": 0.024449254231221056,
+   "diffuser": 0.00491895710128138,
+   "friction": 0.0022358895914915363
+  },
+  "eta_A_med": 0.9369280911058024,
+  "eta_A_p10": 0.8816228259001248,
+  "eta_B": 0.9966179488622098,
+  "thrust_ratio": 1.5816916973640953,
+  "rh_scale": 1.057976686689585,
+  "thr": 0.98,
+  "p_stable_rated": 0.4583333333333333,
+  "p_stable_dry": 0.3333333333333333,
+  "dash": {
+   "8000": 0.9621621621621622,
+   "9000": 0.9775910364145658,
+   "10000": 0.9881656804733728
+  },
+  "gross": 3.6442504316043642,
+  "net": 3.3902504316043642,
+  "mtow": 25.13308048339689,
+  "p25": 0.4558476630805166,
+  "items": {
+   "diffuser": 0.15876288659793816,
+   "liner": 1.224994940228961,
+   "heat shield + blanket": 0.5103092783505154,
+   "flameholder rings and struts": 0.1385796086447127,
+   "spray bars, manifold, fittings": 0.14,
+   "igniter, spark unit, harness": 0.08,
+   "one-shot nozzle": 0.34020618556701027,
+   "fuel pump and valves": 0.3,
+   "controller and sensors": 0.1,
+   "film bleed line and valve": 0.08,
+   "brackets, V-bands, slide mount": 0.3
+  },
+  "joint_9km": 0.20424827014076832
+ },
+ {
+  "D": 0.11,
+  "L": 0.5,
+  "dg": 0.014,
+  "liner": "sink_w",
+  "atom": "plain",
+  "M1": 0.2835802755818606,
+  "u_lip": 295.2798804462016,
+  "t_liner": 0.5,
+  "thermal_ok": true,
+  "thermal_tab": {
+   "0.5": [
+    1194.4099902087248,
+    1329.3642563960705
+   ]
+  },
+  "cold": 0.031604100923993975,
+  "cold_parts": {
+   "flameholder": 0.024449254231221056,
+   "diffuser": 0.00491895710128138,
+   "friction": 0.0022358895914915363
+  },
+  "eta_A_med": 0.8959064885944745,
+  "eta_A_p10": 0.6990251154382024,
+  "eta_B": 0.9966179488622098,
+  "thrust_ratio": 1.5850198780651028,
+  "rh_scale": 1.0640299578755275,
+  "thr": 0.98,
+  "p_stable_rated": 0.4583333333333333,
+  "p_stable_dry": 0.3333333333333333,
+  "dash": {
+   "8000": 0.9648648648648649,
+   "9000": 0.9803921568627451,
+   "10000": 0.9881656804733728
+  },
+  "gross": 3.1623580333741526,
+  "net": 2.9083580333741526,
+  "mtow": 24.59336099737905,
+  "p25": 0.6326445987020979,
+  "items": {
+   "diffuser": 0.15876288659793816,
+   "liner": 0.7656218376431005,
+   "heat shield + blanket": 0.5103092783505154,
+   "flameholder rings and struts": 0.1385796086447127,
+   "spray bars, manifold, fittings": 0.14,
+   "igniter, spark unit, harness": 0.08,
+   "one-shot nozzle": 0.34020618556701027,
+   "fuel pump and valves": 0.3,
+   "controller and sensors": 0.1,
+   "film bleed line and valve": 0.08,
+   "brackets, V-bands, slide mount": 0.3
+  },
+  "joint_9km": 0.28427657621417796
+ },
+ {
+  "D": 0.11,
+  "L": 0.5,
+  "dg": 0.014,
+  "liner": "sink_w",
+  "atom": "preheat-flash",
+  "M1": 0.2835802755818606,
+  "u_lip": 295.2798804462016,
+  "t_liner": 0.5,
+  "thermal_ok": true,
+  "thermal_tab": {
+   "0.5": [
+    1194.4099902087248,
+    1329.3642563960705
+   ]
+  },
+  "cold": 0.031604100923993975,
+  "cold_parts": {
+   "flameholder": 0.024449254231221056,
+   "diffuser": 0.00491895710128138,
+   "friction": 0.0022358895914915363
+  },
+  "eta_A_med": 0.9269382927094236,
+  "eta_A_p10": 0.8844796113262461,
+  "eta_B": 0.9966179488622098,
+  "thrust_ratio": 1.5824732442441065,
+  "rh_scale": 1.0593981585489112,
+  "thr": 0.98,
+  "p_stable_rated": 0.4583333333333333,
+  "p_stable_dry": 0.3333333333333333,
+  "dash": {
+   "8000": 0.9648648648648649,
+   "9000": 0.9775910364145658,
+   "10000": 0.9881656804733728
+  },
+  "gross": 3.1558902750315694,
+  "net": 2.9018902750315694,
+  "mtow": 24.586117108035356,
+  "p25": 0.6349161306181343,
+  "items": {
+   "diffuser": 0.15876288659793816,
+   "liner": 0.7656218376431005,
+   "heat shield + blanket": 0.5103092783505154,
+   "flameholder rings and struts": 0.1385796086447127,
+   "spray bars, manifold, fittings": 0.14,
+   "igniter, spark unit, harness": 0.08,
+   "one-shot nozzle": 0.34020618556701027,
+   "fuel pump and valves": 0.3,
+   "controller and sensors": 0.1,
+   "film bleed line and valve": 0.08,
+   "brackets, V-bands, slide mount": 0.3
+  },
+  "joint_9km": 0.28448214582668274
+ },
+ {
+  "D": 0.11,
+  "L": 0.5,
+  "dg": 0.014,
+  "liner": "jacket",
+  "atom": "plain",
+  "M1": 0.2835802755818606,
+  "u_lip": 295.2798804462016,
+  "t_liner": 0.5,
+  "thermal_ok": true,
+  "thermal_tab": {
+   "0.5": [
+    1167.7466781379412,
+    1390.5651075551232
+   ]
+  },
+  "cold": 0.031604100923993975,
+  "cold_parts": {
+   "flameholder": 0.024449254231221056,
+   "diffuser": 0.00491895710128138,
+   "friction": 0.0022358895914915363
+  },
+  "eta_A_med": 0.9011111621636607,
+  "eta_A_p10": 0.748124607802623,
+  "eta_B": 0.9966179488622098,
+  "thrust_ratio": 1.5845796687710103,
+  "rh_scale": 1.0632293083690547,
+  "thr": 0.99,
+  "p_stable_rated": 0.4583333333333333,
+  "p_stable_dry": 0.3333333333333333,
+  "dash": {
+   "8000": 0.972972972972973,
+   "9000": 0.9803921568627451,
+   "10000": 0.9881656804733728
+  },
+  "gross": 3.591574849298766,
+  "net": 3.337574849298766,
+  "mtow": 25.07408383121462,
+  "p25": 0.4753863259415152,
+  "items": {
+   "diffuser": 0.15876288659793816,
+   "liner": 0.7656218376431005,
+   "heat shield + blanket": 0.5103092783505154,
+   "flameholder rings and struts": 0.1385796086447127,
+   "spray bars, manifold, fittings": 0.14,
+   "igniter, spark unit, harness": 0.08,
+   "one-shot nozzle": 0.34020618556701027,
+   "fuel pump and valves": 0.3,
+   "controller and sensors": 0.1,
+   "film bleed line and valve": 0.08,
+   "brackets, V-bands, slide mount": 0.3,
+   "fuel jacket (wrap, manifolds)": 0.39690721649484534
+  },
+  "joint_9km": 0.21361313665672657
+ },
+ {
+  "D": 0.11,
+  "L": 0.5,
+  "dg": 0.014,
+  "liner": "jacket",
+  "atom": "preheat-flash",
+  "M1": 0.2835802755818606,
+  "u_lip": 295.2798804462016,
+  "t_liner": 0.5,
+  "thermal_ok": true,
+  "thermal_tab": {
+   "0.5": [
+    1167.7466781379412,
+    1390.5651075551232
+   ]
+  },
+  "cold": 0.031604100923993975,
+  "cold_parts": {
+   "flameholder": 0.024449254231221056,
+   "diffuser": 0.00491895710128138,
+   "friction": 0.0022358895914915363
+  },
+  "eta_A_med": 0.9272452420996995,
+  "eta_A_p10": 0.8821871531343305,
+  "eta_B": 0.9966179488622098,
+  "thrust_ratio": 1.5824489626678508,
+  "rh_scale": 1.0593539953921893,
+  "thr": 0.99,
+  "p_stable_rated": 0.4583333333333333,
+  "p_stable_dry": 0.3333333333333333,
+  "dash": {
+   "8000": 0.972972972972973,
+   "9000": 0.9803921568627451,
+   "10000": 0.9881656804733728
+  },
+  "gross": 3.594289225600963,
+  "net": 3.340289225600963,
+  "mtow": 25.07712393267308,
+  "p25": 0.47437764262920273,
+  "items": {
+   "diffuser": 0.15876288659793816,
+   "liner": 0.7656218376431005,
+   "heat shield + blanket": 0.5103092783505154,
+   "flameholder rings and struts": 0.1385796086447127,
+   "spray bars, manifold, fittings": 0.14,
+   "igniter, spark unit, harness": 0.08,
+   "one-shot nozzle": 0.34020618556701027,
+   "fuel pump and valves": 0.3,
+   "controller and sensors": 0.1,
+   "film bleed line and valve": 0.08,
+   "brackets, V-bands, slide mount": 0.3,
+   "fuel jacket (wrap, manifolds)": 0.39690721649484534
+  },
+  "joint_9km": 0.21315988843632475
+ },
+ {
+  "D": 0.127,
+  "L": 0.5,
+  "dg": 0.01,
+  "liner": "sink",
+  "atom": "plain",
+  "M1": 0.2082454325180185,
+  "u_lip": 217.49407886274747,
+  "t_liner": 0.6,
+  "thermal_ok": true,
+  "thermal_tab": {
+   "0.5": [
+    1270.9723799126557,
+    1451.5172207886824
+   ],
+   "0.6": [
+    1241.3723036541585,
+    1432.2411343574481
+   ]
+  },
+  "cold": 0.017298265684592133,
+  "cold_parts": {
+   "flameholder": 0.013510055297359956,
+   "diffuser": 0.0027180944586355153,
+   "friction": 0.0010701159285966596
+  },
+  "eta_A_med": 0.9170289248193092,
+  "eta_A_p10": 0.8223922705645884,
+  "eta_B": 0.9987718221852743,
+  "thrust_ratio": 1.6066536664427036,
+  "rh_scale": 1.103377336997481,
+  "thr": 0.98,
+  "p_stable_rated": 0.4583333333333333,
+  "p_stable_dry": 0.3333333333333333,
+  "dash": {
+   "8000": 0.972972972972973,
+   "9000": 0.988795518207283,
+   "10000": 0.9911242603550295
+  },
+  "gross": 3.639903023061052,
+  "net": 3.385903023061052,
+  "mtow": 25.12821138582838,
+  "p25": 0.45745683761156797,
+  "items": {
+   "diffuser": 0.18329896907216497,
+   "liner": 1.060734255061896,
+   "heat shield + blanket": 0.5891752577319588,
+   "flameholder rings and struts": 0.1352216865892349,
+   "spray bars, manifold, fittings": 0.14,
+   "igniter, spark unit, harness": 0.08,
+   "one-shot nozzle": 0.39278350515463917,
+   "fuel pump and valves": 0.3,
+   "controller and sensors": 0.1,
+   "film bleed line and valve": 0.08,
+   "brackets, V-bands, slide mount": 0.3
+  },
+  "joint_9km": 0.2073184991183145
+ },
+ {
+  "D": 0.127,
+  "L": 0.5,
+  "dg": 0.01,
+  "liner": "sink",
+  "atom": "preheat-flash",
+  "M1": 0.2082454325180185,
+  "u_lip": 217.49407886274747,
+  "t_liner": 0.6,
+  "thermal_ok": true,
+  "thermal_tab": {
+   "0.5": [
+    1270.9723799126557,
+    1451.5172207886824
+   ],
+   "0.6": [
+    1241.3723036541585,
+    1432.2411343574481
+   ]
+  },
+  "cold": 0.017298265684592133,
+  "cold_parts": {
+   "flameholder": 0.013510055297359956,
+   "diffuser": 0.0027180944586355153,
+   "friction": 0.0010701159285966596
+  },
+  "eta_A_med": 0.938252090171434,
+  "eta_A_p10": 0.8874161878472233,
+  "eta_B": 0.9987718221852743,
+  "thrust_ratio": 1.6049587694283483,
+  "rh_scale": 1.1002946704652727,
+  "thr": 0.98,
+  "p_stable_rated": 0.4583333333333333,
+  "p_stable_dry": 0.3333333333333333,
+  "dash": {
+   "8000": 0.972972972972973,
+   "9000": 0.9831932773109243,
+   "10000": 0.9911242603550295
+  },
+  "gross": 3.6353501461638054,
+  "net": 3.3813501461638054,
+  "mtow": 25.12311216370346,
+  "p25": 0.4591428129368963,
+  "items": {
+   "diffuser": 0.18329896907216497,
+   "liner": 1.060734255061896,
+   "heat shield + blanket": 0.5891752577319588,
+   "flameholder rings and struts": 0.1352216865892349,
+   "spray bars, manifold, fittings": 0.14,
+   "igniter, spark unit, harness": 0.08,
+   "one-shot nozzle": 0.39278350515463917,
+   "fuel pump and valves": 0.3,
+   "controller and sensors": 0.1,
+   "film bleed line and valve": 0.08,
+   "brackets, V-bands, slide mount": 0.3
+  },
+  "joint_9km": 0.20690364154404253
+ },
+ {
+  "D": 0.127,
+  "L": 0.5,
+  "dg": 0.01,
+  "liner": "sink_w",
+  "atom": "plain",
+  "M1": 0.2082454325180185,
+  "u_lip": 217.49407886274747,
+  "t_liner": 0.5,
+  "thermal_ok": true,
+  "thermal_tab": {
+   "0.5": [
+    1144.1873487739995,
+    1286.9255896584452
+   ]
+  },
+  "cold": 0.017298265684592133,
+  "cold_parts": {
+   "flameholder": 0.013510055297359956,
+   "diffuser": 0.0027180944586355153,
+   "friction": 0.0010701159285966596
+  },
+  "eta_A_med": 0.9200421261990723,
+  "eta_A_p10": 0.8173786099000806,
+  "eta_B": 0.9987718221852743,
+  "thrust_ratio": 1.6064079459685812,
+  "rh_scale": 1.102930422361701,
+  "thr": 0.98,
+  "p_stable_rated": 0.4583333333333333,
+  "p_stable_dry": 0.3333333333333333,
+  "dash": {
+   "8000": 0.972972972972973,
+   "9000": 0.988795518207283,
+   "10000": 0.9911242603550295
+  },
+  "gross": 3.4503538577417077,
+  "net": 3.1963538577417077,
+  "mtow": 24.915916320670714,
+  "p25": 0.5279309213908197,
+  "items": {
+   "diffuser": 0.18329896907216497,
+   "liner": 0.8839452125515799,
+   "heat shield + blanket": 0.5891752577319588,
+   "flameholder rings and struts": 0.1352216865892349,
+   "spray bars, manifold, fittings": 0.14,
+   "igniter, spark unit, harness": 0.08,
+   "one-shot nozzle": 0.39278350515463917,
+   "fuel pump and valves": 0.3,
+   "controller and sensors": 0.1,
+   "film bleed line and valve": 0.08,
+   "brackets, V-bands, slide mount": 0.3
+  },
+  "joint_9km": 0.2392572091223801
+ },
+ {
+  "D": 0.127,
+  "L": 0.5,
+  "dg": 0.01,
+  "liner": "sink_w",
+  "atom": "preheat-flash",
+  "M1": 0.2082454325180185,
+  "u_lip": 217.49407886274747,
+  "t_liner": 0.5,
+  "thermal_ok": true,
+  "thermal_tab": {
+   "0.5": [
+    1144.1873487739995,
+    1286.9255896584452
+   ]
+  },
+  "cold": 0.017298265684592133,
+  "cold_parts": {
+   "flameholder": 0.013510055297359956,
+   "diffuser": 0.0027180944586355153,
+   "friction": 0.0010701159285966596
+  },
+  "eta_A_med": 0.9317262685284117,
+  "eta_A_p10": 0.890080254989923,
+  "eta_B": 0.9987718221852743,
+  "thrust_ratio": 1.6054711581532233,
+  "rh_scale": 1.1012265994027097,
+  "thr": 0.98,
+  "p_stable_rated": 0.4583333333333333,
+  "p_stable_dry": 0.3333333333333333,
+  "dash": {
+   "8000": 0.972972972972973,
+   "9000": 0.9831932773109243,
+   "10000": 0.9911242603550295
+  },
+  "gross": 3.449617945083853,
+  "net": 3.195617945083853,
+  "mtow": 24.915092098493915,
+  "p25": 0.5282042571726832,
+  "items": {
+   "diffuser": 0.18329896907216497,
+   "liner": 0.8839452125515799,
+   "heat shield + blanket": 0.5891752577319588,
+   "flameholder rings and struts": 0.1352216865892349,
+   "spray bars, manifold, fittings": 0.14,
+   "igniter, spark unit, harness": 0.08,
+   "one-shot nozzle": 0.39278350515463917,
+   "fuel pump and valves": 0.3,
+   "controller and sensors": 0.1,
+   "film bleed line and valve": 0.08,
+   "brackets, V-bands, slide mount": 0.3
+  },
+  "joint_9km": 0.2380248175704633
+ },
+ {
+  "D": 0.127,
+  "L": 0.5,
+  "dg": 0.01,
+  "liner": "jacket",
+  "atom": "plain",
+  "M1": 0.2082454325180185,
+  "u_lip": 217.49407886274747,
+  "t_liner": 0.5,
+  "thermal_ok": true,
+  "thermal_tab": {
+   "0.5": [
+    1112.8309872341792,
+    1348.8859748463965
+   ]
+  },
+  "cold": 0.017298265684592133,
+  "cold_parts": {
+   "flameholder": 0.013510055297359956,
+   "diffuser": 0.0027180944586355153,
+   "friction": 0.0010701159285966596
+  },
+  "eta_A_med": 0.9160249902251028,
+  "eta_A_p10": 0.8259392427114022,
+  "eta_B": 0.9987718221852743,
+  "thrust_ratio": 1.6067359186361556,
+  "rh_scale": 1.1035269366969365,
+  "thr": 0.99,
+  "p_stable_rated": 0.4583333333333333,
+  "p_stable_dry": 0.3333333333333333,
+  "dash": {
+   "8000": 0.972972972972973,
+   "9000": 0.988795518207283,
+   "10000": 0.9970414201183432
+  },
+  "gross": 3.9517793352836224,
+  "net": 3.6977793352836223,
+  "mtow": 25.477512855517656,
+  "p25": 0.34534185853621757,
+  "items": {
+   "diffuser": 0.18329896907216497,
+   "liner": 0.8839452125515799,
+   "heat shield + blanket": 0.5891752577319588,
+   "flameholder rings and struts": 0.1352216865892349,
+   "spray bars, manifold, fittings": 0.14,
+   "igniter, spark unit, harness": 0.08,
+   "one-shot nozzle": 0.39278350515463917,
+   "fuel pump and valves": 0.3,
+   "controller and sensors": 0.1,
+   "film bleed line and valve": 0.08,
+   "brackets, V-bands, slide mount": 0.3,
+   "fuel jacket (wrap, manifolds)": 0.45824742268041235
+  },
+  "joint_9km": 0.15650822090291
+ },
+ {
+  "D": 0.127,
+  "L": 0.5,
+  "dg": 0.01,
+  "liner": "jacket",
+  "atom": "preheat-flash",
+  "M1": 0.2082454325180185,
+  "u_lip": 217.49407886274747,
+  "t_liner": 0.5,
+  "thermal_ok": true,
+  "thermal_tab": {
+   "0.5": [
+    1112.8309872341792,
+    1348.8859748463965
+   ]
+  },
+  "cold": 0.017298265684592133,
+  "cold_parts": {
+   "flameholder": 0.013510055297359956,
+   "diffuser": 0.0027180944586355153,
+   "friction": 0.0010701159285966596
+  },
+  "eta_A_med": 0.936971406877597,
+  "eta_A_p10": 0.8926379257926126,
+  "eta_B": 0.9987718221852743,
+  "thrust_ratio": 1.6050587248464916,
+  "rh_scale": 1.1004764686628115,
+  "thr": 0.99,
+  "p_stable_rated": 0.4583333333333333,
+  "p_stable_dry": 0.3333333333333333,
+  "dash": {
+   "8000": 0.972972972972973,
+   "9000": 0.988795518207283,
+   "10000": 0.9970414201183432
+  },
+  "gross": 3.956735353238237,
+  "net": 3.702735353238237,
+  "mtow": 25.483063595626827,
+  "p25": 0.34363854698226415,
+  "items": {
+   "diffuser": 0.18329896907216497,
+   "liner": 0.8839452125515799,
+   "heat shield + blanket": 0.5891752577319588,
+   "flameholder rings and struts": 0.1352216865892349,
+   "spray bars, manifold, fittings": 0.14,
+   "igniter, spark unit, harness": 0.08,
+   "one-shot nozzle": 0.39278350515463917,
+   "fuel pump and valves": 0.3,
+   "controller and sensors": 0.1,
+   "film bleed line and valve": 0.08,
+   "brackets, V-bands, slide mount": 0.3,
+   "fuel jacket (wrap, manifolds)": 0.45824742268041235
+  },
+  "joint_9km": 0.15573628360552424
+ },
+ {
+  "D": 0.127,
+  "L": 0.5,
+  "dg": 0.014,
+  "liner": "sink",
+  "atom": "plain",
+  "M1": 0.2082454325180185,
+  "u_lip": 217.49407886274747,
+  "t_liner": 0.6,
+  "thermal_ok": true,
+  "thermal_tab": {
+   "0.5": [
+    1270.9723799126557,
+    1451.5172207886824
+   ],
+   "0.6": [
+    1241.3723036541585,
+    1432.2411343574481
+   ]
+  },
+  "cold": 0.017298265684592133,
+  "cold_parts": {
+   "flameholder": 0.013510055297359956,
+   "diffuser": 0.0027180944586355153,
+   "friction": 0.0010701159285966596
+  },
+  "eta_A_med": 0.9111086500577807,
+  "eta_A_p10": 0.8108085597031134,
+  "eta_B": 0.9987718221852743,
+  "thrust_ratio": 1.6071415092768517,
+  "rh_scale": 1.1042646220449317,
+  "thr": 0.98,
+  "p_stable_rated": 0.5833333333333334,
+  "p_stable_dry": 0.4583333333333333,
+  "dash": {
+   "8000": 0.972972972972973,
+   "9000": 0.988795518207283,
+   "10000": 0.9911242603550295
+  },
+  "gross": 3.6681158457757315,
+  "net": 3.4141158457757315,
+  "mtow": 25.15980974726882,
+  "p25": 0.44702757419096206,
+  "items": {
+   "diffuser": 0.18329896907216497,
+   "liner": 1.060734255061896,
+   "heat shield + blanket": 0.5891752577319588,
+   "flameholder rings and struts": 0.15999645725344103,
+   "spray bars, manifold, fittings": 0.14,
+   "igniter, spark unit, harness": 0.08,
+   "one-shot nozzle": 0.39278350515463917,
+   "fuel pump and valves": 0.3,
+   "controller and sensors": 0.1,
+   "film bleed line and valve": 0.08,
+   "brackets, V-bands, slide mount": 0.3
+  },
+  "joint_9km": 0.2578443360938066
+ },
+ {
+  "D": 0.127,
+  "L": 0.5,
+  "dg": 0.014,
+  "liner": "sink",
+  "atom": "preheat-flash",
+  "M1": 0.2082454325180185,
+  "u_lip": 217.49407886274747,
+  "t_liner": 0.6,
+  "thermal_ok": true,
+  "thermal_tab": {
+   "0.5": [
+    1270.9723799126557,
+    1451.5172207886824
+   ],
+   "0.6": [
+    1241.3723036541585,
+    1432.2411343574481
+   ]
+  },
+  "cold": 0.017298265684592133,
+  "cold_parts": {
+   "flameholder": 0.013510055297359956,
+   "diffuser": 0.0027180944586355153,
+   "friction": 0.0010701159285966596
+  },
+  "eta_A_med": 0.9311452246581651,
+  "eta_A_p10": 0.8869490282300413,
+  "eta_B": 0.9987718221852743,
+  "thrust_ratio": 1.605517151438361,
+  "rh_scale": 1.1013102516598083,
+  "thr": 0.98,
+  "p_stable_rated": 0.5833333333333334,
+  "p_stable_dry": 0.4583333333333333,
+  "dash": {
+   "8000": 0.972972972972973,
+   "9000": 0.9831932773109243,
+   "10000": 0.9911242603550295
+  },
+  "gross": 3.659580087907468,
+  "net": 3.405580087907468,
+  "mtow": 25.150249698456363,
+  "p25": 0.45017940952549473,
+  "items": {
+   "diffuser": 0.18329896907216497,
+   "liner": 1.060734255061896,
+   "heat shield + blanket": 0.5891752577319588,
+   "flameholder rings and struts": 0.15999645725344103,
+   "spray bars, manifold, fittings": 0.14,
+   "igniter, spark unit, harness": 0.08,
+   "one-shot nozzle": 0.39278350515463917,
+   "fuel pump and valves": 0.3,
+   "controller and sensors": 0.1,
+   "film bleed line and valve": 0.08,
+   "brackets, V-bands, slide mount": 0.3
+  },
+  "joint_9km": 0.2581911319337396
+ },
+ {
+  "D": 0.127,
+  "L": 0.5,
+  "dg": 0.014,
+  "liner": "sink_w",
+  "atom": "plain",
+  "M1": 0.2082454325180185,
+  "u_lip": 217.49407886274747,
+  "t_liner": 0.5,
+  "thermal_ok": true,
+  "thermal_tab": {
+   "0.5": [
+    1144.1873487739995,
+    1286.9255896584452
+   ]
+  },
+  "cold": 0.017298265684592133,
+  "cold_parts": {
+   "flameholder": 0.013510055297359956,
+   "diffuser": 0.0027180944586355153,
+   "friction": 0.0010701159285966596
+  },
+  "eta_A_med": 0.91395385909836,
+  "eta_A_p10": 0.804803168708557,
+  "eta_B": 0.9987718221852743,
+  "thrust_ratio": 1.6069062157747704,
+  "rh_scale": 1.1038366719111072,
+  "thr": 0.98,
+  "p_stable_rated": 0.5833333333333334,
+  "p_stable_dry": 0.4583333333333333,
+  "dash": {
+   "8000": 0.972972972972973,
+   "9000": 0.988795518207283,
+   "10000": 0.9911242603550295
+  },
+  "gross": 3.477812802811648,
+  "net": 3.223812802811648,
+  "mtow": 24.946670339149044,
+  "p25": 0.5177237127385468,
+  "items": {
+   "diffuser": 0.18329896907216497,
+   "liner": 0.8839452125515799,
+   "heat shield + blanket": 0.5891752577319588,
+   "flameholder rings and struts": 0.15999645725344103,
+   "spray bars, manifold, fittings": 0.14,
+   "igniter, spark unit, harness": 0.08,
+   "one-shot nozzle": 0.39278350515463917,
+   "fuel pump and valves": 0.3,
+   "controller and sensors": 0.1,
+   "film bleed line and valve": 0.08,
+   "brackets, V-bands, slide mount": 0.3
+  },
+  "joint_9km": 0.2986216839815474
+ },
+ {
+  "D": 0.127,
+  "L": 0.5,
+  "dg": 0.014,
+  "liner": "sink_w",
+  "atom": "preheat-flash",
+  "M1": 0.2082454325180185,
+  "u_lip": 217.49407886274747,
+  "t_liner": 0.5,
+  "thermal_ok": true,
+  "thermal_tab": {
+   "0.5": [
+    1144.1873487739995,
+    1286.9255896584452
+   ]
+  },
+  "cold": 0.017298265684592133,
+  "cold_parts": {
+   "flameholder": 0.013510055297359956,
+   "diffuser": 0.0027180944586355153,
+   "friction": 0.0010701159285966596
+  },
+  "eta_A_med": 0.9386313206161014,
+  "eta_A_p10": 0.8878923116066888,
+  "eta_B": 0.9987718221852743,
+  "thrust_ratio": 1.6049292268577975,
+  "rh_scale": 1.100240938649864,
+  "thr": 0.98,
+  "p_stable_rated": 0.5833333333333334,
+  "p_stable_dry": 0.4583333333333333,
+  "dash": {
+   "8000": 0.972972972972973,
+   "9000": 0.9831932773109243,
+   "10000": 0.9911242603550295
+  },
+  "gross": 3.4781150729445605,
+  "net": 3.2241150729445605,
+  "mtow": 24.947008881697908,
+  "p25": 0.5176112740109116,
+  "items": {
+   "diffuser": 0.18329896907216497,
+   "liner": 0.8839452125515799,
+   "heat shield + blanket": 0.5891752577319588,
+   "flameholder rings and struts": 0.15999645725344103,
+   "spray bars, manifold, fittings": 0.14,
+   "igniter, spark unit, harness": 0.08,
+   "one-shot nozzle": 0.39278350515463917,
+   "fuel pump and valves": 0.3,
+   "controller and sensors": 0.1,
+   "film bleed line and valve": 0.08,
+   "brackets, V-bands, slide mount": 0.3
+  },
+  "joint_9km": 0.29686528950625807
+ },
+ {
+  "D": 0.127,
+  "L": 0.5,
+  "dg": 0.014,
+  "liner": "jacket",
+  "atom": "plain",
+  "M1": 0.2082454325180185,
+  "u_lip": 217.49407886274747,
+  "t_liner": 0.5,
+  "thermal_ok": true,
+  "thermal_tab": {
+   "0.5": [
+    1112.8309872341792,
+    1348.8859748463965
+   ]
+  },
+  "cold": 0.017298265684592133,
+  "cold_parts": {
+   "flameholder": 0.013510055297359956,
+   "diffuser": 0.0027180944586355153,
+   "friction": 0.0010701159285966596
+  },
+  "eta_A_med": 0.9179135011297023,
+  "eta_A_p10": 0.8128954705569086,
+  "eta_B": 0.9987718221852743,
+  "thrust_ratio": 1.6065813524423143,
+  "rh_scale": 1.1032458128122815,
+  "thr": 0.99,
+  "p_stable_rated": 0.5833333333333334,
+  "p_stable_dry": 0.4583333333333333,
+  "dash": {
+   "8000": 0.972972972972973,
+   "9000": 0.988795518207283,
+   "10000": 0.9970414201183432
+  },
+  "gross": 3.9838066731308004,
+  "net": 3.7298066731308004,
+  "mtow": 25.513383473906497,
+  "p25": 0.33439124696745975,
+  "items": {
+   "diffuser": 0.18329896907216497,
+   "liner": 0.8839452125515799,
+   "heat shield + blanket": 0.5891752577319588,
+   "flameholder rings and struts": 0.15999645725344103,
+   "spray bars, manifold, fittings": 0.14,
+   "igniter, spark unit, harness": 0.08,
+   "one-shot nozzle": 0.39278350515463917,
+   "fuel pump and valves": 0.3,
+   "controller and sensors": 0.1,
+   "film bleed line and valve": 0.08,
+   "brackets, V-bands, slide mount": 0.3,
+   "fuel jacket (wrap, manifolds)": 0.45824742268041235
+  },
+  "joint_9km": 0.19287599702534855
+ },
+ {
+  "D": 0.127,
+  "L": 0.5,
+  "dg": 0.014,
+  "liner": "jacket",
+  "atom": "preheat-flash",
+  "M1": 0.2082454325180185,
+  "u_lip": 217.49407886274747,
+  "t_liner": 0.5,
+  "thermal_ok": true,
+  "thermal_tab": {
+   "0.5": [
+    1112.8309872341792,
+    1348.8859748463965
+   ]
+  },
+  "cold": 0.017298265684592133,
+  "cold_parts": {
+   "flameholder": 0.013510055297359956,
+   "diffuser": 0.0027180944586355153,
+   "friction": 0.0010701159285966596
+  },
+  "eta_A_med": 0.9297049305495815,
+  "eta_A_p10": 0.8868985623147647,
+  "eta_B": 0.9987718221852743,
+  "thrust_ratio": 1.605631424205082,
+  "rh_scale": 1.1015180901482415,
+  "thr": 0.99,
+  "p_stable_rated": 0.5833333333333334,
+  "p_stable_dry": 0.4583333333333333,
+  "dash": {
+   "8000": 0.972972972972973,
+   "9000": 0.988795518207283,
+   "10000": 0.9970414201183432
+  },
+  "gross": 3.9813643830836005,
+  "net": 3.7273643830836005,
+  "mtow": 25.510648109053633,
+  "p25": 0.3352215012374252,
+  "items": {
+   "diffuser": 0.18329896907216497,
+   "liner": 0.8839452125515799,
+   "heat shield + blanket": 0.5891752577319588,
+   "flameholder rings and struts": 0.15999645725344103,
+   "spray bars, manifold, fittings": 0.14,
+   "igniter, spark unit, harness": 0.08,
+   "one-shot nozzle": 0.39278350515463917,
+   "fuel pump and valves": 0.3,
+   "controller and sensors": 0.1,
+   "film bleed line and valve": 0.08,
+   "brackets, V-bands, slide mount": 0.3,
+   "fuel jacket (wrap, manifolds)": 0.45824742268041235
+  },
+  "joint_9km": 0.19335488551766522
+ }
+]

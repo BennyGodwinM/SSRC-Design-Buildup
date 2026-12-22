@@ -1,0 +1,195 @@
+{
+ "steady": [
+  {
+   "T_hot_K": 900.0,
+   "blanket_mm": 4.0,
+   "case": "flight M1.1 4 km",
+   "T_blanket_hot_K": 841.5771369809903,
+   "T_skin_K": 330.1008400800138,
+   "T_skin_C": 56.95084008001385,
+   "T_skin_F": 134.51151214402495
+  },
+  {
+   "T_hot_K": 900.0,
+   "blanket_mm": 4.0,
+   "case": "flight M0.6 1 km",
+   "T_blanket_hot_K": 840.6425171902196,
+   "T_skin_K": 315.0891585712375,
+   "T_skin_C": 41.9391585712375,
+   "T_skin_F": 107.4904854282275
+  },
+  {
+   "T_hot_K": 900.0,
+   "blanket_mm": 4.0,
+   "case": "ground still air",
+   "T_blanket_hot_K": 857.2819018935464,
+   "T_skin_K": 531.6306081253704,
+   "T_skin_C": 258.4806081253704,
+   "T_skin_F": 497.26509462566673
+  },
+  {
+   "T_hot_K": 900.0,
+   "blanket_mm": 4.0,
+   "case": "ground fan 25 m/s (h 70)",
+   "T_blanket_hot_K": 844.2252079271708,
+   "T_skin_K": 370.037465231416,
+   "T_skin_C": 96.887465231416,
+   "T_skin_F": 206.3974374165488
+  },
+  {
+   "T_hot_K": 900.0,
+   "blanket_mm": 3.0,
+   "case": "flight M1.1 4 km",
+   "T_blanket_hot_K": 825.4555439997381,
+   "T_skin_K": 334.00999743839463,
+   "T_skin_C": 60.85999743839466,
+   "T_skin_F": 141.54799538911038
+  },
+  {
+   "T_hot_K": 900.0,
+   "blanket_mm": 3.0,
+   "case": "flight M0.6 1 km",
+   "T_blanket_hot_K": 824.2796712687137,
+   "T_skin_K": 319.5961756004062,
+   "T_skin_C": 46.44617560040621,
+   "T_skin_F": 115.60311608073117
+  },
+  {
+   "T_hot_K": 900.0,
+   "blanket_mm": 3.0,
+   "case": "ground still air",
+   "T_blanket_hot_K": 850.2331143729681,
+   "T_skin_K": 570.9324818601256,
+   "T_skin_C": 297.7824818601256,
+   "T_skin_F": 568.0084673482261
+  },
+  {
+   "T_hot_K": 900.0,
+   "blanket_mm": 3.0,
+   "case": "ground fan 25 m/s (h 70)",
+   "T_blanket_hot_K": 830.0284245722917,
+   "T_skin_K": 386.0750798705009,
+   "T_skin_C": 112.9250798705009,
+   "T_skin_F": 235.26514376690162
+  },
+  {
+   "T_hot_K": 1050.0,
+   "blanket_mm": 4.0,
+   "case": "flight M1.1 4 km",
+   "T_blanket_hot_K": 984.411054453445,
+   "T_skin_K": 335.8394743260075,
+   "T_skin_C": 62.68947432600754,
+   "T_skin_F": 144.84105378681357
+  },
+  {
+   "T_hot_K": 1050.0,
+   "blanket_mm": 4.0,
+   "case": "flight M0.6 1 km",
+   "T_blanket_hot_K": 983.684469332677,
+   "T_skin_K": 321.61168324090073,
+   "T_skin_C": 48.461683240900754,
+   "T_skin_F": 119.23102983362136
+  },
+  {
+   "T_hot_K": 1050.0,
+   "blanket_mm": 4.0,
+   "case": "ground still air",
+   "T_blanket_hot_K": 1003.4397961244937,
+   "T_skin_K": 614.4609896167011,
+   "T_skin_C": 341.31098961670114,
+   "T_skin_F": 646.3597813100621
+  },
+  {
+   "T_hot_K": 1050.0,
+   "blanket_mm": 4.0,
+   "case": "ground fan 25 m/s (h 70)",
+   "T_blanket_hot_K": 987.6905204326591,
+   "T_skin_K": 394.96230653411516,
+   "T_skin_C": 121.81230653411518,
+   "T_skin_F": 251.26215176140732
+  },
+  {
+   "T_hot_K": 1050.0,
+   "blanket_mm": 3.0,
+   "case": "flight M1.1 4 km",
+   "T_blanket_hot_K": 965.9907043084725,
+   "T_skin_K": 341.41736409684484,
+   "T_skin_C": 68.26736409684486,
+   "T_skin_F": 154.88125537432074
+  },
+  {
+   "T_hot_K": 1050.0,
+   "blanket_mm": 3.0,
+   "case": "flight M0.6 1 km",
+   "T_blanket_hot_K": 965.0856282957902,
+   "T_skin_K": 328.0121323385866,
+   "T_skin_C": 54.862132338586605,
+   "T_skin_F": 130.7518382094559
+  },
+  {
+   "T_hot_K": 1050.0,
+   "blanket_mm": 3.0,
+   "case": "ground still air",
+   "T_blanket_hot_K": 996.1142156655984,
+   "T_skin_K": 665.9799869466813,
+   "T_skin_C": 392.8299869466813,
+   "T_skin_F": 739.0939765040264
+  },
+  {
+   "T_hot_K": 1050.0,
+   "blanket_mm": 3.0,
+   "case": "ground fan 25 m/s (h 70)",
+   "T_blanket_hot_K": 971.6610559231731,
+   "T_skin_K": 417.6061130961475,
+   "T_skin_C": 144.45611309614753,
+   "T_skin_F": 292.02100357306557
+  }
+ ],
+ "soak": [
+  {
+   "start_K": 900,
+   "tau_s": 250,
+   "h_ext": 15,
+   "skin_peak_C": 165.33879130336635,
+   "skin_peak_F": 329.60982434605944,
+   "t_peak_s": 139.0,
+   "blanket_hot_face_K": 609.8848253389727
+  },
+  {
+   "start_K": 1050,
+   "tau_s": 250,
+   "h_ext": 15,
+   "skin_peak_C": 198.9184856956536,
+   "skin_peak_F": 390.0532742521765,
+   "t_peak_s": 138.5,
+   "blanket_hot_face_K": 687.3392807482148
+  },
+  {
+   "start_K": 900,
+   "tau_s": 250,
+   "h_ext": 40,
+   "skin_peak_C": 106.56024944222219,
+   "skin_peak_F": 223.80844899599995,
+   "t_peak_s": 96.5,
+   "blanket_hot_face_K": 633.9125377846452
+  },
+  {
+   "start_K": 1050,
+   "tau_s": 500,
+   "h_ext": 15,
+   "skin_peak_C": 219.8331419092907,
+   "skin_peak_F": 427.6996554367233,
+   "t_peak_s": 172.5,
+   "blanket_hot_face_K": 741.2700539724673
+  },
+  {
+   "start_K": 1050,
+   "tau_s": 500,
+   "h_ext": 40,
+   "skin_peak_C": 131.85849838146527,
+   "skin_peak_F": 269.3452970866375,
+   "t_peak_s": 114.5,
+   "blanket_hot_face_K": 754.3847240653489
+  }
+ ]
+}

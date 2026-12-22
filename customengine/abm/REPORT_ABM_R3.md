@@ -1,0 +1,136 @@
+# ABM thrust levers at M1.05, 8-9 km (round 3, 2026-12-22)
+`DRAFT` · files: `thrust_levers.py` (model), `levers_mc.py` (Monte-Carlo, n = 400), `late_fuel.py` (wall with late outer-layer fuelling), `out/levers.json` (9 km), `out/levers_8000.json`, `out/late_fuel.json`, `figs/figL1_levers.png`.
+
+## 1. Answer
+- The present installed net thrust at M1.05, 9 km is **P10/P50/P90 = 420/446/479 N** in my model (6 % rating, 2000 K, convergent one-shot nozzle, burner efficiency 0.88, Reynolds weight 0.5, installed factor 0.937). Against 470 N drag with externals, the chance thrust >= drag is 0.26, which agrees with your "under 10 %" at 440-470 N once you add the chain's extra losses. At 8 km the baseline is 463/492/528 N.
+- **Recommended maximum-thrust configuration (R): 2100 K + 8 % rating for the dash seconds + C-D wet nozzle + nozzle Cv 0.99 + cold loss halved + outer layer fuelled late in the burn + plume filling the base.** Net gain **+56 N P50 (P10 +44, P90 +70)** at 9 km, **+60 N (+47/+76)** at 8 km. P(thrust >= 470 N drag) rises from 0.26 to 0.81 at 9 km. The gain is 2-3 levers' worth, no single lever gets there.
+- The unfuelled outer layer is **expensive above 2000 K**: Cantera gives 2.6 % of fuel energy left as CO/H2 at 2000 K, 6.8 % at 2100 K and 15.9 % at 2200 K when all fuel is confined to 81 % of the area. So 2100/2200 K alone give only +11 N; with the outer layer fuelled they give **+24 N and +42 N**.
+- Fully maximal, not recommended: 2200 K + 10 % + everything = **+100 N (+84/+118)**, but wheel burst margin, EGT and wall limits are all violated or unproven (section 4).
+
+## 2. Lever table (net N, installed, 9 km; delta P10 / P50 / P90 vs baseline, same samples)
+| Lever | Δ N 9 km | Δ N 8 km | Mass / fuel | Wall (nom / hot, 0.5 mm unless stated) | Flame, burn time | Rig must show |
+|---|---|---|---|---|---|---|
+| L1a reheat 2100 K, outer layer unfuelled | +8 / +11 / +15 | +9 / +13 / +16 | fuel 20.4 g/s vs 17.4 (+0.045 kg/15 s) | 1198 / 1336 K | phi_total 0.90 -> 0.93, holds better | static net thrust vs fuel flow at 2000/2100 K |
+| L1a+L5 2100 K, outer layer fuelled | **+22 / +24 / +27** | +24 / +27 / +29 | as above + 0.40 kg if liner 0.8 mm (needed, see 3) | 0.8 mm, late fuel: 1182 / 1369 K | burn: outer fuel only last 5 s | exit-plane Tt/pt rake, wall TCs at 15 s |
+| L1b+L5 2200 K, outer layer fuelled | +39 / +42 / +46 | +43 / +47 / +51 | fuel 23.5 g/s (+0.09 kg), liner 0.8 mm (+0.40 kg) | 0.8 mm, late fuel: 1228 / 1433 K | phi_total 0.96, near stoichiometric | as above, plus CO at exit |
+| L2 fixed C-D wet nozzle (area ratio 1.26, exit D 99 mm, throat 88 mm) | -4 / +6 / +16 | -5 / +6 / +17 | +0.10-0.20 kg ASSUMED (8 divergent petals) | petals ~1500 K, 3 mm to skin | none | thrust with and without divergent petals on the static rig (NPR 3.9 only reachable on the throttled-inlet stand) |
+| L3 nozzle Cv 0.975 -> 0.99 (smooth, sealed petals, no hot distortion) | +2 / +8 / +14 | +2 / +9 / +16 | 0 | - | none | gross thrust vs mass flow and pt7 with calibrated nozzle |
+| L4 cold loss halved (shaped gutter, longer diffuser) | +1 / +2 / +3 | +1 / +2 / +3 | +0.05-0.10 kg | - | gutter shape trade vs flame | measured pt5-pt7 at cold flow |
+| L5 outer layer fuelled late in the burn (at 2000 K) | +3 / +5 / +7 | +3 / +5 / +7 | +0.04 kg for a second manifold valve | 0.5 mm late fuel 1248 / 1412 K (switch 10 s); 0.8 mm 1138 / 1306 K | fuel in last 5 s of the 15 s burn; dash must sit in that window | Tt profile at exit |
+| L6a rating 8 % for dash seconds | +14 / +17 / +20 | +15 / +18 / +22 | 0 | wall +25 K | EGT Tt5 1245 K (assumed +85 K per 6 %) | Gate B stepped rating, burst margin, EGT |
+| L6b rating 10 % | +27 / +34 / +39 | +30 / +37 / +43 | 0 | wall +35 K | Tt5 1273 K | as above, not credible yet |
+| L7a inlet / duct recovery +1 point | +6 / +6 / +7 | +6 / +7 / +7 | 0 | - | none | pt2 rake in flight, or CFD |
+| L7b +2 points | +12 / +12 / +13 | +13 / +14 / +15 | 0 | - | none | as above |
+| L8 base / boat-tail recovery, plume fills the fuller tail | +3 / +6 / +10 | +4 / +6 / +11 | 0 | - | none | CFD plus flight drag decomposition; no static test |
+| L9 burner efficiency +0.04-0.08 at fixed fuel (0.50 m, finer spray) | +2 / +6 / +9 | +2 / +7 / +10 | +0.07 kg per 0.10 m of liner | raises wall 30-40 K | helps | Gate A efficiency measurement |
+| **R recommended (L1a+L5, L6a, L2, L3, L4, L8 scaled 0.73 for the C-D exit)** | **+44 / +56 / +70** | **+47 / +60 / +76** | +0.6-0.8 kg (liner 0.8 mm 0.40, C-D 0.15, valve 0.04, fuel 0.05) | 1182 / 1369 K + 25 K | fuel 20.4 g/s | all of the above |
+| R2 maximum: 2200 K + 10 % + all + efficiency | +84 / +100 / +118 | +91 / +110 / +129 | +0.8-1.0 kg | 1228 / 1433 K + 35 K | - | not recommended |
+
+Net thrust baseline and R at 9 km: 420/446/479 N -> 471/502/542 N. Figure: `figs/figL1_levers.png` (9 km), `figs/figL1_levers_8000.png`.
+
+## 3. Method and verification
+- **Model 1 (mine):** core md, m5, pt5, Tt5 from the P550 geometry file (9 km: md 0.550, pt5 115.6 kPa, Tt5 1131 K); rating by md ~ (1+r)^1.5, pt5 ~ (1+r)^b with b calibrated so dry net thrust follows (1+r)^k, k = 2.6-3.5, and Tt5 +85 K per 6 % (ASSUMED, the predecessor's figure); reheat by Rayleigh heat addition with Cantera burned-gas properties and dissociation (n-dodecane, equilibrium, `chemA.json`); fuel metered for design efficiency 0.89 so lower efficiency lowers Tt7; nozzle choked or C-D with Cv/divergence factors; installed factor 0.937 and Reynolds factor (weight 0.5, rr 0.876 at 9 km) from the predecessor chain.
+- **Model 2 (check):** the predecessor reheat deck (`reheat_calc.wet`, constant cp 1250, no dissociation, P1000 scaled by 0.5) gives +17 N (2100 K) and +34 N (2200 K) with the outer layer fuelled. Model 1 gives +24 N and +42 N. The two methods bracket **+17-27 N and +34-46 N**; the difference is cp variation and dissociation (my fuel flow at 2000 K is 17.4 g/s at efficiency 0.89, not the booked 21.2 g/s, which used efficiency 0.80 and constant cp).
+- **Wall:** same lumped heat-sink model as before, liner IN625, 15 s, limits nominal 1300 K, hot 1400 K (solidus 1563 K). Late fuelling is modelled in burn time: w = 0.7 for 10 s, then 1.0 for 5 s. Full-time outer fuelling is not acceptable: 0.5 mm gives 1295 / 1454 K at 2000 K and 1345 / 1516 K at 2100 K. A 0.8 mm liner with late fuelling keeps 2100 K at 1182 / 1369 K and 2200 K at 1228 / 1433 K. The 0.40 kg extra liner mass is therefore **part of the price of 2100 K**. 0.5 mm with late fuelling at 2100 K gives 1296 / 1475 K hot, over 1450.
+- **C-D nozzle:** isentropic expansion to NPR 3.9 gives area ratio 1.26 (exit D 99-102 mm, exit radius 50 mm against the tail radius 59.8 mm at the end: 9 mm for petals and clearance, so petals must be bare). Real gain is 6 N at P50 because of divergence loss (Cvd 0.95-0.985) and off-design: it only pays at the dash pressure ratio. The C-D exit also takes base area, so the base-recovery lever is reduced by 0.73 when both are used.
+- **Cold loss, Cv, base recovery, inlet recovery:** assumption-based; no independent second method here. Base recovery uses Cp_base -0.15 to -0.05 and 30-90 % recovery with the plume; I did not find a verified published figure for this body, so it needs CFD. Inlet recovery is the pt2 multiplier, scaling md and pt5 together.
+
+## 4. What does not hold or is unproven
+- **Rating 8-10 %:** burst-speed margins from the previous screen (wheel material unpublished): Ti 1.23 at 8 % (about 1.21 at 10 %), aluminium 1.08 (about 1.06), hot Inconel wheel 1.04 (about 1.02). Allow 1.2 or more normally, so 8 % is a **Gate B decision, not a design assumption**. Tt5 +142 K at 10 % is above the 750 C probe limit (published EGT range 480-750 C).
+- **2200 K:** hot wall 1433 K with late fuelling is within 130 K of the solidus; the uncertainty is larger than the margin.
+- **Late fuelling:** the outer layer is fuelled only in the last 5 s of the 15 s, so the extra 20-40 N exists only in that window. The dash must be placed there, and the six-DOF thread must confirm that the acceleration phase still closes without it.
+- **Efficiency at higher temperature and richer local mixture** (phi_total 0.93-0.96) is not tested: CO at the exit is the check.
+- **Base recovery 6 N** and **inlet recovery** depend on CFD, not on this thread.
+- The Cv spread (0.955-0.99), efficiency spread (sd 0.075) and Reynolds weight (0-1) are sampled; the stated percentiles include them.
+
+## 5. Recommended maximum-thrust configuration
+1. **Reheat 2100 K** (fuel 20.4 g/s), **0.8 mm liner** (+0.40 kg), **outer layer fuelled for the last 5 s** (second manifold and valve +0.04 kg). Not 2200 K.
+2. **C-D wet nozzle**, area ratio 1.26, bare petals, Cv target 0.99, **+0.15 kg**; exit radius 50 mm fits the G.2 tail (59.8 mm).
+3. **8 % rating for the dash seconds only**, treated as a Gate B item. If the wheel cannot be cleared, drop to 6 %: R falls to about +39 N (R minus L6a).
+4. **Shaped gutter and longer diffuser** for cold loss; pursue **inlet recovery** and **base recovery** through CFD.
+5. Module mass about **+0.6-0.8 kg** over the booked 2.79 kg net; fuel +0.05 kg.
+
+Each 10 N is worth 8-10 points of dash chance on your numbers, so R is worth about 45-55 points of chance at best; I did not recompute the dash probability with your chain.
+
+## 6. What the rig must show to claim each lever
+- **Gate A (throttled-inlet static stand, 0.64 bar):** efficiency, cold loss, wall and exit Tt profile (late fuelling), CO at exit, thrust vs fuel flow at 2000 and 2100 K; C-D petals vs convergent gross thrust (NPR 3.9 reachable); nozzle Cv from thrust vs mass flow and pt7.
+- **Gate B:** stepped rating 6 -> 8 % on the sacrificial engine with burst margin and EGT; 10 % is out of scope.
+- **Not provable on the stand:** inlet recovery, base recovery, Reynolds effect: CFD and flight.
+
+---
+# Addendum R3.1 (10:40Z): lightest 2100 K, Cv 0.99 nozzle, thrust baseline reconciliation
+Files: `light21.py` -> `out/light21.json`, `reconcile.py` -> `out/reconcile.json`.
+
+## A. Lightest route to the 2100 K lever (+24 N P50, P10-P90 +22 to +27 N, outer layer fuelled late)
+Wall peaks at the **aft end of the burner (x 0.40 m)**, not along the whole liner, so thickness can taper. Hot case (eta 1, h x1.25, eps 0.18), 15 s, conservatively with Tt7 held at the lever value for the whole burn, quantised to 0.5/0.6/0.7/0.8 mm foil:
+| Option | Liner mass (uniform 0.5 mm = 0.673 kg) | Hot peak | Extra kg | Thrust (P10/P50/P90) |
+|---|---|---|---|---|
+| 2100 K, 5 s window, uniform 0.8 mm | 1.08 | 1368 K | +0.40 | +22/+24/+27 N |
+| **2100 K, 5 s window, tapered: 0.5 mm to x 0.20, 0.6 to 0.25, 0.7 to 0.37, 0.8 to 0.40, hot limit 1400 K** | 0.81 | <= 1400 K | **+0.14** | +22/+24/+27 N |
+| 2100 K, 5 s window, tapered, hot limit 1450 K (0.5 mm to 0.29 m, 0.6 aft) | 0.71 | <= 1450 K (solidus 1563 K) | **+0.04** | same |
+| 2100 K, 4 s window, tapered, limit 1400 K | 0.78 | <= 1400 K | +0.11 | same during window; 4 s is shorter than the 5 s dash |
+| 2050 K, 5 s window, tapered to 1400 K (0.5/0.6/0.7) | 0.75 | <= 1400 K | +0.08 | **+13/+14/+16 N** |
+| 2050 K, uniform 0.5 mm | 0.673 | 1443 K | 0 | +13/+14/+16 N, margin 7 K to 1450 K |
+Recommendation: **2100 K with tapered liner, +0.04 kg at a 1450 K hot limit or +0.14 kg at 1400 K**. This is the cheapest +24 N: 0.04-0.14 kg against the 0.40 kg of the uniform liner. A shorter window helps by about 0.03 kg per second but the dash needs 5 s. Caveat: foil of different gauge is joined by lap or rolled sections (extra bonds not in the mass); the gauge steps are ASSUMED manufacturable (water-jet or rolled IN625 sheet in 0.5-0.8 mm is COTS; step joints need welding). Fuel extra 3 g/s in the window only = 0.015 kg (nothing if the whole burn is at 2100 K: 0.045 kg).
+
+## B. Cv 0.99 nozzle, and the C-D section
+- **R-lite** = 8 % rating + Cv 0.99 at fixed 2000 K: **+24 N P50 (P10 +18, P90 +32)**, matching your +25 N. Adding 2100 K with the outer layer fuelled and tapered liner gives **+50 N (+42/+58)**; with 2050 K, +40 N (+32/+47).
+- **What Cv 0.99 means in hardware** (published convergent nozzle coefficients are typically 0.95-0.99; I did not verify a specific source here): (1) smooth convergent contour with 12 deg half angle and throat rounded to at least 0.5 throat diameters; (2) 8 petals with overlapped, spring-loaded or fibre-seal edges so total leak gap is under 0.3 mm x 15 mm x 8 = 36 mm^2 against a 6,080 mm^2 throat (0.6 % mass flow lost, the allowance already inside the 0.99); (3) petal and ring thermally matched so the throat does not distort more than 0.5 mm at 1,400 K; (4) throat area set within +-2 % of the wet-size target (reset in the ground-reset step), because area error shifts pt5 and moves thrust more than Cv does; (5) bare outside surface, 0.2 mm radiation shield. The rig measures it: gross thrust vs (mass flow, pt7, Tt7).
+- **C-D section alone: not worth 0.15 kg.** +6 N P50 with P10 -4 N and P90 +16 N, so about +5 points of dash chance against -5 points of mass (0.15 kg x 3.5 points per 0.1 kg). Expected value near zero, and it takes base area from the base-recovery lever. Keep it as a Gate A rig experiment (bolt-on divergent petals on the rig nozzle) and decide on measured thrust. If a C-D is wanted, a **short fixed bell of 0.05 kg (0.2 mm Ti sheet) at area ratio 1.15** would capture about 60 % of the gain; not modelled in detail.
+
+## C. Reconciling 446 N with the chain (493 N) and the owner's Monte-Carlo (397 N), M1.05, 9 km
+I reran the owner's thrust model (PR #74 `engine_survey/revg_mc.py` / `revG2/dash_scen.py`, `propulsion/weight/engine_uncertainty.py` from PR #82, 400 draws): P10/P50/P90 with no / mid / full Reynolds = 389/414/442, 370/**397**/428, 347/382/417 N; deterministic chain thrust 493 N. Installed factor 0.937 (P10 0.902, P90 0.969) in both models.
+
+How my 446 N treats each item:
+- **Reynolds:** thrust x (1 - w x 0.124), w uniform 0-1 (mean 6.2 %); owner mid case: mean 3.9 %.
+- **Installation / inlet recovery:** installed factor 0.937 (the same as the owner's `inst`); inlet recovery is inside that factor, nothing extra.
+- **Bleed:** none (ABM-1 has no film bleed; engine bleed unchanged).
+- **Engine-to-engine prior:** mine samples only rating exponent k 2.6-3.5, burner efficiency (sd 0.075), cold loss, nozzle Cv; the owner draws the P1000-deck flow-exponent prior (P10-P90 about +-7 %) instead. Medians are similar; spreads differ.
+- **Dry thrust:** both start from about 250-270 N installed dry (owner 251 N; mine 254-273 N depending on nozzle Cv).
+
+Waterfall from my model to the owner's assumptions (medians, N): mine **450** (this run; 446 in the lever table) -> Reynolds as owner **+11** (461) -> rating uplift as owner **-42** (419) -> reheat increment realised x tri(0.75, 0.92, 1.08) as owner **-10** (408) -> remainder **-11** (to 397: cycle ratio and dry thrust differences, not resolved).
+**The biggest term is the rating uplift:** the owner's engine uses a thrust gain of x1.06-1.12 (U(0.5,1) x 12 %). 12 % equals a **4 % rating** at k 2.9, the old figure. G.0 specifies 6 %, which on the deck law (k 2.6-3.5) gives x1.16-1.22. If G.2 keeps 6 %, the owner's median should be about 397 + 40 = **440 N**, consistent with my 446. If the rating is really only worth x1.09, then **R-lite's 8 % rating is the main lever lost** and the gap to the chain (493 N) is the engine prior and Reynolds. Whoever owns the rating exponent should state which is intended; the rig (Gate B) measures it: a stepped rating on the sacrificial engine gives the thrust-vs-rpm slope directly.
+
+---
+# Addendum R3.2 (11:00Z): lightest R-lite module, Gate B for 6-8 % rating, G.2 drawing set
+Files: `g2_geometry.py` -> `out/g2_geometry.json`, `out/g2_profiles.csv`, `figs/figG1_g2_tail.png`, `figs/figG2_details.png`.
+
+## A. Lightest credible module for R-lite (8 % rating + Cv 0.99 nozzle, 2000 K, ABM-1 127 mm)
+Baseline to start from (kg, P50): gross 3.13 (round 2 table) + O6 staging and 26 mm gutter 0.12 + hybrid insulation 0.04 = 3.29; net = 3.29 - 0.354 (removed stock tail pipe and nozzle) + 0.10 (relight) - 0.08 (no film line) + **0.05 (own engine controller, ECU delta, range 0-0.10 ASSUMED)** = **3.00 kg**.
+| Item | Change | Δ kg | Condition |
+|---|---|---|---|
+| Staging (second manifold + valve) | drop, keep the 26 mm gutter | **-0.10** | rig shows the flame holds. Keeping it is worth more: flame-hold chance 0.94 vs 0.82 without, i.e. +12 points of the joint chance for 0.10 kg (3.5 points per 0.1 kg) |
+| 18 mm gutter instead of 26 mm | | -0.02 | hold falls to 0.69: not recommended |
+| Diffuser 0.4 mm skin, lower quartile | | -0.03 | none |
+| Nozzle-section blanket deleted (bare petals + 0.2 mm shield) | | -0.04 | radiation test passes; envelope not binding there |
+| Controller and sensors, one board with the engine controller | | -0.02 | shared with ECU delta |
+| Brackets, shell as the V-band carrier | | -0.02 | none |
+| Cv 0.99 petal seals (fibre overlap) | | +0.03 | needed for R-lite |
+| Single igniter, none redundant | | -0.02 | Gate A proves lighting (ignition delay 0.5-1.2 ms at 1,131-1,216 K, so hot gas lights the spray); not before |
+| **Unconditional lightest** | | **-0.04** | **2.96 kg** |
+| **With the rig-gated items** (staging, nozzle blanket, igniter) | | **-0.20** | **2.80 kg** |
+- **ECU delta:** a stock ECU limits rpm and EGT, so 6-8 % over 83,000 rpm needs the own engine controller (+0.05, range 0-0.10 kg). Whether JetCat's own ECU can be re-parameterised is unpublished; do not assume it.
+- **Firewall P06 (booked 0.228 kg, 0.15 kg proposed):** I do not have P06's geometry or loads (not in the repository I can read). The hot side is the module shield at about 705 K (hybrid stack, hot case 787 K for 6 mm fibre alone) behind which the cold face is below 450 K for 15 s; Ti-6Al-4V keeps most strength to 600 K, so 0.15 kg (0.66 x the thickness) is credible **only if** it carries thermal and pressure load alone and sits behind the fibre-plus-aerogel stack. CAD should send the P06 outline and loads for a check.
+
+## B. Gate B for 6 % and 8 % rating
+**What is published:** the JetCat P550 datasheet gives 26,000-83,000 rpm, 480-750 C EGT probe limit, but **not** wheel materials, burst speed or overspeed margin (I found nothing further in a search of manufacturer pages). Cert benchmark: 14 CFR 33.27 requires rotors of certified engines to withstand 120 % of maximum permissible rpm; hobby engines are not certified and I did not check the text here. So material and margin are unknown: use the screen (`p550d.json`, centrifugal stress, crude): burst-speed margin at 8 %: Ti 1.23, aluminium 1.08, hot Inconel turbine wheel 1.04 (6 %: 1.26/1.10/1.06). Rating rpm: 6 % = 88,000, 8 % = 89,600 against 83,000.
+**Seconds at 8 %:** the dash needs 5 s of Mach > 1.0 net of uncertainty. With a 1.5 s ramp each side and a 1 s margin the rating is held about **8-10 s per dash**, inside the 12 s reheat window; two reciprocal flights = 16-20 s per run of the programme; about 100 s over ten flights. The extra thrust is +17 N P50 from 8 % over 6 %, so the dash needs only the window, not the whole burn. (Six-DOF should confirm the window.)
+**Stepped test (sacrificial engine, own controller, 2 engines budgeted, $12k):**
+1. Stock-ECU baseline: 30 s holds at 70, 85, 100 % to log thrust-vs-rpm slope, EGT, vibration (two accelerometers on the case), fuel flow.
+2. Own controller, steps +2, +4, +6 % above 83,000 rpm, 15 s hold each, 60 s cool between; accept each step if vibration < 1.5 x baseline at the 1x frequency, EGT probe < 750 C, no rub tone, rpm overshoot < 1 %, thrust slope inside the deck band (k 2.6-3.5).
+3. +8 % for 10 s (the real dash hold), twice; inspect blade-tip growth with feeler or optical check after each and after 3 hot cycles.
+4. **Proof on the second engine only:** +11 % (92,100 rpm) for 5 s behind the containment ring. The screen puts the hot Inconel wheel's burst speed at 92,900 rpm, so this proof sits at 0.99 of it: a pass means the screen is conservative, a burst means it was right; either is the information wanted, and it is why the engine is sacrificial. Do not fly an engine that has seen the proof.
+5. Pass for flight at 8 %: steps 2-3 clean and a proof pass at +11 % (1.03 x the 8 % rpm), and a proper margin of 1.10 over the 8 % rpm needs a burst speed that this test cannot show without destroying the engine, so the flight decision stays a judgment on the wheel material; otherwise fly at 6 % (R-lite then +7 N from Cv only, 8 % lost: +17 N).
+**Containment:** rotor kinetic energy 2.1 kJ at 83,000 rpm (assumed inertia from the earlier screen) rises to **2.45 kJ at 89,600 rpm** (x1.17); the steel ring thickness from the rig screen grows by about 8 %; fragment energy dominated by one blade-sized piece, ring and 25 mm plate or sand-bag wall around the engine, personnel 10 m away behind a wall during the test.
+**Life:** EGT +142 K at 10 %, +113 K at 8 % (ASSUMED +85 K per 6 %), few seconds per dash; low-cycle fatigue and creep life not computed (wheel material unknown): record cumulative seconds above 83,000 rpm and retire the engine after a set total (suggest 150 s at 8 %).
+
+## C. G.2 drawing set: 127 mm + O6 + Cv 0.99 nozzle (`figG1_g2_tail.png`, `figG2_details.png`, `g2_profiles.csv`)
+Liner: diffuser 0.20 m from radius 52 mm (flange gas path 104 mm ASSUMED) to 63.5 mm, burner 0.40 m at Ø127, convergent nozzle 0.12 m to Ø90 throat (half-angle 9.2 deg, 8 overlapped petals), liner 0.5 mm IN625 (tapered to 0.8 mm aft if the 2100 K fallback is used), insulation stack 11.2 mm, V-gutter ring 26 mm wide, three struts, six spray bars (two manifolds if staging kept).
+**Fit in the G.2 tail** (skin 75.6 mm over x 2.1-2.3 m, 59.8 mm at 2.57 m, linear between 2.3 and 2.57; skin ahead of 2.1 m assumed >= 75.6 mm):
+| Engine exit plane x_e | Worst margin | Fix |
+|---|---|---|
+| **<= 1.706 m** | >= 0 (module ends 2.43 m) | none |
+| 1.78 m (engine 0.07 m forward of 1.85) | -4.3 mm at x 2.38 m | reduce burner end to Ø118 over the last 0.08-0.25 m (liner radius -4.5 mm) |
+| 1.85 m (as G.0) | -8.4 mm at x 2.45 m | reduce burner end to Ø110 over the last 0.15 m (radius -8.5 mm) or Ø77 over the last 0.08 m (not usable) |
+The binding point is the aft end of the burner, where the skin starts falling; the nozzle section does not bind (bare or blanketed gives the same worst margin). A taper to Ø118 at the burner end costs about 0.01 in efficiency (estimate, not computed); Ø110 costs more and should be checked against the Gate A efficiency threshold 0.72 (P10 0.75 at 127 mm). So the **engine exit plane should be at x 1.706 m or the burner tapered**, a CAD decision for the owner. CAD can use `out/g2_profiles.csv` (liner radius, required envelope blanketed and bare, skin radius, x_e = 1.706 m).
+Not drawn at this level: the V-band flange bolt pattern and gas-path ID (unpublished), the fuel line routing, and the controller bay.

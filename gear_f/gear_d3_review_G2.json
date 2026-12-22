@@ -55,5 +55,30 @@
    "with 16x1.5": 1.64
   },
   "drag_note": "frontal 19.8 vs 13.9 cm2 pair (+5.9) is the cost of the d3 bulge"
+ },
+ "toe_load_case": {
+  "service_lateral_N": 32,
+  "basis": "0.3 x static main load 105 N (0.2 g taxi turn plus 0.1 g rollout crosswind); ultimate 258 N is a strength case, not a toe case",
+  "limit_mm": 1.0,
+  "tube_alone_N_per_mm": 13.6,
+  "tube_alone_deflection_at_32N_mm": 2.4,
+  "credited_stiffness_N_per_mm": "about 100 (ASSUMED: down-lock strut node at 0.4 L from the axle gives 212 N/mm ideal; credit 40 % for strut, pivot and bushing compliance; rod and bushings add margin)",
+  "deflection_mm": 0.32,
+  "requirement": "strut must have a lateral component and the pivot flexibility be confirmed by FE or a pull test of at least 32 N/mm"
+ },
+ "d3_mass_reissue": {
+  "cad_mechanism_per_side_kg": 0.381,
+  "belt_band_kg": 0.045,
+  "assumed_scope": "0.381 covers the 10 mechanism parts including oleo internals, servo, toggle, leg fairing, sandwich door, saddle and clevis",
+  "my_lines_replaced_pair_kg": 0.771,
+  "cad_pair_kg": 0.762,
+  "gear_plus_chute_kg": {
+   "2.13": 1.68,
+   "2.7": 1.74
+  },
+  "if_cad_excludes": {
+   "oleo internals": 0.11,
+   "leg fairing": 0.04
+  }
  }
 }

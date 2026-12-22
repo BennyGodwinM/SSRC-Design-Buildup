@@ -77,11 +77,11 @@ with PdfPages(os.path.join(D, "D-G2-GEAR-02_parts.pdf")) as pdf:
     sheet(pdf, "MG-104", "Wheel 50 x 20 with brake and axle stub (COTS wheel, custom stub)", "wheel: JP Hobby JP50MMWBS (published OD 50 mm; width and rating not published - verify); stub 4340 HT 1100 MPa", 0.065, d104, COMMON+["Wheel rating unpublished: spin to 36,800 rpm (1.2 x 30,700) and 589 N tyre load test before flight.", "Brake rotor capped at 350 K rise (rotor 0.044 kg for gear thread's cap)."], "stub OD 8 h6, bearing seat 8 k5", "bearing 8x14x4 each side (COTS 688)", "M8x0.75 castle nut + cotter, Loctite 243", str(chk["MG-104 axle d8 4340"]))
     # 105 actuator housing
     def d105(ax):
-        rect(ax, 0, 0, 36, 12); rect(ax, 2, 2, 32, 8, "w"); circ(ax, 6, 6, 3, "w"); dim(ax, (0, 12), (36, 12), "36 +/-0.2", 6); dim(ax, (36, 0), (36, 12), "12", 6, True)
+        rect(ax, 0, 0, 44, 12); rect(ax, 2, 2, 40, 8, "w"); circ(ax, 7, 6, 3, "w"); dim(ax, (0, 12), (44, 12), "44 +/-0.2", 6); dim(ax, (44, 0), (44, 12), "12", 6, True)
         rect(ax, 60, 0, 22, 12); rect(ax, 62, 2, 18, 8, "w"); dim(ax, (60, 12), (82, 12), "22", 6)
         ax.text(0, -7, "CFRP-glass housing 1 mm wall, 4 x M2 inserts; contains micro servo/worm stage 10:1 (16 mm motor)", fontsize=6)
-    masses["MG-105"] = 0.040
-    sheet(pdf, "MG-105", "Skew-axis rotary actuator housing", "GFRP shell 1 mm, 7075 output shaft 6 mm", 0.040, d105, COMMON+["Output shaft axis along (0.53,-0.48,-0.70) measured in the aircraft frame; sets a 104.7 deg swing in about 3 s; mount with a 12 deg wedge shim on the ring saddle.", "Envelope sits inside the cover from x 1.62 (cover interior about 26 x 12 mm)."], "+/-0.2; shaft axis angular +/-0.3 deg", "shaft 6 H7/k6 to output arm", "4 x M2 (A2) into inserts; bolted to MG-110 saddle with 2 x M3", "torque 3.5 N.m worm output (assumed; actuator must hold 40 N.m static via irreversible worm + MG-106 down-lock)")
+    masses["MG-105"] = 0.080
+    sheet(pdf, "MG-105", "Skew-axis rotary actuator (thin servo + 5:1 gear stage)", "GFRP shell 1 mm, 7075 output shaft 6 mm, thin servo COTS (to be selected from published data)", 0.080, d105, COMMON+["Output shaft axis along (0.53,-0.48,-0.70) measured in the aircraft frame; sets a 104.7 deg swing in about 3 s; mount with a 12 deg wedge shim on the ring saddle.", "Envelope 44 x 24 x 12 sits inside the cover x 1.618-1.662 (cover interior about 26 x 12 mm); needs about 4 N.m: a 10-12 mm thick servo of about 10 kg.cm with 5:1 reduction (4 x 80 % efficiency); a 25-40 kg.cm servo is 20+ mm thick and would not fit (blister alternative: +11 cm2 frontal pair). Static holding by the down-lock strut and uplock, not by the gear train (a 5:1 stage is not self-locking)."], "+/-0.2; shaft axis angular +/-0.3 deg", "shaft 6 H7/k6 to output arm", "4 x M2 (A2) into inserts; bolted to MG-110 saddle with 2 x M3", "output about 4 N.m at 5:1; holds nothing statically (MG-106 down-lock, uplock)")
     # 106 down-lock strut
     def d106(ax):
         rect(ax, 0, 0, 160, 8); rect(ax, 0, 1, 160, 6, "w"); dim(ax, (0, 8), (160, 8), "160 +/-0.2 (eye to eye)", 6); rect(ax, -10, 2, 10, 4); rect(ax, 160, 2, 10, 4); ax.text(0, -6, "M3 rod-end eyes (COTS) both ends; clevis MG-110/MG-103 7075 +0.04 kg booked", fontsize=6)
@@ -103,6 +103,10 @@ with PdfPages(os.path.join(D, "D-G2-GEAR-02_parts.pdf")) as pdf:
         rect(ax, 0, 0, 40, 25); dim(ax, (0, 25), (40, 25), "40 +/-0.2", 5); dim(ax, (40, 0), (40, 25), "25", 5, True)
     m = 0.04*0.025*1.6*0.8+0.001; masses["MG-109"] = m
     sheet(pdf, "MG-109", "Leg exit slot door", "CFRP sandwich 1.6 mm as MG-108", m, d109, COMMON+["Slot 25 x 40 in the Z4 skin with a 2-ply rim (structure 10.13); door follows the leg and rests in the cover roof."], "+/-0.2", "pin 2 h6", "none", "q on 40 x 25 mm: 28 N; fine")
+    def d111(ax):
+        rect(ax, 0, 0, 150, 13, "w"); rect(ax, 10, 3, 18, 7, "0.7"); rect(ax, 120, 0, 8, 13, "0.8"); dim(ax, (0, 13), (150, 13), "assembly length 150", 6); ax.text(0, -8, "piston head 15 g6 (PTFE band), gland 12 F7 with 2 x O-ring 12x1.5 + wiper, Schrader-type valve 1.0 mm in the top cap, torque link 2 mm 7075 (2 plates 30 x 8), fork 2 mm for MG-103", fontsize=6)
+    m = 0.055; masses["MG-111"] = m
+    sheet(pdf, "MG-111", "Oleo internals (gland, piston, seals, valve, torque link, fork)", "7075 / PTFE / NBR; COTS O-rings, valve", m, d111, COMMON+["Gear thread: about 0.11 kg pair for these items (gear_d2_mass_G2.json)."], "+/-0.1; seal grooves per O-ring supplier data", "gland 12 F7/h6 on rod; piston 15 g6 in tube ID 15 H7", "M3 screws for torque link, Loctite 243", "pressure 6 bar precharge: end cap load 106 N, retained by 4 x M3 (shear 4 x 7 MPa OK)")
     # 110 saddle
     def d110(ax):
         rect(ax, 0, 0, 50, 70); circ(ax, 7, 10, 2.1, "w"); circ(ax, 43, 10, 2.1, "w"); circ(ax, 7, 60, 2.1, "w"); circ(ax, 43, 60, 2.1, "w"); circ(ax, 25, 35, 3, "w"); dim(ax, (0, 70), (50, 70), "50 (fore-aft)", 6); dim(ax, (50, 0), (50, 70), "70 (chord, wrapped on r 94.7 skin)", 6, True)

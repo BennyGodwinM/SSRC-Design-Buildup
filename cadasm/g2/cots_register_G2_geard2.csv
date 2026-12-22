@@ -142,7 +142,8 @@ MG-101-R,"oleo outer tube 16x1.5 (7075/CFRP wrap, custom) (R)",CUSTOM,,"lathe/tu
 MG-102-R,oleo rod 12 mm (Ti 6Al4V or 17-4) (R),CUSTOM,,turned in workshop,see note,7075/CFRP/steel (ASSUMED),0.038,ASSUMED gear_d2
 MG-103-R,knuckle block + 5 mm pin axis x (R),CUSTOM,,7075 machined; pin 5 mm hardened steel double shear,see note,7075/CFRP/steel (ASSUMED),0.025,ASSUMED gear_d2
 MG-104-R,hub/axle stub + 50 x 20 mm wheel (R),COTS,JP50MMWBS,"JP Hobby JP50MMWBS 50 mm wheel with brake, test 36,800 rpm (rating unpublished)",none,7075/CFRP/steel (ASSUMED),0.065,ASSUMED gear_d2
-MG-105-R,skew-axis rotary actuator housing 36x22x12 (R),CUSTOM,,servo + worm gear; envelope ASSUMED,see note,7075/CFRP/steel (ASSUMED),0.04,ASSUMED gear_d2
+MG-105-R,"skew-axis rotary actuator: thin servo + 5:1 gear stage, housing 44x24x12 (R)",CUSTOM+COTS servo,,"servo ~10 kg.cm class, 10-12 mm thick, + 5:1 spur reduction = about 4 N.m; envelope ASSUMED, servo not verified (published data only)",none,7075/CFRP/steel (ASSUMED),0.08,ASSUMED gear_d2
+MG-111-R,"oleo internals: gland, piston, seals, gas valve, torque link, fork (R)",CUSTOM+COTS seals,,"O-rings/PTFE seals COTS, Schrader-type 1.0 mm valve, torque link 2 mm 7075 plate; 0.055 each side (0.11 pair per gear thread)",none,7075/CFRP/steel (ASSUMED),0.055,ASSUMED gear_d2
 MG-106-R,down-lock strut + 7075 clevis (R),CUSTOM,,booked by structure thread,see note,7075/CFRP/steel (ASSUMED),0.04,ASSUMED gear_d2
 MG-107-R,over-centre latch pawl + limit switch (R),CUSTOM,,COTS micro limit switch; pawl machined,see note,7075/CFRP/steel (ASSUMED),0.012,ASSUMED gear_d2
 MG-108-R,well door 62 x 62 x 0.6 CFRP (R),CUSTOM,,"flat laminate, 4 plies",see note,7075/CFRP/steel (ASSUMED),0.006,ASSUMED gear_d2
@@ -152,7 +153,8 @@ MG-101-L,"oleo outer tube 16x1.5 (7075/CFRP wrap, custom) (L)",CUSTOM,,"lathe/tu
 MG-102-L,oleo rod 12 mm (Ti 6Al4V or 17-4) (L),CUSTOM,,turned in workshop,see note,7075/CFRP/steel (ASSUMED),0.038,ASSUMED gear_d2
 MG-103-L,knuckle block + 5 mm pin axis x (L),CUSTOM,,7075 machined; pin 5 mm hardened steel double shear,see note,7075/CFRP/steel (ASSUMED),0.025,ASSUMED gear_d2
 MG-104-L,hub/axle stub + 50 x 20 mm wheel (L),COTS,JP50MMWBS,"JP Hobby JP50MMWBS 50 mm wheel with brake, test 36,800 rpm (rating unpublished)",none,7075/CFRP/steel (ASSUMED),0.065,ASSUMED gear_d2
-MG-105-L,skew-axis rotary actuator housing 36x22x12 (L),CUSTOM,,servo + worm gear; envelope ASSUMED,see note,7075/CFRP/steel (ASSUMED),0.04,ASSUMED gear_d2
+MG-105-L,"skew-axis rotary actuator: thin servo + 5:1 gear stage, housing 44x24x12 (L)",CUSTOM+COTS servo,,"servo ~10 kg.cm class, 10-12 mm thick, + 5:1 spur reduction = about 4 N.m; envelope ASSUMED, servo not verified (published data only)",none,7075/CFRP/steel (ASSUMED),0.08,ASSUMED gear_d2
+MG-111-L,"oleo internals: gland, piston, seals, gas valve, torque link, fork (L)",CUSTOM+COTS seals,,"O-rings/PTFE seals COTS, Schrader-type 1.0 mm valve, torque link 2 mm 7075 plate; 0.055 each side (0.11 pair per gear thread)",none,7075/CFRP/steel (ASSUMED),0.055,ASSUMED gear_d2
 MG-106-L,down-lock strut + 7075 clevis (L),CUSTOM,,booked by structure thread,see note,7075/CFRP/steel (ASSUMED),0.04,ASSUMED gear_d2
 MG-107-L,over-centre latch pawl + limit switch (L),CUSTOM,,COTS micro limit switch; pawl machined,see note,7075/CFRP/steel (ASSUMED),0.012,ASSUMED gear_d2
 MG-108-L,well door 62 x 62 x 0.6 CFRP (L),CUSTOM,,"flat laminate, 4 plies",see note,7075/CFRP/steel (ASSUMED),0.006,ASSUMED gear_d2

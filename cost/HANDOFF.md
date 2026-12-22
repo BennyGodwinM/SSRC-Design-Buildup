@@ -60,3 +60,8 @@ Replace CLASS/ASSUMED rows with quotes (engine, Volz DA 15, hot tubes, air suppl
 - Fuel-short flights at stage S7/S8 are reflown aborts: P_FUEL_SHORT 0.20 (adequacy 0.80 at the P80 load, ASSUMED independent of dash). Flyable-day rate cut to 0.15/0.30/0.50 for the new limits (light turbulence, wind to 10 m/s, 5 m/s first flights, 2,900 ft strip) - ASSUMED.
 - Results G-F (3000 runs): cost P50 $299k / P80 $336k, over 2030-11 P50 / 2031-11 P80, P(attempt flown) 27%, P(stop gate A) ~23%. Gate A 2028-02, gate B 2028-06, ground tests complete 2029-10. Airframes 1-5 (full): 11/27/40/48/51%, cost P50 $264k/$299k/$328k/$352k/$374k.
 - Previous rc5 results in cost/out/results_rc5.json. Still ASSUMED: gate B rating odds, rating dash multipliers, controller incompatibility, loss/repeat rates, prices (P550, retract, range, legal), weigh-in fix rate, fuel-short rate.
+
+## Update: Rev G.2 rc7 (2026-12-22 22:57Z, e1de741, PR #114, SSRC_REV=G2G)
+- Only input change: mass P(<=25 kg) 71% policy / 91% audited, so the weigh-in delay event g_mass is 0.29 (was 0.51); bill 23.36 kg. Engine weight and aft-skin re-gauge change no cost line. rc6 results in cost/out/results_rc6.json.
+- Results G-F: cost P50 $299k / P80 $336k, over 2030-11 P50 / 2031-10 P80, P(attempt flown) 27%, flown and under 25 kg 24% policy / 26% audited (weigh-in fix rate 70% ASSUMED). Gate A 2028-02, gate B 2028-06. Airframes 1-5: 11/27/40/48/51%.
+- Mass barely moves the answer because it is modelled as a delay; the 27% is set by gate A (77% pass), the flame prior, and the campaign (loss rates, fuel-short aborts).

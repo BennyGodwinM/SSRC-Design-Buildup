@@ -3,59 +3,59 @@
  "title": "Program cost and schedule (team of three)",
  "owner": "Estimate program cost and schedule",
  "status": "draft",
- "abstract": "Costed bill of materials (103 lines: 19 sourced, 61 class, 23 assumed), labour by work package and a resource-levelled schedule for a team of three building SSRC-1 Rev G.2 (rc6, P550 + dash reheat, gates A and B) in an amateur workshop. Baseline (full test, 2 airframes): $298,795 P50 / $336,145 P80, program over 2030-11-25 P50 / 2031-11-24 P80 at 20 h per person per week. Monte-Carlo with sensitivity tornadoes for cost and date.",
+ "abstract": "Costed bill of materials (103 lines: 19 sourced, 61 class, 23 assumed), labour by work package and a resource-levelled schedule for a team of three building SSRC-1 Rev G.2 (rc7, P550 + dash reheat, gates A and B) in an amateur workshop. Baseline (full test, 2 airframes): $298,674 P50 / $336,075 P80, program over 2030-11-08 P50 / 2031-10-31 P80 at 20 h per person per week. Monte-Carlo with sensitivity tornadoes for cost and date.",
  "results": [
   {
    "name": "Cost P10 / P50 / P80, G-L",
-   "us": "$122,113 / $242,645 / $274,212",
+   "us": "$122,113 / $242,600 / $274,031",
    "si": "",
    "source": "cost/out/results.json"
   },
   {
    "name": "Cost P10 / P50 / P80, G-L2",
-   "us": "$126,940 / $276,817 / $311,964",
+   "us": "$126,940 / $276,527 / $311,936",
    "si": "",
    "source": "cost/out/results.json"
   },
   {
    "name": "Cost P10 / P50 / P80, G-F",
-   "us": "$136,836 / $298,795 / $336,145",
+   "us": "$136,836 / $298,674 / $336,075",
    "si": "",
    "source": "cost/out/results.json"
   },
   {
    "name": "Cost P10 / P50 / P80, G-F3",
-   "us": "$138,569 / $324,704 / $365,634",
+   "us": "$138,569 / $324,639 / $365,544",
    "si": "",
    "source": "cost/out/results.json"
   },
   {
    "name": "Program over P50 / P80, G-L",
-   "us": "2029-11-15 / 2030-08-23",
-   "si": "150 / 190 weeks",
+   "us": "2029-11-02 / 2030-08-12",
+   "si": "148 / 189 weeks",
    "source": "cost/model.py"
   },
   {
    "name": "Program over P50 / P80, G-L2",
-   "us": "2030-07-31 / 2031-05-19",
-   "si": "187 / 229 weeks",
+   "us": "2030-07-15 / 2031-05-06",
+   "si": "185 / 227 weeks",
    "source": "cost/model.py"
   },
   {
    "name": "Program over P50 / P80, G-F",
-   "us": "2030-11-25 / 2031-11-24",
-   "si": "204 / 256 weeks",
+   "us": "2030-11-08 / 2031-10-31",
+   "si": "202 / 252 weeks",
    "source": "cost/model.py"
   },
   {
    "name": "Program over P50 / P80, G-F3",
-   "us": "2031-05-31 / 2032-06-13",
-   "si": "231 / 285 weeks",
+   "us": "2031-05-15 / 2032-05-22",
+   "si": "228 / 282 weeks",
    "source": "cost/model.py"
   },
   {
    "name": "Person-hours P50 / P80 (G-F)",
-   "us": "6,754 / 8,026 h",
+   "us": "6,744 / 8,016 h",
    "si": "",
    "source": "Labour sheet"
   },
@@ -85,31 +85,31 @@
    "rows": [
     [
      "Cost P50",
-     "$242,645",
-     "$276,817",
-     "$298,795",
-     "$324,704"
+     "$242,600",
+     "$276,527",
+     "$298,674",
+     "$324,639"
     ],
     [
      "Cost P80",
-     "$274,212",
-     "$311,964",
-     "$336,145",
-     "$365,634"
+     "$274,031",
+     "$311,936",
+     "$336,075",
+     "$365,544"
     ],
     [
      "Done P50",
-     "2029-11-15",
-     "2030-07-31",
-     "2030-11-25",
-     "2031-05-31"
+     "2029-11-02",
+     "2030-07-15",
+     "2030-11-08",
+     "2031-05-15"
     ],
     [
      "Done P80",
-     "2030-08-23",
-     "2031-05-19",
-     "2031-11-24",
-     "2032-06-13"
+     "2030-08-12",
+     "2031-05-06",
+     "2031-10-31",
+     "2032-05-22"
     ]
    ]
   },
@@ -160,21 +160,21 @@
     ],
     [
      "Ground tests complete, aircraft ready",
-     "2029-01-29",
-     "2029-10-29",
-     "2030-07-23"
+     "2029-01-07",
+     "2029-10-14",
+     "2030-07-06"
     ],
     [
      "Flight campaign through dash build-up (S0-S7)",
-     "2030-02-01",
-     "2031-01-16",
-     "2031-11-20"
+     "2030-01-17",
+     "2030-12-30",
+     "2031-11-06"
     ],
     [
      "Boom attempt flown or program ended",
      "2028-01-25",
-     "2030-11-25",
-     "2031-11-24"
+     "2030-11-08",
+     "2031-10-31"
     ]
    ]
   }

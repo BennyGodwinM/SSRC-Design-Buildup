@@ -32,6 +32,13 @@ def run(case_name, params, alt, M, t=None, xbin=0.05):
     bd = lab == "body"
     for lo, hi, nm in ((0, 0.12, "nose x<0.12"), (0.12, 0.25, "ramp 0.12-0.25"), (0.25, 0.60, "0.25-0.60"), (0.60, 1.10, "0.60-1.10"), (1.10, 1.80, "1.10-1.80"), (1.80, d.L + 0.01, "aft 1.80-L")):
         m = bd & (c[:, 0] >= lo) & (c[:, 0] < hi); out["body_by_x_N"][nm] = float(Dx[m].sum())
+    nx = n[:, 0]; flat = np.abs(nx) > 0.9
+    fn = bd & flat & (c[:, 0] < 0.03); fa = bd & flat & (c[:, 0] > d.L - 0.06); sa = bd & (c[:, 0] >= 1.80) & ~fa; sn = bd & (c[:, 0] < 0.12) & ~fn
+    out["faces"] = {"nose_flat_face_N": float(Dx[fn].sum()), "nose_flat_face_area_cm2": float(Ar[fn].sum() * 1e4), "nose_rest_x<0.12_N": float(Dx[sn].sum()),
+                    "aft_flat_disc_N": float(Dx[fa].sum()), "aft_flat_disc_area_cm2": float(Ar[fa].sum() * 1e4), "aft_sidewall_x>=1.80_N": float(Dx[sa].sum()),
+                    "aft_disc_at_ambient_N": 0.0, "mean_p_on_nose_face_over_pinf": float(np.sum(p[fn] * Ar[fn]) / max(Ar[fn].sum(), 1e-12) / fs["p"]) if fn.any() else None,
+                    "mean_p_on_aft_disc_over_pinf": float(np.sum(p[fa] * Ar[fa]) / max(Ar[fa].sum(), 1e-12) / fs["p"]) if fa.any() else None}
+    out["D_total_excl_flat_faces_N"] = float(Dx.sum() - Dx[fn].sum() - Dx[fa].sum())
     xs = np.arange(0, d.L + xbin, xbin); out["cum_body_x"] = xs.tolist(); out["cum_body_N"] = [float(Dx[bd & (c[:, 0] < x)].sum()) for x in xs]
     json.dump(out, open(os.path.join(HERE, "results", f"split_{case_name}.json"), "w"), indent=1)
     S.shutil.rmtree(os.path.join(case, "VTK"), ignore_errors=True)
@@ -39,4 +46,4 @@ def run(case_name, params, alt, M, t=None, xbin=0.05):
 
 if __name__ == "__main__":
     o = run(sys.argv[1], sys.argv[2], float(sys.argv[3]), float(sys.argv[4]), float(sys.argv[5]) if len(sys.argv) > 5 else None)
-    print(o["case"], "total %.1f N" % o["D_total_N"], {k: round(v, 1) for k, v in o["by_component_N"].items()}, {k: round(v, 1) for k, v in o["body_by_x_N"].items()})
+    print(o["case"], "total %.1f N" % o["D_total_N"], {k: round(v, 1) for k, v in o["by_component_N"].items()}, {k: round(v, 1) for k, v in o["body_by_x_N"].items()}, {k: (round(v, 2) if v is not None else None) for k, v in o["faces"].items()}, "excl flat faces %.1f" % o["D_total_excl_flat_faces_N"])

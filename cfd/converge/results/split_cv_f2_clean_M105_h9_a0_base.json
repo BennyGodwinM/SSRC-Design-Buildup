@@ -17,6 +17,18 @@
   "1.10-1.80": 101.91500503239877,
   "aft 1.80-L": 67.34856525383631
  },
+ "faces": {
+  "nose_flat_face_N": 0.0,
+  "nose_flat_face_area_cm2": 0.0,
+  "nose_rest_x<0.12_N": 4.5728021358499396,
+  "aft_flat_disc_N": 0.0,
+  "aft_flat_disc_area_cm2": 0.0,
+  "aft_sidewall_x>=1.80_N": 67.34856525383631,
+  "aft_disc_at_ambient_N": 0.0,
+  "mean_p_on_nose_face_over_pinf": null,
+  "mean_p_on_aft_disc_over_pinf": null
+ },
+ "D_total_excl_flat_faces_N": 302.7876655425704,
  "cum_body_x": [
   0.0,
   0.05,

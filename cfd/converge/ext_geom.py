@@ -131,7 +131,7 @@ def build_cad(params_path, out, items, body_csv, **kw):
         elif it == "gearJ":
             u = u.union(_gearJ(), clean=False)
         elif it == "plume":
-            u = u.union(cq.Workplane("XY").add(cq.Solid.makeLoft([cq.Wire.makeCircle(0.047, cq.Vector(d.L - 0.012, 0, 0), cq.Vector(1, 0, 0)), cq.Wire.makeCircle(0.055, cq.Vector(d.L + 0.60, 0, 0), cq.Vector(1, 0, 0))], True)), clean=False)
+            u = u.union(cq.Workplane("XY").add(cq.Solid.makeLoft([cq.Wire.makeCircle(0.047, cq.Vector(d.L - 0.012, 0, 0), cq.Vector(1, 0, 0)), cq.Wire.makeCircle(0.055, cq.Vector(d.L + 0.60, 0, 0), cq.Vector(1, 0, 0)), cq.Wire.makeCircle(0.0005, cq.Vector(d.L + 1.80, 0, 0), cq.Vector(1, 0, 0))], True)), clean=False)
     cq.exporters.export(u, out, tolerance=0.0010, angularTolerance=0.12); return out
 
 
@@ -154,8 +154,8 @@ def build(params_path, out, items=("pod", "fpv", "gear", "nose"), body_csv=None,
     if mods: geom._body = _orig
     for it in [i for i in items if not i.startswith("bm_")]:
         e = EXT.get(it, {})
-        if it == "plume":    # reheat-on plume stand-in (ASSUMED): exit radius 47 mm growing to 55 mm over 0.6 m, starting just inside the body end
-            solid = cq.Workplane("XY").add(cq.Solid.makeLoft([cq.Wire.makeCircle(0.047, cq.Vector(d.L - 0.012, 0, 0), cq.Vector(1, 0, 0)), cq.Wire.makeCircle(0.055, cq.Vector(d.L + 0.60, 0, 0), cq.Vector(1, 0, 0))], True))
+        if it == "plume":    # reheat-on plume stand-in (ASSUMED): 47 mm exit radius growing to 55 mm over 0.6 m, then a long cone (1.2 m) to a point: NO flat end cap (a cap gave 164 N of artificial wake suction, found 2026-12-22 12:10Z), starting just inside the body end
+            solid = cq.Workplane("XY").add(cq.Solid.makeLoft([cq.Wire.makeCircle(0.047, cq.Vector(d.L - 0.012, 0, 0), cq.Vector(1, 0, 0)), cq.Wire.makeCircle(0.055, cq.Vector(d.L + 0.60, 0, 0), cq.Vector(1, 0, 0)), cq.Wire.makeCircle(0.0005, cq.Vector(d.L + 1.80, 0, 0), cq.Vector(1, 0, 0))], True))
         elif it in ("tailA", "tailAj", "tailB", "tailBj", "tailR"):
             xs = np.linspace(e["x0"], e["x1"], 60)
             def rr(x):
@@ -166,7 +166,7 @@ def build(params_path, out, items=("pod", "fpv", "gear", "nose"), body_csv=None,
             # flat base at x1 (loft ends are planar); jet stand-in: solid cylinder of the plume radius (0.0555 m) behind the base
             solid = body
             if e["jet"]:
-                pl = cq.Workplane("XY").add(cq.Solid.makeLoft([cq.Wire.makeCircle(0.047, cq.Vector(e["x1"] - 0.01, 0, 0), cq.Vector(1, 0, 0)), cq.Wire.makeCircle(0.055, cq.Vector(e["x1"] + 0.60, 0, 0), cq.Vector(1, 0, 0))], True))
+                pl = cq.Workplane("XY").add(cq.Solid.makeLoft([cq.Wire.makeCircle(0.047, cq.Vector(e["x1"] - 0.01, 0, 0), cq.Vector(1, 0, 0)), cq.Wire.makeCircle(0.055, cq.Vector(e["x1"] + 0.60, 0, 0), cq.Vector(1, 0, 0)), cq.Wire.makeCircle(0.0005, cq.Vector(e["x1"] + 1.80, 0, 0), cq.Vector(1, 0, 0))], True))
                 solid = solid.union(pl, clean=False)       # reheat-on plume stand-in (ASSUMED): exit radius 47 mm (about 1.6 x dry exit area) growing to 55 mm over 0.6 m
         elif it in ("bprime", "bprime20", "bprime15"):
             solid = _swell(e["x0"], e["p0"], e["p1"], e["x1"], e["dr"], r_eq)

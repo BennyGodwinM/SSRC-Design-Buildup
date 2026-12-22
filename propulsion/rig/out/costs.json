@@ -1,0 +1,9 @@
+{
+ "phaseA": 22781.0,
+ "phaseA_ex_engine": 9281.0,
+ "phaseB_ex_B06": 15100.0,
+ "B06": 32000.0,
+ "contingency": 2320.25,
+ "n_sourced": 2,
+ "n_parts": 35
+}

@@ -1,0 +1,59 @@
+{
+ "_doc": "Review of gear_d3: pivot x 1.74 on the body flank, extended leg raked forward 0.07 m (axle at 1.67), track 0.47, leg 0.348, skew 111.2 deg, knuckle 21.2 deg. ASSUMED loads: 578 N vertical ult, drag 0.5 N spin-up, side 257 N.",
+ "verdict": "ACCEPT WITH CHANGES",
+ "rake_effect": {
+  "rake_forward_deg": 11.6,
+  "leg_axis_tilt_deg": 27.0,
+  "drag_couple_about_pivot_Nm": {
+   "trailing (d2, offset +0.10)": -153,
+   "raked (d3, offset -0.07)": -54.9,
+   "formula": "tau = -0.33 D + (offset) N; stow sense negative; D 289 N, N 578 N"
+  },
+  "strut_load_N": {
+   "d2": 1740,
+   "d3_stow_sense": 625,
+   "d3_unstow_sense_D0": 455
+  },
+  "strut_note": "sign flips below D = 0.21 N (vertical-only impact), so the lock needs a hard stop for +40 N m unstow sense, not only an over-centre toggle (buckling 8x1 Pcr 3,762 N: OK)",
+  "oleo_tube_bending_Nm": {
+   "pitch": 58,
+   "roll": 82,
+   "SRSS": 100,
+   "18x1.5_MS": 0.52,
+   "16x1.5_MS": 0.16
+  },
+  "oleo_option": "16x1.5 now passes (-0.018 kg pair); keep 18x1.5 until the strut load path is tested"
+ },
+ "oleo_stiction": "axis tilt 27 deg (was 24): side component 0.45 N = 258 N ult; bushing reaction at 0.10 m spacing 770 N, friction 40-77 N vs 100 N static gas load: use bushing spacing >=0.12 m, PTFE/bronze liners, test breakout; the gear acts stiff for sink below about 0.5 m/s",
+ "shimmy": "mains do not swivel, so no caster shimmy; lateral leg flexibility changes toe: keep leg bending deflection under 1 mm at limit (checked by structure)",
+ "retract_torque": {
+  "air_torque_150kt_Nm": {
+   "bare": 4.6,
+   "faired Cd 0.5": 1.9
+  },
+  "reason": "sin^2 angle to flow 0.96 (was 0.71) with the forward rake",
+  "servo_torque_needed_at_4to1": "0.56 N m = 5.7 kg-cm; X10 Pro 10.5 kg-cm at 7.4 V gives 1.84x on stall (0.92x at 50 % derate)",
+  "bare_leg": "13.8 kg-cm needed: fails",
+  "drive": "KST X10 Pro + crank toggle + leg fairing remain, fairing now mandatory; use 8.4 V (11.5 kg-cm) if the bus allows"
+ },
+ "clearances_required_mm": {
+  "wheel_vertical_each_side": 3,
+  "fore_aft_each_end": 3,
+  "to_spars": 4,
+  "swept_to_body": "11.3 OK",
+  "note": "tolerance +-1 mm; brake-stop before retract; d3 well 56 mm for a 50 mm wheel gives 3 mm"
+ },
+ "mass_kg_pair": {
+  "shorter leg 0.348 vs 0.383 (tube and rod)": -0.03,
+  "pivot hardpoint bond doubler at x 1.74": 0.01,
+  "reversible lock stop": 0.005,
+  "smaller strut 6x1": -0.004,
+  "total_change": -0.019,
+  "gear_plus_chute_kg": {
+   "2.13": 1.66,
+   "2.7": 1.72,
+   "with 16x1.5": 1.64
+  },
+  "drag_note": "frontal 19.8 vs 13.9 cm2 pair (+5.9) is the cost of the d3 bulge"
+ }
+}

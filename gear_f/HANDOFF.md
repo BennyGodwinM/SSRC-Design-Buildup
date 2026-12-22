@@ -37,3 +37,4 @@ Weigh parts; CFD nose blister + pod; FEA hardpoints; rotor thermal/reflight; rec
 - G.2 d2 knuckle review (gear_knuckle_G2.json): B sound, knuckle +0.05 kg, cover +0.012, net 1.99 (2.05 at 2.7 m/s sink); lower pivot for 12 deg knuckle.
 - G.2 d2 mass reconciliation (gear_d2_mass_G2.json): corrected 1.99 double count (ER-200 kept + custom unit): gear+chute 1.69 kg at 2.13, 1.75 at 2.7 m/s; 18x1.5 oleo accepted; actuator 4 N m vs 36x22x12 envelope is open.
 - G.2 d2 retract drive: KST X10 Pro + crank/toggle + leg fairing, 1.68/1.74 kg; plain 5:1 spur impossible (servo travel 180 deg).
+- G.2 d3 review: accept with changes (fairing mandatory, reversible lock stop, bushing spacing >=0.12, bond doubler at 1.74, clearances 3 mm); 1.66/1.72 kg.

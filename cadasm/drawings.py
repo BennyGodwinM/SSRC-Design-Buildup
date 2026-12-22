@@ -44,7 +44,7 @@ def extents(polys):
 
 def info_table(sh, p, x, y, w=5.2):
     rows = [("PART NO", p.pid), ("NAME", p.name[:62]), ("MATERIAL", "%s (%.0f kg/m3)" % (p.mat, p.rho_eq or MATS_RHO(p.mat))), ("MASS", lb_kg(p.mass())), ("VOLUME", "%.1f cm3" % (p.volume()*1e6)),
-            ("GEOMETRY", p.status), ("BILL OF MASS", p.bom or "-"), ("TOLERANCES", p.tol[:70] or "-"), ("LAYUP / CONSTRUCTION", ""), ("", p.layup[:78]), ("", p.layup[78:156]), ("SOURCE", ""), ("", p.source[:78]), ("", p.source[78:156]), ("", p.source[156:234])]
+            ("SOURCING", ("%s %s" % (p.sourcing, p.pn))[:80]), ("PROCESS", p.process[:80]), ("PROCESS (cont.)", p.process[80:160]), ("COTS ALTERNATIVE" if p.alt else "", p.alt[:80]), ("GEOMETRY", p.status), ("BILL OF MASS", p.bom or "-"), ("TOLERANCES", p.tol[:70] or "-"), ("LAYUP / CONSTRUCTION", ""), ("", p.layup[:78]), ("", p.layup[78:156]), ("SOURCE", ""), ("", p.source[:78]), ("", p.source[78:156]), ("", p.source[156:234])]
     cy = y
     for k, vtxt in rows:
         if not k and not vtxt: continue
@@ -214,11 +214,11 @@ def sheet_assembly(c, parts, grp, no, ph, nt):
     vt.text((bb.xmin+bb.xmax)/2, bb.ymax, "TOP", color=BLUE, va="bottom", size=6); vs.text((bb.xmin+bb.xmax)/2, bb.zmax, "SIDE", color=BLUE, va="bottom", size=6); vf.text((bb.ymin+bb.ymax)/2, bb.zmax, "FRONT", color=BLUE, va="bottom", size=6)
     rows = []
     for p in sel:
-        rows.append((p.pid, p.name[:44], p.mat, "%.3f" % p.mass(), p.status))
+        rows.append((p.pid, p.name[:42], p.mat, "%.3f" % p.mass(), p.sourcing[:5]+(" *" if p.alt else "")))
     # fit table in two columns if long
     rowsA = rows[:26]; rowsB = rows[26:52]
-    table(sh, 0.5, 3.0, rowsA, [0.75, 3.2, 1.0, 0.55, 0.8], hdr=("ITEM", "DESCRIPTION", "MATERIAL", "kg", "GEOMETRY"), size=5.0, rh=0.105, title="TBL %s.1  PARTS LIST (%d)" % (no, len(rows)))
-    if rowsB: table(sh, 6.7, 3.0, rowsB, [0.75, 3.2, 1.0, 0.55, 0.8], hdr=("ITEM", "DESCRIPTION", "MATERIAL", "kg", "GEOMETRY"), size=5.0, rh=0.105)
+    table(sh, 0.5, 3.0, rowsA, [0.75, 3.2, 1.0, 0.55, 0.8], hdr=("ITEM", "DESCRIPTION", "MATERIAL", "kg", "SOURCE"), size=5.0, rh=0.105, title="TBL %s.1  PARTS LIST (%d)" % (no, len(rows)))
+    if rowsB: table(sh, 6.7, 3.0, rowsB, [0.75, 3.2, 1.0, 0.55, 0.8], hdr=("ITEM", "DESCRIPTION", "MATERIAL", "kg", "SOURCE"), size=5.0, rh=0.105)
     sh.ax.text(sh.W-0.5, 3.0, "TOTAL %s" % lb_kg(sum(p.mass() for p in sel)), fontsize=6.5, fontfamily=MONO, color=BLUE, ha="right", va="bottom")
     return sh
 
@@ -258,7 +258,7 @@ def build_all(c, parts, mc, inter, out):
         plist.append((p, twin))
     asm_groups = list(GROUP_NAMES)
     fixed = [("D-000", "Drawing index and tree"), ("D-001", "General arrangement"), ("D-002", "Three-view"), ("D-003", "Inboard profile"), ("D-004", "Station cuts 1/2"), ("D-005", "Station cuts 2/2"),
-             ("D-006", "Mass, CG and bill-of-mass reconciliation"), ("D-007", "Geometry gaps, fit findings and interference register")]
+             ("D-006", "Mass, CG and bill-of-mass reconciliation"), ("D-007", "Geometry gaps, fit findings and interference register"), ("D-008", "COTS and custom parts register")]
     sheets = list(fixed)+[(ASM_NO[g], "Assembly: "+GROUP_NAMES[g]) for g in asm_groups]
     pnums = {}
     for i, (p, tw) in enumerate(plist):
@@ -316,6 +316,21 @@ def build_all(c, parts, mc, inter, out):
     ln += ["", "TBL D-007.3  SOLID INTERFERENCES above 0.5 cm3 (%d pairs tested by bounding box, %d with volume > 2 mm3)" % (len(inter) and 0 or 0, len(inter)), ""]
     for a, b, v in big[:60]: ln.append("  %-9s x %-9s %8.2f cm3   %s | %s" % (a, b, v*1e6, by[a].name[:34], by[b].name[:34]))
     sh = sheet_text("D-007", "Geometry gaps, fit findings and interference register", ph, (idx["D-007"], nt), ln, size="B"); put(sh, "D-007", "Gaps and interference")
+    import csv
+    with open(os.path.join(out, "cots_register.csv"), "w", newline="") as f:
+        w = csv.writer(f); w.writerow(["part", "name", "sourcing", "vendor_pn", "process", "cots_alternative_to_evaluate", "material", "mass_kg", "geometry_status"])
+        for p in parts: w.writerow([p.pid, p.name, p.sourcing, p.pn, p.process, p.alt, p.mat, round(p.mass(), 4), p.status])
+    nC = sum(p.sourcing == "COTS" for p in parts); nS = sum(p.sourcing == "STOCK" for p in parts); nX = sum(p.sourcing == "CUSTOM" for p in parts)
+    mC = sum(p.mass() for p in parts if p.sourcing == "COTS"); mT = sum(p.mass() for p in parts)
+    ln = ["TBL D-008.1  SOURCING SUMMARY (Benny rule: COTS first)  COTS %d parts (%.2f kg of %.2f kg modelled), STOCK-CUT %d, CUSTOM %d" % (nC, mC, mT, nS, nX), "",
+          "CUSTOM parts with a COTS alternative to evaluate before building:"]
+    for p in parts:
+        if p.sourcing == "CUSTOM" and p.alt and p.alt != "none": ln.append("  %-8s %-46s -> %s" % (p.pid, p.name[:46], p.alt[:120]))
+    ln += ["", "COTS parts with vendor part number (PN 'not in sources' means order-time lookup is open):"]
+    for p in parts:
+        if p.sourcing == "COTS": ln.append("  %-8s %-44s %s" % (p.pid, p.name[:44], p.pn[:100]))
+    ln += ["", "Full register with process per part: cadasm/out/cots_register.csv. Reference shop: structlight/DFM.md (no autoclave, 5-axis, RF welder or vacuum furnace)."]
+    sh = sheet_text("D-008", "COTS and custom parts register", ph, (idx["D-008"], nt), ln, size="B"); put(sh, "D-008", "COTS register")
     for g in asm_groups:
         sh = sheet_assembly(c, parts, g, ASM_NO[g], ph, (idx[ASM_NO[g]], nt)); put(sh, ASM_NO[g], "Assembly: "+GROUP_NAMES[g])
     for p, tw in plist:

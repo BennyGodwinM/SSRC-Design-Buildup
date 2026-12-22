@@ -31,6 +31,10 @@ class Part:
     tol: str = ""       # tolerance note
     qty: int = 1
     bom: str = ""       # bill-of-mass id(s) this part maps to
+    sourcing: str = ""  # COTS / CUSTOM / STOCK-CUT (set by cots.annotate)
+    pn: str = ""        # vendor part number for COTS items
+    process: str = ""   # how an amateur workshop makes it / where it is bought
+    alt: str = ""       # COTS alternative to consider for a custom part ("" = none found)
     def solid(self):
         s = self.shape
         return s.val() if hasattr(s, "val") else s
@@ -56,12 +60,10 @@ def band(x0, x1, r_in, r_out, n=None):
     return rev(up+dn)
 
 def ring_L(x, r_out_inner, b, h, t):
-    """L-section ring frame: web (radial depth h, thickness t) at x with inward flange width b; outer face at radius r_out_inner."""
-    ro = r_out_inner; ri = ro-h
-    pts = [(x-t/2, ri), (x+t/2, ri), (x+t/2, ro), (x-t/2, ro)]
-    web = rev(pts)
-    fl = rev([(x-b/2, ri), (x+b/2, ri), (x+b/2, ri+t), (x-b/2, ri+t)])
-    return web.union(fl)
+    """Ring frame: flange (axial width b, thickness t) bonded to the skin at radius r_out_inner, web (axial thickness t) hanging inward to depth h. h <= t gives a flange-only doubler."""
+    ro = r_out_inner-0.0003; fl = rev([(x-b/2, ro-t), (x+b/2, ro-t), (x+b/2, ro), (x-b/2, ro)])
+    if h <= t*1.01: return fl
+    return fl.union(rev([(x-t/2, ro-h), (x+t/2, ro-h), (x+t/2, ro-t), (x-t/2, ro-t)]))
 
 def section_pts(c, xle, y, tc, xi0, xi1, inset, n=14):
     """Closed polygon (x,z) of the parabolic biconvex section t(xi)=4 tc c xi(1-xi), between chord fractions xi0..xi1, thickness reduced by 2*inset (min 0.2 mm)."""

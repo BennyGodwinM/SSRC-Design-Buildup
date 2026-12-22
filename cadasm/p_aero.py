@@ -32,7 +32,9 @@ def wing(c):
             t = 0.003 if yr == yb else tr
             pts = section_pts(c.wing_c(yr), c.wing_xle(yr), yr, w["tc"], xf, xr, ts)
             ribs.append((yr, cq.Workplane("XZ", origin=(0, yr, 0)).polyline(pts).close().extrude(t/2, both=True)))
-        tool = cq.Compound.makeCompound([q.val() for q in webs]+[r.val() for _, r in ribs]); core = core.cut(cq.Workplane("XY").add(tool))
+        cs = core.val()
+        tl = [q.val() for q in webs]+[r.val() for _, r in ribs]; tool = tl[0].fuse(*tl[1:]); cs = cs.cut(tool)
+        core = cq.Workplane("XY").add(cs)
         A(Part("WNG-%d11" % h, "Wing panel %s skins, torsion box (upper+lower)" % side, "WNG", tf(skin), "CFRP", status="DEFINED", source="wingstruct thread rework (wingstruct/params_ws.json layups; box 0-62 % chord), driven by the Rev E.6 master wing",
                layup=lay_s, tol="OML +/-0.25 mm, TE thickness >= 0.4 mm, twist +/-0.2 deg", bom="S22"))
         for i, (wb, tw, pl) in enumerate(zip(webs, (twf, twr), (ws["web"], ws["web_rear"]))):

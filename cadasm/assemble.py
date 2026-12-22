@@ -16,9 +16,16 @@ def all_parts(c, timing=None):
     import time
     parts = []
     for name, fn in (("fuselage", lambda: p_fuselage.build(c)), ("wing", lambda: p_aero.wing(c)), ("canard", lambda: p_aero.canard(c)), ("fins", lambda: p_aero.fins(c)),
-                     ("gear", lambda: p_sys.gear(c)), ("wing root frames", lambda: p_sys.wing_root_frames(c)), ("avionics", lambda: p_sys.avionics(c, bom_rows()))):
+                     ("gear", lambda: p_sys.gear(c)), ("wing root frames", lambda: p_sys.wing_root_frames(c)), ("avionics", lambda: p_sys.avionics(c))):
         t = time.time(); parts += fn()
         if timing is not None: timing[name] = round(time.time()-t, 1)
+    # design intent: foam is pocketed for the wing servos
+    servos = [p for p in parts if p.pid.startswith(("AVN-SVI", "AVN-SVO"))]
+    for p in parts:
+        if p.pid.startswith(("WNG-141", "WNG-241")):
+            for sv in servos:
+                if (p.pid[4] == "1") == (sv.pid[-1] == "R"): p.shape = p.shape.cut(sv.shape)
+    from . import cots; cots.annotate(parts)
     ids = [p.pid for p in parts]; assert len(ids) == len(set(ids)), [i for i in ids if ids.count(i) > 1]
     return parts
 

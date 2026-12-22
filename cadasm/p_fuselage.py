@@ -42,20 +42,20 @@ def build(c):
     # --- hatch panels
     for k, (side, h, hz) in enumerate(hatches):
         zn = hz; t = skin_t[zn]; mat = "CFRP_QI"
-        hp = band(h["x0"], h["x1"], lambda x: c.r_oml(x)-t-0.0015, lambda x: c.r_oml(x)).intersect(hatch_cut(h, side))
+        hp = band(h["x0"], h["x1"], lambda x: c.r_oml(x)-t, lambda x: c.r_oml(x)).intersect(hatch_cut(h, side))
         A(Part("FUS-2%02d" % (k+1), "Hatch panel %s (%.0f x %.0f mm)" % (side, (h["x1"]-h["x0"])*1e3, h["w"]*1e3), "FUS", hp, mat, status="DERIVED" if side == "belly" else "ENVELOPE",
                source="belly hatch 0.25 x 0.09 m: fuselage thread notes; side hatches: size ASSUMED, local 2-3 ply face patches from joints PR #41 (not in this base)", layup="skin laminate + 1.5 mm local doubler (2-3 plies)", tol="gap to shell 0.5 mm, flush +/-0.3 mm", bom="T04,J01-J03"))
     # --- ring frames (L section) per zone at the fuselage-thread pitch, h clipped to the free annulus
     fid = 0
     for zn, x0, x1 in zs:
         z = [v for k, v in c.fus["zones"].items() if k.startswith(zn)][0]
-        if zn == "Z3": continue                     # fuel bay: the tank bulkheads are the frames (see FUL parts)
         pitch = z["pitch"]; b, h, t, mat = z["fr"]; mat = {"CFRP_QI": "CFRP_QI"}.get(mat, mat)
         xs = [x0+pitch*k for k in range(1, 100) if x0+pitch*k < x1-0.02]
         for x in xs:
             gap = c.r_oml(x)-skin_t[zn]-c.r_env(x)
             blank = 0.004+0.0005 if zn in ("Z4", "Z5", "Z6") else 0.0
-            hh = max(min(h, gap-blank-0.0005), 0.002)
+            if 0.30 < x < c.x_face-0.15: continue            # fuel bay: tank bulkheads are the frames
+            hh = min(h, gap-blank-0.0005); hh = hh if hh > t*1.01 else t
             fid += 1
             A(Part("FUS-3%02d" % fid, "Ring frame %s x=%.2f m" % (zn, x), "FUS", ring_L(x, c.r_oml(x)-skin_t[zn], b, hh, t), mat, status="DERIVED",
                    source="fuselage thread frame section %.0f x %.0f x %.1f mm at pitch %.2f m; depth clipped to the free annulus (%.1f mm)" % (b*1e3, h*1e3, t*1e3, pitch, hh*1e3),
@@ -82,8 +82,8 @@ def build(c):
     # --- thermal blanket and foil on the casing, tail pipe, aft blanket
     A(Part("PRP-111", "Casing blanket 4 mm + Ti foil 0.1 mm", "PRP", band(xf, xe, lambda x: c.r_env(x), lambda x: c.r_env(x)+0.0041), "BLANKET", status="DERIVED",
            source="inlet thread cad_dims.json (blanket 4 mm, foil 0.1 mm, 190 kg/m3); foil lumped into the blanket density", layup="aerogel/ceramic blanket 4 mm, Ti foil 0.1 mm wrap", tol="-", bom="T09"))
-    A(Part("PRP-112", "Tail pipe, Ti 0.8 mm (nozzle exit to aft end)", "PRP", band(xe, L, lambda x: c.r_env(x)-0.0008, lambda x: c.r_env(x)), "TI64", status="DERIVED",
-           source="inlet thread aft_shell_Ti (Ti shell 0.8 mm) re-lofted on the master envelope; fuselage thread instead carries the aft tube in the OML (Z5/Z6): DISAGREEMENT kept, both modelled", layup="Ti-6Al-4V sheet 0.8 mm rolled and welded", tol="+/-0.2 mm", bom="P07"))
+    A(Part("PRP-112", "Gas pipe, IN625 0.3 mm (nozzle exit to aft end)", "PRP", band(xe, L, lambda x: c.r_env(x)-0.0003, lambda x: c.r_env(x)), "IN625", status="DERIVED",
+           source="propulsion thread (2026-12-22): hot section is two parts, a 0.3 mm IN625 gas pipe inside the 0.4 mm outer skin (Z5/Z6) with a 4 mm blanket between", layup="Inconel 625 sheet 0.3 mm rolled, laser-welded blank", tol="+/-0.2 mm", bom="P07"))
     A(Part("PRP-113", "Tail pipe blanket sleeve 4 mm (option A)", "PRP", band(xe, L, lambda x: c.r_env(x), lambda x: c.r_env(x)+0.004), "BLANKET", status="DERIVED",
            source="fuel/thermal thread PR #25 (aft shell option A, 10 mm blanket sleeve) / inlet thread 4 mm blanket", layup="blanket 4 mm", tol="-", bom="T91"))
     # --- firewall
@@ -96,7 +96,7 @@ def build(c):
     def r_in(x): return c.r_env(x)+tduct+cl
     def r_out(x): return c.r_oml(x)-(skin_t["Z2"] if x < 1.0 else skin_t["Z3"])-cl
     for i in range(4):
-        a, b = edges[i]+bw/2, edges[i+1]-bw/2
+        a = edges[i]+(bw if i == 0 else bw/2); b = edges[i+1]-(bw if i == 3 else bw/2)
         A(Part("FUL-10%d" % (i+1), "Fuel bladder compartment %d (0.20 mm TPU film)" % (i+1), "FUL", band(a, b, r_in, r_out), "TPU", mass_kg=0.442/4, status="DERIVED",
                source="fuel thread PR #25 (ft_cad.py): annulus between duct and skin, 4 compartments, 3 mm bulkheads; bag film mass from bottom-up F01 (0.442 kg / 4); fuel not included",
                layup="TPU film 0.20 mm welded seams; zero-ullage", tol="bag-to-shell clearance 0.5 mm", bom="F01"))

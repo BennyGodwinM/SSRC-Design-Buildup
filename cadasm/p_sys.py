@@ -11,22 +11,33 @@ def tube(p0, p1, d):
 def wheel(x, y, z, r, w):
     return cq.Workplane("XZ", origin=(x, y+w/2, z)).circle(r).extrude(w)      # axle along y
 
+def _gear_f():
+    import json, os
+    from .ctx import ROOT
+    return json.load(open(os.path.join(ROOT, "gear_f/out/geom_f.json")))["chosen"]
+
+def blister(c, cx, cy, cz, dx, dy, dz, t=0.0006):
+    oml = band(cx-dx, cx+dx, lambda x: 0.0, lambda x: c.r_oml(x))
+    o = cq.Workplane("XY").box(dx, dy, dz).translate((cx, cy, cz)).cut(oml)
+    i = cq.Workplane("XY").box(dx-2*t, dy-2*t, dz-2*t).translate((cx, cy, cz)).cut(oml)
+    return o.cut(i)
+
 def gear(c):
-    g = c.m["components"]["gear"]; P = []; A = P.append; src = "master components.gear (gear thread PR #22, cad/gear/gear_geometry.json); positions as published for the E.3 layout, NOT re-derived for E.6 (engine 0.2 m forward)"
-    for i, leg in enumerate(g["main_legs"]):
-        s = "R" if leg["axle"][1] > 0 else "L"
-        A(Part("GER-%d01" % (i+1), "Main leg %s (CFRP tube d 12 mm)" % s, "GER", tube(leg["root"], leg["axle"], 0.012), "CFRP", status="DERIVED", source=src+"; tube diameter chosen here", layup="filament-wound CFRP tube, 2 mm wall, Al lug ends", tol="+/-0.2 mm length, lug bores H7", bom="G01"))
-        wm = g["wheel_main"]
-        A(Part("GER-%d02" % (i+1), "Main wheel %s (3.9 in, 100 x 30 mm)" % s, "GER", wheel(wm["x"], leg["axle"][1], wm["z"], wm["r"], wm["w"]), "VENDOR", mass_kg=0.5*(0.49+0.35)*0.45359237, status="ENVELOPE", source=src+"; wheel+tire+brake envelope", layup="vendor", tol="-", bom="G03,G04"))
-    wn = g["wheel_nose"]
-    A(Part("GER-301", "Nose leg (CFRP tube d 10 mm)", "GER", tube((wn["x"], 0, -0.06), (wn["x"], 0, wn["z"]), 0.010), "CFRP", status="DERIVED", source=src, layup="CFRP tube", tol="-", bom="G07"))
-    A(Part("GER-302", "Nose wheel (r 40 mm, w 28 mm)", "GER", wheel(wn["x"], 0, wn["z"], wn["r"], wn["w"]), "VENDOR", mass_kg=0.2, status="ENVELOPE", source=src, layup="vendor", tol="-", bom="G07"))
-    mr = g["mount_ring"]
-    A(Part("GER-401", "Main gear mount ring / bulkhead (Al 7075)", "GER", band(mr["x"]-mr["t"]/2, mr["x"]+mr["t"]/2, lambda x: mr["r_in"], lambda x: mr["r_out"]), "AL7075", status="DEFINED", source=src, layup="Al 7075-T6 machined, 4 lugs", tol="bore +/-0.05 mm", bom="G10"))
-    xm = g["summary"]["xm"]
+    """Rev F retractable gear (gear_f, PR #81, concept H): nose x 0.30 m retracting forward, mains x 2.08 m in external blisters on the wing-root frames, H 0.26 m."""
+    g = _gear_f(); P = []; A = P.append; xm, xn, H, ym = g["xm"], g["xn"], g["H"], g["ym"]
+    src = "gear_f/out/geom_f.json 'chosen' (PR #81): xm %.2f, xn %.2f, H %.2f, ym %.2f; wheel and unit sizes from concept H (gear_f/HANDOFF.md)" % (xm, xn, H, ym)
+    rw, ww = 0.04125, 0.030; rn, wn = 0.025, 0.020
+    zax = -(H-rw); yroot = 0.14
     for i, sg in enumerate((1, -1)):
-        A(Part("GER-50%d" % (i+1), "Main gear bay fairing %s (CFRP, 0.45 x 0.10 x 0.04 m)" % ("R" if sg > 0 else "L"), "GER", cq.Workplane("XY").box(0.45, 0.10, 0.04).translate((xm, sg*0.24, -0.10)), "CFRP", mass_kg=0.5*0.44*0.45359237*2/3, status="ENVELOPE", source="bill of mass G06 dims; no bay geometry published", layup="CFRP 0.6 mm skins", tol="-", bom="G06"))
-    A(Part("GER-503", "Nose gear bay fairing (CFRP, 0.30 x 0.08 x 0.04 m)", "GER", cq.Workplane("XY").box(0.30, 0.08, 0.04).translate((wn["x"], 0, -0.10)), "CFRP", mass_kg=0.44/3*0.45359237, status="ENVELOPE", source="bill of mass G09 dims", layup="CFRP", tol="-", bom="G09"))
+        s_ = "R" if sg > 0 else "L"
+        A(Part("GER-%d01" % (i+1), "Main leg %s (CFRP tube 15 mm OD x 2 mm)" % s_, "GER", tube((xm, sg*yroot, -0.083), (xm, sg*ym, zax), 0.015), "CFRP", status="DERIVED", source=src+"; tube size from concept H", layup="COTS CFRP tube 15 x 2 mm cut to length + end fittings", tol="length +/-0.5 mm", bom="G01"))
+        A(Part("GER-%d02" % (i+1), "Main brake wheel %s (82.5 mm)" % s_, "GER", wheel(xm, sg*(ym+ww/2+0.001), zax, rw, ww), "VENDOR", mass_kg=0.14, status="ENVELOPE", source=src+"; wheel+tire+magnetic brake envelope", layup="vendor", tol="-", bom="G03,G04"))
+        A(Part("GER-40%d" % (i+1), "Main retract unit %s (JP Hobby ER-150, envelope)" % s_, "GER", cq.Workplane("XY").box(0.075, 0.040, 0.045).translate((xm, sg*yroot, -0.06)), "VENDOR", mass_kg=0.144, status="ENVELOPE", source="gear_f concept H: JPH-ER-150 144 g; box size ASSUMED (no drawing in sources)", layup="vendor", tol="-", bom="G05"))
+        A(Part("GER-50%d" % (i+1), "Main gear blister %s (CFRP, 0.30 x 0.10 x 0.09 m)" % s_, "GER", blister(c, xm, sg*(0.12+0.05), -0.07, 0.30, 0.10, 0.09), "CFRP", mass_kg=0.5*0.132, status="ENVELOPE", source="gear_f: external blister on the wing-root frames, shape not published; box chosen here", layup="CFRP 0.6 mm hand layup", tol="-", bom="G06"))
+    A(Part("GER-301", "Nose leg (CFRP tube 10 mm, forward-retracting)", "GER", tube((xn, 0, -0.11), (xn, 0, -(H-rn)), 0.010), "CFRP", status="DERIVED", source=src, layup="CFRP tube + custom fork", tol="-", bom="G07"))
+    A(Part("GER-302", "Nose wheel (50 mm)", "GER", wheel(xn, 0, -(H-rn), rn, wn), "VENDOR", mass_kg=0.05, status="ENVELOPE", source=src, layup="vendor", tol="-", bom="G07"))
+    A(Part("GER-403", "Nose retract unit (JP Hobby ER-150, envelope)", "GER", cq.Workplane("XY").box(0.075, 0.040, 0.045).translate((xn, 0, -0.085)), "VENDOR", mass_kg=0.144, status="ENVELOPE", source="gear_f concept H; box size ASSUMED", layup="vendor", tol="-", bom="G08"))
+    A(Part("GER-503", "Nose gear bay fairing (x %.2f-%.2f m)" % (g["bay_lo"], g["bay_hi"]), "GER", blister(c, 0.5*(g["bay_lo"]+g["bay_hi"]), 0, -(c.r_oml(xn)+0.0), g["bay_hi"]-g["bay_lo"], 0.045, 0.075), "CFRP", mass_kg=0.04, status="ENVELOPE", source="gear_f bay 0.04-0.34 m; blister shape not published (CFD needed)", layup="CFRP 0.6 mm", tol="-", bom="G09"))
     return P
 
 def wing_root_frames(c):
@@ -38,26 +49,50 @@ def wing_root_frames(c):
                       source="wing thread: root frames 0.22 kg in the bill (S33); section chosen here, depth limited by the 8 mm engine-bay annulus. Wing carry-through bolts/lugs: joints PR #41 geometry not in base", layup="12-ply QI flange + web", tol="+/-0.2 mm", bom="S33"))
     return P
 
-def avionics(c, bom_rows):
-    """ENVELOPE boxes from bill-of-mass rows: belly tray in Z2 for the electronics, wing servos in the wing, rest at BOM x. fit = free radial gap vs box height."""
-    P = []; A = P.append
-    mapping = {"Y10": "FCC", "Y12": "GNSS", "Y13": "AIR", "Y14": "PIT", "Y15": "RX", "Y17": "FTS", "Y18": "DCDC", "Y19": "PDB", "Y06": "PACK", "Y24": "GYR", "Y23": "ENC"}
-    zskin = {z: zone_skin(c, z)[0] for z in ("Z1", "Z2", "Z3", "Z4")}
-    for r in bom_rows:
-        i = r["id"]
-        if i in mapping or i in ("Y01a", "Y01b", "Y02a", "Y02b", "Y04", "Y20", "Y21", "Y91", "P02", "P03", "P04", "P05", "Y16"):
-            dx, dy, dz = r["dims"] if r["shape"] == "BOX" else (0.04, 0.04, 0.04)
-            x, y = r["x"], r["y"]
-            if i in ("Y01a", "Y01b", "Y02a", "Y02b"): zc = 0.0
-            elif i in ("Y20", "Y21"): zc = 0.0
-            elif i.startswith("P0") or i == "Y16": zc = -(c.r_env(x)+0.0003+dz/2) if i.startswith("P0") else (c.r_oml(x)-dz/2-0.002)
-            elif i == "Y04": zc = 0.0
-            else: zc = -(c.r_env(x)+0.0003+dz/2)        # belly tray just outside the duct
-            if i in ("Y91",): continue
-            bx = cq.Workplane("XY").box(dx, dy, dz).translate((x, y, zc))
-            x_ = x; gap = c.r_oml(x_)-0.002-c.r_env(x_)
-            A(Part("AVN-%s" % i, "%s" % r["name"][:60], "AVN", bx, "VENDOR", mass_kg=r["kg"], status="ENVELOPE", source="bill of mass %s (%s); box %.0f x %.0f x %.0f mm; no packaging layout exists, belly tray position chosen here" % (i, r["status"], dx*1e3, dy*1e3, dz*1e3),
-                   layup="vendor/COTS item on 2 mm CFRP tray", tol="-", bom=i))
+def avionics(c, bom_rows=None):
+    """Rev F avionics (avionics_f, PR #78): ventral pod x 0.40-0.92 m 70 mm wide (FC stack 24 mm proud x 0.40-0.62, packs 12 mm proud x 0.62-0.92), canard servos in side pods x 0.70-0.82.
+    Item sizes are envelopes (COTS data not all in sources); a box that does not fit its pod+annulus depth is reported by the fit check, not shrunk."""
+    import json, os
+    from .ctx import ROOT
+    pk = json.load(open(os.path.join(ROOT, "avionics_f/out/packaging.json")))["pod"]
+    x0, x1, wpod = pk["x0"], pk["x1"], pk["width_mm"]*1e-3; hfc, hpk = pk["h_fc_mm"]*1e-3, pk["h_pack_mm"]*1e-3
+    P = []; A = P.append; t = 0.0015
+    # pod fairing: shell offset h proud of the OML, belly sector |y| < w/2, x-range per step
+    xs = [x0, x0+0.22, x1]; hs = [hfc, hpk]
+    for k in range(2):
+        xa, xb = xs[k], xs[k+1]; h_ = hs[k]
+        sec = lambda w: cq.Workplane("XY").box(xb-xa, w, 0.5).translate((0.5*(xa+xb), 0, -0.25))
+        outer = band(xa, xb, lambda x: c.r_oml(x), lambda x: c.r_oml(x)+h_).intersect(sec(wpod))
+        inner = band(xa+t, xb-t, lambda x: c.r_oml(x), lambda x: c.r_oml(x)+h_-t).intersect(sec(wpod-2*t))
+        A(Part("AVN-POD%d" % (k+1), "Ventral avionics pod %s (CFRP fairing, %.0f mm proud)" % ("fore" if k == 0 else "aft", h_*1e3), "AVN", outer.cut(inner), "CFRP", status="DERIVED",
+               source="avionics_f/PACKAGING.md: pod x 0.40-0.92 m, 70 mm wide; 1.5 mm CFRP wall and the 0.22 m split between stepped heights chosen here", layup="CFRP 1.5 mm, bonded to belly skin around the avionics hatch", tol="+/-0.5 mm", bom="Y-pod"))
+    def item(pid, nm, x, dx, dy, dz, kg, src, y=0.0, zfloor_h=None):
+        h = hfc if x < x0+0.22 else hpk
+        zf = -(c.r_oml(x-dx/2)+h)+t          # pod floor inner face at the forward (shallower) end of the box
+        bx = cq.Workplane("XY").box(dx, dy, dz).translate((x, y, zf+dz/2))
+        A(Part(pid, nm, "AVN", bx, "VENDOR", mass_kg=kg, status="ENVELOPE", source=src, layup="COTS item on pod floor", tol="-", bom=pid))
+    S = "avionics_f/PARTS.md + out/packaging.json; box size ASSUMED"
+    item("AVN-FC", "Flight controller CubePilot Cube Orange+ Mini + carrier", 0.52, 0.090, 0.050, 0.024, 0.06+0.02, S)
+    item("AVN-PKA", "Avionics pack A: 3 x Samsung INR18650-35E", 0.66, 0.068, 0.058, 0.020, 0.3, S)
+    item("AVN-PKB", "Avionics pack B: 3 x Samsung INR18650-35E", 0.75, 0.068, 0.058, 0.020, 0.3, S)
+    item("AVN-PDB", "Power distribution board", 0.83, 0.050, 0.040, 0.008, 0.035, S)
+    item("AVN-ADN", "Air-data node (2x MS5803-14BA)", 0.88, 0.030, 0.025, 0.008, 0.012, S)
+    item("AVN-FTS", "Flight-termination board", 0.905, 0.030, 0.030, 0.008, 0.025, S)
+    item("AVN-GNA", "GNSS Matek SAM-M10Q-5883 A", 0.45, 0.025, 0.025, 0.008, 0.0075, S, y=0.025)
+    item("AVN-RX", "ELRS receivers (3)", 0.47, 0.030, 0.015, 0.006, 0.012, S, y=-0.025)
+    # canard servo side pods below the canard root
+    xp = 0.757
+    for sg in (1, -1):
+        y_in = c.r_oml(xp)
+        bx = cq.Workplane("XY").box(0.12, 0.04, 0.045).translate((xp, sg*(y_in+0.02), -0.04)).cut(band(0.5, 1.0, lambda x: 0.0, lambda x: c.r_oml(x)))
+        A(Part("AVN-SVC%s" % ("R" if sg > 0 else "L"), "Canard servo %s side pod: 9imod BLS-HV70KG-180 (envelope 40 x 20 x 40 mm)" % ("R" if sg > 0 else "L"), "AVN", bx, "VENDOR", mass_kg=0.083+0.03, status="ENVELOPE",
+               source="avionics_f PACKAGING: one HV70 per canard panel in side pods x 0.70-0.82 m; pod and servo size chosen here (ASSUMED 120 x 40 x 45 mm pod)", layup="COTS servo + custom CFRP pod", tol="-", bom="SV-C"))
+    # wing servos: inboard HV70 and outboard DA15 per side, aft of the pivot spar inside the wing envelope
+    for sg in (1, -1):
+        for nm, pidk, y, dims, kg in (("Elevon inboard actuator 9imod BLS-HV70KG-180", "SVI", 0.17, (0.040, 0.020, 0.040), 0.083), ("Elevon outboard actuator Volz DA 15-N-12-BLDC-250", "SVO", 0.26, (0.027, 0.013, 0.027), 0.03)):
+            xs_ = c.wing_xle(y)+0.50*c.wing_c(y)
+            bx = cq.Workplane("XY").box(*dims).translate((xs_, sg*y, 0.0))
+            A(Part("AVN-%s%s" % (pidk, "R" if sg > 0 else "L"), "%s %s (envelope)" % (nm, "R" if sg > 0 else "L"), "AVN", bx, "VENDOR", mass_kg=kg, status="ENVELOPE", source="avionics_f PARTS (HV70 83 g, DA 15 30 g); body size ASSUMED, position chosen here at mid-chord", layup="COTS", tol="-", bom=pidk))
     # blow-in doors (4), flush in the cowl
     d = c.m["inlet"]["doors"]
     for k, a in enumerate(d["angles_deg"]):

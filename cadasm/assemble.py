@@ -33,6 +33,20 @@ def all_parts(c, timing=None):
                 if p.pid.startswith("WNG-%s11" % h) or p.pid.startswith("WNG-%s41" % h) or (p.pid.startswith("WNG-%s3" % h) and p.pid[-1] in "12"):
                     tgt = well if not p.pid.startswith("WNG-%s3" % h) else well.translate((0, 0, 0.030))   # ribs: notch full height
                     p.shape = p.shape.cut(tgt)
+    if c.isG2 and getattr(c, "chute_cut", None) is not None:
+        for p in parts:
+            if p.pid.startswith("FUS-1"): p.shape = p.shape.cut(c.chute_cut)
+        _cs = [q.shape for q in parts if q.pid in ("FUS-404", "GER-701")]
+        for p in parts:
+            if p.pid.startswith("FUL-1"):
+                for q in _cs: p.shape = p.shape.cut(q)    # fuel bags re-cut around the chute pack and its rim frame
+    if c.isG2:   # rear spar web slots for the elevon pushrods
+        for p in parts:
+            if p.pid.startswith(("WNG-122", "WNG-222")):
+                for q in parts:
+                    if q.pid.startswith("AVN-PR") and q.pid[-1] == ("R" if p.pid[4] == "1" else "L"):
+                        b = q.shape.val().BoundingBox(); slot = cq.Workplane("XY").box(0.004, 0.006, 0.004).translate((0.5*(b.xmin+b.xmax)-0.0 if False else b.xmin+0.004, 0.5*(b.ymin+b.ymax), 0.0))
+                        p.shape = p.shape.cut(slot)
     shafts = {p.pid[4]: p for p in parts if p.pid.startswith("CAN-") and p.pid.endswith("03")}
     for p in parts:
         if p.pid.startswith("CAN-") and p.pid.endswith("02") and p.pid[4] in shafts: p.shape = p.shape.cut(shafts[p.pid[4]].shape)

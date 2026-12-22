@@ -49,23 +49,41 @@ def chute_A(c, g):
     pack = cq.Workplane("XY").box(x1-x0, 0.070, 0.018).translate((xm, 0, r+proud-0.009-0.0015))
     A.append(Part("GER-701", "Drag-chute flat pack 70 x 18 x 220 mm (dorsal, option A)", "GER", pack, "CFRP", mass_kg=0.15, status="DEFINED", source="REPORT_G2_PACKAGING.md chute option A (area 5.4 cm2, +0.19 N); canopy 0.22 m2 class, pack volume ASSUMED 0.28 L", layup="PA12/CFRP flat housing 1 mm + door; chute door servo AVN-SVD", tol="-", bom="Y20,Y21"))
     bl = p_sys.blister(c, xm, 0.0, r+proud/2-0.0015, x1-x0+0.02, 0.080, proud+0.003)
-    A.append(Part("GER-703", "Chute blister fairing (CFRP 0.6 mm, 9.8 mm proud, 5:1 ramps)", "GER", bl, "CFRP", mass_kg=0.03, status="DEFINED", source="REPORT_G2_PACKAGING.md option A", layup="CFRP 0.6 mm", tol="+/-0.5 mm", bom="Y20"))
+    A.append(Part("GER-703", "Chute hatch door / blister fairing (CFRP 0.6 mm, 9.8 mm proud, 5:1 ramps, hinged at its forward edge x 1.03 m)", "GER", bl, "CFRP", mass_kg=0.03, status="DEFINED", source="REPORT_G2_PACKAGING.md option A", layup="CFRP 0.6 mm", tol="+/-0.5 mm", bom="Y20"))
+    # hatch: opening in the shell 232 x 82 mm (pack + 6 mm each side), CFRP box rim frame bonded inside the skin, two 3 mm hinge pins at the forward edge, door released by the X10 door servo (AVN-SVD)
+    hx0, hx1, hw = x0-0.006, x1+0.006, 0.082
+    c.chute_cut = cq.Workplane("XY").box(hx1-hx0, hw, 0.1, centered=(False, True, False)).translate((hx0, 0, r-0.03))
+    inner = cq.Workplane("XY").box(hx1-hx0-0.002, hw-0.002, 0.030).translate((0.5*(hx0+hx1), 0, r-0.012))
+    outer = cq.Workplane("XY").box(hx1-hx0, hw, 0.026).translate((0.5*(hx0+hx1), 0, r-0.012))
+    frame = outer.cut(inner).cut(cq.Workplane("XY").box(0.5, 0.5, 0.2).translate((0.5*(hx0+hx1), 0, r+0.075)))
+    frame = frame.intersect(cq.Workplane("XY").box(0.5, 0.5, 0.03).translate((0.5*(hx0+hx1), 0, r-0.0115)))
+    A.append(Part("FUS-404", "Chute hatch rim frame 232 x 82 mm, 1.0 mm CFRP box wall, bonded inside the shell", "FUS", frame, "CFRP_QI", mass_kg=0.014, status="DEFINED", source="G2 round 2 item 3: opening for the option A pack (REPORT_HATCH_BAY.md)", layup="2 plies +/-45 woven 0.25 mm over a 3D-printed form, 6 mm bond flange, then 3 plies local shell doubler", tol="+/-0.3 mm", bom="Y20"))
+    for k, yy in enumerate((-0.030, 0.030)):
+        A.append(Part("GER-70%d" % (4+k), "Chute door hinge pin 3 x 18 mm (A2 steel, COTS dowel), forward edge", "GER", cq.Workplane("YZ").circle(0.0015).extrude(0.018).translate((x0-0.010, yy-0.009, r+0.0015)), "STEEL", mass_kg=0.001, status="DEFINED", source="G2 round 2 item 3", layup="ISO 2338 dowel 3 x 18", tol="-", bom="Y20"))
     hp = g["chute"]["hardpoint"]
     A.append(Part("GER-702", "Chute tail hardpoint (Ti lug, %.1f kN)" % hp["rating_kN"], "GER", cq.Workplane("XY").box(0.03, 0.02, 0.012).translate((hp["x"], 0, hp["z"])), "TI64", status="DERIVED", source="gear thread chute.hardpoint (G.0 position kept; verify against the 2.57 m tail)", layup="machined Ti-6Al-4V lug", tol="-", bom="Y21"))
     return A
 
 def servos(c, base):
-    """X10 Pro servo set (avionics G2_AVIONICS_FIRM sec 1): five X10 for the elevons and the chute door; elevon servos behind the 62 % spar at x 2.17-2.23 m; foil heat shield."""
+    """X10 Pro servo set (avionics G2_AVIONICS_FIRM sec 1; G2 round 2 item 4): elevon servos in FIXED bays ahead of the 62 % spar, drive by a 1.5 mm pushrod through the rear spar web to a horn on the pivoting panel at the 75 % pivot line.
+    Why: the 4 % section is 11-13 mm thick only for y <= 0.16 at x/c 0.55-0.62 (inner height 10.4-11.2 mm after two 0.8 mm skins) and 4.6 mm at y 0.235, so the 10 mm X10 can only be buried inboard.
+    SVI y 0.150 flush bay (1.2 mm margin); SVO y 0.185 (inner 8.6 mm, 1.9 mm local skin bulge one face) with a rod outboard through the fin slot -- NOT proven (see REPORT_HATCH_BAY.md)."""
     out = [p for p in base if not p.pid.startswith(("AVN-SVI", "AVN-SVO"))]
     for sg in (1, -1):
-        for pk, y, lever in (("SVI", 0.14, "3:1"), ("SVO", 0.26, "1.5:1")):
-            xs = max(2.20, c.wing_xle(y)+0.62*c.wing_c(y)+0.0335/2+0.012)
+        h = "R" if sg > 0 else "L"
+        for pk, y, lever in (("SVI", 0.150, "3:1"), ("SVO", 0.185, "1.5:1")):
+            xr = c.wing_xle(y)+0.62*c.wing_c(y); xs = xr-0.003-0.01675; xh = c.wing_xle(y)+c.w["xi_piv"]*c.wing_c(y)
             bx = cq.Workplane("XY").box(0.0335, 0.030, 0.010).translate((xs, sg*y, 0.0))
-            out.append(Part("AVN-%s%s" % (pk, "R" if sg > 0 else "L"), "Elevon %s actuator KST X10 Pro 30 x 10 x 33.5 mm (lever %s) %s" % ("inboard" if pk == "SVI" else "outboard", lever, "R" if sg > 0 else "L"), "AVN", bx, "VENDOR", mass_kg=0.025, status="ENVELOPE",
-                            source="avionics_f/G2_AVIONICS_FIRM.md (X10 Pro 25 g, 1.13 N.m at 8.4 V); position behind the 62 %% spar at x %.2f m (structure/CFD note: x >= 2.17 m, bulge blend ends 2.145 m)" % xs, layup="COTS", tol="-", bom="SV-E"))
-        yb = 0.14-0.022; xs = 2.20
-        out.append(Part("AVN-HSH%s" % ("R" if sg > 0 else "L"), "Servo foil heat shield %s (0.1 mm Al foil over 1 mm aerogel, 60 x 30 mm)" % ("R" if sg > 0 else "L"), "AVN", cq.Workplane("XY").box(0.060, 0.0012, 0.030).translate((xs, sg*yb, 0.0)), "BLANKET", mass_kg=0.005, status="DERIVED",
-                        source="docs/revG/REV_G2_RC6.md: +0.01 kg heat shield for the servos behind the spar; hot liner x 1.85-2.5 m", layup="Al foil + aerogel strip", tol="-", bom="SV-E"))
+            out.append(Part("AVN-%s%s" % (pk, h), "Elevon %s actuator KST X10 Pro 30 x 10 x 33.5 mm (lever %s) %s, fixed bay ahead of the 62 %% spar" % ("inboard" if pk == "SVI" else "outboard", lever, h), "AVN", bx, "VENDOR", mass_kg=0.025, status="ENVELOPE",
+                            source="avionics_f/G2_AVIONICS_FIRM.md (X10 Pro 25 g, 1.13 N.m at 8.4 V); bay at x %.3f m y %.3f m (G2 round 2 item 4)" % (xs, y), layup="COTS", tol="-", bom="SV-E"))
+            bay = cq.Workplane("XY").box(0.0355, 0.032, 0.0116).translate((xs, sg*y, 0.0)).cut(cq.Workplane("XY").box(0.0335, 0.030, 0.0101).translate((xs, sg*y, 0.0)))
+            out.append(Part("AVN-BAY%s%s" % (pk[2], h), "Elevon servo bay frame %s %s (0.5 mm CFRP, 4 plies, bonded to the rear spar web and the skins)" % (pk[2:], h), "AVN", bay, "CFRP_QI", mass_kg=0.002, status="DEFINED", source="G2 round 2 item 4", layup="2 plies +/-45 woven, 0.25 mm, 5 mm flanges", tol="+/-0.2 mm", bom="SV-E"))
+            L = xh-xr+0.004
+            rod = cq.Workplane("YZ").circle(0.00075).extrude(L).translate((xr-0.004, sg*y, 0.0)).rotate((0, 0, 0), (0, 0, 1), 0) if False else cq.Workplane("XY").box(L, 0.0015, 0.0015).translate((xr-0.004+L/2, sg*y, 0.0))
+            out.append(Part("AVN-PR%s%s" % (pk[2], h), "Elevon pushrod 1.5 mm CFRP/steel, %.0f mm, through a 4 x 6 mm slot in the rear spar web, clevis to the panel horn" % (L*1e3), "AVN", rod, "STEEL", mass_kg=0.002, status="DEFINED", source="G2 round 2 item 4", layup="1.5 mm steel rod + 2 clevis (COTS)", tol="-", bom="SV-E"))
+        yb = 0.150-0.024; xs = c.wing_xle(0.150)+0.62*c.wing_c(0.150)-0.020
+        out.append(Part("AVN-HSH%s" % h, "Servo foil heat shield %s (0.1 mm Al foil over 1 mm aerogel, 60 x 30 mm)" % h, "AVN", cq.Workplane("XY").box(0.060, 0.0012, 0.030).translate((xs, sg*yb, 0.0)), "BLANKET", mass_kg=0.005, status="DERIVED",
+                        source="docs/revG/REV_G2_RC6.md: +0.01 kg heat shield for the servos; hot liner x 1.85-2.5 m", layup="Al foil + aerogel strip", tol="-", bom="SV-E"))
     return out
 
 def avionics(c):

@@ -4,8 +4,11 @@ from .geo import Part, band, ring_L, rev, MATS
 
 TPLY = 0.14e-3        # cured ply thickness, fuselage thread (120 g/m2 prepreg, 0.14 mm; fuselage/HANDOFF.md)
 
+G2_METAL = {"Z5": (0.0003, "TI64"), "Z6": (0.0003, "TI64"), "Z6b": (0.00025, "IN625")}
 def zone_skin(c, zname):
     """(thickness [m], material, rho_eq, layup string) per fuselage zone from fuselage/data/sizing_lean2.json."""
+    if getattr(c, "isG2", False) and zname in G2_METAL:   # rc7 gauge: Ti 0.30 mm to x 2.45 m, IN625 0.25 mm on the last 0.12 m (owner thread)
+        t, m = G2_METAL[zname]; return t, m, None, "%s sheet %.2f mm (metal hot zone, rc7 gauge)" % (m, t*1e3)
     z = [v for k, v in c.fus["zones"].items() if k.startswith(zname)][0]
     if z["skin"] in ("TI64", "IN625"):
         t = z["t_metal"]; return t, z["skin"], None, "%s sheet %.2f mm (metal hot zone)" % (z["skin"], t*1e3)
@@ -18,6 +21,7 @@ def zone_skin(c, zname):
 def build(c):
     parts = []; A = parts.append
     zs = c.zones(); L = c.L
+    if c.isG2: zs = [z for z in zs if z[0] != "Z6"]+[("Z6", 1.998, 2.45), ("Z6b", 2.45, c.L)]
     skin_t = {}
     # --- hatch boxes (cut from the skin and built as separate panels): belly avionics hatch 0.25 x 0.09 (fuselage thread), 2 engine-bay side hatches
     import json as _j, os as _o
@@ -51,18 +55,19 @@ def build(c):
         A(Part("FUS-2%02d" % (k+1), "Hatch panel %s (%.0f x %.0f mm)" % (side, (h["x1"]-h["x0"])*1e3, h["w"]*1e3), "FUS", hp, mat, status="DERIVED" if side == "belly" else "ENVELOPE",
                source="belly hatch 0.25 x 0.09 m: fuselage thread notes; side hatches: size ASSUMED, local 2-3 ply face patches from joints PR #41 (not in this base)", layup="skin laminate + 1.5 mm local doubler (2-3 plies)", tol="gap to shell 0.5 mm, flush +/-0.3 mm", bom="T04,J01-J03"))
     # --- belly-pod cut-out reinforcement (structure PR #76): CFRP rim caps 16 x 4 mm around the cut-out, end frames at its ends
-    import numpy as _np
-    capw, capt = 0.016, 0.004; tz = skin_t["Z2"]
-    outer = band(hb["x0"]-capw, hb["x1"]+capw, lambda x: c.r_oml(x)-tz-capt, lambda x: c.r_oml(x)-tz).intersect(cq.Workplane("XY").box(hb["x1"]-hb["x0"]+2*capw, hb["w"]+2*capw, 0.5).translate((0.5*(hb["x0"]+hb["x1"]), 0, -0.25)))
-    A(Part("FUS-401", "Belly-pod cut-out rim cap (CFRP 16 x 4 mm, bonded inside the skin)", "FUS", outer.cut(hatch_cut(hb, "belly")), "CFRP_QI", status="DERIVED",
-           source="structure thread PR #76 (structlight): rim caps 16 x 4 mm around the pod cut-out x %.2f-%.2f m; modelled as a rectangular frame inside the skin" % (hb["x0"], hb["x1"]), layup="UD CFRP strip 16 x 4 mm (about 32 plies), co-bonded", tol="+/-0.3 mm", bom="J01-J03"))
-    for k, xe_ in enumerate((hb["x0"]-capw-0.004, hb["x1"]+capw+0.004)):
-        A(Part("FUS-40%d" % (k+2), "Pod end frame %d x=%.2f m (CFRP L-section)" % (k+1, xe_), "FUS", ring_L(xe_, c.r_oml(xe_)-tz, 0.016, 0.0065, 0.002), "CFRP_QI", status="DERIVED",
-               source="structure thread PR #76: end frames at the pod cut-out; section chosen here (16 mm flange, 6.5 mm web, 2 mm)", layup="12 plies QI", tol="+/-0.3 mm", bom="J01-J03"))
+    if not c.isG2:   # layout L has no pod: rim caps and pod end frames FUS-401..403 deleted for G.2 (owner rc7)
+        import numpy as _np
+        capw, capt = 0.016, 0.004; tz = skin_t["Z2"]
+        outer = band(hb["x0"]-capw, hb["x1"]+capw, lambda x: c.r_oml(x)-tz-capt, lambda x: c.r_oml(x)-tz).intersect(cq.Workplane("XY").box(hb["x1"]-hb["x0"]+2*capw, hb["w"]+2*capw, 0.5).translate((0.5*(hb["x0"]+hb["x1"]), 0, -0.25)))
+        A(Part("FUS-401", "Belly-pod cut-out rim cap (CFRP 16 x 4 mm, bonded inside the skin)", "FUS", outer.cut(hatch_cut(hb, "belly")), "CFRP_QI", status="DERIVED",
+               source="structure thread PR #76 (structlight): rim caps 16 x 4 mm around the pod cut-out x %.2f-%.2f m; modelled as a rectangular frame inside the skin" % (hb["x0"], hb["x1"]), layup="UD CFRP strip 16 x 4 mm (about 32 plies), co-bonded", tol="+/-0.3 mm", bom="J01-J03"))
+        for k, xe_ in enumerate((hb["x0"]-capw-0.004, hb["x1"]+capw+0.004)):
+            A(Part("FUS-40%d" % (k+2), "Pod end frame %d x=%.2f m (CFRP L-section)" % (k+1, xe_), "FUS", ring_L(xe_, c.r_oml(xe_)-tz, 0.016, 0.0065, 0.002), "CFRP_QI", status="DERIVED",
+                   source="structure thread PR #76: end frames at the pod cut-out; section chosen here (16 mm flange, 6.5 mm web, 2 mm)", layup="12 plies QI", tol="+/-0.3 mm", bom="J01-J03"))
     # --- ring frames (L section) per zone at the fuselage-thread pitch, h clipped to the free annulus
     fid = 0
     for zn, x0, x1 in zs:
-        z = [v for k, v in c.fus["zones"].items() if k.startswith(zn)][0]
+        z = [v for k, v in c.fus["zones"].items() if k.startswith(zn[:2])][0]
         pitch = z["pitch"]; b, h, t, mat = z["fr"]; mat = {"CFRP_QI": "CFRP_QI"}.get(mat, mat)
         xs = [x0+pitch*k for k in range(1, 100) if x0+pitch*k < x1-0.02]
         for x in xs:

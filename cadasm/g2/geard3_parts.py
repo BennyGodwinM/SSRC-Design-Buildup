@@ -50,8 +50,8 @@ if SO_ > 0:
     _k = list(parts)
     for key in _k:
         pn = key.split()[0]; src, sh, m, note = parts[key]
-        if pn == "MG-110": parts[key] = (src, skin_patch(P[0], P[1], 0.040, 0.030, 0.0, 0.003), m+0.004, note+"; formed Ti hat, 8 mm pedestal to the pivot (+0.004 kg, G.2 CAD pivot standoff)")
-        if pn == "MG-114": parts[key] = (src, skin_patch(P[0], P[1], 0.070, 0.060, 0.0012, 0.0), m, note+"; curved shell inside the CAD skin")
+        if pn == "MG-110": parts[key] = (src, skin_patch(P[0], P[1], 0.100, 0.080, 0.0, 0.003), m+0.004, note+"; formed Ti hat, 8 mm pedestal to the pivot (+0.004 kg, G.2 CAD pivot standoff)")
+        if pn == "MG-114": parts[key] = (src, skin_patch(P[0], P[1], 0.100, 0.080, 0.0012, 0.0), m, note+"; curved shell inside the CAD skin")
         if pn == "MG-109": parts[key] = (src, skin_patch(P[0]+0.012, P[1], 0.040, 0.025, 0.0, 0.0016), m, note)
         if pn == "MG-105":
             nn = np.array([0, P[1], P[2]]); nn /= np.linalg.norm(nn); tt = np.array([0, -nn[2], nn[1]]); xh = P[0]-0.04

@@ -18,3 +18,6 @@ Run order: levers.py, fpv.py, f2.py, figs_f2.py, build.py, report.py, report_f2.
 Outputs: SSRC1_RevF2_Avionics_Update.html, PARTS_F2.md (~$4,063; ~$1,262 sourced from pages), RANGE_TESTS.md (RT-01..06), workbook sheets Parts_F2/F2_canard/F2_engine_pack/F2_mass_rows/F2_savings/Range_tests, figs fig4-fig7.
 Findings: canard 0.068 m2 -> two HV70 (one per panel, 12.7 N m, -0.104 kg vs one DA 26); engine supply option D (dedicated 4S1P P42A) preferred over shared 3S bus (E2 high risk, RT-06 decides); ER-200 needs 8 V buck (not chosen); harness 0.356 kg; F.2 avionics bill rows optimistic by +0.08 (E2) to +0.20 kg (D); further savings -0.194 kg low/med risk, -0.324 incl. high risk (A1-A9).
 Open: HV70 backlash/idle current, pack margin 1.04, DJI 40 C skin limit, pod drag CFD, ER-200 current, 8 V buck part.
+
+## Rev G.0 (6e808b9): see G0_AVIONICS.md
+Engine control +0.395 (net +0.095 vs booked 0.30), links -0.150, engine pack P28A -0.096: net -0.151 vs bill; further savings -0.440 (-0.570 incl. high risk). Not rebuilt: workbook, F.2 HTML, wiring figures still F.2 (add J30-J32, nozzle servo, reheat pump). Next: update fig5 wiring for controller, bench tests for controller spin-up, overspeed trip, nozzle cycles, cold soak.

@@ -2,7 +2,7 @@
 wingstruct/params_ws.json for wing layups, geom/external/* snapshots for gear/fuel/fuselage-structure). SI internally (m, kg); drawings show inches (mm)."""
 import os, sys, json
 import numpy as np
-os.environ.setdefault("SSRC_REV", "F")   # Rev F.1 baseline; set SSRC_REV=E for Rev E.6
+os.environ.setdefault("SSRC_REV", "F2")   # Rev F.2 baseline; SSRC_REV=F (F.1) or E also work
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "src"))
 

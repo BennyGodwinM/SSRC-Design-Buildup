@@ -49,7 +49,7 @@ def _worker(wid, q, rq, cur):
         except Exception: v = -1.0
         rq.put((k, v)); cur[wid*2] = 0
 
-def interferences(parts, tol_m3=2e-9, timeout=45.0, nproc=4):
+def interferences(parts, tol_m3=2e-9, timeout=25.0, nproc=4):
     """Pairwise solid intersections: bbox prefilter, forked workers, a worker stuck on one boolean for `timeout` s is killed and the pair is reported with volume -2 (not decided)."""
     global _PARTS
     import multiprocessing as mp, time, os, signal, queue

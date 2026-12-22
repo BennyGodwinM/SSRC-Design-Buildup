@@ -11,10 +11,10 @@ def tube(p0, p1, d):
 def wheel(x, y, z, r, w):
     return cq.Workplane("XZ", origin=(x, y+w/2, z)).circle(r).extrude(w)      # axle along y
 
-def _gear_f():
+def _gin():
     import json, os
     from .ctx import ROOT
-    return json.load(open(os.path.join(ROOT, "gear_f/out/geom_f.json")))["chosen"]
+    return json.load(open(os.path.join(ROOT, "cadasm", "inputs", "gear_cad_input.json")))
 
 def blister(c, cx, cy, cz, dx, dy, dz, t=0.0006):
     oml = band(cx-dx, cx+dx, lambda x: 0.0, lambda x: c.r_oml(x))
@@ -23,25 +23,32 @@ def blister(c, cx, cy, cz, dx, dy, dz, t=0.0006):
     return o.cut(i)
 
 def gear(c):
-    """Rev F retractable gear (gear_f, PR #81, concept H): nose x 0.30 m retracting forward, mains x 2.08 m in external blisters on the wing-root frames, H 0.26 m."""
+    """Rev F.2 gear from cadasm/inputs/gear_cad_input.json (gear thread, PR #81 / project file gear_f/cad_input.json): ER-200 retracts, 90 mm stroke struts, blisters, chute canister and hardpoint.
+    cadasm/stations.json may override the main-gear x (rotation fix still moving)."""
     import json, os
     from .ctx import ROOT
-    st = json.load(open(os.path.join(ROOT, "cadasm", "stations.json"))); g = _gear_f(); P = []; A = P.append
-    xm = st["xm_override"] if st["xm_override"] else c.m["cg"]["x_dash_m"]+st["xm_offset_from_cg"]
-    xn, H, ym = g["xn"], g["H"], g["ym"]
-    src = "gear_f/out/geom_f.json 'chosen' (PR #81): xn %.2f, H %.2f, ym %.2f; main x %.3f = dash CG %.3f + %.3f (cadasm/stations.json, parametric); sizes from concept H" % (xn, H, ym, xm, c.m["cg"]["x_dash_m"], xm-c.m["cg"]["x_dash_m"])
-    rw, ww = 0.04125, 0.030; rn, wn = 0.025, 0.020
-    zax = -(H-rw); yroot = 0.15
+    st = json.load(open(os.path.join(ROOT, "cadasm", "stations.json"))); g = _gin(); m, n = g["main"], g["nose"]; P = []; A = P.append
+    xm = st["xm_override"] if st["xm_override"] else m["x"]; src = "gear thread cad_input.json (H %.2f m, main x %.2f m, nose x %.2f m)" % (g["H"], xm, n["x"])
+    rw, ww = m["wheel_d"]/2, m["wheel_w"]; rn = n["wheel_d"]/2; bay = m["bay"]
     for i, sg in enumerate((1, -1)):
         s_ = "R" if sg > 0 else "L"
-        A(Part("GER-%d01" % (i+1), "Main leg %s (CFRP tube 15 mm OD x 2 mm)" % s_, "GER", tube((xm, sg*yroot, -0.083), (xm, sg*ym, zax), 0.015), "CFRP", status="DERIVED", source=src+"; tube size from concept H", layup="COTS CFRP tube 15 x 2 mm cut to length + end fittings", tol="length +/-0.5 mm", bom="G01"))
-        A(Part("GER-%d02" % (i+1), "Main brake wheel %s (82.5 mm)" % s_, "GER", wheel(xm, sg*(ym+ww/2+0.001), zax, rw, ww), "VENDOR", mass_kg=0.14, status="ENVELOPE", source=src+"; wheel+tire+magnetic brake envelope", layup="vendor", tol="-", bom="G03,G04"))
-        A(Part("GER-40%d" % (i+1), "Main retract unit %s (JP Hobby ER-150, envelope)" % s_, "GER", cq.Workplane("XY").box(0.075, 0.040, 0.045).translate((xm, sg*yroot, -0.06)), "VENDOR", mass_kg=0.144, status="ENVELOPE", source="gear_f concept H: JPH-ER-150 144 g; box size ASSUMED (no drawing in sources)", layup="vendor", tol="-", bom="G05"))
-        A(Part("GER-50%d" % (i+1), "Main gear blister %s (CFRP, 0.30 x 0.10 x 0.09 m)" % s_, "GER", blister(c, xm, sg*(0.12+0.05), -0.07, 0.30, 0.10, 0.09), "CFRP", mass_kg=0.5*0.132, status="ENVELOPE", source="gear_f: external blister on the wing-root frames, shape not published; box chosen here", layup="CFRP 0.6 mm hand layup", tol="-", bom="G06"))
-    A(Part("GER-301", "Nose leg (CFRP tube 10 mm, forward-retracting)", "GER", tube((xn, 0, -0.11), (xn, 0, -(H-2*rn)), 0.010), "CFRP", status="DERIVED", source=src, layup="CFRP tube + custom fork", tol="-", bom="G07"))
-    A(Part("GER-302", "Nose wheel (50 mm)", "GER", wheel(xn, 0, -(H-rn), rn, wn), "VENDOR", mass_kg=0.05, status="ENVELOPE", source=src, layup="vendor", tol="-", bom="G07"))
-    A(Part("GER-403", "Nose retract unit (JP Hobby ER-150, envelope)", "GER", cq.Workplane("XY").box(0.075, 0.040, 0.045).translate((xn, 0, -0.085)), "VENDOR", mass_kg=0.144, status="ENVELOPE", source="gear_f concept H; box size ASSUMED", layup="vendor", tol="-", bom="G08"))
-    A(Part("GER-503", "Nose gear bay fairing (x %.2f-%.2f m)" % (g["bay_lo"], g["bay_hi"]), "GER", blister(c, 0.5*(g["bay_lo"]+g["bay_hi"]), 0, -(c.r_oml(xn)+0.0), g["bay_hi"]-g["bay_lo"], 0.045, 0.075), "CFRP", mass_kg=0.04, status="ENVELOPE", source="gear_f bay 0.04-0.34 m; blister shape not published (CFD needed)", layup="CFRP 0.6 mm", tol="-", bom="G09"))
+        piv = (xm, sg*m["pivot_y"], m["pivot_z"]); axl = (xm, sg*m["y_axle"], m["axle_z"])
+        A(Part("GER-%d01" % (i+1), "Main strut %s (90 mm oleo, extended %.0f mm, splay %.0f deg)" % (s_, m["strut_extended_len"]*1e3, m["splay_deg"]), "GER", tube(piv, axl, 0.016), "AL7075", mass_kg=0.09, status="DEFINED", source=src+"; 90 mm custom oleo strut (tube 16 mm OD envelope)", layup="Al/steel oleo, gas-oil damper", tol="stroke 90 mm +/-1", bom="G01,G02"))
+        A(Part("GER-%d02" % (i+1), "Main brake wheel %s (82.5 mm)" % s_, "GER", wheel(xm, sg*(m["y_axle"]+ww/2+0.001), m["axle_z"], rw, ww), "VENDOR", mass_kg=0.14, status="ENVELOPE", source=src, layup="vendor", tol="-", bom="G03,G04"))
+        A(Part("GER-40%d" % (i+1), "Main retract unit %s (JP Hobby ER-200, envelope)" % s_, "GER", cq.Workplane("XY").box(0.09, 0.045, 0.05).translate((xm, sg*(m["pivot_y"]+0.02), m["pivot_z"]+0.02)), "VENDOR", mass_kg=0.18, status="ENVELOPE", source="ER-200: 85 deg, folds inboard-forward; body size ASSUMED (no drawing in sources)", layup="vendor", tol="-", bom="G05"))
+        A(Part("GER-50%d" % (i+1), "Main gear blister %s (CFRP, %.0f x %.0f x %.0f mm)" % (s_, bay["l"]*1e3, bay["w"]*1e3, bay["h"]*1e3), "GER", blister(c, bay["x_center"] if not st["xm_override"] else xm, sg*bay["y_center"], bay["z_bottom"]+bay["h"]/2, bay["l"], bay["w"], bay["h"]), "CFRP", mass_kg=0.066, status="DEFINED", source=src+"; bay box from gear thread", layup="CFRP 0.6 mm hand layup", tol="-", bom="G06"))
+        A(Part("GER-60%d" % (i+1), "Main gear hardpoint doubler %s (1.5 mm CFRP, 50 x 80 mm)" % s_, "GER", cq.Workplane("XY").box(0.002, 0.05, 0.08).translate((xm-0.02, 0, 0)).translate((0, sg*0, 0)) if False else cq.Workplane("XY").box(0.05, 0.002, 0.08).translate((xm, sg*(c.r_oml(xm)-0.004), -0.05)), "CFRP", status="DERIVED", source=src+"; doubler 50 x 80 x 1.5 mm at the wing-root frame, bearing spacing 60 mm, 2 x M4 per bearing; position chosen here", layup="1.5 mm CFRP, bonded to root frame", tol="-", bom="G10"))
+    A(Part("GER-301", "Nose strut (CFRP, %.0f mm)" % (n["strut_len"]*1e3), "GER", tube((n["x"], 0, -0.09), (n["x"], 0, n["axle_z"]), 0.010), "CFRP", status="DERIVED", source=src, layup="CFRP tube + custom fork", tol="-", bom="G07"))
+    A(Part("GER-302", "Nose wheel (50 mm)", "GER", wheel(n["x"], 0, n["axle_z"], rn, 0.02), "VENDOR", mass_kg=0.05, status="ENVELOPE", source=src, layup="vendor", tol="-", bom="G07"))
+    A(Part("GER-403", "Nose retract unit (JP Hobby ER-200, envelope)", "GER", cq.Workplane("XY").box(0.09, 0.045, 0.05).translate((n["x"]+0.01, 0, -0.085)), "VENDOR", mass_kg=0.18, status="ENVELOPE", source="ER-200, forward-retracting; size ASSUMED", layup="vendor", tol="-", bom="G08"))
+    nb = n["bay"]
+    A(Part("GER-503", "Nose gear bay fairing (x %.2f-%.2f m)" % (nb["x_lo"], nb["x_hi"]), "GER", blister(c, 0.5*(nb["x_lo"]+nb["x_hi"]), 0, -(c.r_oml(n["x"])+nb["h"]/2-0.01), nb["x_hi"]-nb["x_lo"], nb["w"], nb["h"]+0.02), "CFRP", mass_kg=0.04, status="DEFINED", source=src+"; bay l/w/h from the gear thread (blister in the inlet lip shock zone: CFD needed)", layup="CFRP 0.6 mm", tol="-", bom="G09"))
+    # drag chute: dorsal canister and tail hardpoint
+    ch = g["chute"]; cn = ch["canister"]; xm_ = 0.5*(cn["x_lo"]+cn["x_hi"]); zc = c.r_oml(xm_)+cn["od"]/2-0.015
+    can = cq.Workplane("YZ", origin=(cn["x_lo"], 0, zc)).circle(cn["od"]/2).extrude(cn["x_hi"]-cn["x_lo"]).cut(band(cn["x_lo"]-0.01, cn["x_hi"]+0.01, lambda x: 0.0, lambda x: c.r_oml(x)))
+    A(Part("GER-701", "Drag-chute canister (dorsal, OD %.0f mm, %.0f mm long)" % (cn["od"]*1e3, (cn["x_hi"]-cn["x_lo"])*1e3), "GER", can, "CFRP", mass_kg=0.15, status="DEFINED", source="gear thread cad_input chute.canister; CdA %.1f m2, riser %.1f m; canopy must stay out of the plume" % (ch["CdA"], ch["riser_len_m"]), layup="CFRP tube 1 mm + end cap", tol="-", bom="Y20,Y21"))
+    hp = ch["hardpoint"]
+    A(Part("GER-702", "Chute tail hardpoint (Ti lug, %.1f kN)" % hp["rating_kN"], "GER", cq.Workplane("XY").box(0.03, 0.02, 0.012).translate((hp["x"], 0, hp["z"])), "TI64", status="DERIVED", source="gear thread chute.hardpoint x %.2f m z %.2f m, rating 3 kN; lug size chosen here" % (hp["x"], hp["z"]), layup="machined Ti-6Al-4V lug, bonded and riveted to the aft tube frame", tol="-", bom="Y21"))
     return P
 
 def wing_root_frames(c):

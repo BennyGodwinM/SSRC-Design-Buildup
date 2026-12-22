@@ -12,6 +12,8 @@ def main(argv):
     mc = checks.mass_cg(parts, bom)
     inter, npairs = ([], 0)
     if "--no-interf" not in argv: inter, npairs = checks.interferences(parts)
+    undec = [i for i in inter if i[2] < -1.5]
+    if undec: print('boolean timeouts (not decided):', undec)
     inv = [dict(pid=p.pid, name=p.name, group=p.group, material=p.mat, mass_kg=p.mass(), volume_m3=p.volume(), status=p.status, source=p.source, layup=p.layup, tol=p.tol, bom=p.bom, bbox=p.bbox()) for p in parts]
     json.dump(dict(params_hash=c.params_hash, parts=inv, mass=mc, interferences=inter, pairs_tested=npairs, timing=timing), open(os.path.join(out, "model.json"), "w"), indent=1, default=float)
     if "--no-step" not in argv: print("step", assemble.export_step(parts))

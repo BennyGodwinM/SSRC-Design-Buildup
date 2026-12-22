@@ -16,3 +16,6 @@ Dash at M1.05, 8 km (down fins out, tail +10 N placeholder: 86.5/82.9/73.3 % non
 | Swell trimmed from +30 mm | not applied in params | CAD (11.2 L usable vs 6.9 L needed), CFD |
 | Reynolds thrust loss 7.6 % at 8 km | assumed exponent n=0.2 | rig / literature |
 | Dash P chain from G.1 run (not rerun on G.2 params) | revg_mc.py needs G.2 rerun after the chain finishes | integration thread |
+
+## Fuel policy (six-DOF fuel Monte-Carlo, 08:54Z, 24 runs per altitude, G.0, 8 km racetrack)
+Burn P5/P50/P90/P99 3.96/4.24/4.52/4.62 kg at 8 km (9 km: 3.98/4.32/4.73/4.84). Tank needed with 0.15 ground idle and 0.30 reserve: 8 km P50 4.7, P90 5.0, P99 5.1 kg (9 km 4.8/5.2/5.3). **Policy: tank sized at the 8 km P90, 5.0 kg**; 5.1 kg is the P99 sensitivity. Caveats: 3 of 24 runs did not land (autopilot, no go-around logic), about half the landings exceed 2.13 m/s sink in wind; no reheat cut-off at M1.05 applied (max Mach P50 1.14), so fuel and q are conservative. 23 of 24 hold 5 s above M1.02. The 5.0 kg placeholder is now evidence-based.

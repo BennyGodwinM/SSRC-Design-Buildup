@@ -25,6 +25,7 @@ mass_lever("flame holds with certainty (rig test passes, 0.94->1.0)", 0, dflame=
 mass_lever("burner efficiency gate certain (0.92->1.0)", 0, deff=0.08)
 mass_lever("Reynolds loss none (dash 91% vs mid)", 0, ddash=rv[k]["dash_1.05_8000_no_reynolds"]-0.08-dm_)
 mass_lever("tail drag placeholder removed (+10 N -> 0)", 0, ddash=0.08)
+mass_lever("tank 5.1 kg (six-DOF P99, +0.1)", +0.1)
 mass_lever("tank 4.8 kg (-0.2 vs 5.0)", -0.2)
 mass_lever("tank 4.5 kg (-0.5)", -0.5)
 mass_lever("growth realised 0.45 kg below policy (reference only, not booked)", -0.45)

@@ -107,6 +107,10 @@
    "d_joint": 0.025144216473600045
   },
   {
+   "lever": "tank 5.1 kg (six-DOF P99, +0.1)",
+   "d_joint": -0.025000136524799987
+  },
+  {
    "lever": "tail +18 mm costs +0.15 kg instead of +0.05",
    "d_joint": -0.025000136524799987
   },

@@ -42,6 +42,9 @@ with <i>m &lt; 1</i> a subsonic (inside the Mach cone) leading edge and <i>m &gt
 
 ::gen aero.pg | Left: two-dimensional Prandtl-Glauert and Ackeret section lift slopes against Mach (the singularity at M = 1). Right: the lift slope of the real low-aspect-ratio delta from the CFD-calibrated six-DOF table (Rev F.1 lookups), with Helmbold's subsonic estimate and Jones' slender-wing limit π/2·AR. | analysis (sixdof:sixdof/vehicle_db_F.json); closed-form theory
 ::gen aero.machcone | Mach-cone geometry: at M0.8 disturbances run ahead of the body; at M1.1 and M2.0 they are confined to the cone of half-angle μ. | analytic
+::anim base:package/assets/anim/mach_cone.gif | Animation (analytic, illustrative): wavefronts emitted by a point source as its speed rises from M 0.5 to M 1.5. Below M 1 the waves run ahead; at M 1 they pile into a normal front; above M 1 they are enveloped by the Mach cone with half-angle asin(1/M). | package/figs_gen/anim.py (linear acoustics, no data)
+::fig base:package/assets/photos/mach_bullet_1888.jpg | Historical reference: Ernst Mach's 1888 schlieren photograph of the bow and tail waves of a supersonic brass bullet, the first image of a shock cone. | Credit: Ernst Mach (1838-1916), public domain, Wikimedia Commons https://commons.wikimedia.org/wiki/File:Photography_of_bow_shock_waves_around_a_brass_bullet,_1888.jpg
+::fig base:package/assets/photos/t38_airbos_schlieren.jpg | Reference: background-oriented schlieren image of two T-38 jets at M 1.01, showing full-scale bow, tail and interacting shock waves (compare the Mach cone above). | Credit: JT Heineck / NASA Ames (AirBOS), public domain, https://images.nasa.gov/details/AD21-0016-003_F4_P4_plane_drop_v
 
 The Helmbold relation, used in Section 7 to validate the VLM,
 
@@ -62,6 +65,8 @@ $$ C_L = K_p \sin\alpha\cos^2\alpha + K_v \cos\alpha\sin^2\alpha, \qquad C_D = C
 where <i>K<sub>p</sub></i> is the potential-flow lift slope (from VLM or Helmbold) and <i>K<sub>v</sub></i> is the vortex-lift constant, derived from the leading-edge suction that the attached-flow solution predicts [@Polhamus]. The low-speed chapter of the project uses this form with the constants printed in the figure. The vortex lift is a benefit at landing, where it raises the usable lift coefficient at the stall angle, and a hazard in pitch: the Rev E full-aircraft RANS run at 40 m/s shows a pitch-up above α of about 9° (Section 5.4), consistent with the loss of canard effectiveness and vortex breakdown on the wing. The wing-breakdown angle used by the six-DOF model is an assumed 35° and the canard stall is assumed at 15°; neither is measured.
 
 ::gen aero.dust | Low-speed lift against angle of attack: VLM, DUST (both attached-flow potential) and the Polhamus leading-edge-suction curve. DUST is 7 to 19 % lower than the VLM and has no vortex lift or stall. | analysis/lowspeed/dust_vs_vlm.json; analysis/lowspeed/lowspeed_results.json
+::fig base:package/assets/photos/xb70_nasa_ec67-1826.jpg | Reference photo: the XB-70A, a large canard-delta flown at M 3 (the same layout family as the SSRC-1, at a very different scale and Reynolds number). | Credit: NASA (AFRC photo EC67-1826), public domain, https://images.nasa.gov/details/EC67-1826
+::fig base:package/assets/photos/f106b_delta_grc-1969-c-01462.jpg | Reference photo: Convair F-106B Delta Dart, a tailless delta with a thin, highly swept wing like the SSRC-1 main wing. | Credit: NASA Lewis (GRC-1969-C-01462), public domain, https://images.nasa.gov/details/GRC-1969-C-01462
 
 ## 4.4 Canard-delta interference
 

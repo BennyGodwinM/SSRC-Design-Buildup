@@ -1,0 +1,9 @@
+{
+ "WalshFletcher": {"cite": "Walsh, P. P., Fletcher, P., Gas Turbine Performance, 2nd ed., Blackwell Science, 2004.", "url": ""},
+ "HillPeterson": {"cite": "Hill, P. G., Peterson, C. R., Mechanics and Thermodynamics of Propulsion, 2nd ed., Addison-Wesley, 1992.", "url": ""},
+ "LefebvreBallal": {"cite": "Lefebvre, A. H., Ballal, D. R., Gas Turbine Combustion: Alternative Fuels and Emissions, 3rd ed., CRC Press, 2010.", "url": ""},
+ "USStdAtm1976": {"cite": "U.S. Standard Atmosphere, 1976, NOAA, NASA and USAF, NOAA-S/T 76-1562, 1976.", "url": "https://ntrs.nasa.gov/citations/19770009539"},
+ "AndersonPerf": {"cite": "Anderson, J. D., Aircraft Performance and Design, McGraw-Hill, 1999.", "url": ""},
+ "Friis1946": {"cite": "Friis, H. T., A Note on a Simple Transmission Formula, Proceedings of the IRE, 34(5), 254-256, 1946.", "url": ""},
+ "Kerrebrock": {"cite": "Kerrebrock, J. L., Aircraft Engines and Gas Turbines, 2nd ed., MIT Press, 1992.", "url": ""}
+}

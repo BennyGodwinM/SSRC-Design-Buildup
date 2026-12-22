@@ -16,7 +16,7 @@ input.q{width:100%;padding:9px 12px;border:1px solid var(--bd);border-radius:8px
 .cite{font-size:.8em;vertical-align:super}.btn{display:inline-block;border:1px solid var(--bl);border-radius:99px;padding:3px 12px;margin:3px 8px 3px 0;font:12px 'IBM Plex Mono',monospace}
 @media(max-width:900px){.wrap{grid-template-columns:1fr}.side{display:none}}
 """
-JS = """const lb=document.getElementById('lb');document.querySelectorAll('figure img').forEach(i=>i.onclick=()=>{lb.firstChild.src=i.src;lb.style.display='flex'});lb.onclick=()=>lb.style.display='none';
+JS = """const lb=document.getElementById('lb');document.querySelectorAll('figure img:not(.anim)').forEach(i=>i.onclick=()=>{lb.firstChild.src=i.src;lb.style.display='flex'});lb.onclick=()=>lb.style.display='none';
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')}));document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
 const md=document.documentElement;const sm=localStorage.getItem('mode');if(sm)md.dataset.mode=sm;
 document.getElementById('mode').onclick=()=>{md.dataset.mode=md.dataset.mode=='light'?'dark':'light';localStorage.setItem('mode',md.dataset.mode)};"""
@@ -44,7 +44,7 @@ def build(secs, cited, ctx, outdir):
         body = ""; keys = [b for b in s.blocks if b["t"] == "key"]
         for b in s.blocks:
             if b["t"] == "fig" and not b["missing"]: allfigs.append((s, b))
-            body += doc.block_html(b, cited, lambda p: ("../" + copyfig(p, outdir, seen)))
+            body += doc.block_html(b, cited, lambda p: ("../" + copyfig(p, outdir, seen)), animsrc=lambda p: "../" + copyfig(p, outdir, seen))
             if b["t"] in ("p", "h2", "h3", "open", "note", "status"): idx.append({"id": s.id, "t": s.title, "x": re.sub("<[^>]+>", " ", doc.md(b["md"]) if "md" in b else b.get("text", ""))[:400]})
         kh = '<div class="keys">' + "".join(f'<div><b>{html.escape(b["val"])}</b><span>{html.escape(b["label"])}</span></div>' for b in keys) + "</div>" if keys else ""
         prev = f'<a href="{secs[k-1].id}.html">← {secs[k-1].title}</a>' if k else ""; nxt = f'<a href="{secs[k+1].id}.html">{secs[k+1].title} →</a>' if k + 1 < len(secs) else ""

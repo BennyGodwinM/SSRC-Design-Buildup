@@ -43,6 +43,7 @@ $$ \frac{d\alpha}{dt}=A\,e^{-E_a/(RT)}\,f(\alpha) $$
 so a thick root (6.7 mm) lags the thin tip (about 3 mm) in the oven and cures later, and the exothermic reaction can overshoot in a thick, insulated stack. The oven schedule is therefore controlled on a thermocouple at the laminate (a witness coupon beside the part), not the oven air [@CMH17; @Mazumdar].
 
 ::gen struct.cure | Generic out-of-autoclave cure cycle for a 250 °F-class epoxy prepreg: debulk dwell, ramp, cure dwell, cooled under vacuum. | typical practice; supplier data sheet governs (not from a project data sheet)
+::fig base:package/assets/photos/vacuum_bag_layers.jpg | Reference diagram: layers of a vacuum bag stack (laminate, peel ply, bleeder/breather, bag, sealant tape, vacuum port) as used for the vacuum-bag cure. | Credit: Anna Chiara Bressi, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0), Wikimedia Commons https://commons.wikimedia.org/wiki/File:Vacuum_bag.jpg
 
 **Residual stress and warpage.** Ply orientation is symmetric about the mid-plane ([45, −45, 0, 0, −45, 45]) so the coupling matrix **B** is zero and cure shrinkage does not curl the panel (theory in section 9.4). Unsymmetric stacks (single-ply faces over foam) are held flat by the foam core and the mould until demoulded.
 

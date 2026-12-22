@@ -29,6 +29,7 @@ and the main-gear load is the remainder [@Currey; @Raymer]. Typical practice put
 The Rev F.2 chosen stations are a nose gear at {{gear.xn}} aft of the nose, retracting forward, and main gear at {{gear.xm}}, a half-track of {{gear.ym}} and a gear height of {{gear.H}}. These give a nose load between {{gear.nose_min}} and {{gear.nose_max}} of weight, a tip-back angle of {{gear.tipback}}, a turnover angle of {{gear.turn}} and a body scrape angle of {{gear.ts_body}}. The mains sit forward of the delta leading edge, so they hang in external blisters and mount to the wing-root frames rather than to a ring across the engine casing.
 
 ::fig gear:gear_f/figs/fig1_layout.png | Rev F gear layout and stations in side view. | gear_f/src/geom_f.py (PR #81)
+::anim base:package/assets/anim/gear_retract.gif | Animation (illustrative kinematics): nose gear folds forward, mains swing inward. Station positions, height and half-track come from the gear workstream; the stow paths are assumed, since vendor retract kinematics are not in the repository. | analysis/gear/geometry.json via package/figs_gen/anim.py
 
 ## 13.3 Selection: COTS first
 
@@ -47,6 +48,7 @@ $$ a = -\frac{1}{m}\left[\tfrac{1}{2}\rho V^2 S\,C_{D} + \mu\,(W - L)\right], \q
 and the energy the brakes absorb is the kinetic energy at touchdown less the energy dissipated by aerodynamic drag over the roll [@Currey]. The gear workstream integrates this in <code>gear_f/src/param_f.py</code> and obtains {{gear.ebrake}} for the no-chute case at {{gear.vtd}} touchdown, with a peak deceleration of {{gear.decel}} g. The earlier E.6 estimate of about 1,035 ft is about 5 % low even under its own inputs (110 kt, friction coefficient 0.35); adding a 0.5 s brake delay gives 1,141 ft.
 
 ::fig gear:gear_f/figs/fig3_td.png | Takeoff and landing speed trade for the gear station choice. | gear_f/src/rotation_f.py, param_f.py
+::fig base:package/assets/photos/shuttle_dragchute_ec94-42853.jpg | Reference photo: a drag parachute deployed during a high-speed landing roll (Space Shuttle Atlantis, STS-66), the same device class as the SSRC-1 0.4 m² chute. | Credit: NASA (AFRC photo EC94-42853-2), public domain, https://images.nasa.gov/details/EC94-42853-2
 
 ## 13.5 Takeoff: rotation authority
 

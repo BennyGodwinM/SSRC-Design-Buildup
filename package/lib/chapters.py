@@ -40,7 +40,12 @@ def render(ch, cited, figsrc):
         h += f'<div class="tblwrap"><div class="tag">{html.escape(t["caption"])}</div><table><tr>' + "".join(f"<th>{html.escape(str(x))}</th>" for x in t["head"]) + "</tr>" + "".join("<tr>" + "".join(f"<td>{html.escape(str(x))}</td>" for x in r) + "</tr>" for r in t["rows"]) + "</table></div>"
     body = ch.get("body_md", "")
     body = re.sub(r"^#{1,2} ", "#### ", body, flags=re.M)
-    h += doc.md(body)
+    bh = doc.md(body)
+    def _fix(m):
+        rp = refs.path(f"{a}:{os.path.normpath(os.path.join(base, m.group(1)))}")
+        return f'src="{figsrc(rp)}"' if rp else m.group(0)
+    bh = re.sub(r'src="(?!https?:|/|\.\./img|data:)([^"]+)"', _fix, bh)
+    h += bh
     for fg in ch.get("figures", []):
         p = refs.path(f"{a}:{os.path.join(base, fg['path'])}")
         if p: h += f'<figure><img loading="lazy" src="{figsrc(p)}" alt=""><figcaption>{html.escape(fg.get("caption",""))}<span class="src">{html.escape(fg.get("source",""))}</span></figcaption></figure>'

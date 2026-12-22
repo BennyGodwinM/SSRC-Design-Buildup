@@ -17,6 +17,8 @@ links: [requirements, mass, performance]
 
 SSRC-1 is a single-turbojet canard-delta radio-controlled aircraft for the Boom supersonic prize. Rev F.2 has a 2.5 m fuselage, a delta wing of {{geom.wing_area}}, a canard of {{geom.canard}}, tip fins, a JetCat P1000-PRO engine in the aft body, a belly pod for avionics and FPV, and retractable tricycle gear. It dashes at Mach 1.1 at 3 to 5 km (9,800 to 16,400 ft).
 
+::fig base:package/assets/photos/bell_x1_e52-0670.jpg | Reference photo: the Bell X-1 (aircraft 6063), the first aeroplane to fly supersonic; the SSRC-1 is a much smaller unmanned vehicle chasing the same Mach number. | Credit: NASA (AFRC photo E52-0670), public domain, https://images.nasa.gov/details/E52-0670
+
 ## 1.2 What closes and what does not
 
 1. **Dash thrust.** T/D at M1.1 is {{td.h3.m1p1}}, {{td.h4.m1p1}} and {{td.h5.m1p1}} at 3, 4 and 5 km (M1.2: {{td.h3.m1p2}}, {{td.h4.m1p2}}, {{td.h5.m1p2}}). Thin; the coordinator's Monte-Carlo gives only about a 37 % chance of T/D at or above 1 for the dry engine until the thrust rig narrows the thrust uncertainty.

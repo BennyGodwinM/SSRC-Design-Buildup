@@ -57,6 +57,7 @@ $$ \eta_r = 1-0.075\,(M_0-1)^{1.35}\qquad (M_0>1) $$
 [@MIL5008B; @Mattingly] (hand-typed from `propulsion/SOURCES.md` S6, whose primary source was not re-read). Recovery is within 1 % at M1.1 and 2.1 % lower at M1.4 than at M1.0. The recovery loss is small; the larger inlet and duct effects are subsonic diffuser loss, the 82 mm duct and spillage [@SeddonGoldsmith]. The corrected mass flow of the engine is <i>ṁ<sub>a</sub>√θ<sub>t2</sub>/δ<sub>t2</sub></i> = constant at fixed corrected speed, so the ram rise p<sub>t2</sub>/p<sub>0</sub> raises air flow and thrust almost in proportion, while the higher <i>T<sub>t2</sub></i> lowers corrected speed and, for a controller that holds EGT, caps thrust.
 
 ::gen prop.lapse | Left: bare net flight thrust (deck, lbf) against Mach at four altitudes, with the sea-level deck line. Right: inlet recovery and ram pressure ratio against Mach. | propulsion/deck/rig_predictions.json, p1000_deck_baseline.csv
+::anim base:package/assets/anim/td_sweep.gif | Animation (data-driven): thrust and model drag across the dash band M 1.02 to 1.2 as altitude rises from 3 to 6 km; green is thrust surplus. Altitude between the four tabulated values is linearly interpolated. | analysis/revF2_perf.json rows via package/figs_gen/anim.py
 
 The nozzle is choked whenever the nozzle pressure ratio exceeds the critical value <i>((γ+1)/2)<sup>γ/(γ−1)</sup></i>, about 1.85 for hot gas (γ = 1.33). The throat area then fixes the flow:
 

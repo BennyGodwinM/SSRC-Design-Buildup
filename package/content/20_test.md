@@ -10,8 +10,9 @@ links: [propulsion, avionics, risks, testplan, cost]
 ---
 ::key Thrust-shortfall gate, M1.1 at 4 km | {{j:prop:propulsion/rig/out/rig.json#thresholds.1.shortfall_to_TD1|pct|1}} below deck net thrust, or a {{j:prop:propulsion/rig/out/rig.json#thresholds.1.egt_cap_for_TD1_C|x|0}} °C EGT cap
 ::key Rig measurement uncertainty | {{j:prop:propulsion/rig/out/rig.json#thrust_uncert_N.rss|x|1}} N RSS, {{j:prop:propulsion/rig/out/rig.json#thrust_uncert_N.rss_frac|pct|2}} of 1,100 N class thrust
-::key Boom attempt (cost plan D-F), P50 | week {{j:cost:cost/out/results.json#options.D-F.tasks.31.f50|x|0}} from 2026-12-28
-::status The programme is a sequence of gates chosen by risk reduction per dollar. The rig, the proof tests and the GVT are well enough defined to schedule; the flight ladder is defined as tasks and weeks in the cost model but its go/no-go criteria are not yet written, and the range and airspace route for a supersonic attempt does not exist. This section is the overview and the reasoning; the procedures are collected in sections 23 (build) and 24 (test procedures and flight-test plan, written by a separate thread), which this section links to and does not duplicate.
+::key Boom attempt (cost plan D-F, two airframes), P50 | week {{j:cost:cost/out/results.json#options.D-F.tasks.31.f50|x|0}} from 2026-12-28 (P50 / P80 dates {{ch:cost_schedule:Boom attempt complete P50 / P80, D-F}})
+::key P(Boom attempt flown), two airframes | {{j:cost:cost/out/results.json#airframe_trade.6.p_success_modal|pct|0}} at modal flight rates, {{j:cost:cost/out/results.json#options.D-F.p_success|pct|0}} in the Monte-Carlo with rate uncertainty (ASSUMED per-flight rates)
+::status The programme is a sequence of gates chosen by risk reduction per dollar. The rig, the proof tests and the GVT are well enough defined to schedule; the flight ladder is defined as nine stages (S0 to S8) in the Rev F.2 cost model, which simulates losses and carries two airframe sets, but its go/no-go criteria are not yet written, and the range and airspace route for a supersonic attempt does not exist. This section is the overview and the reasoning; the procedures are collected in sections 23 (build) and 24 (test procedures and flight-test plan, written by a separate thread), which this section links to and does not duplicate.
 
 ## 20.1 Theory: testing buys information
 
@@ -33,7 +34,7 @@ and the rig workstream lists six terms (load cell, friction, calibration, tare a
 
 ## 20.2 Test ladder
 
-The ordering below follows the cost model's tasks (D-F option), with each finish week at P50 from the cost Monte-Carlo.
+The ordering below follows the Rev F.2 cost model's tasks (D-F option: full test, two airframe sets), with each finish week at P50 from the cost Monte-Carlo. The flight tasks T50 to T52 are a campaign simulation, so their weeks include losses, rebuild waits and re-flown stages.
 
 ::gen prog.ladder | Test and flight-test tasks of the cost plan with P10 to P80 spread and P50 dates. | cost/out/results.json (PR #84)
 
@@ -45,11 +46,14 @@ The ordering below follows the cost model's tasks (D-F option), with each finish
 | G4 | Weigh, CG, GVT, servo frequency response | Flutter margin, CG window (R10) | T41, week {{j:cost:cost/out/results.json#options.D-F.tasks.26.f50|x|0}} |
 | G5 | Taxi, brakes, retract, engine-in-airframe runs | Flight readiness (R05, R06) | T42, week {{j:cost:cost/out/results.json#options.D-F.tasks.27.f50|x|0}} |
 | G6 | Flight readiness and range safety review | Flight approval | T43, week {{j:cost:cost/out/results.json#options.D-F.tasks.28.f50|x|0}} |
-| G7 | Subsonic envelope flights (8 lean, 14 full) | SAS tuning, drag calibration | T50, week {{j:cost:cost/out/results.json#options.D-F.tasks.29.f50|x|0}} |
-| G8 | Transonic and supersonic ladder (6 lean, 11 full flights) | Dash performance, flutter in flight | T51, week {{j:cost:cost/out/results.json#options.D-F.tasks.30.f50|x|0}} |
-| G9 | Boom attempt: two qualifying flights in one day | The goal | T52, week {{j:cost:cost/out/results.json#options.D-F.tasks.31.f50|x|0}} |
+| G7 | Subsonic envelope, chute and landing data, stages S0 to S4 ({{j:cost:cost/out/results.json#stages.0.1|int|0}}, {{j:cost:cost/out/results.json#stages.1.1|int|0}}, {{j:cost:cost/out/results.json#stages.2.1|int|0}}, {{j:cost:cost/out/results.json#stages.3.1|int|0}} and {{j:cost:cost/out/results.json#stages.4.1|int|0}} successful flights) | SAS tuning, drag calibration | T50, week {{j:cost:cost/out/results.json#options.D-F.tasks.29.f50|x|0}} |
+| G8 | Transonic, supersonic and dash build-up, stages S5 to S7 ({{j:cost:cost/out/results.json#stages.5.1|int|0}}, {{j:cost:cost/out/results.json#stages.6.1|int|0}} and {{j:cost:cost/out/results.json#stages.7.1|int|0}} flights) and the 30-day Boom notice | Dash performance, flutter in flight | T51n, week {{j:cost:cost/out/results.json#options.D-F.tasks.30.f50|x|0}} |
+| G9 | Boom attempt (S8): two qualifying flights in one day | The goal | T52, week {{j:cost:cost/out/results.json#options.D-F.tasks.31.f50|x|0}} |
 
 The figure shows the same plan with P10 to P80 ranges. The week values are from the Monte-Carlo and are crew-limited estimates (3 people at 20 h/week), not commitments.
+
+### Campaign policy: two airframe sets
+The ladder is flown with a spare airframe. In the cost model a lost airframe sends the campaign back through half of the earlier stages once the spare is ready (rebuild wait {{j:cost:cost/out/results.json#dist.rebuild_wk.lo|x|0}} to {{j:cost:cost/out/results.json#dist.rebuild_wk.hi|x|0}} weeks), and the engine is lost in {{j:cost:cost/out/results.json#events.p_engloss.p|pct|0}} of airframe losses. The mean number of airframe losses per D-F campaign is {{j:cost:cost/out/results.json#options.D-F.losses_mean|x|1}} and the Boom attempt is reached in {{j:cost:cost/out/results.json#options.D-F.p_success|pct|0}} of runs. The test consequence is that the first-flight gates (G5, G6) must be passed with margin: each lost airframe costs a rebuild wait of weeks to months plus re-flown stages, and the spare set can only absorb a small number of losses. Section 24A holds the flight-by-flight criteria.
 
 ## 20.3 Thrust rig
 
@@ -83,10 +87,11 @@ The flight-test plan itself (sortie by sortie, with gates, chase and recovery pr
 
 ## 20.7 Range, airspace and operations
 
-A supersonic radio-controlled attempt at 4 to 5 km above ground is not covered by the model-aircraft rules the project knows of [@FAR]. The cost workstream carries the route as task T08 (agreement lead 12 to 60 weeks) with no model for a refusal. The test programme is crew- and range-limited, so a hosting range with airspace, a recovery plan and a witness arrangement for the Boom attempt must be approached before the airframe is built, not after.
+A supersonic radio-controlled attempt at 4 to 5 km above ground is not covered by the model-aircraft rules the project knows of [@FAR]. The cost workstream carries the route as task T08 (agreement lead 12 to 60 weeks) with no model for a refusal, so the {{j:cost:cost/out/results.json#airframe_trade.6.p_success_modal|pct|0}} P(attempt flown) is conditional on the airspace being granted. The test programme is crew- and range-limited, so a hosting range with airspace, a recovery plan and a witness arrangement for the Boom attempt must be approached before the airframe is built, not after.
 
 ::open Flight-test plan with go/no-go gates is not written (section 24 gaps); the table in 20.6 lists the structure only.
-::open Range, airspace and the legal route for a supersonic attempt at 4 to 5 km: unknown, ASSUMED cost and lead time in the cost plan.
+::open Range, airspace and the legal route for a supersonic attempt at 4 to 5 km: unknown, ASSUMED cost and lead time in the cost plan; P(attempt flown) assumes the route is granted.
+::open Per-flight loss and repeat rates in the campaign model (stage table in section 19.2) are ASSUMED and no common-cause failure is modelled, so the campaign probabilities are upper bounds until the first subsonic flights give real rates.
 ::open Rig thresholds quoted here use the Rev E drag table; they shift with the Rev F.2 drag and mass ({{td.h4.m1p1}} T/D at M1.1, 4 km in the F.2 table) and must be recomputed before the rig runs.
 ::open GVT acceptance criteria (frequency shift, MAC) are not set.
 ::open Instrumentation and data plan for the flights (what is logged, how the aero and thrust models are updated) is a gap in section 24.

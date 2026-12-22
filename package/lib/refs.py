@@ -14,6 +14,8 @@ ALIASES = {
  "gear": "claude/project-thread-uekx92",    # PR #81
  "prop": "claude/project-thread-8chx8u",    # PR #82
  "cost": "claude/project-thread-5oum2l",    # PR #84
+ "inv": "claude/project-thread-4s2e0y",     # PR #91 Rev G concept
+ "ceng": "claude/project-thread-r9f6yv",    # PR #92 custom engine
 }
 def sh(*a, **k): return subprocess.run(a, cwd=ROOT, capture_output=True, **k)
 def fetch_all():

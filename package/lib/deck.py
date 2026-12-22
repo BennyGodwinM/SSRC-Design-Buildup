@@ -31,23 +31,36 @@ def frame(prs, tag, title, date, n, build):
     return sl
 def plain(md): return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", __import__("markdown").markdown(re.sub(r"\[@[^\]]+\]", "", md)))).strip())
 def short(t, n=520): return t if len(t) <= n else t[:n].rsplit(" ", 1)[0] + " …"
+MAIN_FIG, MAIN_EQ, MAIN_TBL, MAIN_TXT = 3, 1, 1, 3
 def build_group(gname, secs, ctx, outdir, fname):
+    """Main deck = per section: title/key numbers, a few text, equation, figure and table slides, open items.
+    Everything else follows a BACKUP divider (full theory, all equations, all figures and tables)."""
     prs = Presentation(); prs.slide_width = Inches(13.333); prs.slide_height = Inches(7.5); cnt = [0]
     def F(tag, title):
         cnt[0] += 1; return frame(prs, tag, title, ctx["date"], cnt[0], ctx["build"])
-    sl = F(f"SSRC-1 {ctx['rev']} · detailed design", f"{gname}"); txt(sl, .5, 2.6, 12, 1, "Section deck", 18, MU, SANS); txt(sl, .5, 3.4, 12, 2.4, "\n".join(f"{s.num}  {s.title}" for s in secs), 16, TX, MONO)
+    main, back = [], []
+    def title_slide():
+        sl = F(f"SSRC-1 {ctx['rev']} · detailed design", f"{gname}"); txt(sl, .5, 2.2, 12, 1, "Section deck: main slides, then backup slides with the full detail", 18, MU, SANS); txt(sl, .5, 3.1, 12, 3.6, "\n".join(f"{s.num}  {s.title}" for s in secs), 14, TX, MONO)
+    main.append(title_slide)
     for s in secs:
-        sl = F(f"Section {s.num} · {s.meta.get('status','draft')}", s.title)
-        keys = [b for b in s.blocks if b["t"] == "key"]; y = 1.6
-        for i, k in enumerate(keys[:6]):
-            txt(sl, .5 + (i % 3) * 4.1, y + (i // 3) * 1.3, 3.9, .6, k["val"], 20, AM, SERIF); txt(sl, .5 + (i % 3) * 4.1, y + (i // 3) * 1.3 + .6, 3.9, .4, k["label"].upper(), 10, MU, MONO)
-        st = next((b for b in s.blocks if b["t"] == "status"), None)
-        if st: txt(sl, .5, 4.4, 12.3, 2.2, plain(st["text"]), 16, TX)
-        cur_h = None; pending = []
+        def head(s=s):
+            sl = F(f"Section {s.num} · {s.meta.get('status','draft')}", s.title)
+            keys = [b for b in s.blocks if b["t"] == "key"]; y = 1.6
+            for i, k in enumerate(keys[:6]):
+                txt(sl, .5 + (i % 3) * 4.1, y + (i // 3) * 1.3, 3.9, .6, k["val"], 20, AM, SERIF); txt(sl, .5 + (i % 3) * 4.1, y + (i // 3) * 1.3 + .6, 3.9, .4, k["label"].upper(), 10, MU, MONO)
+            st = next((b for b in s.blocks if b["t"] == "status"), None)
+            if st: txt(sl, .5, 4.4, 12.3, 2.2, short(plain(st["text"]), 700), 16, TX)
+        main.append(head)
+        used = dict(fig=0, eq=0, tbl=0, txt=0); cur_h = None; pending = []
+        def put(kind, fn):
+            used[kind] += 1; (main if used[kind] <= {"fig": MAIN_FIG, "eq": MAIN_EQ, "tbl": MAIN_TBL, "txt": MAIN_TXT}[kind] else back).append(fn)
         def flush_text():
             nonlocal pending
             if pending:
-                sl = F(f"{s.num} · {cur_h or s.title}", cur_h or s.title); txt(sl, .5, 1.5, 12.3, 5.3, short("\n\n".join(pending), 1400), 16); pending = []
+                h = cur_h or s.title; body = short("\n\n".join(pending), 1400)
+                def f(h=h, body=body, s=s):
+                    sl = F(f"{s.num} · {h}", h); txt(sl, .5, 1.5, 12.3, 5.3, body, 16)
+                put("txt", f); pending = []
         for b in s.blocks:
             t = b["t"]
             if t == "h2": flush_text(); cur_h = b["text"]
@@ -55,27 +68,40 @@ def build_group(gname, secs, ctx, outdir, fname):
             elif t == "eq":
                 lead = short(" ".join(pending), 600); pending = []; png = tex_png(b["tex"])
                 if png:
-                    sl = F(f"{s.num} · equation ({b['n']})", cur_h or s.title)
-                    if lead: txt(sl, .5, 1.4, 12.3, 1.6, lead, 15)
-                    _im = Image.open(png); _w, _h = _im.size; png.seek(0); _hh = min(1.4, 11.8 * _h / _w)
-                    sl.shapes.add_picture(png, Inches(.8), Inches(3.4), height=Inches(_hh)); txt(sl, .8, 5.6, 11, .5, f"Eq. {b['n']}", 11, MU, MONO)
+                    def f(b=b, lead=lead, png=png, h=cur_h or s.title, s=s):
+                        sl = F(f"{s.num} · equation ({b['n']})", h)
+                        if lead: txt(sl, .5, 1.4, 12.3, 1.6, lead, 15)
+                        _im = Image.open(png); _w, _h = _im.size; png.seek(0); _hh = min(1.4, 11.8 * _h / _w)
+                        sl.shapes.add_picture(png, Inches(.8), Inches(3.4), height=Inches(_hh)); txt(sl, .8, 5.6, 11, .5, f"Eq. {b['n']}", 11, MU, MONO)
+                    put("eq", f)
             elif t == "fig" and not b["missing"]:
-                lead = short(" ".join(pending), 380); pending = []; sl = F(f"{s.num} · FIG {b['n']}", cur_h or s.title)
-                if lead: txt(sl, .5, 1.25, 12.3, 1.0, lead, 13)
-                top = 2.3 if lead else 1.4; w, h = Image.open(b["path"]).size; sc = min(12.3 / w, (6.0 - top) / h); iw, ih = w * sc, h * sc
-                sl.shapes.add_picture(b["path"], Inches(.5 + (12.3 - iw) / 2), Inches(top), width=Inches(iw)); txt(sl, .5, 6.1, 12.3, .8, short(b["cap"] + ("  Source: " + b["src"] if b["src"] else ""), 300), 11, MU)
+                lead = short(" ".join(pending), 380); pending = []
+                def f(b=b, lead=lead, h=cur_h or s.title, s=s):
+                    sl = F(f"{s.num} · FIG {b['n']}", h)
+                    if lead: txt(sl, .5, 1.25, 12.3, 1.0, lead, 13)
+                    top = 2.3 if lead else 1.4; w, hh = Image.open(b["path"]).size; sc = min(12.3 / w, (6.0 - top) / hh); iw, ih = w * sc, hh * sc
+                    sl.shapes.add_picture(b["path"], Inches(.5 + (12.3 - iw) / 2), Inches(top), width=Inches(iw)); txt(sl, .5, 6.1, 12.3, .8, short(b["cap"] + ("  Source: " + b["src"] if b["src"] else ""), 300), 11, MU)
+                put("fig", f)
             elif t == "table":
                 flush_text(); rows = [[re.sub(r"\*\*", "", c.strip()) for c in ln.strip().strip("|").split("|")] for ln in b["md"].splitlines() if not re.match(r"^\|[-\s|:]+\|$", ln.strip())]
                 if not rows or len(rows) > 16: continue
-                sl = F(f"{s.num} · TBL {b['n']}", cur_h or s.title); nr, nc = len(rows), max(len(r) for r in rows)
-                tb = sl.shapes.add_table(nr, nc, Inches(.5), Inches(1.5), Inches(12.3), Inches(.38 * nr)).table
-                for i, r in enumerate(rows):
-                    for j in range(nc):
-                        c = tb.cell(i, j); c.text = r[j] if j < len(r) else ""
-                        for p in c.text_frame.paragraphs:
-                            for rr in p.runs: rr.font.size = Pt(12); rr.font.name = SANS; rr.font.bold = i == 0
+                def f(b=b, rows=rows, h=cur_h or s.title, s=s):
+                    sl = F(f"{s.num} · TBL {b['n']}", h); nr, nc = len(rows), max(len(r) for r in rows)
+                    tb = sl.shapes.add_table(nr, nc, Inches(.5), Inches(1.5), Inches(12.3), Inches(.38 * nr)).table
+                    for i, r in enumerate(rows):
+                        for j in range(nc):
+                            c = tb.cell(i, j); c.text = r[j] if j < len(r) else ""
+                            for p_ in c.text_frame.paragraphs:
+                                for rr in p_.runs: rr.font.size = Pt(12 if nc < 6 else 9); rr.font.name = SANS; rr.font.bold = i == 0
+                put("tbl", f)
         flush_text()
         ops = [b["text"] for b in s.blocks if b["t"] == "open"]
         if ops:
-            sl = F(f"{s.num} · open items", "What remains open"); txt(sl, .5, 1.5, 12.3, 5.3, "\n\n".join("• " + short(o, 330) for o in ops[:7]), 15, TX)
+            def f(ops=ops, s=s):
+                sl = F(f"{s.num} · open items", "What remains open"); txt(sl, .5, 1.5, 12.3, 5.3, "\n\n".join("• " + short(o, 330) for o in ops[:6]), 14, TX)
+            main.append(f)
+    for fn in main: fn()
+    if back:
+        sl = F("Backup", "Backup slides: full theory, equations, figures and tables"); txt(sl, .5, 2.4, 12, 1.5, "Everything below supports the main slides and is in the section pages of the master site.", 18, MU)
+        for fn in back: fn()
     p = os.path.join(outdir, fname); prs.save(p); return p, cnt[0]

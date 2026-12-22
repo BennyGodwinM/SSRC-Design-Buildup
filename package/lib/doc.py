@@ -1,5 +1,6 @@
 """Content parser: content/*.md -> Section objects with typed blocks (shared by site, report and deck renderers).
 Directives (one per line):  ::fig REF | caption | source     ::gen NAME | caption | source     ::key label | {{fact}} or text
+                            ::anim REF.gif|.mp4|.webm | caption | source   (needs REF stem + "_still.png" beside it; site plays it, report and decks use the still)
                             ::open text     ::note text     $$ latex $$ (single line or multi-line)     [@key] citations
 Everything else is Markdown. {{fact.key}} placeholders resolve through lib/facts.py."""
 import re, os, glob, json, html, importlib, sys
@@ -46,14 +47,16 @@ def load_section(path, missing):
         if ln.startswith("## ") or ln.startswith("### "): flush(); buf.append(ln); flush()
         elif ln.startswith("::"):
             flush(); d, _, rest = ln[2:].partition(" "); parts = [x.strip() for x in rest.split("|")]
-            if d in ("fig", "gen"):
+            if d in ("fig", "gen", "anim"):
                 n["fig"] += 1
-                p = refs.path(parts[0]) if d == "fig" else gen_fig(parts[0])
+                p = refs.path(parts[0]) if d in ("fig", "anim") else gen_fig(parts[0]); anim = None
+                if d == "anim" and p and p.lower().endswith((".gif", ".mp4", ".webm", ".webp")):
+                    anim = p; st = os.path.splitext(p)[0] + "_still.png"; p = st if os.path.exists(st) else None
                 if p and p.lower().endswith(".pdf"):
                     png = p[:-4] + "_p1.png"
                     if not os.path.exists(png): refs.sh("pdftoppm", "-r", "90", "-png", "-singlefile", p, png[:-4])
                     p = png
-                blocks.append({"t": "fig", "n": f'{sec.num}.{n["fig"]}', "path": p, "cap": parts[1] if len(parts) > 1 else "", "src": parts[2] if len(parts) > 2 else "", "missing": p is None or not os.path.exists(p or "")})
+                blocks.append({"t": "fig", "n": f'{sec.num}.{n["fig"]}', "path": p, "cap": parts[1] if len(parts) > 1 else "", "src": parts[2] if len(parts) > 2 else "", "missing": p is None or not os.path.exists(p or ""), "anim": anim})
                 if blocks[-1]["missing"]: missing.append(parts[0])
             elif d == "key": blocks.append({"t": "key", "label": parts[0], "val": parts[1]})
             elif d == "open": blocks.append({"t": "open", "text": rest})
@@ -95,7 +98,7 @@ def inline(text, cited):
             out.append(f'<a class="cite" href="#ref-{k}">{cited.index(k)+1}</a>')
         return '<span class="cite">[' + ", ".join(out) + "]</span>"
     return re.sub(CITE_RE, c, text)
-def block_html(b, cited, figsrc=lambda p: p, link_prefix=""):
+def block_html(b, cited, figsrc=lambda p: p, link_prefix="", animsrc=None):
     t = b["t"]
     if t == "p": return inline(md(b["md"]), cited)
     if t == "h2": return f'<h2 id="{re.sub("[^a-z0-9]+","-",b["text"].lower()).strip("-")}">{html.escape(b["text"])}</h2>'
@@ -104,6 +107,10 @@ def block_html(b, cited, figsrc=lambda p: p, link_prefix=""):
     if t == "eq": return tex.block(b["tex"], b["n"])
     if t == "fig":
         if b["missing"]: return f'<div class="figmiss">FIG {b["n"]} missing: {html.escape(b["cap"])}</div>'
+        if b.get("anim") and animsrc:
+            a = animsrc(b["anim"]); tagn = "ANIM"
+            media = f'<video controls loop muted autoplay playsinline poster="{figsrc(b["path"])}" src="{a}"></video>' if a.lower().endswith((".mp4", ".webm")) else f'<img loading="lazy" class="anim" src="{a}" alt="{html.escape(b["cap"])}">'
+            return f'<figure>{media}<figcaption><span class="tag">ANIM {b["n"]}</span> {inline(html.escape(b["cap"]), cited)}<span class="src">{inline(html.escape(b["src"]), cited)}</span></figcaption></figure>'
         return f'<figure><img loading="lazy" src="{figsrc(b["path"])}" alt="{html.escape(b["cap"])}"><figcaption><span class="tag">FIG {b["n"]}</span> {inline(html.escape(b["cap"]), cited)}<span class="src">{inline(html.escape(b["src"]), cited)}</span></figcaption></figure>'
     if t == "open": return f'<div class="open"><span class="tag am">OPEN</span> {inline(html.escape(b["text"]), cited)}</div>'
     if t == "note": return f'<div class="note">{inline(html.escape(b["text"]), cited)}</div>'

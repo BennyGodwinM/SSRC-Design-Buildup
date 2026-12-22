@@ -1,0 +1,78 @@
+[
+ {
+  "file": "xb70_nasa_ec67-1826.jpg",
+  "title": "XB-70 Triple-Sonic Bomber",
+  "author": "NASA",
+  "license": "Public domain (NASA media usage guidelines: NASA content is generally not subject to copyright)",
+  "url": "https://images.nasa.gov/details/EC67-1826",
+  "source": "NASA Image and Video Library",
+  "nasa_id": "EC67-1826",
+  "date": "1967-09-22"
+ },
+ {
+  "file": "t38_airbos_schlieren.jpg",
+  "title": "AirBOS4",
+  "author": "JT Heineck",
+  "license": "Public domain (NASA media usage guidelines: NASA content is generally not subject to copyright)",
+  "url": "https://images.nasa.gov/details/AD21-0016-003_F4_P4_plane_drop_v",
+  "source": "NASA Image and Video Library",
+  "nasa_id": "AD21-0016-003_F4_P4_plane_drop_v",
+  "date": "2018-12-12"
+ },
+ {
+  "file": "shuttle_dragchute_ec94-42853.jpg",
+  "title": "STS-66 Edwards Landing with Drag Chute",
+  "author": "NASA",
+  "license": "Public domain (NASA media usage guidelines: NASA content is generally not subject to copyright)",
+  "url": "https://images.nasa.gov/details/EC94-42853-2",
+  "source": "NASA Image and Video Library",
+  "nasa_id": "EC94-42853-2",
+  "date": "1994-11-14"
+ },
+ {
+  "file": "bell_x1_e52-0670.jpg",
+  "title": "Right side view of Bell X-1 #6063",
+  "author": "NASA",
+  "license": "Public domain (NASA media usage guidelines: NASA content is generally not subject to copyright)",
+  "url": "https://images.nasa.gov/details/E52-0670",
+  "source": "NASA Image and Video Library",
+  "nasa_id": "E52-0670",
+  "date": "1951-12-15"
+ },
+ {
+  "file": "f106b_delta_grc-1969-c-01462.jpg",
+  "title": "Convair F-106B Delta Dart Prepares for a Flight",
+  "author": "NASA / GRC (NACA/NASA staff)",
+  "license": "Public domain (NASA media usage guidelines: NASA content is generally not subject to copyright)",
+  "url": "https://images.nasa.gov/details/GRC-1969-C-01462",
+  "source": "NASA Image and Video Library",
+  "nasa_id": "GRC-1969-C-01462",
+  "date": "1969-05-23"
+ },
+ {
+  "file": "mach_bullet_1888.jpg",
+  "title": "Photography of bow shock waves around a brass bullet, 1888.jpg",
+  "author": "Ernst Mach (1838\u20131916)",
+  "license": "Public domain",
+  "license_url": "",
+  "url": "https://commons.wikimedia.org/wiki/File:Photography_of_bow_shock_waves_around_a_brass_bullet,_1888.jpg",
+  "source": "Wikimedia Commons",
+  "size": [
+   1600,
+   1600
+  ]
+ },
+ {
+  "file": "vacuum_bag_layers.jpg",
+  "title": "Vacuum bag.jpg",
+  "author": "Anna Chiara Bressi",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Vacuum_bag.jpg",
+  "source": "Wikimedia Commons",
+  "size": [
+   1006,
+   304
+  ]
+ }
+]

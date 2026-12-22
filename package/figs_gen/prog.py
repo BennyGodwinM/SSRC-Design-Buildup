@@ -96,20 +96,29 @@ def make(which):
             o = d["options"][k]; x0, x1, xm = [o["cost"][q]/1000 for q in ("p10", "p80", "p50")]; y0, y1, ym = [o["end"][q]/52.18 for q in ("p10", "p80", "p50")]
             ax.add_patch(Rectangle((x0, y0), x1-x0, y1-y0, fc=c, alpha=.14, ec=c)); ax.plot([xm], [ym], "o", color=c, ms=7); ax.text(xm, ym+.12, f"{k}", ha="center", fontsize=8, color=c, fontweight="bold")
         for s in d["scenarios"]: ax.plot([s["cost"]["p50"]/1000], [s["end"]["p50"]/52.18], "s", color=VI, ms=5); ax.text(s["cost"]["p50"]/1000+1, s["end"]["p50"]/52.18-.08, s["id"], fontsize=7, color=VI)
-        ax.set_xlabel("cost, $k (box = P10 to P80, dot = P50; violet squares = shortening scenarios, D-F basis)"); ax.set_ylabel("Boom attempt, years from start"); return save(fig, "prog_scatter")
+        ax.set_xlabel("cost, $k (box = P10 to P80, dot = P50; violet squares = shortening scenarios P0 to P7, two-airframe basis)"); ax.set_ylabel("Boom attempt, years from start"); return save(fig, "prog_scatter")
     if which == "milestones":
         d = facts.js(COST); o = d["options"]["D-F"]["milestones"]; names = list(o)[::-1]; fig, ax = plt.subplots(figsize=(7.4, 3.6))
         for i, n in enumerate(names):
             m = o[n]; ax.plot([m["p10"], m["p80"]], [i, i], color=BL, lw=5, alpha=.35, solid_capstyle="butt"); ax.plot([m["p50"]], [i], "o", color=AM); ax.plot([m["det"]], [i], "|", color=TX, ms=10)
             ax.text(m["p80"]+2, i, f'{m["p50_date"][:7]}', va="center", fontsize=7, color=MU)
-        ax.set_yticks(range(len(names))); ax.set_yticklabels(names, fontsize=7.5); ax.set_xlabel("weeks from 2026-12-28 (bar = P10 to P80, dot = P50, tick = deterministic; D-F, 3 x 20 h/week)"); ax.set_xlim(0, 190); ax.grid(axis="y", visible=False); return save(fig, "prog_milestones")
+        ax.set_yticks(range(len(names))); ax.set_yticklabels(names, fontsize=7.5); ax.set_xlabel("weeks from 2026-12-28 (bar = P10 to P80, dot = P50, tick = deterministic; D-F, 2 airframes, 3 x 20 h/week)"); ax.set_xlim(0, 225); ax.grid(axis="y", visible=False); return save(fig, "prog_milestones")
+    if which == "airframes":
+        d = facts.js(COST)["airframe_trade"]; fig, ax = plt.subplots(1, 2, figsize=(8, 3.5))
+        for lv, c, n in (("L", BL, "lean test"), ("F", AM, "full test")):
+            r = [x for x in d if x["level"] == lv]; A = [x["airframes"] for x in r]
+            ax[0].plot(A, [x["p_success_modal"]*100 for x in r], "-o", color=c, ms=4, label=n + ", modal rates"); ax[0].plot(A, [x["p_success"]*100 for x in r], "--s", color=c, ms=3.5, alpha=.7, label=n + ", rate uncertainty")
+            ax[1].plot(A, [x["cost_per_success"]/1000 for x in r], "-o", color=c, ms=4, label=n)
+        ax[0].set_ylabel("P(Boom attempt flown), %"); ax[1].set_ylabel("cost per successful attempt, $k (P50 cost / P)"); ax[0].legend(frameon=False, fontsize=7)
+        for a in ax: a.set_xlabel("airframe sets"); a.set_xticks([1, 2, 3, 4, 5]); a.axvline(2, color=MU, ls=":", lw=1)
+        ax[1].legend(frameon=False, fontsize=7.5); fig.tight_layout(); return save(fig, "prog_airframes")
     if which == "ladder":
         d = facts.js(COST)["options"]["D-F"]["tasks"]; ids = [("T21", "Rig Phase A: engine accepted"), ("T37", "Proof tests"), ("T41", "Weigh, CG, GVT"), ("T42", "Taxi, brakes, ground run"), ("T43", "Readiness review"),
             ("T50", "Flight campaign S0-S7"), ("T51n", "Boom 30-day notice"), ("T52", "Boom attempt")]
         tm = {t["id"]: t for t in d}; fig, ax = plt.subplots(figsize=(7.6, 3.8))
         for i, (k, n) in enumerate(ids[::-1]):
             t = tm[k]; ax.barh(i, t["f80"]-t["f10"], left=t["f10"], color=BL, alpha=.3, height=.5); ax.plot([t["f50"]], [i], "o", color=AM); ax.text(t["f80"]+2, i, f'{t["f50_date"]}', va="center", fontsize=7, color=MU)
-        ax.set_yticks(range(len(ids))); ax.set_yticklabels([n for _, n in ids[::-1]], fontsize=8); ax.set_xlabel("task finish, weeks from 2026-12-28 (bar P10 to P80, dot P50; cost model D-F)"); ax.grid(axis="y", visible=False); ax.set_xlim(40, 215); return save(fig, "prog_ladder")
+        ax.set_yticks(range(len(ids))); ax.set_yticklabels([n for _, n in ids[::-1]], fontsize=8); ax.set_xlabel("task finish, weeks from 2026-12-28 (bar P10 to P80, dot P50; cost model D-F, 2 airframes)"); ax.grid(axis="y", visible=False); ax.set_xlim(40, 225); return save(fig, "prog_ladder")
     if which == "learning":
         n = np.arange(1, 11); fig, ax = plt.subplots(figsize=(6.4, 3.3))
         for r, c in ((.7, CO), (.8, AM), (.9, BL)): ax.plot(n, n**(np.log(r)/np.log(2)), "-o", color=c, ms=3.5, label=f"{int(r*100)} % curve (b = {np.log(r)/np.log(2):.2f})")

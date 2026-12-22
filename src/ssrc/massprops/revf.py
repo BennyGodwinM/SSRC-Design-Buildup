@@ -64,13 +64,15 @@ LEV = [
  ("G18", "M", "Rev G.2 rc5: reheat module net 2.956 kg booked at its real centroid x 2.16 m (customengine/abm/CG_ITEMS.md: items 3.16 kg at 2.153, less stock tail pipe 0.354 at 1.80, plus relight 0.10 at 1.55 and controller 0.05 at 1.20; last three positions assumed); was x 2.60", lambda r: [x.update(x=2.16) for x in r if x["id"] == "P08"] and r),
  ("G19", "M", "Rev G.2 rc5: planned layout B' (engine, module, firewall, chute 0.07 m aft, fuselage 2.64 m, tank annulus extended aft) + sump + nose leg +60 mm: body +0.065 kg, nose sump +0.02, gear plus chute 1.96 vs 1.94 (+0.02); CG_TRAVEL.md. Aerodynamic geometry stays 2.57 m (drag neutral ASSUMED)", lambda r: (add(add(add([x.update(x=x["x"]+0.07) for x in r if x["id"] in ("P01", "P08", "P06", "Y20")] and r, "S44", "Layout B' fuselage +0.07 m (skin, frames, duct liner)", 0.065, 2.3, "ASSUMED"), "S45", "Nose reserve sump and pickup (B')", 0.02, 0.3, "ASSUMED"), "S46", "Gear: nose leg +60 mm, main leg 0.35 m (gear thread 15:21Z)", 0.02, 1.0, "EST"))),
  ("G13", "M", "Rev G.2 rc1: avionics layout L (boards x 0.20-0.50, dorsal cells, servo buried): +0.066 kg (avionics thread 09:24Z)", lambda r: add(r, "Y96", "Avionics layout L increment", 0.066, 0.4, "EST")),
+ ("G20", "M", "Rev G.2 rc6: main gear d2 (wing-root stowage, custom skew-axis retract, KST X10 Pro): gear + chute 1.68 kg vs rc5 1.96 (-0.28, gear_d2_mass_G2.json); PLANNING books half the saving (-0.14 kg, actuator 0.08 kg per side assumed) plus the wheel-well cap doubler and doubled root rib +0.075 kg (range 0.04-0.11, BUILD_STRUCTURE 10.15)", lambda r: add(add(r, "S47", "Gear d2 vs rc5 gear+chute 1.96 kg, planning half of -0.28 kg (GEAR_D2)", -0.14, 1.75, "ASSUMED"), "S48", "d2 wheel-well local doubler + root rib, midpoint of 0.04-0.11 kg (BUILD_STRUCTURE 10.15)", 0.075, 1.9, "ASSUMED")),
+ ("G21", "M", "Rev G.2 rc6: up-fin patch aft-only 16-ply with 235 mm fin (0.9 % P(fail), BUILD_STRUCTURE 10.14) at the mass of the old 8-ply patch: removes the 24-ply patch +0.104 (in G10) and the 40-ply plug +0.12 (G17) = -0.224 kg; elevon servo foil heat shield +0.01", lambda r: add(add(r, "S49", "Up-fin patch: remove 24-ply (+0.104) and 40-ply plug (+0.12), rc6 aft-only 16-ply (BUILD_STRUCTURE 10.14)", -0.224, 2.25, "EST"), "S50", "Elevon servo foil heat shield (BUILD_STRUCTURE 10.14)", 0.01, 2.2, "EST")),
 ]
 def harness(r): return add(r, "Y92", "Wiring harness (avionics PR #78: 0.361 kg excludes engine power and gear wiring; ~0.015 overlap)", 0.34, 1.2, "EST")
 
 def apply(rows, rf):
     """rf = P["revF"]: dict(levers=[ids] or None for all, sL, sS, fuel_kg)."""
     rows = harness(rows); want = rf.get("levers")
-    NEW = ("N1", "N2", "N3", "N4", "N5", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9", "G10", "G11", "G12", "G13", "G14", "G15", "G16", "G17", "G18", "G19")   # F.2 levers: only when listed explicitly (keeps F.1 reproducible)
+    NEW = ("N1", "N2", "N3", "N4", "N5", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9", "G10", "G11", "G12", "G13", "G14", "G15", "G16", "G17", "G18", "G19", "G20", "G21")   # F.2 levers: only when listed explicitly (keeps F.1 reproducible)
     for lid, risk, nm, fn in LEV:
         if (want is None and lid not in NEW) or (want is not None and lid in want): rows = fn(rows)
     sL, sS = rf.get("sL", 1.0), rf.get("sS", 1.0); m0 = sum(r["kg"] for r in rows)

@@ -31,3 +31,6 @@ Sheets: D-000 index, D-001 GA, D-002 three-view, D-003 inboard, D-004/5 station 
 - Amateur workshop (structlight/DFM.md): aft tubes 0.25-0.4 mm (outsource laser-welded blank), Ti mount rings (job-shop machined), fuel bladders (bought), 120 g/m2 prepreg not available (use 150 g/m2): flagged per part in the COTS register process column.
 - Sheet layout not yet reviewed visually after the F.2 changes (fonts are DejaVu, IBM Plex not installed).
 - OpenVSP model not regenerated (no binary): `python3 -m ssrc.master.build_all` where OpenVSP exists; it reads the same master.
+
+## F.2 final build result (2026-12-22)
+`SSRC_REV=F2 python3 -m cadasm.build`: 133 parts, 104 sheets, 543 pairs tested, 1226 s. Interference check now runs serially in-process (forked OCC workers deadlocked). 128 pairs report overlap; 30 are >= 1 cm3, 2 are undecided (volume -1). Largest: FUS-102 vs FUL-102 (1.5 L, fuselage Z2 shell vs fuel bladder 2: check whether the shell is modelled solid there), INL-102 vs AVN-PKE 86 cm3, FUL-102/103 vs the battery packs ~40 cm3. These are the real F.2 fit conflicts. Not run on G.0 (successor "Model Rev G in CAD" does that). OpenVSP not regenerated (no binary). Sheet layouts not visually reviewed since the F.2 changes.

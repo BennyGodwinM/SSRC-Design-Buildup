@@ -1,0 +1,87 @@
+{
+ "basis": "G2E bill, hand model (see docstring)",
+ "fuel_full_kg": 5.15,
+ "reserve_kg": 0.45,
+ "dry_mass_kg": 18.987375443854017,
+ "dry_cg_m": 1.5946927280524312,
+ "burnable_volume_L": 6.8676476915952005,
+ "rows": [
+  {
+   "burn_fraction": 0,
+   "fuel_kg": 5.15,
+   "mass_kg": 24.137,
+   "cg_gear_down_m": 1.3938,
+   "cg_gear_up_m": 1.402
+  },
+  {
+   "burn_fraction": 0.1,
+   "fuel_kg": 4.68,
+   "mass_kg": 23.667,
+   "cg_gear_down_m": 1.3967,
+   "cg_gear_up_m": 1.405
+  },
+  {
+   "burn_fraction": 0.2,
+   "fuel_kg": 4.21,
+   "mass_kg": 23.197,
+   "cg_gear_down_m": 1.4028,
+   "cg_gear_up_m": 1.4114
+  },
+  {
+   "burn_fraction": 0.3,
+   "fuel_kg": 3.74,
+   "mass_kg": 22.727,
+   "cg_gear_down_m": 1.4116,
+   "cg_gear_up_m": 1.4203
+  },
+  {
+   "burn_fraction": 0.4,
+   "fuel_kg": 3.27,
+   "mass_kg": 22.257,
+   "cg_gear_down_m": 1.423,
+   "cg_gear_up_m": 1.4319
+  },
+  {
+   "burn_fraction": 0.5,
+   "fuel_kg": 2.8,
+   "mass_kg": 21.787,
+   "cg_gear_down_m": 1.4374,
+   "cg_gear_up_m": 1.4465
+  },
+  {
+   "burn_fraction": 0.6,
+   "fuel_kg": 2.33,
+   "mass_kg": 21.317,
+   "cg_gear_down_m": 1.4553,
+   "cg_gear_up_m": 1.4646
+  },
+  {
+   "burn_fraction": 0.7,
+   "fuel_kg": 1.86,
+   "mass_kg": 20.847,
+   "cg_gear_down_m": 1.4769,
+   "cg_gear_up_m": 1.4864
+  },
+  {
+   "burn_fraction": 0.8,
+   "fuel_kg": 1.39,
+   "mass_kg": 20.377,
+   "cg_gear_down_m": 1.5021,
+   "cg_gear_up_m": 1.5119
+  },
+  {
+   "burn_fraction": 0.9,
+   "fuel_kg": 0.92,
+   "mass_kg": 19.907,
+   "cg_gear_down_m": 1.5312,
+   "cg_gear_up_m": 1.5412
+  },
+  {
+   "burn_fraction": 1.0,
+   "fuel_kg": 0.45,
+   "mass_kg": 19.437,
+   "cg_gear_down_m": 1.5647,
+   "cg_gear_up_m": 1.5749
+  }
+ ]
+}

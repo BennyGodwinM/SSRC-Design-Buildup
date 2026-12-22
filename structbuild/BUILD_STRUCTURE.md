@@ -269,3 +269,19 @@ Required: σ(ln FI) = 0.19, so < 1 % failure needs MS ≥ +0.57. (Cap plies are 
 | 40 / 12 | +0.69 | 0.4 % | +0.24 |
 
 **Geometry limit:** wing depth at the fin is 7.6 mm. 40 patch plies + 6 skin = 46 × 0.125 = 5.75 mm per face; two faces exceed the depth. So the "patch" is physically a solid laminated root plug (no foam) between the skins over y 0.10–0.25 m, ξ 0.34–0.62: build as a cured solid CFRP block (also the spar-backed hard point), +0.22 kg total vs the 8-ply patch (+0.12 kg vs the 24-ply already booked). The earlier 24-ply booking was already at the depth limit. Swept fins (40–45°, tip aft ~0.055 m of CP): +29 N·m yaw moment into the tip, −0.06 margin (P 1.5 → 2.3 % at 32 plies; ≈ 0.8 % estimated at 40/8). Flutter not rerun on G: aft tip mass shift ~0.02 m on 0.25 kg per side adds tip inertia and moves the section cg aft; ASSUMED −3 to −5 % flutter speed; **rerun the wing flutter (DLM + GVT) before accepting sweep**. Touchdown at 135 kt: tire/spin-up loads follow sink rate and μN, not speed; chute pull 0.64 kN at 135 kt vs 1.8 kN design: no change to gear (MR 16) or ring. Wing-load term still unwired (n_pos does not reach FIN cases): P values are lower bounds.
+
+### 10.10 Drag levers: 45° swept up fin and 0.75× thickness (`g_thin_levers.py`, `out/g_thin_levers.json`)
+**CORRECTION to 10.7/10.9.** The shell model places patch faces at ±h/2 whatever their thickness. With 7.6 mm depth, 24+ patch plies (face ≥ 3.75 mm = h/2) are a solid block, and the model then overstates section modulus ~2–3×. A solid 7.6 mm plug has only ≈ 1.2× the section modulus of a 14-ply patch. So the 24/32/40-ply margins and P(failure) in 10.7 and 10.9 are **not valid** above ~14 plies. Real option sizing needs the solid fin-fitting sub-model (`finfit.py`) with a plug; the 1 % target is **not demonstrated**. The 8-ply result (+0.16) and the 12/16-ply results (≤ 14 plies) stand.
+
+| TBL 10.6, 28 kPa, up fin, ultimate | MS non-fin | MS fin (8-ply patch, caps 4) | 1B / 1T Hz | wing kg/half |
+|---|---|---|---|---|
+| Baseline 4 %, 6 ply | +0.87 | +0.16 (swept 45°: −0.07) | 164 / 255 | 0.166 |
+| 0.75× full span, 6 ply | **−0.57** | −0.59 | 125 / 260 | 0.156 |
+| 0.75× full span, 8 ply | +0.25 | −0.05 (swept −0.07) | 125 / 260 | 0.175 |
+| 0.75× full span, 10 ply | +0.25 | −0.01 | 126 / 260 | 0.194 |
+| 0.75× outboard of y 0.12–0.20, 6 ply | +0.51 | −0.06 | 146 / 257 | 0.161 |
+| 0.75× outboard, 8 ply | +0.78 | −0.01 (swept −0.04) | 146 / 257 | 0.180 |
+
+- **Sweep 45° (40° ≈ 0.84×):** +29 N·m tip yaw moment costs 0.23 of fin-case margin at 8 plies (+0.16 → −0.07), so sweep needs the plug. Fin mass +~0.01 kg (longer spar). Fin flutter improves with sweep. Wing flutter: aft tip mass, −3 to −5 % ASSUMED.
+- **0.75× thickness:** depth at the fin drops 7.6 → 5.7 mm: the root plug cannot fit (solid plug S = h²/6 falls 44 %), skin must go 6 → 8 plies (+0.018 kg both wings), 1B drops 164 → 125 Hz (−24 %); flutter and divergence not rerun on G, expect flutter speed down 15–25 % (ASSUMED, ∝ 1B and t/c). Fin at 2.25 %: flutter ∝ (t/c)^1.5 → 0.65×; holding ratio 1.30 needs face thickness ×1.8 (≈ +0.1 kg per up fin ASSUMED) and the fin root (3.2 mm) cannot house a rudder servo. Canard at 3 % (root 3.8 mm): Ti tang 2 mm, bending 400 MPa, MS +1.0; panel freq 1.3 kHz; spindle inside the fuselage unchanged; −0.01 kg. Thin-outboard only: wing root unchanged, +0.028 kg both wings, 1B 146 Hz, but the fin station sits in the thinned zone, so it needs a local full-thickness fairing at the fin root; outboard area is small, so most of the 25.8 N would be lost.
+- Buildability: sweep and plug are workshop-feasible (cured block, cut fin to a template); 2.25 % fins and 3 % wing are not (core and skin handling, 0.4 mm min bond-line, mould tolerance ±0.2 mm = 7 % of 3 mm thickness).

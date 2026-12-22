@@ -63,6 +63,7 @@ def build(params_path=None, procs=4):
     # M0.12 RANS: Cm_de -0.66, CL_de +0.88 /rad.  The plant's canard CLd*lever model gives the right CL but 8x too little moment at M1.1 (the canard's lift is cancelled by wing/body interference, the couple remains).
     tab["Cm_dcfd"] = [float(np.interp(M, [0.6, 1.1], [0.053/0.17453, 0.0578/0.17453])) for M in MGRID]
     tab["Cm_dcfd"] = [v*float(P["layout"]["canard"]["area"])/0.045 for v in tab["Cm_dcfd"]]       # CFD canard anchors were taken with the 0.045 m2 canard: scale with area
+    if REV.startswith("G"): tab["Cm_dcfd"] = [v*0.25*0.4834887/(S*c) for v in tab["Cm_dcfd"]]          # CFD canard moments were taken with S 0.25 m2, cbar 0.4835 m (F.2): re-reference to this vehicle's S*cbar (Rev G wing 0.20 m2: x1.40)
     tab["CL_de"] = [float(np.interp(M, [0.3, 0.6, 1.1], [0.88, 0.404, 0.404])) for M in MGRID]; tab["Cm_de"] = [float(np.interp(M, [0.3, 0.6, 1.1], [-0.66, -0.508, -0.508])) for M in MGRID]
     # drag polar
     A = Aero(R.d); R.set_fuel(0.0, 0.6); CD = []

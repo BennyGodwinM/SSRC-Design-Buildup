@@ -18,7 +18,7 @@ class SAS:
     def __init__(self, nom=None, table=None, lim_on=True, yaw_on=True, pitch_on=True, roll_on=True):
         self.nom = nom or Veh(); self.t = json.load(open(table or os.path.join(ROOT, "analysis", "sas", "gain_schedule.json")))
         self.T = {k: np.array(v) for k, v in self.t.items() if k in ("M", "qp", "ql", "pitch", "lat")}
-        self.lim_on, self.yaw_on, self.pitch_on, self.roll_on = lim_on, yaw_on, pitch_on, roll_on
+        self.lim_on, self.yaw_on, self.pitch_on, self.roll_on = lim_on, yaw_on, pitch_on, roll_on; self.a_lim = 12*DEG
         # no-rudder yaw gains (design q, Kr, Kay): takeoff, landing from norudderCFD (mean of +-Cn_da cases)
         d = json.load(open(os.path.join(ROOT, 'sixdof', 'lat_design%s.json' % __import__('ssrc.sixdof.vehicle',fromlist=['SFX']).SFX))); o = sorted(d.values(), key=lambda v: v['q']); self.lat = dict(q=[v['q'] for v in o], Kp=[v['g'][0] for v in o], Kip=[v['g'][1] for v in o], Kr=[v['g'][2] for v in o]); self.dash_yaw = False
         self.yaw = dict(M=[0.25, 0.28, 0.6, 0.8], G=[[2.52, 0.0], [1.54, 0.06], [0.0, 0.0], [0.0, 0.0]], q=[4433.0, 5551.0, 5551.0, 5551.0])
@@ -47,15 +47,15 @@ class SAS:
         qb = max(s["qbar"], 50.0); M = s["M"]; gp, gl, Gy = self.gains(M, qb); Kq, Kn, Ki = gp; Kp, Kip, _, _ = gl
         a = s["alpha"]; out = dict(dc=bias if bias is not None else 0.0, dsym=dsym_extra, da=0.0)
         if self.lim_on and self.pitch_on:
-            nz_c = 1.0+(nz_c-1.0)*min(max((12*DEG-a)/(4*DEG), 0.0), 1.0) if nz_c > 1.0 else nz_c       # taper demand toward the 12 deg limit
+            nz_c = 1.0+(nz_c-1.0)*min(max((self.a_lim-a)/(4*DEG), 0.0), 1.0) if nz_c > 1.0 else nz_c       # taper demand toward the 12 deg limit
         e = s["nz"]-nz_c
         if active: self.xi = min(max(self.xi+dt*e, -2.0), 2.0)
         u = -(Kq*s["q"]+Kn*e+Ki*self.xi) if self.pitch_on else 0.0
         dc = (bias or 0.0)+self.nt["c"].step(u, dt)
         ds = dsym_extra
         if self.lim_on:
-            ex = max(0.0, a-8*DEG); dc -= 2.5*ex; ds += 3.0*max(0.0, a-10*DEG)+0.8*max(0.0, s["q"]) if a > 10*DEG else 0.0
-            self.lim_flag = a > 8*DEG
+            ex = max(0.0, a-(self.a_lim-4*DEG)); dc -= 2.5*ex; ds += 3.0*max(0.0, a-(self.a_lim-2*DEG))+0.8*max(0.0, s["q"]) if a > (self.a_lim-2*DEG) else 0.0
+            self.lim_flag = a > (self.a_lim-4*DEG)
         out["dc"] = dc; out["dsym"] = ds
         pc = min(max(4.0*(phi_c-nav["phi"]), -pmax), pmax) if phi_c is not None else p_c
         satd = abs(pc) >= pmax-1e-9 if phi_c is not None else False

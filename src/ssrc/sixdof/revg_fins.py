@@ -26,9 +26,32 @@ def job(a):
         rr = sim.run(10.0, every=0.02); d["bank30"] = dict(max_beta_deg=float(np.abs(rr["beta"]).max()), max_elevon_deg=float(max(np.abs(rr["d_elL"]).max(), np.abs(rr["d_elR"]).max())), max_p_dps=float(np.abs(rr["p"]).max()), phi_end=float(rr["phi"][-1]), departed=bool(sim.fail or np.abs(rr["beta"]).max() > 12))
         out["pts"].append(d)
     return out
-if __name__ == "__main__":
+def stab_group():
     with Pool(3) as p: res = p.map(job, list(CASES.items()))
     from .scenarios import save; save("revg_fins", res)
     for r in res:
         print(r["case"])
         for d in r["pts"]: print("  ", d["point"], "DR", {k: round(v, 3) for k, v in (d["dr"] or {}).items() if k in ("wn", "zeta")}, "PM", d["lat_margin"]["PM_deg"], "GMup", d["lat_margin"]["GM_up_dB"], "bank", {k: round(v, 2) if isinstance(v, float) else v for k, v in d["bank30"].items()})
+
+# ------------------------------------------------------------------ fin side-load scatter Monte-Carlo (structure requirement: about 8 % one-sigma, up fins only, 28 kPa cap)
+def job_load(a):
+    i, name, ff, fc, M, h, turb = a; V.load = patched(ff, fc)
+    from .sim import Sim; from .ctrl import Hold, Cmd; from .env import Env; from .scenarios import draw_unc
+    rng = np.random.default_rng(1000+i); unc = draw_unc(rng); phi_c = float(rng.choice([0.0, 20.0, 30.0]))
+    cmd = Cmd(phi=lambda t: math.radians(phi_c) if t > 2.0 else 0.0); ctrl = Hold(cmd=cmd, M_target=M); sim = Sim(ctrl=ctrl, env=Env(turb=turb, seed=2000+i, wind_speed=float(rng.uniform(0, 8)), wind_from_deg=float(rng.uniform(0, 360))), noise=True, seed=i, unc=unc)
+    tr = sim.init_flight(M, h, 0.35); ctrl.thr = tr["thr"]; r = sim.run(14.0, every=0.02); k = r["t"] > 1.0
+    load = r["qbar"][k]*np.abs(r["beta"][k]); q = r["qbar"][k]
+    return dict(i=i, case=name, turb=turb, phi_c=phi_c, peak_beta_deg=float(np.abs(r["beta"][k]).max()), peak_q=float(q.max()), peak_load=float(load.max()), rms_beta=float(np.sqrt(np.mean(r["beta"][k]**2))), departed=bool(sim.fail))
+def load_group(n=48):
+    jobs = [(i, nm, ff, fc, 1.05, 8000.0, tb) for nm, (ff, fc) in (("4 tip fins", (1.0, 1.0)), ("up fins only", (0.80, 1.05))) for tb in ("light", "moderate") for i in range(n)]
+    with Pool(4) as p: res = p.map(job_load, jobs)
+    from .scenarios import save; save("revg_fin_load", res); out = {}
+    for nm in ("4 tip fins", "up fins only"):
+        for tb in ("light", "moderate"):
+            x = [r for r in res if r["case"] == nm and r["turb"] == tb]; L = np.array([r["peak_load"] for r in x]); B = np.array([r["peak_beta_deg"] for r in x])
+            out[f"{nm}/{tb}"] = dict(n=len(x), load_mean=float(L.mean()), load_sigma_pct=float(100*L.std()/L.mean()), beta_P50=float(np.median(B)), beta_P99=float(np.percentile(B, 99)), load_P99_over_mean=float(np.percentile(L, 99)/L.mean()), departed=int(sum(r["departed"] for r in x)))
+            print(nm, tb, {k: round(v, 3) for k, v in out[f"{nm}/{tb}"].items()})
+    save("revg_fin_load_summary", out); return out
+
+if __name__ == "__main__":
+    {"stab": stab_group, "load": load_group}[sys.argv[1]]()

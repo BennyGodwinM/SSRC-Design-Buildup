@@ -1,0 +1,8 @@
+att 1.1 4 0
+att 1.1 8 0
+att 1.1 -2 0
+att 1.1 0 4
+ctl 1.1 0 can10 canard=10
+ctl 1.1 0 elev10 elevon=10
+ctl 1.1 0 ail10 aileron=10
+ctl 1.1 0 rud10 rudder=10

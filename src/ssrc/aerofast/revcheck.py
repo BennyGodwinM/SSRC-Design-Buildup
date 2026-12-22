@@ -41,3 +41,21 @@ if __name__ == "__main__":
         print(r["name"], "m=%.2f xcg=%.3f" % (r["mass"], r["x_cg"]))
         print("  SM%% new", {k: round(v, 1) for k, v in r["SM_new"].items()}); print("  SM%% old", {k: round(v, 1) for k, v in r["SM_old"].items()})
         print("  T/D new", {k: round(v, 2) for k, v in r["TD_new"].items() if "@4000" in k or "@3000" in k}); print("  T/D old", {k: round(v, 2) for k, v in r["TD_old"].items() if "@4000" in k or "@3000" in k})
+
+def fig(res=None):
+    import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+    from .validate import C, OUT, foot
+    res = res or json.load(open(os.path.join(ROOT, "analysis", "aerofast", "revcheck.json"))); cols = [C["coral"], C["amber"], C["teal"], C["violet"], C["blue"]]
+    fig, ax = plt.subplots(1, 2, figsize=(9.6, 3.6))
+    for r, col in zip(res, cols):
+        Ms = sorted(float(k) for k in r["SM_new"]); ax[0].plot(Ms, [r["SM_new"][str(m)] for m in Ms], "-o", color=col, ms=3, lw=1.6, label=r["name"])
+        if r["SM_old"]: ax[0].plot(Ms, [r["SM_old"][str(m)] for m in Ms], ":", color=col, lw=1.2)
+    ax[0].axhline(0, color=C["text"], lw=0.8); ax[0].set_xlabel("Mach"); ax[0].set_ylabel("static margin, % MAC at design CG"); ax[0].legend(frameon=False, fontsize=7, ncol=2)
+    ax[0].set_title("FIG 5.1  Static margin: new (solid) vs old (dotted)", loc="left", fontsize=9, color=C["text"])
+    keys = ["1.1@3000", "1.1@4000", "1.1@5000"]; w = 0.35; x = np.arange(len(res))
+    for i, (k, col) in enumerate(zip(keys, (C["blue"], C["teal"], C["violet"]))):
+        ax[1].bar(x+(i-1)*0.26, [r["TD_new"][k] for r in res], 0.24, color=col, label=f"{k.split('@')[1]} m new")
+        ax[1].scatter(x+(i-1)*0.26, [r["TD_old"][k] for r in res], color=C["text"], s=10, zorder=4, marker="_")
+    ax[1].axhline(1.0, color=C["coral"], lw=1); ax[1].set_xticks(x); ax[1].set_xticklabels([r["name"] for r in res]); ax[1].set_ylabel("thrust / drag at M1.1 (bars new, ticks old)"); ax[1].legend(frameon=False, fontsize=7)
+    ax[1].set_title("FIG 5.2  Thrust-to-drag margin at M1.1", loc="left", fontsize=9, color=C["text"])
+    foot(fig, "Source: analysis/aerofast/revcheck.json. Rev A-D static margin uses the Rev E calibration (blind test pending in Rev D CFD); T/D at 0.8 x weight, install loss per revision."); fig.tight_layout(rect=(0, 0.03, 1, 1)); fig.savefig(os.path.join(OUT, "revcheck.png"), dpi=160); plt.close(fig)

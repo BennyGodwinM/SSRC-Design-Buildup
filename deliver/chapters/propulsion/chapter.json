@@ -3,43 +3,43 @@
  "title": "Propulsion and inlet: P1000 cycle deck, installation, ECU, thrust rig",
  "owner": "Refine P1000 engine deck and thrust",
  "status": "draft",
- "abstract": "A stand-alone JetCat P1000-PRO cycle deck calibrated to the V1.2 datasheet gives installed thrust of 200 lbf (888 N) at M1.1 and 13,100 ft and 185 lbf (822 N) at 16,400 ft, T/D 1.11 and 1.16 against Rev E CFD-corrected drag. The old 842 C EGT is turbine-exit total temperature; the datasheet 750 C is a probe reading, and the offset (about 112 K) must be measured on the thrust rig. Compressor-map uncertainty puts M1.1 T/D at 16,400 ft between 0.99 and 1.16, and JetCat's stated envelope stops at Mach 0.9.",
+ "abstract": "A stand-alone JetCat P1000-PRO cycle deck calibrated to the V1.2 datasheet, with the Rev E duct total-pressure loss from the inlet workstream (4.6 to 5.2 %, not the 1.5 % in the original model), gives installed thrust of 189 lbf (840 N) at M1.1 and 13,100 ft and 174 lbf (775 N) at 16,400 ft: T/D 1.05 and 1.10 against Rev E CFD-corrected drag (1.11 and 1.16 with the old 1.5 % loss; 1.07 and 1.12 with the shorter 2.0 in throat). The old 842 C EGT is turbine-exit total temperature; the datasheet 750 C is a probe reading, and the offset (about 112 K) must be measured on the thrust rig. Compressor-map uncertainty puts M1.1 T/D at 16,400 ft between 0.93 and 1.10, and JetCat's stated envelope stops at Mach 0.9.",
  "results": [
   {
    "name": "Installed thrust M1.10 13100 ft",
-   "us": "200 lbf",
-   "si": "888 N",
+   "us": "189 lbf",
+   "si": "840 N",
    "source": "propulsion/deck/p1000_summary.json"
   },
   {
-   "name": "T/D M1.10 13100 ft (map range)",
-   "us": "1.11 (0.90 to 1.11)",
+   "name": "T/D M1.10 13100 ft (Rev E duct; map range; old 1.5 % duct; short throat)",
+   "us": "1.05 (0.85 to 1.05; 1.11; 1.07)",
    "si": "",
-   "source": "propulsion/deck/p1000_summary.json; analysis/revE_perf.json"
+   "source": "propulsion/deck/p1000_summary.json; analysis/revE_perf.json; inlet_nozzle PR #27"
   },
   {
    "name": "Installed thrust M1.10 16400 ft",
-   "us": "185 lbf",
-   "si": "822 N",
+   "us": "174 lbf",
+   "si": "775 N",
    "source": "propulsion/deck/p1000_summary.json"
   },
   {
-   "name": "T/D M1.10 16400 ft (map range)",
-   "us": "1.16 (0.99 to 1.16)",
+   "name": "T/D M1.10 16400 ft (Rev E duct; map range; old 1.5 % duct; short throat)",
+   "us": "1.10 (0.93 to 1.10; 1.16; 1.12)",
    "si": "",
-   "source": "propulsion/deck/p1000_summary.json; analysis/revE_perf.json"
+   "source": "propulsion/deck/p1000_summary.json; analysis/revE_perf.json; inlet_nozzle PR #27"
   },
   {
    "name": "Installed thrust M1.20 16400 ft",
-   "us": "194 lbf",
-   "si": "863 N",
+   "us": "183 lbf",
+   "si": "814 N",
    "source": "propulsion/deck/p1000_summary.json"
   },
   {
-   "name": "T/D M1.20 16400 ft (map range)",
-   "us": "1.11 (0.89 to 1.12)",
+   "name": "T/D M1.20 16400 ft (Rev E duct; map range; old 1.5 % duct; short throat)",
+   "us": "1.05 (0.84 to 1.06; 1.11; 1.08)",
    "si": "",
-   "source": "propulsion/deck/p1000_summary.json; analysis/revE_perf.json"
+   "source": "propulsion/deck/p1000_summary.json; analysis/revE_perf.json; inlet_nozzle PR #27"
   },
   {
    "name": "Turbine-exit total temperature, static (calibrated)",
@@ -49,14 +49,14 @@
   },
   {
    "name": "Probe-to-total EGT offset (unmeasured)",
-   "us": "112 K (201 F)",
-   "si": "",
+   "us": "201 F",
+   "si": "112 K",
    "source": "p1000_deck.py; rig Q2"
   }
  ],
  "tables": [
   {
-   "caption": "TBL 6.1 Installed-factor 0.935 T/D with compressor-map uncertainty (thrust uninstalled, lbf; drag Rev E CFD-corrected)",
+   "caption": "TBL 6.1 T/D with compressor-map uncertainty and duct scenarios (installation 0.935; thrust uninstalled, lbf; drag Rev E CFD-corrected)",
    "head": [
     "Altitude",
     "Mach",
@@ -64,99 +64,109 @@
     "Map range lbf",
     "Probe EGT F",
     "Drag lbf",
-    "T/D",
-    "T/D range"
+    "T/D (Rev E duct)",
+    "T/D map range",
+    "T/D old duct / short throat"
    ],
    "rows": [
     [
      "13100 ft",
      "1.02",
-     "205",
-     "175 to 205",
+     "193",
+     "165 to 194",
      "1382",
      "160",
-     "1.19",
-     "1.02 to 1.19"
+     "1.13",
+     "0.96 to 1.13",
+     "1.19 / 1.15"
     ],
     [
      "13100 ft",
      "1.10",
-     "213",
-     "174 to 214",
+     "202",
+     "164 to 202",
      "1374",
      "180",
-     "1.11",
-     "0.90 to 1.11"
+     "1.05",
+     "0.85 to 1.05",
+     "1.11 / 1.07"
     ],
     [
      "13100 ft",
      "1.20",
-     "221",
-     "171 to 227",
+     "210",
+     "161 to 215",
      "1344",
      "197",
-     "1.05",
-     "0.81 to 1.08"
+     "0.99",
+     "0.76 to 1.02",
+     "1.05 / 1.02"
     ],
     [
      "16400 ft",
      "1.02",
-     "188",
-     "169 to 188",
+     "177",
+     "159 to 177",
      "1382",
      "142",
-     "1.24",
-     "1.12 to 1.24"
+     "1.17",
+     "1.05 to 1.17",
+     "1.24 / 1.20"
     ],
     [
      "16400 ft",
      "1.10",
-     "198",
-     "169 to 198",
+     "186",
+     "158 to 186",
      "1382",
      "159",
-     "1.16",
-     "0.99 to 1.16"
+     "1.10",
+     "0.93 to 1.10",
+     "1.16 / 1.12"
     ],
     [
      "16400 ft",
      "1.20",
-     "207",
-     "167 to 208",
+     "196",
+     "157 to 197",
      "1366",
      "174",
-     "1.11",
-     "0.89 to 1.12"
+     "1.05",
+     "0.84 to 1.06",
+     "1.11 / 1.08"
     ],
     [
      "19700 ft",
      "1.02",
-     "173",
-     "163 to 173",
+     "162",
+     "153 to 162",
      "1382",
      "125",
-     "1.30",
-     "1.22 to 1.30"
+     "1.22",
+     "1.14 to 1.22",
+     "1.30 / 1.25"
     ],
     [
      "19700 ft",
      "1.10",
-     "181",
-     "163 to 181",
+     "170",
+     "152 to 170",
      "1382",
      "140",
-     "1.21",
-     "1.09 to 1.21"
+     "1.14",
+     "1.02 to 1.14",
+     "1.21 / 1.17"
     ],
     [
      "19700 ft",
      "1.20",
-     "193",
-     "161 to 193",
+     "181",
+     "151 to 181",
      "1382",
      "153",
-     "1.17",
-     "0.98 to 1.17"
+     "1.10",
+     "0.92 to 1.10",
+     "1.17 / 1.13"
     ]
    ]
   }
@@ -164,7 +174,7 @@
  "figures": [
   {
    "path": "figures/fig1_thrust_fuel.png",
-   "caption": "FIG 6.1 Installed thrust and fuel flow vs Mach and altitude (baseline, 100 % rpm)",
+   "caption": "FIG 6.1 Installed thrust and fuel flow vs Mach and altitude (baseline, 100 % rpm, Rev E duct)",
    "source": "propulsion/run_all.py"
   },
   {
@@ -173,7 +183,7 @@
    "source": "propulsion/run_all.py"
   }
  ],
- "body_md": "Calibration: thrust 1,100 N (247 lbf) and SFC 0.136 kg/N/h fix turbine efficiency (0.794) and T4 (1025 C) for an assumed compressor efficiency 0.74; the choked fixed nozzle is matched at each flight condition and the ECU trims rpm if probe EGT would exceed 750 C. Installation losses (0.935 total) are an assumed budget, except inlet recovery. ECU, start, fuel and electrical requirements follow the JetCat datasheets: 4S LiPo 5 Ah, 25 A / 220 W start peak, 400 mAh per start, 3,200 mL/min maximum fuel flow, bleed-air tank pressurisation with a 0.4 bar relief valve, operation limited to 0.9 Mach and 32,800 ft, starts to 19,700 ft and 490 ft/s. The rig plan (docs/thrust_rig_test_plan.md) has predicted gross thrust, air flow and EGT for flight-equivalent plenum conditions, plenum design, instrumentation, stop rules and decisions.",
+ "body_md": "Calibration: thrust 1,100 N (247 lbf) and SFC 0.136 kg/N/h fix turbine efficiency (0.794) and T4 (1025 C) for an assumed compressor efficiency 0.74; the choked fixed nozzle is matched at each flight condition and the ECU trims rpm if probe EGT would exceed 750 C. Flight duct recovery follows the inlet workstream screening model (loss 4.6 % at 9,840 ft, 5.2 % at 16,400 ft). Installation losses (0.935 total) are an assumed budget. ECU, start, fuel and electrical requirements follow the JetCat datasheets: 4S LiPo 5 Ah, 25 A / 220 W start peak, 400 mAh per start, 3,200 mL/min maximum fuel flow, bleed-air tank pressurisation with a 0.4 bar relief valve, operation limited to 0.9 Mach and 32,800 ft, starts to 19,700 ft and 490 ft/s. The rig plan (docs/thrust_rig_test_plan.md) has predicted gross thrust, air flow and EGT for flight-equivalent plenum conditions, plenum design, instrumentation, stop rules and decisions.",
  "sources": [
   {
    "key": "S1",
@@ -194,18 +204,21 @@
    "key": "S6",
    "cite": "MIL-E-5008B inlet recovery fit (unverified primary)",
    "url": ""
+  },
+  {
+   "key": "Inlet",
+   "cite": "Rev E inlet, duct, nozzle workstream (PR #27), inlet_nozzle/REPORT.md",
+   "url": ""
   }
  ],
  "open_items": [
   "Vendor written statement on operation above Mach 0.9 and compressor-face limits",
-  "Measure probe-to-total EGT offset and compressor map on the rig",
+  "Measure probe-to-total EGT offset, compressor map and engine-face recovery on the rig",
   "Vendor tail-cone/nozzle drawing",
-  "Check 1.2 kg accessories allowance for double counting against the 11.0 kg integrated datasheet mass",
+  "Engine mass: datasheet ambiguous on 11.0 vs 11.35 kg; keep 12.55 kg unless weighed",
   "Inlet distortion and surge margin (rig Phase C or CFD)"
  ],
  "source": {
-  "pr": 18,
-  "branch": "claude/project-thread-poci5x",
-  "path": "propulsion/chapter.json"
+  "path": "/home/user/repo/propulsion/chapter.json"
  }
 }

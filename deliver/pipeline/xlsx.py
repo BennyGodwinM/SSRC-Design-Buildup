@@ -1,11 +1,11 @@
 """Workbook: Status, Results (every key result of every chapter), Tables (one sheet per chapter table), Sources."""
-import os
+import os, re
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment
 from .common import *
 HF = Font(name="IBM Plex Mono", bold=True, color="FFFFFF", size=10); HP = PatternFill("solid", fgColor="2F6FEB"); BF = Font(name="IBM Plex Sans", size=10)
 def sheet(wb, name, head, rows):
-    ws = wb.create_sheet(name[:31]); ws.append(head)
+    ws = wb.create_sheet(re.sub(r"[\[\]:*?/\\]", "-", name)[:31]); ws.append(head)
     for c in ws[1]: c.font = HF; c.fill = HP; c.alignment = Alignment(wrap_text=True)
     for r in rows: ws.append(r)
     for row in ws.iter_rows(min_row=2):

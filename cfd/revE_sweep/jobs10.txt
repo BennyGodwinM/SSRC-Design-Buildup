@@ -1,0 +1,4 @@
+wbase 0.6 0.085
+watt 0.6 4 0 0.06
+watt 0.6 -2 0 0.06
+wctl 0.6 0 can10 canard=10 0.06

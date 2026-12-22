@@ -1,20 +1,22 @@
 """NTRS-style technical report (single HTML, print-ready) + PDF."""
 from .common import *
+import re
 CSS = open(os.path.join(os.path.dirname(__file__), "brand.css")).read()
 def chapter_html(c, ref_index):
     h = [f'<section id="ch-{c["id"]}"><h2>{c["num"]} &nbsp;{e(c["title"])}</h2>']
     h.append(f'<div class="meta"><span class="pill {"am" if c["status"]=="skeleton" else ""}">{c["status"].upper()}</span><span class="tag">Owner: {e(c.get("owner","-"))}</span>'
              + (f' <span class="tag">PR #{c["source"]["pr"]}</span>' if c.get("source", {}).get("pr") else "") + '</div>')
+    if c.get("banner"): h.append(f'<p class="banner">{e(c["banner"])}</p>')
     if c["status"] == "skeleton": h.append(f'<p class="scope"><b>Scope when complete:</b> {e(c["scope"])}</p>')
     if c.get("abstract"): h.append(f'<p class="abs">{e(c["abstract"])}</p>')
     if c.get("results"):
         h.append(f'<h3>{c["num"]}.1 &nbsp;Key results</h3>' + table(["Quantity", "US customary", "SI", "Basis / source"],
                  [[r["name"], r.get("us", ""), r.get("si", ""), r.get("source", "")] for r in c["results"]]))
     if c.get("body_md"): h.append(md(c["body_md"]))
-    for i, t in enumerate(c.get("tables", [])): h.append(f'<div class="cap">TBL {c["num"]}.{i+1} &nbsp;{e(t["caption"])}</div>' + table(t["head"], t["rows"]))
+    for i, t in enumerate(c.get("tables", [])): h.append(f'<div class="cap">TBL {c["num"]}.{i+1} &nbsp;{e(re.sub(r"^(TBL|Table)\s*[\d.]+[:.]?\s*", "", t["caption"]))}</div>' + table(t["head"], t["rows"]))
     for i, f in enumerate(c.get("figures", [])):
         u = data_uri(c, f["path"])
-        if u: h.append(f'<figure><img src="{u}" alt="{e(f["caption"])}"><div class="cap">FIG {c["num"]}.{i+1} &nbsp;{e(f["caption"])}' + (f' &nbsp;[{e(f["source"])}]' if f.get("source") else "") + '</div></figure>')
+        if u: h.append(f'<figure><img src="{u}" alt="{e(f["caption"])}"><div class="cap">FIG {c["num"]}.{i+1} &nbsp;{e(re.sub(r"^(FIG|Figure)\s*[\d.]+[:.]?\s*", "", f["caption"]))}' + (f' &nbsp;[{e(f["source"])}]' if f.get("source") else "") + '</div></figure>')
     if c.get("open_items"): h.append('<h3>Open items</h3><ul>' + "".join(f"<li>{e(x)}</li>" for x in c["open_items"]) + "</ul>")
     h.append("</section>"); return "".join(h)
 def build_report(chs, outdir, meta):
@@ -27,8 +29,8 @@ def build_report(chs, outdir, meta):
     st = summary_stats(chs)
     body = "".join(chapter_html(c, None) for c in chs)
     rl = "".join(f'<li><span class="k">[{e(s.get("key", i+1))}]</span> {e(s["cite"])}' + (f' <a href="{e(s["url"])}">{e(s["url"])}</a>' if s.get("url") else "") + "</li>" for i, s in enumerate(refs))
-    html_ = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>SSRC-1 Rev E Technical Report</title><style>{CSS}</style></head><body><main>
-<div class="docpage"><div class="tag">SSRC-1 TECHNICAL REPORT · REV E · {e(meta["date"])}</div><h1>SSRC-1 Supersonic RC Aircraft: Rev E Per-Component Design</h1><div class="rule"></div>
+    html_ = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>SSRC-1 Rev E.6 Technical Report</title><style>{CSS}</style></head><body><main>
+<div class="docpage"><div class="tag">SSRC-1 TECHNICAL REPORT · REV E.6 · {e(meta["date"])}</div><h1>SSRC-1 Supersonic RC Aircraft: Rev E.6 Per-Component Design</h1><div class="rule"></div>
 <table class="ntrs"><tr><th>Report no.</th><td>SSRC1-TR-E-{meta["date"].replace("-","")}</td><th>Status</th><td>DRAFT, {st["complete_pct"]} % of chapters complete</td></tr>
 <tr><th>Author</th><td>Benny (chief engineer) with Claude workstreams</td><th>Units</th><td>US customary, SI in parentheses</td></tr>
 <tr><th>Repository</th><td colspan="3">BennyGodwinM/SSRC-Design-Buildup, deliver/ pipeline build {e(meta["build"])}</td></tr></table>

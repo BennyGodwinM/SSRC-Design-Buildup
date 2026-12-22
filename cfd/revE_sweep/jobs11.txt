@@ -1,0 +1,4 @@
+gcase 1.1 0 A0 params=/mnt/project-files/ssrc1e/caseA/ssrc1_revE_caseA1_w-0.10_c0.045.json,wing_frac=0.6938000638530819,canard_area=0.035,tip_dx=0.0,tipfins=1,tipvar=b_aft60,tipfin_tc=0.030
+gcase 1.1 0 A1 params=/mnt/project-files/ssrc1e/caseA/ssrc1_revE_caseA1_w-0.10_c0.045.json,tip_dx=-0.10,tipfins=1,tipvar=b_aft60,tipfin_tc=0.030
+gcase 1.1 0 A2 params=/mnt/project-files/ssrc1e/caseA/ssrc1_revE_caseA2_w-0.20_c0.035.json,tip_dx=-0.20,tipfins=1,tipvar=b_aft60,tipfin_tc=0.030
+gcase 1.1 0 cnow tipfins=0

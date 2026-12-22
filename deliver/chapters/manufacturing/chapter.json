@@ -1,0 +1,188 @@
+{
+ "id": "manufacturing",
+ "title": "Manufacturing, cost and build plan",
+ "owner": "Plan manufacturing, cost and build",
+ "status": "draft",
+ "abstract": "Part-by-part process plan, tooling, sourced materials list, test articles and three budget options for SSRC-1 Rev E.3. Nominal cash cost $39,474 lean, $74,089 baseline, $166,671 full (no labor or tax); baseline P80 $98,532. Critical path 41 / 36 / 31 weeks. Engine price and Phase B rig air supply are the dominant unquoted items.",
+ "results": [
+  {
+   "name": "Cash cost lean / baseline / full",
+   "us": "$39,474 / $74,089 / $166,671",
+   "si": "",
+   "source": "mfg/out/mfg.json"
+  },
+  {
+   "name": "Baseline cost P50 / P80 / P95",
+   "us": "$92,616 / $98,532 / $104,483",
+   "si": "",
+   "source": "Monte Carlo, mfg/build_mfg.py"
+  },
+  {
+   "name": "Prepreg to buy (T700S 50 in)",
+   "us": "15 yd",
+   "si": "13.7 m2 laid up",
+   "source": "params/ssrc1_revE.json areas, ply counts"
+  },
+  {
+   "name": "Build labor lean / baseline / full",
+   "us": "448 / 368 / 317 h",
+   "si": "",
+   "source": "mfg PARTS table (estimate)"
+  },
+  {
+   "name": "Critical path weeks L / B / F",
+   "us": "41 / 36 / 31",
+   "si": "",
+   "source": "mfg SCHED"
+  }
+ ],
+ "tables": [
+  {
+   "caption": "Budget options",
+   "head": [
+    "",
+    "Lean",
+    "Baseline",
+    "Full"
+   ],
+   "rows": [
+    [
+     "Cash",
+     "$39,474",
+     "$74,089",
+     "$166,671"
+    ],
+    [
+     "P80",
+     "$53,486",
+     "$98,532",
+     "$223,491"
+    ],
+    [
+     "Weeks",
+     "41",
+     "36",
+     "31"
+    ]
+   ]
+  },
+  {
+   "caption": "Test articles (baseline cash)",
+   "head": [
+    "ID",
+    "Article",
+    "Baseline"
+   ],
+   "rows": [
+    [
+     "X1",
+     "Coupons: tension, compression, ILSS, sandwich flatwise, bonded joint (",
+     "$2,500"
+    ],
+    [
+     "X2",
+     "Wing sub-box and root-joint static test to 1.5 x limit (6 g)",
+     "$1,200"
+    ],
+    [
+     "X3",
+     "Fin root and aft-tube moment test (691 N.m; K >= 9.6 kN.m/rad)",
+     "$600"
+    ],
+    [
+     "X4",
+     "Hot-section thermal article: engine bay mock-up, thermocouples, 10 min",
+     "$900"
+    ],
+    [
+     "X5",
+     "Thrust rig Phase A: static stand, load cell, EGT, fuel flow, 2 days",
+     "$3,200"
+    ],
+    [
+     "X6",
+     "Thrust rig Phase B: ram plenum, blower/compressor rental (B2-B5: 50 kW",
+     "$8,500"
+    ],
+    [
+     "X7",
+     "Ground vibration test (GVT) of complete airframe + fin/canard mode che",
+     "$3,500"
+    ],
+    [
+     "X8",
+     "Gear drop/retraction cycling test and brake test rig",
+     "$600"
+    ],
+    [
+     "X9",
+     "Avionics HIL bench, servo-loop frequency response (>= 100-150 rad/s), ",
+     "$1,200"
+    ],
+    [
+     "X10",
+     "Weight and CG determination (three load cells, pendulum for Iyy)",
+     "$300"
+    ],
+    [
+     "X11",
+     "Range, travel, insurance, waivers, chase, recovery crew (test campaign",
+     "$8,000"
+    ]
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "path": "out/fig_cost.png",
+   "caption": "Cash cost by category and option",
+   "source": "mfg/build_mfg.py"
+  },
+  {
+   "path": "out/fig_risk.png",
+   "caption": "Monte Carlo cost distribution",
+   "source": "mfg/build_mfg.py"
+  },
+  {
+   "path": "out/fig_gantt.png",
+   "caption": "Baseline build schedule",
+   "source": "mfg/build_mfg.py"
+  },
+  {
+   "path": "out/fig_hours.png",
+   "caption": "Baseline build labor by group",
+   "source": "mfg/build_mfg.py"
+  }
+ ],
+ "animations": [],
+ "body_md": "Full plan: mfg/SSRC1_RevE_Manufacturing_Plan.html; costed workbook mfg/SSRC1_RevE_Manufacturing_Workbook.xlsx (Costed_BOM, Process_Plan, Schedule, Cost_Risk, Quantities).",
+ "sources": [
+  {
+   "key": "RockWest",
+   "cite": "Rock West Composites, T700S 12K plain-weave 250F prepreg product page, fetched 2026-12-18",
+   "url": "https://www.rockwestcomposites.com/14049-d-group.html"
+  },
+  {
+   "key": "EasyComp",
+   "cite": "Easy Composites, Rohacell 71 IG-F and core materials, fetched 2026-12-18",
+   "url": "https://www.easycomposites.us/core-materials"
+  },
+  {
+   "key": "JetCat",
+   "cite": "JetCat P1000-PRO data sheet V1.2",
+   "url": "https://www.jetcat.de/en/products/produkte/jetcat/kategorien/professional/P1000-PRO"
+  }
+ ],
+ "open_items": [
+  "Obtain JetCat P1000-PRO quote and lead time (price ASSUMED)",
+  "Quote Phase B air-supply rental (ASSUMED)",
+  "Decide oven: own, buy used, or outsource cures",
+  "Benny to confirm CNC/printer envelopes and range choice (drives X11)",
+  "Replace CLASS prices with quotes as they arrive"
+ ],
+ "source": {
+  "pr": 33,
+  "branch": "claude/project-thread-mz18eg",
+  "path": "mfg/chapter.json"
+ }
+}

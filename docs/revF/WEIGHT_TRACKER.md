@@ -75,3 +75,11 @@ OPT-C (P550, ~21-22 kg): idle ~half of P1000 per second (about 3.7 g/s, scaled b
 Definition: single JetCat P550-GH, 2000 K dash reheat (module 3.4 kg bottom-up, customengine PR #92), 6 % rpm rating, M1.05 dash at 9 km (29,500 ft), one dash per flight, 30 s reheat budget, powered return, F.2 airframe until the Rev G vehicle resize reports. F.2 (P1000, 27.52 kg) stays the P1000 reference.
 Survey reproduction (ALT=1, tags P550x1+RH_G*, F.2 bill + 3.4 kg module + 5.65 kg fuel, no levers, no body credit): MTOW 24.53 kg (about 23.5 kg after Rev G levers). P(T/D>=1) at M1.05 for 6/7/8/9/10 km: with 6 % rating (+15 % thrust) 70/83/96/98/100 %; 4 % rating 42/67/86/93/97 %; no rating 13/29/46/64/81 %; reheat gain x1.40 with 6 % rating 19/42/67/81/88 %. Slim-fuselage credit (-8 % drag) adds 5-20 points. At M1.1 with 6 % rating: 41/69/88/95/97 %.
 Open before freezing a Rev G params file: vehicle resize (Rev G thread), reheat bench test, rating/ECU, P550 high-altitude envelope (no JetCat statement), CG and stability floor, six-DOF profile with powered return, range approval for 9 km.
+
+## Rev G.1 collection (started 08:00Z; G.0 frozen 6e808b9, bill 24.94 kg)
+| ID | Change | kg | Owner | Status |
+|---|---|---:|---|---|
+| GA1 | Avionics G.0 (avionics_f/G0_AVIONICS.md, PR #78): engine controller package +0.395 vs 0.30 booked in P08 (+0.095; check reheat pump not double counted with the module row; stock ECU removal -0.10 assumed), 15 km racetrack links replace 20 km booking -0.150, engine pack 4S1P P28A -0.096 | -0.151 net | avionics | BOOK in G.1 (replaces part of G5 +0.19 links) |
+| GA2 | Further avionics low/medium risk | -0.194 | avionics | PROPOSED |
+| GA3 | Further avionics high risk | -0.130 | avionics | PROPOSED (about -0.44 available, -0.57 with high risk) |
+Waiting for: structure, gear, engine thread (module mass, reheat pump double count) and Rev G thread G.0 savings; CFD resize drag. Then G.1 params, rerun chain, MC (revg_mc.py, reve_f_mc).

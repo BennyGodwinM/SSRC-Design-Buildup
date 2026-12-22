@@ -54,3 +54,7 @@ Basis F, joint at M1.05 8 km none/mid/full Reynolds (mass x dash, then x flame x
 | same, tank 4.8 | 24.77 | 58 % | 55/53/47 | 39/38/34 |
 | tank 5.0 and ABM-1 blanket +0.25 | 25.16 | 44 % | 42/40/36 | 30/29/26 |
 Both reports agree the unmeasured items (flame stability, burner efficiency, 6 % rating, Reynolds loss) now carry more of the risk than mass.
+
+## CAD fit (08:42Z, PR #77 branch): tail and swell placeholders for G.2
+GX2 ABM-1 does not fit the G.0 tail (needs 79 mm outer radius to x 2.57 m; boat-tail 72.6 mm at 2.05, 51.5 mm at 2.45, fuselage ends 2.50 m). Options: near-cylindrical 80 mm tail with blunt base, or engine and gear 0.07 m forward with fuller aft tail (lean). G.2 placeholder: tail drag +10 N (+2.5 % of about 400 N), mass +0.05 kg (fuller tail) or +0.15 kg (near-cylindrical). Sensitivity from revg_mc: each 1 % drag is about 3.3 dash points at mid Reynolds (-2.1 % drag = +7 points), so +10 N is about -8 points: joint on the G.2 candidate falls from 48 to about 44 % (mass x dash, mid Reynolds), 35 to 32 % with flame and wall. +0.15 kg mass costs about 4 mass points. CFD to price the real base drag; CG shift from moving the engine forward 0.07 m to be checked by the CAD and stability threads.
+GP1 revised: +30 mm swell gives 11.2 L usable vs 6.9 L needed (tightest avionics clearance 3.7 mm): swell can be trimmed; trimming lowers swell mass and drag (not quantified; CFD).

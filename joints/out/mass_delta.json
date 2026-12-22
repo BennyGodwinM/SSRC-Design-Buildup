@@ -1,0 +1,60 @@
+{
+ "rows": [
+  {
+   "item": "Belly hatch: +1 ply faces local patch (arc 125 deg, 0.33 m, both faces)",
+   "kg": 0.02152832652740783,
+   "note": "2-ply faces (0.28 mm); hatch caps (0.064 kg) already in fuselage list"
+  },
+  {
+   "item": "Side hatches x2: +2 ply faces local patch (arc 90 deg, 0.38 m, both faces)",
+   "kg": 0.11978736965142263,
+   "note": "3-ply faces (0.42 mm) local; caps (0.074 kg) already in list"
+  },
+  {
+   "item": "Hatch hoop bands (2.5 mm CFRP, 2 per hatch x 3 hatches)",
+   "kg": 0.00837,
+   "note": "bands 8 mm x ~45-130 mm arc"
+  },
+  {
+   "item": "Aft-tube lap collar (Ti 0.4 mm x 20 mm, ring)",
+   "kg": 0.018905199810619146,
+   "note": "castellated or continuous: same mass"
+  },
+  {
+   "item": "BMI 4-ply lap doubler (70 mm)",
+   "kg": 0.016728754685694593,
+   "note": "x0.5 over the 0.28 mm face already present"
+  },
+  {
+   "item": "48 x M3 Ti bolts (2 per finger pitch)",
+   "kg": 0.05280000000000001,
+   "note": "1.1 g each ASSUMED, replaces 24 of the 96 flange bolts counted earlier"
+  },
+  {
+   "item": "Delete 24 M3 steel bolts + nuts from fuselage joint line (x=2.5 flange)",
+   "kg": -0.03359999999999999,
+   "note": "1.4 g each ASSUMED"
+  },
+  {
+   "item": "Wing aft root stand-offs (4 units: Ti pad + 18 mm post + 8 mm polyimide break + Ti M4)",
+   "kg": 0.0445588595119906,
+   "note": "11.1 g per unit; lug blocks belong to wing structure (PR #26)"
+  },
+  {
+   "item": "Fin saddle stand-offs (8 units, Ti pad + 18 mm post + 8 mm break + Ti M5)",
+   "kg": 0.12558356158468856,
+   "note": "15.7 g per unit; replaces the 0.10 kg fin-root frame line only in part"
+  },
+  {
+   "item": "Remove fuselage 'fin root frame + fittings' line (replaced by the saddle posts; the CFRP fin rib is fin structure)",
+   "kg": -0.1,
+   "note": "fuselage/data/sizing_lean2.json line 0.10 kg"
+  },
+  {
+   "item": "Horn: Al7075 2.0 mm blade, 24x20x2 base (x2 horns)",
+   "kg": 0.009891200000000001,
+   "note": "per elevon; 2 elevons"
+  }
+ ],
+ "total_kg": 0.2845532717718233
+}

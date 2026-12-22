@@ -8,5 +8,6 @@ Layout (confirmed 10:27Z): engine exit plane x 1.85 m, diffuser 0.15 m, burner 0
 | `40_GATE_B.md` | stepped rating on the sacrificial engine, containment, proof test |
 | `50_CONTROLLER.md` | reheat and rating controller requirements updated for R-lite |
 | `60_BOM.csv` | rig + module bill of materials with price basis |
+| `70_NOZZLE_CV_TEST.md` | low-cost cold-flow test that can prove the nozzle Cv at the flight pressure ratio (the stand cannot) |
 Drawings: `figG1_g2_tail.png`, `figG2_details.png`, `../out/g2_profiles.csv`, `../out/geometry.json`. Verification: `../REPORT_ABM.md`, `../REPORT_ABM_R2.md`, `../REPORT_ABM_R3.md`.
 **Status of numbers:** dimensions are design values; materials, gauges and prices are catalogue-class unless a line says "published". No vendor was contacted. Unproven items are listed at the end of each document. All dimensions in mm (inches in brackets where useful).

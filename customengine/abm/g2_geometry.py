@@ -3,7 +3,7 @@ Required radius = liner r + 0.5 wall + (4 mm fibre + 2 mm aerogel + 0.2 shield +
 Outputs: out/g2_geometry.json, out/g2_profiles.csv (liner and required-envelope radius vs x for CAD), figs/figG1_g2_tail.png, figs/figG2_details.png."""
 import json, csv, math, os, numpy as np
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
-from matplotlib.patches import Rectangle, Circle
+from matplotlib.patches import Rectangle, Circle, Polygon
 HERE = os.path.dirname(os.path.abspath(__file__)); FIG = os.path.join(HERE, "figs")
 BL, AM, TE, CO, VI, INK, MU = "#2F6FEB", "#E0900A", "#139C84", "#D8492F", "#7A63DB", "#0B0C0E", "#5B6068"
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8, "axes.grid": True, "grid.color": "#E3E5E9", "axes.edgecolor": MU})
@@ -39,20 +39,35 @@ for x_e, c, lab in ((1.85, TE, "x_e 1.85 m: diffuser 0.15, burner 0.40, nozzle 0
 a.set_xlabel("fuselage station x, m"); a.set_ylabel("radius, mm"); a.set_xlim(1.8, 2.6); a.set_ylim(40, 90); a.legend(fontsize=6.5, loc="lower left"); a.set_title("FIG G.1  ABM-1 127 mm + O6 + Cv 0.99 nozzle in the G.2 tail", fontsize=8.5)
 f.text(0.01, 0.01, "Skin from the actual G.2 long OML table; required = liner r + 0.5 + 11.2 mm insulation stack (bare nozzle: + 3.0). Source: g2_geometry.py", fontsize=6.3, color=MU); f.tight_layout(rect=(0, 0.03, 1, 1)); f.savefig(os.path.join(FIG, "figG1_g2_tail.png"), dpi=170)
 # details: flameholder face (26 mm V-gutter ring, three struts, staged fuel bars) and Cv 0.99 nozzle petal
-f, ax = plt.subplots(1, 2, figsize=(9.4, 4.2)); a = ax[0]; a.set_aspect("equal"); a.set_xlim(-75, 75); a.set_ylim(-75, 75); a.grid(False)
+f, ax = plt.subplots(1, 2, figsize=(9.8, 4.8)); a = ax[0]; a.set_aspect("equal"); a.set_xlim(-75, 75); a.set_ylim(-80, 80); a.grid(False)
 a.add_patch(Circle((0, 0), 63.5, fc="none", ec=INK, lw=1.6)); ring_r = 63.5-13.0-0.0                               # gutter ring: 26 mm wide V, 30 % blockage -> mean radius
 Rm = 63.5*0.55
-a.add_patch(Circle((0, 0), Rm+13, fc="none", ec=CO, lw=2.2)); a.add_patch(Circle((0, 0), Rm-13, fc="none", ec=CO, lw=2.2)); a.text(0, Rm+16, "V-gutter ring, 26 mm wide, mean Ø%.0f" % (2*Rm), ha="center", fontsize=6.5, color=CO)
+a.add_patch(Circle((0, 0), Rm+13, fc="none", ec=CO, lw=2.2)); a.add_patch(Circle((0, 0), Rm-13, fc="none", ec=CO, lw=2.2)); a.text(0, 76, "V-gutter ring, 26 mm wide, mean Ø%.0f mm (5.0 in bore Ø127 mm)" % (2*Rm), ha="center", va="top", fontsize=6.3, color=CO)
 for ang in (90, 210, 330): a.plot([0, 63.5*math.cos(math.radians(ang))], [0, 63.5*math.sin(math.radians(ang))], color=CO, lw=1.5)
 for i in range(6):
     ang = math.radians(30+60*i); a.plot([0, 57*math.cos(ang)], [0, 57*math.sin(ang)], color=BL, lw=2.0)
     for j in range(5): rr = 57*(j+1)/5.5; a.add_patch(Circle((rr*math.cos(ang), rr*math.sin(ang)), 1.4, fc=AM, ec="none"))
-a.text(0, -70, "6 spray bars x 5 orifices (0.20 mm), fuel only to r 57 mm; two manifolds (core + gutter zone) if staging kept", ha="center", fontsize=6, color=INK); a.set_title("FIG G.2a  flameholder / spray face, view aft (Ø127 mm)", fontsize=8)
-a = ax[1]; a.set_xlim(-10, 190); a.set_ylim(-75, 75); a.grid(False); a.set_aspect("equal")
+a.text(0, -88, "6 spray bars x 5 orifices (0.20 mm; 0.28 mm at r 31 and 41 mm if staged)\nfuel only to r 57 mm; two manifolds if staging kept", ha="center", va="top", fontsize=6.3, color=INK); a.set_title("FIG G.2a  flameholder / spray face, view aft (Ø127 mm)", fontsize=8)
+a = ax[1]; a.set_xlim(-10, 190); a.set_ylim(-95, 95); a.grid(False); a.set_aspect("equal")
 xs = np.linspace(0, 170, 60); rr = 63.5+(45.0-63.5)*xs/170.0
 a.plot(xs, rr, color=INK, lw=1.8); a.plot(xs, -rr, color=INK, lw=1.8); a.plot(xs, rr+0.5+3.0, color=MU, lw=0.8, ls="--"); a.plot(xs, -rr-3.5, color=MU, lw=0.8, ls="--")
 for x0 in (40, 100): a.plot([x0, x0], [-(63.5+(45-63.5)*x0/170)-3, (63.5+(45-63.5)*x0/170)+3], color=VI, lw=0.8)
 a.annotate("", (175, 45), (175, -45), arrowprops=dict(arrowstyle="<->", color=MU)); a.text(178, 0, "Ø90\nthroat", fontsize=6.5, va="center")
-a.text(5, 70, "convergent half-angle %.1f deg, throat radius of curvature >= 45 mm, 8 petals overlapped, leak gap total < 36 mm2" % G["half_angle_deg"], fontsize=5.8)
-a.text(5, -72, "bare outside, 0.2 mm radiation shield 3 mm off petals; throat set to +-2 % at reset", fontsize=6, color=MU); a.set_title("FIG G.2b  Cv 0.99 one-shot nozzle, side section", fontsize=8)
+a.text(-8, 92, "convergent half-angle %.1f deg, throat radius of curvature >= 45 mm\n8 overlapped petals, total leak gap < 36 mm2 (0.06 in2)" % G["half_angle_deg"], fontsize=6.0, va="top")
+a.text(-8, -78, "bare outside, 0.2 mm radiation shield 3 mm off petals\nthroat set to +-2 % at reset; length 170 mm (6.7 in)", fontsize=6.0, color=MU, va="top"); a.set_title("FIG G.2b  Cv 0.99 one-shot nozzle, side section", fontsize=8)
 f.text(0.01, 0.01, "Dimensioned CAD input, not CAD. Source: g2_geometry.py", fontsize=6.3, color=MU); f.tight_layout(rect=(0, 0.03, 1, 1)); f.savefig(os.path.join(FIG, "figG2_details.png"), dpi=170)
+# ---- FIG G.3 general arrangement on the G.2 layout (mm, in)
+f, a = plt.subplots(figsize=(9.8, 4.0)); a.grid(False)
+xr = np.linspace(0, 720, 300); r = np.interp(xr, [0, 150, 550, 720], [52.0, 63.5, 63.5, 45.0]); sk = skin(1.85+xr/1000.0)
+a.fill_between(xr, r+0.5, r+11.7, color="#6fc1b2", alpha=0.55, lw=0); a.fill_between(xr, -r-0.5, -r-11.7, color="#6fc1b2", alpha=0.55, lw=0)
+a.plot(xr, r, color=INK, lw=1.8); a.plot(xr, -r, color=INK, lw=1.8); a.plot(xr, sk, color=MU, lw=1.0, ls="--"); a.plot(xr, -sk, color=MU, lw=1.0, ls="--"); a.text(722, sk[-1], "G.2 skin", fontsize=6.3, color=MU)
+a.add_patch(Rectangle((-70, -57), 70, 114, fc="#E3E5E9", ec=INK, lw=0.8)); a.text(-35, 0, "P550\ntail\n(Ø175)", ha="center", va="center", fontsize=6.5)
+a.plot([124, 124], [-57, 57], color=BL, lw=3); a.text(95, 100, "6 spray bars", color=BL, fontsize=6.5, ha="center")
+for yy in (35, -35): a.add_patch(Polygon([(150, yy), (176, yy+9), (176, yy-9)], fc=AM, ec="none"))
+a.text(290, 96, "V-gutter ring 26 mm (1.0 in) + 3 struts", color=AM, fontsize=6.5, ha="center")
+a.plot([200, 215], [-63.5, -75], color=INK, lw=0.7); a.text(215, -84, "spark plug in the gutter wake", fontsize=6.3)
+for x0, x1, lab in ((0, 150, "diffuser 150 mm (5.9 in)"), (150, 550, "burner 400 mm (15.7 in), Ø127 mm (5.0 in)"), (550, 720, "nozzle 170 mm (6.7 in)")):
+    a.annotate("", (x1, 118), (x0, 118), arrowprops=dict(arrowstyle="<->", color=MU, lw=0.7)); a.text((x0+x1)/2, 123, lab, fontsize=6.5, ha="center")
+a.text(640, -88, "Ø90 mm (3.5 in) wet throat,\n8 petals, 6.2 deg", fontsize=6.3, color=CO, va="top"); a.text(260, -100, "0.5 mm (0.020 in) IN625 liner; insulation stack 11.2 mm (0.44 in) radial; +2 mm tail-skin tolerance from CAD", fontsize=6.3, color=TE, ha="center")
+a.set_xlim(-80, 800); a.set_ylim(-112, 135); a.set_aspect("equal"); a.set_title("FIG G.3  ABM-1 general arrangement, G.2 layout (exit plane x 1.85 m, module ends x 2.57 m)", fontsize=8.5)
+a.set_xlabel("x from the engine flange plane, mm", fontsize=7); f.text(0.01, 0.01, "Dimensioned CAD input, not CAD. Source: g2_geometry.py", fontsize=6.3, color=MU); f.tight_layout(rect=(0, 0.03, 1, 1)); f.savefig(os.path.join(FIG, "figG3_ga.png"), dpi=170)

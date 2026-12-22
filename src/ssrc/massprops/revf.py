@@ -49,6 +49,9 @@ LEV = [
  ("G3", "M", "Rev G: ER-150 retracts (landing mass about 18 kg): gear 1.60 -> 1.50 kg (gear thread must confirm loads)", lambda r: scale_rows(r, lambda i: i.startswith("G"), 1.50/1.60)),
  ("G4", "M", "Rev G: 0.31 m2 drag chute (stop energy scales with mass)", lambda r: scale_rows(r, lambda i: i in ("Y20", "Y21"), 0.31/0.40)),
  ("G5", "M", "Rev G: booked deltas from tracker: avionics A1 +0.20 (dedicated engine pack) and A2 -0.104 (2x HV70 canard), structure S2 +0.097, high-altitude links +0.19", lambda r: add(r, "Y95", "Booked deltas A1+A2+S2+links (WEIGHT_TRACKER)", 0.096+0.097+0.19, 1.2, "EST")),
+ ("G6", "M", "Rev G.1: reheat module booked as M6 (0.7 m duct, 0.5 mm film-cooled liner, one-shot nozzle) gross 3.02 kg + 0.30 kg relight/controller (avionics G0: controller package 0.395, possible 0.2 kg pump overlap) = 3.32 kg; M5 0.5 m duct (2.61 + 0.10) stays an opportunity -0.6 kg pending burner efficiency >= 0.72 (customengine PR #92 REPORT_P550_G0)", lambda r: setkg(r, "P08", 3.02+0.30)),
+ ("G7", "M", "Rev G.1: gear PR #81 G.0 1.95 kg incl. chute: gear 1.73 kg (mains ER-200, nose ER-150) + chute 0.22 kg", lambda r: scale_rows(scale_rows(r, lambda i: i.startswith("G"), 1.73/1.50), lambda i: i in ("Y20", "Y21"), 0.22/(0.25*0.31/0.40))),
+ ("G8", "M", "Rev G.1: avionics G0 net -0.151 kg against the G.0 bill (engine controller +0.095 vs 0.30 in P08, 15 km links -0.150, 4S1P P28A pack -0.096): booked deltas row 0.383 -> 0.232", lambda r: setkg(r, "Y95", 0.383-0.151)),
  ("X1", "H", "Delete recovery parachute (0.40 kg); Boom/FAA range requirement unresolved", lambda r: drop(r, lambda q: q["id"] in ("Y20", "Y21"))),
 ]
 def harness(r): return add(r, "Y92", "Wiring harness (avionics PR #78: 0.361 kg excludes engine power and gear wiring; ~0.015 overlap)", 0.34, 1.2, "EST")
@@ -56,7 +59,7 @@ def harness(r): return add(r, "Y92", "Wiring harness (avionics PR #78: 0.361 kg 
 def apply(rows, rf):
     """rf = P["revF"]: dict(levers=[ids] or None for all, sL, sS, fuel_kg)."""
     rows = harness(rows); want = rf.get("levers")
-    NEW = ("N1", "N2", "N3", "N4", "N5", "G2", "G3", "G4", "G5")   # F.2 levers: only when listed explicitly (keeps F.1 reproducible)
+    NEW = ("N1", "N2", "N3", "N4", "N5", "G2", "G3", "G4", "G5", "G6", "G7", "G8")   # F.2 levers: only when listed explicitly (keeps F.1 reproducible)
     for lid, risk, nm, fn in LEV:
         if (want is None and lid not in NEW) or (want is not None and lid in want): rows = fn(rows)
     sL, sS = rf.get("sL", 1.0), rf.get("sS", 1.0); m0 = sum(r["kg"] for r in rows)

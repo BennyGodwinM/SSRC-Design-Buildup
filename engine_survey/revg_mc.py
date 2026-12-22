@@ -33,6 +33,21 @@ for M in (1.02, 1.05, 1.1):
         td = (F/D)[ok]; pd = float((td >= 1).mean())
         # joint = P(mass) x P(dash) (independent draws): compute exactly
         out["dash"][f"{M}_{h}"] = dict(p_dash=pd, td_p10=float(np.percentile(td, 10)), td_p50=float(np.percentile(td, 50)), joint=pd*out["p_le_25"], gain_cycle=float(gain), T_det=float(pf.thrust(M, h)[0]), D_det=float(pf.drag(M, h, mmid)))
+# ---- G.1 variants: (name, mass shift kg (negative = lighter), drag factor, Reynolds case)  [shifts from WEIGHT_TRACKER / Rev G close-out; ASSUMED independent]
+out["variants"] = {}
+VAR = [("bill", 0.0, 1.0), ("bookable levers (down fins -0.15, hatches -0.12; drag -2.1 %)", -0.27, 0.979), ("+ M5 light module (0.5 m duct, -0.60 kg)", -0.87, 0.979),
+       ("+ M5 + tank 4.5 kg (-1.12 kg incl. bladder)", -1.99, 0.979), ("M5 + tank 5.0 kg (-0.56)", -1.43, 0.979)]
+for nm, dm, dfac in VAR:
+    pm = float(((mt+dm) <= 25).mean()); p50 = float(np.percentile(mt+dm, 50))
+    row = dict(mtow_p50=p50, p_le_25=pm)
+    for case, rscale in (("no_reynolds", 0.0), ("full_reynolds", 1.0), ("mid_reynolds", 0.5)):
+        for M, h in ((1.05, 8000), (1.05, 9000)):
+            F1 = np.array([f(M, h)["F"] for f in S["eng"]])*S["inst"]; ok = np.isfinite(F1); rr = np.random.default_rng(3)
+            r_dry = dry.perf(M, h, install=1.0)[0]/p1000.perf(M, h, install=1.0)[0]; r_wet = eng.perf(M, h, install=1.0)[0]/p1000.perf(M, h, install=1.0)[0]; gain = r_wet/r_dry/eng.rating_gain
+            F = F1*r_dry*(1+(gain-1)*rr.triangular(0.75, 0.92, 1.08, N))*(1+rr.uniform(0.5, 1.0, N)*(eng.rating_gain-1))*(1-rr.uniform(0, 1, N)*rey[h]*1.3*rscale)
+            td = (F/(pf.drag(M, h, mmid)*dfac*np.clip(rr.normal(1, .06, N), .5, None)))[ok]; pdash = float((td >= 1).mean())
+            row[f"dash_{M}_{h}_{case}"] = pdash; row[f"joint_{M}_{h}_{case}"] = pdash*pm
+    out["variants"][nm] = row
 json.dump(out, open(os.path.join(HERE, "out", "revG_mc.json"), "w"), indent=1)
 print({k: round(v, 3) if isinstance(v, float) else v for k, v in out.items() if k != "dash"})
 for k, v in out["dash"].items(): print(k, {a: round(b, 3) for a, b in v.items()})

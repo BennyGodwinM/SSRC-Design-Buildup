@@ -1,0 +1,11 @@
+pn,description,sourcing,mass_kg_each_side_ASSUMED,process_or_COTS_note
+MG-101,"oleo outer tube 16x1.5 (7075/CFRP wrap, custom)",CUSTOM,0.045,"lathe/tube stock, 7075-T6; COTS alt: none <=12 kg found"
+MG-102,oleo rod 12 mm (Ti 6Al4V or 17-4),CUSTOM,0.038,turned in workshop
+MG-103,knuckle block + 5 mm pin axis x,CUSTOM,0.025,7075 machined; pin 5 mm hardened steel double shear
+MG-104,hub/axle stub + 50 x 20 mm wheel,COTS,0.065,"JP Hobby JP50MMWBS 50 mm wheel with brake, test 36,800 rpm (rating unpublished)"
+MG-105,skew-axis rotary actuator housing 36x22x12,CUSTOM,0.04,servo + worm gear; envelope ASSUMED
+MG-106,down-lock strut + 7075 clevis,CUSTOM,0.04,booked by structure thread
+MG-107,over-centre latch pawl + limit switch,CUSTOM,0.012,COTS micro limit switch; pawl machined
+MG-108,well door 62 x 62 x 0.6 CFRP,CUSTOM,0.006,"flat laminate, 4 plies"
+MG-109,slot door 25 x 40 x 0.6 CFRP,CUSTOM,0.002,flat laminate
+MG-110,"Ti saddle (bonded, bolts secondary)",CUSTOM,0.02,per structure BUILD_STRUCTURE 10.13; mass booked there

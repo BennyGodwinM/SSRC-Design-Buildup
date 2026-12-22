@@ -10,8 +10,8 @@ from . import area as A
 from .gearvar import wing_half_t
 from .study2 import make
 S = O.S
-P = dict(x0=1.59, xc0=1.66, xc1=1.82, xb0=1.96, xb1=2.04, x1=2.26,   # cover start, cover plateau, bulge plateau, end
-         r_cover=0.014, y_leg=0.09, y_wheel=0.115, a_bulge=0.034, b_bulge=0.010, nose_x1=0.765)
+P = dict(x0=1.55, xc0=1.62, xc1=1.82, xb0=1.955, xb1=2.035, x1=2.26,   # cover start, cover plateau, bulge plateau, end
+         r_cover=0.014, y_leg=0.09, y_wheel=0.115, a_bulge=0.034, b_bulge=0.013, nose_x1=0.765)
 def build_side(g, sg, p=P):
     R = lambda x: float(np.interp(x, g.x, g.oml))
     def center(x):

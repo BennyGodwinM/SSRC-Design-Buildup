@@ -2,12 +2,12 @@
 Files: out/oml3d/gear_d2/ (STL+STEP, README, gear_d2_info.json, gear_d2_kin.json, gear_d2_interf.json, gear_d2_fig1.png); scripts geard2.py (shape), geard2_kin.py (kinematics), geard2_fig.py. Copy in /mnt/project-files/cadasm/g2/oml3d/gear_d2/. Datum as `long`: x aft from the nose, y right, z up. SI with US in parentheses for key figures. ASSUMED items are flagged.
 
 ## 1. Outer shape (CFD body)
-Per side one ruled ellipse loft: 14 mm (0.55 in) half-round leg cover x 1.66-1.82 m on the body side outside the skin (ramp 5:1 from x 1.59); blend to the root bulge; bulge 10 mm (0.39 in) below the wing lower surface (local root 23.7 mm), 68 mm wide, plateau x 1.96-2.04 over the 55 mm well (x 1.972-2.028), aft ramp 22:1 to x 2.26. Nose pocket plateau lengthened to x 0.765 m (loft volume 500 vs 448 cm3).
+Per side one ruled ellipse loft: 14 mm (0.55 in) half-round leg cover x 1.62-1.82 m (0.20 m, plateau starts at the actuator, ramp 5:1 from x 1.55) on the body side outside the skin; blend to the root bulge; bulge 13 mm (0.51 in) below the wing lower surface (local root 26.7 mm, was 23.7: +3 mm for the 3 mm vertical clearance), 68 mm wide, plateau x 1.955-2.035 over a 56 mm well (x 1.967-2.023, wheel centred x 1.995), aft ramp 22:1 to x 2.26. Nose pocket plateau lengthened to x 0.765 m (loft volume 500 vs 448 cm3).
 | | gear_d2 | G.0 sponsons |
 |---|---|---|
-| frontal area (pair) | 10.7 cm2 (1.66 in2) bulge-limited; cover 3.1 each | 64 cm2 |
+| frontal area (pair) | 13.9 cm2 (2.15 in2) bulge-limited (was 10.7 before the 3 mm clearance); cover 3.1 each | 64 cm2 |
 | wetted per side | 0.032 m2 | 0.093 |
-| skin mass pair (0.65 kg/m2) | 0.042 kg | 0.122 kg |
+| skin mass pair (0.65 kg/m2) | 0.044 kg | 0.122 kg |
 | fuel volume taken | nose pocket lengthening only, about 0.026 L (half the extra loft volume lies inside the skin); cover and bulge are outside the tank | |
 Interference (OCC, one side): cover/bulge overlaps BODY_OML 76 cm3 and WING_R 95 cm3 by construction (ellipse half inside the skin or wing); no contact with the up-fin. Engine-bay blanket is not touched because the leg is outside the skin.
 
@@ -27,3 +27,11 @@ skins cover+bulge 0.042 (old sponsons 0.122, -0.080); doors 0.016 (well 0.006 ea
 
 ## 5. Open
 Structure items (23.7 mm root, 20:1 ramp, 6-ply rim, spar notch, servo at y 0.14 vs well y 0.09-0.14, up-fin patch inner end y 0.10 vs well): not resolved here, outer shape keeps the well at y 0.0875-0.1425. Move the buried elevon servo outboard to y >= 0.16 only if the wing thickness allows; it does not (thin outboard), so propose the servo moves inboard-aft behind the spar and the up-fin patch inner end to y 0.15. Drawings not produced (CAD part set on G.2 not started); fig1 is a sketch.
+
+## 6. Update 21:20Z (coordinator requests)
+- Plateau now starts at x 1.62 m; STL regenerated. Frontal 13.9 cm2 pair (+3.2 vs first release), skin 0.044 kg pair. Mechanism solids (MG-101..110, ASSUMED sizes, STEP in mech/, extended and stowed assemblies), gear_d2_parts.csv (10 parts, 0.293 kg per side ASSUMED, includes items booked elsewhere), drawing sheet D-G2-GEAR-01.pdf (GA + parts table + kinematic data).
+- Clearance, nominal at the stowed pose: wheel rim to well 3.0 mm each side (56 mm well), wheel to door vertical 3.05 mm, wheel edge to 30% spar 12 mm, leg tube to cover wall 5.3 mm, swept minimum to the body OML 11.8 mm over the swing (the earlier 2.0 mm was the leg centreline at the pivot, which lies on the skin by design inside the cover; leg points within 30% of the leg from the pivot are now excluded and covered by the cover-wall figure). Tolerance stack (leg bend 0.5, pivot play 0.2, layup 1, body flex 1-2, tyre growth 1-4) is not closed by 3 mm against a worst-case tyre growth of 4 mm: needs the brake tap and first-article test below.
+- Knuckle per gear thread: 6 mm pin, cam link travel about 11 mm, over-centre latch with limit switch; mass +0.052 kg pair.
+- Sequencing note for avionics: automatic brake tap to stop the wheel before gear-up (wheel spin-down before the retract command); gear-up only after wheel-speed below threshold.
+- First-article acceptance (drawing note): jig fit of leg and wheel with a swept-envelope check against the as-built well and cover; spun-up tyre test (rpm to 36,800 for growth) in the stowed pose; 50 retraction cycles at 589 N vertical + 235 N side.
+- Not done: COTS register merge (rows are in gear_d2_parts.csv, cadasm/cots_register.csv is not in this branch), full part drawings per part, left-hand mirror STEP.

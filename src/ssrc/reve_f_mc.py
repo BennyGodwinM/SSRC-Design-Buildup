@@ -37,7 +37,7 @@ def run(n=40000, seed=7):
     sens.sort(key=lambda x: -x["swing_mtow_kg"]); out["sens_mtow"] = sens
     # T/D and approach
     try:
-        pf = json.load(open(os.path.join(ROOT, "analysis", "revF_perf.json"))); ev = json.load(open(os.path.join(ROOT, "analysis", "revF_eval.json")))
+        pf = json.load(open(os.path.join(ROOT, "analysis", "rev%s_perf.json" % os.environ.get("SSRC_REV","F")))); ev = json.load(open(os.path.join(ROOT, "analysis", "rev%s_eval.json" % os.environ.get("SSRC_REV","F"))))
         r4 = [r for r in pf["rows"] if r["h"] == 4000.0 and r["M"] == 1.1][0]; T, Dd = r4["T"], r4["D_cfd"]; td0 = T/Dd; Vapp = ev["landing"]["Vapp_kt"]; S = P["wing"]["area"]; CL = ev["landing"]["CLmax_trim"]
         pod = 16.0
         tds = [("Net thrust -/+ 6 % (model sigma)", T*0.94/Dd, T*1.06/Dd), ("Drag +/- 12 % (CFD sigma)", T/(Dd*1.12), T/(Dd*0.88)), ("EGT cap 695 C (-14 N per 10 K, -85 N)", (T-85)/Dd, td0), ("Avionics pod + dorsal FPV fairing drag 25 N (vs 0)", T/(Dd+25.0), td0), ("Engine install loss 0.935 -> 0.90", T*0.90/0.935/Dd, td0), ("Mass +/- 1 kg (induced drag only, ~1 % per kg)", T/(Dd*1.01), T/(Dd*0.99))]
@@ -45,7 +45,12 @@ def run(n=40000, seed=7):
         vs = [("Landing mass +/- 1 kg", Vapp*np.sqrt((P_m(rows)-1.0)/P_m(rows)), Vapp*np.sqrt((P_m(rows)+1.0)/P_m(rows))), ("CLmax(trim) +/- 0.05", Vapp*np.sqrt(CL/(CL+0.05)), Vapp*np.sqrt(CL/(CL-0.05))), ("Wing area +/- 10 %", Vapp/np.sqrt(1.1), Vapp/np.sqrt(0.9))]
         out["approach_base_kt"] = Vapp; out["sens_approach"] = sorted([dict(driver=a, lo=float(l), hi=float(h), swing=float(abs(h-l))) for a, l, h in vs], key=lambda x: -x["swing"])
     except Exception as e: out["td_note"] = "chain outputs missing: %s" % e
-    json.dump(out, open(os.path.join(ROOT, "analysis", "revF_mc_sens.json"), "w"), indent=1)
+    # dash probability, dry vs reheat, from the propulsion thread's wide-prior thrust Monte-Carlo (PR #82): dry median T/D 0.97, P(T/D>=1) 37 % at M1.1, 4 km. Log-normal sigma back-solved from those two numbers; reheat x1.30 (T/D median x1.30), sigma widened +0.015 for the untested reheat module (ASSUMED)
+    from math import log, erf, sqrt
+    Phi = lambda z: 0.5*(1+erf(z/sqrt(2)))
+    z37 = 0.3314; sg = log(1/0.97)/z37; dash = dict(sigma_ln_dry=sg, dry_median=0.97, dry_P_TD_ge_1=Phi(log(0.97)/sg)); sgr = sg+0.015
+    dash.update(reheat_median=0.97*1.30, reheat_sigma_ln=sgr, reheat_P_TD_ge_1=Phi(log(0.97*1.30)/sgr), reheat_penalty_kg=2.7, deterministic_dry_TD_4km=1.09); out["dash_dry_vs_reheat"] = dash
+    json.dump(out, open(os.path.join(ROOT, "analysis", "rev%s_mc_sens.json" % os.environ.get("SSRC_REV","F")), "w"), indent=1)
     md = ["# SSRC-1 Rev F: Monte-Carlo MTOW and sensitivity", "", "Method: `src/ssrc/reve_f_mc.py`. Row uncertainty from the status sigmas in `massprops/model.py` (n=%d), plus lever shortfall (a failed lever puts its saving back; p_fail L 5 %%, M 25 %%, H 50 %%, ASSUMED). Growth allowance is held separately (%.2f kg over the flat contingency)." % (n, gr), "",
           "| MTOW | kg | lb |", "|---|---:|---:|", "| Nominal bill | %.2f | %.1f |" % (out["nominal_kg"], out["nominal_kg"]*2.20462)]
     for k in ("p10", "p50", "p80", "p90"): md.append("| %s | %.2f | %.1f |" % (k.upper(), out["mtow"][k], out["mtow"][k]*2.20462))
@@ -55,7 +60,9 @@ def run(n=40000, seed=7):
         md += ["", "## Sensitivity of T/D at M1.1, 4 km (base %.2f)" % out["td_base_4km_M1p1"], "", "| Driver | low | high |", "|---|---:|---:|"] + ["| %s | %.2f | %.2f |" % (x["driver"], x["lo"], x["hi"]) for x in out["sens_td"]]
         md += ["", "## Sensitivity of approach speed (base %.0f kt)" % out["approach_base_kt"], "", "| Driver | low kt | high kt |", "|---|---:|---:|"] + ["| %s | %.0f | %.0f |" % (x["driver"], x["lo"], x["hi"]) for x in out["sens_approach"]]
     md += ["", "## MTOW against fuel load (six-DOF PR #80 says the full mission needs 5.4-5.9 kg; tank sized 4.5 kg)", "", "| Fuel kg | bill MTOW kg (before growth) |", "|---:|---:|"] + ["| %.1f | %.2f |" % (c["fuel_kg"], c["mtow_kg"]) for c in out["fuel_cases"]]
+    dd = out["dash_dry_vs_reheat"]
+    md += ["", "## Dash probability at M1.1, 4 km: dry vs reheat (propulsion thread wide-prior thrust uncertainty)", "", "| Engine | median T/D | P(T/D >= 1) | MTOW cost |", "|---|---:|---:|---:|", "| Dry P1000 (deterministic model says 1.09) | %.2f | %.0f %% | 0 |" % (dd["dry_median"], 100*dd["dry_P_TD_ge_1"]), "| P1000 + reheat module (x1.30) | %.2f | %.0f %% | +%.1f kg |" % (dd["reheat_median"], 100*dd["reheat_P_TD_ge_1"], dd["reheat_penalty_kg"]), "", "Sigma (log) back-solved from the propulsion numbers (median 0.97, P=37 %%): %.3f; reheat sigma widened by 0.015 (ASSUMED). Until the thrust rig narrows the prior, reheat is the likelier way to make M1.1 but costs 2.7 kg against a rule already exceeded." % dd["sigma_ln_dry"]]
     md += ["", "## Lever realisation (sequential saving, kg)", "", "| Lever | risk | kg |", "|---|---|---:|"] + ["| %s %s | %s | %+.3f |" % (l["id"], l["text"][:70], l["risk"], l["kg"]) for l in out["levers"]]
-    open(os.path.join(ROOT, "docs", "revF", "MC_SENSITIVITY.md"), "w").write("\n".join(md)+"\n"); print("\n".join(md[:16]))
+    open(os.path.join(ROOT, "docs", "revF", "MC_SENSITIVITY%s.md" % ("" if os.environ.get("SSRC_REV","F") == "F" else "_" + os.environ["SSRC_REV"])), "w").write("\n".join(md)+"\n"); print("\n".join(md[:16]))
 def P_m(rows): return sum(r["kg"] for r in rows)-0.85*sum(r["kg"] for r in rows if r["id"] == "U01")   # landing mass: 15 % fuel left
 if __name__ == "__main__": run()

@@ -1,0 +1,116 @@
+{
+ "share_in": 0.845498766432777,
+ "share_out": 0.15450123356722295,
+ "per_deg": {
+  "nominal": 0.8237547892720306,
+  "worst": 1.3984674329501916
+ },
+ "rows": [
+  {
+   "servo": "Volz DA 15-N-12",
+   "peak": 0.6,
+   "kg": 0.03,
+   "V": "12 V",
+   "backlash": "<=0.5 deg (datasheet)",
+   "src": "DA 15-N datasheet",
+   "inboard_nominal_deg": 0.6891762561370137,
+   "inboard_worst_deg": 0.40595313717659715,
+   "outboard_nominal_deg": 3.771475870871121,
+   "outboard_worst_deg": 2.221554280102167
+  },
+  {
+   "servo": "ControMax ServoMax20HD",
+   "peak": 2.35,
+   "kg": 0.156,
+   "V": "28 V",
+   "backlash": "not published",
+   "src": "ServoMax20HD page",
+   "inboard_nominal_deg": 2.6992736698699704,
+   "inboard_worst_deg": 1.5899831206083388,
+   "outboard_nominal_deg": 14.771613827578559,
+   "outboard_worst_deg": 8.701087597066822
+  },
+  {
+   "servo": "ControMax ServoMax25AD",
+   "peak": 4.22,
+   "kg": 0.26,
+   "V": "28 V",
+   "backlash": "not published",
+   "src": "ServoMax25AD page",
+   "inboard_nominal_deg": 4.84720633483033,
+   "inboard_worst_deg": 2.8552037314753997,
+   "outboard_nominal_deg": 26.526046958460217,
+   "outboard_worst_deg": 15.624931770051909
+  },
+  {
+   "servo": "Volz DA 26",
+   "peak": 5.0,
+   "kg": 0.27,
+   "V": "28 V",
+   "backlash": "<=0.5 deg (datasheet)",
+   "src": "DA 26 datasheet",
+   "inboard_nominal_deg": 5.743135467808448,
+   "inboard_worst_deg": 3.3829428098049763,
+   "outboard_nominal_deg": 31.428965590592675,
+   "outboard_worst_deg": 18.512952334184725
+  },
+  {
+   "servo": "9imod BLS-HV70KG (hobby, fin thread)",
+   "peak": 6.9,
+   "kg": 0.083,
+   "V": "12 V",
+   "backlash": "unknown (fin thread bench < 0.3 deg)",
+   "src": "PR #28 listing",
+   "inboard_nominal_deg": 7.925526945575658,
+   "inboard_worst_deg": 4.668461077530868,
+   "outboard_nominal_deg": 43.371972515017895,
+   "outboard_worst_deg": 25.547874221174922
+  }
+ ],
+ "options": [
+  {
+   "option": "Baseline in mass model: 4 x DA 26",
+   "inboard": "Volz DA 26",
+   "outboard": "Volz DA 26",
+   "mass_kg": 1.08,
+   "vs_4xDA26": 0.0,
+   "in_worst": 3.3829428098049763,
+   "in_nom": 5.743135467808448,
+   "out_worst": 18.512952334184725,
+   "out_nom": 31.428965590592675
+  },
+  {
+   "option": "Recommended: DA 26 inboard, DA 15-N outboard",
+   "inboard": "Volz DA 26",
+   "outboard": "Volz DA 15-N-12",
+   "mass_kg": 0.6000000000000001,
+   "vs_4xDA26": -0.48,
+   "in_worst": 3.3829428098049763,
+   "in_nom": 5.743135467808448,
+   "out_worst": 2.221554280102167,
+   "out_nom": 3.771475870871121
+  },
+  {
+   "option": "Lighter: ServoMax25AD inboard, DA 15-N outboard",
+   "inboard": "ControMax ServoMax25AD",
+   "outboard": "Volz DA 15-N-12",
+   "mass_kg": 0.5800000000000001,
+   "vs_4xDA26": -0.5,
+   "in_worst": 2.8552037314753997,
+   "in_nom": 4.84720633483033,
+   "out_worst": 2.221554280102167,
+   "out_nom": 3.771475870871121
+  },
+  {
+   "option": "Lightest: 4 x hobby HV70 (backlash unverified)",
+   "inboard": "9imod BLS-HV70KG (hobby, fin thread)",
+   "outboard": "9imod BLS-HV70KG (hobby, fin thread)",
+   "mass_kg": 0.332,
+   "vs_4xDA26": -0.748,
+   "in_worst": 4.668461077530868,
+   "in_nom": 7.925526945575658,
+   "out_worst": 25.547874221174922,
+   "out_nom": 43.371972515017895
+  }
+ ]
+}

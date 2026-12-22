@@ -1,0 +1,280 @@
+{
+ "id": "systems",
+ "title": "Systems and avionics",
+ "owner": "integration rollup",
+ "status": "draft",
+ "abstract": "Avionics and power, fuel and thermal management, landing gear, and the engine installation and flight-control loop that tie them together.",
+ "results": [],
+ "tables": [
+  {
+   "caption": "Key results collected from component chapters",
+   "head": [
+    "Component",
+    "Quantity",
+    "US customary",
+    "SI",
+    "Source"
+   ],
+   "rows": [
+    [
+     "Avionics, servos and power",
+     "Canard worst hinge moment (3 deg, mission)",
+     "34.0 lbf\u00b7in",
+     "3.84 N\u00b7m",
+     "avionics/out/avionics.json"
+    ],
+    [
+     "Avionics, servos and power",
+     "Canard pivot",
+     "0.35 MAC",
+     "",
+     "avionics/src/analysis.py"
+    ],
+    [
+     "Avionics, servos and power",
+     "Actuator mass",
+     "1.65 lb",
+     "0.748 kg",
+     "datasheets"
+    ],
+    [
+     "Avionics, servos and power",
+     "Avionics + power mass",
+     "2.56 lb",
+     "1.159 kg",
+     "avionics/src/analysis.py BOM"
+    ],
+    [
+     "Fuel system and thermal management",
+     "Fuel required (3.7 kg)",
+     "1.22 gal (4.6 L)",
+     "",
+     "analysis/fuel.json"
+    ],
+    [
+     "Fuel system and thermal management",
+     "Bag volume required (incl. unusable, ullage, expansion)",
+     "1.36 gal (5.1 L)",
+     "",
+     "ft_fuel.py"
+    ],
+    [
+     "Fuel system and thermal management",
+     "Bag volume, baseline duct",
+     "1.05 gal (4.0 L)",
+     "",
+     "ft_fuel.py annulus_volume"
+    ],
+    [
+     "Fuel system and thermal management",
+     "Bag volume, 2.8 deg diffuser (OML unchanged)",
+     "1.79 gal (6.8 L)",
+     "",
+     "ft_fuel.py"
+    ],
+    [
+     "Landing gear, takeoff and landing",
+     "Tail scrape angle (limit)",
+     "19.3 deg",
+     "",
+     "gear/geometry.py"
+    ],
+    [
+     "Landing gear, takeoff and landing",
+     "Tip-back angle, landing CG",
+     "19.9 deg (req. >= 15)",
+     "",
+     "geometry.json"
+    ],
+    [
+     "Landing gear, takeoff and landing",
+     "Turnover angle, worst CG",
+     "57.7 deg (req. <= 63)",
+     "",
+     "geometry.json"
+    ],
+    [
+     "Landing gear, takeoff and landing",
+     "Static nose load",
+     "8 to 18 % of weight",
+     "",
+     "geometry.json"
+    ],
+    [
+     "Propulsion and inlet: P1000 cycle deck, installation, ECU, thrust rig",
+     "Installed thrust M1.10 13100 ft",
+     "189 lbf",
+     "840 N",
+     "propulsion/deck/p1000_summary.json"
+    ],
+    [
+     "Propulsion and inlet: P1000 cycle deck, installation, ECU, thrust rig",
+     "T/D M1.10 13100 ft (Rev E duct; map range; old 1.5 % duct; short throat)",
+     "1.05 (0.85 to 1.05; 1.11; 1.07)",
+     "",
+     "propulsion/deck/p1000_summary.json; analysis/revE_perf.json; inlet_nozzle PR #27"
+    ],
+    [
+     "Propulsion and inlet: P1000 cycle deck, installation, ECU, thrust rig",
+     "Installed thrust M1.10 16400 ft",
+     "174 lbf",
+     "775 N",
+     "propulsion/deck/p1000_summary.json"
+    ],
+    [
+     "Propulsion and inlet: P1000 cycle deck, installation, ECU, thrust rig",
+     "T/D M1.10 16400 ft (Rev E duct; map range; old 1.5 % duct; short throat)",
+     "1.10 (0.93 to 1.10; 1.16; 1.12)",
+     "",
+     "propulsion/deck/p1000_summary.json; analysis/revE_perf.json; inlet_nozzle PR #27"
+    ],
+    [
+     "Flight control, SAS and servos",
+     "Peak sensitivity Ms (worst point)",
+     "2.02",
+     "",
+     "analysis/revE_results.json sas_long"
+    ],
+    [
+     "Flight control, SAS and servos",
+     "MC pass 3/4/5 km",
+     "75/90/92 %",
+     "",
+     "analysis/revE_mc.json"
+    ]
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "path": "rollup_avionics_fig1_architecture.png",
+   "caption": "Avionics, servos and power: Avionics, power and actuation architecture.",
+   "source": "chapter X1"
+  },
+  {
+   "path": "rollup_avionics_fig2_hinge.png",
+   "caption": "Avionics, servos and power: Servo authority against dynamic pressure; canard pivot optimum.",
+   "source": "chapter X1"
+  },
+  {
+   "path": "rollup_fuel_thermal_fig1_1_packaging.png",
+   "caption": "Fuel system and thermal management: Fuel bag packaging around the duct",
+   "source": "chapter X7"
+  },
+  {
+   "path": "rollup_fuel_thermal_fig1_2_volume_vs_angle.png",
+   "caption": "Fuel system and thermal management: Bag volume vs diffuser half-angle and duct recovery",
+   "source": "chapter X7"
+  },
+  {
+   "path": "rollup_gear_fig1_side_view.png",
+   "caption": "Landing gear, takeoff and landing: FIG 1.1 Gear geometry and CG range",
+   "source": "chapter X9"
+  },
+  {
+   "path": "rollup_gear_fig2_station_scan.png",
+   "caption": "Landing gear, takeoff and landing: FIG 2.1 Main gear station scan",
+   "source": "chapter X9"
+  },
+  {
+   "path": "rollup_propulsion_fig1_thrust_fuel.png",
+   "caption": "Propulsion and inlet: P1000 cycle deck, installation, ECU, thrust rig: FIG 6.1 Installed thrust and fuel flow vs Mach and altitude (baseline, 100 % rpm, Rev E duct)",
+   "source": "chapter 6"
+  },
+  {
+   "path": "rollup_propulsion_fig2_egt_td.png",
+   "caption": "Propulsion and inlet: P1000 cycle deck, installation, ECU, thrust rig: FIG 6.2 Probe EGT and T/D with compressor-map uncertainty",
+   "source": "chapter 6"
+  },
+  {
+   "path": "rollup_sas_fig_E5_sas.png",
+   "caption": "Flight control, SAS and servos: Short-period and Dutch-roll damping, open loop and with SAS.",
+   "source": "chapter 5"
+  },
+  {
+   "path": "rollup_sas_fig_E7_gust.png",
+   "caption": "Flight control, SAS and servos: Pitch response to a 2 deg alpha gust with servo dynamics.",
+   "source": "chapter 5"
+  }
+ ],
+ "sources": [
+  {
+   "key": "Volz DA 26",
+   "cite": "Volz Servos, DA 26 datasheet (2.7 N\u00b7m rated, 5.0 N\u00b7m peak, 270 g, 12-32 V).",
+   "url": "https://www.unmannedsystemstechnology.com/wp-content/uploads/2016/01/DA-26-Datasheet.pdf"
+  },
+  {
+   "key": "Volz DA 15-N",
+   "cite": "Volz Servos, DA 15-N datasheet (60 N\u00b7cm peak, 30 g, 12 V variant).",
+   "url": "https://www.unmannedsystemstechnology.com/wp-content/uploads/2016/01/DA-15-N-Datasheet.pdf"
+  },
+  {
+   "key": "ServoMax20HD",
+   "cite": "ControMax ServoMax20HD (>=24 kgf\u00b7cm max, <=156 g, 18-32 V).",
+   "url": "https://www.unmannedsystemstechnology.com/company/contromax/servomax20hd/"
+  },
+  {
+   "key": "JetCat",
+   "cite": "JetCat PRO Engines 2024 table (P1000-PRO fuel use 2900 ml/min, EGT 480-720 C)",
+   "url": "https://www.jetcat.de/jetcat/2024/2025/JetCat%20PROEngines%202024.pdf"
+  },
+  {
+   "key": "NTRS 19930090549",
+   "cite": "Recovery factor data, NASA NTRS",
+   "url": "https://ntrs.nasa.gov/api/citations/19930090549/downloads/19930090549.pdf"
+  },
+  {
+   "key": "Incropera",
+   "cite": "Incropera et al., Fundamentals of Heat and Mass Transfer (radiation, conduction, annular convection)",
+   "url": ""
+  },
+  {
+   "key": "Raymer",
+   "cite": "Raymer, Aircraft Design: A Conceptual Approach, AIAA",
+   "url": ""
+  },
+  {
+   "key": "FAR23",
+   "cite": "14 CFR Part 23, 23.471-23.499, 23.725",
+   "url": "https://www.ecfr.gov/current/title-14/part-23"
+  },
+  {
+   "key": "Polhamus",
+   "cite": "Polhamus, NASA TN D-3767, 1966",
+   "url": "https://ntrs.nasa.gov"
+  },
+  {
+   "key": "S1",
+   "cite": "JetCat P1000-PRO Datasheet V1.2 (07/2025)",
+   "url": "https://hepf.com/mediafiles/downloads/JetCat/DataSheet-P1000-PRO-Versions_V1.2.pdf"
+  },
+  {
+   "key": "S2",
+   "cite": "JetCat P1000-PRO Basic Technical Information (2023-01-02)",
+   "url": "https://hepf.com/mediafiles/downloads/JetCat/P1000-BasicTechn-Information-2023-01-02.pdf"
+  },
+  {
+   "key": "S3",
+   "cite": "JetCat PRO Engines 2024 table",
+   "url": "https://www.jetcat.de/jetcat/2024/2025/JetCat%20PROEngines%202024.pdf"
+  },
+  {
+   "key": "analysis",
+   "cite": "analysis/revE_results.json, revE_sas_sim.json, revE_mc.json",
+   "url": ""
+  }
+ ],
+ "open_items": [
+  "[Avionics, servos and power] Servo bandwidth bench test (no vendor publishes it)",
+  "[Avionics, servos and power] q-scheduled control deflection limits in the SAS",
+  "[Fuel system and thermal management] Inlet thread: CFD of the 2.8 deg diffuser duct (recovery, separation).",
+  "[Fuel system and thermal management] Rev E integration thread: choose fuel centroid, re-place wing, adopt inlet.diffuser_half_angle_deg.",
+  "[Landing gear, takeoff and landing] Gear mass is over the allowance; integration thread to find offsets",
+  "[Landing gear, takeoff and landing] Bound low-speed CL with separated-flow CFD (DUST omits vortex lift)",
+  "[Propulsion and inlet: P1000 cycle deck, installation, ECU, thrust rig] Vendor written statement on operation above Mach 0.9 and compressor-face limits",
+  "[Propulsion and inlet: P1000 cycle deck, installation, ECU, thrust rig] Measure probe-to-total EGT offset, compressor map and engine-face recovery on the rig",
+  "[Flight control, SAS and servos] Servo bandwidth (>= 24 Hz) and latency (<= 15 ms) are requirements, not data-sheet facts.",
+  "[Flight control, SAS and servos] Re-run lateral SAS with the CFD body Cn_beta (fin thread)."
+ ],
+ "body_md": "**Avionics, servos and power** (chapter X1). Cube Orange+ with ArduPlane, dual GNSS, dual pitot-static air-data nodes, dual ExpressLRS links, an independent flight-termination board and two 7S P28A packs.\n\n**Fuel system and thermal management** (chapter X7). Rev E fuel did not fit around the inlet duct (1.05 gal (4.0 L) available against 1.36 gal (5.1 L) required).\n\n**Landing gear, takeoff and landing** (chapter X9). A retractable tricycle in three streamlined external bays is the only wheeled concept that holds T/D above 1.0 at M1.1; fixed gear fails (T/D 0.4-0.7).\n\n**Propulsion and inlet: P1000 cycle deck, installation, ECU, thrust rig** (chapter 6). A stand-alone JetCat P1000-PRO cycle deck calibrated to the V1.2 datasheet, with the Rev E duct total-pressure loss from the inlet workstream (4.6 to 5.2 %, not the 1.5 % in the original model), gives installed thrust of 189 lbf (840 N) at M1.1 and 13,100 ft and 174 lbf (775 N) at 16,400 ft: T/D 1.05 and 1.10 against Rev E CFD-corrected drag (1.11 and 1.16 with the old 1.5 % loss; 1.07 and 1.12 with the shorter 2.0 in throat).\n\n**Flight control, SAS and servos** (chapter 5). A rate-and-alpha pitch SAS with a second-order servo and 15 ms latency stabilises every Rev E flight point; peak sensitivity is 2.0 or lower and the stable gain window is at least 1.5x at the transonic and dash points."
+}

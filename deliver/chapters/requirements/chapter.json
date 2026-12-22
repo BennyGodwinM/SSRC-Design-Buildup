@@ -263,8 +263,6 @@
   "O8 Boom M&V protocol"
  ],
  "source": {
-  "pr": 19,
-  "branch": "claude/project-thread-o5oprc",
-  "path": "flighttest/chapter_requirements.json"
+  "path": "/home/user/repo/flighttest/chapter_requirements.json"
  }
 }

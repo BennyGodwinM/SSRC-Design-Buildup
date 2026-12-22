@@ -72,7 +72,7 @@ def _solve(surfs, M, alpha_c=0.0, nc=4, ny=10, c_ref=None, x_ref=0.0):
     # forces (V=1, rho=1): lift per panel = G*dy_true ; true span element = (B_y-A_y)/beta
     Ls = np.zeros(len(surfs)); Ms = np.zeros(len(surfs)); Mom = 0.0; Lt = 0.0
     for g, (A, B, cp, ar), k in zip(G, allp, idx):
-        dL = g*(B[1]-A[1])/beta
+        dL = g*(B[1]-A[1])/beta**2     # Rev F fix: was /beta; Prandtl-Glauert needs a further 1/beta (CL_a rose with M for Helmbold, fell here: AR4 rect. 0.58 of Helmbold at M0.8, now 0.97)
         Ls[k] += dL; Lt += dL; Mom += dL*(0.5*(A[0]+B[0])-x_ref); Ms[k] += dL*0.5*(A[0]+B[0])    # moment of lift about x_ref, nose-up positive for lift ahead of ref
     out = dict(L_surf=Ls, L=Lt, M_nose_up=Mom, x_cp=Ms/Ls)
     return out

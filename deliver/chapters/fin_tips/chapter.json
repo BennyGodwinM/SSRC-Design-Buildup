@@ -1,0 +1,287 @@
+{
+ "id": "fin_tips",
+ "title": "Outboard fins and roll authority (twin up, up/down)",
+ "owner": "Size Rev E fin structure thread",
+ "status": "draft",
+ "abstract": "Roll authority at M1.1 is limited by Cl_beta = -0.56 per rad (tall fin) against Cl_da = 0.053 per rad. Twin up fins at equal Cn_beta cut Cl_beta by only 13 to 18 %; up/down pairs cut it by 73 to 77 % within the ground-clearance limit, at 1.2 to 1.5 times the fin area, 5 to 12 lbf of drag, 0.03 to 0.06 of T/D and 0.2 to 0.4 lb. Neither holds more than 2.1 deg of sideslip with +-5 deg of elevon; more elevon power is the cheaper lever.",
+ "results": [
+  {
+   "name": "Baseline Cl_beta / roll authority (M1.1)",
+   "us": "-0.56 per rad; +-1.5 deg elevon trims beta 0.14 deg, +-5 deg trims 0.48 deg",
+   "si": "Cl_da 0.053 per rad",
+   "source": "fin/results/tipfins.json"
+  },
+  {
+   "name": "Requirement on |Cl_beta| to hold 1 deg sideslip",
+   "us": "<= 0.08 with +-1.5 deg elevon; <= 0.27 with +-5 deg",
+   "si": "3 deg: <= 0.027 / 0.089",
+   "source": "Cl_da delta / beta"
+  },
+  {
+   "name": "Twin up fins, 60 % span",
+   "us": "Cl_beta -0.49 (-13 %), area 1.56 ft2, +8 lbf drag, T/D 1.018",
+   "si": "",
+   "source": "fin/tipfin_struct.py"
+  },
+  {
+   "name": "Up/down pairs, down fin at clearance limit, 60 % span",
+   "us": "Cl_beta -0.13 (-77 %), area 1.76 ft2, +12 lbf drag, T/D 0.998, mass +0.37 lb",
+   "si": "down fin 0.144 m",
+   "source": "fin/tipfin_struct.py"
+  },
+  {
+   "name": "Up/down pairs at 70 % span",
+   "us": "Cl_beta -0.15, area 1.44 ft2, +5 lbf, T/D 1.030, mass +0.18 lb",
+   "si": "",
+   "source": "fin/tipfin_struct.py"
+  },
+  {
+   "name": "Ground clearance (down fin)",
+   "us": "limit 5.7 in at 12 deg pitch, 5 deg roll, 1.2 in margin; touches ground near 13 deg pitch with roll",
+   "si": "0.144 m; at the 19.3 deg tail-scrape angle the limit is 0.04 m",
+   "source": "gear/chapter.json (CG line 0.30 m, main gear x 2.12 m)"
+  }
+ ],
+ "tables": [
+  {
+   "caption": "TBL TIP 1  Layout comparison at equal fin Cn_beta (M1.1, 9,840 ft)",
+   "head": [
+    "layout",
+    "height up / down, in",
+    "total fin area, ft2",
+    "Cl_beta, per rad",
+    "max trimmable beta, deg (1.5 / 5 deg elevon)",
+    "elevon for beta 1 deg, deg",
+    "extra drag, lbf",
+    "T/D M1.1",
+    "mass vs baseline, lb",
+    "wing roll moment ult, lbf ft"
+   ],
+   "rows": [
+    [
+     "baseline centre fin",
+     "20.2 / -",
+     "1.18 (1.00x)",
+     "-0.56",
+     "0.14 / 0.48",
+     "28.6",
+     "0.0",
+     "1.057",
+     "0.00",
+     "502"
+    ],
+    [
+     "twin up at 60 % span",
+     "13.7 / -",
+     "1.56 (1.32x)",
+     "-0.49",
+     "0.16 / 0.55",
+     "24.8",
+     "7.9",
+     "1.018",
+     "-0.13",
+     "435"
+    ],
+    [
+     "up/down at 60 % span",
+     "9.8 / 5.7",
+     "1.76 (1.49x)",
+     "-0.13",
+     "0.62 / 2.06",
+     "6.0",
+     "12.1",
+     "0.998",
+     "+0.37",
+     "99"
+    ],
+    [
+     "twin up at 70 % span",
+     "14.0 / -",
+     "1.28 (1.08x)",
+     "-0.46",
+     "0.17 / 0.58",
+     "23.3",
+     "2.0",
+     "1.047",
+     "-0.12",
+     "409"
+    ],
+    [
+     "up/down at 70 % span",
+     "10.1 / 5.5",
+     "1.44 (1.21x)",
+     "-0.15",
+     "0.53 / 1.76",
+     "7.2",
+     "5.3",
+     "1.030",
+     "+0.18",
+     "120"
+    ]
+   ]
+  },
+  {
+   "caption": "TBL TIP 2  Fin structure, flutter and rudder hinge moment",
+   "head": [
+    "fin (each)",
+    "skin mm",
+    "flutter ratio",
+    "f1 clamped / root soft 0.2, Hz",
+    "min MS",
+    "rudder hinge moment lbf ft"
+   ],
+   "rows": [
+    [
+     "baseline centre",
+     "1.24",
+     "1.30",
+     "90 / 73",
+     "0.70",
+     "11.8"
+    ],
+    [
+     "twin 60 % up",
+     "0.53",
+     "1.30",
+     "198 / 158",
+     "1.59",
+     "7.4"
+    ],
+    [
+     "up/down 60 % up",
+     "0.50",
+     "1.94",
+     "371 / 297",
+     "7.29",
+     "5.3"
+    ],
+    [
+     "up/down 60 % down",
+     "0.50",
+     "4.10",
+     "962 / 780",
+     "46.72",
+     "3.1"
+    ],
+    [
+     "twin 70 % up",
+     "0.77",
+     "1.30",
+     "144 / 114",
+     "0.96",
+     "4.9"
+    ],
+    [
+     "up/down 70 % up",
+     "0.50",
+     "1.57",
+     "290 / 231",
+     "3.04",
+     "3.5"
+    ],
+    [
+     "up/down 70 % down",
+     "0.50",
+     "3.49",
+     "862 / 694",
+     "31.91",
+     "1.9"
+    ]
+   ]
+  },
+  {
+   "caption": "TBL TIP 3  Lower-aspect-ratio centre fin at equal Cn_beta",
+   "head": [
+    "centre fin AR",
+    "area ft2 (ratio)",
+    "root chord in",
+    "Cl_beta",
+    "extra drag lbf"
+   ],
+   "rows": [
+    [
+     "2.4",
+     "1.18 (1.00x)",
+     "13",
+     "-0.56",
+     "0"
+    ],
+    [
+     "2.0",
+     "1.43 (1.21x)",
+     "16",
+     "-0.61",
+     "5"
+    ],
+    [
+     "1.6",
+     "1.86 (1.57x)",
+     "20",
+     "-0.67",
+     "14"
+    ],
+    [
+     "1.3",
+     "3.43 (2.90x)",
+     "30",
+     "-0.92",
+     "47"
+    ],
+    [
+     "1.0",
+     "6.46 (5.45x)",
+     "47",
+     "-1.62",
+     "110"
+    ]
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "path": "fintips/figs/roll_authority.png",
+   "caption": "TIP 1  Cl_beta and maximum trimmable sideslip",
+   "source": "fin/tipfins.py"
+  },
+  {
+   "path": "fintips/figs/layouts.png",
+   "caption": "TIP 2  Rear view of the three layouts with landing ground line",
+   "source": "fin/tipfins.py"
+  },
+  {
+   "path": "fintips/figs/penalties.png",
+   "caption": "TIP 3  Mass, drag and T/D penalties",
+   "source": "fin/tipfin_struct.py"
+  }
+ ],
+ "animations": [],
+ "body_md": "**Question.** The centre fin gives Cl_beta = -0.56 per rad at M1.1. The wing elevons have Cl_da = 0.053 per rad, so +-1.5 deg trims only 0.14 deg of sideslip and +-5 deg trims 0.48 deg. Holding beta = 1 deg needs |Cl_beta| <= 0.08 (+-1.5 deg) or <= 0.27 (+-5 deg). Twin tip fins and up/down tip-fin pairs were sized for equal fin Cn_beta (the fin side-force term of the baseline, in all three states: M1.1, M0.9 and landing). Fin chord is the local wing chord; the model is the stability.py strip theory (Cy = -cla(AR_eff) S_f/S x 0.9), a single up fin gets an endplate factor 1.25 on AR (ASSUMED), an up/down pair acts as one fin of span h_up + h_down.\n\n**Twin up fins do not help.** At 60 % span the fins are 0.35 m tall (centroid 0.13 m above the wing plane against 0.21 m for the centre fin), but they need 1.32x the area, so area times height barely changes: Cl_beta -0.56 -> -0.49. Roll authority stays near zero. They cost 8 lbf of drag (T/D 1.057 -> 1.018) and save 0.13 lb of structure because the loads and the moment arm are smaller.\n\n**Up/down pairs cancel most of Cl_beta, but the down fin is clearance-limited.** Equal up and down heights would cancel it entirely (Cl_beta -0.02, +-1.5 deg trims 3.4 deg), but that needs 0.20 to 0.22 m down fins; at the 12 deg landing attitude with 5 deg of roll only 14 cm fits (gear thread: CG line 0.30 m above ground, main gear at 2.12 m). With the down fin at its limit the residual is Cl_beta -0.13 (-77 %): +-1.5 deg trims 0.62 deg and +-5 deg trims 2.1 deg. Cost: area 1.49x, +12 lbf drag and T/D 0.998 (below 1.0), mass +0.37 lb with two servos kept (both rudders on the up fins give 0.64 of baseline yaw control power). The wing sees about 80 % less roll moment from the fins, because up and down side loads cancel at the wing; the through-spar carries each fin's bending locally. The 70 % span variant is cheaper (area 1.21x, +5 lbf, T/D 1.030) with Cl_beta -0.15.\n\n**At the wing tip itself nothing fits.** The delta tip chord is 0.072 m (2.8 in). Equal-Cn_beta fins there are 0.65 to 0.85 m tall (single) or 0.52 m up with 0.13 m down; infeasible. Moving inboard to 60 to 70 % span gives 0.24 to 0.30 m of chord. A lower-aspect-ratio centre fin does not help either (TBL TIP 3): Cl_beta grows as area x height.\n\n**Structure and flutter.** Each outboard fin sees 185 to 430 lbf of ultimate side force (down fins 55 lbf). Skins are 0.50 to 0.77 mm, flutter ratio >= 1.30, clamped first bending 144 to 371 Hz and 114 to 297 Hz with the soft root (f_root 0.2), all above 67 Hz. These are clamped to a rigid wing. The real constraint is the joint into a 4 % thick wing (13 mm at 60 % span): it needs a local rib or doubler (0.04 kg per fin, included in the mass) and a root stiffness that has not been computed. Not verified: wing local stiffness.\n\n**Conclusion.** Tip fins do not fix roll authority by themselves. Twin up fins cut Cl_beta by 13 to 18 %. Up/down pairs cut it by 73 to 77 % within the ground-clearance limit, yet +-5 deg of elevon still trims only 1.8 to 2.1 deg of sideslip. They cost 0.18 to 0.37 lb of mass, 5 to 12 lbf of drag and 0.03 to 0.06 of T/D. The cheaper lever is more roll control power. With the baseline fin, +-5 deg of elevon needs Cl_da of 0.11 per rad to hold 1 deg of sideslip (0.34 for 3 deg), twice and six times today's 0.053. Recommendation for S&C: keep the centre fin, raise Cl_da to at least 0.11 per rad (larger elevons or canard differential), and add a rudder-aileron interconnect so the SAS keeps beta near 1 deg. Adopt up/down pairs at 70 % span only if the elevon cannot grow, accepting about -0.03 T/D and +0.18 lb.\n",
+ "sources": [
+  {
+   "key": "stability.py",
+   "cite": "src/ssrc/stability.py strip/slender-body lateral derivatives (SSRC-1 repo)",
+   "url": ""
+  },
+  {
+   "key": "Gear",
+   "cite": "gear/chapter.json: CG line height, gear positions, tail scrape angle",
+   "url": ""
+  },
+  {
+   "key": "Perf",
+   "cite": "analysis/revE_perf.json thrust and CFD drag at M1.1",
+   "url": ""
+  }
+ ],
+ "open_items": [
+  "analysis/revE_roll.json from the Rev E thread was not on the PR #12 branch; Cl_da and elevon limits here come from reve_analysis.roll_control (25 % chord, 60 % span). Re-run with the Rev E table when it lands",
+  "Endplate factor 1.25 (single up fin) and wing-tip sidewash are ASSUMED; K_UP = 1.0 raises the area by about 8 percent (fin/results/tipfins_kup1.json)",
+  "Fin-wing junction interference drag and wing-tip vortex effects are not modelled; supersonic fin CLalpha from the slender strip model, not CFD",
+  "Wing local joint stiffness for the outboard fins not computed; needs wing FEA (wingstruct thread)",
+  "Elevon authority is the cheaper lever: needs a roll-control trade (larger elevons, canard differential, rudder-aileron interconnect) before committing to extra fins",
+  "Down fins limit touchdown pitch to about 13 deg with 5 deg roll; gear and tail-scrape budgets would have to be rechecked"
+ ],
+ "source": {
+  "path": "/home/user/repo/fintips/chapter.json"
+ }
+}

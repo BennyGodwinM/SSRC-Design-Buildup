@@ -29,7 +29,7 @@ def build_site(chs, out, meta):
     cards = "".join(f'<div class="card reveal"><b>{e(r.get("us","")).split(" ")[0]}<small style="font-size:13px"> {e(" ".join(r.get("us","").split(" ")[1:]))}</small></b><span>{e(r["name"])}</span></div>' for r in summ.get("results", []))
     prog = "".join(f'<tr><td><a href="review.html#{c["id"]}">{c["num"]} {e(c["title"])}</a></td><td style="width:40%"><div class="bar"><i data-w="{STATUS_PCT[c["status"]]}"></i></div></td><td>{c["status"]}</td></tr>' for c in chs)
     gal = "".join(f'<img loading="lazy" src="{data_uri(c, f["path"])}" alt="{e(f["caption"])}" title="{e(f["caption"])}">' for c in chs for f in c.get("figures", []) if data_uri(c, f["path"]))
-    body = f'''<main><div class="tag">SSRC-1 · Rev E · canard-delta · {meta["date"]}</div><h1>The airplane</h1><div class="rule"></div>
+    body = f'''<main><div class="tag">SSRC-1 · Rev E.6 · canard-delta · {meta["date"]}</div><h1>The airplane</h1><div class="rule"></div>
 <p>{e(summ.get("abstract",""))}</p><div class="cards">{cards}</div>
 <h2>Interactive planform: shock angle vs Mach</h2><p>Drag the slider. The Mach lines from the nose and canard show the shock cone half-angle, μ = asin(1/M), against the wing leading edge: a leading edge inside the Mach cone is subsonic-edge (lower wave drag). Geometry is read from <code>params/ssrc1_revE.json</code>.</p>
 <div class="plan"><svg id="svg" viewBox="-0.1 -0.8 3.3 1.6"></svg></div>
@@ -57,6 +57,7 @@ document.querySelectorAll('.bar i').forEach(i=>setTimeout(()=>i.style.width=i.da
     secs = ""
     for c in chs:
         sec = f'<section id="{c["id"]}" class="reveal"><h2>{c["num"]} {e(c["title"])}</h2><span class="pill {"am" if c["status"]=="skeleton" else ""}">{c["status"]}</span><span class="tag">{e(c.get("owner","-"))}</span>'
+        if c.get("banner"): sec += f'<p class="banner">{e(c["banner"])}</p>'
         sec += f'<p class="scope">{e(c["scope"])}</p>' if c["status"] == "skeleton" else f'<p>{e(c.get("abstract",""))}</p>'
         if c.get("results"): sec += table(["Quantity", "US", "SI", "Source"], [[r["name"], r.get("us", ""), r.get("si", ""), r.get("source", "")] for r in c["results"]])
         for t in c.get("tables", []): sec += f'<div class="cap">{e(t["caption"])}</div>' + table(t["head"], t["rows"])
@@ -74,7 +75,7 @@ document.querySelectorAll('.bar i').forEach(i=>setTimeout(()=>i.style.width=i.da
     slides = ""
     for c in chs:
         items = "".join(f'<li>{e(r["name"])}: <b>{e(r.get("us",""))}</b> {e(r.get("si",""))}</li>' for r in c.get("results", [])[:8])
-        slides += f'<div class="sl"><div class="tag">{c["num"]} · {c["status"]}</div><h2 style="border:0;margin:4px 0">{e(c["title"])}</h2><p>{e(c.get("abstract") or c["scope"])}</p><ul>{items}</ul></div>'
+        slides += f'<div class="sl"><div class="tag">{c["num"]} · {c["status"]}</div><h2 style="border:0;margin:4px 0">{e(c["title"])}</h2><p>{e(c.get("abstract") or c["scope"])}</p>{('<p class="banner">'+e(c["banner"])+'</p>') if c.get("banner") else ""}<ul>{items}</ul></div>'
         for f in c.get("figures", []):
             u = data_uri(c, f["path"])
             if u: slides += f'<div class="sl"><div class="tag">{c["num"]} · figure</div><h3>{e(f["caption"])}</h3><img src="{u}" style="max-height:70vh;max-width:100%"></div>'

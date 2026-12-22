@@ -4,7 +4,7 @@ from .geometry import WingGeom, HERE
 from .fem import WingFEM
 def run(fem=None, tag="base", servo_scale=1.0):
     fem = fem or WingFEM(); fem.masses(); d = os.path.join(HERE, "fea", tag); os.makedirs(d, exist_ok=True)
-    p = fem.write(os.path.join(d, "modal.inp"), mode="modal", nfreq=10); fem.run(p)
+    p = fem.write(os.path.join(d, "modal.inp"), mode="modal", nfreq=10, extra_mass=(fem.fin_masses() if fem.g.slot else None)); fem.run(p)
     txt = open(os.path.join(d, "modal.dat")).read(); fr = []
     m = re.search(r"E I G E N V A L U E   O U T P U T(.*?)(P A R T|\Z)", txt, re.S)
     for l in m.group(1).splitlines():

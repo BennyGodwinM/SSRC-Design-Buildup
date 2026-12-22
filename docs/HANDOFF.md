@@ -128,3 +128,20 @@ Layout C (canard-delta) adopted by the coordinator per the trade study (Benny as
 
 ## Mass basis (2026-12-19, PR #17 merged into the Rev E branch)
 - bom.py is now the single param-driven PR #17 file. E.6 baseline bill of mass 28.46 kg (4.5 kg fuel). Closure (analysis/revE_closure.json) vs the 25.0 kg Boom rule: best case rail + L3 + L4 + L5 25.72 kg (-0.72 kg; -1.88 kg after growth); dolly + skid 25.92 kg; no launch change 27.26 kg. Compare like with like: waiver basis figures quoted without growth/contingency are not the same as the 28.4 kg full bill.
+
+## Baseline merge 2026-12-22 (branch claude/project-thread-u3c10t)
+All 12 open stacked PRs (#31 deliverables, #32 master model, #33 mfg, #34 CFD sweep, #35 canard, #37 mission, #38 SAS, #39 avionics, #41 joints, #43 wing, #45 aero model, #46 DLM flutter) merged into Rev E.6 (231f7cd). Only conflict: `.gitignore` (union kept). No analysis result was edited by hand. One command: `python3 tools/regen.py --list|--stage|--fast|--all|--check`; ownership in `docs/MODEL_MAP.md`. Rev F should branch from this branch, not from 231f7cd.
+
+### Post-merge inconsistencies (compiled from workstream handoffs; not yet fixed, owners must rerun on the E.6 params)
+1. Mass bills: `massprops/bom.py` is authoritative (E.6 baseline 28.46 kg, best rail 25.72, dolly 25.92 vs 25.0 kg rule). `src/ssrc/engine.py` still carries 12.55 kg engine vs bom 12.15; deliver/ notes a 26.77 vs 27.92 kg bill difference; mission/avionics/gear/fuselage/wing inputs are static values in bom.py (refresh when source PRs change).
+2. Deliverables (report/deck/xlsx under `deliver/`, `docs/revE/`, `ssrc1e/`) were not refreshed for E.3-E.6; 11 chapters carry "E.6 CHECK" banners in `deliver/overrides.json`.
+3. CFD geometry confound: `revE_mesh_L3_*` runs use pre-E.3 centre-fin params, tip-fin sweep runs use newer ones; never compare across (cfd/revE_sweep). Transonic mesh convergence unfinished (coarse CD +19 %).
+4. Tip-fin family: three folders (`fin/`, `finbase/`, `fintips/`) and `params/tipfins.json`; centre fin deleted in bom/massprops but older chapters still describe centre fin 0.11 m2.
+5. Wing rework (PR #43) assumes 4 Volz DA26 elevon servos (0.27 kg each); avionics (PR #39) sized elevons for +/-5 deg roll: servo class not reconciled.
+6. DLM flutter (PR #46) and aeroelastics ran on Rev E.3 wing/fin; the wing PR #43 and tip-fin changes postdate it.
+7. Master geometry (`geom/ssrc_master.json`) component snapshots (gear/fuel/wing) predate E.6 params; no regen check run since merge. FreeCAD/OpenVSP imports unverified.
+8. `cfd_pitch_cal` is built from the older alpha=3 CFD; the CFD-sweep thread's converged derivatives are not yet fed through `ssrc.reve calibrate` (check before trusting SM).
+9. Pages: workflow must copy `deliver/site` to `_site/design/` (Gantt thread owned pages.yml; status unknown).
+
+### Regen verification (2026-12-22)
+`python3 tools/regen.py --stage core` on a scratch copy of the merged tree: all 8 steps exit 0 (~18 min; reve_analysis 6 min, reve_sim 40 x 3 altitudes 10 min). `params/ssrc1_revE.json` differs from committed only at float noise (1e-15). `revE_eval/mc/results/sas_sim/closure` json changed (MC reseeding and mass inputs), so committed analysis files are stale relative to a fresh run: closure now prints 27.26 kg, margin -2.36 kg vs the 28.46 kg bom baseline above, and dash SM +56 %; `reve_sim` P(pass) at 3/4 km 0.75/0.90. Not committed; reconcile the closure vs bom mass (item 1) before regenerating committed outputs. Other stages were only smoke-checked (`--check`, entry points exist), not run.

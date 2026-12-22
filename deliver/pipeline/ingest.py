@@ -38,6 +38,10 @@ def main(argv):
         out = sh("gh", "api", "repos/BennyGodwinM/SSRC-Design-Buildup/pulls?state=open&per_page=100", "--jq", '.[]|"\\(.number) \\(.head.ref)"').stdout
         for line in out.splitlines():
             n, b = line.split(); from_pr(b, int(n))
+    if "--tree" in argv:  # scan the checked-out tree (merged workstreams)
+        for dp, dn, fn in os.walk(ROOT):
+            dn[:] = [x for x in dn if x not in (".git", "chapters", "site", "node_modules")]
+            if any(f == "chapter.json" or (f.startswith("chapter_") and f.endswith(".json")) for f in fn) and "deliver" not in os.path.relpath(dp, ROOT).split(os.sep)[:1]: from_path(dp)
     if "--path" in argv:
         for d in argv[argv.index("--path")+1:]: from_path(d)
 if __name__ == "__main__": main(sys.argv[1:])

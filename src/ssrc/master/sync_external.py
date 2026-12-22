@@ -21,6 +21,12 @@ def sync():
         json.dump(dict(_source=dict(branch=br, path=path, commit=sha), data=d), open(os.path.join(EXT, name + ".json"), "w"), indent=1); out[name] = sha[:8]
     return out
 def load(name):
+    """Live merged file (same repo path) first; else the snapshot with its git provenance."""
+    br, path, keep = SOURCES[name]; live = os.path.join(ROOT, path)
+    if os.path.exists(live):
+        d = json.load(open(live))
+        if keep: d = {k: d[k] for k in keep if k in d}
+        return dict(_source=dict(branch="live (merged)", path=path, commit=None), data=d)
     p = os.path.join(EXT, name + ".json")
     return json.load(open(p)) if os.path.exists(p) else None
 if __name__ == "__main__": print(sync())

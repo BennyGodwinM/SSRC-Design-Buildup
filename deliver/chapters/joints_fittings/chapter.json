@@ -1,0 +1,239 @@
+{
+ "id": "joints_fittings",
+ "title": "Structural joints and hot-zone fittings",
+ "owner": "Detail structural joints and hot-zone fittings thread",
+ "status": "draft",
+ "abstract": "Local CalculiX FEA of hatches, the hot/cold joint at 8.2 ft, the wing aft lug and fin root over the hot tube, and the elevon hinge and horn. Open hatches fail and need local 2-3 ply faces. The fin tongue with 0.09 m bolt rows does not fit above the jet pipe; an 8-post stand-off saddle gives 25 kN m/rad. Lug temperature needs Ti bolts, 18 mm post and 8 mm polyimide break (123 C vs 126 C). Net mass +0.63 lb (+0.28 kg).",
+ "results": [
+  {
+   "name": "Belly hatch open, face VM",
+   "us": "44.2 ksi (305 MPa)",
+   "si": "",
+   "source": "joints/out/hatch_results_belly_side.json"
+  },
+  {
+   "name": "Side hatch open, face VM",
+   "us": "69.3 ksi (478 MPa)",
+   "si": "",
+   "source": "joints/out/hatch_results_belly_side.json"
+  },
+  {
+   "name": "Wing lug underside T (Ti bolt, 18 mm post, 8 mm break)",
+   "us": "253 F (123 C)",
+   "si": "",
+   "source": "joints/out/unit_results.json"
+  },
+  {
+   "name": "Fin root K (saddle, 8 posts, series with fuselage)",
+   "us": "19 kip-ft/rad",
+   "si": "25 kN m/rad",
+   "source": "joints/build_docs.py"
+  },
+  {
+   "name": "Net mass change",
+   "us": "+0.627 lb",
+   "si": "+0.285 kg",
+   "source": "joints/out/mass_delta.json"
+  }
+ ],
+ "tables": [
+  {
+   "caption": "Hatch results (ultimate)",
+   "head": [
+    "Hatch",
+    "Case",
+    "Face VM MPa",
+    "MS strength",
+    "lambda1",
+    "x0.30",
+    "MS buckling"
+   ],
+   "rows": [
+    [
+     "belly",
+     "uncut_+M",
+     "72",
+     "+3.89",
+     "3.71",
+     "1.11",
+     "+0.11"
+    ],
+    [
+     "belly",
+     "open_+M",
+     "305",
+     "+0.15",
+     "1.20",
+     "0.36",
+     "-0.64"
+    ],
+    [
+     "belly",
+     "capped_+M",
+     "171",
+     "+1.04",
+     "2.09",
+     "0.63",
+     "-0.37"
+    ],
+    [
+     "belly",
+     "uncut_-M",
+     "70",
+     "+3.98",
+     "8.74",
+     "2.62",
+     "+1.62"
+    ],
+    [
+     "belly",
+     "open_-M",
+     "253",
+     "+0.38",
+     "7.25",
+     "2.17",
+     "+1.17"
+    ],
+    [
+     "belly",
+     "capped_-M",
+     "139",
+     "+1.53",
+     "8.26",
+     "2.48",
+     "+1.48"
+    ],
+    [
+     "side",
+     "uncut_+M",
+     "53",
+     "+5.62",
+     "3.85",
+     "1.16",
+     "+0.16"
+    ],
+    [
+     "side",
+     "open_+M",
+     "478",
+     "-0.27",
+     "0.98",
+     "0.29",
+     "-0.71"
+    ],
+    [
+     "side",
+     "capped_+M",
+     "297",
+     "+0.18",
+     "1.87",
+     "0.56",
+     "-0.44"
+    ],
+    [
+     "belly_tf280",
+     "capped_+M",
+     "101",
+     "+2.48",
+     "3.97",
+     "1.19",
+     "+0.19"
+    ],
+    [
+     "belly_tf280",
+     "capped_-M",
+     "75",
+     "+3.69",
+     "18.36",
+     "5.51",
+     "+4.51"
+    ],
+    [
+     "belly_tf420",
+     "capped_+M",
+     "68",
+     "+4.13",
+     "6.13",
+     "1.84",
+     "+0.84"
+    ],
+    [
+     "belly_tf420",
+     "capped_-M",
+     "50",
+     "+5.96",
+     "30.68",
+     "9.20",
+     "+8.20"
+    ],
+    [
+     "side_tf280",
+     "capped_+M",
+     "168",
+     "+1.09",
+     "3.40",
+     "1.02",
+     "+0.02"
+    ],
+    [
+     "side_tf420",
+     "capped_+M",
+     "113",
+     "+2.09",
+     "5.26",
+     "1.58",
+     "+0.58"
+    ]
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "path": "figs/fig_hatch.png",
+   "caption": "Hatch stress and buckling",
+   "source": "joints/report.py"
+  },
+  {
+   "path": "figs/fig_slip.png",
+   "caption": "Slip joint Ti stress",
+   "source": "joints/report.py"
+  },
+  {
+   "path": "figs/fig_unit.png",
+   "caption": "Lug underside temperature",
+   "source": "joints/report.py"
+  },
+  {
+   "path": "figs/fig_hinge.png",
+   "caption": "Horn root stress and stiffness",
+   "source": "joints/report.py"
+  }
+ ],
+ "animations": [],
+ "body_md": "\n\n1. **Hatches (sandwich lean2 skin, 1-ply faces).** Open hatches fail: belly hatch face stress 315 MPa (46 ksi) in compression and buckling factor 1.2 (ideal), side hatches 488 MPa (71 ksi). The 8 x 2 mm edge caps in the fuselage list are not enough. **Add local face plies: belly 2-ply faces, side hatches 3-ply faces** around the hatch (about 0.150 kg total). With these, face stress 100 MPa (belly) and 113 MPa (side), knocked-down buckling factor 1.2 and 1.6.\n2. **Hot/cold joint at x = 2.50 m.** With the Ti lap shortened to 20 mm and the tube heated to 696 F (369 C), the continuous flange sees 220 MPa (32 ksi) thermal VM if the lap is not film cooled, 73 MPa if it is. Castellated fingers (24, 20 mm) give 182 MPa hot. Under thermal plus ultimate load both reach about 400 MPa remote against 555 MPa allowable at 700 F: MS about +0.35. **Castellation is not what buys margin; lap length, the BMI doubler and the thermal state at the lap are.** Fingers also cost tangential shear stiffness under fin roll torque (30 mm fingers fail). Recommendation: keep the 20 mm lap, 48 Ti M3, either flange type; castellated 20 mm is the hot-case choice (lowest thermal stress, same ultimate margin). Fuselage thread's 24 ksi rigid-joint figure is confirmed (here 32 ksi hot).\n3. **Wing aft lug at x = 2.62 m.** A bolted lug directly on the hot frame reaches 535 C. 3 mm of polyimide is not enough (217 C with a 12 mm post and 5 mm break and A-286 bolt). **The bolt is a heat bridge: a Ti-6Al-4V bolt, 18 mm Ti post and 8 mm polyimide break gets the lug underside to 123 C**, which passes a CFRP lug block (126 C) and misses Al7075 (120 C) by 3 C: use CFRP or Ti lug blocks. Radiation to the lug is not modelled, so the margin is 3 to 6 C only: add a foil shield or move the lug forward. The stand-off axial stiffness (25 MN/m) turns the 0.35 mm radial growth of the hot frame into 11 kN if mounted rigidly: **the lug must have a float of 0.5 mm radial (slotted hole or spherical washer)**.\n4. **Fin root.** The tongue with two bolt rows 0.09 m apart in depth (fin thread, attach.json) does not fit: the tube radius at x = 2.62 m is 2.98 in (75.8 mm) and an assumed 3.2 in (81 mm) diameter jet pipe leaves about 1.0 in (26 mm) of depth. **Replace it by a saddle: 8 stand-off posts, 4 each side at y = +/-1.8 in (45 mm), vertical M5 bolts.** Bolt tension 526 lbf (2,342 N) ultimate, MS +5.1 (A-286, preload and prying not included). Root stiffness: posts 368 kN m/rad, in series with the fuselage local 54 kN m/rad knocked down by 2 gives **25 kN m/rad** against 13 target (9.6 required). Lug (fin rib) underside 131 C at 18 mm post, 5 mm break, Ti bolt; with the 8 mm break 124 C mean and 150 C local maximum (CFRP limit 126 C): the rib needs a local BMI doubler or a Ti bolt-seat plate.\n5. **Elevon hinge and horn.** The 1 mm hinge ear is not the problem (peak 75 MPa, bearing MS above +5). **The horn blade root bending is**: Al7075 1.5 mm blade has MS -0.04 with a fillet Kt of 1.5, and a CFRP horn fails at both thicknesses. Use an Al7075 2.0 mm blade (MS +0.29) or Ti 1.5 mm (MS +0.72). Rotational stiffness 740 to 1,500 N m/rad (550 to 1,100 lbf-ft/rad): compliance at the 6.75 N m hinge-moment cap is 0.4 to 0.5 deg.\n6. **Mass.** Net change +0.627 lb (+0.285 kg) after removing the 0.10 kg fin-root line and 24 flange bolts: see section 7. Mass margin is about 0.2 to 0.3 kg, so the hatch plies (0.15 kg) and stand-offs (0.17 kg) consume most of it; the integration thread must decide.\n\n",
+ "sources": [
+  {
+   "key": "MMPDS-class",
+   "cite": "Ti-6Al-4V and Al7075 typical allowables as used in fus_core.MAT",
+   "url": ""
+  },
+  {
+   "key": "Vespel",
+   "cite": "DuPont Vespel SP-1 data (k 0.35 W/mK)",
+   "url": ""
+  }
+ ],
+ "open_items": [
+  "Radiation to lugs",
+  "Polyimide data at 500 F",
+  "Vendor tail-cone drawing",
+  "Hatch coupon test",
+  "0.5 mm float design with wing thread",
+  "Fuselage hatch/joint/fin-root mass lines to reconcile"
+ ],
+ "source": {
+  "pr": 41,
+  "branch": "claude/project-thread-2gfdyk",
+  "path": "joints/chapter.json"
+ }
+}

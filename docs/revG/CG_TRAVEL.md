@@ -1,0 +1,27 @@
+# G.2 CG travel without ballast (13:30Z) — interim, NOT rebooked
+CG from the rc4 mass table (G2C, 23.96 kg incl. contingency, tank 4.95 kg at centroid x 0.935 m); landing = 0.45 kg left (0.30 reserve + 0.15 unusable). Six-DOF trim window (their numbers): CG 1.50-1.60 m, neutral point about 1.54 m (low-speed CFD, medium mesh, free air, interim). The chain stability model gives a neutral point about 0.29 m further aft (1.83 m at M0.3), so it cannot be used for the absolute window; its derivative with wing position is usable (wing +0.06 m gives NP +0.056 m).
+
+## Finding: the reheat module is booked at x = 2.60 m (beyond the 2.57 m tail)
+Row P08 (revf.py, Rev F placeholder, ASSUMED) has the 2.96 kg module at x 2.60 m. The module is 0.72 m long behind the engine (tail gap 0.72 m), so spans about x 1.85-2.57 and its centroid is about 2.2-2.3 m (nozzle and flame holder aft). Using 2.25 m moves the CG 0.043 m forward at full and 0.053 m forward at landing. This one correction is most of the gap, and it is a booking error in my own table, not a design change.
+
+| Option (cumulative where marked +) | Full CG | Landing CG | Travel |
+|---|---|---|---|
+| As booked (module at 2.60) | 1.496 | 1.626 | 0.130 |
+| Module at its real centroid 2.25 | 1.453 | 1.573 | 0.120 |
+| + reserve fuel in the nose cell (x 0.30) | 1.453 | 1.558 | 0.105 |
+| + tank centroid aft to 1.05 | 1.477 | 1.573 | 0.096 |
+| + 0.75 kg ballast at x 0.3 (the six-DOF fix) | 1.418 | 1.526 | 0.108 |
+| + engine and module forward 0.07 m | 1.429 | 1.543 | 0.114 |
+| + 0.7 kg avionics from x 0.45 to 0.15 | 1.444 | 1.562 | 0.118 |
+| No module move: reserve nose + tank 1.05 + avionics | 1.511 | 1.601 | 0.089 |
+| No module move: 0.75 kg ballast | 1.460 | 1.577 | 0.117 |
+
+## Reading
+- Fuel sequencing and tank shape reduce travel (not position): emptying the aft cells first and keeping the reserve in the nose cell gives -0.015 m at landing, free in mass. Moving the tank centroid aft from 0.935 to 1.05 m (a fuller aft annulus, x 0.9-1.28 m has only about a third of the volume, so 1.0-1.05 is the practical limit) reduces travel by 0.01 m and raises the full CG 0.024 m.
+- Travel cannot be cut below about 0.09 m without moving mass; the window is 0.10 m, so the CG must be placed accurately; the lever that places it is the fuel centroid (full CG) and the module/engine/avionics position (empty CG).
+- With the module at its real position the landing CG is 1.56-1.57 m, inside the window with the sequencing change, but the full CG falls to 1.45-1.48, below the 1.50 lower limit (canard saturated at takeoff rotation). Then aft ballast-free options are: tank centroid aft (+0.024 m), wing position, or accept the module at 2.4 m. Net: the window can be met with no ballast if the module is 2.25-2.40 m, the reserve is in the nose and the tank centroid is 1.0-1.05 m; ballast is not needed.
+- Wing aft by 0.06 m moves NP about +0.056 m (chain derivative), equivalent to moving the whole window aft; it costs nose-gear load margin (axle limit +0.03 to +0.085 m), puts the rear spar frame deeper in the hot bay, and changes the fin arm. Keep as second lever.
+- Costs: module position change 0 kg; nose-cell reserve plumbing (a separate 0.10 L sump with a pickup) about +0.02 kg; tank reshaping 0 to +0.03 kg; avionics move needs harness length (+0.02 kg) and nose space (nose gear at 0.30 m); engine forward 0.07 m is +14 N tail drag (rejected earlier).
+
+## Check needed
+Module mass distribution (liner, flame holder, nozzle, controller, pump) from the afterburner thread; real x of each; the engine x (1.642 is the casing centre at the master station); the six-DOF CG window re-derived with the corrected CG and the fine-mesh neutral point. I have not rebooked P08's x.

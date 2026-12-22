@@ -5,7 +5,7 @@ os.environ["CADFRAME"] = "1"
 sys.path[:0] = ["/home/user/ssrc/invention/p550", "/home/user/ssrc/invention/p550/mc"]
 import bodyopt as B, o1, machcut as MC
 DL = float(os.environ.get("DL", 0.0)); FAIR = os.environ.get("FAIR", "F2")
-cfg = {"none": None, "F0": (1.13, 1.22, 1.62, 1.78, 0.0168), "F2": (1.13, 1.22, 1.62, 1.96, 0.0168), "F4": (1.13, 1.22, 1.62, 1.96, 0.0097)}[FAIR]
+cfg = {"none": None, "F0": (1.13, 1.22, 1.62, 1.78, 0.0168), "F2": (1.13, 1.22, 1.62, 1.96, 0.0168), "F4": (1.13, 1.22, 1.62, 1.96, 0.0097), "A2": (1.205, 1.30, 1.72, 2.10, 0.0192), "A3": (1.255, 1.35, 1.77, 1.96, 0.0192), "A8": (1.255, 1.35, 1.77, 1.96, 0.0128)}[FAIR]
 Af = None; xs = None
 if cfg:
     body = trimesh.load(MC.D3+"BODY_OML.stl"); body.apply_scale(1e-3); fr = [o1.fairing2(*cfg[:4], s, h=cfg[4]) for s in (+1, -1)]

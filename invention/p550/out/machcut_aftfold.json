@@ -1,0 +1,42 @@
+{
+ "R0 clean + spine": {
+  "SM10": 216.8,
+  "SM25": 109.9
+ },
+ "A0 gear thread (nose 1.205, plateau 1.30-1.72, tail 1.815), 32 cm2": {
+  "SM10": 298.6,
+  "SM25": 137.3
+ },
+ "A1 tail ramp 10:1 (tail 1.91)": {
+  "SM10": 288.6,
+  "SM25": 131.2
+ },
+ "A2 tail ramp 20:1 (tail 2.10)": {
+  "SM10": 274.6,
+  "SM25": 119.6
+ },
+ "A3 axle +0.05 m (all +0.05), tail ramp 10:1": {
+  "SM10": 275.3,
+  "SM25": 123.8
+ },
+ "A4 axle +0.085 m, tail ramp 10:1": {
+  "SM10": 263.3,
+  "SM25": 118.3
+ },
+ "A5 axle +0.10 m, tail ramp 10:1": {
+  "SM10": 259.3,
+  "SM25": 116.4
+ },
+ "A6 nose ramp 10:1 (1.11), tail 10:1": {
+  "SM10": 554.9,
+  "SM25": 136.8
+ },
+ "A7 thin wheel 21 cm2, as A0": {
+  "SM10": 273.6,
+  "SM25": 125.3
+ },
+ "A8 thin wheel, axle +0.05, tail 10:1": {
+  "SM10": 259.7,
+  "SM25": 116.5
+ }
+}

@@ -150,6 +150,10 @@ def resolve(P=None, overrides=None):
                fuselage=fus, area_net_closed=dict(units="x [m], S [m2]", data=S_net), inlet=inlet, engine=eng,
                surfaces=[_surf(d.wing, "wing", "wing"), _surf(can, "canard", "canard"), _surf(d.vtail, "fin", "fin", vertical=True)],
                components=dict(_components(P, d), aft_hot_section=_hot_section()), regeneration=["python3 -m ssrc.master.gen_vsp", "python3 -m ssrc.master.gen_freecad", "python3 -m ssrc.master.gen_cfd"])
+    sk = os.environ.get("SSRC_SKIN")        # optional skin override (cadasm/g2/skin_G2_long.json: Rev G.2 packaging skin, fuselage 2.57 m)
+    if sk:
+        K = json.load(open(sk)); out["fuselage"].update(length_m=float(K["length_m"]), stations=K["stations"], max_radius_m=float(max(r for _, r in K["stations"])))
+        out["overrides"] = dict(out.get("overrides") or {}, skin=os.path.basename(sk))
     return out
 
 def write(P=None, path=MASTER_PATH, overrides=None):

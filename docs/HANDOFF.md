@@ -142,3 +142,6 @@ All 12 open stacked PRs (#31 deliverables, #32 master model, #33 mfg, #34 CFD sw
 7. Master geometry (`geom/ssrc_master.json`) component snapshots (gear/fuel/wing) predate E.6 params; no regen check run since merge. FreeCAD/OpenVSP imports unverified.
 8. `cfd_pitch_cal` is built from the older alpha=3 CFD; the CFD-sweep thread's converged derivatives are not yet fed through `ssrc.reve calibrate` (check before trusting SM).
 9. Pages: workflow must copy `deliver/site` to `_site/design/` (Gantt thread owned pages.yml; status unknown).
+
+### Regen verification (2026-12-22)
+`python3 tools/regen.py --stage core` on a scratch copy of the merged tree: all 8 steps exit 0 (~18 min; reve_analysis 6 min, reve_sim 40 x 3 altitudes 10 min). `params/ssrc1_revE.json` differs from committed only at float noise (1e-15). `revE_eval/mc/results/sas_sim/closure` json changed (MC reseeding and mass inputs), so committed analysis files are stale relative to a fresh run: closure now prints 27.26 kg, margin -2.36 kg vs the 28.46 kg bom baseline above, and dash SM +56 %; `reve_sim` P(pass) at 3/4 km 0.75/0.90. Not committed; reconcile the closure vs bom mass (item 1) before regenerating committed outputs. Other stages were only smoke-checked (`--check`, entry points exist), not run.

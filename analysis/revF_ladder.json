@@ -1,0 +1,194 @@
+{
+ "rule_kg": 25.0,
+ "ladder": [
+  {
+   "label": "Rev E.6 bill + harness row",
+   "mass_kg": 28.523198210276195,
+   "mass_lb": 62.882813238339104,
+   "vs25": -3.5231982102761954,
+   "vs25_after_growth": -4.276571236330394,
+   "growth": 0.7533730260541986,
+   "x_cg": 1.7152287683581828
+  },
+  {
+   "label": "+ S1 [L] Tip-fin root patch starts at 34 % chord (FE-proven, structlight W1)",
+   "mass_kg": 28.399198210276197,
+   "mass_lb": 62.6094403583391,
+   "vs25": -3.3991982102761966,
+   "vs25_after_growth": -4.1463712363303955,
+   "growth": 0.7471730260541989,
+   "x_cg": 1.713284070390256
+  },
+  {
+   "label": "+ S2 [L] Tip-fin wing doubler counted twice (fin mass vs wing S24)",
+   "mass_kg": 28.279198210276196,
+   "mass_lb": 62.3448859583391,
+   "vs25": -3.2791982102761956,
+   "vs25_after_growth": -4.020371236330394,
+   "growth": 0.7411730260541987,
+   "x_cg": 1.7101105256364033
+  },
+  {
+   "label": "+ S3 [M] Canard bottom-up vs 6 kg/m2 rule (S25 0.27 -> 0.16)",
+   "mass_kg": 28.169198210276196,
+   "mass_lb": 62.1023777583391,
+   "vs25": -3.169198210276196,
+   "vs25_after_growth": -3.9048712363303935,
+   "growth": 0.7356730260541973,
+   "x_cg": 1.713812951867245
+  },
+  {
+   "label": "+ S4 [L] Gear mount ring 4 -> 2.5 mm (G10)",
+   "mass_kg": 28.086198210276194,
+   "mass_lb": 61.9193942983391,
+   "vs25": -3.0861982102761942,
+   "vs25_after_growth": -3.809421236330394,
+   "growth": 0.7232230260541996,
+   "x_cg": 1.7126125927177935
+  },
+  {
+   "label": "+ S5 [M] Tip-fin hardware 0.060 -> 0.035 kg, rudder horns deleted",
+   "mass_kg": 27.956198210276195,
+   "mass_lb": 61.6327936983391,
+   "vs25": -2.9561982102761952,
+   "vs25_after_growth": -3.6729212363303922,
+   "growth": 0.716723026054197,
+   "x_cg": 1.709131741438142
+  },
+  {
+   "label": "+ S6 [L] Aft Ti/Inconel tube 0.3/0.25 mm (FE-proven)",
+   "mass_kg": 27.846198210276196,
+   "mass_lb": 61.390285498339104,
+   "vs25": -2.846198210276196,
+   "vs25_after_growth": -3.557421236330395,
+   "growth": 0.7112230260541992,
+   "x_cg": 1.7074600821960386
+  },
+  {
+   "label": "+ S7 [M] Mount-ring wall 0.6 mm, longeron caps 6x1.8",
+   "mass_kg": 27.746198210276194,
+   "mass_lb": 61.1698234983391,
+   "vs25": -2.7461982102761944,
+   "vs25_after_growth": -3.452421236330391,
+   "growth": 0.7062230260541966,
+   "x_cg": 1.7074725526691819
+  },
+  {
+   "label": "+ S8 [M] Paint/fastener allowance 0.35 -> 0.25",
+   "mass_kg": 27.646198210276197,
+   "mass_lb": 60.9493614983391,
+   "vs25": -2.6461982102761965,
+   "vs25_after_growth": -3.3374212363303926,
+   "growth": 0.691223026054196,
+   "x_cg": 1.7080783233122026
+  },
+  {
+   "label": "+ S9 [M] Up-fin skin 1.5 -> 1.2 mm (GVT needed)",
+   "mass_kg": 27.586198210276194,
+   "mass_lb": 60.8170842983391,
+   "vs25": -2.5861982102761942,
+   "vs25_after_growth": -3.2744212363303937,
+   "growth": 0.6882230260541995,
+   "x_cg": 1.706440366713691
+  },
+  {
+   "label": "+ V1 [M] Packs 2x7S1P -> 2x3S1P on a 12 V bus (zero energy margin)",
+   "mass_kg": 27.212198210276195,
+   "mass_lb": 59.9925564183391,
+   "vs25": -2.2121982102761955,
+   "vs25_after_growth": -2.8630212363303933,
+   "growth": 0.6508230260541978,
+   "x_cg": 1.7237086775469357
+  },
+  {
+   "label": "+ V2 [M] Lighter GNSS pair",
+   "mass_kg": 27.111198210276196,
+   "mass_lb": 59.7698897983391,
+   "vs25": -2.1111982102761964,
+   "vs25_after_growth": -2.760001236330396,
+   "growth": 0.6488030260541997,
+   "x_cg": 1.7293850986050763
+  },
+  {
+   "label": "+ V3 [M] Y05 hardware double-count with S30/S25",
+   "mass_kg": 27.051198210276194,
+   "mass_lb": 59.637612598339096,
+   "vs25": -2.051198210276194,
+   "vs25_after_growth": -2.6910012363303935,
+   "growth": 0.6398030260541994,
+   "x_cg": 1.7277112849345833
+  },
+  {
+   "label": "+ V4 [M] BECs and carrier",
+   "mass_kg": 27.015198210276196,
+   "mass_lb": 59.558246278339105,
+   "vs25": -2.0151982102761963,
+   "vs25_after_growth": -2.649601236330394,
+   "growth": 0.6344030260541977,
+   "x_cg": 1.7294139415614056
+  },
+  {
+   "label": "+ V5 [H] Canard + 2 inboard elevon servos to 0.083 kg HV servo (bench test gate)",
+   "mass_kg": 26.454198210276196,
+   "mass_lb": 58.321454458339105,
+   "vs25": -1.4541982102761963,
+   "vs25_after_growth": -2.077381236330396,
+   "growth": 0.6231830260541997,
+   "x_cg": 1.7253595688283587
+  },
+  {
+   "label": "+ E1 [M] Engine at data-sheet 11.00 kg (bom 11.35)",
+   "mass_kg": 26.104198210276195,
+   "mass_lb": 57.5498374583391,
+   "vs25": -1.104198210276195,
+   "vs25_after_growth": -1.7203812363303932,
+   "growth": 0.6161830260541983,
+   "x_cg": 1.721342048348883
+  },
+  {
+   "label": "+ E2 [M] Share engine battery with avionics (P02 -> +0.20 kg on pack)",
+   "mass_kg": 25.854198210276195,
+   "mass_lb": 56.9986824583391,
+   "vs25": -0.8541982102761949,
+   "vs25_after_growth": -1.445381236330391,
+   "growth": 0.5911830260541961,
+   "x_cg": 1.7105734108669397
+  },
+  {
+   "label": "+ E3 [M] Oil premixed in fuel: delete P03 (vendor to confirm)",
+   "mass_kg": 25.754198210276197,
+   "mass_lb": 56.778220458339106,
+   "vs25": -0.754198210276197,
+   "vs25_after_growth": -1.3353812363303952,
+   "growth": 0.5811830260541981,
+   "x_cg": 1.7097408219919827
+  },
+  {
+   "label": "+ F1 [M] Fuel load 4.5 -> 4.25 kg (lean ground ops)",
+   "mass_kg": 25.504198210276197,
+   "mass_lb": 56.227065458339105,
+   "vs25": -0.504198210276197,
+   "vs25_after_growth": -1.072881236330396,
+   "growth": 0.5686830260541988,
+   "x_cg": 1.7165097156492017
+  },
+  {
+   "label": "+ G1 [M] Retractable gear at low end of gear-thread range (1.12 kg)",
+   "mass_kg": 24.961551619828267,
+   "mass_lb": 55.03073593210579,
+   "vs25": 0.03844838017173302,
+   "vs25_after_growth": -0.448837657315277,
+   "growth": 0.48728603748701005,
+   "x_cg": 1.7165710865948949
+  },
+  {
+   "label": "+ X1 [H] Delete recovery parachute (0.40 kg); Boom/FAA range requirement unresolved",
+   "mass_kg": 24.56155161982827,
+   "mass_lb": 54.148887932105794,
+   "vs25": 0.4384483801717316,
+   "vs25_after_growth": -0.0013376573152754645,
+   "growth": 0.43978603748700706,
+   "x_cg": 1.701968118064499
+  }
+ ]
+}

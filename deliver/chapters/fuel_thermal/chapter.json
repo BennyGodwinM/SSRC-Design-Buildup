@@ -1,0 +1,478 @@
+{
+ "id": "fuel_thermal",
+ "title": "Fuel system and thermal management",
+ "owner": "Design fuel system and thermal management",
+ "status": "draft",
+ "abstract": "Rev E fuel did not fit around the inlet duct (1.05 gal (4.0 L) available against 1.36 gal (5.1 L) required). A 2.8 deg duct diffuser with the outer mold line unchanged gives 1.79 gal (6.8 L) at -1.2 % duct recovery. A single-feed-group bag with a collector, 4 compartments and no transfer pump is sized; CG travel follows the fuel centroid. Hot-day aero heating peaks at 178 F (81 C) on the skin; the engine bay needs a foil shield, a duct-fed purge slot and a starter cool-down instead of aerogel and Inconel; avionics stay below 158 F (70 C).",
+ "results": [
+  {
+   "name": "Fuel required (3.7 kg)",
+   "us": "1.22 gal (4.6 L)",
+   "si": "",
+   "source": "analysis/fuel.json"
+  },
+  {
+   "name": "Bag volume required (incl. unusable, ullage, expansion)",
+   "us": "1.36 gal (5.1 L)",
+   "si": "",
+   "source": "ft_fuel.py"
+  },
+  {
+   "name": "Bag volume, baseline duct",
+   "us": "1.05 gal (4.0 L)",
+   "si": "",
+   "source": "ft_fuel.py annulus_volume"
+  },
+  {
+   "name": "Bag volume, 2.8 deg diffuser (OML unchanged)",
+   "us": "1.79 gal (6.8 L)",
+   "si": "",
+   "source": "ft_fuel.py"
+  },
+  {
+   "name": "Duct recovery change, 2.8 deg",
+   "us": "-1.2 %",
+   "si": "",
+   "source": "ft_fuel.py duct_loss (screening)"
+  },
+  {
+   "name": "CG travel full to 15 % fuel (fuel at 40 in)",
+   "us": "6.2 in",
+   "si": "157 mm",
+   "source": "reve.RevE"
+  },
+  {
+   "name": "Fuel system mass bottom-up",
+   "us": "1.66 lb",
+   "si": "0.75 kg",
+   "source": "ft_fuel.py mass_budget"
+  },
+  {
+   "name": "Adiabatic wall M1.1 3 km hot day",
+   "us": "183 F",
+   "si": "84 C",
+   "source": "ft_thermal.py"
+  },
+  {
+   "name": "Peak skin, hot day",
+   "us": "178 F",
+   "si": "81 C",
+   "source": "ft_thermal.py skin_fuel"
+  },
+  {
+   "name": "Engine-bay skin, nominal casing, ground, foil + 10 g/s purge (hottest station)",
+   "us": "205 F",
+   "si": "96 C",
+   "source": "ft_thermal.py bay_profile"
+  }
+ ],
+ "tables": [
+  {
+   "caption": "Options for closing the fuel volume gap",
+   "head": [
+    "Option",
+    "Volume [gal]",
+    "Volume [L]",
+    "Centroid [in]",
+    "Duct recovery [%]",
+    "Drag change [N]"
+   ],
+   "rows": [
+    [
+     "O1 baseline",
+     "1.06",
+     "4.0",
+     "45",
+     "+0.0",
+     "0.0"
+    ],
+    [
+     "O2 duct diffuser 3 deg half-angle (OML unchanged)",
+     "2.14",
+     "8.1",
+     "40",
+     "-1.8",
+     "0.0"
+    ],
+    [
+     "O2 duct diffuser 4 deg half-angle (OML unchanged)",
+     "3.30",
+     "12.5",
+     "42",
+     "-4.4",
+     "0.0"
+    ],
+    [
+     "O2 duct diffuser 5 deg half-angle (OML unchanged)",
+     "4.02",
+     "15.2",
+     "43",
+     "-6.9",
+     "0.0"
+    ],
+    [
+     "O3 OML +2 mm radius over tank",
+     "1.45",
+     "5.5",
+     "45",
+     "+0.0",
+     "5.9"
+    ],
+    [
+     "O3 OML +4 mm radius over tank",
+     "1.88",
+     "7.1",
+     "45",
+     "+0.0",
+     "12.3"
+    ],
+    [
+     "O3 OML +6 mm radius over tank",
+     "2.30",
+     "8.7",
+     "45",
+     "+0.0",
+     "19.2"
+    ]
+   ]
+  },
+  {
+   "caption": "CG travel and static-margin change from full to 15 % fuel",
+   "head": [
+    "Fuel centroid [in (m)]",
+    "CG travel [in (mm)]",
+    "dSM M0.3 [pts]",
+    "dSM M1.1 [pts]"
+   ],
+   "rows": [
+    [
+     "39 (1.00)",
+     "6.2 (157)",
+     "28",
+     "27"
+    ],
+    [
+     "47 (1.20)",
+     "5.0 (127)",
+     "23",
+     "22"
+    ],
+    [
+     "55 (1.40)",
+     "3.8 (97)",
+     "17",
+     "17"
+    ],
+    [
+     "63 (1.60)",
+     "2.6 (67)",
+     "12",
+     "12"
+    ],
+    [
+     "71 (1.80)",
+     "1.4 (36)",
+     "7",
+     "6"
+    ],
+    [
+     "79 (2.00)",
+     "0.3 (6)",
+     "1",
+     "1"
+    ]
+   ]
+  },
+  {
+   "caption": "Bottom-up fuel system mass",
+   "head": [
+    "Item",
+    "Mass"
+   ],
+   "rows": [
+    [
+     "Bladder bags, 4 compartments (0.20 mm TPU film, 1.67 m2)",
+     "0.97 lb (0.442 kg)"
+    ],
+    [
+     "Collector/hopper 0.25 L (printed PA12, vane, 2 level pins)",
+     "0.13 lb (0.060 kg)"
+    ],
+    [
+     "Feed line, filter, shutoff, fittings",
+     "0.22 lb (0.100 kg)"
+    ],
+    [
+     "Vent, relief, ground fill and drain fittings",
+     "0.09 lb (0.040 kg)"
+    ],
+    [
+     "Fuel-level sensor (pressure transducer) + wiring",
+     "0.07 lb (0.030 kg)"
+    ],
+    [
+     "Compartment bulkheads/lids (CFRP 0.4 mm)",
+     "0.18 lb (0.080 kg)"
+    ],
+    [
+     "Total",
+     "1.66 lb (0.75 kg)"
+    ],
+    [
+     "Mass-model budget (params fuel_system_kg)",
+     "0.77 lb (0.35 kg)"
+    ],
+    [
+     "Over budget",
+     "0.89 lb (0.40 kg)"
+    ]
+   ]
+  },
+  {
+   "caption": "Peak skin over the engine, F (C)",
+   "head": [
+    "Case",
+    "Protection",
+    "Casing 392 F",
+    "Casing 572 F",
+    "Casing 752 F"
+   ],
+   "rows": [
+    [
+     "Rail",
+     "no shield",
+     "233 (112)",
+     "352 (178)",
+     "488 (253)"
+    ],
+    [
+     "Rail",
+     "foil shield",
+     "163 (73)",
+     "214 (101)",
+     "271 (133)"
+    ],
+    [
+     "Rail",
+     "shield + purge 5 g/s",
+     "152 (66)",
+     "193 (90)",
+     "244 (118)"
+    ],
+    [
+     "Rail",
+     "shield + purge 15 g/s",
+     "132 (55)",
+     "154 (68)",
+     "182 (83)"
+    ],
+    [
+     "Dash M1.1",
+     "no shield",
+     "193 (89)",
+     "208 (98)",
+     "231 (111)"
+    ],
+    [
+     "Dash M1.1",
+     "foil shield",
+     "186 (86)",
+     "190 (88)",
+     "195 (91)"
+    ],
+    [
+     "Dash M1.1",
+     "shield + purge 5 g/s",
+     "186 (86)",
+     "190 (88)",
+     "195 (91)"
+    ],
+    [
+     "Dash M1.1",
+     "shield + purge 15 g/s",
+     "185 (85)",
+     "188 (87)",
+     "191 (88)"
+    ]
+   ]
+  },
+  {
+   "caption": "Post-shutdown soak, peak skin F (C)",
+   "head": [
+    "Casing profile",
+    "Shield",
+    "Cool-down",
+    "Casing start",
+    "Peak skin"
+   ],
+   "rows": [
+    [
+     "nominal",
+     "bare",
+     "0 s",
+     "842 (450)",
+     "431 (222)"
+    ],
+    [
+     "nominal",
+     "bare",
+     "60 s",
+     "302 (150)",
+     "176 (80)"
+    ],
+    [
+     "nominal",
+     "bare",
+     "120 s",
+     "253 (123)",
+     "159 (71)"
+    ],
+    [
+     "nominal",
+     "foil",
+     "0 s",
+     "842 (450)",
+     "280 (138)"
+    ],
+    [
+     "nominal",
+     "foil",
+     "60 s",
+     "302 (150)",
+     "150 (65)"
+    ],
+    [
+     "nominal",
+     "foil",
+     "120 s",
+     "253 (123)",
+     "149 (65)"
+    ],
+    [
+     "high (fuselage thread)",
+     "bare",
+     "0 s",
+     "1017 (547)",
+     "526 (275)"
+    ],
+    [
+     "high (fuselage thread)",
+     "bare",
+     "60 s",
+     "318 (159)",
+     "182 (83)"
+    ],
+    [
+     "high (fuselage thread)",
+     "bare",
+     "120 s",
+     "254 (124)",
+     "159 (71)"
+    ],
+    [
+     "high (fuselage thread)",
+     "foil",
+     "0 s",
+     "1017 (547)",
+     "330 (166)"
+    ],
+    [
+     "high (fuselage thread)",
+     "foil",
+     "60 s",
+     "318 (159)",
+     "152 (66)"
+    ],
+    [
+     "high (fuselage thread)",
+     "foil",
+     "120 s",
+     "254 (124)",
+     "149 (65)"
+    ]
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "path": "figs/fig1_1_packaging.png",
+   "caption": "Fuel bag packaging around the duct",
+   "source": "fuel_thermal/ft_figs.py"
+  },
+  {
+   "path": "figs/fig1_2_volume_vs_angle.png",
+   "caption": "Bag volume vs diffuser half-angle and duct recovery",
+   "source": "fuel_thermal/ft_figs.py"
+  },
+  {
+   "path": "figs/fig1_3_cad.png",
+   "caption": "CAD of bag, collector, duct and engine bay",
+   "source": "fuel_thermal/ft_figs.py"
+  },
+  {
+   "path": "figs/fig2_1_cg_sm.png",
+   "caption": "CG and static margin vs fuel remaining and centroid",
+   "source": "fuel_thermal/ft_figs.py"
+  },
+  {
+   "path": "figs/fig3_1_skin_temp.png",
+   "caption": "Skin and fuel temperature through a flight",
+   "source": "fuel_thermal/ft_figs.py"
+  },
+  {
+   "path": "figs/fig3_2b_profile.png",
+   "caption": "Engine-bay skin temperature profile",
+   "source": "fuel_thermal/ft_figs.py"
+  },
+  {
+   "path": "figs/fig3_3_avionics.png",
+   "caption": "Avionics temperature on the rail",
+   "source": "fuel_thermal/ft_figs.py"
+  }
+ ],
+ "animations": [],
+ "body_md": "Summary\n\n- **Fuel did not fit.** Rev E carries 3.7 kg (8.2 lb, 1.22 gal (4.6 L)) and needs a 1.36 gal (5.1 L) bag (unusable 4 %, ullage 3 %, +40 K expansion). The annulus between the inlet duct and the skin gives 1.05 gal (4.0 L) at the baseline duct. Shell structure of 3-5 mm cuts that further to 2-3 L, matching the mass thread (3.6 L).\n- **Fix:** a duct diffuser half-angle of 2.8 deg (baseline 2.4 deg, 1.6 m long) with the outer mold line unchanged: 1.79 gal (6.8 L) net, 1.32x the requirement. Inlet total-pressure recovery changes -1.2 % (screening). Parameter `inlet.diffuser_half_angle_deg` added to design.py (default off).\n- **CG:** with no transfer pump, CG travel across the burn is set by the fuel centroid. Centroid at 40 in (1.02 m) gives 6.2 in of CG travel; at 71 in (1.8 m) it is 1.4 in. The volume sits at 41 in (1.04 m) because the annulus is largest where the duct is small; moving it aft costs static margin at full fuel (TBL 2.1).\n- **Feed:** positive-expulsion bag, 0.25 L collector at the aft low point, no transfer pump. Dissolved-air release on the climb is the main feed risk (void fraction up to 46 % if all air left solution in 12 s).\n- **Mass:** bottom-up fuel system 1.66 lb (0.75 kg) vs 0.77 lb (0.35 kg) in the mass model: +0.89 lb (0.40 kg). Rev E margin is 0.30 kg.\n- **Aero heating:** adiabatic wall 183 F (84 C) at M1.1, 9,840 ft on a hot day (ISA+45 F); skin peaks 178 F (81 C). Fuel bulk stays 112 F (44 C). Use a 248 F (120 C) cure epoxy or better on all skins.\n- **Engine bay:** bare composite 0.14 in (3.5 mm) from the casing exceeds the resin limit. A 0.002 in (0.05 mm) Ti foil shield, a 0.08 in^2 (0.5 cm^2) duct-to-nozzle purge slot and a starter cool-down run keep the skin below 95 C (203 F) without aerogel or Inconel over the casing; ground full power needs blowing for the aft 10 in.",
+ "sources": [
+  {
+   "key": "JetCat",
+   "cite": "JetCat PRO Engines 2024 table (P1000-PRO fuel use 2900 ml/min, EGT 480-720 C)",
+   "url": "https://www.jetcat.de/jetcat/2024/2025/JetCat%20PROEngines%202024.pdf"
+  },
+  {
+   "key": "NTRS 19930090549",
+   "cite": "Recovery factor data, NASA NTRS",
+   "url": "https://ntrs.nasa.gov/api/citations/19930090549/downloads/19930090549.pdf"
+  },
+  {
+   "key": "Incropera",
+   "cite": "Incropera et al., Fundamentals of Heat and Mass Transfer (radiation, conduction, annular convection)",
+   "url": ""
+  },
+  {
+   "key": "Eckert 1955",
+   "cite": "Eckert, E.R.G., Engineering relations for friction and heat transfer to surfaces in high velocity flow, J. Aero. Sci. 22(8)",
+   "url": ""
+  },
+  {
+   "key": "CRC 530",
+   "cite": "Handbook of Aviation Fuel Properties, CRC Report 530 (typical Jet A-1 properties)",
+   "url": ""
+  },
+  {
+   "key": "Abramson 1966",
+   "cite": "Abramson, H.N., The Dynamic Behavior of Liquids in Moving Containers, NASA SP-106",
+   "url": ""
+  }
+ ],
+ "open_items": [
+  "Inlet thread: CFD of the 2.8 deg diffuser duct (recovery, separation).",
+  "Rev E integration thread: choose fuel centroid, re-place wing, adopt inlet.diffuser_half_angle_deg.",
+  "Vendor casing temperature map and tail-cone drawing.",
+  "Air-release (dissolved air) test of fuel at altitude; bag expulsion at 2.7 g and negative g.",
+  "Fuel system is 0.40 kg over its 0.35 kg allocation; engine-bay option A adds 0.12 kg.",
+  "Avionics ring, battery and parachute volume has no home in the current volume budget."
+ ],
+ "source": {
+  "path": "/home/user/repo/fuel_thermal/chapter.json"
+ }
+}

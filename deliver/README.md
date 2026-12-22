@@ -22,3 +22,8 @@ Commit `<your subfolder>/chapter.json` (or several `chapter_<name>.json` files, 
 
 Chapters not yet published render as skeletons showing their scope. Rev E base chapters are seeded by `pipeline/seed_reve.py` (owner "integration seed"; replaced when a workstream publishes the same id). `pipeline/geometry.py` refreshes `deliver/data/geometry.json` (drives the interactive planform) when params change.
 Outputs: report.html, SSRC1_RevE_Technical_Report.pdf, SSRC1_RevE_Design_Review.pptx, SSRC1_RevE_Workbook.xlsx, index.html (the airplane), review.html (explorer), deck.html.
+
+## Handoff (2026-12-19, paused by Benny until Wednesday; resume only in a NEW thread)
+State: PR #31 (branch claude/project-thread-3ks86p, base claude/project-thread-7fbkyc) holds the pipeline, 30 chapters, E.6 banners (`deliver/overrides.json`), roll-up chapters (`pipeline/rollup.py`: aero, structures, systems), E.6 planform. Outputs also in /mnt/project-files/ssrc1e/deliver/.
+Refresh: merge the Rev E branch, then `python3 -m deliver.pipeline.build --ingest --prs --publish /mnt/project-files/ssrc1e/deliver/` (needs pip markdown scipy matplotlib openpyxl python-pptx playwright; PDF uses /opt/pw-browsers/chromium).
+Open: Pages workflow must copy deliver/site to _site/design/ (Gantt thread owns pages.yml); remove banners from overrides.json as owners re-run chapters on E.6; resolve the 26.77 vs 27.92 kg mass-bill difference; PDF fonts fall back (Plex not installed); only index page and sampled PDF/deck pages were visually checked.

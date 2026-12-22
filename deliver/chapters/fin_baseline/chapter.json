@@ -1,0 +1,225 @@
+{
+ "id": "fin_baseline",
+ "title": "Baseline fin system: up/down outboard pairs",
+ "owner": "Size Rev E fin structure thread",
+ "status": "draft",
+ "abstract": "The Rev E baseline fin system is four outboard fins at 70 % semispan (up 11 in, down 5.5 in, 1.51 ft2 total) with the centre fin deleted. Cn_beta matches the old fin in every state and Cl_beta falls from -0.56 to -0.19. Mass is neutral, drag rises 7 lbf (T/D 1.023). The coupled wing-fin first mode is 172 Hz bare-wing clamped (about 110 Hz installed) against the 67 Hz requirement. Down fins fit the tricycle gear exactly and must fold with a belly skid or dolly.",
+ "results": [
+  {
+   "name": "Baseline fin system",
+   "us": "4 outboard fins at 70 % semispan (y = +-8.7 in): up 10.9 in, down 5.5 in, root chord 9.4 in, total 1.51 ft2",
+   "si": "up 278 mm, down 140 mm, chord 239 mm, 0.140 m2",
+   "source": "params/tipfins.json"
+  },
+  {
+   "name": "Centre fin",
+   "us": "DELETED; hardpoint for a 0.36 ft2 dorsal stub if the tip-fin lift slope is 30 % low",
+   "si": "0.033 m2",
+   "source": "fin/tipbase.py"
+  },
+  {
+   "name": "Cn_beta dash / landing (model; CFD-calibrated dash)",
+   "us": "1.27 / 0.64 per rad (CFD-cal dash 0.88); centre fin 1.27 / 0.51",
+   "si": "",
+   "source": "fin/tipbase.py"
+  },
+  {
+   "name": "Cl_beta dash",
+   "us": "-0.19 per rad (centre fin -0.56)",
+   "si": "",
+   "source": "fin/tipbase.py"
+  },
+  {
+   "name": "If tip-fin lift slope is 30 % low",
+   "us": "Cn_beta dash 0.25 (CFD-cal), landing 0.16: above the 0.10 floor, SAS needed at landing",
+   "si": "",
+   "source": "fin/tipbase.py"
+  },
+  {
+   "name": "Fin structure mass (4 fins incl. wing doublers) + 2 rudder servos",
+   "us": "1.73 lb + 0.37 lb",
+   "si": "0.783 kg + 0.166 kg",
+   "source": "fin/tipbase_struct.py"
+  },
+  {
+   "name": "Net mass vs centre fin (+2 servos, + fuselage fin frame 0.10 kg removed)",
+   "us": "-0.00 lb tricycle; +0.26 lb belly skid (down fins fold)",
+   "si": "-0.002 / +0.118 kg",
+   "source": "fin/tipbase_struct.py"
+  },
+  {
+   "name": "Extra fin drag at M1.1, 9,840 ft / T/D",
+   "us": "6.8 lbf; T/D 1.023 (centre fin 1.057)",
+   "si": "30 N",
+   "source": "CFD fin drag 110 N scaled by area"
+  },
+  {
+   "name": "Up fin: skin, flutter ratio, clamped f1, ultimate side force",
+   "us": "0.50 mm, 1.43, 251 Hz, 276 lbf",
+   "si": "1228 N",
+   "source": "fin/tipbase_struct.py"
+  },
+  {
+   "name": "Wing panel + fins, coupled first mode (fuselage side rigid)",
+   "us": "172 Hz with fins, 454 Hz bare; requirement 67 Hz; with a 0.64 root-flexibility knock-down (wing thread 291/454) about 110 Hz",
+   "si": "",
+   "source": "fin/tipwing_fea.py"
+  },
+  {
+   "name": "Wing local joint rotational stiffness at the fin line",
+   "us": "5,455 lbf ft/rad",
+   "si": "7.4 kN m/rad",
+   "source": "fin/tipwing_fea.py (net ultimate moment 139 N m per wing panel)"
+  },
+  {
+   "name": "Down-fin clearance, tricycle gear at 12 deg pitch, 5 deg roll",
+   "us": "6.7 in wing-plane height vs 5.5 in fin + 1.2 in margin: fits exactly",
+   "si": "",
+   "source": "fin/tipbase.py"
+  },
+  {
+   "name": "Down fin vs belly skid / dolly",
+   "us": "a 5.5 in down fin needs a 6.4 in skid at 5 deg belly landing (10.0 in at 12 deg): not practical; fold or shed",
+   "si": "0.16 m / 0.25 m",
+   "source": "fin/tipbase.py (skid at x 1.9 m ASSUMED)"
+  }
+ ],
+ "tables": [
+  {
+   "caption": "TBL BASE 1  Directional derivatives, centre fin vs pairs",
+   "head": [
+    "state",
+    "Cn_beta centre",
+    "Cn_beta pairs",
+    "Cn_beta pairs, lift x0.7",
+    "Cl_beta centre",
+    "Cl_beta pairs"
+   ],
+   "rows": [
+    [
+     "dash",
+     "1.27",
+     "1.27",
+     "0.61",
+     "-0.56",
+     "-0.19"
+    ],
+    [
+     "transonic",
+     "0.90",
+     "1.06",
+     "0.46",
+     "-0.46",
+     "-0.18"
+    ],
+    [
+     "landing",
+     "0.51",
+     "0.64",
+     "0.16",
+     "-0.45",
+     "-0.20"
+    ]
+   ]
+  },
+  {
+   "caption": "TBL BASE 2  Mass roll-up vs centre fin",
+   "head": [
+    "item",
+    "lb",
+    "kg"
+   ],
+   "rows": [
+    [
+     "2 up fins (skin, caps, webs, core, hardware, doubler, rudder horn)",
+     "1.03",
+     "0.467"
+    ],
+    [
+     "2 down fins",
+     "0.70",
+     "0.316"
+    ],
+    [
+     "2 rudder servos (avionics BOM, not in fin mass)",
+     "0.37",
+     "0.166"
+    ],
+    [
+     "centre fin removed",
+     "-1.51",
+     "-0.685"
+    ],
+    [
+     "centre-fin servos removed",
+     "-0.37",
+     "-0.166"
+    ],
+    [
+     "fuselage fin root frame removed (fuselage thread)",
+     "-0.22",
+     "-0.100"
+    ],
+    [
+     "net, tricycle gear",
+     "-0.00",
+     "-0.002"
+    ],
+    [
+     "fold mechanism for belly concept (2 down fins, ASSUMED)",
+     "+0.26",
+     "+0.120"
+    ],
+    [
+     "net, belly skid + dolly",
+     "+0.26",
+     "+0.118"
+    ]
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "path": "finbase/figs/layout_clearance.png",
+   "caption": "BASE 1  Rear view and down-fin ground clearance (tricycle gear, belly skid)",
+   "source": "fin/tipbase.py"
+  },
+  {
+   "path": "finbase/figs/stability.png",
+   "caption": "BASE 2  Cn_beta and Cl_beta, with lift-slope sensitivity and stub",
+   "source": "fin/tipbase.py"
+  }
+ ],
+ "animations": [],
+ "body_md": "**Decision.** The Rev E baseline fin system is four outboard fins at 70 % semispan: two up fins 278 mm tall and two down fins 140 mm, each with root chord 239 mm (0.9 of the local wing chord, trailing edges aligned with the wing). The up fins carry the rudders (32 % chord, horn balance 25 %, one servo each). **The centre fin is deleted.** Sized for the baseline fin's Cn_beta in every state, the pairs give Cn_beta 1.27 at dash and 0.64 at landing (centre fin 1.27 / 0.51) and cut Cl_beta from -0.56 to -0.19. It removes the hot-tube root problem (the root tongue sat over the 530 to 680 F aft tube) and the 0.10 kg fuselage fin frame. Risk: the tip-fin lift slope is a strip model for low-aspect-ratio fins and has no CFD check. At a 30 % lower lift slope Cn_beta at dash falls to 0.25 (CFD-calibrated body term) and at landing to 0.16, still above the 0.10 floor but needing the SAS; a dorsal stub of 0.36 ft2 restores the nominal value, so the body should keep a stub hardpoint until a sideslip CFD of the pairs exists.\n\n**Structure.** Each fin is the same CFRP/foam box as the old fin, scaled: skins 0.50 mm (minimum gauge; flutter ratio 1.43 up, 3.5 down), caps 0.6 mm at the root, +-45 webs. Ultimate side force is 276 lbf per up fin and 53 lbf per down fin, margins of safety 2.2 (up). Up and down fins form one through-spar so the wing sees only the net moment (up minus down), 139 N m (102 lbf ft) ultimate per wing panel; the wing thread's 6 g lift root moment is about 113 N m ultimate, so the wing root must be rechecked for the combined case (hand estimate: margin falls from +1.7 to about +0.2).\n\n**Root and wing-joint stiffness (flutter, 67 Hz).** A coupled CalculiX shell model of one wing panel with both fins (wing skin 8 plies = 1.0 mm, clamped at the fuselage side) gives a first coupled mode of 172 Hz (bare panel 454 Hz). The wing thread's model, with a compliant root, gives 291 Hz for the wing; scaling by 291/454 gives about 110 Hz installed, 1.6 times the 67 Hz requirement. The wing joint at the fin line has a rotational stiffness of 7.4 kN m/rad (static, net 139 N m); the fin is bonded through a slot in the wing box with a doubler (0.04 kg per fin, in the mass). No bolted root and no connection to the engine tube is needed.\n\n**Ground clearance.** With the tricycle gear the wing plane is 170 mm above ground at the fin trailing edge at 12 deg pitch and 5 deg roll, which just fits the 140 mm down fin plus 30 mm margin; at the 19.3 deg tail-scrape angle it would touch (clearance 104 mm). With a belly skid or dolly the fuselage sits 0.12 m above ground and a 140 mm down fin would need a 163 mm skid at a 5 deg landing attitude (254 mm at 12 deg). Therefore with the belly or dolly concept the down fins must fold up (0.12 kg, ASSUMED, locked in flight; Cn_beta without them at landing is dominated by the up fins) or be released. On a dolly launch the dolly must be narrower than 0.44 m between the fins and 0.14 m deep outside the fuselage footprint; for a runway launch with tricycle gear no change.\n\n**Mass and drag.** Net mass change vs the centre fin is -0.00 lb with tricycle gear and +0.26 lb with folding down fins, i.e. neutral. Drag at M1.1 rises 7 lbf (T/D 1.023 vs 1.057); the fin CFD drag is scaled with area and not recomputed for the new interference.\n",
+ "sources": [
+  {
+   "key": "Gear",
+   "cite": "gear/chapter.json and analysis/gear (CG line 0.30 m, main gear x 2.12 m, 12 deg landing, 19.3 deg tail scrape)",
+   "url": ""
+  },
+  {
+   "key": "Roll",
+   "cite": "analysis/revE_roll.json (Rev E thread): exposed 38 % elevon, q-limited deflection",
+   "url": ""
+  },
+  {
+   "key": "Wing",
+   "cite": "wingstruct/chapter.json: 8-ply skin, 291 Hz wing first bending, 6 g lift loads",
+   "url": ""
+  }
+ ],
+ "open_items": [
+  "Tip-fin lift slope and wing-tip flow are strip-model only: run a sideslip CFD (as revE_b3) on the pairs before freezing; stub hardpoint kept",
+  "Wing root bending recheck for the net fin moment (wing thread); hand estimate only",
+  "Coupled flutter (wing + fins, doublet lattice or CFD) not done; coupled modes with a rigid fuselage side only",
+  "Belly-skid concept: down-fin fold mechanism, lock stiffness and landing loads not designed (0.12 kg ASSUMED); skid contact x = 1.9 m ASSUMED",
+  "Down fins touch at the 19.3 deg tail-scrape attitude with the tricycle gear; takeoff rotation and landing flare limits must stay under 12 deg with roll",
+  "Rudder yaw power on two up fins only is 0.64 of the old rudder: SAS thread to check rudder authority and the 5 / 3 deg schedule",
+  "Dutch-roll damping with the new fins not recomputed (lateral model needs the pairs in stability.py)",
+  "Rev E params not edited: overlay in params/tipfins.json; integration thread owns applying it in reve.py/Design"
+ ],
+ "source": {
+  "path": "/home/user/repo/finbase/chapter.json"
+ }
+}

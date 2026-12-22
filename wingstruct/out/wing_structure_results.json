@@ -5,12 +5,13 @@
   "cr": 0.7186994682200861,
   "ct": 0.07186994682200862,
   "y_body": 0.12,
-  "elevon_area": 0.011789772727272727,
+  "elevon_area": 0.018611000350960485,
   "exposed_area": 0.05348333654086239,
   "hinge_y": [
-   0.1384911064067352,
-   0.20554804791094466,
-   0.27260498941515415
+   0.132,
+   0.20199999999999999,
+   0.24000000000000002,
+   0.2947409330363328
   ]
  },
  "cases": [
@@ -21,32 +22,33 @@
    "q": 5965.00536316571,
    "cp": 0.3,
    "defl": 0.0,
-   "F_half_limit": 578.938851216112,
+   "F_half_limit": 656.961112301134,
    "frac_exposed": 0.4513064054166626,
-   "F_exposed_limit": 261.27881189839553,
+   "F_exposed_limit": 296.4907580911572,
    "elevon": null,
    "desc": "Subsonic maneuver corner; CP at 30 % local chord"
   },
   {
-   "name": "LC2 +6g M1.1 SL, elevon (hinge-capped)",
+   "name": "LC2 +6g M1.1 SL, panel at servo-limited deflection",
    "n": 6.0,
    "M": 1.1,
    "q": 85822.27500000001,
    "cp": 0.48,
-   "defl": 4.0,
-   "F_half_limit": 578.938851216112,
+   "defl": 5.0,
+   "F_half_limit": 656.961112301134,
    "frac_exposed": 0.4513064054166626,
-   "F_exposed_limit": 261.27881189839553,
+   "F_exposed_limit": 296.4907580911572,
    "elevon": {
-    "cn": 0.11928933692981976,
-    "area": 0.011789772727272727,
-    "N": 120.69994731823405,
-    "mean_chord": 0.07456506982783394,
-    "hinge_moment_Nm": 4.5,
-    "p_Pa": 10237.682278558648,
-    "defl_eff_deg": 1.566043815106373
+    "cn": 0.13673096333712967,
+    "area": 0.018611000350960485,
+    "N": 218.39194376360314,
+    "mean_chord": 0.10773937609244018,
+    "hinge_moment_Nm": 2.3529411764705883,
+    "hinge_moment_worst_Nm": 4.0,
+    "p_Pa": 11734.562336534062,
+    "defl_eff_deg": 1.7950194458170479
    },
-   "desc": "Supersonic pull-up with elevon at the scheduled deflection limit; Ackeret CP 48 % chord"
+   "desc": "Supersonic pull-up, panel deflection scheduled to the DA 26 peak torque; Ackeret CP 48 % chord"
   },
   {
    "name": "LC3 -3g M0.50 SL",
@@ -54,39 +56,41 @@
    "M": 0.5,
    "q": 17731.875,
    "cp": 0.3,
-   "defl": -2.0,
-   "F_half_limit": -289.469425608056,
+   "defl": -5.0,
+   "F_half_limit": -328.480556150567,
    "frac_exposed": 0.4513064054166626,
-   "F_exposed_limit": -130.63940594919777,
+   "F_exposed_limit": -148.2453790455786,
    "elevon": {
-    "cn": -0.10130166680469435,
-    "area": 0.011789772727272727,
-    "N": -21.17759729048532,
-    "mean_chord": 0.07456506982783394,
-    "hinge_moment_Nm": -0.7895545103753924,
-    "p_Pa": -1796.2684930724897,
-    "defl_eff_deg": -2.0
+    "cn": -0.2532541670117358,
+    "area": 0.018611000350960485,
+    "N": -83.5758838874784,
+    "mean_chord": 0.10773937609244018,
+    "hinge_moment_Nm": -0.9004413586411147,
+    "hinge_moment_worst_Nm": -1.530750309689895,
+    "p_Pa": -4490.671232681223,
+    "defl_eff_deg": -5.0
    },
-   "desc": "Negative maneuver; reversed pressure"
+   "desc": "Negative maneuver; reversed pressure, panel -5 deg"
   },
   {
-   "name": "LC4 dive M1.3 SL gust, elevon (hinge-capped)",
-   "n": 5.055266202726454,
+   "name": "LC4 dive M1.3 SL gust, panel servo-limited",
+   "n": 4.593006786512516,
    "M": 1.3,
    "q": 120000.0,
    "cp": 0.5,
    "defl": 4.0,
-   "F_half_limit": 487.78166799968153,
+   "F_half_limit": 502.9044745456533,
    "frac_exposed": 0.4513064054166626,
-   "F_exposed_limit": 220.1389912130802,
+   "F_exposed_limit": 226.96401067515427,
    "elevon": {
-    "cn": 0.08531401898798874,
-    "area": 0.011789772727272727,
-    "N": 120.69994731823405,
-    "mean_chord": 0.07456506982783394,
-    "hinge_moment_Nm": 4.5,
-    "p_Pa": 10237.682278558648,
-    "defl_eff_deg": 2.030194203063112
+    "cn": 0.09778801947111718,
+    "area": 0.018611000350960485,
+    "N": 218.3919437636031,
+    "mean_chord": 0.10773937609244018,
+    "hinge_moment_Nm": 2.3529411764705883,
+    "hinge_moment_worst_Nm": 3.9999999999999996,
+    "p_Pa": 11734.562336534062,
+    "defl_eff_deg": 2.327034555566248
    },
    "desc": "Dive-speed gust: delta-n from Pratt/Ackeret, q = qmax (SL M1.3)"
   },
@@ -97,440 +101,660 @@
    "q": 85822.27500000001,
    "cp": 0.5,
    "defl": 0.0,
-   "F_half_limit": 96.48980853601864,
+   "F_half_limit": 109.49351871685565,
    "frac_exposed": 0.4513064054166626,
-   "F_exposed_limit": 43.54646864973258,
+   "F_exposed_limit": 49.415126348526194,
    "elevon": {
     "cn": 0.0,
-    "area": 0.011789772727272727,
-    "N": 160.93326309097873,
-    "mean_chord": 0.07456506982783394,
-    "hinge_moment_Nm": 6.0,
-    "p_Pa": 13650.243038078195,
+    "area": 0.018611000350960485,
+    "N": 464.0828804976566,
+    "mean_chord": 0.10773937609244018,
+    "hinge_moment_Nm": 5.0,
+    "hinge_moment_worst_Nm": 5.0,
+    "p_Pa": 24935.94496513488,
     "defl_eff_deg": 0.0
    },
-   "desc": "Hinge/servo sizing: servo stalls against the surface (6 N.m), 1 g wing load"
+   "desc": "Hinge/servo sizing: servo stalls against the surface (DA 26 peak 5 N.m), 1 g wing load"
+  },
+  {
+   "name": "LC8 roll: panel +5 deg, n=3, M1.1 4 km (52 kPa)",
+   "n": 3.0,
+   "M": 1.1,
+   "q": 52209.26011280474,
+   "cp": 0.48,
+   "defl": 5.0,
+   "F_half_limit": 328.480556150567,
+   "frac_exposed": 0.4513064054166626,
+   "F_exposed_limit": 148.2453790455786,
+   "elevon": {
+    "cn": 0.3808620671373651,
+    "area": 0.018611000350960485,
+    "N": 370.07093395583485,
+    "mean_chord": 0.10773937609244018,
+    "hinge_moment_Nm": 3.9871211534348285,
+    "hinge_moment_worst_Nm": 6.778105960839208,
+    "p_Pa": 19884.526730275196,
+    "defl_eff_deg": 5.0
+   },
+   "desc": "Full +-5 deg roll command at the test condition (needs a servo bigger than DA 26, see report)"
   }
  ],
  "fe": {
   "LC1 +6g M0.29 SL (corner)": {
    "sum_RF": [
-    0.0,
-    0.0,
-    -381.5
+    -0.0,
+    -0.0,
+    -427.0
    ],
-   "tip_dz_mm": 0.42,
-   "elevon_dz_mm": 0.41,
-   "root_RFy_upper_N": 1755.2,
-   "root_RFy_lower_N": -1755.3,
+   "tip_dz_mm": 0.87,
+   "elevon_dz_mm": 0.48,
+   "root_RFy_upper_N": 1872.2,
+   "root_RFy_lower_N": -1872.2,
    "fi_by_kind": {
-    "skin_u": 0.109,
-    "skin_l": 0.11,
-    "cap_u": 0.093,
-    "cap_l": 0.149,
-    "spar_f": 0.019,
-    "spar_r": 0.142,
-    "rib": 0.051
+    "skin_u": 0.115,
+    "skin_l": 0.108,
+    "cap_u": 0.034,
+    "cap_l": 0.055,
+    "patch_u": 0.112,
+    "patch_l": 0.184,
+    "spar_f": 0.015,
+    "spar_r": 0.022,
+    "spar_p": 0.111,
+    "rib": 0.05
    },
    "env_MPa": {
     "skin_u": [
-     8.9,
-     14.1,
-     4.0
+     14.4,
+     18.0,
+     4.3
     ],
     "skin_l": [
-     8.9,
-     14.2,
-     3.9
+     15.3,
+     17.5,
+     4.4
     ],
     "cap_u": [
-     6.3,
-     16.9,
-     5.6
+     5.7,
+     5.1,
+     2.6
     ],
     "cap_l": [
-     12.1,
-     16.1,
-     7.0
+     7.1,
+     6.1,
+     2.7
+    ],
+    "patch_u": [
+     4.6,
+     16.5,
+     5.8
+    ],
+    "patch_l": [
+     4.6,
+     16.6,
+     5.8
     ],
     "spar_f": [
-     6.5,
-     1.2,
-     1.4
-    ],
-    "spar_r": [
-     22.0,
-     23.4,
-     6.4
-    ],
-    "rib": [
-     2.8,
-     4.4,
+     5.4,
+     1.0,
      1.7
     ],
+    "spar_r": [
+     10.6,
+     2.2,
+     1.4
+    ],
+    "spar_p": [
+     13.7,
+     12.6,
+     1.9
+    ],
+    "rib": [
+     16.7,
+     6.9,
+     1.9
+    ],
     "elev_u": [
-     106.7,
-     148.9,
-     72.1
+     5.9,
+     7.7,
+     2.1
     ],
     "elev_l": [
-     112.3,
-     180.0,
-     63.3
+     7.5,
+     8.8,
+     2.4
     ],
     "elev_rib": [
-     288.8,
-     313.6,
-     25.1
+     9.0,
+     12.6,
+     1.6
     ]
    },
-   "root_Mx_Nm": -74.46,
-   "root_My_Nm": 8.55,
-   "fi_max": 0.149,
-   "MS_min": 5.71
+   "root_Mx_Nm": -83.58,
+   "root_My_Nm": 11.54,
+   "fi_max": 0.184,
+   "MS_min": 4.43
   },
-  "LC2 +6g M1.1 SL, elevon (hinge-capped)": {
+  "LC2 +6g M1.1 SL, panel at servo-limited deflection": {
    "sum_RF": [
-    0.0,
     -0.0,
-    -562.5
+    0.0,
+    -758.5
    ],
-   "tip_dz_mm": 0.98,
-   "elevon_dz_mm": 2.44,
-   "root_RFy_upper_N": 2575.5,
-   "root_RFy_lower_N": -2575.5,
+   "tip_dz_mm": 2.69,
+   "elevon_dz_mm": 2.86,
+   "root_RFy_upper_N": 3257.4,
+   "root_RFy_lower_N": -3257.4,
    "fi_by_kind": {
-    "skin_u": 0.202,
-    "skin_l": 0.209,
-    "cap_u": 0.223,
-    "cap_l": 0.357,
-    "spar_f": 0.022,
-    "spar_r": 0.182,
-    "rib": 0.111
+    "skin_u": 0.358,
+    "skin_l": 0.324,
+    "cap_u": 0.144,
+    "cap_l": 0.194,
+    "patch_u": 0.258,
+    "patch_l": 0.401,
+    "spar_f": 0.034,
+    "spar_r": 0.064,
+    "spar_p": 0.339,
+    "rib": 0.26
    },
    "env_MPa": {
     "skin_u": [
-     14.2,
-     27.3,
-     9.2
+     43.4,
+     55.8,
+     11.6
     ],
     "skin_l": [
-     23.2,
-     39.2,
-     8.7
+     56.1,
+     58.0,
+     12.3
     ],
     "cap_u": [
-     15.2,
-     39.2,
-     15.7
+     22.4,
+     18.7,
+     7.6
     ],
     "cap_l": [
-     32.9,
-     38.5,
-     15.8
+     29.7,
+     24.3,
+     7.0
+    ],
+    "patch_u": [
+     13.1,
+     35.7,
+     16.1
+    ],
+    "patch_l": [
+     13.3,
+     35.8,
+     16.3
     ],
     "spar_f": [
-     7.8,
-     3.3,
-     1.3
+     13.4,
+     3.5,
+     2.2
     ],
     "spar_r": [
-     33.2,
-     29.1,
-     15.1
+     30.0,
+     6.0,
+     4.2
+    ],
+    "spar_p": [
+     48.3,
+     38.3,
+     6.6
     ],
     "rib": [
-     8.7,
-     15.7,
-     4.6
+     107.2,
+     38.4,
+     6.9
     ],
     "elev_u": [
-     390.2,
-     472.6,
-     213.9
+     64.2,
+     72.1,
+     17.0
     ],
     "elev_l": [
-     421.5,
-     578.0,
-     192.5
+     60.8,
+     63.7,
+     12.7
     ],
     "elev_rib": [
-     936.0,
-     926.3,
-     82.3
+     74.6,
+     53.9,
+     13.2
     ]
    },
-   "root_Mx_Nm": -109.02,
-   "root_My_Nm": 53.58,
-   "fi_max": 0.357,
-   "MS_min": 1.8
+   "root_Mx_Nm": -146.87,
+   "root_My_Nm": 81.47,
+   "fi_max": 0.401,
+   "MS_min": 1.49
   },
   "LC3 -3g M0.50 SL": {
    "sum_RF": [
-    -0.0,
     0.0,
-    222.5
+    -0.0,
+    338.8
    ],
-   "tip_dz_mm": -0.28,
-   "elevon_dz_mm": -0.48,
-   "root_RFy_upper_N": -1019.2,
-   "root_RFy_lower_N": 1019.2,
+   "tip_dz_mm": -0.98,
+   "elevon_dz_mm": -0.95,
+   "root_RFy_upper_N": -1458.5,
+   "root_RFy_lower_N": 1458.4,
    "fi_by_kind": {
-    "skin_u": 0.069,
-    "skin_l": 0.078,
-    "cap_u": 0.104,
-    "cap_l": 0.067,
-    "spar_f": 0.01,
-    "spar_r": 0.041,
-    "rib": 0.032
+    "skin_u": 0.112,
+    "skin_l": 0.12,
+    "cap_u": 0.058,
+    "cap_l": 0.074,
+    "patch_u": 0.162,
+    "patch_l": 0.103,
+    "spar_f": 0.013,
+    "spar_r": 0.019,
+    "spar_p": 0.099,
+    "rib": 0.083
    },
    "env_MPa": {
     "skin_u": [
-     4.4,
-     8.5,
-     2.4
+     14.1,
+     18.5,
+     4.2
     ],
     "skin_l": [
-     6.2,
-     9.8,
-     2.3
-    ],
-    "cap_u": [
-     4.3,
-     11.3,
-     4.1
-    ],
-    "cap_l": [
-     8.7,
-     11.0,
-     4.5
-    ],
-    "spar_f": [
-     3.3,
-     0.7,
-     0.7
-    ],
-    "spar_r": [
-     10.9,
-     12.0,
+     18.7,
+     19.0,
      4.3
     ],
-    "rib": [
-     1.7,
-     3.7,
-     1.2
-    ],
-    "elev_u": [
-     91.1,
-     117.2,
-     54.6
-    ],
-    "elev_l": [
-     97.5,
-     142.5,
-     48.6
-    ],
-    "elev_rib": [
-     226.2,
-     237.1,
-     20.1
-    ]
-   },
-   "root_Mx_Nm": 43.27,
-   "root_My_Nm": -9.2,
-   "fi_max": 0.104,
-   "MS_min": 8.62
-  },
-  "LC4 dive M1.3 SL gust, elevon (hinge-capped)": {
-   "sum_RF": [
-    -0.0,
-    -0.0,
-    -502.5
-   ],
-   "tip_dz_mm": 0.9,
-   "elevon_dz_mm": 2.35,
-   "root_RFy_upper_N": 2298.2,
-   "root_RFy_lower_N": -2298.2,
-   "fi_by_kind": {
-    "skin_u": 0.187,
-    "skin_l": 0.192,
-    "cap_u": 0.21,
-    "cap_l": 0.33,
-    "spar_f": 0.021,
-    "spar_r": 0.158,
-    "rib": 0.102
-   },
-   "env_MPa": {
-    "skin_u": [
-     13.3,
-     25.0,
-     8.5
-    ],
-    "skin_l": [
-     21.6,
-     36.9,
-     8.2
-    ],
     "cap_u": [
-     14.0,
-     36.1,
-     14.6
+     7.5,
+     6.3,
+     2.7
     ],
     "cap_l": [
-     30.6,
-     35.6,
-     14.6
+     10.0,
+     8.2,
+     2.5
+    ],
+    "patch_u": [
+     4.8,
+     14.5,
+     6.0
+    ],
+    "patch_l": [
+     4.8,
+     14.6,
+     6.1
     ],
     "spar_f": [
-     7.3,
-     3.1,
+     5.2,
+     1.3,
      1.1
     ],
     "spar_r": [
-     30.5,
-     25.1,
-     13.9
+     11.1,
+     2.3,
+     1.6
+    ],
+    "spar_p": [
+     17.2,
+     13.1,
+     2.2
     ],
     "rib": [
-     8.4,
-     14.8,
-     4.3
+     35.6,
+     12.7,
+     2.4
     ],
     "elev_u": [
-     368.6,
-     443.4,
-     200.0
+     20.3,
+     22.8,
+     5.3
     ],
     "elev_l": [
-     398.6,
-     542.7,
-     180.3
+     19.2,
+     20.3,
+     4.0
     ],
     "elev_rib": [
-     880.8,
-     865.9,
-     77.4
+     23.3,
+     18.8,
+     4.1
     ]
    },
-   "root_Mx_Nm": -97.29,
-   "root_My_Nm": 51.03,
-   "fi_max": 0.33,
-   "MS_min": 2.03
+   "root_Mx_Nm": 65.65,
+   "root_My_Nm": -25.11,
+   "fi_max": 0.162,
+   "MS_min": 5.17
   },
-  "LC5 servo stall hinge moment, 1g": {
+  "LC4 dive M1.3 SL gust, panel servo-limited": {
    "sum_RF": [
     -0.0,
-    -0.0,
-    -305.0
+    0.0,
+    -657.7
    ],
-   "tip_dz_mm": 0.61,
-   "elevon_dz_mm": 2.27,
-   "root_RFy_upper_N": 1370.8,
-   "root_RFy_lower_N": -1370.7,
+   "tip_dz_mm": 2.42,
+   "elevon_dz_mm": 2.66,
+   "root_RFy_upper_N": 2815.2,
+   "root_RFy_lower_N": -2815.2,
    "fi_by_kind": {
-    "skin_u": 0.134,
-    "skin_l": 0.152,
-    "cap_u": 0.175,
-    "cap_l": 0.266,
-    "spar_f": 0.015,
-    "spar_r": 0.085,
-    "rib": 0.072
+    "skin_u": 0.318,
+    "skin_l": 0.288,
+    "cap_u": 0.132,
+    "cap_l": 0.178,
+    "patch_u": 0.228,
+    "patch_l": 0.353,
+    "spar_f": 0.031,
+    "spar_r": 0.058,
+    "spar_p": 0.302,
+    "rib": 0.243
    },
    "env_MPa": {
     "skin_u": [
-     10.5,
-     17.7,
-     6.4
+     38.4,
+     49.6,
+     10.4
     ],
     "skin_l": [
-     16.5,
-     30.6,
-     7.4
+     51.1,
+     52.1,
+     11.2
     ],
     "cap_u": [
-     10.2,
-     25.9,
-     11.1
+     20.4,
+     17.1,
+     6.9
     ],
     "cap_l": [
-     23.1,
-     29.3,
-     10.3
+     27.1,
+     22.3,
+     6.4
+    ],
+    "patch_u": [
+     11.8,
+     31.4,
+     14.4
+    ],
+    "patch_l": [
+     12.0,
+     31.5,
+     14.6
     ],
     "spar_f": [
-     5.9,
-     2.7,
-     0.5
+     11.9,
+     3.2,
+     1.8
     ],
     "spar_r": [
-     22.8,
-     16.0,
-     9.7
+     26.8,
+     5.6,
+     3.8
+    ],
+    "spar_p": [
+     44.2,
+     34.1,
+     5.9
     ],
     "rib": [
-     8.3,
-     12.9,
-     3.5
+     100.3,
+     36.0,
+     6.5
     ],
     "elev_u": [
-     317.9,
-     364.2,
-     159.8
+     61.4,
+     68.8,
+     16.2
     ],
     "elev_l": [
-     346.4,
-     447.1,
-     145.5
+     57.3,
+     59.9,
+     12.0
     ],
     "elev_rib": [
-     739.0,
-     691.0,
-     64.4
+     70.8,
+     51.0,
+     12.6
     ]
    },
-   "root_Mx_Nm": -58.33,
-   "root_My_Nm": 42.01,
-   "fi_max": 0.266,
-   "MS_min": 2.76
+   "root_Mx_Nm": -127.12,
+   "root_My_Nm": 75.75,
+   "fi_max": 0.353,
+   "MS_min": 1.83
+  },
+  "LC5 servo stall hinge moment, 1g": {
+   "sum_RF": [
+    0.0,
+    -0.0,
+    -768.0
+   ],
+   "tip_dz_mm": 3.27,
+   "elevon_dz_mm": 4.11,
+   "root_RFy_upper_N": 3216.3,
+   "root_RFy_lower_N": -3216.3,
+   "fi_by_kind": {
+    "skin_u": 0.373,
+    "skin_l": 0.346,
+    "cap_u": 0.182,
+    "cap_l": 0.256,
+    "patch_u": 0.283,
+    "patch_l": 0.429,
+    "spar_f": 0.042,
+    "spar_r": 0.08,
+    "spar_p": 0.368,
+    "rib": 0.385
+   },
+   "env_MPa": {
+    "skin_u": [
+     44.0,
+     58.5,
+     14.1
+    ],
+    "skin_l": [
+     70.2,
+     65.7,
+     16.2
+    ],
+    "cap_u": [
+     27.5,
+     24.3,
+     10.4
+    ],
+    "cap_l": [
+     38.2,
+     31.9,
+     9.7
+    ],
+    "patch_u": [
+     16.2,
+     38.0,
+     18.8
+    ],
+    "patch_l": [
+     16.3,
+     38.1,
+     19.0
+    ],
+    "spar_f": [
+     16.1,
+     4.9,
+     1.9
+    ],
+    "spar_r": [
+     34.8,
+     8.8,
+     5.0
+    ],
+    "spar_p": [
+     64.2,
+     41.4,
+     7.3
+    ],
+    "rib": [
+     158.0,
+     57.0,
+     9.9
+    ],
+    "elev_u": [
+     105.0,
+     116.5,
+     27.4
+    ],
+    "elev_l": [
+     92.2,
+     95.6,
+     19.8
+    ],
+    "elev_rib": [
+     116.9,
+     83.1,
+     21.7
+    ]
+   },
+   "root_Mx_Nm": -146.6,
+   "root_My_Nm": 112.9,
+   "fi_max": 0.429,
+   "MS_min": 1.33
+  },
+  "LC8 roll: panel +5 deg, n=3, M1.1 4 km (52 kPa)": {
+   "sum_RF": [
+    0.0,
+    0.0,
+    -770.5
+   ],
+   "tip_dz_mm": 3.06,
+   "elevon_dz_mm": 3.64,
+   "root_RFy_upper_N": 3259.2,
+   "root_RFy_lower_N": -3259.2,
+   "fi_by_kind": {
+    "skin_u": 0.369,
+    "skin_l": 0.34,
+    "cap_u": 0.168,
+    "cap_l": 0.233,
+    "patch_u": 0.275,
+    "patch_l": 0.421,
+    "spar_f": 0.039,
+    "spar_r": 0.072,
+    "spar_p": 0.358,
+    "rib": 0.338
+   },
+   "env_MPa": {
+    "skin_u": [
+     43.4,
+     57.8,
+     13.2
+    ],
+    "skin_l": [
+     65.1,
+     63.0,
+     14.8
+    ],
+    "cap_u": [
+     25.6,
+     22.2,
+     9.2
+    ],
+    "cap_l": [
+     35.1,
+     29.1,
+     8.6
+    ],
+    "patch_u": [
+     15.0,
+     37.4,
+     17.9
+    ],
+    "patch_l": [
+     15.2,
+     37.5,
+     18.0
+    ],
+    "spar_f": [
+     14.7,
+     4.2,
+     1.9
+    ],
+    "spar_r": [
+     33.1,
+     7.7,
+     4.7
+    ],
+    "spar_p": [
+     58.2,
+     40.4,
+     7.0
+    ],
+    "rib": [
+     138.9,
+     50.0,
+     8.8
+    ],
+    "elev_u": [
+     89.5,
+     99.6,
+     23.5
+    ],
+    "elev_l": [
+     80.3,
+     83.5,
+     17.1
+    ],
+    "elev_rib": [
+     100.5,
+     72.1,
+     18.4
+    ]
+   },
+   "root_Mx_Nm": -147.91,
+   "root_My_Nm": 101.12,
+   "fi_max": 0.421,
+   "MS_min": 1.38
   },
   "LC6 landing inertia 3g": {
    "sum_RF": [
     -0.0,
-    -0.0,
-    8.8
+    0.0,
+    10.8
    ],
-   "tip_dz_mm": -0.01,
+   "tip_dz_mm": -0.02,
    "elevon_dz_mm": -0.02,
-   "root_RFy_upper_N": -38.2,
-   "root_RFy_lower_N": 38.2,
+   "root_RFy_upper_N": -42.2,
+   "root_RFy_lower_N": 42.2,
    "fi_by_kind": {
     "skin_u": 0.003,
     "skin_l": 0.003,
-    "cap_u": 0.005,
-    "cap_l": 0.003,
+    "cap_u": 0.001,
+    "cap_l": 0.002,
+    "patch_u": 0.005,
+    "patch_l": 0.003,
     "spar_f": 0.0,
-    "spar_r": 0.002,
-    "rib": 0.001
+    "spar_r": 0.001,
+    "spar_p": 0.003,
+    "rib": 0.002
    },
    "env_MPa": {
     "skin_u": [
-     0.2,
      0.4,
+     0.5,
      0.1
     ],
     "skin_l": [
-     0.3,
-     0.4,
+     0.5,
+     0.5,
      0.1
     ],
     "cap_u": [
      0.2,
-     0.5,
-     0.2
+     0.1,
+     0.1
     ],
     "cap_l": [
+     0.2,
+     0.2,
+     0.1
+    ],
+    "patch_u": [
+     0.1,
      0.4,
-     0.5,
+     0.2
+    ],
+    "patch_l": [
+     0.1,
+     0.4,
      0.2
     ],
     "spar_f": [
@@ -539,348 +763,717 @@
      0.0
     ],
     "spar_r": [
-     0.6,
-     0.6,
-     0.2
+     0.3,
+     0.1,
+     0.0
+    ],
+    "spar_p": [
+     0.4,
+     0.4,
+     0.1
     ],
     "rib": [
-     0.1,
-     0.1,
+     0.6,
+     0.2,
      0.1
     ],
     "elev_u": [
-     3.5,
-     4.6,
-     2.2
+     0.2,
+     0.3,
+     0.1
     ],
     "elev_l": [
-     3.7,
-     5.6,
-     1.9
+     0.3,
+     0.3,
+     0.1
     ],
     "elev_rib": [
-     8.8,
-     9.5,
-     0.8
+     0.3,
+     0.4,
+     0.1
     ]
    },
-   "root_Mx_Nm": 1.67,
-   "root_My_Nm": -0.57,
+   "root_Mx_Nm": 2.04,
+   "root_My_Nm": -0.68,
    "fi_max": 0.005,
    "MS_min": 199.0
   },
   "LC7 tip strike (0.5W up, 0.25W*0.5 aft)": {
    "sum_RF": [
-    22.6,
-    -0.0,
-    -90.5
+    25.7,
+    0.0,
+    -102.7
    ],
-   "tip_dz_mm": 1.01,
-   "elevon_dz_mm": 0.2,
-   "root_RFy_upper_N": 1115.4,
-   "root_RFy_lower_N": -1115.7,
+   "tip_dz_mm": 1.89,
+   "elevon_dz_mm": 0.44,
+   "root_RFy_upper_N": 1149.6,
+   "root_RFy_lower_N": -1149.7,
    "fi_by_kind": {
-    "skin_u": 0.179,
-    "skin_l": 0.253,
-    "cap_u": 0.149,
-    "cap_l": 0.18,
-    "spar_f": 0.03,
-    "spar_r": 0.275,
-    "rib": 0.047
+    "skin_u": 0.127,
+    "skin_l": 0.206,
+    "cap_u": 0.116,
+    "cap_l": 0.142,
+    "patch_u": 0.107,
+    "patch_l": 0.175,
+    "spar_f": 0.043,
+    "spar_r": 0.047,
+    "spar_p": 0.111,
+    "rib": 0.193
    },
    "env_MPa": {
     "skin_u": [
-     20.4,
-     37.9,
-     10.6
+     21.3,
+     29.1,
+     17.9
     ],
     "skin_l": [
-     15.5,
-     32.0,
-     9.2
+     18.3,
+     30.1,
+     17.2
     ],
     "cap_u": [
-     8.5,
-     26.8,
-     10.1
+     12.1,
+     14.2,
+     12.0
     ],
     "cap_l": [
-     14.7,
-     20.5,
-     14.1
+     11.3,
+     14.4,
+     11.7
+    ],
+    "patch_u": [
+     8.0,
+     15.2,
+     9.1
+    ],
+    "patch_l": [
+     7.7,
+     15.7,
+     9.0
     ],
     "spar_f": [
-     12.6,
-     5.5,
-     1.0
+     15.7,
+     3.3,
+     1.2
     ],
     "spar_r": [
-     48.9,
-     47.1,
-     10.9
+     16.9,
+     6.1,
+     3.1
+    ],
+    "spar_p": [
+     23.4,
+     12.0,
+     3.5
     ],
     "rib": [
-     4.7,
-     5.7,
-     3.3
+     51.1,
+     25.9,
+     5.9
     ],
     "elev_u": [
-     104.7,
-     140.9,
-     71.6
+     27.5,
+     40.8,
+     8.1
     ],
     "elev_l": [
-     104.2,
-     184.2,
-     62.7
+     28.7,
+     35.8,
+     6.5
     ],
     "elev_rib": [
-     279.5,
-     306.5,
-     24.2
+     18.1,
+     34.5,
+     3.3
     ]
    },
-   "root_Mx_Nm": -28.6,
-   "root_My_Nm": 18.33,
-   "fi_max": 0.275,
-   "MS_min": 2.64
+   "root_Mx_Nm": -32.51,
+   "root_My_Nm": 20.83,
+   "fi_max": 0.206,
+   "MS_min": 3.85
+  },
+  "FIN+LC2 +6g M1.1 SL, panel at servo-limited deflection": {
+   "sum_RF": [
+    -72.5,
+    -1385.9,
+    -744.5
+   ],
+   "tip_dz_mm": -0.37,
+   "elevon_dz_mm": 2.23,
+   "root_RFy_upper_N": -4782.0,
+   "root_RFy_lower_N": 3395.1,
+   "fi_by_kind": {
+    "skin_u": 0.17,
+    "skin_l": 0.201,
+    "cap_u": 0.168,
+    "cap_l": 0.199,
+    "patch_u": 0.853,
+    "patch_l": 0.429,
+    "spar_f": 0.086,
+    "spar_r": 0.191,
+    "spar_p": 0.13,
+    "rib": 0.334
+   },
+   "env_MPa": {
+    "skin_u": [
+     35.0,
+     30.7,
+     19.2
+    ],
+    "skin_l": [
+     28.1,
+     32.1,
+     26.5
+    ],
+    "cap_u": [
+     21.3,
+     21.9,
+     11.6
+    ],
+    "cap_l": [
+     17.4,
+     22.1,
+     11.3
+    ],
+    "patch_u": [
+     14.4,
+     76.5,
+     19.5
+    ],
+    "patch_l": [
+     22.7,
+     63.2,
+     13.6
+    ],
+    "spar_f": [
+     21.0,
+     13.9,
+     5.3
+    ],
+    "spar_r": [
+     76.8,
+     23.1,
+     9.4
+    ],
+    "spar_p": [
+     38.6,
+     17.2,
+     5.0
+    ],
+    "rib": [
+     132.8,
+     62.3,
+     8.0
+    ],
+    "elev_u": [
+     46.0,
+     64.9,
+     16.7
+    ],
+    "elev_l": [
+     40.6,
+     55.5,
+     13.4
+    ],
+    "elev_rib": [
+     42.1,
+     34.2,
+     4.4
+    ]
+   },
+   "root_Mx_Nm": -12.07,
+   "root_My_Nm": 74.44,
+   "fi_max": 0.853,
+   "MS_min": 0.17
+  },
+  "FIN+LC3 -3g M0.50 SL": {
+   "sum_RF": [
+    72.5,
+    1385.9,
+    324.9
+   ],
+   "tip_dz_mm": 2.07,
+   "elevon_dz_mm": -0.32,
+   "root_RFy_upper_N": 6580.9,
+   "root_RFy_lower_N": -5194.0,
+   "fi_by_kind": {
+    "skin_u": 0.166,
+    "skin_l": 0.222,
+    "cap_u": 0.179,
+    "cap_l": 0.137,
+    "patch_u": 0.575,
+    "patch_l": 0.74,
+    "spar_f": 0.091,
+    "spar_r": 0.144,
+    "spar_p": 0.03,
+    "rib": 0.273
+   },
+   "env_MPa": {
+    "skin_u": [
+     29.9,
+     26.9,
+     22.1
+    ],
+    "skin_l": [
+     20.9,
+     28.9,
+     29.4
+    ],
+    "cap_u": [
+     16.5,
+     19.7,
+     14.0
+    ],
+    "cap_l": [
+     12.9,
+     19.3,
+     8.1
+    ],
+    "patch_u": [
+     19.1,
+     89.0,
+     25.7
+    ],
+    "patch_l": [
+     14.3,
+     66.4,
+     18.2
+    ],
+    "spar_f": [
+     20.0,
+     14.3,
+     5.5
+    ],
+    "spar_r": [
+     77.4,
+     23.3,
+     8.5
+    ],
+    "spar_p": [
+     16.0,
+     5.5,
+     1.8
+    ],
+    "rib": [
+     79.9,
+     36.5,
+     6.7
+    ],
+    "elev_u": [
+     27.5,
+     35.3,
+     10.0
+    ],
+    "elev_l": [
+     20.6,
+     30.6,
+     9.7
+    ],
+    "elev_rib": [
+     31.1,
+     32.9,
+     3.6
+    ]
+   },
+   "root_Mx_Nm": -69.15,
+   "root_My_Nm": -18.08,
+   "fi_max": 0.74,
+   "MS_min": 0.35
+  },
+  "FIN+LC8 roll: panel +5 deg, n=3, M1.1 4 km (52 kPa)": {
+   "sum_RF": [
+    -72.5,
+    -1385.9,
+    -756.6
+   ],
+   "tip_dz_mm": -0.0,
+   "elevon_dz_mm": 3.01,
+   "root_RFy_upper_N": -4780.2,
+   "root_RFy_lower_N": 3393.3,
+   "fi_by_kind": {
+    "skin_u": 0.172,
+    "skin_l": 0.231,
+    "cap_u": 0.171,
+    "cap_l": 0.198,
+    "patch_u": 0.852,
+    "patch_l": 0.429,
+    "spar_f": 0.094,
+    "spar_r": 0.197,
+    "spar_p": 0.155,
+    "rib": 0.412
+   },
+   "env_MPa": {
+    "skin_u": [
+     39.7,
+     32.7,
+     19.4
+    ],
+    "skin_l": [
+     31.6,
+     36.8,
+     26.7
+    ],
+    "cap_u": [
+     22.9,
+     21.6,
+     13.0
+    ],
+    "cap_l": [
+     18.9,
+     22.1,
+     13.0
+    ],
+    "patch_u": [
+     16.2,
+     76.4,
+     18.1
+    ],
+    "patch_l": [
+     24.6,
+     63.1,
+     13.2
+    ],
+    "spar_f": [
+     21.9,
+     13.4,
+     5.0
+    ],
+    "spar_r": [
+     77.0,
+     23.7,
+     9.8
+    ],
+    "spar_p": [
+     48.6,
+     20.7,
+     6.4
+    ],
+    "rib": [
+     164.5,
+     73.8,
+     9.0
+    ],
+    "elev_u": [
+     59.2,
+     83.2,
+     21.8
+    ],
+    "elev_l": [
+     51.5,
+     70.5,
+     17.3
+    ],
+    "elev_rib": [
+     49.8,
+     40.7,
+     5.5
+    ]
+   },
+   "root_Mx_Nm": -13.12,
+   "root_My_Nm": 94.08,
+   "fi_max": 0.852,
+   "MS_min": 0.17
   }
  },
  "fe_summary": [
   {
    "case": "LC1 +6g M0.29 SL (corner)",
-   "MS_min": 5.71,
-   "governing": "cap_l",
-   "tip_dz_mm": 0.42,
-   "elevon_dz_mm": 0.41,
-   "root_V_N": -381.5,
-   "root_Mx_Nm": -74.46,
-   "root_My_Nm": 8.55
+   "MS_min": 4.43,
+   "governing": "patch_l",
+   "tip_dz_mm": 0.87,
+   "elevon_dz_mm": 0.48,
+   "root_V_N": -427.0,
+   "root_Mx_Nm": -83.58,
+   "root_My_Nm": 11.54
   },
   {
-   "case": "LC2 +6g M1.1 SL, elevon (hinge-capped)",
-   "MS_min": 1.8,
-   "governing": "cap_l",
-   "tip_dz_mm": 0.98,
-   "elevon_dz_mm": 2.44,
-   "root_V_N": -562.5,
-   "root_Mx_Nm": -109.02,
-   "root_My_Nm": 53.58
+   "case": "LC2 +6g M1.1 SL, panel at servo-limited deflection",
+   "MS_min": 1.49,
+   "governing": "patch_l",
+   "tip_dz_mm": 2.69,
+   "elevon_dz_mm": 2.86,
+   "root_V_N": -758.5,
+   "root_Mx_Nm": -146.87,
+   "root_My_Nm": 81.47
   },
   {
    "case": "LC3 -3g M0.50 SL",
-   "MS_min": 8.62,
-   "governing": "cap_u",
-   "tip_dz_mm": -0.28,
-   "elevon_dz_mm": -0.48,
-   "root_V_N": 222.5,
-   "root_Mx_Nm": 43.27,
-   "root_My_Nm": -9.2
+   "MS_min": 5.17,
+   "governing": "patch_u",
+   "tip_dz_mm": -0.98,
+   "elevon_dz_mm": -0.95,
+   "root_V_N": 338.8,
+   "root_Mx_Nm": 65.65,
+   "root_My_Nm": -25.11
   },
   {
-   "case": "LC4 dive M1.3 SL gust, elevon (hinge-capped)",
-   "MS_min": 2.03,
-   "governing": "cap_l",
-   "tip_dz_mm": 0.9,
-   "elevon_dz_mm": 2.35,
-   "root_V_N": -502.5,
-   "root_Mx_Nm": -97.29,
-   "root_My_Nm": 51.03
+   "case": "LC4 dive M1.3 SL gust, panel servo-limited",
+   "MS_min": 1.83,
+   "governing": "patch_l",
+   "tip_dz_mm": 2.42,
+   "elevon_dz_mm": 2.66,
+   "root_V_N": -657.7,
+   "root_Mx_Nm": -127.12,
+   "root_My_Nm": 75.75
   },
   {
    "case": "LC5 servo stall hinge moment, 1g",
-   "MS_min": 2.76,
-   "governing": "cap_l",
-   "tip_dz_mm": 0.61,
-   "elevon_dz_mm": 2.27,
-   "root_V_N": -305.0,
-   "root_Mx_Nm": -58.33,
-   "root_My_Nm": 42.01
+   "MS_min": 1.33,
+   "governing": "patch_l",
+   "tip_dz_mm": 3.27,
+   "elevon_dz_mm": 4.11,
+   "root_V_N": -768.0,
+   "root_Mx_Nm": -146.6,
+   "root_My_Nm": 112.9
+  },
+  {
+   "case": "LC8 roll: panel +5 deg, n=3, M1.1 4 km (52 kPa)",
+   "MS_min": 1.38,
+   "governing": "patch_l",
+   "tip_dz_mm": 3.06,
+   "elevon_dz_mm": 3.64,
+   "root_V_N": -770.5,
+   "root_Mx_Nm": -147.91,
+   "root_My_Nm": 101.12
   },
   {
    "case": "LC6 landing inertia 3g",
    "MS_min": 199.0,
-   "governing": "cap_u",
-   "tip_dz_mm": -0.01,
+   "governing": "patch_u",
+   "tip_dz_mm": -0.02,
    "elevon_dz_mm": -0.02,
-   "root_V_N": 8.8,
-   "root_Mx_Nm": 1.67,
-   "root_My_Nm": -0.57
+   "root_V_N": 10.8,
+   "root_Mx_Nm": 2.04,
+   "root_My_Nm": -0.68
   },
   {
    "case": "LC7 tip strike (0.5W up, 0.25W*0.5 aft)",
-   "MS_min": 2.64,
-   "governing": "spar_r",
-   "tip_dz_mm": 1.01,
-   "elevon_dz_mm": 0.2,
-   "root_V_N": -90.5,
-   "root_Mx_Nm": -28.6,
-   "root_My_Nm": 18.33
+   "MS_min": 3.85,
+   "governing": "skin_l",
+   "tip_dz_mm": 1.89,
+   "elevon_dz_mm": 0.44,
+   "root_V_N": -102.7,
+   "root_Mx_Nm": -32.51,
+   "root_My_Nm": 20.83
+  },
+  {
+   "case": "FIN+LC2 +6g M1.1 SL, panel at servo-limited deflection",
+   "MS_min": 0.17,
+   "governing": "patch_u",
+   "tip_dz_mm": -0.37,
+   "elevon_dz_mm": 2.23,
+   "root_V_N": -744.5,
+   "root_Mx_Nm": -12.07,
+   "root_My_Nm": 74.44
+  },
+  {
+   "case": "FIN+LC3 -3g M0.50 SL",
+   "MS_min": 0.35,
+   "governing": "patch_l",
+   "tip_dz_mm": 2.07,
+   "elevon_dz_mm": -0.32,
+   "root_V_N": 324.9,
+   "root_Mx_Nm": -69.15,
+   "root_My_Nm": -18.08
+  },
+  {
+   "case": "FIN+LC8 roll: panel +5 deg, n=3, M1.1 4 km (52 kPa)",
+   "MS_min": 0.17,
+   "governing": "patch_u",
+   "tip_dz_mm": -0.0,
+   "elevon_dz_mm": 3.01,
+   "root_V_N": -756.6,
+   "root_Mx_Nm": -13.12,
+   "root_My_Nm": 94.08
   }
  ],
  "modal": {
   "freq_Hz": [
-   209.3371,
-   291.0925,
-   594.0795,
-   958.4764,
-   996.3961,
-   1264.579,
-   1368.149,
-   1445.219,
-   1578.896,
-   1715.57
+   166.3281,
+   185.6991,
+   222.6423,
+   375.5484,
+   421.4559,
+   620.6404,
+   833.3177,
+   892.1126,
+   991.3076,
+   1031.399
   ],
-  "mass_kg_exposed_half": 0.20926696164086117,
+  "mass_kg_exposed_half": 0.26485985404794277,
   "servo_study_Hz": {
    "1.0": [
-    209.3371,
-    291.0925,
-    594.0795,
-    958.4764,
-    996.3961,
-    1264.579,
-    1368.149,
-    1445.219,
-    1578.896,
-    1715.57
+    166.3281,
+    185.6991,
+    222.6423,
+    375.5484,
+    421.4559,
+    620.6404,
+    833.3177,
+    892.1126,
+    991.3076,
+    1031.399
    ],
    "100.0": [
-    282.9342,
-    590.6293,
-    753.2779,
-    967.3882,
-    1042.353,
-    1352.657,
-    1435.632,
-    1471.594,
-    1587.196,
-    1762.898
+    169.9257,
+    373.878,
+    419.2667,
+    605.6985,
+    773.9685,
+    833.2158,
+    838.2588,
+    985.7937,
+    991.4681,
+    1052.604
    ]
   }
  },
  "hand_checks": [
   {
    "item": "Skin wrinkling (Hoff-Mautner 0.5 coeff.)",
-   "allow_MPa": 293.55941773755603,
-   "applied_MPa": 32.9,
-   "MS": 7.9227786546369625,
+   "allow_MPa": 265.272990131899,
+   "applied_MPa": 70.2,
+   "MS": 2.778817523246425,
    "basis": "ultimate; foam 75 kg/m3"
   },
   {
    "item": "Foam core shear (Rohacell 71 IG-F)",
    "allow_MPa": 1.3,
-   "applied_MPa": 0.12558003637049736,
-   "MS": 9.351963875568762,
+   "applied_MPa": 0.1720167431528324,
+   "MS": 6.557403867628071,
    "basis": "V_ult/(depth*box width at root), static strength not fatigue"
   },
   {
    "item": "Spar web shear buckling (root, h=14.3 mm)",
    "allow_MPa": 459.9559638713627,
-   "applied_MPa": 15.1,
-   "MS": 29.460659859030642,
+   "applied_MPa": 9.8,
+   "MS": 45.93428202769007,
    "basis": "ks pi^2 D/b^2, D knocked down 0.6 (ASSUMED)"
   },
   {
-   "item": "Root bolts M3 single shear (6/row, load/bolt 537 N)",
+   "item": "Root bolts M3 single shear (6/row, load/bolt 1371 N)",
    "allow_N": 4382.521751757761,
-   "applied_N": 536.5625,
-   "MS": 7.167774959595128,
+   "applied_N": 1371.0208333333333,
+   "MS": 2.196539137266522,
    "basis": "A286-class, root skin-doubler rows"
   },
   {
    "item": "Root bolt bearing in CFRP skin+doubler",
-   "allow_N": 1856.2500000000002,
-   "applied_N": 536.5625,
-   "MS": 2.459522422830519,
+   "allow_N": 1763.4375000000005,
+   "applied_N": 1371.0208333333333,
+   "MS": 0.28622224923642703,
    "basis": "450 MPa quasi-iso bearing (ASSUMED) x knock-down 0.55; e/D>=3"
   },
   {
    "item": "Root shear pins (2x M3, double shear)",
    "allow_N": 8765.043503515522,
-   "applied_N": 351.5625,
-   "MS": 23.931679298888596,
+   "applied_N": 481.5625,
+   "MS": 17.201258410934244,
    "basis": "V_ult/2 x1.25"
   },
   {
-   "item": "Elevon hinge pin 2 mm double shear (middle hinge, R=151 N)",
+   "item": "Pivot pin 2 mm double shear (middle bearing, R=435 N ult)",
    "allow_N": 3895.5748904513434,
-   "applied_N": 150.87493414779257,
-   "MS": 24.81989455342764,
-   "basis": "continuous-beam 0.625 N on 3 hinges"
+   "applied_N": 435.0777004665531,
+   "MS": 7.953745241996879,
+   "basis": "N_ult x 0.625 on 3 bearings"
   },
   {
-   "item": "Hinge-bracket bearing in CFRP (2 mm pin, 1.0 mm lug)",
-   "allow_N": 495.00000000000006,
-   "applied_N": 150.87493414779257,
-   "MS": 2.2808630724246934,
-   "basis": "lug t=1.0 mm ASSUMED"
+   "item": "Pivot lug bearing in CFRP (2 mm pin, 2.0 mm lug)",
+   "allow_N": 990.0000000000001,
+   "applied_N": 435.0777004665531,
+   "MS": 1.2754556230723368,
+   "basis": "450 MPa bearing ASSUMED x kd 0.55"
   },
   {
-   "item": "Servo pushrod 3 mm (tension/compression)",
+   "item": "Servo pushrod 3 mm (peak 5 N.m x SF, horn arm 57 mm)",
    "allow_N": 1767.1458676442585,
-   "applied_N": 239.59034742491508,
-   "MS": 6.375697254239602,
-   "basis": "Euler/yield screen, 250 MPa ASSUMED; horn arm 38 mm"
+   "applied_N": 163.49764789433513,
+   "MS": 9.808387095490971,
+   "basis": "yield screen, 250 MPa ASSUMED"
   },
   {
-   "item": "Elevon skin chordwise bending (strip c_e=115 mm, depth 7.8 mm, p_ult 32.5 kPa)",
-   "allow_MPa": 293.55941773755603,
-   "applied_MPa": 36.83716420052656,
-   "MS": 6.969110112264284,
-   "basis": "cantilever strip from hinge; allowable = min(wrinkling, 0.5 Xt kd)"
+   "item": "Tip-fin root bolts in tension (4 M3 per slot edge, Mx=131 N.m over 14 mm)",
+   "allow_N": 5301.437602932776,
+   "applied_N": 2346.8214285714266,
+   "MS": 1.2589863627416698,
+   "basis": "0.75 Ftu thread factor on stress area; 4 M3 per edge in a 2 mm 7075 angle bonded to the double rib"
   },
   {
-   "item": "Elevon foam core shear",
+   "item": "Tip-fin root bolts in shear (Fy=1386 N over 8 bolts)",
+   "allow_N": 4382.521751757761,
+   "applied_N": 173.238875,
+   "MS": 24.29756529392009,
+   "basis": "Fsu A286"
+  },
+  {
+   "item": "Panel spanwise bending between bearings (ls=43 mm, depth 8.5 mm, N_ult 696 N)",
+   "allow_MPa": 265.272990131899,
+   "applied_MPa": 1.0983884621075275,
+   "MS": 240.51108581649498,
+   "basis": "w ls^2/10 continuous beam; allowable min(wrinkling, 0.5 Xt kd)"
+  },
+  {
+   "item": "Panel chordwise strip (longer side of pivot, 71 mm, p_ult 49.4 kPa)",
+   "allow_MPa": 265.272990131899,
+   "applied_MPa": 19.49185117539546,
+   "MS": 12.609430307304665,
+   "basis": "cantilever from pivot beam"
+  },
+  {
+   "item": "Panel foam core shear",
    "allow_MPa": 1.3,
-   "applied_MPa": 0.48051853333802813,
-   "MS": 1.7054107382066261,
+   "applied_MPa": 0.41301674986279135,
+   "MS": 2.147572103145633,
    "basis": "V/depth"
   },
   {
-   "item": "Elevon torsion box at servo horn (A=222 mm2, T=4.5 N.m one side)",
+   "item": "Panel torsion box at horn (A=394 mm2, T=3.8 N.m one side)",
    "allow_MPa": 49.50000000000001,
-   "applied_MPa": 13.543504836591252,
-   "MS": 2.6548884943181816,
+   "applied_MPa": 6.34035721580873,
+   "MS": 6.807131099266644,
    "basis": "Bredt-Batho, half the stall torque each side"
   }
  ],
  "flutter": {
   "sea level": {
-   "Mf": 1.4101989138212436,
+   "Mf": 1.1544139230304549,
    "MD": 1.2,
-   "ratio": 1.1751657615177031,
-   "pass_": true
+   "ratio": 0.9620116025253791,
+   "pass_": false
   },
   "3 km": {
-   "Mf": 1.6953261664539168,
+   "Mf": 1.3878241654072996,
    "MD": 1.3,
-   "ratio": 1.3040970511183974,
-   "pass_": true
+   "ratio": 1.0675570503133074,
+   "pass_": false
   },
-  "G_E_GPa": 2.6342011441799027,
+  "G_E_GPa": 1.76527062506085,
   "note": "NACA TN 4197 (Martin) screen with 0.8 knock-down; wing treated as torsion-box sandwich of mean chord/thickness, so it ignores the large body-embedded root and delta sweep. Unsteady flutter analysis + GVT still required.",
-  "f1_Hz": 209.3371
+  "f1_Hz": 166.3281
  },
  "mass": {
-  "panels_kg": 0.4185339232817223,
+  "panels_kg": 0.5297197080958853,
   "breakdown_half": {
-   "skin": 0.0937,
-   "cap": 0.0452,
-   "web": 0.0057,
-   "rib": 0.0086,
-   "elev": 0.0275,
-   "elev_rib": 0.0044,
+   "skin": 0.0244,
+   "cap": 0.0089,
+   "patch": 0.1208,
+   "web": 0.0036,
+   "web_r": 0.0049,
+   "web_p": 0.0032,
+   "rib": 0.0214,
+   "elev": 0.0433,
+   "elev_rib": 0.0101,
    "foam": 0.0188,
    "anc": 0.0053
   },
   "bolts_kg": 0.07200000000000001,
-  "doublers_kg": 0.16740000000000002,
-  "hinges_kg": 0.024,
+  "doublers_kg": 0.30135,
+  "hinges_kg": 0.036000000000000004,
   "horn_linkage_kg": 0.06,
-  "hinge_pins_kg": 0.04,
+  "hinge_pins_kg": 0.03,
   "root_frames_kg": 0.22,
-  "total_kg": 1.0019339232817224,
+  "total_kg": 1.2490697080958855,
   "budget_wing_kg": 1.1240591760859813,
   "budget_elevon_kg": 0.15
  },
@@ -1072,17 +1665,17 @@
    202576.03274999998
   ],
   "n_man_pos": [
-   0.01586954469511929,
-   0.1364740301416831,
-   0.37561386823344817,
-   0.7332890589704144,
-   1.209499602352582,
-   1.8042454983799505,
-   2.517526747052521,
-   3.3493433483702915,
-   4.299695302333264,
-   5.3685826089414395,
-   6.0,
+   0.013984839898565863,
+   0.12026605038205497,
+   0.33100507367053356,
+   0.6462019097640016,
+   1.065856558662459,
+   1.589969020365906,
+   2.2185392948743425,
+   2.951567382187768,
+   3.7890532823061838,
+   4.7309969952295905,
+   5.777398520957983,
    6.0,
    6.0,
    6.0,
@@ -1134,14 +1727,14 @@
    6.0
   ],
   "n_man_neg": [
-   -0.012695635756095435,
-   -0.1091792241133465,
-   -0.30049109458675854,
-   -0.5866312471763316,
-   -0.9675996818820657,
-   -1.4433963987039604,
-   -2.0140213976420167,
-   -2.6794746786962333,
+   -0.01118787191885269,
+   -0.09621284030564399,
+   -0.2648040589364269,
+   -0.5169615278112013,
+   -0.8526852469299674,
+   -1.271975216292725,
+   -1.7748314358994741,
+   -2.361253905750215,
    -3.0,
    -3.0,
    -3.0,
@@ -1196,158 +1789,156 @@
    -3.0
   ],
   "n_gust_pos": [
-   1.0607930417476643,
-   1.1782775464823345,
-   1.2957620512170047,
-   1.413246555951675,
-   1.5307310606863453,
-   1.6482155654210155,
-   1.765700070155686,
-   1.883184574890356,
-   2.000669079625026,
-   2.118153584359697,
-   2.2356380890943672,
-   2.353122593829037,
-   2.4706070985637076,
-   2.588091603298378,
-   2.705576108033048,
-   2.8230606127677182,
-   2.9405451175023885,
-   3.0580296222370587,
-   3.175514126971729,
-   3.2929986317063995,
-   3.4104831364410693,
-   3.5279676411757395,
-   3.6454521459104106,
-   3.7629366506450794,
-   3.880421155379751,
-   3.997905660114421,
-   4.115390164849092,
-   4.232874669583762,
-   4.350359174318431,
-   4.467843679053102,
-   4.585328183787771,
-   4.702812688522442,
-   4.8202971932571135,
-   4.937781697991783,
-   5.055266202726454,
-   3.086375353730562,
-   3.145117606097897,
-   3.203859858465232,
-   3.262602110832567,
-   3.3213443631999024,
-   3.3800866155672376,
-   3.438828867934573,
-   3.4975711203019073,
-   3.556313372669243,
-   3.6150556250365775,
-   3.569439545032051,
-   3.498643903313871,
-   3.437322322036058,
-   3.3836795607456316,
-   3.3363539717139425,
-   3.2942924268545406,
-   3.2566665653257294,
-   3.2228151635797286,
-   3.192203529826394,
-   3.1643942922122865,
-   3.1390259928466584,
-   3.1157971418782737,
-   3.0944541623728856,
-   3.0747821544570644,
-   3.056597733393943
+   1.0538632485890176,
+   1.1579557055867675,
+   1.2620481625845175,
+   1.3661406195822674,
+   1.4702330765800173,
+   1.5743255335777673,
+   1.6784179905755172,
+   1.7825104475732672,
+   1.886602904571017,
+   1.9906953615687673,
+   2.094787818566517,
+   2.1988802755642674,
+   2.302972732562017,
+   2.4070651895597672,
+   2.5111576465575167,
+   2.615250103555267,
+   2.7193425605530166,
+   2.8234350175507665,
+   2.927527474548517,
+   3.031619931546267,
+   3.1357123885440163,
+   3.2398048455417663,
+   3.3438973025395167,
+   3.447989759537266,
+   3.5520822165350165,
+   3.6561746735327665,
+   3.760267130530517,
+   3.8643595875282664,
+   3.9684520445260163,
+   4.072544501523766,
+   4.176636958521516,
+   4.280729415519266,
+   4.3848218725170165,
+   4.488914329514766,
+   4.593006786512516,
+   2.848549621755133,
+   2.900595850254008,
+   2.952642078752883,
+   3.004688307251758,
+   3.0567345357506333,
+   3.108780764249508,
+   3.1608269927483827,
+   3.2128732212472575,
+   3.2649194497461327,
+   3.316965678245007,
+   3.2765493709455833,
+   3.2138237178237454,
+   3.1594921778763236,
+   3.111964149942131,
+   3.0700332003901045,
+   3.0327662471061436,
+   2.9994293540236363,
+   2.96943667040534,
+   2.9423144539283994,
+   2.9176751887161556,
+   2.895198619429113,
+   2.874617623016059,
+   2.855707527753829,
+   2.838277930185523,
+   2.822166349583325
   ],
   "n_gust_neg": [
-   0.9392069582523358,
-   0.8217224535176655,
-   0.7042379487829953,
-   0.586753444048325,
-   0.46926893931365465,
-   0.35178443457898445,
-   0.23429992984431403,
-   0.11681542510964404,
-   -0.0006690796250261588,
-   -0.1181535843596968,
-   -0.235638089094367,
-   -0.353122593829037,
-   -0.4706070985637074,
-   -0.5880916032983778,
-   -0.705576108033048,
-   -0.8230606127677182,
-   -0.9405451175023882,
-   -1.0580296222370587,
-   -1.1755141269717289,
-   -1.2929986317063995,
-   -1.4104831364410693,
-   -1.5279676411757395,
-   -1.6454521459104106,
-   -1.7629366506450794,
-   -1.880421155379751,
-   -1.9979056601144212,
-   -2.1153901648490923,
-   -2.2328746695837616,
-   -2.3503591743184313,
-   -2.467843679053102,
-   -2.5853281837877717,
-   -2.7028126885224424,
-   -2.820297193257113,
-   -2.937781697991783,
-   -3.055266202726454,
-   -1.086375353730562,
-   -1.1451176060978971,
-   -1.2038598584652318,
-   -1.262602110832567,
-   -1.3213443631999024,
-   -1.3800866155672376,
-   -1.438828867934573,
-   -1.4975711203019073,
-   -1.5563133726692429,
-   -1.6150556250365775,
-   -1.569439545032051,
-   -1.4986439033138712,
-   -1.4373223220360578,
-   -1.3836795607456316,
-   -1.3363539717139425,
-   -1.2942924268545406,
-   -1.2566665653257294,
-   -1.2228151635797286,
-   -1.192203529826394,
-   -1.1643942922122865,
-   -1.1390259928466584,
-   -1.1157971418782737,
-   -1.0944541623728856,
-   -1.0747821544570644,
-   -1.056597733393943
+   0.9461367514109824,
+   0.8420442944132325,
+   0.7379518374154825,
+   0.6338593804177326,
+   0.5297669234199827,
+   0.42567446642223283,
+   0.3215820094244828,
+   0.21748955242673285,
+   0.11339709542898291,
+   0.009304638431232748,
+   -0.09478781856651719,
+   -0.19888027556426713,
+   -0.30297273256201707,
+   -0.407065189559767,
+   -0.5111576465575167,
+   -0.6152501035552669,
+   -0.7193425605530166,
+   -0.8234350175507665,
+   -0.9275274745485169,
+   -1.0316199315462669,
+   -1.1357123885440163,
+   -1.2398048455417663,
+   -1.3438973025395167,
+   -1.4479897595372662,
+   -1.5520822165350165,
+   -1.6561746735327665,
+   -1.7602671305305169,
+   -1.8643595875282664,
+   -1.9684520445260163,
+   -2.0725445015237662,
+   -2.1766369585215157,
+   -2.2807294155192657,
+   -2.3848218725170165,
+   -2.488914329514766,
+   -2.593006786512517,
+   -0.8485496217551332,
+   -0.9005958502540081,
+   -0.9526420787528829,
+   -1.004688307251758,
+   -1.0567345357506333,
+   -1.108780764249508,
+   -1.1608269927483827,
+   -1.2128732212472575,
+   -1.2649194497461327,
+   -1.316965678245007,
+   -1.2765493709455833,
+   -1.2138237178237454,
+   -1.1594921778763236,
+   -1.111964149942131,
+   -1.0700332003901045,
+   -1.0327662471061436,
+   -0.9994293540236361,
+   -0.9694366704053403,
+   -0.9423144539283996,
+   -0.9176751887161558,
+   -0.8951986194291128,
+   -0.8746176230160587,
+   -0.8557075277538291,
+   -0.838277930185523,
+   -0.8221663495833251
   ],
-  "Kg": 0.8400875801373043,
-  "mu": 111.55585629848582,
+  "Kg": 0.8446371931548199,
+  "mu": 126.58998317976263,
   "a": 340.2940650819523,
   "rho": 1.2249994633486807
  },
  "servo": {
-  "n_w": 170,
-  "n_e": 180,
-  "arm": 0.03756411765636969,
-  "k": 212605.6836266352,
-  "pad_nodes": 3
+  "n_w": 70,
+  "n_e": 80,
+  "arm": 0.05734027443660139,
+  "k": 91243.45469262503,
+  "pad_nodes": 2
  },
  "laminates": {
   "skin": {
-   "t_mm": 1.0,
+   "t_mm": 0.75,
    "plies": [
     45,
     -45,
     0,
     0,
-    0,
-    0,
     -45,
     45
    ],
-   "E1_GPa": 75.85639765096097,
-   "E2_GPa": 21.57263213593363,
-   "G12_GPa": 19.52361429053927,
-   "areal_kg_m2": 1.55
+   "E1_GPa": 55.97360258666787,
+   "E2_GPa": 23.56422833563134,
+   "G12_GPa": 24.53148572071903,
+   "areal_kg_m2": 1.1625
   },
   "cap": {
    "t_mm": 1.25,
@@ -1356,15 +1947,76 @@
     -45,
     0,
     0,
+    -45,
+    45,
+    0,
+    0,
+    0,
+    0
+   ],
+   "E1_GPa": 87.7388106994991,
+   "E2_GPa": 19.592846160093963,
+   "G12_GPa": 16.518891432431417,
+   "areal_kg_m2": 1.9375
+  },
+  "patch": {
+   "t_mm": 1.75,
+   "plies": [
+    45,
+    -45,
     0,
     0,
     -45,
     45,
     0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
     0
    ],
+   "E1_GPa": 101.24492481865849,
+   "E2_GPa": 16.84597849565408,
+   "G12_GPa": 13.084922451736725,
+   "areal_kg_m2": 2.7125
+  },
+  "web_r": {
+   "t_mm": 1.25,
+   "plies": [
+    45,
+    -45,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    -45,
+    45
+   ],
    "E1_GPa": 87.73881069949914,
-   "E2_GPa": 19.592846160093966,
+   "E2_GPa": 19.59284616009397,
+   "G12_GPa": 16.518891432431417,
+   "areal_kg_m2": 1.9375
+  },
+  "web_p": {
+   "t_mm": 1.25,
+   "plies": [
+    45,
+    -45,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    -45,
+    45
+   ],
+   "E1_GPa": 87.73881069949914,
+   "E2_GPa": 19.59284616009397,
    "G12_GPa": 16.518891432431417,
    "areal_kg_m2": 1.9375
   },
@@ -1384,17 +2036,21 @@
    "areal_kg_m2": 1.1625
   },
   "rib": {
-   "t_mm": 0.5,
+   "t_mm": 1.0,
    "plies": [
     45,
     -45,
+    0,
+    0,
+    0,
+    0,
     -45,
     45
    ],
-   "E1_GPa": 16.0534400402586,
-   "E2_GPa": 16.05344004025859,
-   "G12_GPa": 34.54722858107854,
-   "areal_kg_m2": 0.775
+   "E1_GPa": 75.85639765096097,
+   "E2_GPa": 21.57263213593363,
+   "G12_GPa": 19.52361429053927,
+   "areal_kg_m2": 1.55
   },
   "elev": {
    "t_mm": 0.75,
@@ -1437,12 +2093,12 @@
     -45,
     45
    ],
-   "panel_mass_kg": 0.3211868845112291,
-   "f1_Hz": 208.6476,
-   "f2_Hz": 306.8832,
-   "MS_min": -0.29,
-   "flutter_ratio_SL": 1.1232311615986768,
-   "tip_dz_LC1_mm": 0.53
+   "panel_mass_kg": 0.5025607372281088,
+   "f1_Hz": 166.4474,
+   "f2_Hz": 185.6775,
+   "MS_min": 0.13,
+   "flutter_ratio_SL": 0.9471916825409264,
+   "tip_dz_LC1_mm": 0.89
   },
   {
    "name": "6 plies [45,-45,0,0,-45,45]",
@@ -1454,12 +2110,12 @@
     -45,
     45
    ],
-   "panel_mass_kg": 0.35363589743472673,
-   "f1_Hz": 208.7068,
-   "f2_Hz": 298.4387,
-   "MS_min": 0.81,
-   "flutter_ratio_SL": 1.1408054248082957,
-   "tip_dz_LC1_mm": 0.49
+   "panel_mass_kg": 0.5297197080958853,
+   "f1_Hz": 166.3281,
+   "f2_Hz": 185.6991,
+   "MS_min": 0.17,
+   "flutter_ratio_SL": 0.9620116025253791,
+   "tip_dz_LC1_mm": 0.87
   },
   {
    "name": "8 plies (baseline)",
@@ -1473,12 +2129,12 @@
     -45,
     45
    ],
-   "panel_mass_kg": 0.4185339232817223,
-   "f1_Hz": 209.3371,
-   "f2_Hz": 291.0925,
-   "MS_min": 1.8,
-   "flutter_ratio_SL": 1.1751657615177031,
-   "tip_dz_LC1_mm": 0.42
+   "panel_mass_kg": 0.5840376498314381,
+   "f1_Hz": 165.5644,
+   "f2_Hz": 185.7051,
+   "MS_min": 0.27,
+   "flutter_ratio_SL": 0.9909867825712515,
+   "tip_dz_LC1_mm": 0.83
   },
   {
    "name": "10 plies",
@@ -1494,12 +2150,12 @@
     -45,
     45
    ],
-   "panel_mass_kg": 0.483431949128718,
-   "f1_Hz": 209.6795,
-   "f2_Hz": 283.0302,
-   "MS_min": 1.87,
-   "flutter_ratio_SL": 1.208549592203369,
-   "tip_dz_LC1_mm": 0.38
+   "panel_mass_kg": 0.6383555915669908,
+   "f1_Hz": 164.8323,
+   "f2_Hz": 185.6915,
+   "MS_min": 0.37,
+   "flutter_ratio_SL": 1.0191385004347517,
+   "tip_dz_LC1_mm": 0.79
   }
  ]
 }

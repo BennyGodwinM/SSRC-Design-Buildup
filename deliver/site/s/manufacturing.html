@@ -1,0 +1,360 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>18 Manufacturing and build procedures</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Serif:wght@500&family=Instrument+Sans:wght@700&display=swap" rel="stylesheet"><style>
+:root{--bg:#08090A;--sf:#0F1114;--bd:#1C1F24;--tx:#E8EAED;--mu:#8A9099;--bl:#6FA8FF;--bf:#4C8DFF;--am:#F5A524;--bt:#08090A}
+:root[data-mode=light]{--bg:#fff;--sf:#F6F7F9;--bd:#E3E5E9;--tx:#0B0C0E;--mu:#5B6068;--bl:#1F5FD0;--bf:#2F6FEB;--am:#A85F00;--bt:#fff}
+
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 'IBM Plex Sans',system-ui,sans-serif}
+h1,h2.t{font-family:'IBM Plex Serif',Georgia,serif;font-weight:500}
+h1{font-size:30px;margin:6px 0 4px;line-height:1.15}h2{font-size:21px;font-weight:600;margin:34px 0 8px;padding-top:10px;border-top:1px solid var(--bd)}h3{font-size:15px;font-weight:600;margin:20px 0 4px}
+a{color:var(--bl);text-decoration:none}a:hover{text-decoration:underline}
+.tag{display:inline-block;font:500 11px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--bl)}
+.tag.am{color:var(--am)}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+.wm{font:700 18px 'Instrument Sans',system-ui,sans-serif;letter-spacing:-.025em}
+.rule{width:44px;height:1.5px;background:var(--bf);margin:10px 0 18px}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;font-size:13px}
+th{font:500 11px 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.05em;color:var(--mu);text-align:left;border-bottom:1px solid var(--mu);padding:5px 8px}
+td{padding:5px 8px;border-bottom:1px solid var(--bd);vertical-align:top}td:not(:first-child){font-variant-numeric:tabular-nums}
+.tblwrap{overflow-x:auto}.tblwrap .tag{margin-top:6px}
+figure{margin:18px 0}figure img{max-width:100%;border:1px solid var(--bd);border-radius:12px;background:#fff;cursor:zoom-in}
+figcaption{font-size:12.5px;color:var(--mu);margin-top:6px}figcaption .tag{margin-right:6px}figcaption .src{display:block;font:11px 'IBM Plex Mono',monospace;margin-top:2px}
+.eq{display:flex;align-items:center;justify-content:space-between;margin:10px 0 10px 24px;font-size:16px}.eqn{font:12px 'IBM Plex Mono',monospace;color:var(--mu);margin-left:20px}
+.m{font-size:1.05em}.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px}.fr .nu{border-bottom:1px solid currentColor;padding:0 4px}.fr .de{padding:0 4px}
+.ov{border-top:1px solid currentColor;padding:0 2px}.up{font-style:normal}sup,sub{font-size:.72em;line-height:0}
+.open,.note,.status{border-left:2px solid var(--am);padding:6px 12px;margin:12px 0;background:var(--sf);border-radius:0 8px 8px 0}.note{border-color:var(--bf)}.status{border-color:#D8492F}
+.figmiss{border:1px dashed var(--am);padding:14px;color:var(--am);font:12px 'IBM Plex Mono',monospace;margin:12px 0}
+.pill{display:inline-block;border:1px solid var(--bd);border-radius:99px;padding:1px 9px;font:500 11px 'IBM Plex Mono',monospace;color:var(--mu)}
+.pill.ok{color:#139C84;border-color:#139C84}.pill.bad{color:#D8492F;border-color:#D8492F}.pill.warn{color:var(--am);border-color:var(--am)}
+code{font-family:'IBM Plex Mono',monospace;font-size:12px}
+@media (prefers-reduced-motion:no-preference){.reveal{opacity:0;transform:translateY(12px);transition:opacity .6s,transform .6s}.reveal.in{opacity:1;transform:none}}
+
+nav.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--bd);padding:10px 24px;display:flex;gap:18px;align-items:center}
+nav.top a{font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--mu)}nav.top a.on,nav.top a:hover{color:var(--bl);text-decoration:none}
+nav.top .wm{margin-right:auto;color:var(--tx)}
+.wrap{display:grid;grid-template-columns:250px minmax(0,780px);gap:34px;max-width:1200px;margin:0 auto;padding:22px 24px 60px}
+.side{position:sticky;top:60px;align-self:start;max-height:calc(100vh - 80px);overflow:auto;font-size:13px}.side a{display:block;padding:4px 8px;border-radius:8px;color:var(--mu)}.side a.on{background:var(--sf);color:var(--bl)}.side .g{font:500 10px 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);margin:14px 8px 3px}
+.main{min-width:0}.hero{max-width:1000px;margin:0 auto;padding:40px 24px 10px}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0;margin:14px 0;border-top:1px solid var(--bd)}.keys div{padding:12px 14px 12px 0;border-bottom:1px solid var(--bd)}.keys b{display:block;font:500 22px 'IBM Plex Serif',serif;color:var(--am)}.keys span{font:11px 'IBM Plex Mono',monospace;color:var(--mu);text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:0 28px}.grid a.it{display:block;padding:10px 0;border-bottom:1px solid var(--bd);color:var(--tx)}.grid a.it:hover{text-decoration:none;background:var(--sf)}.grid a.it small{display:block;color:var(--mu);font-size:12px}
+input.q{width:100%;padding:9px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--sf);color:var(--tx);font:13px 'IBM Plex Mono',monospace}#res a{display:block;padding:6px 0;border-bottom:1px solid var(--bd)}#res small{color:var(--mu)}
+.sectionkeys{margin:10px 0 18px}footer{margin:60px 0 0;padding-top:14px;border-top:1px solid var(--bd);color:var(--mu);font:11px 'IBM Plex Mono',monospace;display:flex;gap:12px;align-items:baseline}
+#lb{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;z-index:9;cursor:zoom-out}#lb img{max-width:95vw;max-height:94vh;background:#fff;border-radius:8px}
+.cite{font-size:.8em;vertical-align:super}.btn{display:inline-block;border:1px solid var(--bl);border-radius:99px;padding:3px 12px;margin:3px 8px 3px 0;font:12px 'IBM Plex Mono',monospace}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.side{display:none}}
+</style></head><body><nav class="top"><a class="wm" href="../index.html">Benny</a><a href="../index.html" class="">Master</a><a href="../matrix.html" class="">Requirements</a><a href="../figures.html" class="">Figures</a><a href="../status.html" class="">Stale &amp; open</a><a href="../report/report.html" class="">Report</a><a href="../decks.html" class="">Decks</a><a id="mode" href="#" style="cursor:pointer">◐</a></nav><div class="wrap"><aside class="side"><div class="g">Overview</div><a href="../s/exec.html" class="">0 Executive status</a><a href="../s/overview.html" class="">1 Overview and honest status</a><a href="../s/requirements.html" class="">2 Requirements and compliance</a><a href="../s/references.html" class="">22 References</a><div class="g">Vehicle</div><a href="../s/config.html" class="">3 Configuration and parametric source</a><a href="../s/mass.html" class="">11 Mass, center of gravity and the 55 lb rule</a><a href="../s/revg.html" class="">11B Rev G.2 rc4 baseline candidate and history</a><div class="g">Aerodynamics</div><a href="../s/aero.html" class="">4 Aerodynamics model, theory and drag buildup</a><a href="../s/cfd.html" class="">5 CFD: OpenFOAM, VLM and DUST</a><div class="g">Propulsion</div><a href="../s/propulsion.html" class="">6 Propulsion: JetCat P550, ABM-1 R-lite reheat, 6 to 8 % rating and the bench-test gates</a><div class="g">Flight</div><a href="../s/sc.html" class="">7 Stability and control</a><a href="../s/sas.html" class="">8 Flight control and stability augmentation</a><a href="../s/performance.html" class="">12 Performance: thrust-to-drag at Mach 1.05, 8 to 9 km, and the dash probability</a><a href="../s/gear.html" class="">13 Retractable landing gear, takeoff and landing</a><a href="../s/sixdof.html" class="">16 Six-DOF flight simulation on the P550 vehicle</a><div class="g">Structures</div><a href="../s/structures.html" class="">9 Structures, joints and FEA</a><a href="../s/aeroelastics.html" class="">10 Aeroelasticity and flutter</a><div class="g">Systems</div><a href="../s/avionics.html" class="">14 Avionics, servos, power and FPV</a><a href="../s/fuel_thermal.html" class="">15 Fuel system and thermal: P550 with a separate reheat fuel circuit</a><div class="g">Program</div><a href="../s/cad.html" class="">17 CAD assembly and drawing set</a><a href="../s/manufacturing.html" class="on">18 Manufacturing and build procedures</a><a href="../s/cost.html" class="">19 Program cost and schedule for a team of three</a><a href="../s/test.html" class="">20 Test programme and flight operations</a><a href="../s/risks.html" class="">21 Risk register and open issues</a><a href="../s/build.html" class="">23 Build and assembly procedures</a><a href="../s/assembly.html" class="">23A Whole-aircraft assembly sequence, weigh-as-you-build and mass properties</a><a href="../s/testplan.html" class="">24 Test procedures and flight test plan</a><a href="../s/flighttest.html" class="">24A Integrated test ladder, flight test plan and campaign risk</a><a href="../s/unconventional.html" class="">25 Studies behind Rev G.0 to G.2 rc2c and the open options (custom engine, altitude engines, high-altitude links, ABM-1)</a></aside><main class="main"><div class="tag">SECTION 18 · Program · <span class="pill warn">DRAFT</span></div><h1>Manufacturing and build procedures</h1><div class="rule"></div><div class="keys"><div><b>51.6 lb (23.40 kg)</b><span>Bill mass, Rev G.2 rc2c (ex-C01)</span></div><div><b>60.7 lb (27.52 kg)</b><span>Bill mass, Rev F.2 (reference design)</span></div><div><b>4.1 lb (1.88 kg)</b><span>Structure bill: fuselage, Rev F.2</span></div><div><b>4.3 lb (1.97 kg)</b><span>Structure bill: wing, canard, fins, Rev F.2</span></div></div><div class="note">Awaiting Rev G.2 rerun. This section&#x27;s numbers are from Rev G.0/G.1 workstream results (g1 fact set; parts marked Rev F.2 are older) and have not been rerun on Rev G.2 (provisional). They are not wrong as a Rev G.1 reference, but they do not describe the G.2 vehicle (ABM-1 afterburner, 5.0 kg tank, up fins only, 28 kPa cap). The G.2 baseline candidate is in sections 1 and 11B.</div><div class="status">Rev G.2 rc2c build changes are in 18.0 (ABM-1 R-lite module parts and outsourcing, 2 mm tail tolerance, 3-ply tank skin, 24-ply fin root, saddle doublers); the layup schedules, tooling, process theory and DFM verdicts of 18.1 to 18.7 are the Rev F.2 amateur-workshop plan and 18.8 hours and cost are Rev E.3. The process plan is workable in a well-equipped amateur shop (vacuum bag, oven or hot box to 300 °F (150 °C), hobby CNC, freezer, outsourced waterjet and welding blanks) for every part except the thin titanium and Inconel aft tubes, the 0.6 mm titanium mount rings and the annular fuel bladders, which must be bought or machined elsewhere. The lean shell mass assumes a 120 g/m² cloth that has not been quoted. The recommended amateur-proof route adds about 0.3 kg (0.66 lb) against the structural lever totals, and 0.8 kg (1.8 lb) if everything goes wrong. The F.2 bill of 60.7 lb (27.52 kg) missed the 55 lb rule; the Rev G.2 rc2c bill is 51.6 lb (23.40 kg) ex-C01 (P(≤ 25 kg) 50 % on policy growth), so each addition below still costs probability. Layup schedules in 18.4 are the design intent; proof-test levels and inspection acceptance in 18.7 are proposals of this package and have not been reviewed by the structures owner.</div><h2 id="18-0-rev-g-2-rc2c-what-changes-in-the-build">18.0 Rev G.2 rc2c: what changes in the build</h2><p>Rev G.2 rc2c is built around bill 51.6 lb (23.40 kg) (ex-C01) with a 6.5 lb (2.96 kg) reheat module, a 10.9 lb (4.95 kg) tank and 4.3 lb (1.94 kg) of gear and chute. Hand-typed from the structure (<code>BUILD_STRUCTURE.md</code> 10.7 to 10.9), afterburner (<code>buildpack/10_MODULE_BUILD.md</code>, DRAFT 2026-12-22), CAD (<code>REPORT_G2_PACKAGING.md</code>) and avionics (<code>G2_AVIONICS_FIRM.md</code>) notes; no new model. The layup schedules, tooling and process theory of 18.1 to 18.7 are Rev F.2 and stay as the starting point.</p><div class="tblwrap"><div class="tag">TBL 18.1</div><table>
+<thead>
+<tr>
+<th>Change</th>
+<th>What it does to the build</th>
+<th>Outsourced or workshop</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ABM-1 R-lite module (13 parts, net 2.96 kg): IN625 0.4 to 0.5 mm diffuser, liner and 8 nozzle petals, 1.0 mm gutter ring, 316 SS spray bars, 4 mm fibre plus 2 mm aerogel, Ti-6Al-4V 0.2 mm shield</td>
+<td>rolled and TIG-welded cylinders with argon back-purge, dye-penetrant on every seam, orifice flow test of each bar at 5 bar, 20 bar leak test, throat gauge ± 2 % at Ø90 mm, release pin cycled 50 times</td>
+<td>liner blanks and petals are job-shop laser or waterjet cut and welded; 0.20 mm and 0.28 mm spray-bar orifices laser-drilled by service; gutter flat patterns laser cut</td>
+<td>buildpack 10</td>
+</tr>
+<tr>
+<td>Tail skin</td>
+<td>radius 75.6 mm over x 2.1 to 2.3 m with a 2 mm tolerance added by CAD over x 2.05 to 2.45 m; 0.0 mm clearance on the flat before that</td>
+<td>mould-controlled outer surface; blanket seam and any added layer costs radius directly</td>
+<td>6.0; REPORT_ABM_R3.md R3.3</td>
+</tr>
+<tr>
+<td>Tank skin</td>
+<td>3-ply 0.375 mm shell, 2 mm tank wall (0.5 mm skin, 0.25 mm TPU, 1.25 mm clearance); handling-dent risk of a solid 0.375 mm skin</td>
+<td>workshop layup; bladder bought</td>
+<td>9.0; 15.0</td>
+</tr>
+<tr>
+<td>Up-fin root</td>
+<td>24-ply patch (+0.104 kg total); above that a solid cured CFRP root plug over y 0.10 to 0.25 m</td>
+<td>larger layup, longer cure cycle on first articles; plug is a cured block, not a patch</td>
+<td>9.0</td>
+</tr>
+<tr>
+<td>Engine-bay recut to casing + 8 mm</td>
+<td>ring frames replaced by external Ti-6Al-4V saddle doublers (0.8 mm, about 120° arc), bonded and bolted to the skin outer surface, 3 mm bump faired into the wing root</td>
+<td>waterjet blank, hand finishing; outsourced</td>
+<td>9.0</td>
+</tr>
+<tr>
+<td>Dorsal chute pack and buried X10 elevon servo</td>
+<td>120 × 60 mm 2-ply doubler on the spine; servo cut-out with radiused corners and 2-ply doubler at y 0.14 m (0.8 mm clearance)</td>
+<td>workshop; clearance is tight</td>
+<td>9.0; 17.0</td>
+</tr>
+<tr>
+<td>Avionics</td>
+<td>five X10 servos, 0.346 kg bottom-up harness (NEPP M22759/32 wire), engine controller board</td>
+<td>COTS plus own boards</td>
+<td>14.0</td>
+</tr>
+</tbody>
+</table></div><p><em>TBL 18.0 Build changes for Rev G.2.</em> Parts a workshop cannot make (G.0 fit report and COTS register): Inconel 625 liner, diffuser and petals, 310 SS gutter patterns, orifice drilling, Ti mount rings, 0.25 to 0.4 mm aft tubes. The afterburner build pack lists a rig and module bill of materials of $32.55 k ($40.7 k with 25 % contingency); only the load-cell and data-acquisition prices come from a published page, the rest are catalogue-class estimates. Hours and cost of the airframe parts are not rerun for Rev G.2 (18.8 is Rev E.3).</p><figure><img loading="lazy" src="../img/.._.._.._mnt_project-files_customengine_abm_buildpack_figG2_details.png" alt="Afterburner build pack drawing: flameholder and spray face (Ø127 mm bore, 26 mm gutter, six bars of five orifices) and the Cv 0.99 petal nozzle section (Ø90 mm wet throat). Dimensioned input, not CAD."><figcaption><span class="tag">FIG 18.1</span> Afterburner build pack drawing: flameholder and spray face (Ø127 mm bore, 26 mm gutter, six bars of five orifices) and the Cv 0.99 petal nozzle section (Ø90 mm wet throat). Dimensioned input, not CAD.<span class="src">Source: customengine/abm/buildpack/figG2_details.png (PR #92 build pack, DRAFT 2026-12-22)</span></figcaption></figure><figure><img loading="lazy" src="../img/.._.._.._mnt_project-files_customengine_abm_figs_figD4_mounts.png" alt="ABM-1 mounts, concept: fixed mount at the engine flange (V-band 1) and a sliding rear mount allowing 8.7 mm of thermal growth, 15 mm clearance to the aft skin (CAD thread owns the frame)."><figcaption><span class="tag">FIG 18.2</span> ABM-1 mounts, concept: fixed mount at the engine flange (V-band 1) and a sliding rear mount allowing 8.7 mm of thermal growth, 15 mm clearance to the aft skin (CAD thread owns the frame).<span class="src">Source: customengine/abm/figs/figD4_mounts.png (PR #92)</span></figcaption></figure><h2 id="18-1-reference-shop-and-cots-first-rule">18.1 Reference shop and COTS-first rule</h2><p>Reference shop (the structures thread's DFM brief, "well-equipped amateur"): vacuum bag plus an oven or hot box to 300 °F (150 °C), freezer for prepreg, hobby CNC router (about 24 × 35 in or 600 × 900 mm), manual lathe and mill, TIG welder, sheet-metal brake and slip rolls, spot or capacitor-discharge welder, resin and filament 3D printers, hot-wire foam cutter, impulse heat sealer, plus bought-in parts and outsourced waterjet or laser blanks (a bought blank counts as a purchased part). Excluded: autoclave, five-axis, RF welder, vacuum furnace.</p><p>The rule from Benny is COTS first: buy plate, tube, bearings, bladders and fasteners rather than make them, make only what has no catalogue equivalent (foam cores, moulded skins, ducts). The substitutions that survive review are in 18.6.</p><h2 id="18-2-process-theory">18.2 Process theory</h2><p><strong>Fibre volume fraction and ply thickness.</strong> The cured ply thickness follows from the fabric areal weight (FAW) and the fibre volume fraction <i>V<sub>f</sub></i> <span class="cite">[<a class="cite" href="#ref-JonesMech">49</a>, <a class="cite" href="#ref-Campbell">87</a>]</span>:</p><div class="eq"><span class="eqb"><i>t</i><sub><i>p</i><i>l</i><i>y</i></sub>=<span class="fr"><span class="nu"><i>F</i><i>A</i><i>W</i></span><span class="de"><i>ρ</i><sub><i>f</i></sub>,<i>V</i><sub><i>f</i></sub></span></span>,&thinsp;&emsp;&thinsp;<i>V</i><sub><i>f</i></sub>=<span class="fr"><span class="nu">1</span><span class="de">1+<span class="fr"><span class="nu"><i>W</i><sub><i>r</i></sub></span><span class="de">1-<i>W</i><sub><i>r</i></sub></span></span>,<span class="fr"><span class="nu"><i>ρ</i><sub><i>f</i></sub></span><span class="de"><i>ρ</i><sub><i>m</i></sub></span></span></span></span></span><span class="eqn">(18.1)</span></div><p>with fibre density ρ<sub>f</sub> (about 1.80 g/cm³, typical for T700-class carbon, ASSUMED), matrix density ρ<sub>m</sub> and resin weight fraction <i>W<sub>r</sub></i>. Prepreg with 32 % resin by weight and a vacuum-bag cure gives a higher <i>V<sub>f</sub></i> than a hand wet layup at 40 % resin, which is why wet layup costs 15 % of allowables and about +0.25 kg of laminate (DFM review). The lean fuselage shell assumes a single 0.14 mm face, which needs a fabric near 120 g/m²; the common 8552-type fabrics are 193 to 370 g/m².</p><figure><img loading="lazy" src="../img/cache_gen_struct_ply.png" alt="Cured ply thickness against fabric areal weight for prepreg (Vf 0.55) and wet layup (Vf 0.45). The 0.14 mm single-ply fuselage face needs about 120 g/m² cloth."><figcaption><span class="tag">FIG 18.3</span> Cured ply thickness against fabric areal weight for prepreg (Vf 0.55) and wet layup (Vf 0.45). The 0.14 mm single-ply fuselage face needs about 120 g/m² cloth.<span class="src">computed here from t = FAW/(ρf·Vf); ρf typical</span></figcaption></figure><p><strong>Consolidation under the bag.</strong> Vacuum bagging puts the laminate at about 14.7 psi (101 kPa) less the residual pressure. Resin flows through the fibre bed by Darcy's law and excess resin and air leave via the breather,</p><div class="eq"><span class="eqb"><b><i>u</i></b>=-<span class="fr"><span class="nu"><i>K</i></span><span class="de"><i>μ</i></span></span>∇<i>p</i>,&thinsp;&emsp;&thinsp;<span class="fr"><span class="nu"><i>d</i><i>h</i></span><span class="de"><i>d</i><i>t</i></span></span>≈-<span class="fr"><span class="nu"><i>K</i>,Δ<i>p</i></span><span class="de"><i>μ</i>,<i>h</i></span></span>;;<span class="up">(1-D bleed)</span></span><span class="eqn">(18.2)</span></div><p>with permeability <i>K</i> of the fibre bed and resin viscosity μ(<i>T</i>), which falls with temperature and then rises as the resin gels. The out-of-autoclave (OOA) prepreg used in the plan has dry channels in the prepreg that carry air out; a debulk dwell at 140 °F (60 °C) lowers viscosity and lets the stack consolidate before the cure ramp.</p><p><strong>Cure kinetics.</strong> The degree of cure α rises with the Arrhenius rate</p><div class="eq"><span class="eqb"><span class="fr"><span class="nu"><i>d</i><i>α</i></span><span class="de"><i>d</i><i>t</i></span></span>=<i>A</i>,<i>e</i><sup>-<i>E</i><sub><i>a</i></sub>/(<i>R</i><i>T</i>)</sup>,<i>f</i>(<i>α</i>)</span><span class="eqn">(18.3)</span></div><p>so a thick root (6.7 mm) lags the thin tip (about 3 mm) in the oven and cures later, and the exothermic reaction can overshoot in a thick, insulated stack. The oven schedule is therefore controlled on a thermocouple at the laminate (a witness coupon beside the part), not the oven air <span class="cite">[<a class="cite" href="#ref-CMH17">52</a>, <a class="cite" href="#ref-Mazumdar">88</a>]</span>.</p><figure><img loading="lazy" src="../img/cache_gen_struct_cure.png" alt="Generic out-of-autoclave cure cycle for a 250 °F-class epoxy prepreg: debulk dwell, ramp, cure dwell, cooled under vacuum."><figcaption><span class="tag">FIG 18.4</span> Generic out-of-autoclave cure cycle for a 250 °F-class epoxy prepreg: debulk dwell, ramp, cure dwell, cooled under vacuum.<span class="src">typical practice; supplier data sheet governs (not from a project data sheet)</span></figcaption></figure><figure><img loading="lazy" src="../img/assets_photos_vacuum_bag_layers.jpg" alt="Reference diagram: layers of a vacuum bag stack (laminate, peel ply, bleeder/breather, bag, sealant tape, vacuum port) as used for the vacuum-bag cure."><figcaption><span class="tag">FIG 18.5</span> Reference diagram: layers of a vacuum bag stack (laminate, peel ply, bleeder/breather, bag, sealant tape, vacuum port) as used for the vacuum-bag cure.<span class="src">Credit: Anna Chiara Bressi, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0), Wikimedia Commons https://commons.wikimedia.org/wiki/File:Vacuum_bag.jpg</span></figcaption></figure><p><strong>Residual stress and warpage.</strong> Ply orientation is symmetric about the mid-plane ([45, −45, 0, 0, −45, 45]) so the coupling matrix <strong>B</strong> is zero and cure shrinkage does not curl the panel (theory in section 9.4). Unsymmetric stacks (single-ply faces over foam) are held flat by the foam core and the mould until demoulded.</p><h2 id="18-3-tooling">18.3 Tooling</h2><div class="tblwrap"><div class="tag">TBL 18.2</div><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Made from</th>
+<th>For</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wing and fin mould (2-part, matched)</td>
+<td>machined tooling board or aluminium plate, CNC</td>
+<td>wing panels, tip fins, canard</td>
+<td>0.2 mm board tolerance against 0.1 mm thickness tolerance at 3 % t/c; survey the first fin</td>
+</tr>
+<tr>
+<td>Fuselage female mould (2-piece)</td>
+<td>printed or CNC foam plug then glass-fibre tool</td>
+<td>shell Z1 to Z4</td>
+<td>thermoformed Rohacell 51 core; split on the longitudinal centreline</td>
+</tr>
+<tr>
+<td>Wash-out mandrel</td>
+<td>printed, water-soluble</td>
+<td>inlet duct liner (0.3 mm, 12 rings)</td>
+<td>rings co-cured; no COTS equivalent for the diffuser taper</td>
+</tr>
+<tr>
+<td>Drill jigs</td>
+<td>printed or CNC</td>
+<td>3 bearing stations per panel within 0.1 mm; 24 M3 per flange</td>
+<td>bonded bushings in 0.28 mm skin</td>
+</tr>
+<tr>
+<td>Hot-wire templates</td>
+<td>plywood or acrylic</td>
+<td>Rohacell cores</td>
+<td>ply-drop templates cut by hand for doublers</td>
+</tr>
+<tr>
+<td>Oven and thermocouple logger</td>
+<td>own, used, or hired</td>
+<td>all prepreg cures</td>
+<td>decision still open (Rev E mfg open item)</td>
+</tr>
+</tbody>
+</table></div><h2 id="18-4-layup-schedules-design-intent">18.4 Layup schedules (design intent)</h2><p>Ply angles are measured from the span direction (0° runs spanwise). Ply thickness 0.125 mm (0.005 in) unless noted; T700-class prepreg, Rohacell 71 IG-F wing core, Rohacell 51 shell core (data from the structures thread; hand-typed, Rev E/F.1).</p><div class="tblwrap"><div class="tag">TBL 18.3</div><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Layup</th>
+<th>Process</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wing skin (each face)</td>
+<td>[45, −45, 0, 0, −45, 45], 0.75 mm</td>
+<td>prepreg on hot-wired Rohacell 71, bag, oven cure</td>
+<td>wingstruct TBL 3.1</td>
+</tr>
+<tr>
+<td>Tip-fin root patch</td>
+<td>skin + 8 extra 0° plies from 34 % chord</td>
+<td>co-cured with the skin, ply drops by template</td>
+<td>structlight W1</td>
+</tr>
+<tr>
+<td>Root doubler</td>
+<td>1.625 mm, co-cured</td>
+<td>local</td>
+<td>wing FE model</td>
+</tr>
+<tr>
+<td>Spar caps</td>
+<td>skin + 4 extra 0° plies in a band ±6 % chord of each spar</td>
+<td>co-cured</td>
+<td>wingstruct</td>
+</tr>
+<tr>
+<td>Front spar web</td>
+<td>[45, −45, 0, 0, −45, 45]</td>
+<td>6 ply</td>
+<td>wingstruct</td>
+</tr>
+<tr>
+<td>Rear spar, pivot beam</td>
+<td>10-ply web, 1.25 mm</td>
+<td></td>
+<td>wingstruct</td>
+</tr>
+<tr>
+<td>Ribs</td>
+<td>4 to 8 ply</td>
+<td>root rib bonded to the root fitting</td>
+<td>wingstruct</td>
+</tr>
+<tr>
+<td>Canard panel</td>
+<td>0.5 mm skins on 60 kg/m³ foam</td>
+<td>mould and bond; tang pinned</td>
+<td>structlight DFM</td>
+</tr>
+<tr>
+<td>Up tip fin</td>
+<td>1.5 mm solid skin, 3 % t/c, 4.8 mm root</td>
+<td>cure between two machined plates, no core</td>
+<td>structlight DFM</td>
+</tr>
+<tr>
+<td>Fuselage shell Z1 to Z4</td>
+<td>single 0.14 mm faces on 1.0 to 1.2 mm Rohacell 51</td>
+<td>female mould; <strong>only if 120 g/m² cloth exists</strong></td>
+<td>DFM, lean2 sizing</td>
+</tr>
+<tr>
+<td>Hatch edges</td>
+<td>local 2-ply (belly), 3-ply (sides) faces</td>
+<td>co-cured</td>
+<td>joints chapter (Rev E.6)</td>
+</tr>
+</tbody>
+</table></div><h2 id="18-5-build-sequence">18.5 Build sequence</h2><ol>
+<li>Receive and log materials (prepreg out-time and freezer log, foam, plate, bearings). Cut ply kits with a plotter or a template; label kit by part.</li>
+<li>Cut cores (hot wire for wing and canard, CNC for the thin tip, thermoform for shell). Cut doublers and caps from COTS CFRP plate by waterjet.</li>
+<li>Lay up skins in the mould, stack plies in the schedule order, debulk every 2 to 3 plies, insert foam, close, apply the bag with breather and release.</li>
+<li>Cure with a thermocouple on the witness coupon: ramp, debulk dwell, ramp, dwell, cool under vacuum (figure above). Record the cycle with the part.</li>
+<li>Trim, drill with jigs, bond fittings and hinge bushings with film adhesive or paste, bolt joints, fit M3 fasteners and nut plates.</li>
+<li>Bearings, servo fittings and the canard shaft assembled; check bearing alignment over the three stations.</li>
+<li>Weigh every sub-assembly; compare with the bill (section 11); update the mass tracker.</li>
+<li>Inspection and proof test (18.7), then integration (section 23).</li>
+</ol><p>The detailed per-task build procedures are in section 23; this section sets the processes and the acceptance basis.</p><h2 id="18-6-dfm-verdicts-and-the-mass-added-back">18.6 DFM verdicts and the mass added back</h2><p>Verdicts from the structures thread's review (hand-typed from DFM.md; Rev E.6 geometry and the Rev F.1 compact airframe, not frozen at F.2):</p><div class="tblwrap"><div class="tag">TBL 18.4</div><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Verdict</th>
+<th>Where it fails</th>
+<th>Fix and mass effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wing panels</td>
+<td>OK with OOA prepreg</td>
+<td>tip only about 3 mm thick (bag bridging, mould match)</td>
+<td>solid CFRP outer 0.05 m (+0.01 kg per half)</td>
+</tr>
+<tr>
+<td>Patch, doublers, caps</td>
+<td>OK</td>
+<td>none</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Pivot panels and bearings</td>
+<td>OK</td>
+<td>alignment of 3 stations within 0.1 mm</td>
+<td>drill jig</td>
+</tr>
+<tr>
+<td>Canard</td>
+<td>OK</td>
+<td>shaft-to-panel tang</td>
+<td>pinned tang (planned)</td>
+</tr>
+<tr>
+<td>Tip fins</td>
+<td>OK</td>
+<td>0.1 mm thickness tolerance</td>
+<td>two-plate cure</td>
+</tr>
+<tr>
+<td>Fuselage shell</td>
+<td>ONLY IF 120 g/m² cloth exists</td>
+<td>0.14 mm face is hard to handle and dents</td>
+<td>+0.14 kg at 150 g/m², +0.28 kg at 200 g/m²</td>
+</tr>
+<tr>
+<td>Inlet duct liner</td>
+<td>OK on a wash-out mandrel</td>
+<td>collapse margin only +0.15 at 0.3 mm</td>
+<td>0.5 mm duct +0.07 kg (MS +0.97)</td>
+</tr>
+<tr>
+<td>Aft Ti tube Z5 0.3 mm, Inconel tube Z6 0.25 mm</td>
+<td>NOT in-house</td>
+<td>pulse-TIG burn-through, trailing shield and back purge</td>
+<td>buy a laser-welded blank, or 0.4 mm lap seam +0.11 kg</td>
+</tr>
+<tr>
+<td>Mount rings 0.6 mm Ti hat section</td>
+<td>NOT in-house</td>
+<td>forming to 0.126 m radius with welded closure</td>
+<td>CNC from plate by a shop (+0.03 kg)</td>
+</tr>
+<tr>
+<td>Fuel bladders, 4 annular</td>
+<td>Marginal</td>
+<td>no RF welder; impulse sealing unproven for Jet-A</td>
+<td>buy bladders, +0.10 kg</td>
+</tr>
+<tr>
+<td>Hatches, frames, longerons</td>
+<td>OK</td>
+<td>CFRP dust control when routing</td>
+<td>outsource waterjet</td>
+</tr>
+</tbody>
+</table></div><figure><img loading="lazy" src="../img/cache_gen_struct_amateur.png" alt="Mass added by the amateur-workshop routes, worst case per item (about +0.8 kg total; the recommended path is about +0.3 kg)."><figcaption><span class="tag">FIG 18.6</span> Mass added by the amateur-workshop routes, worst case per item (about +0.8 kg total; the recommended path is about +0.3 kg).<span class="src">structlight/DFM.md (hand-typed)</span></figcaption></figure><figure><img loading="lazy" src="../img/cache_gen_struct_levers.png" alt="Structural mass levers by evidence level, for comparison with the amateur add-back."><figcaption><span class="tag">FIG 18.7</span> Structural mass levers by evidence level, for comparison with the amateur add-back.<span class="src">structlight/LEVERS.md (hand-typed)</span></figcaption></figure><p><strong>COTS-first review (DFM.md):</strong> tip-fin skins as two COTS 1.5 mm CFRP plates over a CNC foam wedge (0 to +0.02 kg, coupon bend test needed); frames, doublers and hatch doors from COTS CFRP plate (adopted); gear legs from COTS CFRP tube (adopted); fasteners, bearings and hinges COTS (adopted); aft hot tubes as COTS thin stainless exhaust tube if no welding shop is available (+0.28 kg over Ti and Inconel); engine mount clamps from the engine maker (availability and mass unverified); COTS RC bladders (+0.10 to +0.20 kg and a different tank layout for the fuel thread). <strong>Not recommended for the wing skin</strong>: COTS twill plate costs spanwise 0° stiffness and the flutter frequency-separation rule (section 10) then fails.</p><div class="open"><span class="tag am">OPEN</span> Source conflict: the lean shell mass assumes 120 g/m² cloth; the sizing script flags the 0.14 mm ply as ASSUMED and suppliers&#x27; typical range is 193 to 370 g/m². Ask for a 100 to 150 g/m² spread-tow or 93 g/m² fabric quote before freezing.</div><div class="open"><span class="tag am">OPEN</span> Decide the oven: own, buy used, or outsource cures (Rev E open item, unchanged). A 0.7 m wing half with a 6.7 mm root next to a 3 mm tip needs a witness-coupon thermocouple on the first cure.</div><h2 id="18-7-inspection-and-proof-test-proposed">18.7 Inspection and proof test (proposed)</h2><p>These steps are proposed by this package from standard practice <span class="cite">[<a class="cite" href="#ref-CMH17">52</a>, <a class="cite" href="#ref-Campbell">87</a>]</span> and are not yet in the structures thread's plan.</p><div class="tblwrap"><div class="tag">TBL 18.5</div><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Check</th>
+<th>Pass</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Incoming</td>
+<td>prepreg out-time and freezer log; resin content and areal weight by ply-weight check</td>
+<td>within data sheet</td>
+</tr>
+<tr>
+<td>After cure</td>
+<td>visual (dry spots, wrinkles, bridging at tips); coin-tap on every bonded area; thickness survey at 10 stations on the first wing and fin</td>
+<td>tolerance 0.1 mm at 3 % t/c; no hollow sound</td>
+</tr>
+<tr>
+<td>Witness coupons (per cure)</td>
+<td>flexure and short-beam shear; glass-transition temperature by DMA or oven check</td>
+<td>≥ 85 % of the design value (the 0.55 knock-down needs coupon data, test set X1)</td>
+</tr>
+<tr>
+<td>Weight</td>
+<td>every sub-assembly weighed and logged</td>
+<td>within 5 % of the bill row, else raise a mass action</td>
+</tr>
+<tr>
+<td>Proof test</td>
+<td>wing or panel loaded to 1.0 × limit (+6 g) with sandbags or a whiffletree, measuring tip deflection and checking for ply noise</td>
+<td>no residual deflection; deflection within 15 % of the finite-element prediction</td>
+</tr>
+<tr>
+<td>Hinge and servo fittings</td>
+<td>pull test of a coupon bonded fitting; bearing float and free-play</td>
+<td>free-play ≤ 0.1° canard, 0.2° elevon (GVT plan)</td>
+</tr>
+<tr>
+<td>Tubes and rings</td>
+<td>dimensional check and dye-penetrant on welds (outsourced blanks)</td>
+<td>per supplier certificate</td>
+</tr>
+<tr>
+<td>Ground vibration test</td>
+<td>section 10 table</td>
+<td>per section 10</td>
+</tr>
+</tbody>
+</table></div><h2 id="18-8-hours-cost-and-schedule-rev-e-3-stale">18.8 Hours, cost and schedule (Rev E.3, STALE)</h2><p>The costed plan below is Rev E.3 (baseline cost $74,089 cash with P80 $98,532; lean $39,474 and full $166,671; critical path 36 weeks baseline; labour 368 hours baseline, 448 lean, 317 full; 15 yd of T700S prepreg 50 in wide for 13.7 m² laid up; all hand-typed from the Rev E mfg chapter). Section 19 carries the Rev F cost model.</p><figure><img loading="lazy" src="../img/mfg_out_fig_hours.png" alt="[Rev E] Build hours by work package."><figcaption><span class="tag">FIG 18.8</span> [Rev E] Build hours by work package.<span class="src">mfg/ (stale)</span></figcaption></figure><figure><img loading="lazy" src="../img/mfg_out_fig_cost.png" alt="[Rev E] Cost by category."><figcaption><span class="tag">FIG 18.9</span> [Rev E] Cost by category.<span class="src">mfg/ (stale)</span></figcaption></figure><figure><img loading="lazy" src="../img/mfg_out_fig_gantt.png" alt="[Rev E] Build schedule."><figcaption><span class="tag">FIG 18.10</span> [Rev E] Build schedule.<span class="src">mfg/ (stale)</span></figcaption></figure><figure><img loading="lazy" src="../img/mfg_out_fig_risk.png" alt="[Rev E] Monte-Carlo cost distribution."><figcaption><span class="tag">FIG 18.11</span> [Rev E] Monte-Carlo cost distribution.<span class="src">mfg/ (stale)</span></figcaption></figure><div class="open"><span class="tag am">OPEN</span> Rerun the part list and hours at the Rev F.2 areas (wing 2.691 ft² (0.25 m²), canard 0.7319 ft² (0.068 m²)); the compact airframe changes every layup area and the prepreg quantity.</div><div class="open"><span class="tag am">OPEN</span> Replace each ASSUMED knock-down and cloth weight with coupon data (X1) and quotes before the structural build rule &quot;build-ready&quot; is declared met.</div><div class="open"><span class="tag am">OPEN</span> Per-part proof-test loads and acceptance numbers in 18.7 need the structures owner&#x27;s agreement.</div><h2 id="18-9-rev-g-0-manufacturing-changes-superseded-in-part-by-18-0">18.9 Rev G.0 manufacturing changes (superseded in part by 18.0)</h2><p>Hand-typed from the structure, gear and avionics source notes (labelled; no new model): (a) the aft module shell is SS321 0.9 mm with a 2 mm aerogel blanket (+0.09 kg), welded and outsourced in the same way as the F.2 Ti and Inconel tubes (the hot shell, not the CFRP, sets the thermal rules); (b) two titanium wing-root spar frames (+0.04 kg each) replace 7075 at the hot module, which is waterjet blank plus hand finishing, outsourced; (c) the fin attachment patch grows from 8 to 24 plies, +0.052 kg per half, a larger layup and a longer cure cycle on the first articles; (d) the main-gear blisters are external 5:1 ogive fairings 751 mm long with leg-mounted doors (0.25 kg of doors against 0.15 booked), printed or laid up on a plug; (e) the avionics ventral pod or body swell is a bonded shell, with antennas flush under glass; (f) the pod cut-out gets a 10 mm corner radius and a 2-ply face doubler. The thin-ply, paint-free and lattice-bracket routes were tested and rejected by the structure thread (section 9.13.5), so the amateur add-back list of 18.6 is not reduced by them.</p><p>The quantity of prepreg and the part list are for the 0.20 m² wing, not the 0.25 m² of F.2; the F.2 layup schedule in 18.4 is the starting point only.</p><div class="open"><span class="tag am">OPEN</span> Awaiting rerun: build hours, cost and schedule in 18.8 are Rev E.3 (STALE); the part list and hours are not yet rerun on the 0.20 m² Rev G wing; the Rev G part cards (blisters, pod or swell, module shell) have no hours.</div><h2>Related sections</h2><ul><li><a href="structures.html">Structures, joints and FEA</a></li><li><a href="cad.html">CAD assembly and drawing set</a></li><li><a href="cost.html">Program cost and schedule for a team of three</a></li></ul><h2>Workstream results: Manufacturing, cost and build plan</h2><div class="note"><span class="tag">WORKSTREAM RESULT</span> Manufacturing, cost and build plan · owner Plan manufacturing, cost and build · <code>base:mfg/chapter.json</code> · 2026-12-18 a4ca0ec · baseline revision in text: E <span class="pill warn">STALE: predates Rev F</span></div><p>Part-by-part process plan, tooling, sourced materials list, test articles and three budget options for SSRC-1 Rev E.3. Nominal cash cost $39,474 lean, $74,089 baseline, $166,671 full (no labor or tax); baseline P80 $98,532. Critical path 41 / 36 / 31 weeks. Engine price and Phase B rig air supply are the dominant unquoted items.</p><div class="tblwrap"><table><tr><th>Quantity</th><th>Value</th><th>SI</th><th>Source</th></tr><tr><td>Cash cost lean / baseline / full</td><td>$39,474 / $74,089 / $166,671</td><td></td><td>mfg/out/mfg.json</td></tr><tr><td>Baseline cost P50 / P80 / P95</td><td>$92,616 / $98,532 / $104,483</td><td></td><td>Monte Carlo, mfg/build_mfg.py</td></tr><tr><td>Prepreg to buy (T700S 50 in)</td><td>15 yd</td><td>13.7 m2 laid up</td><td>params/ssrc1_revE.json areas, ply counts</td></tr><tr><td>Build labor lean / baseline / full</td><td>448 / 368 / 317 h</td><td></td><td>mfg PARTS table (estimate)</td></tr><tr><td>Critical path weeks L / B / F</td><td>41 / 36 / 31</td><td></td><td>mfg SCHED</td></tr></table></div><div class="tblwrap"><div class="tag">Budget options</div><table><tr><th></th><th>Lean</th><th>Baseline</th><th>Full</th></tr><tr><td>Cash</td><td>$39,474</td><td>$74,089</td><td>$166,671</td></tr><tr><td>P80</td><td>$53,486</td><td>$98,532</td><td>$223,491</td></tr><tr><td>Weeks</td><td>41</td><td>36</td><td>31</td></tr></table></div><div class="tblwrap"><div class="tag">Test articles (baseline cash)</div><table><tr><th>ID</th><th>Article</th><th>Baseline</th></tr><tr><td>X1</td><td>Coupons: tension, compression, ILSS, sandwich flatwise, bonded joint (</td><td>$2,500</td></tr><tr><td>X2</td><td>Wing sub-box and root-joint static test to 1.5 x limit (6 g)</td><td>$1,200</td></tr><tr><td>X3</td><td>Fin root and aft-tube moment test (691 N.m; K &gt;= 9.6 kN.m/rad)</td><td>$600</td></tr><tr><td>X4</td><td>Hot-section thermal article: engine bay mock-up, thermocouples, 10 min</td><td>$900</td></tr><tr><td>X5</td><td>Thrust rig Phase A: static stand, load cell, EGT, fuel flow, 2 days</td><td>$3,200</td></tr><tr><td>X6</td><td>Thrust rig Phase B: ram plenum, blower/compressor rental (B2-B5: 50 kW</td><td>$8,500</td></tr><tr><td>X7</td><td>Ground vibration test (GVT) of complete airframe + fin/canard mode che</td><td>$3,500</td></tr><tr><td>X8</td><td>Gear drop/retraction cycling test and brake test rig</td><td>$600</td></tr><tr><td>X9</td><td>Avionics HIL bench, servo-loop frequency response (&gt;= 100-150 rad/s), </td><td>$1,200</td></tr><tr><td>X10</td><td>Weight and CG determination (three load cells, pendulum for Iyy)</td><td>$300</td></tr><tr><td>X11</td><td>Range, travel, insurance, waivers, chase, recovery crew (test campaign</td><td>$8,000</td></tr></table></div><p>Full plan: mfg/SSRC1_RevE_Manufacturing_Plan.html; costed workbook mfg/SSRC1_RevE_Manufacturing_Workbook.xlsx (Costed_BOM, Process_Plan, Schedule, Cost_Risk, Quantities).</p><figure><img loading="lazy" src="../img/mfg_out_fig_cost.png" alt=""><figcaption>Cash cost by category and option<span class="src">mfg/build_mfg.py</span></figcaption></figure><figure><img loading="lazy" src="../img/mfg_out_fig_risk.png" alt=""><figcaption>Monte Carlo cost distribution<span class="src">mfg/build_mfg.py</span></figcaption></figure><figure><img loading="lazy" src="../img/mfg_out_fig_gantt.png" alt=""><figcaption>Baseline build schedule<span class="src">mfg/build_mfg.py</span></figcaption></figure><figure><img loading="lazy" src="../img/mfg_out_fig_hours.png" alt=""><figcaption>Baseline build labor by group<span class="src">mfg/build_mfg.py</span></figcaption></figure><h3>Open items (workstream)</h3><ul><li>Obtain JetCat P1000-PRO quote and lead time (price ASSUMED)</li><li>Quote Phase B air-supply rental (ASSUMED)</li><li>Decide oven: own, buy used, or outsource cures</li><li>Benny to confirm CNC/printer envelopes and range choice (drives X11)</li><li>Replace CLASS prices with quotes as they arrive</li></ul><h3>Workstream sources</h3><ul><li>Rock West Composites, T700S 12K plain-weave 250F prepreg product page, fetched 2026-12-18</li><li>Easy Composites, Rohacell 71 IG-F and core materials, fetched 2026-12-18</li><li>JetCat P1000-PRO data sheet V1.2</li></ul><footer><span class="wm" style="font-size:13px;color:var(--tx)">Benny</span><span>2026-12-22</span><span>SSRC-1 Rev G.2 rc4 baseline candidate · build ad69552</span><span style="margin-left:auto"><a href="cad.html">← CAD assembly and drawing set</a> &nbsp; <a href="cost.html">Program cost and schedule for a team of three →</a></span></footer></main></div><div id="lb"><img alt=""></div><script>const lb=document.getElementById('lb');document.querySelectorAll('figure img:not(.anim)').forEach(i=>i.onclick=()=>{lb.firstChild.src=i.src;lb.style.display='flex'});lb.onclick=()=>lb.style.display='none';
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')}));document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+const md=document.documentElement;const sm=localStorage.getItem('mode');if(sm)md.dataset.mode=sm;
+document.getElementById('mode').onclick=()=>{md.dataset.mode=md.dataset.mode=='light'?'dark':'light';localStorage.setItem('mode',md.dataset.mode)};</script></body></html>

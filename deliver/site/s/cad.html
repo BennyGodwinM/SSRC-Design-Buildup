@@ -1,0 +1,214 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>17 CAD assembly and drawing set</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Serif:wght@500&family=Instrument+Sans:wght@700&display=swap" rel="stylesheet"><style>
+:root{--bg:#08090A;--sf:#0F1114;--bd:#1C1F24;--tx:#E8EAED;--mu:#8A9099;--bl:#6FA8FF;--bf:#4C8DFF;--am:#F5A524;--bt:#08090A}
+:root[data-mode=light]{--bg:#fff;--sf:#F6F7F9;--bd:#E3E5E9;--tx:#0B0C0E;--mu:#5B6068;--bl:#1F5FD0;--bf:#2F6FEB;--am:#A85F00;--bt:#fff}
+
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 'IBM Plex Sans',system-ui,sans-serif}
+h1,h2.t{font-family:'IBM Plex Serif',Georgia,serif;font-weight:500}
+h1{font-size:30px;margin:6px 0 4px;line-height:1.15}h2{font-size:21px;font-weight:600;margin:34px 0 8px;padding-top:10px;border-top:1px solid var(--bd)}h3{font-size:15px;font-weight:600;margin:20px 0 4px}
+a{color:var(--bl);text-decoration:none}a:hover{text-decoration:underline}
+.tag{display:inline-block;font:500 11px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--bl)}
+.tag.am{color:var(--am)}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+.wm{font:700 18px 'Instrument Sans',system-ui,sans-serif;letter-spacing:-.025em}
+.rule{width:44px;height:1.5px;background:var(--bf);margin:10px 0 18px}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;font-size:13px}
+th{font:500 11px 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.05em;color:var(--mu);text-align:left;border-bottom:1px solid var(--mu);padding:5px 8px}
+td{padding:5px 8px;border-bottom:1px solid var(--bd);vertical-align:top}td:not(:first-child){font-variant-numeric:tabular-nums}
+.tblwrap{overflow-x:auto}.tblwrap .tag{margin-top:6px}
+figure{margin:18px 0}figure img{max-width:100%;border:1px solid var(--bd);border-radius:12px;background:#fff;cursor:zoom-in}
+figcaption{font-size:12.5px;color:var(--mu);margin-top:6px}figcaption .tag{margin-right:6px}figcaption .src{display:block;font:11px 'IBM Plex Mono',monospace;margin-top:2px}
+.eq{display:flex;align-items:center;justify-content:space-between;margin:10px 0 10px 24px;font-size:16px}.eqn{font:12px 'IBM Plex Mono',monospace;color:var(--mu);margin-left:20px}
+.m{font-size:1.05em}.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px}.fr .nu{border-bottom:1px solid currentColor;padding:0 4px}.fr .de{padding:0 4px}
+.ov{border-top:1px solid currentColor;padding:0 2px}.up{font-style:normal}sup,sub{font-size:.72em;line-height:0}
+.open,.note,.status{border-left:2px solid var(--am);padding:6px 12px;margin:12px 0;background:var(--sf);border-radius:0 8px 8px 0}.note{border-color:var(--bf)}.status{border-color:#D8492F}
+.figmiss{border:1px dashed var(--am);padding:14px;color:var(--am);font:12px 'IBM Plex Mono',monospace;margin:12px 0}
+.pill{display:inline-block;border:1px solid var(--bd);border-radius:99px;padding:1px 9px;font:500 11px 'IBM Plex Mono',monospace;color:var(--mu)}
+.pill.ok{color:#139C84;border-color:#139C84}.pill.bad{color:#D8492F;border-color:#D8492F}.pill.warn{color:var(--am);border-color:var(--am)}
+code{font-family:'IBM Plex Mono',monospace;font-size:12px}
+@media (prefers-reduced-motion:no-preference){.reveal{opacity:0;transform:translateY(12px);transition:opacity .6s,transform .6s}.reveal.in{opacity:1;transform:none}}
+
+nav.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--bd);padding:10px 24px;display:flex;gap:18px;align-items:center}
+nav.top a{font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--mu)}nav.top a.on,nav.top a:hover{color:var(--bl);text-decoration:none}
+nav.top .wm{margin-right:auto;color:var(--tx)}
+.wrap{display:grid;grid-template-columns:250px minmax(0,780px);gap:34px;max-width:1200px;margin:0 auto;padding:22px 24px 60px}
+.side{position:sticky;top:60px;align-self:start;max-height:calc(100vh - 80px);overflow:auto;font-size:13px}.side a{display:block;padding:4px 8px;border-radius:8px;color:var(--mu)}.side a.on{background:var(--sf);color:var(--bl)}.side .g{font:500 10px 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);margin:14px 8px 3px}
+.main{min-width:0}.hero{max-width:1000px;margin:0 auto;padding:40px 24px 10px}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0;margin:14px 0;border-top:1px solid var(--bd)}.keys div{padding:12px 14px 12px 0;border-bottom:1px solid var(--bd)}.keys b{display:block;font:500 22px 'IBM Plex Serif',serif;color:var(--am)}.keys span{font:11px 'IBM Plex Mono',monospace;color:var(--mu);text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:0 28px}.grid a.it{display:block;padding:10px 0;border-bottom:1px solid var(--bd);color:var(--tx)}.grid a.it:hover{text-decoration:none;background:var(--sf)}.grid a.it small{display:block;color:var(--mu);font-size:12px}
+input.q{width:100%;padding:9px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--sf);color:var(--tx);font:13px 'IBM Plex Mono',monospace}#res a{display:block;padding:6px 0;border-bottom:1px solid var(--bd)}#res small{color:var(--mu)}
+.sectionkeys{margin:10px 0 18px}footer{margin:60px 0 0;padding-top:14px;border-top:1px solid var(--bd);color:var(--mu);font:11px 'IBM Plex Mono',monospace;display:flex;gap:12px;align-items:baseline}
+#lb{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;z-index:9;cursor:zoom-out}#lb img{max-width:95vw;max-height:94vh;background:#fff;border-radius:8px}
+.cite{font-size:.8em;vertical-align:super}.btn{display:inline-block;border:1px solid var(--bl);border-radius:99px;padding:3px 12px;margin:3px 8px 3px 0;font:12px 'IBM Plex Mono',monospace}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.side{display:none}}
+</style></head><body><nav class="top"><a class="wm" href="../index.html">Benny</a><a href="../index.html" class="">Master</a><a href="../matrix.html" class="">Requirements</a><a href="../figures.html" class="">Figures</a><a href="../status.html" class="">Stale &amp; open</a><a href="../report/report.html" class="">Report</a><a href="../decks.html" class="">Decks</a><a id="mode" href="#" style="cursor:pointer">◐</a></nav><div class="wrap"><aside class="side"><div class="g">Overview</div><a href="../s/exec.html" class="">0 Executive status</a><a href="../s/overview.html" class="">1 Overview and honest status</a><a href="../s/requirements.html" class="">2 Requirements and compliance</a><a href="../s/references.html" class="">22 References</a><div class="g">Vehicle</div><a href="../s/config.html" class="">3 Configuration and parametric source</a><a href="../s/mass.html" class="">11 Mass, center of gravity and the 55 lb rule</a><a href="../s/revg.html" class="">11B Rev G.2 rc4 baseline candidate and history</a><div class="g">Aerodynamics</div><a href="../s/aero.html" class="">4 Aerodynamics model, theory and drag buildup</a><a href="../s/cfd.html" class="">5 CFD: OpenFOAM, VLM and DUST</a><div class="g">Propulsion</div><a href="../s/propulsion.html" class="">6 Propulsion: JetCat P550, ABM-1 R-lite reheat, 6 to 8 % rating and the bench-test gates</a><div class="g">Flight</div><a href="../s/sc.html" class="">7 Stability and control</a><a href="../s/sas.html" class="">8 Flight control and stability augmentation</a><a href="../s/performance.html" class="">12 Performance: thrust-to-drag at Mach 1.05, 8 to 9 km, and the dash probability</a><a href="../s/gear.html" class="">13 Retractable landing gear, takeoff and landing</a><a href="../s/sixdof.html" class="">16 Six-DOF flight simulation on the P550 vehicle</a><div class="g">Structures</div><a href="../s/structures.html" class="">9 Structures, joints and FEA</a><a href="../s/aeroelastics.html" class="">10 Aeroelasticity and flutter</a><div class="g">Systems</div><a href="../s/avionics.html" class="">14 Avionics, servos, power and FPV</a><a href="../s/fuel_thermal.html" class="">15 Fuel system and thermal: P550 with a separate reheat fuel circuit</a><div class="g">Program</div><a href="../s/cad.html" class="on">17 CAD assembly and drawing set</a><a href="../s/manufacturing.html" class="">18 Manufacturing and build procedures</a><a href="../s/cost.html" class="">19 Program cost and schedule for a team of three</a><a href="../s/test.html" class="">20 Test programme and flight operations</a><a href="../s/risks.html" class="">21 Risk register and open issues</a><a href="../s/build.html" class="">23 Build and assembly procedures</a><a href="../s/assembly.html" class="">23A Whole-aircraft assembly sequence, weigh-as-you-build and mass properties</a><a href="../s/testplan.html" class="">24 Test procedures and flight test plan</a><a href="../s/flighttest.html" class="">24A Integrated test ladder, flight test plan and campaign risk</a><a href="../s/unconventional.html" class="">25 Studies behind Rev G.0 to G.2 rc2c and the open options (custom engine, altitude engines, high-altitude links, ABM-1)</a></aside><main class="main"><div class="tag">SECTION 17 · Program · <span class="pill warn">DRAFT</span></div><h1>CAD assembly and drawing set</h1><div class="rule"></div><div class="keys"><div><b>96 (D-000 to D-2xx, workstream index)</b><span>Drawing sheets in the set</span></div><div><b>41.5 lb (18.80 kg)</b><span>CAD-modelled mass</span></div><div><b>48.3 lb (21.93 kg) against bill dry 47.8 lb (21.67 kg)</b><span>CAD plus unmodelled rows</span></div></div><div class="note">Awaiting Rev G.2 rerun. This section&#x27;s numbers are from Rev G.0/G.1 workstream results (g1 fact set; parts marked Rev F.2 are older) and have not been rerun on Rev G.2 (provisional). They are not wrong as a Rev G.1 reference, but they do not describe the G.2 vehicle (ABM-1 afterburner, 5.0 kg tank, up fins only, 28 kPa cap). The G.2 baseline candidate is in sections 1 and 11B.</div><div class="status">Revision map of the CAD: the complete drawing set (111 sheets) and 139-part model are **Rev G.0**; **Rev G.2 rc2c exists only as a packaging and fit study** (cadasm/g2, draft PR #96), with no G.2 part set or drawings; the 96-sheet set and 123-part model described from 17.2 on are the Rev F.1 baseline (commit a8513e1) kept as reference. The F.1 set is a baseline (commit a8513e1, 2026-12-22): parametric parts, assembly, STEP files and a 96-sheet drawing set, generated by script from the master geometry. The only drawing set in the project files (&lt;code&gt;SSRC1_RevE_Drawing_Set.pdf&lt;/code&gt;) is titled Rev E, the drawing sheets shown here are from the branch run, and nobody has visually reviewed every sheet or opened the STEP files in a second CAD system. Treat it as a geometry and mass-consistency tool, not as a release drawing package.</div><h2 id="17-0-rev-g-2-rc2c-what-exists-in-cad-and-what-does-not">17.0 Rev G.2 rc2c: what exists in CAD and what does not</h2><p><strong>State, said plainly.</strong> The complete drawing set is <strong>Rev G.0</strong> (<code>SSRC1_RevG0_Drawing_Set.pdf</code>, 111 sheets, 2026-12-22, build <code>SSRC_REV=G python3 -m cadasm.build</code>, 139 parts, params hash 227f3bd6bd211145; the index sheet D-000 still prints "params file params/ssrc1_revE.json", a labelling error to fix). <strong>No Rev G.2 drawing set exists.</strong> Rev G.2 geometry exists only as a <strong>packaging and fit study</strong> (<code>cadasm/g2/REPORT_G2_PACKAGING.md</code>, draft PR #96, 2026-12-22): an axisymmetric parametric outer mould line, OCC solids for interference, and a Ward/Hayes area-rule screen. Its one partial full-model run (<code>SSRC_REV=G2 SSRC_SKIN=cadasm/g2/skin_G2_long.json python3 -m cadasm.build</code>, 133 parts, 73 s) is a skin swap only: the engine part is still the P1000 (11.35 kg), avionics are F.2 pod items, gear is F.2 ER-200, there is no ABM-1, no layout L and no G.2 nose pocket; its outputs were not committed. A real G.2 part set needs a P550 plus ABM-1 engine part, layout L avionics, the G.0 gear fairings and the nose pocket in <code>cadasm/p_sys.py</code>, and OpenVSP has not been regenerated.</p><div class="tblwrap"><div class="tag">TBL 17.1</div><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Rev G.2 rc2c fit study (cadasm/g2)</th>
+<th>Rev G.0 drawing set (cadasm_g0)</th>
+<th>Rev F.1/F.2 (17.1 to 17.6)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fuselage length</td>
+<td>2.57 m (101.2 in), engine face 1.434 m, flange 1.85 m</td>
+<td>2.5 m, ABM-1 module ends at 2.57 m, 0.07 m past the skin</td>
+<td>2.5 m (8.2 ft)</td>
+</tr>
+<tr>
+<td>Tail</td>
+<td>skin 75.6 mm over x 2.1 to 2.3 m, 59.8 mm at 2.57 m; ABM-1 blanketed 75.2 mm (margin 0.4 to 1.6 mm; with the 2 mm tolerance of section 6.0, +2.0 mm)</td>
+<td>liner needs 79 mm outer radius; −18.3 mm worst margin for ABM-1 127 mm</td>
+<td>P1000 tail</td>
+</tr>
+<tr>
+<td>Fuel volume</td>
+<td>6.87 L usable; frozen master skin holds 4.7 L</td>
+<td>6.9 L needed, +30 mm swell fits 11.2 L (swell cancelled)</td>
+<td>6.8 L closure</td>
+</tr>
+<tr>
+<td>Shell growth</td>
+<td>3 to 15 mm optimised, 8.1 mm uniform equivalent (10.4 mm for engine 0.07 m forward)</td>
+<td>no growth in the build</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Max body radius</td>
+<td>98.6 mm (master 107.9 mm; engine bay recut to casing + 8 mm)</td>
+<td>master</td>
+<td>master</td>
+</tr>
+<tr>
+<td>Tail-strike angle</td>
+<td>16.7° with mains at 1.67 m (early-rotation 8° cleared by 8.7°)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Screening wave drag at Mach 1.05, 8 km</td>
+<td>47.7 N (long, shaped), 52.8 N (long, uniform), 52.1 N (forward), 43.4 N (frozen master, no fuel); slender-body screen, use CFD</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div><p><em>TBL 17.0 Rev G.2 packaging against the G.0 drawing set (hand-typed from the two CAD reports).</em></p><p><strong>G.2 packaging findings.</strong> (a) <em>Interference (OCC, 12 solids):</em> boards, wheels, engine casing, ABM-1 blanket, tank and duct are inside the skin with no overlap; the dorsal cells protrude 36 cm³ and the canard servos 6 cm³ as an intended spine. Layout L as drawn had two conflicts fixed in the study (boards moved to two 75° lateral sectors; cells split 6 + 4 around the canard servo section). The G.0 overlaps of the Z6 shell (19 cm³) and wing-root frame (4 cm³) are cleared because the skin is now at least 0.4 mm outside the blanket; the wing-root frame must stay outside the skin as a flange doubler. (b) <em>Chute:</em> the old canister position (x 2.05 to 2.30 m dorsal, 75 mm) does not fit (47 cm³ outside the skin in G.0). No zone gives 45 mm of radial room; the study recommends a flat pack of 70 × 18 × 220 mm sunk into the dorsal annulus at x 1.04 to 1.26 m, 9.8 mm proud, +0.22 N screening drag, costing 0.17 L of fuel (about 0.3 mm of growth), against a 38 mm blister (+1.1 N). The chute thread must confirm the pack volume and canopy path. (c) <em>Buried elevon servo:</em> the X10 fits the 10.8 mm wing root only at y 0.14 m, margin 0.8 mm, where the 40 mm clearance to the hot blanket is also met (48 mm); at y 0.12 m the clearance is 28 mm and at 0.16 m the wing is too thin. (d) <em>Nose gear without a pod:</em> a 50 × 25 mm wheel stowing at x 0.68 m needs 32 mm radial depth, 17.4 mm is available, so a ventral blister of 14.6 mm, 56 mm wide, 6.9 cm², over x 0.45 to 0.725 m. (e) <em>Engine-bay recut</em> removes up to 9 mm of master skin at x 1.45 to 1.65 m; the structure consequence (external saddle doublers) is in 9.0. (f) <em>CG:</em> shell growth and tail move the CG 0.7 mm forward; the secondary option (engine 0.07 m forward) moves it 24.8 mm (−5.7 % MAC) forward. The ABM thread's 15 mm gap_to_skin version of the tail would need 79 mm (+3.4 mm, drag unchanged within 1 N, base and boat-tail need CFD).</p><figure><img loading="lazy" src="../img/.._.._.._mnt_project-files_cadasm_g2_figs_fig1_profile.png" alt="Rev G.2 fit study: fuselage profile (long variant, 2.57 m). A packaging study, not a drawing."><figcaption><span class="tag">FIG 17.1</span> Rev G.2 fit study: fuselage profile (long variant, 2.57 m). A packaging study, not a drawing.<span class="src">Source: cadasm/g2/figs/fig1_profile.png (REPORT_G2_PACKAGING.md, draft PR #96)</span></figcaption></figure><figure><img loading="lazy" src="../img/.._.._.._mnt_project-files_cadasm_g2_figs_fig3_area.png" alt="Rev G.2 cross-sectional area curve by component (body net, wing, canard, spine, fins, gear blisters) for the area-rule screen."><figcaption><span class="tag">FIG 17.2</span> Rev G.2 cross-sectional area curve by component (body net, wing, canard, spine, fins, gear blisters) for the area-rule screen.<span class="src">Source: cadasm/g2/figs/fig3_area.png (REPORT_G2_PACKAGING.md, draft PR #96)</span></figcaption></figure><figure><img loading="lazy" src="../img/.._.._.._mnt_project-files_cadasm_g2_figs_fig4_trade.png" alt="Rev G.2 trade of shell growth, fuel volume and screening drag."><figcaption><span class="tag">FIG 17.3</span> Rev G.2 trade of shell growth, fuel volume and screening drag.<span class="src">Source: cadasm/g2/figs/fig4_trade.png (REPORT_G2_PACKAGING.md, draft PR #96)</span></figcaption></figure><figure><img loading="lazy" src="../img/.._.._.._mnt_project-files_customengine_abm_figG1_g2_tail.png" alt="ABM-1 127 mm module inside the Rev G.2 tail skin (afterburner thread drawing against the G.2 long OML table)."><figcaption><span class="tag">FIG 17.4</span> ABM-1 127 mm module inside the Rev G.2 tail skin (afterburner thread drawing against the G.2 long OML table).<span class="src">Source: customengine/abm/figG1_g2_tail.png (PR #92)</span></figcaption></figure><p><strong>The Rev G.0 drawing set (17.1 to 17.6 below are F.1).</strong> The G.0 build has 29.5 lb (13.4 kg) of modelled parts (36.8 lb (16.7 kg) with unmodelled rows) against the dry bill of 41.6 lb (18.9 kg) and a total bill of 55.0 lb (24.94 kg) at G.0; 509 pairs were tested for interference (66 DEFINED, 43 DERIVED and 30 ENVELOPE parts, tallied from the model file). The reheat module is drawn at 1.83 kg against a 4.08 kg bill group (pump, controller, relight and mounts not drawn). The G.0 fit report finds the ABM-1 127 mm tail does not fit the G.0 skin (worst −18.3 mm at x 2.35 m) and lays out an engine 0.07 m forward option (tail held at 75.7 mm radius over x 2.00 to 2.28 m); the G.2 study resolved this by lengthening the body to 2.57 m. A workshop cannot make: Inconel 625 0.5 mm liner, diffuser and nozzle petals (job-shop laser-welded blanks), 310 SS gutter flat patterns, 0.20 mm spray-bar orifices, Ti mount rings, 0.25 to 0.4 mm aft tubes (COTS register column "process").</p><figure><img loading="lazy" src="../img/.._.._.._mnt_project-files_cadasm_g0_SSRC1_RevG0_Drawing_Set_p1.png" alt="Rev G.0 drawing set, sheet D-000: index and drawing tree (111 sheets; the whole set is G.0, not G.2)."><figcaption><span class="tag">FIG 17.5</span> Rev G.0 drawing set, sheet D-000: index and drawing tree (111 sheets; the whole set is G.0, not G.2).<span class="src">Source: cadasm_g0/SSRC1_RevG0_Drawing_Set.pdf (PR #77)</span></figcaption></figure><p><strong>Pending for a G.2 CAD release.</strong> (1) The G.2 part set and drawing set (not started); (2) ABM-1 R-lite fit: the module layout of section 6.0 (diffuser 0.15 m, burner 0.40 m, nozzle 0.17 m) is drawn by the afterburner thread, not yet in the CAD assembly; (3) chute pack and buried-servo kinematics; (4) 3-D OML bodies for CFD exist (<code>cadasm/g2/oml3d/long/</code>: STEP and STL for body, wing, canard, up-fins, spine, gear pocket and fairings, chute blister option A); the inlet is not cut in the body OML; fin geometry is re-seated and ASSUMED; (5) the firewall P06 outline and loads, requested by the afterburner thread.</p><h2 id="17-1-theory-how-the-model-is-built-revision-independent">17.1 Theory: how the model is built (revision-independent)</h2><h3>Parametric, script-driven modelling</h3><p>A parametric model stores geometry as a dependency graph of parameters, sketches and operations rather than as fixed surfaces. Changing a parameter (wing area, engine position) re-evaluates the graph and regenerates every dependent solid. This project takes the idea to its limit: the model is a Python program that reads a single JSON master file (<code>geom/ssrc_master.json</code>), which itself is generated from the params file (<code>params/ssrc1_revF.json</code>) that the aerodynamics, mass and structure workstreams share. A change to params therefore flows to every part, the assembly, the STEP files and the drawing sheets, which is the property that keeps CAD, mass bill and aero model from drifting apart. Solids are boundary-representation (B-rep) bodies built with <b>CadQuery</b> on the OpenCASCADE kernel <span class="cite">[<a class="cite" href="#ref-CadQuery">84</a>]</span>.</p><h3>Mass properties and the CG check</h3><p>For a rigid assembly of <i>n</i> parts with mass <i>m<sub>i</sub></i> = ρ<sub>i</sub>V<sub>i</sub> and centroid <b>r</b><sub>i</sub>, the centre of gravity and inertia tensor about it follow from the parallel-axis theorem:</p><div class="eq"><span class="eqb"><b><i>r</i></b><sub><i>c</i><i>g</i></sub>&thinsp;=&thinsp;<span class="fr"><span class="nu">∑<sub><i>i</i></sub>&thinsp;<i>m</i><sub><i>i</i></sub>,<b><i>r</i></b><sub><i>i</i></sub></span><span class="de">∑<sub><i>i</i></sub>&thinsp;<i>m</i><sub><i>i</i></sub></span></span>,&thinsp;&emsp;&thinsp;<b><i>I</i></b>&thinsp;=&thinsp;∑<sub><i>i</i></sub>[<b><i>I</i></b><sub><i>i</i></sub>&thinsp;+&thinsp;<i>m</i><sub><i>i</i></sub>(lVert<b><i>d</i></b><sub><i>i</i></sub>rVert<sup>2</sup>,<b><i>E</i></b>&thinsp;-&thinsp;<b><i>d</i></b><sub><i>i</i></sub><b><i>d</i></b><sub><i>i</i></sub><sup><i>T</i></sup>)],&thinsp;&emsp;&thinsp;<b><i>d</i></b><sub><i>i</i></sub>&thinsp;=&thinsp;<b><i>r</i></b><sub><i>i</i></sub>&thinsp;-&thinsp;<b><i>r</i></b><sub><i>c</i><i>g</i></sub></span><span class="eqn">(17.1)</span></div><p>The CAD computes these from solid volumes and material densities and compares each part group with the mass bill (<code>bom.py</code>); the difference <i>Δm = m<sub>CAD</sub> − m<sub>bill</sub></i> per group is the check, since a part whose solid is heavier or lighter than its bill row signals either a modelling error or an out-of-date bill. The six-DOF simulation uses the same tensor (8.81 kg m² in pitch at full fuel), so a CAD-derived inertia is the long-term source for it.</p><h3>Interference and clearance</h3><p>Two solids interfere when their boolean intersection has non-zero volume, <i>V<sub>ij</sub> = vol(S<sub>i</sub> ∩ S<sub>j</sub>) &gt; 0</i>. The check tests 543 pairs. The largest single overlap is about 4×10⁻⁵ m³ (40 cm³ or 2.4 in³) and the 112 reported pairs are mostly skin-to-frame contacts and the avionics and gear envelopes; the list needs triage into designed contact versus real clash.</p><h3>Drawings</h3><p>Sheets use third-angle projection <span class="cite">[<a class="cite" href="#ref-ASMEY143">85</a>]</span>. The renderer builds hidden-line-removed views from the B-rep by projecting OpenCASCADE edges (<code>hlr.py</code>), then lays out views, title block, mass table and revision column in <code>drawings.py</code>. The STEP exports use the ISO 10303-21 clear-text format <span class="cite">[<a class="cite" href="#ref-ISO10303">86</a>]</span>.</p><h2 id="17-2-station-layout-and-parameters-rev-f-1-baseline">17.2 Station layout and parameters (Rev F.1 baseline)</h2><p>The stations that no workstream had frozen for Rev F.1 live in <code>cadasm/stations.json</code> so they can be edited without touching code: the main gear is placed at the master dash CG plus <i>x<sub>m</sub> − x<sub>cg</sub></i> = 1.030 ft (0.314 m) (the gear E.6 choice of 2.08 m with CG at 1.766 m) unless an override is given, and the canard pivot sits at 60.6 % of the canard root chord. The gear station is still moving: the gear thread reports that the Rev F.2 stations differ (see section 13, mains at 1.91 to 1.93 m with a tail bumper or a 1.4× canard).</p><p>The Rev F.2 geometry that this section must follow is: wing 2.691 ft² (0.25 m²), span 2.07 ft (0.63 m), canard 0.7319 ft² (0.068 m²), fin 1.184 ft² (0.11 m²) and CG at 4.76 ft (1.45 m) (from <code>analysis/revF2_eval.json</code>).</p><h2 id="17-3-what-the-f-1-model-contains">17.3 What the F.1 model contains</h2><div class="tblwrap"><div class="tag">TBL 17.2</div><table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Parts</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FUS</td>
+<td>13</td>
+<td>Fuselage shell zones, hatches, frames</td>
+</tr>
+<tr>
+<td>INL</td>
+<td>6</td>
+<td>Inlet lip ring, duct liner, blow-in doors</td>
+</tr>
+<tr>
+<td>PRP</td>
+<td>7</td>
+<td>Engine, hot-section tube, blankets, firewall, nozzle</td>
+</tr>
+<tr>
+<td>FUL</td>
+<td>9</td>
+<td>Fuel bladders and bulkheads</td>
+</tr>
+<tr>
+<td>WNG</td>
+<td>46</td>
+<td>Wing box, pivoting panels, ribs, hinge pins, elevons</td>
+</tr>
+<tr>
+<td>CAN</td>
+<td>6</td>
+<td>Canard and shaft</td>
+</tr>
+<tr>
+<td>FIN</td>
+<td>8</td>
+<td>Four tip fins</td>
+</tr>
+<tr>
+<td>GER</td>
+<td>12</td>
+<td>Landing gear legs, wheels, ring, bays</td>
+</tr>
+<tr>
+<td>AVN</td>
+<td>16</td>
+<td>Avionics, servo, power envelopes</td>
+</tr>
+</tbody>
+</table></div><p>The counts (123 parts in total: 54 DEFINED, 42 DERIVED, 27 ENVELOPE) are tallied from <code>cadasm/out/model.json</code>. DEFINED parts have real geometry from a workstream, DERIVED parts are sized by the CAD script, and ENVELOPE parts are boxes that hold space for a COTS item (flight controller, battery, servo). The workstream hand-off still quotes 129 parts for the Rev E.6 run; the model file is the later one.</p><figure><img loading="lazy" src="../img/cache_gen_prog_cad_sheets.png" alt="Drawing-set census by series."><figcaption><span class="tag">FIG 17.6</span> Drawing-set census by series.<span class="src">cadasm/out/drawing_index.json (PR #77)</span></figcaption></figure><h2 id="17-4-drawing-set-rev-f-1-build-the-g-0-set-is-in-17-0">17.4 Drawing set (Rev F.1 build; the G.0 set is in 17.0)</h2><p>The set has a general series (D-000 index, D-001 general arrangement, D-002 three-view, D-003 inboard profile, D-004 and D-005 station cuts, D-006 mass reconciliation, D-007 gaps and interference), nine assembly sheets (D-110 fuselage structure, D-120 inlet and duct, D-130 propulsion installation, D-140 fuel, D-150 wing, D-160 canard, D-170 tip fins, D-180 landing gear, D-190 avionics) and one sheet per part from D-200 upward. Left-hand parts have no sheet (mirror of right).</p><figure><img loading="lazy" src="../img/cache_cad_cadasm_out_drawings_D-000_p1.png" alt="Drawing D-000 (index, first sheet of the set)."><figcaption><span class="tag">FIG 17.7</span> Drawing D-000 (index, first sheet of the set).<span class="src">cadasm/ (PR #77)</span></figcaption></figure><figure><img loading="lazy" src="../img/cache_cad_cadasm_out_drawings_D-001_p1.png" alt="Drawing D-001 (general arrangement)."><figcaption><span class="tag">FIG 17.8</span> Drawing D-001 (general arrangement).<span class="src">cadasm/ (PR #77)</span></figcaption></figure><figure><img loading="lazy" src="../img/cache_cad_cadasm_out_drawings_D-110_p1.png" alt="Drawing D-110 (fuselage structure assembly)."><figcaption><span class="tag">FIG 17.9</span> Drawing D-110 (fuselage structure assembly).<span class="src">cadasm/ (PR #77)</span></figcaption></figure><h2 id="17-5-mass-reconciliation-rev-f-1-build">17.5 Mass reconciliation (Rev F.1 build)</h2><div class="tblwrap"><div class="tag">TBL 17.3</div><table>
+<thead>
+<tr>
+<th>Group</th>
+<th>CAD</th>
+<th>Bill</th>
+<th>Difference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fuselage shells, hatches, frames</td>
+<td>3.7 lb (1.67 kg)</td>
+<td>2.6 lb (1.20 kg)</td>
+<td>1.0 lb (0.47 kg)</td>
+</tr>
+<tr>
+<td>Inlet lip, liner, stiffeners</td>
+<td>0.9 lb (0.39 kg)</td>
+<td>0.4 lb (0.18 kg)</td>
+<td>0.5 lb (0.22 kg)</td>
+</tr>
+<tr>
+<td>Engine</td>
+<td>25.0 lb (11.35 kg)</td>
+<td>24.3 lb (11.00 kg)</td>
+<td>0.8 lb (0.35 kg)</td>
+</tr>
+<tr>
+<td>Hot section</td>
+<td>2.4 lb (1.09 kg)</td>
+<td>1.9 lb (0.85 kg)</td>
+<td>0.5 lb (0.24 kg)</td>
+</tr>
+<tr>
+<td>Wing panels, ribs, spars</td>
+<td>0.7 lb (0.33 kg)</td>
+<td>1.4 lb (0.62 kg)</td>
+<td>-0.6 lb (-0.29 kg)</td>
+</tr>
+<tr>
+<td>Tip fins</td>
+<td>0.5 lb (0.22 kg)</td>
+<td>1.2 lb (0.55 kg)</td>
+<td>-0.7 lb (-0.32 kg)</td>
+</tr>
+<tr>
+<td>Landing gear</td>
+<td>3.2 lb (1.45 kg)</td>
+<td>2.7 lb (1.23 kg)</td>
+<td>0.5 lb (0.22 kg)</td>
+</tr>
+<tr>
+<td>Avionics, servos, power</td>
+<td>3.7 lb (1.68 kg)</td>
+<td>3.5 lb (1.58 kg)</td>
+<td>0.2 lb (0.10 kg)</td>
+</tr>
+</tbody>
+</table></div><p>The 13 modelled groups sum to 41.5 lb (18.80 kg) against 40.9 lb (18.55 kg) in the bill for the same rows. A further 6.9 lb (3.12 kg) of bill rows (longerons, joints, shock units, retract actuators, fasteners, hatch patches, fuel feed and hopper) have no geometry, giving 48.3 lb (21.93 kg) against the dry bill of 47.8 lb (21.67 kg) in that file. Two groups are worth reading: the CAD canard and tip fins are far lighter than their bill rows probably because the model carries only skin and core while the bill includes fittings and shafts (not checked), and the avionics envelopes are boxes, not hardware. This CAD file's bill totals 60.7 lb (27.52 kg) at takeoff, which is not the Rev F.2 bill of 60.7 lb (27.52 kg): the CAD was run before the Rev F.2 mass freeze.</p><h2 id="17-6-what-is-unverified-f-1-build">17.6 What is unverified (F.1 build)</h2><div class="open"><span class="tag am">OPEN</span> CAD baseline is Rev F.1; Rev F.2 changes (canard toward 0.068 m², 0.4 m² chute, tank, gear stations at 1.91 to 1.93 m) are not in the geometry. Re-run `python3 -m cadasm.build` after the params freeze (about 6 min).</div><div class="open"><span class="tag am">OPEN</span> Visual review of the 96 sheets is incomplete: layout and label overlap on D-001, D-003, D-004 and D-005 and the part-sheet scale on D-2xx are unchecked, and the fonts are DejaVu, not IBM Plex.</div><div class="open"><span class="tag am">OPEN</span> Interference list (112 pairs of tiny volume) is not triaged into designed contacts versus real clashes; the largest are avionics and gear envelopes.</div><div class="open"><span class="tag am">OPEN</span> No geometry for wing root bolts and lugs, joints, hatch hardware, longerons, fuel hopper and feed line, shock units and retract actuators (2.33 kg of the bill, unmodelled list above).</div><div class="open"><span class="tag am">OPEN</span> FreeCAD and OpenVSP files are not verified: no OpenVSP binary was available to regenerate the VSP model from the master, and STEP files have not been opened in an independent CAD system.</div><div class="open"><span class="tag am">OPEN</span> Gear positions follow the gear thread&#x27;s E.6 choice plus a fixed offset; they are not re-derived for F.2.</div><h2>Related sections</h2><ul><li><a href="config.html">Configuration and parametric source</a></li><li><a href="mass.html">Mass, center of gravity and the 55 lb rule</a></li><li><a href="manufacturing.html">Manufacturing and build procedures</a></li></ul><footer><span class="wm" style="font-size:13px;color:var(--tx)">Benny</span><span>2026-12-22</span><span>SSRC-1 Rev G.2 rc4 baseline candidate · build ad69552</span><span style="margin-left:auto"><a href="sixdof.html">← Six-DOF flight simulation on the P550 vehicle</a> &nbsp; <a href="manufacturing.html">Manufacturing and build procedures →</a></span></footer></main></div><div id="lb"><img alt=""></div><script>const lb=document.getElementById('lb');document.querySelectorAll('figure img:not(.anim)').forEach(i=>i.onclick=()=>{lb.firstChild.src=i.src;lb.style.display='flex'});lb.onclick=()=>lb.style.display='none';
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')}));document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+const md=document.documentElement;const sm=localStorage.getItem('mode');if(sm)md.dataset.mode=sm;
+document.getElementById('mode').onclick=()=>{md.dataset.mode=md.dataset.mode=='light'?'dark':'light';localStorage.setItem('mode',md.dataset.mode)};</script></body></html>

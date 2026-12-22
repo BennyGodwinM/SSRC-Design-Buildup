@@ -1,0 +1,1107 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>9 Structures, joints and FEA</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Serif:wght@500&family=Instrument+Sans:wght@700&display=swap" rel="stylesheet"><style>
+:root{--bg:#08090A;--sf:#0F1114;--bd:#1C1F24;--tx:#E8EAED;--mu:#8A9099;--bl:#6FA8FF;--bf:#4C8DFF;--am:#F5A524;--bt:#08090A}
+:root[data-mode=light]{--bg:#fff;--sf:#F6F7F9;--bd:#E3E5E9;--tx:#0B0C0E;--mu:#5B6068;--bl:#1F5FD0;--bf:#2F6FEB;--am:#A85F00;--bt:#fff}
+
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 'IBM Plex Sans',system-ui,sans-serif}
+h1,h2.t{font-family:'IBM Plex Serif',Georgia,serif;font-weight:500}
+h1{font-size:30px;margin:6px 0 4px;line-height:1.15}h2{font-size:21px;font-weight:600;margin:34px 0 8px;padding-top:10px;border-top:1px solid var(--bd)}h3{font-size:15px;font-weight:600;margin:20px 0 4px}
+a{color:var(--bl);text-decoration:none}a:hover{text-decoration:underline}
+.tag{display:inline-block;font:500 11px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--bl)}
+.tag.am{color:var(--am)}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+.wm{font:700 18px 'Instrument Sans',system-ui,sans-serif;letter-spacing:-.025em}
+.rule{width:44px;height:1.5px;background:var(--bf);margin:10px 0 18px}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;font-size:13px}
+th{font:500 11px 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.05em;color:var(--mu);text-align:left;border-bottom:1px solid var(--mu);padding:5px 8px}
+td{padding:5px 8px;border-bottom:1px solid var(--bd);vertical-align:top}td:not(:first-child){font-variant-numeric:tabular-nums}
+.tblwrap{overflow-x:auto}.tblwrap .tag{margin-top:6px}
+figure{margin:18px 0}figure img{max-width:100%;border:1px solid var(--bd);border-radius:12px;background:#fff;cursor:zoom-in}
+figcaption{font-size:12.5px;color:var(--mu);margin-top:6px}figcaption .tag{margin-right:6px}figcaption .src{display:block;font:11px 'IBM Plex Mono',monospace;margin-top:2px}
+.eq{display:flex;align-items:center;justify-content:space-between;margin:10px 0 10px 24px;font-size:16px}.eqn{font:12px 'IBM Plex Mono',monospace;color:var(--mu);margin-left:20px}
+.m{font-size:1.05em}.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px}.fr .nu{border-bottom:1px solid currentColor;padding:0 4px}.fr .de{padding:0 4px}
+.ov{border-top:1px solid currentColor;padding:0 2px}.up{font-style:normal}sup,sub{font-size:.72em;line-height:0}
+.open,.note,.status{border-left:2px solid var(--am);padding:6px 12px;margin:12px 0;background:var(--sf);border-radius:0 8px 8px 0}.note{border-color:var(--bf)}.status{border-color:#D8492F}
+.figmiss{border:1px dashed var(--am);padding:14px;color:var(--am);font:12px 'IBM Plex Mono',monospace;margin:12px 0}
+.pill{display:inline-block;border:1px solid var(--bd);border-radius:99px;padding:1px 9px;font:500 11px 'IBM Plex Mono',monospace;color:var(--mu)}
+.pill.ok{color:#139C84;border-color:#139C84}.pill.bad{color:#D8492F;border-color:#D8492F}.pill.warn{color:var(--am);border-color:var(--am)}
+code{font-family:'IBM Plex Mono',monospace;font-size:12px}
+@media (prefers-reduced-motion:no-preference){.reveal{opacity:0;transform:translateY(12px);transition:opacity .6s,transform .6s}.reveal.in{opacity:1;transform:none}}
+
+nav.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--bd);padding:10px 24px;display:flex;gap:18px;align-items:center}
+nav.top a{font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--mu)}nav.top a.on,nav.top a:hover{color:var(--bl);text-decoration:none}
+nav.top .wm{margin-right:auto;color:var(--tx)}
+.wrap{display:grid;grid-template-columns:250px minmax(0,780px);gap:34px;max-width:1200px;margin:0 auto;padding:22px 24px 60px}
+.side{position:sticky;top:60px;align-self:start;max-height:calc(100vh - 80px);overflow:auto;font-size:13px}.side a{display:block;padding:4px 8px;border-radius:8px;color:var(--mu)}.side a.on{background:var(--sf);color:var(--bl)}.side .g{font:500 10px 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);margin:14px 8px 3px}
+.main{min-width:0}.hero{max-width:1000px;margin:0 auto;padding:40px 24px 10px}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0;margin:14px 0;border-top:1px solid var(--bd)}.keys div{padding:12px 14px 12px 0;border-bottom:1px solid var(--bd)}.keys b{display:block;font:500 22px 'IBM Plex Serif',serif;color:var(--am)}.keys span{font:11px 'IBM Plex Mono',monospace;color:var(--mu);text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:0 28px}.grid a.it{display:block;padding:10px 0;border-bottom:1px solid var(--bd);color:var(--tx)}.grid a.it:hover{text-decoration:none;background:var(--sf)}.grid a.it small{display:block;color:var(--mu);font-size:12px}
+input.q{width:100%;padding:9px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--sf);color:var(--tx);font:13px 'IBM Plex Mono',monospace}#res a{display:block;padding:6px 0;border-bottom:1px solid var(--bd)}#res small{color:var(--mu)}
+.sectionkeys{margin:10px 0 18px}footer{margin:60px 0 0;padding-top:14px;border-top:1px solid var(--bd);color:var(--mu);font:11px 'IBM Plex Mono',monospace;display:flex;gap:12px;align-items:baseline}
+#lb{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;z-index:9;cursor:zoom-out}#lb img{max-width:95vw;max-height:94vh;background:#fff;border-radius:8px}
+.cite{font-size:.8em;vertical-align:super}.btn{display:inline-block;border:1px solid var(--bl);border-radius:99px;padding:3px 12px;margin:3px 8px 3px 0;font:12px 'IBM Plex Mono',monospace}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.side{display:none}}
+</style></head><body><nav class="top"><a class="wm" href="../index.html">Benny</a><a href="../index.html" class="">Master</a><a href="../matrix.html" class="">Requirements</a><a href="../figures.html" class="">Figures</a><a href="../status.html" class="">Stale &amp; open</a><a href="../report/report.html" class="">Report</a><a href="../decks.html" class="">Decks</a><a id="mode" href="#" style="cursor:pointer">◐</a></nav><div class="wrap"><aside class="side"><div class="g">Overview</div><a href="../s/exec.html" class="">0 Executive status</a><a href="../s/overview.html" class="">1 Overview and honest status</a><a href="../s/requirements.html" class="">2 Requirements and compliance</a><a href="../s/references.html" class="">22 References</a><div class="g">Vehicle</div><a href="../s/config.html" class="">3 Configuration and parametric source</a><a href="../s/mass.html" class="">11 Mass, center of gravity and the 55 lb rule</a><a href="../s/revg.html" class="">11B Rev G.2 rc4 baseline candidate and history</a><div class="g">Aerodynamics</div><a href="../s/aero.html" class="">4 Aerodynamics model, theory and drag buildup</a><a href="../s/cfd.html" class="">5 CFD: OpenFOAM, VLM and DUST</a><div class="g">Propulsion</div><a href="../s/propulsion.html" class="">6 Propulsion: JetCat P550, ABM-1 R-lite reheat, 6 to 8 % rating and the bench-test gates</a><div class="g">Flight</div><a href="../s/sc.html" class="">7 Stability and control</a><a href="../s/sas.html" class="">8 Flight control and stability augmentation</a><a href="../s/performance.html" class="">12 Performance: thrust-to-drag at Mach 1.05, 8 to 9 km, and the dash probability</a><a href="../s/gear.html" class="">13 Retractable landing gear, takeoff and landing</a><a href="../s/sixdof.html" class="">16 Six-DOF flight simulation on the P550 vehicle</a><div class="g">Structures</div><a href="../s/structures.html" class="on">9 Structures, joints and FEA</a><a href="../s/aeroelastics.html" class="">10 Aeroelasticity and flutter</a><div class="g">Systems</div><a href="../s/avionics.html" class="">14 Avionics, servos, power and FPV</a><a href="../s/fuel_thermal.html" class="">15 Fuel system and thermal: P550 with a separate reheat fuel circuit</a><div class="g">Program</div><a href="../s/cad.html" class="">17 CAD assembly and drawing set</a><a href="../s/manufacturing.html" class="">18 Manufacturing and build procedures</a><a href="../s/cost.html" class="">19 Program cost and schedule for a team of three</a><a href="../s/test.html" class="">20 Test programme and flight operations</a><a href="../s/risks.html" class="">21 Risk register and open issues</a><a href="../s/build.html" class="">23 Build and assembly procedures</a><a href="../s/assembly.html" class="">23A Whole-aircraft assembly sequence, weigh-as-you-build and mass properties</a><a href="../s/testplan.html" class="">24 Test procedures and flight test plan</a><a href="../s/flighttest.html" class="">24A Integrated test ladder, flight test plan and campaign risk</a><a href="../s/unconventional.html" class="">25 Studies behind Rev G.0 to G.2 rc2c and the open options (custom engine, altitude engines, high-altitude links, ABM-1)</a></aside><main class="main"><div class="tag">SECTION 9 · Structures · <span class="pill warn">DRAFT</span></div><h1>Structures, joints and FEA</h1><div class="rule"></div><div class="keys"><div><b>4.1 lb (1.88 kg)</b><span>Fuselage structure (bill)</span></div><div><b>4.3 lb (1.97 kg)</b><span>Wing, canard, tip fins (bill)</span></div><div><b>0.11</b><span>Governing wing margin (tip-fin root, FE)</span></div><div><b>100 %</b><span>P(governing MS &lt; 0), design basis</span></div></div><div class="note">Awaiting Rev G.2 rerun. This section&#x27;s numbers are from Rev G.0/G.1 workstream results (g1 fact set; parts marked Rev F.2 are older) and have not been rerun on Rev G.2 (provisional). They are not wrong as a Rev G.1 reference, but they do not describe the G.2 vehicle (ABM-1 afterburner, 5.0 kg tank, up fins only, 28 kPa cap). The G.2 baseline candidate is in sections 1 and 11B.</div><div class="status">DRAG BASIS UNDER REVIEW: the drag, dash-probability and joint numbers in this section (rc2c / rc4, including the x1.87 recalibration) are NOT headline numbers; a second CFD thread found that part of the 3-D Euler pressure drag was suction on closed blunt bases (a modelling artefact), and corrected numbers are expected as Rev G.2 rc5. Mass, subsystem and procedure content stands. Rev G.2 rc2c structure basis is in 9.0: 28 kPa cap, up-fin-only case with a 24-ply patch (+0.104 kg) and a SAS sideslip limiter, 2.57 m fuselage, G.2 geometry checks (+0.115 kg over G.0), and the fin attachment re-checked on 16 to 18 % load scatter. Results in 9.7 to 9.12 below are Rev F.1/F.2 finite-element and hand checks, kept as the reference design and not rerun on G.2; 9.13 is the Rev G.0 detail. The Rev F.1 wing passes every finite-element load case at ultimate. The governing margin is the tip-fin root patch under fin side load (FIN+LC2) at MS 0.11 against a knocked-down allowable; with the CFD-derived fin load carrying 20 % scatter the Monte-Carlo gives P(MS&lt;0) = 100 %, which is a statement about the design basis (knock-down 0.55 and ultimate factor 1.5 already inside the allowable), not a failure probability. The structure mass is real but unproven: finite-element reruns exist for the wing patch and the fuselage hot tube, everything else is a hand check, and the amateur-workshop review adds back about 0.3 kg (0.8 kg worst case). The fuselage finite-element model does not yet mesh the 8.2 ft (2.5 m) Rev F fuselage.</div><h2 id="9-0-rev-g-2-rc2c-structure-basis">9.0 Rev G.2 rc2c: structure basis</h2><p>Source: structure thread, branch of PR #76, <code>structbuild/BUILD_STRUCTURE.md</code> sections 10.1 to 10.9 (Rev G.0 delta, G.2 geometry checks 2026-12-22), <code>docs/revG/REV_G2_SOURCE_CONFLICTS.md</code>, <code>docs/revG/LEVER_TRACKER.md</code>. The sections 9.1 to 9.12 are the load-case, laminate, shell and joint theory with Rev F.1/F.2 results kept as the reference design (labelled where they appear); 9.13 holds the Rev G.0 delta in detail. What changed for Rev G.2 rc2c:</p><div class="tblwrap"><div class="tag">TBL 9.1</div><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Rev G.2 rc2c</th>
+<th>History (revision)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dynamic-pressure cap</td>
+<td>28 kPa (587 psf), held by SAS and flight plan; dash q is 24 to 27 kPa at Mach 1.05, 8 to 9 km</td>
+<td>59 kPa fin-load point at Mach 1.1, 3 km (F.2)</td>
+</tr>
+<tr>
+<td>Fin case</td>
+<td>up fin only (down fins deleted), scaled by 28/59 = 0.475</td>
+<td>both fins, 8-ply patch, MS −0.55 (F.2 q)</td>
+</tr>
+<tr>
+<td>Up-fin root patch</td>
+<td><strong>24 plies, +0.104 kg total</strong> (MS +0.43), SAS sideslip or fin-load limiter required</td>
+<td>8 plies (G.0/G.1 bill); 16 plies (−0.04 kg) is the fallback if the G.0 sideslip CFD load is low</td>
+</tr>
+<tr>
+<td>Fin-load scatter</td>
+<td>16 to 18 % six-DOF scatter (σ(ln FI) 0.19 at 17 %) now replaces the 25 % CFD-scaled assumption</td>
+<td>25 % (BUILD_STRUCTURE.md 10.6, 10.7)</td>
+</tr>
+<tr>
+<td>Fuselage</td>
+<td>2.57 m; body radius ≤ 98.6 mm; tail 75.6 mm over x 2.1 to 2.3 m</td>
+<td>2.5 m (G.0/F.2)</td>
+</tr>
+<tr>
+<td>Aft module shell</td>
+<td>module shell as structural aft body conditional (−0.07 kg net: deletes the 0.35 kg Ti tube, adds 0.28 kg)</td>
+<td>Ti Z5 tube kept (F.2, G.0)</td>
+</tr>
+<tr>
+<td>Mass delta G.2 over G.0 structure</td>
+<td><strong>+0.115 kg</strong>: tank skin +0.07 (3-ply), tail length +0.015, doublers +0.03, saddles 0</td>
+<td></td>
+</tr>
+</tbody>
+</table></div><p><em>TBL 9.0 Structure basis for Rev G.2 rc2c.</em> The bill carries the tail change (+0.015 kg, REV_G2F_PREP.md item 8); whether the tank-skin and doubler rows (+0.10 kg) are in the rc2c bill is not stated in the sources read for this section and is open.</p><p><strong>Fin attachment on the 17 % scatter (BUILD_STRUCTURE.md 10.9, no FE rerun).</strong> For σ(ln FI) = 0.19 a failure probability under 1 % needs MS ≥ +0.57. Up fin only, 28 kPa:</p><div class="tblwrap"><div class="tag">TBL 9.2</div><table>
+<thead>
+<tr>
+<th>Patch plies / spar-cap plies</th>
+<th style="text-align: right;">MS base</th>
+<th style="text-align: right;">P(MS &lt; 0)</th>
+<th style="text-align: right;">Mass vs 8-ply patch, both wings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>24 / 8 (booked patch)</td>
+<td style="text-align: right;">+0.45</td>
+<td style="text-align: right;">3.1 %</td>
+<td style="text-align: right;">+0.12 kg</td>
+</tr>
+<tr>
+<td>32 / 8</td>
+<td style="text-align: right;">+0.55</td>
+<td style="text-align: right;">1.5 %</td>
+<td style="text-align: right;">+0.17 kg</td>
+</tr>
+<tr>
+<td>40 / 8</td>
+<td style="text-align: right;">+0.67</td>
+<td style="text-align: right;">0.5 %</td>
+<td style="text-align: right;">+0.22 kg</td>
+</tr>
+<tr>
+<td>40 / 12</td>
+<td style="text-align: right;">+0.69</td>
+<td style="text-align: right;">0.4 %</td>
+<td style="text-align: right;">+0.24 kg</td>
+</tr>
+</tbody>
+</table></div><p><em>TBL 9.0b Patch size against load scatter (the 24-ply row is the booked case; the others are options, not booked).</em> Geometry limit: the wing is 7.6 mm deep at the fin, so 40 plies plus 6 skin plies (46 × 0.125 mm = 5.75 mm per face) exceed the depth; a patch above about 24 plies is physically a solid cured CFRP root plug between the skins over y 0.10 to 0.25 m (ξ 0.34 to 0.62), which doubles as the spar-backed hard point. The 24-ply booking is already at the depth limit. Swept fins (40 to 45°) add about 29 N·m of yaw moment (margin −0.06) and flutter is not rerun on G: an assumed 3 to 5 % loss of flutter speed, so the DLM and GVT rerun (section 10) must precede any sweep. The wing-load term is not wired into the fin cases in the structure thread's response surface, so these probabilities are lower bounds.</p><figure><img loading="lazy" src="../img/cache_struct_structbuild_figs_fig3_4_finfit.png" alt="Tip-fin root fitting and wing depth at the fin (structure thread; F.2 geometry, the G.2 plug limit is stated in the text)."><figcaption><span class="tag">FIG 9.1</span> Tip-fin root fitting and wing depth at the fin (structure thread; F.2 geometry, the G.2 plug limit is stated in the text).<span class="src">Source: structbuild/figs/fig3_4_finfit.png (PR #76 branch)</span></figcaption></figure><p><strong>G.2 geometry checks (hand, no FE rerun; BUILD_STRUCTURE.md 10.8).</strong> (1) Tank wall: skin R ≈ 0.10 m, L 1.27 m, area 0.8 m²; a 4-ply 0.5 mm skin gives MS +2.1 but +0.23 kg; a 3-ply 0.375 mm skin has σ = 29 MPa against σ<sub>cr</sub> 51 MPa (MS +0.7) at +0.07 kg and is recommended; it leaves 0.125 mm of extra wall for the 2 mm tank-wall packaging of section 15 (and carries the handling-dent risk of a solid 0.375 mm skin). (2) Engine bay recut to casing + 8 mm (R 95.5 mm): the stack of casing 87.5 mm, 4 mm fibre, 2 mm aerogel and 0.5 mm skin is 94 mm, leaving 1.5 mm, so no ring frame fits inside the skin; the gear ring (x 1.67 m) and both wing-root frames become external Ti-6Al-4V saddle flange doublers (0.8 mm, about 120° arc, 3 mm local bump faired into the wing root), mass neutral. (3) Dorsal chute pack (x 1.04 to 1.24 m, 1.8 kN ultimate): section stress 7 MPa, bearing 450 N per bolt (MS &gt; +2), pitch moment 180 N·m against the Z3 pull-up 342 N·m; +0.01 kg doubler, and the hot x 1.85 m hardpoint is no longer needed. (4) Buried elevon servo at y 0.14 m (wing 10.8 mm deep): unreinforced Kt ≈ 3 gives MS ≈ +0.1, a 2-ply doubler and radiused corners (Kt ≈ 2) give MS ≈ +0.7 at +0.01 kg per side; FE confirmation open. (5) Tail 75.6 mm (against 65 mm assumed for Z5): bending stress falls about 25 %, and the 0.4 mm Ti shell and 75.2 mm ABM blanket still fit with 0.4 to 1.6 mm margin.</p><figure><img loading="lazy" src="../img/cache_struct_structbuild_figs_fig4_2_zones.png" alt="Fuselage shell zones and layups (structure thread, Rev F.2 zone map; Rev G.2 changes above)."><figcaption><span class="tag">FIG 9.2</span> Fuselage shell zones and layups (structure thread, Rev F.2 zone map; Rev G.2 changes above).<span class="src">Source: structbuild/figs/fig4_2_zones.png (PR #76 branch)</span></figcaption></figure><p><strong>What the 28 kPa cap does not release.</strong> Wing skins, spars and fuselage stay set by the +6 g manoeuvre and the thermal rules; the cap releases the fin case, canard and elevon torque (now carried by the KST X10 servos of section 14.0, margins 1.17 to 4.7) and the flutter q margin (×2). Touchdown at 135 kt: tyre and spin-up loads follow sink rate and μN, not speed; the chute pull of 0.64 kN at 135 kt against 1.8 kN design leaves the gear and its ring unchanged (BUILD_STRUCTURE.md 10.9). Sideslip limiter, 28 kPa cap and the 16 to 18 % scatter are not yet requirements on the SAS (section 8).</p><h2 id="9-1-what-is-being-designed">9.1 What is being designed</h2><p>The airframe is a small delta wing (area 2.691 ft² (0.25 m²), span 2.07 ft (0.63 m), aspect ratio 1.60) with two pivoting elevon panels per side, a canard of 0.7319 ft² (0.068 m²), tip fins, a thin-gauge sandwich fuselage around a single turbojet, and a hot aft tube. Design mass is the bill total of 60.7 lb (27.52 kg) against the 55 lb (25 kg) boom rule; <strong>the weight rule is not met</strong> and every structural lever below is judged against that gap (section 11). Structure is built in an amateur workshop with commercial off-the-shelf (COTS) parts first: CFRP plate for frames and doublers, bought tube for gear legs, bought bearings, M3 fasteners, bought fuel bladders. Section 18 gives the processes.</p><p>Bill masses: fuselage structure 4.1 lb (1.88 kg); wing, canard and tip fins 4.3 lb (1.97 kg); landing gear 4.1 lb (1.84 kg).</p><div class="open"><span class="tag am">OPEN</span> Source conflict: the structures thread (PR #76) used the Rev F.1 geometry (canard 0.045 m², 6 ply wing skin of 0.75 mm); the Rev F.2 evaluation here has a canard of 0.7319 ft² (0.068 m²). The structural checks below carry both, and the canard is rechecked by scaling only (section 9.9).</div><h2 id="9-2-load-cases-and-the-v-n-diagram">9.2 Load cases and the V-n diagram</h2><p>Load factor limits are +6 g and −3 g with an ultimate factor of 1.5, as carried by the wing structural thread from the Rev E finite-element set (ASSUMED in the source; the factor follows the 14 CFR 23.303 convention <span class="cite">[<a class="cite" href="#ref-FAR">45</a>]</span>). Maneuver load factor is bounded by aerodynamic lift at the trimmed maximum lift coefficient and by the structural limit,</p><div class="eq"><span class="eqb"><i>n</i><sub>max</sub>(<i>V</i>)&thinsp;=&thinsp;min!(<span class="fr"><span class="nu"><i>ρ</i><i>V</i><sup>2</sup>&thinsp;<i>S</i>,<i>C</i><sub><i>L</i>,max</sub></span><span class="de">2<i>W</i></span></span>,;&thinsp;<i>n</i><sub><i>l</i><i>i</i><i>m</i></sub>),&thinsp;&emsp;&thinsp;<i>V</i><sub><i>A</i></sub>&thinsp;=&thinsp;√<span class="ov"><span class="fr"><span class="nu">2,<i>n</i><sub><i>l</i><i>i</i><i>m</i></sub>,<i>W</i></span><span class="de"><i>ρ</i>,<i>S</i>,<i>C</i><sub><i>L</i>,max</sub></span></span></span></span><span class="eqn">(9.1)</span></div><p>The gust lines use the Pratt formula for the incremental load factor <span class="cite">[<a class="cite" href="#ref-Pratt">46</a>]</span>,</p><div class="eq"><span class="eqb">Δ<i>n</i>&thinsp;=&thinsp;<span class="fr"><span class="nu"><i>K</i><sub><i>g</i></sub>,<i>ρ</i>,<i>U</i><sub><i>e</i></sub>,<i>V</i>,<i>a</i>,<i>S</i></span><span class="de">2<i>W</i></span></span>,&thinsp;&emsp;&thinsp;<i>K</i><sub><i>g</i></sub>&thinsp;=&thinsp;<span class="fr"><span class="nu">0.88,<i>μ</i><sub><i>g</i></sub></span><span class="de">5.3+<i>μ</i><sub><i>g</i></sub></span></span>,&thinsp;&emsp;&thinsp;<i>μ</i><sub><i>g</i></sub>&thinsp;=&thinsp;<span class="fr"><span class="nu">2<i>W</i>/<i>S</i></span><span class="de"><i>ρ</i>,<i><i>c</i></i>&#772;,<i>a</i>,<i>g</i></span></span></span><span class="eqn">(9.2)</span></div><p>with <i>a</i> the lift-curve slope. For this low-aspect-ratio delta the Helmbold slope is used, <i>a</i> = 2π<i>AR</i> / (2+√(4+<i>AR</i>²)) <span class="cite">[<a class="cite" href="#ref-Helmbold">10</a>]</span>. The trimmed <i>C<sub>L,max</sub></i> is 0.74 (canard-authority limited, not wing stall), the wing loading is 22.4 lbf/ft², and the dash is M1.1 at 9.8 to 16.4 kft (3 to 5 km).</p><figure><img loading="lazy" src="../img/cache_gen_struct_vn.png" alt="V-n diagram at sea level from the Rev F.2 bill mass, wing area and trimmed CLmax. Dashed lines: Pratt gust lines (subsonic lift slope, drawn to M0.9). VD is M1.3 at sea level."><figcaption><span class="tag">FIG 9.3</span> V-n diagram at sea level from the Rev F.2 bill mass, wing area and trimmed CLmax. Dashed lines: Pratt gust lines (subsonic lift slope, drawn to M0.9). VD is M1.3 at sea level.<span class="src">analysis/revF2_budget.json, revF2_eval.json</span></figcaption></figure><figure><img loading="lazy" src="../img/wingstruct_figs_fig2_vn.png" alt="[Rev E] V-n diagram from the wing thread, 0.80 of lift on the wing; the +6 g limit is reached above 195 kt and the gust line peaks near 4.6 g close to Mach 1."><figcaption><span class="tag">FIG 9.4</span> [Rev E] V-n diagram from the wing thread, 0.80 of lift on the wing; the +6 g limit is reached above 195 kt and the gust line peaks near 4.6 g close to Mach 1.<span class="src">wingstruct/ (stale)</span></figcaption></figure><p>The sea-level corner speed is high because the trimmed lift coefficient is only 0.74: the airframe reaches +6 g only above about 230 kt, so the corner case (LC1) is flown at high dynamic pressure, which is why a delta wing of this size is stiffness and flutter limited rather than lift limited. The Rev E wing chapter lists the sizing cases below (source: wingstruct chapter TBL 2.1, Rev E.6 mass 61.5 lb; numbers hand-typed from that table, STALE until rerun at the Rev F.2 mass).</p><div class="tblwrap"><div class="tag">TBL 9.3</div><table>
+<thead>
+<tr>
+<th>Case</th>
+<th>n (g)</th>
+<th>Mach</th>
+<th>q lbf/ft² (Pa)</th>
+<th>Exposed-panel force lbf (N)</th>
+<th>Hinge moment lbf-in (N·m)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LC1 corner, +6 g</td>
+<td>6.0</td>
+<td>0.29</td>
+<td>125 (5,965)</td>
+<td>67 (296)</td>
+<td>none</td>
+</tr>
+<tr>
+<td>LC2 pull-up, panel at servo limit</td>
+<td>6.0</td>
+<td>1.10</td>
+<td>1,792 (85,822)</td>
+<td>67 (296)</td>
+<td>21 (2.4)</td>
+</tr>
+<tr>
+<td>LC3 negative maneuver</td>
+<td>−3.0</td>
+<td>0.50</td>
+<td>370 (17,732)</td>
+<td>−33 (−148)</td>
+<td>−8 (−0.9)</td>
+</tr>
+<tr>
+<td>LC4 dive gust, M1.3 SL</td>
+<td>4.59</td>
+<td>1.30</td>
+<td>2,506 (120,000)</td>
+<td>51 (227)</td>
+<td>21 (2.4)</td>
+</tr>
+<tr>
+<td>LC5 servo stall, 1 g</td>
+<td>1.0</td>
+<td>1.10</td>
+<td>1,792 (85,822)</td>
+<td>11 (49)</td>
+<td>44 (5.0)</td>
+</tr>
+<tr>
+<td>LC8 roll ±5° at M1.1, 4 km</td>
+<td>3.0</td>
+<td>1.10</td>
+<td>1,090 (52,209)</td>
+<td>33 (148)</td>
+<td>35 (4.0)</td>
+</tr>
+</tbody>
+</table></div><p>LC6 (landing inertia, 3 g) and LC7 (tip strike, 0.5 W up with 0.125 W aft) are ground cases. The elevon hinge moment is capped by the servo, not by aerodynamics: Ackeret loading, <i>dC<sub>p</sub></i> = 4δ/β, would give about 23 N·m at 8° at sea level M1.1 <span class="cite">[<a class="cite" href="#ref-Ackeret">7</a>]</span>, which no RC servo delivers, so the structure is sized to the servo stall torque and the control law schedules deflection.</p><h2 id="9-3-beam-theory-wing-root-loads-and-bending">9.3 Beam theory: wing root loads and bending</h2><p>The exposed wing panel is a cantilever clamped at the fuselage side. With a spanwise line load <i>w</i>(<i>y</i>) (N/m), shear and bending moment follow by integration from the tip,</p><div class="eq"><span class="eqb"><i>V</i>(<i>y</i>)=∫<sub><i>y</i></sub><sup><i>b</i>/2</sup>&thinsp;<i>w</i>(<i>η</i>),<i>d</i><i>η</i>,&thinsp;&emsp;&thinsp;<i>M</i>(<i>y</i>)=∫<sub><i>y</i></sub><sup><i>b</i>/2</sup>&thinsp;<i>V</i>(<i>η</i>),<i>d</i><i>η</i>,&thinsp;&emsp;&thinsp;<i>σ</i><sub><i>x</i></sub>&thinsp;=&thinsp;<span class="fr"><span class="nu"><i>M</i>,<i>z</i></span><span class="de"><i>I</i><sub><i>x</i><i>x</i></sub></span></span></span><span class="eqn">(9.3)</span></div><p>and for a thin-walled box the shear flow is <i>q</i> = <i>VQ</i>/<i>I</i> (open section) with the closed-cell correction from torsion, <i>q</i> = <i>T</i>/(2<i>A<sub>m</sub></i>) <span class="cite">[<a class="cite" href="#ref-Bruhn">47</a>, <a class="cite" href="#ref-Megson">48</a>]</span>. The loading model is the wing thread's: 75 % chord-proportional plus 25 % elliptic (a low-aspect delta loads close to uniform pressure; pure Schrenk would put the tip pressure about three times higher and is a sensitivity, not the design case), 0.80 of the total lift on the wing, and the fuselage burying the inboard 4.7 in (0.12 m). Because the chord is proportional to loading, about 43 % of the half-wing load sits on the exposed panel, matching the 45 % assumed in the finite-element set.</p><figure><img loading="lazy" src="../img/cache_gen_struct_wingload.png" alt="Spanwise limit load, shear and bending moment on the exposed panel at +6 g and the Rev F.2 mass, from the thread&#x27;s load model."><figcaption><span class="tag">FIG 9.5</span> Spanwise limit load, shear and bending moment on the exposed panel at +6 g and the Rev F.2 mass, from the thread&#x27;s load model.<span class="src">analysis/revF2_budget.json, revF2_eval.json (model: wingstruct chapter 8.W.2)</span></figcaption></figure><p>The beam result is the hand check that the finite-element model must reproduce: the root shear of the figure matches the 296 N of the Rev E case table within a few percent, because mass and area are close.</p><p>For a thin box (4 % thickness ratio at the root, 0.63 in or 16 mm front-spar web depth, tapering to 0.1 in or 2.4 mm at the tip) the section modulus is small, which is why the wing is flutter- and stiffness-limited, not strength-limited. The cap strips (0° plies beside each spar) carry the bending couple and the skin plies at ±45° carry the shear flow and torsion.</p><h2 id="9-4-laminate-theory">9.4 Laminate theory</h2><p>Each ply is a transversely isotropic lamina. In ply axes the reduced stiffness is</p><div class="eq"><span class="eqb"><b><i>Q</i></b>=begin<i>b</i><i>m</i><i>a</i><i>t</i><i>r</i><i>i</i><i>x</i>&thinsp;<span class="fr"><span class="nu"><i>E</i><sub>1</sub></span><span class="de">1-<i>ν</i><sub>12</sub><i>ν</i><sub>21</sub></span></span>&thinsp;&amp;&thinsp;<span class="fr"><span class="nu"><i>ν</i><sub>12</sub><i>E</i><sub>2</sub></span><span class="de">1-<i>ν</i><sub>12</sub><i>ν</i><sub>21</sub></span></span>&thinsp;&amp;&thinsp;0\&thinsp;<span class="fr"><span class="nu"><i>ν</i><sub>12</sub><i>E</i><sub>2</sub></span><span class="de">1-<i>ν</i><sub>12</sub><i>ν</i><sub>21</sub></span></span>&thinsp;&amp;&thinsp;<span class="fr"><span class="nu"><i>E</i><sub>2</sub></span><span class="de">1-<i>ν</i><sub>12</sub><i>ν</i><sub>21</sub></span></span>&thinsp;&amp;&thinsp;0\&thinsp;0&amp;0&amp;<i>G</i><sub>12</sub>end<i>b</i><i>m</i><i>a</i><i>t</i><i>r</i><i>i</i><i>x</i>,&thinsp;&emsp;&thinsp;<i><b><i>Q</i></b></i>&#772;(<i>θ</i>)=<b><i>T</i></b><sup>-1</sup><b><i>Q</i></b>,<b><i>R</i></b><b><i>T</i></b><b><i>R</i></b><sup>-1</sup></span><span class="eqn">(9.4)</span></div><p>and the laminate stiffness is the thickness-weighted sum over plies <span class="cite">[<a class="cite" href="#ref-JonesMech">49</a>, <a class="cite" href="#ref-Gibson">50</a>]</span>:</p><div class="eq"><span class="eqb">begin<i>b</i><i>m</i><i>a</i><i>t</i><i>r</i><i>i</i><i>x</i><b><i>N</i></b>\&thinsp;<b><i>M</i></b>end<i>b</i><i>m</i><i>a</i><i>t</i><i>r</i><i>i</i><i>x</i>=begin<i>b</i><i>m</i><i>a</i><i>t</i><i>r</i><i>i</i><i>x</i><b><i>A</i></b>&amp;<b><i>B</i></b>\&thinsp;<b><i>B</i></b>&amp;<b><i>D</i></b>end<i>b</i><i>m</i><i>a</i><i>t</i><i>r</i><i>i</i><i>x</i>begin<i>b</i><i>m</i><i>a</i><i>t</i><i>r</i><i>i</i><i>x</i><b><i>ε</i></b><sup>0</sup>\&thinsp;<b><i>κ</i></b>end<i>b</i><i>m</i><i>a</i><i>t</i><i>r</i><i>i</i><i>x</i>,&thinsp;&emsp;&thinsp;<i>A</i><sub><i>i</i><i>j</i></sub>=∑<sub><i>k</i></sub>&thinsp;<i><i>Q</i></i>&#772;<sub><i>i</i><i>j</i></sub><sup>(<i>k</i>)</sup><i>t</i><sub><i>k</i></sub>,&thinsp;&emsp;&thinsp;<i>B</i><sub><i>i</i><i>j</i></sub>=∑<sub><i>k</i></sub>&thinsp;<i><i>Q</i></i>&#772;<sub><i>i</i><i>j</i></sub><sup>(<i>k</i>)</sup><i>t</i><sub><i>k</i></sub>&thinsp;<i><i>z</i></i>&#772;<sub><i>k</i></sub>,&thinsp;&emsp;&thinsp;<i>D</i><sub><i>i</i><i>j</i></sub>=∑<sub><i>k</i></sub>&thinsp;<i><i>Q</i></i>&#772;<sub><i>i</i><i>j</i></sub><sup>(<i>k</i>)</sup>!(<i>t</i><sub><i>k</i></sub><i><i>z</i></i>&#772;<sub><i>k</i></sub><sup>2</sup>+<span class="fr"><span class="nu"><i>t</i><sub><i>k</i></sub><sup>3</sup></span><span class="de">12</span></span>)</span><span class="eqn">(9.5)</span></div><p>The skin [45, −45, 0, 0, −45, 45] is symmetric, so <strong>B</strong> = 0 and no warping on cure. Equivalent engineering moduli follow from the inverse of <strong>A</strong>: <i>E<sub>x</sub></i> = 1/(<i>a</i><sub>11</sub><i>h</i>). With the T700-class ply (<i>E</i><sub>1</sub> = 134 GPa from the data sheet quoted in the wing chapter, 0.125 mm ply) and typical transverse values <i>E</i><sub>2</sub> = 8 GPa, <i>G</i><sub>12</sub> = 4.5 GPa, ν<sub>12</sub> = 0.3 (ASSUMED here; the source's own values are not stated), this reproduces the wing thread's laminate table.</p><figure><img loading="lazy" src="../img/cache_gen_struct_clt.png" alt="Classical laminate theory (solid) against the Rev E finite-element laminate table (hatched) for the skin, spar-cap band and tip-fin patch, and the angular dependence of the extensional modulus."><figcaption><span class="tag">FIG 9.6</span> Classical laminate theory (solid) against the Rev E finite-element laminate table (hatched) for the skin, spar-cap band and tip-fin patch, and the angular dependence of the extensional modulus.<span class="src">wingstruct chapter TBL 3.1 (hand-typed), computed here</span></figcaption></figure><p>The agreement (within 1 to 2 GPa on Ex, Ey and Gxy) is a consistency check on the method, not a validation against coupons. Failure is first-ply: maximum stress for the fibre direction and a quadratic Hashin-type criterion for matrix and shear <span class="cite">[<a class="cite" href="#ref-Hashin">51</a>]</span>, with the margin of safety written in terms of the failure index <i>FI</i>:</p><div class="eq"><span class="eqb"><i>M</i><i>S</i>&thinsp;=&thinsp;<span class="fr"><span class="nu">1</span><span class="de"><i>F</i><i>I</i></span></span>-1,&thinsp;&emsp;&thinsp;<i>F</i><i>I</i><sub><i>f</i><i>i</i><i>b</i><i>r</i><i>e</i></sub>=(<span class="fr"><span class="nu"><i>σ</i><sub>1</sub></span><span class="de"><i>X</i></span></span>),&thinsp;&emsp;&thinsp;<i>F</i><i>I</i><sub><i>m</i><i>a</i><i>t</i><i>r</i><i>i</i><i>x</i></sub>=(<span class="fr"><span class="nu"><i>σ</i><sub>2</sub></span><span class="de"><i>Y</i></span></span>)<sup>2</sup>+(<span class="fr"><span class="nu"><i>τ</i><sub>12</sub></span><span class="de"><i>S</i></span></span>)<sup>2</sup></span><span class="eqn">(9.6)</span></div><p>Every CFRP strength carries a 0.55 knock-down for B-basis statistics, environment and hand-layup quality; the data are lot averages, not allowables, and need coupon tests (CMH-17 practice <span class="cite">[<a class="cite" href="#ref-CMH17">52</a>]</span>) before any flight decision.</p><h2 id="9-5-plate-buckling-and-sandwich-theory">9.5 Plate buckling and sandwich theory</h2><p>Skins and webs are checked for buckling with the orthotropic-plate form of the classical result <span class="cite">[<a class="cite" href="#ref-Niu">53</a>, <a class="cite" href="#ref-Bruhn">47</a>]</span>,</p><div class="eq"><span class="eqb"><i>σ</i><sub><i>c</i><i>r</i></sub>=<i>k</i><sub><i>c</i></sub>,<span class="fr"><span class="nu"><i>π</i><sup>2</sup><i>E</i></span><span class="de">12(1-<i>ν</i><sup>2</sup>)</span></span>(<span class="fr"><span class="nu"><i>t</i></span><span class="de"><i>b</i></span></span>)<sup>2</sup>,&thinsp;&emsp;&thinsp;<i>N</i><sub><i>x</i>,<i>c</i><i>r</i></sub>≈<span class="fr"><span class="nu">2<i>π</i><sup>2</sup></span><span class="de"><i>b</i><sup>2</sup></span></span>(√<span class="ov"><i>D</i><sub>11</sub><i>D</i><sub>22</sub></span>+<i>D</i><sub>12</sub>+2<i>D</i><sub>66</sub>)</span><span class="eqn">(9.7)</span></div><p>where the second form is the simply-supported long-plate orthotropic estimate from the laminate <strong>D</strong> matrix. The fuselage and wing skins are sandwiches (CFRP faces over Rohacell foam), so face wrinkling and core shear govern as often as global buckling <span class="cite">[<a class="cite" href="#ref-Zenkert">54</a>]</span>:</p><div class="eq"><span class="eqb"><i>σ</i><sub><i>w</i><i>r</i></sub>≈0.5,√<span class="ov">[</span>3]<i>E</i><sub><i>f</i></sub><i>E</i><sub><i>c</i></sub><i>G</i><sub><i>c</i></sub>,&thinsp;&emsp;&thinsp;<i>D</i><sub><i>s</i><i>a</i><i>n</i><i>d</i><i>w</i><i>i</i><i>c</i><i>h</i></sub>≈<span class="fr"><span class="nu"><i>E</i><sub><i>f</i></sub>,<i>t</i><sub><i>f</i></sub>,<i>h</i><sup>2</sup></span><span class="de">2</span></span></span><span class="eqn">(9.8)</span></div><p>where <i>E<sub>f</sub></i> is the face modulus, <i>E<sub>c</sub></i> and <i>G<sub>c</sub></i> the core moduli, <i>t<sub>f</sub></i> the face thickness and <i>h</i> the distance between face mid-planes.</p><p>For Rohacell 71 (data in the wing chapter: density 4.7 lb/ft³ or 75 kg/m³, shear modulus 4.2 ksi or 29 MPa, compression strength 217 psi or 1.5 MPa) this is the reason fuselage faces of 0.14 mm are allowed only if the foam is well bonded: a debond or a dent in a 0.14 mm face is an immediate local-buckling failure. The inlet duct liner is the tightest such case: collapse margin is +0.15 at 0.3 mm over the washout mandrel (structlight DFM), so a wrinkle or thickness loss makes it negative.</p><figure><img loading="lazy" src="../img/fuselage_figures_margins.png" alt="[Rev E] Fuselage margins of safety by zone."><figcaption><span class="tag">FIG 9.7</span> [Rev E] Fuselage margins of safety by zone.<span class="src">fuselage/ (stale)</span></figcaption></figure><figure><img loading="lazy" src="../img/fuselage_figures_fea_zones.png" alt="[Rev E] Fuselage finite-element zones."><figcaption><span class="tag">FIG 9.8</span> [Rev E] Fuselage finite-element zones.<span class="src">fuselage/ (stale)</span></figcaption></figure><h2 id="9-6-finite-element-method-and-hand-check-cross-reference">9.6 Finite-element method and hand-check cross-reference</h2><p>Shell models are solved in CalculiX (CalculiX 2.21, S4 and S3 shell elements, membrane-equivalent orthotropic properties from the laminate, foam mass lumped on skin nodes) <span class="cite">[<a class="cite" href="#ref-Bathe">55</a>]</span>. Pressure is applied as nodal forces scaled to 1.5 times the limit load; the root rib is clamped. Post-processing rotates surface stresses to each element's laminate axes and evaluates the first-ply failure index per ply angle. The 12 s per run time makes it practical to rerun for every perturbation. Known limits stated by the source: the elevon is excluded from the failure map (shell stresses 3 to 6 times the hand values at the load introduction), sliver elements below 0.12 in (3 mm) web height are dropped, and the fin load enters the wing at single slot-edge nodes, which exaggerates local peaks.</p><figure><img loading="lazy" src="../img/wingstruct_figs_fig1_layout.png" alt="[Rev E] Delta wing structural layout: front spar at 30 % chord, rear spar at 62 %, pivot beam and bearing line at 75 %, balanced pivoting panel at 38 % chord."><figcaption><span class="tag">FIG 9.9</span> [Rev E] Delta wing structural layout: front spar at 30 % chord, rear spar at 62 %, pivot beam and bearing line at 75 %, balanced pivoting panel at 38 % chord.<span class="src">wingstruct/ (stale)</span></figcaption></figure><figure><img loading="lazy" src="../img/wingstruct_figs_fig3_fields.png" alt="[Rev E] Upper-skin deflection and first-ply failure index in LC2 at ultimate."><figcaption><span class="tag">FIG 9.10</span> [Rev E] Upper-skin deflection and first-ply failure index in LC2 at ultimate.<span class="src">wingstruct/ (stale)</span></figcaption></figure><figure><img loading="lazy" src="../img/wingstruct_figs_fig6_modes.png" alt="[Rev E] Wing structural modes from CalculiX."><figcaption><span class="tag">FIG 9.11</span> [Rev E] Wing structural modes from CalculiX.<span class="src">wingstruct/ (stale)</span></figcaption></figure><h2 id="9-7-wing-results-at-rev-f-1-f-1-f-2-reference">9.7 Wing results at Rev F.1 (F.1/F.2 reference)</h2><p>The F.1 run (patch trim S1: tip-fin root patch of 8 extra 0° plies starting at 34 % chord instead of 10 %) gives these governing margins. Non-fin cases all exceed MS +1.3 (minimum 1.36); the fin cases govern.</p><figure><img loading="lazy" src="../img/cache_gen_struct_margins.png" alt="Margins of safety by load case, F.1 wing finite-element set (S1 patch). The three fin cases are the thin ones."><figcaption><span class="tag">FIG 9.12</span> Margins of safety by load case, F.1 wing finite-element set (S1 patch). The three fin cases are the thin ones.<span class="src">structlight/out/wing_trials_F1.json (PR #76)</span></figcaption></figure><p>The patch trim saved 0.27 lb (0.121 kg) of patch per half wing down to 0.13 lb (0.059 kg) and cost 0.01 in MS (+0.12 to 0.11); first wing modes stay at 165.6, 185.7 and 222.5 Hz against 166.3, 185.7 and 222.7 Hz baseline (source: LEVERS.md, hand-typed).</p><h2 id="9-8-margin-of-safety-monte-carlo-and-sensitivity">9.8 Margin of safety, Monte-Carlo and sensitivity</h2><p>The governing margin was perturbed with FE reruns (wing load, fin load, ply thickness, allowable, patch plies) and a log-linear response surface sampled 20,000 times (lognormal sigma: wing load 8 %, fin load 20 % ASSUMED, ply thickness 3 %, allowable 8 %). The response is</p><div class="eq"><span class="eqb">ln<i>F</i><i>I</i>&thinsp;=&thinsp;ln<i>F</i><i>I</i><sub>0</sub>&thinsp;+&thinsp;∑<sub><i>i</i></sub>&thinsp;<i>c</i><sub><i>i</i></sub>,<i>ε</i><sub><i>i</i></sub>,&thinsp;&emsp;&thinsp;<i>ε</i><sub><i>i</i></sub>∼mathcal<i>N</i>(0,<i>σ</i><sub><i>i</i></sub><sup>2</sup>),&thinsp;&emsp;&thinsp;<i>M</i><i>S</i>=<span class="fr"><span class="nu">1</span><span class="de"><i>F</i><i>I</i></span></span>-1</span><span class="eqn">(9.9)</span></div><p>with elasticity of the failure index to fin load of 1.00, to allowable −1.00, to ply thickness −1.09 and to wing load 0.00 (the wing lift partly offsets the fin moment). The figure regenerates the sample from those coefficients.</p><figure><img loading="lazy" src="../img/cache_gen_struct_mc.png" alt="Monte-Carlo of the governing margin (FIN+LC2 at M1.1, 6 g) and tornado of ΔMS per sigma."><figcaption><span class="tag">FIG 9.13</span> Monte-Carlo of the governing margin (FIN+LC2 at M1.1, 6 g) and tornado of ΔMS per sigma.<span class="src">structlight/out/mc_sens.json (PR #76)</span></figcaption></figure><p>The fin side load is the only load that matters: the P5 to P95 range is -0.69 to -0.36. Each patch ply moves MS by about 0.03 at 0.0042 kg per half (0.008 kg per aircraft). Patch sizing against a 1 % target was run on the same model:</p><figure><img loading="lazy" src="../img/cache_gen_struct_patch.png" alt="P(MS&lt;0) on the design basis against patch size, with the aircraft mass added."><figcaption><span class="tag">FIG 9.14</span> P(MS&lt;0) on the design basis against patch size, with the aircraft mass added.<span class="src">structlight/out/patch_reliability_F1.json (PR #76)</span></figcaption></figure><p>Plies alone cannot reach the +0.71 needed for 1 %: beyond 20 to 28 plies the governing element moves to the rib, front-spar web and skin beside the slot, and the single-node fin-load introduction gives artefacts (16 plies −0.71, 24 with a thicker rib −0.56), which are stress concentrations of the model, not physical trends. With limit load against mean laminate strength (10 % scatter) the physical failure probability of the 8-ply patch is 0.000015. The structures thread recommends not buying the extra 0.15 kg and replacing the model's point load with a solid-element fin fitting and the F.1 sideslip CFD fin load.</p><div class="open"><span class="tag am">OPEN</span> Fin side-load sigma of 20 % is ASSUMED; it controls three quarters of the spread. Needs refined fin CFD or a sideslip tunnel test, then a solid-element model of the tip-fin fitting (4 M3 per slot edge, 7075 angles, patch).</div><div class="open"><span class="tag am">OPEN</span> Coupons (test set X1) replace the 0.55 knock-down; until then P(MS&lt;0) is a design-basis number only.</div><h2 id="9-9-canard-fin-hinge-loads-and-servo-torque">9.9 Canard, fin hinge loads and servo torque</h2><p>The canard and pivot panels see a hinge moment <i>H</i> = <i>N</i>·<i>e</i>·<i>c̄</i>, with <i>N</i> the normal force, <i>e</i> the offset of the centre of pressure from the pivot in chord fractions (nominal 0.10 plus 0.07 for centre-of-pressure uncertainty) and <i>c̄</i> the mean chord. With constant planform shape, area scaling gives torque ∝ (S/S₀)<sup>1.5</sup> (load ∝ S, arm ∝ √S) and shaft stress ∝ torque / (diameter³) for a pivot shaft in torsion plus bending, with bearing reaction ∝ S <span class="cite">[<a class="cite" href="#ref-Shigley">56</a>]</span>. The structures thread applied this to a CFD-derived load table (first order, not a rerun):</p><div class="tblwrap"><div class="tag">TBL 9.4</div><table>
+<thead>
+<tr>
+<th>Canard area</th>
+<th>Shaft MS</th>
+<th>Bearing MS</th>
+<th>Torque mission / 6° / 10° (N·m)</th>
+<th>Deflection at servo peak 5 N·m</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.045 m² (F.1)</td>
+<td>5.3</td>
+<td>2.0</td>
+<td>1.50 / 2.95 / 4.17</td>
+<td>10.2°</td>
+</tr>
+<tr>
+<td>0.068 m² (F.2)</td>
+<td>2.4</td>
+<td>0.98</td>
+<td>2.78 / 5.47 / 7.75</td>
+<td>5.5°</td>
+</tr>
+</tbody>
+</table></div><figure><img loading="lazy" src="../img/cache_gen_struct_canard.png" alt="Canard hinge torque against area for mission, 6° (M1.1 corner) and 10° (flutter check) against the Volz DA 26 peak and rated torque."><figcaption><span class="tag">FIG 9.15</span> Canard hinge torque against area for mission, 6° (M1.1 corner) and 10° (flutter check) against the Volz DA 26 peak and rated torque.<span class="src">structlight/out/canard_F2_scaling.json (PR #76)</span></figcaption></figure><p>Shaft and bearings survive unchanged hardware at 0.068 m² (the bearing is first to go; two 12 × 21 × 5 mm class bearings or keep four). The servo is the constraint: the DA 26 (2.7 N·m rated, 5.0 N·m peak per the data sheet) no longer covers the 6° corner at M1.1 (5.5 N·m) or the 10° flutter case. Options from the source: schedule deflection below about 4.4° above 50 kPa (loses pitch authority at the dash), split servos (+0.27 kg for a DA 26, HV70 mass to be confirmed with avionics), or move the pivot aft 0.02 m of exposed MAC (needs the F.2 CFD table). Coordinator decision recorded in the structures handoff: deflection-limited single DA 26 for the 0.068 m² canard.</p><div class="open"><span class="tag am">OPEN</span> Source conflict: Rev E canard chapter gives worst mission torque 1.03 N·m and recommends a pivot at 0.41 exposed MAC; the F.2 scaling gives 2.78 N·m at the larger canard. The aeroelastics chapter quotes 35 N·m for a pivot at 30 % root chord at 10°; the pivot location, not the area, dominates. Open until CFD is rerun at F.2.</div><p>Tip fins: loaded by sideslip, fin side load and hinge moment of the rudder (no rudder in the baseline since the up-fin root is only 4.8 mm thick). The fin root is the governing wing case above. Rev E fin and joint results used as method background (STALE, Rev E geometry): the up-fin root saddle of 8 stand-off posts has bolt tension 526 lbf (2,342 N) ultimate at MS +5.1 and an installed root stiffness of 25 kN·m/rad (19 kip-ft/rad) against 13 required (joints chapter).</p><figure><img loading="lazy" src="../img/fin_figs_hinge_layup.png" alt="[Rev E] Fin hinge layup."><figcaption><span class="tag">FIG 9.16</span> [Rev E] Fin hinge layup.<span class="src">fin/ (stale)</span></figcaption></figure><figure><img loading="lazy" src="../img/joints_figs_fig_hinge.png" alt="[Rev E] Elevon hinge and horn finite-element result."><figcaption><span class="tag">FIG 9.17</span> [Rev E] Elevon hinge and horn finite-element result.<span class="src">joints/ (stale)</span></figcaption></figure><figure><img loading="lazy" src="../img/cache_struct_deliver_chapters_structures_rollup_canard_fig2_pivot_torque.png" alt="[Rev E] Canard hinge torque against pivot position."><figcaption><span class="tag">FIG 9.18</span> [Rev E] Canard hinge torque against pivot position.<span class="src">deliver/chapters/structures (PR #76, stale)</span></figcaption></figure><h2 id="9-10-lug-bolted-joint-and-local-checks">9.10 Lug, bolted joint and local checks</h2><p>Lugs and bolted attachments are checked with the standard set <span class="cite">[<a class="cite" href="#ref-Bruhn">47</a>, <a class="cite" href="#ref-Niu">53</a>, <a class="cite" href="#ref-Shigley">56</a>]</span>:</p><div class="eq"><span class="eqb"><span class="up">bearing:</span>;&thinsp;<i>σ</i><sub><i>b</i><i>r</i></sub>=<span class="fr"><span class="nu"><i>P</i></span><span class="de"><i>d</i>,<i>t</i></span></span>,&thinsp;&emsp;&thinsp;<span class="up">net section:</span>;&thinsp;<i>σ</i><sub><i>n</i><i>e</i><i>t</i></sub>=<span class="fr"><span class="nu"><i>P</i></span><span class="de">(<i>w</i>-<i>d</i>),<i>t</i></span></span>,&thinsp;&emsp;&thinsp;<span class="up">shear-out:</span>;&thinsp;<i>τ</i>=<span class="fr"><span class="nu"><i>P</i></span><span class="de">2,<i>e</i><sub><i>d</i></sub>,<i>t</i></span></span>,&thinsp;&emsp;&thinsp;<i>M</i><i>S</i>=<span class="fr"><span class="nu"><i>F</i><sub><i>a</i><i>l</i><i>l</i><i>o</i><i>w</i></sub></span><span class="de"><i>F</i><i>S</i>·<span class="up">load</span></span></span>-1</span><span class="eqn">(9.10)</span></div><p>with <i>d</i> the hole diameter, <i>w</i> the width, <i>e<sub>d</sub></i> the edge distance and <i>t</i> the thickness. In a laminate, bearing allowables need <i>e</i>/<i>d</i> ≥ 3 and <i>w</i>/<i>d</i> ≥ 4 (CMH-17 practice <span class="cite">[<a class="cite" href="#ref-CMH17">52</a>]</span>); small M3 bolts in a 0.28 mm skin therefore need bonded bushings and doublers, which is why the hatches and flange rows get local plies. Joint results from the joints chapter (Rev E.6 geometry, STALE; the hot joint moves to about x = 2.2 m at F; numbers hand-typed from the chapter):</p><ul>
+<li>Open hatches fail: belly hatch face stress 315 MPa (46 ksi), side hatch 488 MPa (71 ksi). Add local face plies, 2-ply belly and 3-ply side, about 0.150 kg; with these 100 and 113 MPa.</li>
+<li>Hot/cold joint: 20 mm Ti lap, 48 Ti M3; the continuous flange sees 220 MPa thermal von Mises if the lap is not film cooled, 73 MPa if cooled; margin about +0.35 under thermal plus ultimate. Lap length and thermal state buy margin, castellation does not.</li>
+<li>Wing aft lug: bolt is a heat bridge. A Ti-6Al-4V bolt, 18 mm Ti post and 8 mm polyimide break gets the lug underside to 123 °C (253 °F) against 126 °C for a CFRP lug block. The lug must float 0.5 mm radially (11 kN if mounted rigidly).</li>
+<li>Elevon horn: a 1.5 mm Al7075 blade has MS −0.04 with a fillet Kt of 1.5; use 2.0 mm Al7075 (MS +0.29) or 1.5 mm Ti (MS +0.72).</li>
+</ul><figure><img loading="lazy" src="../img/joints_figs_fig_hatch_map.png" alt="[Rev E] Hatch finite-element map."><figcaption><span class="tag">FIG 9.19</span> [Rev E] Hatch finite-element map.<span class="src">joints/ (stale)</span></figcaption></figure><figure><img loading="lazy" src="../img/joints_figs_fig_slip.png" alt="[Rev E] Hot slip joint thermal and mechanical result."><figcaption><span class="tag">FIG 9.20</span> [Rev E] Hot slip joint thermal and mechanical result.<span class="src">joints/ (stale)</span></figcaption></figure><figure><img loading="lazy" src="../img/joints_figs_fig_unit.png" alt="[Rev E] Wing lug and fin root unit model."><figcaption><span class="tag">FIG 9.21</span> [Rev E] Wing lug and fin root unit model.<span class="src">joints/ (stale)</span></figcaption></figure><h2 id="9-11-fuselage-hot-tubes-and-mount-ring-hand-checks">9.11 Fuselage, hot tubes and mount ring hand checks</h2><p>The fuselage is five zones of 0.14 mm single-ply faces over 1.0 to 1.2 mm Rohacell, ring frames, longerons, a Ti aft tube (Z5) and an Inconel tail tube (Z6). The thread's hand checks shifted to the 8.2 ft (2.5 m) F.1 zones give the figures below. Thin tubes buckle thermally; Z5 in compression sees −24 MPa against a knocked-down critical 70 MPa at 0.3 mm (source: LEVERS.md, FE on the 2.8 m geometry).</p><div class="eq"><span class="eqb"><i>σ</i><sub><i>c</i><i>r</i></sub>=0.6,<span class="fr"><span class="nu"><i>E</i>,<i>t</i></span><span class="de"><i>r</i></span></span>;·,<span class="up">(knock-down)</span>,&thinsp;&emsp;&thinsp;<i>σ</i><sub><i>t</i><i>h</i></sub>=<span class="fr"><span class="nu"><i>E</i>,<i>α</i>,Δ<i>T</i></span><span class="de">1-<i>ν</i></span></span>&thinsp;;(<span class="up">fully restrained</span>)</span><span class="eqn">(9.11)</span></div><figure><img loading="lazy" src="../img/cache_gen_struct_tubes.png" alt="Buckling margin of the Ti aft tube (Z5) and Inconel tail tube (Z6) against wall thickness; 0.3 mm leaves a factor of 3 to 4 against an unknown dent."><figcaption><span class="tag">FIG 9.22</span> Buckling margin of the Ti aft tube (Z5) and Inconel tail tube (Z6) against wall thickness; 0.3 mm leaves a factor of 3 to 4 against an unknown dent.<span class="src">structlight/out/handchecks_F1.json (PR #76)</span></figcaption></figure><p>Mount ring wall 0.6 mm: MS cold 1.39, hot 1.03 (b/t 20). Longeron caps 6 × 1.8 mm: MS 35 in the engine bay. Rev E fuselage numbers used as method background (STALE): lean2 structure 4.85 lb (2.20 kg) against a 1.05 kg shell allocation; first free-free bending 69 Hz (58.6 Hz in the DLM chapter, below its 60 Hz floor).</p><div class="open"><span class="tag am">OPEN</span> Source conflict: the fuselage first bending frequency is 69 Hz in the fuselage chapter and 58.6 Hz in the doublet-lattice chapter (below the 60 Hz floor it states). Both are Rev E; rerun at F.2.</div><div class="open"><span class="tag am">OPEN</span> The fuselage finite-element model does not mesh the 2.5 m fuselage (CalculiX node 1825 at the tail); fuselage margins above are hand checks only.</div><h2 id="9-12-weight-levers">9.12 Weight levers</h2><figure><img loading="lazy" src="../img/cache_gen_struct_levers.png" alt="Structural mass levers by evidence level (hand-typed from the structures thread&#x27;s lever list)."><figcaption><span class="tag">FIG 9.23</span> Structural mass levers by evidence level (hand-typed from the structures thread&#x27;s lever list).<span class="src">structlight/LEVERS.md (PR #76)</span></figcaption></figure><figure><img loading="lazy" src="../img/cache_gen_mass_levers.png" alt="Structural and systems levers adopted in the Rev F bill (Monte-Carlo input)."><figcaption><span class="tag">FIG 9.24</span> Structural and systems levers adopted in the Rev F bill (Monte-Carlo input).<span class="src">analysis/revF2_mc_sens.json</span></figcaption></figure><p>Total proven or probable saving is about 0.93 kg (0.85 kg on skid gear). Levers 1, 2, 4 and 7 are bookkeeping or ASSUMED corrections and need the owning fin, canard and wing threads to confirm that no real hardware stands behind the removed mass. Checked and rejected: wing-root frames (7075 band MS +0.47, no spare), 6 to 5 skin plies (flutter screen 0.95). The amateur-workshop review adds mass back (section 18).</p><div class="open"><span class="tag am">OPEN</span> Rerun wing, fuselage and joint FE at the Rev F.2 gauges and mass; joints finite-element model has not been rerun at F.1.</div><div class="open"><span class="tag am">OPEN</span> Bench-test the 0.6 mm titanium mount ring and the HV70 servo fitting before counting the saving.</div><div class="open"><span class="tag am">OPEN</span> Decision for Benny: delete the two engine-bay side hatches (about 0.15 kg) at the price of access by splitting the x = 1.75 m and 2.5 m joints. Not proven.</div><div class="open"><span class="tag am">OPEN</span> Awaiting rerun on Rev G: sections 9.1 to 9.12 are the Rev F.1/F.2 analysis (wing 2.691 ft² (0.25 m²), F.1 finite-element set, bill 60.7 lb (27.52 kg)) and keep their f2 numbers. Only section 9.13 is Rev G; the wing and fuselage finite-element models, the V-n diagram on the 0.20 m² wing at the G.1 mass and the joints model have not been rerun, and their results are not scaled here.</div><h2 id="9-13-rev-g-0-g-1-the-28-kpa-dynamic-pressure-cap-and-the-aft-module-detail-behind-9-0">9.13 Rev G.0/G.1: the 28 kPa dynamic-pressure cap and the aft module (detail behind 9.0)</h2><p>Source: structure thread, branch of PR #76, <code>structbuild/BUILD_STRUCTURE.md</code> section 10 (Rev G.0 delta), with the outputs <code>structlight/out/g_fin_q28.json</code>, <code>mc_q28.json</code>, <code>mc_q28b.json</code>, <code>mc_q28c.json</code>, <code>fus_sizing_G.json</code> and <code>structbuild/out/aft_thermal_G.json</code>. Rev G is a single P550 (engine x 1.434 to 1.85 m) with an afterburner module (x 1.85 to 2.5 m, SS321 0.9 mm outer shell) and a 0.20 m² wing at x<sub>le</sub> = 1.6745 m. The G.1 bill has 4.1 lb (1.87 kg) for the fuselage structure, 3.6 lb (1.66 kg) for wing, canard and fins and 0.6 lb (0.27 kg) for joints; the F.2 values are 4.1 lb (1.88 kg), 4.3 lb (1.97 kg) and 0.6 lb (0.27 kg).</p><h3>9.13.1 The cap and what it releases</h3><p>The dynamic pressure is <i>q = ½ γ p M²</i> <span class="cite">[<a class="cite" href="#ref-Anderson">6</a>]</span>, and at fixed Mach it falls with static pressure, so the 8 to 9 km dash sits far below the F-series design point (M 1.1 at 3 km, about 59 kPa). The Rev G envelope cap is <b>28 kPa</b> (587 psf), to be held by the SAS and the flight plan in climb and descent. At Mach 1.05, 8 to 9 km the dash q is 24 to 27 kPa (REV_G1.md). The structure thread scales the F-geometry fin side load (<i>M<sub>x</sub></i> = 148 N·m) by 28/59 = 0.475, assuming the load is linear in <i>q</i>, which is an assumption until the G.0 sideslip CFD replaces it.</p><figure><img loading="lazy" src="../img/cache_gen_struct_qcap.png" alt="Left: dynamic pressure against altitude for Mach 1.05, 1.1 and 1.3 on the ISA troposphere, with the 28 kPa cap and the F-series 59 kPa fin-load reference. Right: the linear load scale used for the fin."><figcaption><span class="tag">FIG 9.25</span> Left: dynamic pressure against altitude for Mach 1.05, 1.1 and 1.3 on the ISA troposphere, with the 28 kPa cap and the F-series 59 kPa fin-load reference. Right: the linear load scale used for the fin.<span class="src">ISA troposphere computed here (theory curve); cap and reference from structbuild/BUILD_STRUCTURE.md 10.1</span></figcaption></figure><p>The cap releases the fin case, the canard and elevon torque and the flutter margin (the flutter q margin grows by 2); it does <b>not</b> release the wing skins, spars or fuselage, which are set by the +6 g manoeuvre and by the thermal rules (not by q). Items oversized by the lower q and not yet quantified: the elevon pivot bearings (0.126 kg, LC4 at 120 kPa is now excluded), the canard stub shaft and servos (12.7 N·m sized at the old q), see section 14.10.</p><h3>9.13.2 Fin case at 28 kPa</h3><div class="tblwrap"><div class="tag">TBL 9.5</div><table>
+<thead>
+<tr>
+<th>Fin case, 6-ply skin, ultimate</th>
+<th style="text-align: right;">MS fin</th>
+<th style="text-align: right;">MS non-fin</th>
+<th style="text-align: right;">Patch kg per half</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>28 kPa, both fins, 8 plies</td>
+<td style="text-align: right;">-0.05</td>
+<td style="text-align: right;">0.87</td>
+<td style="text-align: right;">0.045</td>
+</tr>
+<tr>
+<td><strong>28 kPa, up fin only, 8 plies</strong></td>
+<td style="text-align: right;"><strong>0.16</strong></td>
+<td style="text-align: right;">0.87</td>
+<td style="text-align: right;">0.045</td>
+</tr>
+<tr>
+<td>28 kPa, up fin only, 6 plies</td>
+<td style="text-align: right;">0.08</td>
+<td style="text-align: right;">0.83</td>
+<td style="text-align: right;">0.039</td>
+</tr>
+<tr>
+<td>28 kPa, up fin only, 4 plies</td>
+<td style="text-align: right;">0.02</td>
+<td style="text-align: right;">0.76</td>
+<td style="text-align: right;">0.032</td>
+</tr>
+<tr>
+<td>28 kPa, up fin only, no patch</td>
+<td style="text-align: right;">-0.54</td>
+<td style="text-align: right;">0.21</td>
+<td style="text-align: right;">0.019</td>
+</tr>
+<tr>
+<td>28 kPa, both fins, 12 plies</td>
+<td style="text-align: right;">0.08</td>
+<td style="text-align: right;">0.92</td>
+<td style="text-align: right;">0.058</td>
+</tr>
+</tbody>
+</table></div><p>At the old q the same 8-ply, both-fin case gave MS −0.55 (hand-typed, BUILD_STRUCTURE.md 10.1); at 28 kPa it is −0.05 and the up fin alone is +0.16. The up fin carries the moment (148 N·m against 16.5 N·m for the down fin), so deleting the down fins helps by about 0.2 of margin, not by half. The skin cannot be thinned: a 4-ply [45, −45, −45, 45] skin gives MS -0.42 (fin) and -0.04 (non-fin), and [45, 0, 0, 45] gives -0.86 on the fin. The wing shell is driven by the 6 g case, not by q. The load cases LC1 to LC8 for the up-fin case are in the margin chart below.</p><figure><img loading="lazy" src="../img/cache_gen_struct_q28margin.png" alt="Margin of safety by load case with the fin on at 28 kPa: wing load cases (blue) and the three fin cases (amber)."><figcaption><span class="tag">FIG 9.26</span> Margin of safety by load case with the fin on at 28 kPa: wing load cases (blue) and the three fin cases (amber).<span class="src">structlight/out/g_fin_q28.json (PR #76 branch)</span></figcaption></figure><h3>9.13.3 Fin attachment reliability</h3><p>A Monte-Carlo (N = 20,000, log-linear response surface, fin load σ 25 % scaled from F with no G.0 CFD, ply thickness σ 3 %, allowable σ 8 %) gives, for the 8-ply up-fin case, a base margin 0.16, mean 0.21, P5 -0.25 and <b>P(MS &lt; 0) = 29 %</b>. The dominant exponents are ply thickness (-1.6), allowable (-1.0) and fin load (1.0); the wing-load factor shows zero effect because the ultimate factor is not wired into this path, so 29 % is a lower bound. Patch size trade:</p><div class="tblwrap"><div class="tag">TBL 9.6</div><table>
+<thead>
+<tr>
+<th>Attachment</th>
+<th style="text-align: right;">MS base</th>
+<th style="text-align: right;">P(MS &lt; 0)</th>
+<th style="text-align: right;">Patch kg per half</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8 plies, xi0 0.34</td>
+<td style="text-align: right;">0.16</td>
+<td style="text-align: right;">29 %</td>
+<td style="text-align: right;">0.045</td>
+</tr>
+<tr>
+<td>12 plies</td>
+<td style="text-align: right;">0.31</td>
+<td style="text-align: right;">17 %</td>
+<td style="text-align: right;">0.058</td>
+</tr>
+<tr>
+<td>16 plies</td>
+<td style="text-align: right;">0.36</td>
+<td style="text-align: right;">14 %</td>
+<td style="text-align: right;">0.071</td>
+</tr>
+<tr>
+<td><strong>24 plies</strong></td>
+<td style="text-align: right;"><strong>0.43</strong></td>
+<td style="text-align: right;"><strong>10 %</strong></td>
+<td style="text-align: right;">0.097</td>
+</tr>
+<tr>
+<td>16 plies wide (xi0 0.10)</td>
+<td style="text-align: right;">0.42</td>
+<td style="text-align: right;">11 %</td>
+<td style="text-align: right;">0.145</td>
+</tr>
+<tr>
+<td>24 plies wide</td>
+<td style="text-align: right;">0.19</td>
+<td style="text-align: right;">26 %</td>
+<td style="text-align: right;">0.198</td>
+</tr>
+<tr>
+<td>32 plies wide</td>
+<td style="text-align: right;">0.66</td>
+<td style="text-align: right;">3 %</td>
+<td style="text-align: right;">0.251</td>
+</tr>
+<tr>
+<td>8 plies + 8 spar-cap plies</td>
+<td style="text-align: right;">0.26</td>
+<td style="text-align: right;">20 %</td>
+<td style="text-align: right;">0.045</td>
+</tr>
+</tbody>
+</table></div><figure><img loading="lazy" src="../img/cache_gen_struct_q28fin.png" alt="Left: fin-case margin at 28 kPa by ply count and fin configuration. Right: P(MS &lt; 0) against patch mass for the standard and wide patch. The dashed line is the 1 % target."><figcaption><span class="tag">FIG 9.27</span> Left: fin-case margin at 28 kPa by ply count and fin configuration. Right: P(MS &lt; 0) against patch mass for the standard and wide patch. The dashed line is the 1 % target.<span class="src">structlight/out/g_fin_q28.json, mc_q28b.json (PR #76 branch)</span></figcaption></figure><p>The gains saturate because the governing element is far-field skin bending in the wing, so a local patch or spar cap cannot reach the margin of about +0.9 that 1 % would need with a 25 % load σ. The 1 % target is met instead by cutting the fin-load uncertainty: a SAS sideslip and rudder limiter that caps the fin load (σ 8 %) needs MS at least +0.42, which the 24-ply patch (+0.43) just reaches (16 plies gives about 2 %). Booked by the structure thread (hand-typed, BUILD_STRUCTURE.md 10.7): the 24-ply patch, +0.052 kg per half or +0.104 kg total over the 8-ply patch, plus a fin-load limiter requirement on the SAS (section 8). A spar-backed hard point was not modelled.</p><h3>9.13.4 Fuselage, aft module and joints</h3><p>The fuselage is rezoned (<code>fus_sizing_G.json</code>): Z1 nose and inlet lip (x 0 to 0.35 m), Z2 avionics and canard (0.35 to 1.0 m), Z3 fuel bay (1.0 to 1.434 m), Z4 engine bay (1.434 to 1.85 m, BMI skin with aerogel) and Z5 aft structural tube (1.85 to 2.5 m, SS321 0.9 mm). Hand-typed from BUILD_STRUCTURE.md 10.2 and 10.3:</p><ul>
+<li>Pod cut-out: finite-element peak 488 MPa (rim 16×4 mm; 20×5 455; 24×6 439; no pod 66) is a sharp-corner singularity; build with at least a 10 mm corner radius and a 2-ply face doubler (+0.01 kg). Hand check: net section × 1.8 × K<sub>t</sub> 2.5 is about 170 MPa against 350 allowable.</li>
+<li>Both wing-root spar frames (x 1.87 and 2.07 m) sit on the hot module: Ti-6Al-4V frames (+0.04 kg each; 7075 is limited to about 120 °C). The chute hardpoint moves to the cold x 1.85 m frame.</li>
+<li>Z5 module shell: SS321 0.9 mm, buckling MS +15.6 on M 236 N·m and V 1,044 N; it is over-strength by an order of magnitude (thermal and stiffness set it, not strength).</li>
+<li>Slip joint moves to the engine and module interface at x about 1.85 m; the flux falls to 14 kN/m from 23.4, so the F.2 5-ply doubler goes back to 4 plies (−0.006 kg).</li>
+</ul><p>Shell temperature (analytic, liner 1100 K wet and 1050 K dry, blanket k 0.05 W/m·K ASSUMED), from <code>aft_thermal_G.json</code>:</p><div class="tblwrap"><div class="tag">TBL 9.7</div><table>
+<thead>
+<tr>
+<th>Outer shell, °C</th>
+<th style="text-align: right;">bare</th>
+<th style="text-align: right;">2 mm blanket</th>
+<th style="text-align: right;">4 mm</th>
+<th style="text-align: right;">6 mm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Flight M 1.05, 9 km</td>
+<td style="text-align: right;">131</td>
+<td style="text-align: right;">66</td>
+<td style="text-align: right;">37</td>
+<td style="text-align: right;">26</td>
+</tr>
+<tr>
+<td>Flight dry M 1.1, 4 km</td>
+<td style="text-align: right;">110</td>
+<td style="text-align: right;">72</td>
+<td style="text-align: right;">52</td>
+<td style="text-align: right;">44</td>
+</tr>
+<tr>
+<td>Ground, 25 m/s fan</td>
+<td style="text-align: right;">378</td>
+<td style="text-align: right;">219</td>
+<td style="text-align: right;">148</td>
+<td style="text-align: right;">115</td>
+</tr>
+<tr>
+<td>Ground, still air</td>
+<td style="text-align: right;">551</td>
+<td style="text-align: right;">387</td>
+<td style="text-align: right;">306</td>
+<td style="text-align: right;">258</td>
+</tr>
+</tbody>
+</table></div><figure><img loading="lazy" src="../img/cache_gen_struct_aftthermal.png" alt="Outer shell temperature of the aft module against blanket thickness for the four cases, with the CFRP and BMI limits."><figcaption><span class="tag">FIG 9.28</span> Outer shell temperature of the aft module against blanket thickness for the four cases, with the CFRP and BMI limits.<span class="src">structbuild/out/aft_thermal_G.json (PR #76 branch); ASSUMED conductivity</span></figcaption></figure><p>Build: a 2 mm aerogel blanket on the module shell (+0.09 kg) brings the flight temperature to about 66 °C. The ground-run fan (25 m/s or more) and the 60 s cool-down of section 9 stay mandatory: still air exceeds the BMI and titanium-adhesive limits even with the blanket.</p><h3>9.13.5 Saving candidates, each tested (hand-typed, BUILD_STRUCTURE.md 10.4)</h3><div class="tblwrap"><div class="tag">TBL 9.8</div><table>
+<thead>
+<tr>
+<th>Candidate</th>
+<th>Verdict</th>
+<th style="text-align: right;">kg</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Delete side hatches</td>
+<td>confirm, conditional (uncut shell buckling factor 3.8 vs 1.39 capped; engine access by splitting the 1.434 and 1.85 m joints)</td>
+<td style="text-align: right;">−0.17</td>
+</tr>
+<tr>
+<td>Delete down tip fins</td>
+<td>confirm structurally (stability by six-DOF)</td>
+<td style="text-align: right;">−0.15</td>
+</tr>
+<tr>
+<td>Module shell as the structural aft body (drop the 0.35 kg Ti Z5 tube, add 0.15 kg of flange and blanket)</td>
+<td>conditional on the engine thread</td>
+<td style="text-align: right;">−0.20</td>
+</tr>
+<tr>
+<td>Slip doubler 5 to 4 plies</td>
+<td>confirm</td>
+<td style="text-align: right;">−0.006</td>
+</tr>
+<tr>
+<td>Thin-ply faces, paint-free finish, lattice brackets</td>
+<td>reject</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>8 to 6 patch plies</td>
+<td>hold</td>
+<td style="text-align: right;">−0.012</td>
+</tr>
+<tr>
+<td>Added: blanket +0.09, Ti frames +0.08, corner doubler +0.01</td>
+<td></td>
+<td style="text-align: right;">+0.18</td>
+</tr>
+</tbody>
+</table></div><p>Net −0.35 kg if all conditional items hold (−0.15 kg without the module-shell item); the 24-ply fin patch of 9.13.3 (+0.104 kg) is not in that sum and must be added. REV_G1.md lists the Ti frames (+0.08 kg) and the 2 mm aerogel (+0.09 kg) as open rows not yet in the bill.</p><div class="open"><span class="tag am">OPEN</span> Source conflict: BUILD_STRUCTURE.md 10.1 says &quot;Build: 8-ply patch (kept), up fins only&quot; with MS +0.16, while 10.7 books a 24-ply patch (MS +0.43, +0.104 kg) and a fin-load limiter; the 8-ply case has P(MS &lt; 0) of 29 % and the 24-ply case 10 %, so neither reaches the 1 % target without the limiter. The package follows 10.7 (later).</div><div class="open"><span class="tag am">OPEN</span> Source conflict: the structure thread books the down-fin deletion at −0.15 kg; the Rev G.1 joint table (&lt;code&gt;gj.fins&lt;/code&gt;) uses the same lever, but with the fin load now carried by the up fin alone the margin depends on the unrun G.0 sideslip CFD.</div><div class="open"><span class="tag am">OPEN</span> The 28 kPa cap is an operating limit, not yet a flight-control requirement: the SAS must hold q at or below 28 kPa in climb and descent (section 8) and the V-n diagram at the cap on the 0.20 m² wing at the G.1 mass is not drawn.</div><div class="open"><span class="tag am">OPEN</span> Awaiting rerun: wing and fuselage finite-element at the G.1 gauges, the joints model (wing-lug stack with Ti frames), the G.0 sideslip CFD for the fin load, coupons for the allowables (set X1).</div><h2>Related sections</h2><ul><li><a href="aeroelastics.html">Aeroelasticity and flutter</a></li><li><a href="mass.html">Mass, center of gravity and the 55 lb rule</a></li><li><a href="manufacturing.html">Manufacturing and build procedures</a></li></ul><h2>Workstream results: Delta wing structure and FEA (Rev E)</h2><div class="note"><span class="tag">WORKSTREAM RESULT</span> Delta wing structure and FEA (Rev E) · owner Design Rev E wing structure with FEA · <code>base:wingstruct/chapter.json</code> · 2026-12-18 e93e2af · baseline revision in text: E <span class="pill warn">STALE: predates Rev F</span></div><p>The exposed delta-wing panel is a 6-ply T700-class carbon/epoxy skin over Rohacell 71 foam, with spars at 30 and 62 percent chord, a 75 percent pivot beam, bearing ribs and a 38 percent-chord balanced pivoting panel on three pin bearings. CalculiX shell FEA at ultimate load shows a minimum margin of +0.17 over eight load cases, wing first bending at 170 Hz and a flutter-screen ratio of 0.96 at sea level Mach 1.2. Structure weighs 2.75 lb (1.25 kg), 0.28 lb (0.125 kg) over the 1.124 kg Rev E wing line (flutter-driven +-45 plies). Flutter, not strength, sets the skin; the panel is checked analytically because the shell model is not credible at the bearings.</p><div class="tblwrap"><table><tr><th>Quantity</th><th>Value</th><th>SI</th><th>Source</th></tr><tr><td>Wing structure mass (incl. hardware, frames)</td><td>2.75 lb</td><td>1.249 kg</td><td>wingstruct/out/wing_structure_results.json</td></tr><tr><td>Min margin of safety, FE load cases (ultimate)</td><td>+0.17</td><td></td><td>TBL 5.1</td></tr><tr><td>Min margin of safety, hand checks</td><td>+0.29</td><td></td><td>TBL 5.2</td></tr><tr><td>Wing first bending</td><td>170 Hz</td><td></td><td>CalculiX *FREQUENCY</td></tr><tr><td>Flutter ratio Mf/MD at sea level Mach 1.2</td><td>0.96</td><td></td><td>NACA TN 4197 screen</td></tr><tr><td>Flutter ratio Mf/MD at 3 km Mach 1.3</td><td>1.07</td><td></td><td>NACA TN 4197 screen</td></tr><tr><td>Skin</td><td>8 plies, 0.039 in</td><td>1.0 mm</td><td>TBL 3.1</td></tr><tr><td>Elevon hinge-moment cap / servo stall</td><td>40 / 53 lbf-in</td><td>4.5 / 6.0 N-m</td><td>params_ws.json (ASSUMED)</td></tr></table></div><div class="tblwrap"><div class="tag">TBL 5.1 Static results at ultimate load</div><table><tr><th>Case</th><th>Min MS</th><th>Governing</th><th>Tip dz (mm)</th><th>Elevon dz (mm)</th></tr><tr><td>LC1 +6g M0.29 SL (corner)</td><td>+4.43</td><td>patch_l</td><td>0.87</td><td>0.48</td></tr><tr><td>LC2 +6g M1.1 SL, panel at servo-limited deflection</td><td>+1.49</td><td>patch_l</td><td>2.69</td><td>2.86</td></tr><tr><td>LC3 -3g M0.50 SL</td><td>+5.17</td><td>patch_u</td><td>-0.98</td><td>-0.95</td></tr><tr><td>LC4 dive M1.3 SL gust, panel servo-limited</td><td>+1.83</td><td>patch_l</td><td>2.42</td><td>2.66</td></tr><tr><td>LC5 servo stall hinge moment, 1g</td><td>+1.33</td><td>patch_l</td><td>3.27</td><td>4.11</td></tr><tr><td>LC8 roll: panel +5 deg, n=3, M1.1 4 km (52 kPa)</td><td>+1.38</td><td>patch_l</td><td>3.06</td><td>3.64</td></tr><tr><td>LC6 landing inertia 3g</td><td>+199.00</td><td>patch_u</td><td>-0.02</td><td>-0.02</td></tr><tr><td>LC7 tip strike (0.5W up, 0.25W*0.5 aft)</td><td>+3.85</td><td>skin_l</td><td>1.89</td><td>0.44</td></tr><tr><td>FIN+LC2 +6g M1.1 SL, panel at servo-limited deflection</td><td>+0.17</td><td>patch_u</td><td>-0.37</td><td>2.23</td></tr><tr><td>FIN+LC3 -3g M0.50 SL</td><td>+0.35</td><td>patch_l</td><td>2.07</td><td>-0.32</td></tr><tr><td>FIN+LC8 roll: panel +5 deg, n=3, M1.1 4 km (52 kPa)</td><td>+0.17</td><td>patch_u</td><td>-0.00</td><td>3.01</td></tr></table></div><div class="tblwrap"><div class="tag">TBL 5.2 Hand checks</div><table><tr><th>Check</th><th>MS</th><th>Basis</th></tr><tr><td>Skin wrinkling (Hoff-Mautner 0.5 coeff.)</td><td>+2.78</td><td>ultimate; foam 75 kg/m3</td></tr><tr><td>Foam core shear (Rohacell 71 IG-F)</td><td>+6.56</td><td>V_ult/(depth*box width at root), static strength not fatigue</td></tr><tr><td>Spar web shear buckling (root, h=14.3 mm)</td><td>+45.93</td><td>ks pi^2 D/b^2, D knocked down 0.6 (ASSUMED)</td></tr><tr><td>Root bolts M3 single shear (6/row, load/bolt 1371 N)</td><td>+2.20</td><td>A286-class, root skin-doubler rows</td></tr><tr><td>Root bolt bearing in CFRP skin+doubler</td><td>+0.29</td><td>450 MPa quasi-iso bearing (ASSUMED) x knock-down 0.55; e/D&gt;=3</td></tr><tr><td>Root shear pins (2x M3, double shear)</td><td>+17.20</td><td>V_ult/2 x1.25</td></tr><tr><td>Pivot pin 2 mm double shear (middle bearing, R=435 N ult)</td><td>+7.95</td><td>N_ult x 0.625 on 3 bearings</td></tr><tr><td>Pivot lug bearing in CFRP (2 mm pin, 2.0 mm lug)</td><td>+1.28</td><td>450 MPa bearing ASSUMED x kd 0.55</td></tr><tr><td>Servo pushrod 3 mm (peak 5 N.m x SF, horn arm 57 mm)</td><td>+9.81</td><td>yield screen, 250 MPa ASSUMED</td></tr><tr><td>Tip-fin root bolts in tension (4 M3 per slot edge, Mx=131 N.m over 14 mm)</td><td>+1.26</td><td>0.75 Ftu thread factor on stress area; 4 M3 per edge in a 2 mm 7075 angle bonded to the double rib</td></tr><tr><td>Tip-fin root bolts in shear (Fy=1386 N over 8 bolts)</td><td>+24.30</td><td>Fsu A286</td></tr><tr><td>Panel spanwise bending between bearings (ls=43 mm, depth 8.5 mm, N_ult 696 N)</td><td>+240.51</td><td>w ls^2/10 continuous beam; allowable min(wrinkling, 0.5 Xt kd)</td></tr><tr><td>Panel chordwise strip (longer side of pivot, 71 mm, p_ult 49.4 kPa)</td><td>+12.61</td><td>cantilever from pivot beam</td></tr><tr><td>Panel foam core shear</td><td>+2.15</td><td>V/depth</td></tr><tr><td>Panel torsion box at horn (A=394 mm2, T=3.8 N.m one side)</td><td>+6.81</td><td>Bredt-Batho, half the stall torque each side</td></tr></table></div><div class="tblwrap"><div class="tag">TBL 7.1 Skin layup trade</div><table><tr><th>Layup</th><th>Mass (kg, 2 panels)</th><th>Min MS</th><th>Flutter ratio SL</th></tr><tr><td>5 plies [45,-45,0,-45,45]</td><td>0.503</td><td>+0.13</td><td>0.947</td></tr><tr><td>6 plies [45,-45,0,0,-45,45]</td><td>0.530</td><td>+0.17</td><td>0.962</td></tr><tr><td>8 plies (baseline)</td><td>0.584</td><td>+0.27</td><td>0.991</td></tr><tr><td>10 plies</td><td>0.638</td><td>+0.37</td><td>1.019</td></tr></table></div><h4>8.W.1 Scope and inputs</h4>
+<p>This chapter designs the structure of the Rev E canard-delta main wing: load cases, composite layup, spars, ribs, elevon and its hinges, and the wing-to-fuselage attachment. It is built from one source: aerodynamic geometry is read from <code>params/ssrc1_revE.json</code> (through <code>ssrc.reve</code>), structural choices from <code>wingstruct/params_ws.json</code>. The same geometry class (<code>wingstruct/geometry.py</code>) drives the CalculiX shell model (<code>fem.py</code>), the CadQuery STEP assembly (<code>cad.py</code>) and the FreeCAD macro. Change a parameter, rerun <code>python3 -m wingstruct.analysis --sweep &amp;&amp; python3 -m wingstruct.figures &amp;&amp; python3 -m wingstruct.build_docs</code>, and every number, figure and table below regenerates.</p>
+<p>Wing planform (Rev E): area 2.69 ft2 (0.250 m2), span 24.9 in (0.632 m), root chord 28.3 in (0.719 m), tip chord 2.83 in (72 mm), taper 0.10, t/c 4 % (parabolic biconvex), leading-edge sweep 63.9 deg, trailing edge unswept. The fuselage (engine bay, radius about 4.4 in) buries the inboard 4.72 in (120 mm) of each half-wing, so the exposed panel is 0.576 ft2 (0.0535 m2) per side and is clamped at the body side. Aircraft weight at design mass 61.5 lb (27.91 kg).</p>
+<p><img alt="FIG 1.1" src="../img/wingstruct_figs_fig1_layout.png" /></p>
+<p><strong>FIG 1.1</strong> Structural layout. Front spar at 30 % chord, slot-front rear spar at 62 % chord, pivot beam and bearing line at 75 % chord, ribs at the root, three bearing stations and the tip. The balanced pivoting panel (38 % chord, outboard 80 % span) sits behind the 62 % spar and its nose rotates inside the slot.</p>
+<h4>8.W.2 Load cases</h4>
+<p>Limit load factors +6 g and -3 g (ASSUMED, carried from the Rev E FEA set), ultimate factor 1.5 (the project convention in <code>export_fea.py</code>, after FAR 23.303). The wing carries 0.80 of the total lift (ASSUMED; the Rev E 3-D CFD at M1.1 has the body carrying 56 % of lift, so this is conservative at supersonic speed) and 45 % of that half-wing load sits on the exposed panel, the rest is carried by the body. Spanwise loading is 75 % chord-proportional plus 25 % elliptic (a low-aspect-ratio delta loads close to uniform pressure; pure Schrenk would put tip pressure about 3 times higher and is a sensitivity, not the design case). Chordwise pressure uses thin-airfoil loading with the centre of pressure at 30 % chord subsonic and Ackeret flat-plate loading at 48-50 % supersonic.</p>
+<p><img alt="FIG 2.1" src="../img/wingstruct_figs_fig2_vn.png" /></p>
+<p><strong>FIG 2.1</strong> V-n diagram at sea level. The +6 g maneuver limit is reached above about 195 kt; the Pratt gust line peaks near 4.6 g close to Mach 1 and stays under the 6 g limit.</p>
+<p>Elevon loads use Ackeret theory, dCp = 4 delta / beta, with a 0.5 effectiveness knock-down (ASSUMED) for end effects. At sea level Mach 1.1 an 8 degree deflection would create 23 N-m of hinge moment per elevon, which no RC servo delivers. The structure is therefore designed to a hinge moment cap of 4.5 N-m (limit, gain-scheduled deflection) and to the servo stall torque of 6 N-m (ASSUMED, high-torque quarter-scale servo class). Rev E needs less than 2 degrees for trim at 3 g, so the cap costs no authority at Mach 1.1.</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>n (g)</th>
+<th>Mach</th>
+<th>q psf (Pa)</th>
+<th>Exposed panel force lbf (N), limit</th>
+<th>Elevon force lbf (N)</th>
+<th>Hinge moment lbf-in (N-m)</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LC1 +6g M0.29 SL (corner)</td>
+<td>6.00</td>
+<td>0.29</td>
+<td>125 (5,965)</td>
+<td>67 (296)</td>
+<td>-</td>
+<td>-</td>
+<td>Subsonic maneuver corner; CP at 30 % local chord</td>
+</tr>
+<tr>
+<td>LC2 +6g M1.1 SL, panel at servo-limited deflection</td>
+<td>6.00</td>
+<td>1.10</td>
+<td>1792 (85,822)</td>
+<td>67 (296)</td>
+<td>49.1 (218)</td>
+<td>21 (2.4)</td>
+<td>Supersonic pull-up, panel deflection scheduled to the DA 26 peak torque; Ackeret CP 48 % chord</td>
+</tr>
+<tr>
+<td>LC3 -3g M0.50 SL</td>
+<td>-3.00</td>
+<td>0.50</td>
+<td>370 (17,732)</td>
+<td>-33 (-148)</td>
+<td>-18.8 (-84)</td>
+<td>-8 (-0.9)</td>
+<td>Negative maneuver; reversed pressure, panel -5 deg</td>
+</tr>
+<tr>
+<td>LC4 dive M1.3 SL gust, panel servo-limited</td>
+<td>4.59</td>
+<td>1.30</td>
+<td>2506 (120,000)</td>
+<td>51 (227)</td>
+<td>49.1 (218)</td>
+<td>21 (2.4)</td>
+<td>Dive-speed gust: delta-n from Pratt/Ackeret, q = qmax (SL M1.3)</td>
+</tr>
+<tr>
+<td>LC5 servo stall hinge moment, 1g</td>
+<td>1.00</td>
+<td>1.10</td>
+<td>1792 (85,822)</td>
+<td>11 (49)</td>
+<td>104.3 (464)</td>
+<td>44 (5.0)</td>
+<td>Hinge/servo sizing: servo stalls against the surface (DA 26 peak 5 N.m), 1 g wing load</td>
+</tr>
+<tr>
+<td>LC8 roll: panel +5 deg, n=3, M1.1 4 km (52 kPa)</td>
+<td>3.00</td>
+<td>1.10</td>
+<td>1090 (52,209)</td>
+<td>33 (148)</td>
+<td>83.2 (370)</td>
+<td>35 (4.0)</td>
+<td>Full +-5 deg roll command at the test condition (needs a servo bigger than DA 26, see report)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>TBL 2.1</strong> Load cases. LC6 (landing inertia, 3 g on the wing mass) and LC7 (tip strike, 0.5 W up and 0.125 W aft at the tip) are ground cases and are run separately.</p>
+<h4>8.W.3 Materials and layup</h4>
+<p>Skins are T700-class carbon/epoxy prepreg, 0.005 in (0.125 mm) plies, over a Rohacell 71 IG-F foam core. Normalized fibre-direction properties come from the Toray T700S data sheet: 0-degree tension 415 ksi (2,860 MPa), compression 210 ksi (1,450 MPa), modulus 19 Msi (134 GPa), 90-degree tension 12 ksi (81 MPa), in-plane shear 20 ksi (136 MPa). Transverse and shear moduli, and the compression/shear design values, are ASSUMED typical values. All CFRP strengths carry a 0.55 knock-down for B-basis, environment and hand-layup quality. These are lot-average data, not allowables, and need coupon tests before any flight decision. Foam: density 4.7 lb/ft3 (75 kg/m3), shear modulus 4.2 ksi (29 MPa), shear strength 188 psi (1.3 MPa), compression strength 217 psi (1.5 MPa).</p>
+<p>Laminate stiffness is computed by classical laminate theory (<code>laminate.py</code>): Q-bar transformation per ply, A-matrix, membrane-equivalent engineering constants used in the FE model. Failure is first-ply: max-stress for fibre failure and a Hashin-type quadratic for matrix and shear, evaluated in every distinct ply angle from the FE surface stresses, with the knock-down applied. Margin of safety MS = 1/FI - 1.</p>
+<table>
+<thead>
+<tr>
+<th>Laminate</th>
+<th>Plies (0 = span)</th>
+<th>Thickness in (mm)</th>
+<th>E1 Msi (GPa)</th>
+<th>E2 Msi (GPa)</th>
+<th>G12 Msi (GPa)</th>
+<th>Areal weight psf (kg/m2)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>skin</td>
+<td>[45, -45, 0, 0, -45, 45]</td>
+<td>0.0295 (0.75)</td>
+<td>8.1 (56)</td>
+<td>3.4 (24)</td>
+<td>3.6 (25)</td>
+<td>0.238 (1.16)</td>
+</tr>
+<tr>
+<td>cap</td>
+<td>[45, -45, 0, 0, -45, 45, 0, 0, 0, 0]</td>
+<td>0.0492 (1.25)</td>
+<td>12.7 (88)</td>
+<td>2.8 (20)</td>
+<td>2.4 (17)</td>
+<td>0.397 (1.94)</td>
+</tr>
+<tr>
+<td>patch</td>
+<td>[45, -45, 0, 0, -45, 45, 0, 0, 0, 0, 0, 0, 0, 0]</td>
+<td>0.0689 (1.75)</td>
+<td>14.7 (101)</td>
+<td>2.4 (17)</td>
+<td>1.9 (13)</td>
+<td>0.556 (2.71)</td>
+</tr>
+<tr>
+<td>web_r</td>
+<td>[45, -45, 0, 0, 0, 0, 0, 0, -45, 45]</td>
+<td>0.0492 (1.25)</td>
+<td>12.7 (88)</td>
+<td>2.8 (20)</td>
+<td>2.4 (17)</td>
+<td>0.397 (1.94)</td>
+</tr>
+<tr>
+<td>web_p</td>
+<td>[45, -45, 0, 0, 0, 0, 0, 0, -45, 45]</td>
+<td>0.0492 (1.25)</td>
+<td>12.7 (88)</td>
+<td>2.8 (20)</td>
+<td>2.4 (17)</td>
+<td>0.397 (1.94)</td>
+</tr>
+<tr>
+<td>web</td>
+<td>[45, -45, 0, 0, -45, 45]</td>
+<td>0.0295 (0.75)</td>
+<td>8.1 (56)</td>
+<td>3.4 (24)</td>
+<td>3.6 (25)</td>
+<td>0.238 (1.16)</td>
+</tr>
+<tr>
+<td>rib</td>
+<td>[45, -45, 0, 0, 0, 0, -45, 45]</td>
+<td>0.0394 (1.00)</td>
+<td>11.0 (76)</td>
+<td>3.1 (22)</td>
+<td>2.8 (20)</td>
+<td>0.317 (1.55)</td>
+</tr>
+<tr>
+<td>elev</td>
+<td>[45, -45, 0, 0, -45, 45]</td>
+<td>0.0295 (0.75)</td>
+<td>8.1 (56)</td>
+<td>3.4 (24)</td>
+<td>3.6 (25)</td>
+<td>0.238 (1.16)</td>
+</tr>
+<tr>
+<td>elev_rib</td>
+<td>[45, -45, 0, 0, -45, 45]</td>
+<td>0.0295 (0.75)</td>
+<td>8.1 (56)</td>
+<td>3.4 (24)</td>
+<td>3.6 (25)</td>
+<td>0.238 (1.16)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>TBL 3.1</strong> Laminates. Skin: 6 plies, [45/-45/0/0/-45/45]; the doublet-lattice analysis in PR 46 gives a flutter margin of 2.1 for 6 plies against a 1.53 requirement with the tip fins on, so strength sets the skin (the Martin screen reads 0.96 and is conservative). Local reinforcement: tip-fin root patch (below) and spar-cap bands; caps add four 0-degree plies in the cell bands adjacent to each spar (about 6 % of local chord on each side). Panel skin and panel ribs use 6 plies; rear spar and pivot beam use 10-ply webs and the root-to-tip ribs 8 plies.</p>
+<h4>8.W.4 Structural arrangement</h4>
+<ul>
+<li><strong>Skins</strong>: 0.029 in (0.75 mm) CFRP on foam, upper and lower. 0-degree plies run spanwise to carry bending.</li>
+<li><strong>Spar caps</strong>: local 10-ply skin bands beside the front (30 %c) and slot-front rear (62 %c) spar lines.</li>
+<li><strong>Spars</strong>: front spar 6-ply web [45/-45/0/0/-45/45] 0.030 in (0.75 mm); rear spar (62 %c) and pivot beam (75 %c) 10-ply webs 1.25 mm. Front-spar web depth is 0.63 in (16 mm) at the root and tapers to 0.10 in (2.4 mm) at the tip (the 4 % section is thin; this is the main reason the wing is stiffness-limited rather than strength-limited).</li>
+<li><strong>Ribs</strong>: 4-ply 0.020 in (0.5 mm) CFRP webs at the root (full chord, bonded to the root fitting), at the three hinge stations (box only) and at the tip.</li>
+<li><strong>Foam core</strong>: Rohacell 71 IG-F fills the box and the leading edge; it also stabilises the skins against wrinkling and carries local pressure to the ribs.</li>
+<li><strong>Balanced pivoting panel</strong> (replaces the hinged elevon, Rev E.3): 38 % chord, from 4.72 in to 12.08 in span (120-307 mm), 0.200 ft2 (0.0186 m2) per side, foam-core CFRP closed box pivoting about a spanwise axis at 75 % wing chord (34 % of panel chord, nose in the slot), two panels per side (inboard y 0.12-0.214 m, outboard 0.228-0.307 m, 15 mm slot at y = 0.221 m for the tip-fin root), 2 pin bearings per panel on the pivot beam at y = 5.2, 8.0, 9.4, 11.6 in. One servo per panel drives it through a horn near the panel centre. Hinge moment = normal force x arm x mean chord, arm 0.10 c nominal plus 0.07 c centre-of-pressure uncertainty. The exposed panel is only 0.0186 m2 per side because the body covers the inboard 0.12 m.</li>
+<li><strong>Wing-fuselage attachment</strong>: each panel ends in a root rib bonded to a CFRP/7075 root fitting and bolted to two fuselage frames: bending couple through two rows of 6 M3 bolts in the upper and lower skin doublers, vertical shear through two M3 pins at the spar lines. The engine is 9.2 in (0.234 m) in diameter and passes between the frames, so the wing does not cross the engine bay: the two panels are independent cantilevers, with no carry-through spar. The roughly 0.22 lb of frame reinforcement is an estimate for the fuselage thread to confirm.</li>
+</ul>
+<p><img alt="FIG 3.1" src="../img/wingstruct_figs_fig3_fields.png" /></p>
+<p><strong>FIG 3.1/3.2</strong> Upper-skin deflection and first-ply failure index in LC2 (+6 g, Mach 1.1, elevon at the hinge cap), at ultimate. The elevon is excluded from the failure map (see Sec. 8.W.5).</p>
+<h4>8.W.5 Finite-element model</h4>
+<p>CalculiX 2.21 (<code>ccx</code>), 589 nodes and 548 elements. Skins, spar webs and ribs are 4-node shell elements (S4; S3 at the sharp edges) with membrane-equivalent orthotropic properties from the laminate; the foam is not meshed, its mass is lumped on the skin nodes (55 % fill, ASSUMED) plus bond/paint 0.1 kg/m2 (ASSUMED). Upper and lower skins sit on the biconvex surface, so the box depth is real. The root rib is fully clamped. The elevon is a separate set of shells hinged to the wing along the lower hinge line (x and z tied at every station, y tied at the middle) and driven through three springs in series with the servo rotational stiffness (300 N-m/rad, ASSUMED). Pressure is applied as nodal forces on both skins (half and half) and scaled so the integrated force equals 1.5 times the limit load of each case.</p>
+<p>Post-processing rotates surface stresses to each element's laminate axes and evaluates the first-ply failure index per ply angle. Spar and rib sliver elements below 0.12 in (3 mm) of web height are excluded (they are foam- and bond-governed).</p>
+<p><strong>What the FE model does not credibly resolve: the elevon.</strong> Shell stresses in the elevon were 3-6 times the failure index in every load case, including cases where the elevon carries no load. A decoupled elevon-only run (wing frozen, hinge line pinned) showed the cause: hinge-line support reactions alternate by plus or minus 500 N (112 lbf) between adjacent nodes while the net is 38 N, so the shell-plus-point-support model is ill-conditioned at the hinge and the TE slivers. The elevon is therefore checked analytically (chordwise cantilever strip, foam shear, torsion box at the horn, Table 5.2), and the coupled model keeps it for stiffness, servo reaction and modes only. A solid-element hinge-bracket and horn model is an open item.</p>
+<h4>8.W.6 Results</h4>
+<table>
+<thead>
+<tr>
+<th>Load case (ultimate = 1.5 x limit)</th>
+<th>Min MS</th>
+<th>Governing member</th>
+<th>Tip dz in (mm)</th>
+<th>Elevon TE dz in (mm)</th>
+<th>Root shear lbf (N)</th>
+<th>Root bending lbf-in (N-m)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LC1 +6g M0.29 SL (corner)</td>
+<td>+4.43</td>
+<td>patch_l</td>
+<td>0.034 (0.87)</td>
+<td>0.019 (0.48)</td>
+<td>96 (427)</td>
+<td>740 (83.6)</td>
+</tr>
+<tr>
+<td>LC2 +6g M1.1 SL, panel at servo-limited deflection</td>
+<td>+1.49</td>
+<td>patch_l</td>
+<td>0.106 (2.69)</td>
+<td>0.113 (2.86)</td>
+<td>171 (758)</td>
+<td>1300 (146.9)</td>
+</tr>
+<tr>
+<td>LC3 -3g M0.50 SL</td>
+<td>+5.17</td>
+<td>patch_u</td>
+<td>-0.039 (-0.98)</td>
+<td>-0.037 (-0.95)</td>
+<td>76 (339)</td>
+<td>581 (65.7)</td>
+</tr>
+<tr>
+<td>LC4 dive M1.3 SL gust, panel servo-limited</td>
+<td>+1.83</td>
+<td>patch_l</td>
+<td>0.095 (2.42)</td>
+<td>0.105 (2.66)</td>
+<td>148 (658)</td>
+<td>1125 (127.1)</td>
+</tr>
+<tr>
+<td>LC5 servo stall hinge moment, 1g</td>
+<td>+1.33</td>
+<td>patch_l</td>
+<td>0.129 (3.27)</td>
+<td>0.162 (4.11)</td>
+<td>173 (768)</td>
+<td>1298 (146.6)</td>
+</tr>
+<tr>
+<td>LC8 roll: panel +5 deg, n=3, M1.1 4 km (52 kPa)</td>
+<td>+1.38</td>
+<td>patch_l</td>
+<td>0.120 (3.06)</td>
+<td>0.143 (3.64)</td>
+<td>173 (770)</td>
+<td>1309 (147.9)</td>
+</tr>
+<tr>
+<td>LC6 landing inertia 3g</td>
+<td>+199.00</td>
+<td>patch_u</td>
+<td>-0.001 (-0.02)</td>
+<td>-0.001 (-0.02)</td>
+<td>2 (11)</td>
+<td>18 (2.0)</td>
+</tr>
+<tr>
+<td>LC7 tip strike (0.5W up, 0.25W*0.5 aft)</td>
+<td>+3.85</td>
+<td>skin_l</td>
+<td>0.074 (1.89)</td>
+<td>0.017 (0.44)</td>
+<td>23 (103)</td>
+<td>288 (32.5)</td>
+</tr>
+<tr>
+<td>FIN+LC2 +6g M1.1 SL, panel at servo-limited deflection</td>
+<td>+0.17</td>
+<td>patch_u</td>
+<td>-0.015 (-0.37)</td>
+<td>0.088 (2.23)</td>
+<td>167 (744)</td>
+<td>107 (12.1)</td>
+</tr>
+<tr>
+<td>FIN+LC3 -3g M0.50 SL</td>
+<td>+0.35</td>
+<td>patch_l</td>
+<td>0.081 (2.07)</td>
+<td>-0.013 (-0.32)</td>
+<td>73 (325)</td>
+<td>612 (69.2)</td>
+</tr>
+<tr>
+<td>FIN+LC8 roll: panel +5 deg, n=3, M1.1 4 km (52 kPa)</td>
+<td>+0.17</td>
+<td>patch_u</td>
+<td>-0.000 (-0.00)</td>
+<td>0.119 (3.01)</td>
+<td>170 (757)</td>
+<td>116 (13.1)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>TBL 5.1</strong> Static results at ultimate load. Minimum margin over all wing members across load cases 1-5 and 7 is <strong>+0.17</strong>. The governing member is the lower spar-cap band in the supersonic cases. Tip deflection never exceeds 0.04 in (1 mm); wing strength is not the sizing driver.</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Allowable</th>
+<th>Applied</th>
+<th>MS</th>
+<th>Basis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Skin wrinkling (Hoff-Mautner 0.5 coeff.)</td>
+<td>38.5 ksi (265 MPa)</td>
+<td>10.2 ksi (70 MPa)</td>
+<td>+2.78</td>
+<td>ultimate; foam 75 kg/m3</td>
+</tr>
+<tr>
+<td>Foam core shear (Rohacell 71 IG-F)</td>
+<td>0.2 ksi (1 MPa)</td>
+<td>0.0 ksi (0 MPa)</td>
+<td>+6.56</td>
+<td>V_ult/(depth*box width at root), static strength not fatigue</td>
+</tr>
+<tr>
+<td>Spar web shear buckling (root, h=14.3 mm)</td>
+<td>66.7 ksi (460 MPa)</td>
+<td>1.4 ksi (10 MPa)</td>
+<td>+45.93</td>
+<td>ks pi^2 D/b^2, D knocked down 0.6 (ASSUMED)</td>
+</tr>
+<tr>
+<td>Root bolts M3 single shear (6/row, load/bolt 1371 N)</td>
+<td>985 lbf (4383 N)</td>
+<td>308 lbf (1371 N)</td>
+<td>+2.20</td>
+<td>A286-class, root skin-doubler rows</td>
+</tr>
+<tr>
+<td>Root bolt bearing in CFRP skin+doubler</td>
+<td>396 lbf (1763 N)</td>
+<td>308 lbf (1371 N)</td>
+<td>+0.29</td>
+<td>450 MPa quasi-iso bearing (ASSUMED) x knock-down 0.55; e/D&gt;=3</td>
+</tr>
+<tr>
+<td>Root shear pins (2x M3, double shear)</td>
+<td>1970 lbf (8765 N)</td>
+<td>108 lbf (482 N)</td>
+<td>+17.20</td>
+<td>V_ult/2 x1.25</td>
+</tr>
+<tr>
+<td>Pivot pin 2 mm double shear (middle bearing, R=435 N ult)</td>
+<td>876 lbf (3896 N)</td>
+<td>98 lbf (435 N)</td>
+<td>+7.95</td>
+<td>N_ult x 0.625 on 3 bearings</td>
+</tr>
+<tr>
+<td>Pivot lug bearing in CFRP (2 mm pin, 2.0 mm lug)</td>
+<td>223 lbf (990 N)</td>
+<td>98 lbf (435 N)</td>
+<td>+1.28</td>
+<td>450 MPa bearing ASSUMED x kd 0.55</td>
+</tr>
+<tr>
+<td>Servo pushrod 3 mm (peak 5 N.m x SF, horn arm 57 mm)</td>
+<td>397 lbf (1767 N)</td>
+<td>37 lbf (163 N)</td>
+<td>+9.81</td>
+<td>yield screen, 250 MPa ASSUMED</td>
+</tr>
+<tr>
+<td>Tip-fin root bolts in tension (4 M3 per slot edge, Mx=131 N.m over 14 mm)</td>
+<td>1192 lbf (5301 N)</td>
+<td>528 lbf (2347 N)</td>
+<td>+1.26</td>
+<td>0.75 Ftu thread factor on stress area; 4 M3 per edge in a 2 mm 7075 angle bonded to the double rib</td>
+</tr>
+<tr>
+<td>Tip-fin root bolts in shear (Fy=1386 N over 8 bolts)</td>
+<td>985 lbf (4383 N)</td>
+<td>39 lbf (173 N)</td>
+<td>+24.30</td>
+<td>Fsu A286</td>
+</tr>
+<tr>
+<td>Panel spanwise bending between bearings (ls=43 mm, depth 8.5 mm, N_ult 696 N)</td>
+<td>38.5 ksi (265 MPa)</td>
+<td>0.2 ksi (1 MPa)</td>
+<td>+240.51</td>
+<td>w ls^2/10 continuous beam; allowable min(wrinkling, 0.5 Xt kd)</td>
+</tr>
+<tr>
+<td>Panel chordwise strip (longer side of pivot, 71 mm, p_ult 49.4 kPa)</td>
+<td>38.5 ksi (265 MPa)</td>
+<td>2.8 ksi (19 MPa)</td>
+<td>+12.61</td>
+<td>cantilever from pivot beam</td>
+</tr>
+<tr>
+<td>Panel foam core shear</td>
+<td>0.2 ksi (1 MPa)</td>
+<td>0.1 ksi (0 MPa)</td>
+<td>+2.15</td>
+<td>V/depth</td>
+</tr>
+<tr>
+<td>Panel torsion box at horn (A=394 mm2, T=3.8 N.m one side)</td>
+<td>7.2 ksi (50 MPa)</td>
+<td>0.9 ksi (6 MPa)</td>
+<td>+6.81</td>
+<td>Bredt-Batho, half the stall torque each side</td>
+</tr>
+</tbody>
+</table>
+<p><strong>TBL 5.2</strong> Hand checks. Minimum hand-check margin +0.29 (elevon foam core shear).</p>
+<p><img alt="FIG 5.1" src="../img/wingstruct_figs_fig5_margins.png" /></p>
+<p><strong>FIG 5.1</strong> All margins of safety.</p>
+<p>Root attachment loads from the FE reactions at ultimate (worst case LC2): shear 171 lbf (758 N), bending moment 1300 lbf-in (147 N-m) reacted by an axial couple of about 1479 lbf (6581 N) between the upper and lower skin bolt rows, and torque 721 lbf-in about the root mid-chord.</p>
+<h4>8.W.7 Modes and flutter screen</h4>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Frequency Hz</th>
+<th>Character</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>166</td>
+<td>Pivoting panel rotation on the servo spring (300 N-m/rad, ASSUMED)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>170</td>
+<td>Wing first bending with panel (170 Hz with servo 100x stiffer)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>223</td>
+<td>Wing second bending / first torsion coupled</td>
+</tr>
+<tr>
+<td>4</td>
+<td>376</td>
+<td>Higher bending-torsion with outboard elevon</td>
+</tr>
+</tbody>
+</table>
+<p><strong>TBL 6.1</strong> Natural frequencies, root clamped.</p>
+<p><img alt="FIG 6.1" src="../img/wingstruct_figs_fig6_modes.png" /></p>
+<p><strong>FIG 6.1</strong> Mode shapes. Wing first bending is 170 Hz, well above the 82-111 Hz of the Rev C/D fin, so flutter is unlikely to start with the wing. The servo-limited elevon mode at 166 Hz sits below it; the servo spring is an assumed value, and control-surface free-play would lower this mode and is the usual flutter trigger. The Rev E aeroelastics thread (PR #24, REPORT.md 3.6) finds no elevon flutter or reversal with the 0.5 degree datasheet servo backlash when the hinge arm is 0.5 cf or the surface is mass-balanced; with an aero-balanced hinge (arm 0.3 cf) the elevon needs about 44 g of lead per panel. The 0.1 degree figure used in an earlier draft was a placeholder and is superseded.</p>
+<p>NACA TN 4197 (Martin 1958) screen, the same method as <code>flutter.py</code>: V_f/a = sqrt(G_E / (1.337 AR^3 (lam+1) P / (2 (AR+2) (t/c)^3))), with G_E = 0.8 x (8/3) G t_s / h from the skin shear modulus 24.5 GPa, skin 0.039 in and mean thickness h = 0.57 in. Wing AR 1.6, taper 0.1, t/c 0.04, requirement Mf at least 1.15 MD (MIL-A-8870C style) at the project flutter design speeds (Mach 1.2 sea level, Mach 1.3 at 3 km).</p>
+<table>
+<thead>
+<tr>
+<th>Condition</th>
+<th>Flutter Mach Mf</th>
+<th>Design Mach MD</th>
+<th>Ratio Mf/MD</th>
+<th>Requirement 1.15</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>sea level</td>
+<td>1.15</td>
+<td>1.2</td>
+<td>0.962</td>
+<td>FAIL</td>
+</tr>
+<tr>
+<td>3 km</td>
+<td>1.39</td>
+<td>1.3</td>
+<td>1.068</td>
+<td>FAIL</td>
+</tr>
+</tbody>
+</table>
+<p><strong>TBL 6.2</strong> Flutter screen. NACA TN 4197 (Martin) screen with 0.8 knock-down; wing treated as torsion-box sandwich of mean chord/thickness, so it ignores the large body-embedded root and delta sweep. Unsteady flutter analysis + GVT still required.</p>
+<h4>8.W.8 Layup trade</h4>
+<table>
+<thead>
+<tr>
+<th>Skin layup</th>
+<th>Two panels lb (kg)</th>
+<th>Min MS (FE)</th>
+<th>Flutter ratio, SL M1.2</th>
+<th>Wing 1B Hz</th>
+<th>Tip dz LC1 in (mm)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5 plies [45,-45,0,-45,45]</td>
+<td>1.108 (0.503)</td>
+<td>+0.13</td>
+<td>0.947</td>
+<td>186</td>
+<td>0.035 (0.89)</td>
+</tr>
+<tr>
+<td>6 plies [45,-45,0,0,-45,45]</td>
+<td>1.168 (0.530)</td>
+<td>+0.17</td>
+<td>0.962</td>
+<td>186</td>
+<td>0.034 (0.87)</td>
+</tr>
+<tr>
+<td>8 plies (baseline)</td>
+<td>1.288 (0.584)</td>
+<td>+0.27</td>
+<td>0.991</td>
+<td>186</td>
+<td>0.033 (0.83)</td>
+</tr>
+<tr>
+<td>10 plies</td>
+<td>1.407 (0.638)</td>
+<td>+0.37</td>
+<td>1.019</td>
+<td>186</td>
+<td>0.031 (0.79)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>TBL 7.1</strong> Skin layup trade (all other members fixed). The 5- and 6-ply skins fail the first-ply index in the supersonic cases or the 1.15 flutter margin at sea level; 8 plies is the lightest layup that passes both. Going to 10 plies adds 0.14 lb (0.065 kg) for 3 points of flutter margin. Flutter, not strength, picks the skin.</p>
+<p><img alt="FIG 4.1" src="../img/wingstruct_figs_fig4_trade.png" /></p>
+<h4>8.W.9 Mass</h4>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>lb (kg)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Two exposed panels: skins, caps, webs, ribs, elevons, foam, bond/paint</td>
+<td>1.168 (0.530)</td>
+</tr>
+<tr>
+<td>Root bolts and nuts (24)</td>
+<td>0.159 (0.072)</td>
+</tr>
+<tr>
+<td>CFRP root doublers</td>
+<td>0.664 (0.301)</td>
+</tr>
+<tr>
+<td>Elevon hinge hardware</td>
+<td>0.079 (0.036)</td>
+</tr>
+<tr>
+<td>Horn and pushrod</td>
+<td>0.132 (0.060)</td>
+</tr>
+<tr>
+<td>Hinge pins</td>
+<td>0.066 (0.030)</td>
+</tr>
+<tr>
+<td>Root frame reinforcement (7075, ESTIMATE, fuselage thread to confirm)</td>
+<td>0.485 (0.220)</td>
+</tr>
+<tr>
+<td><strong>Total wing structure</strong></td>
+<td>2.754 (1.249)</td>
+</tr>
+<tr>
+<td>Rev E budget, wing line</td>
+<td>2.478 (1.124)</td>
+</tr>
+<tr>
+<td>Margin to wing budget</td>
+<td>-0.276 (-0.125)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>TBL 8.1</strong> Mass roll-up. The 6-ply-skin wing structure including hardware is 2.75 lb (1.25 kg), 0.28 lb (0.125 kg) OVER the wing line of the Rev E budget (2.48 lb); the separate 0.33 lb elevon actuator line is untouched, and the 0.088 kg mass-balance lead (avionics PR #39) is not counted here. The excess over the budget line comes from the second bearing and horn per panel, the tip-fin fitting and doublers (0.06 kg per wing) and the thinner skin. Dropping four +-45 plies (doublet-lattice, PR 46) saved 0.054 kg against the 12-ply layup. Foam fill, doubler size and the frame estimate are the soft numbers.</p>
+<h4>8.W.9b Tip-fin pair attachment (PR 40, params/tipfins.json)</h4>
+<p>The Rev E.3 tip fins (variant b of PR 40: up and down, 70 % span, y = 0.2214 m) replace the centre fin. The fin attach is only the 40-62 % chord of the box (0.073 m, x = 2.489-2.563 m); the box's rear spar line is extended through the fin root and a double rib sits at each slot edge (y = 0.214 and 0.228 m). The aft part of the fin passes through a 15 mm slot in the pivoting panel (2.1 mm clearance each side). Ultimate fin loads per wing (up + down): Fy 1386 N, Mx -131 N-m (reverse sign for the opposite side force), Fx 72 N, Fz -14 N. The FE applies them as a minimum-norm statically equivalent force set on the slot-edge nodes, superposed on LC2 (+6 g, Mach 1.1), LC3 (-3 g) and LC8 (roll). Fin and fitting masses (0.349 kg + 0.060 kg per wing) are in the modal model. Results are in TBL 5.1 as the FIN+ cases.</p>
+<p><strong>Result.</strong> Without the fin load the minimum margin is about +1.4. With the fin load and the local fitting (below) the margins are +0.17 in the roll case (FIN+LC8), +0.17 in FIN+LC2 and +0.35 in FIN+LC3, all on the patch. Before the fitting, FIN+LC8 was -0.01 on the upper skin beside the slot.</p>
+<p><strong>Local fitting.</strong> A patch of eight extra 0-degree plies (14 plies total, +1.0 mm) covers the box from the wing root to y = 0.25 m and 10-62 % chord on both skins: the fin's Mx is carried as wing bending over the whole inboard span, so the reinforcement has to reach the root, not just the fin station. A search over layups found that a 6-ply skin with this patch is the lightest tried that keeps every margin above +0.15 (for the first tip-fin variant; variant b concentrates the load on 0.073 m of chord and needs the 8-ply patch (+0.17; 6 extra plies gave +0.09). 8-ply skin with a 4-ply patch: -0.20; 6-ply with a 4-ply patch: -0.59; 5-ply with an 8-ply patch: -0.41; 10-ply full skin with a 4-ply patch at y = 0.19-0.25 m: +0.22). The root doubler grows from 1.5 to 1.625 mm to keep the root bolt bearing check above +0.15. The fin root is bolted through a 2 mm 7075 angle on each double rib with four M3 bolts per slot edge (eight per wing); the Mx couple becomes bolt tension across the 14 mm slot (about 2.3 kN per bolt at ultimate, margin +1.26) and Fy becomes bolt shear (margin +24). Wing-side mass of the fitting, bolts and patch plies is 0.060 kg per wing for the fitting hardware and doubler plus the patch plies counted in the panel mass. Elements within 0.03 m of the fin station are excluded from the FIN+ margins because single-node load introduction is not credible there; the bolt checks cover that zone.</p>
+<p><strong>One servo per side?</strong> A single servo driving both panels through a link would have to cross the slot, and the fin root fills the slot chord from the leading edge to the trailing edge (2.1 mm clearance each side). The panels' common pivot axis at 75 % chord runs through the fin root, so a torque tube or link has no path unless it goes around the fin outside the wing. A servo per panel is kept: four servos per aircraft (two per wing).</p>
+<h4>8.W.10 Limitations and open items</h4>
+<ol>
+<li><strong>Elevon shell stresses not credible</strong> (Sec. 8.W.5); panel strength is analytic. Next: solid-element hinge bracket and horn with the actual hardware.</li>
+<li><strong>Hot section.</strong> The engine bay is hot (EGT model 842 C against the 750 C data sheet) and the wing roots are adjacent. No thermal analysis or CFRP/epoxy glass-transition check is included. The root fittings and the first 0.2 in of root skin need a heat shield or high-Tg resin; the propulsion thread owns the tail-cone temperatures.</li>
+<li><strong>Buckling.</strong> Skins are foam-supported, so wrinkling is checked analytically (Hoff-Mautner); no linear-buckling FE run was made because the unsupported-shell model would be unrealistically conservative.</li>
+<li><strong>Aerodynamic loads are analytic</strong> (Ackeret/thin-airfoil with a chord-weighted span load), not CFD pressures. The Rev E 3-D CFD at alpha = 3 degrees should supply a surface-pressure map to replace the spanwise assumption.</li>
+<li><strong>No fatigue, creep, moisture or impact</strong> assessment; 0.55 knock-down only.</li>
+<li><strong>Aeroelastic effects are screened, not computed.</strong> The Martin screen ignores sweep and the buried root. A doublet-lattice or CFD-coupled flutter run and a GVT are required; free-play per PR #24 (0.5 degree acceptable with a 0.5 cf hinge arm or mass balance).</li>
+<li><strong>Attachment</strong>: bolt rows, doublers and the 0.22 lb frame reinforcement are sized from FE reactions with a 1.25 non-uniformity factor (ASSUMED); the fuselage frame itself belongs to the fuselage workstream.</li>
+<li><strong>Assumed inputs</strong> listed here for review: +6/-3 g, 0.80 wing lift share, 0.55 knock-down, servo stall 6 N-m / cap 4.5 N-m / 300 N-m/rad, foam fill 55 %, doubler 1.5 mm, and all T700 transverse and shear properties.</li>
+<li>FreeCAD macro is untested (no FreeCAD binary in the container). The STEP files were generated with CadQuery and loaded back for volume and bounding-box checks only.</li>
+</ol>
+<h4>8.W.11 Interfaces for other workstreams</h4>
+<ul>
+<li>Fuselage thread: root frame loads above, two frames at x = 86 and 100 in; engine bay heat at the wing root.</li>
+<li>Rev E integration: wing structure mass 1.249 kg (budget line 1.124 kg), CG at about x = 2.36 m, first bending 170 Hz.</li>
+<li>Control systems: panel hinge moment at +-5 deg, M1.1, 4 km (52 kPa) is about 4.3 N-m nominal and 7.3 N-m with the +0.07 c CP shift, above the 5.0 N-m DA 26 peak (so DA 26 holds about 3 deg at that condition); the structure is checked to the 5 N-m stall, free-play 0.5 degree acceptable per PR #24 (mass-balance if hinge arm is 0.3 cf); the structure holds a rotational stiffness of 300 N-m/rad at the horn.</li>
+<li>Aero: loads here use CLmax 1.0 and the wing-share 0.80; please supply wing surface pressure at alpha = 3 degrees.</li>
+</ul>
+<h4>Sources</h4>
+<ul>
+<li><strong>Toray T700S</strong>: Toray Composite Materials America, T700S Standard Modulus Carbon Fiber data sheet (4.22.2025): fibre and normalized composite properties. https://www.toraycma.com/wp-content/uploads/T700S-Data-Sheet-4.22.2025.pdf</li>
+<li><strong>Rohacell IG-F</strong>: Evonik ROHACELL IG / IG-F mechanical properties table (71 IG-F: 75 kg/m3, G 29 MPa, shear 1.3 MPa, compression 1.5 MPa). https://www.rockwestcomposites.com/media/downloads/ROHACELL-IG-IG-F-mechanical-properties-EN.pdf</li>
+<li><strong>Martin 1958</strong>: Martin, D.J., Summary of Flutter Experiences as a Guide to the Preliminary Design of Lifting Surfaces on Missiles, NACA TN 4197, 1958 (used via ssrc/flutter.py). </li>
+<li><strong>Ackeret</strong>: Liepmann and Roshko, Elements of Gasdynamics, Wiley 1957, linearized supersonic airfoil theory (Ackeret): delta Cp = 4 alpha / beta. </li>
+<li><strong>Schrenk</strong>: Schrenk, O., A Simple Approximation Method for Obtaining the Spanwise Lift Distribution, NACA TM 948, 1940. </li>
+<li><strong>Pratt</strong>: FAR 23.333 and 23.341 (gust load factor, Pratt alleviation). </li>
+<li><strong>Hoff-Mautner</strong>: Hoff, N.J. and Mautner, S.E., Buckling of Sandwich-Type Panels, J. Aeronautical Sciences 12(3), 1945 (wrinkling coefficient 0.5 conservative). </li>
+<li><strong>Hashin</strong>: Hashin, Z., Failure Criteria for Unidirectional Fiber Composites, J. Applied Mechanics 47, 1980. </li>
+<li><strong>Jones</strong>: Jones, R.M., Mechanics of Composite Materials, 2nd ed., Taylor and Francis 1999 (classical laminate theory). </li>
+<li><strong>CalculiX</strong>: Dhondt, G., CalculiX CrunchiX User's Manual 2.21 (S4/S3 shells, *EQUATION, *SPRING, *FREQUENCY). http://www.calculix.de</li>
+<li><strong>MIL-A-8870C</strong>: MIL-A-8870C, Airplane Strength and Rigidity Vibration, Flutter and Divergence (15 % speed margin). </li>
+</ul><h3>Open items (workstream)</h3><ul><li>Solid-element hinge bracket and horn model (elevon shell stresses not credible)</li><li>Thermal check of the wing root next to the hot engine bay</li><li>Replace analytic loads with Rev E CFD surface pressures</li><li>Doublet-lattice or CFD-coupled flutter and a GVT; free-play 0.5 deg OK per PR #24</li><li>Fuselage thread to confirm root frame reinforcement (0.22 lb estimate)</li><li>FreeCAD macro untested</li></ul><h3>Workstream sources</h3><ul><li>Toray Composite Materials America, T700S Standard Modulus Carbon Fiber data sheet (4.22.2025): fibre and normalized composite properties.</li><li>Evonik ROHACELL IG / IG-F mechanical properties table (71 IG-F: 75 kg/m3, G 29 MPa, shear 1.3 MPa, compression 1.5 MPa).</li><li>Martin, D.J., Summary of Flutter Experiences as a Guide to the Preliminary Design of Lifting Surfaces on Missiles, NACA TN 4197, 1958 (used via ssrc/flutter.py).</li><li>Liepmann and Roshko, Elements of Gasdynamics, Wiley 1957, linearized supersonic airfoil theory (Ackeret): delta Cp = 4 alpha / beta.</li><li>Schrenk, O., A Simple Approximation Method for Obtaining the Spanwise Lift Distribution, NACA TM 948, 1940.</li><li>FAR 23.333 and 23.341 (gust load factor, Pratt alleviation).</li><li>Hoff, N.J. and Mautner, S.E., Buckling of Sandwich-Type Panels, J. Aeronautical Sciences 12(3), 1945 (wrinkling coefficient 0.5 conservative).</li><li>Hashin, Z., Failure Criteria for Unidirectional Fiber Composites, J. Applied Mechanics 47, 1980.</li><li>Jones, R.M., Mechanics of Composite Materials, 2nd ed., Taylor and Francis 1999 (classical laminate theory).</li><li>Dhondt, G., CalculiX CrunchiX User&#x27;s Manual 2.21 (S4/S3 shells, *EQUATION, *SPRING, *FREQUENCY).</li><li>MIL-A-8870C, Airplane Strength and Rigidity Vibration, Flutter and Divergence (15 % speed margin).</li></ul><h2>Workstream results: Fuselage shell, frames, mounts and joints</h2><div class="note"><span class="tag">WORKSTREAM RESULT</span> Fuselage shell, frames, mounts and joints · owner Design fuselage shell structure with FEA · <code>base:fuselage/chapter.json</code> · 2026-12-18 fa3b9f8 · baseline revision in text: ? </div><p>Five-zone fuselage structure (3-ply 0.0165 in CFRP skins, ring frames, Ti engine mount rings, Inconel aft tube, 3 hatches, bolted joints), loads, buckling, engine-bay thermal and CalculiX shell FEA. Peak ultimate stress is below 3,118 psi; heat, buckling and load introduction drive the design. Base structure 3.09 kg; lean concept (sandwich skins, Ti foil shield, Ti aft tube) 2.20 kg against a 1.05 kg shell allocation.</p><div class="tblwrap"><table><tr><th>Quantity</th><th>Value</th><th>SI</th><th>Source</th></tr><tr><td>Fuselage structure mass (lean2, recommended)</td><td>4.85 lb</td><td>2.20 kg</td><td>fuselage/data/sizing_lean2.json</td></tr><tr><td>Fuselage structure mass (base monocoque)</td><td>6.81 lb</td><td>3.09 kg</td><td>fuselage/data/sizing.json</td></tr><tr><td>Engine-bay skin buckling MS (analytic)</td><td>0.46</td><td></td><td>fus_size.cyl_checks</td></tr><tr><td>CCX linear buckling factor (6 g limit)</td><td>8.0</td><td></td><td>fuselage/data/fea_results.json</td></tr><tr><td>Engine-bay shell, ground soak peak (option E)</td><td>317 F</td><td>158 C</td><td>fus_thermal</td></tr><tr><td>First free-free bending frequency</td><td>69 Hz</td><td></td><td>fus_size.free_free</td></tr><tr><td>Fin root moment (ult)</td><td>6,286 lbf·in</td><td>710 N·m</td><td>fus_size.wing_fin_roots</td></tr></table></div><div class="tblwrap"><div class="tag">Zone sizing and margins</div><table><tr><th>Zone</th><th>x (ft)</th><th>skin</th><th>t (in)</th><th>MS strength</th><th>MS buckling</th></tr><tr><td>Z1 nose + inlet lip</td><td>0.00-1.15</td><td>CFRP_QI</td><td>0.0165</td><td>21.8</td><td>25.34</td></tr><tr><td>Z2 avionics + canard</td><td>1.15-3.28</td><td>CFRP_QI</td><td>0.0165</td><td>14.4</td><td>1.62</td></tr><tr><td>Z3 fuel bay</td><td>3.28-5.74</td><td>CFRP_QI</td><td>0.0165</td><td>14.0</td><td>0.96</td></tr><tr><td>Z4 engine bay</td><td>5.74-8.37</td><td>CFRP_QI</td><td>0.0165</td><td>20.9</td><td>0.46</td></tr><tr><td>Z5 aft structural tube</td><td>8.37-9.19</td><td>IN625</td><td>0.0157</td><td>134.2</td><td>100.20</td></tr></table></div><div class="tblwrap"><div class="tag">Engine-bay thermal options</div><table><tr><th>Option</th><th>flight max (F)</th><th>soak peak (F)</th><th>limit (F)</th></tr><tr><td>A bare CFRP 0.5 mm, 4 mm gap</td><td>237</td><td>594</td><td>259</td></tr><tr><td>B 3 mm aerogel on casing + foil</td><td>146</td><td>317</td><td>259</td></tr><tr><td>C 3 mm aerogel + Ti radiation shield + vented gap</td><td>151</td><td>297</td><td>259</td></tr><tr><td>D 5 mm aerogel + 1 mm gap, foil</td><td>149</td><td>311</td><td>259</td></tr><tr><td>E option B with BMI (high-Tg) skin in engine bay</td><td>146</td><td>317</td><td>450</td></tr><tr><td>F option B with 0.4 mm Ti skin in engine bay</td><td>146</td><td>301</td><td>599</td></tr></table></div><p>See fuselage/SSRC1_Fuselage_Structure_Report.html for the full report (Sec. 1 to 9).</p><figure><img loading="lazy" src="../img/fuselage_figures_layout_loads.png" alt=""><figcaption>FIG 1.1 Zones, frames, mounts and bending moment<span class="src">fus_report.py</span></figcaption></figure><figure><img loading="lazy" src="../img/fuselage_figures_thermal.png" alt=""><figcaption>FIG 4.1 Engine-bay shell temperature options<span class="src">fus_thermal.py</span></figcaption></figure><figure><img loading="lazy" src="../img/fuselage_figures_margins.png" alt=""><figcaption>FIG 2.1 Lowest margins of safety<span class="src">fus_report.py</span></figcaption></figure><figure><img loading="lazy" src="../img/fuselage_figures_fea_zones.png" alt=""><figcaption>FIG 3.1 CalculiX peak von Mises by zone<span class="src">fus_fea.py</span></figcaption></figure><h3>Open items (workstream)</h3><ul><li>Vendor casing drawing and temperatures</li><li>Local FEA: hatches, root frames, slip joint</li><li>Mass decision: structure exceeds shell allocation</li><li>Skin knock-down pseudo-test</li><li>FreeCAD import unverified</li><li>Geometry conflict (inlet PR #27): Rev E OML radius is below the 4.61 in casing from x=7.0 ft (30 mm interference at the engine exit x=8.2 ft); needs vendor casing/tail-cone outline or +38 mm local OML growth (+0.04 kg skin, drag to Rev E thread)</li><li>If ground-run aft skin reaches 620 F, Ti forward tube (limit 600 F) becomes Inconel: +0.12 kg</li></ul><h3>Workstream sources</h3><ul><li>Hexcel HexPly 8552 datasheet</li><li>JetCat P1000-PRO data sheet V1.2</li><li>NASA SP-8007 Buckling of thin-walled circular cylinders</li></ul><h2>Workstream results: Structural joints and hot-zone fittings</h2><div class="note"><span class="tag">WORKSTREAM RESULT</span> Structural joints and hot-zone fittings · owner Detail structural joints and hot-zone fittings thread · <code>base:joints/chapter.json</code> · 2026-12-18 f9ada47 · baseline revision in text: ? </div><p>Local CalculiX FEA of hatches, the hot/cold joint at 8.2 ft, the wing aft lug and fin root over the hot tube, and the elevon hinge and horn. Open hatches fail and need local 2-3 ply faces. The fin tongue with 0.09 m bolt rows does not fit above the jet pipe; an 8-post stand-off saddle gives 25 kN m/rad. Lug temperature needs Ti bolts, 18 mm post and 8 mm polyimide break (123 C vs 126 C). Net mass +0.63 lb (+0.28 kg).</p><div class="tblwrap"><table><tr><th>Quantity</th><th>Value</th><th>SI</th><th>Source</th></tr><tr><td>Belly hatch open, face VM</td><td>44.2 ksi (305 MPa)</td><td></td><td>joints/out/hatch_results_belly_side.json</td></tr><tr><td>Side hatch open, face VM</td><td>69.3 ksi (478 MPa)</td><td></td><td>joints/out/hatch_results_belly_side.json</td></tr><tr><td>Wing lug underside T (Ti bolt, 18 mm post, 8 mm break)</td><td>253 F (123 C)</td><td></td><td>joints/out/unit_results.json</td></tr><tr><td>Fin root K (saddle, 8 posts, series with fuselage)</td><td>19 kip-ft/rad</td><td>25 kN m/rad</td><td>joints/build_docs.py</td></tr><tr><td>Net mass change</td><td>+0.627 lb</td><td>+0.285 kg</td><td>joints/out/mass_delta.json</td></tr></table></div><div class="tblwrap"><div class="tag">Hatch results (ultimate)</div><table><tr><th>Hatch</th><th>Case</th><th>Face VM MPa</th><th>MS strength</th><th>lambda1</th><th>x0.30</th><th>MS buckling</th></tr><tr><td>belly</td><td>uncut_+M</td><td>72</td><td>+3.89</td><td>3.71</td><td>1.11</td><td>+0.11</td></tr><tr><td>belly</td><td>open_+M</td><td>305</td><td>+0.15</td><td>1.20</td><td>0.36</td><td>-0.64</td></tr><tr><td>belly</td><td>capped_+M</td><td>171</td><td>+1.04</td><td>2.09</td><td>0.63</td><td>-0.37</td></tr><tr><td>belly</td><td>uncut_-M</td><td>70</td><td>+3.98</td><td>8.74</td><td>2.62</td><td>+1.62</td></tr><tr><td>belly</td><td>open_-M</td><td>253</td><td>+0.38</td><td>7.25</td><td>2.17</td><td>+1.17</td></tr><tr><td>belly</td><td>capped_-M</td><td>139</td><td>+1.53</td><td>8.26</td><td>2.48</td><td>+1.48</td></tr><tr><td>side</td><td>uncut_+M</td><td>53</td><td>+5.62</td><td>3.85</td><td>1.16</td><td>+0.16</td></tr><tr><td>side</td><td>open_+M</td><td>478</td><td>-0.27</td><td>0.98</td><td>0.29</td><td>-0.71</td></tr><tr><td>side</td><td>capped_+M</td><td>297</td><td>+0.18</td><td>1.87</td><td>0.56</td><td>-0.44</td></tr><tr><td>belly_tf280</td><td>capped_+M</td><td>101</td><td>+2.48</td><td>3.97</td><td>1.19</td><td>+0.19</td></tr><tr><td>belly_tf280</td><td>capped_-M</td><td>75</td><td>+3.69</td><td>18.36</td><td>5.51</td><td>+4.51</td></tr><tr><td>belly_tf420</td><td>capped_+M</td><td>68</td><td>+4.13</td><td>6.13</td><td>1.84</td><td>+0.84</td></tr><tr><td>belly_tf420</td><td>capped_-M</td><td>50</td><td>+5.96</td><td>30.68</td><td>9.20</td><td>+8.20</td></tr><tr><td>side_tf280</td><td>capped_+M</td><td>168</td><td>+1.09</td><td>3.40</td><td>1.02</td><td>+0.02</td></tr><tr><td>side_tf420</td><td>capped_+M</td><td>113</td><td>+2.09</td><td>5.26</td><td>1.58</td><td>+0.58</td></tr></table></div><ol>
+<li><strong>Hatches (sandwich lean2 skin, 1-ply faces).</strong> Open hatches fail: belly hatch face stress 315 MPa (46 ksi) in compression and buckling factor 1.2 (ideal), side hatches 488 MPa (71 ksi). The 8 x 2 mm edge caps in the fuselage list are not enough. <strong>Add local face plies: belly 2-ply faces, side hatches 3-ply faces</strong> around the hatch (about 0.150 kg total). With these, face stress 100 MPa (belly) and 113 MPa (side), knocked-down buckling factor 1.2 and 1.6.</li>
+<li><strong>Hot/cold joint at x = 2.50 m.</strong> With the Ti lap shortened to 20 mm and the tube heated to 696 F (369 C), the continuous flange sees 220 MPa (32 ksi) thermal VM if the lap is not film cooled, 73 MPa if it is. Castellated fingers (24, 20 mm) give 182 MPa hot. Under thermal plus ultimate load both reach about 400 MPa remote against 555 MPa allowable at 700 F: MS about +0.35. <strong>Castellation is not what buys margin; lap length, the BMI doubler and the thermal state at the lap are.</strong> Fingers also cost tangential shear stiffness under fin roll torque (30 mm fingers fail). Recommendation: keep the 20 mm lap, 48 Ti M3, either flange type; castellated 20 mm is the hot-case choice (lowest thermal stress, same ultimate margin). Fuselage thread's 24 ksi rigid-joint figure is confirmed (here 32 ksi hot).</li>
+<li><strong>Wing aft lug at x = 2.62 m.</strong> A bolted lug directly on the hot frame reaches 535 C. 3 mm of polyimide is not enough (217 C with a 12 mm post and 5 mm break and A-286 bolt). <strong>The bolt is a heat bridge: a Ti-6Al-4V bolt, 18 mm Ti post and 8 mm polyimide break gets the lug underside to 123 C</strong>, which passes a CFRP lug block (126 C) and misses Al7075 (120 C) by 3 C: use CFRP or Ti lug blocks. Radiation to the lug is not modelled, so the margin is 3 to 6 C only: add a foil shield or move the lug forward. The stand-off axial stiffness (25 MN/m) turns the 0.35 mm radial growth of the hot frame into 11 kN if mounted rigidly: <strong>the lug must have a float of 0.5 mm radial (slotted hole or spherical washer)</strong>.</li>
+<li><strong>Fin root.</strong> The tongue with two bolt rows 0.09 m apart in depth (fin thread, attach.json) does not fit: the tube radius at x = 2.62 m is 2.98 in (75.8 mm) and an assumed 3.2 in (81 mm) diameter jet pipe leaves about 1.0 in (26 mm) of depth. <strong>Replace it by a saddle: 8 stand-off posts, 4 each side at y = +/-1.8 in (45 mm), vertical M5 bolts.</strong> Bolt tension 526 lbf (2,342 N) ultimate, MS +5.1 (A-286, preload and prying not included). Root stiffness: posts 368 kN m/rad, in series with the fuselage local 54 kN m/rad knocked down by 2 gives <strong>25 kN m/rad</strong> against 13 target (9.6 required). Lug (fin rib) underside 131 C at 18 mm post, 5 mm break, Ti bolt; with the 8 mm break 124 C mean and 150 C local maximum (CFRP limit 126 C): the rib needs a local BMI doubler or a Ti bolt-seat plate.</li>
+<li><strong>Elevon hinge and horn.</strong> The 1 mm hinge ear is not the problem (peak 75 MPa, bearing MS above +5). <strong>The horn blade root bending is</strong>: Al7075 1.5 mm blade has MS -0.04 with a fillet Kt of 1.5, and a CFRP horn fails at both thicknesses. Use an Al7075 2.0 mm blade (MS +0.29) or Ti 1.5 mm (MS +0.72). Rotational stiffness 740 to 1,500 N m/rad (550 to 1,100 lbf-ft/rad): compliance at the 6.75 N m hinge-moment cap is 0.4 to 0.5 deg.</li>
+<li><strong>Mass.</strong> Net change +0.627 lb (+0.285 kg) after removing the 0.10 kg fin-root line and 24 flange bolts: see section 7. Mass margin is about 0.2 to 0.3 kg, so the hatch plies (0.15 kg) and stand-offs (0.17 kg) consume most of it; the integration thread must decide.</li>
+</ol><figure><img loading="lazy" src="../img/joints_figs_fig_hatch.png" alt=""><figcaption>Hatch stress and buckling<span class="src">joints/report.py</span></figcaption></figure><figure><img loading="lazy" src="../img/joints_figs_fig_slip.png" alt=""><figcaption>Slip joint Ti stress<span class="src">joints/report.py</span></figcaption></figure><figure><img loading="lazy" src="../img/joints_figs_fig_unit.png" alt=""><figcaption>Lug underside temperature<span class="src">joints/report.py</span></figcaption></figure><figure><img loading="lazy" src="../img/joints_figs_fig_hinge.png" alt=""><figcaption>Horn root stress and stiffness<span class="src">joints/report.py</span></figcaption></figure><h3>Open items (workstream)</h3><ul><li>Radiation to lugs</li><li>Polyimide data at 500 F</li><li>Vendor tail-cone drawing</li><li>Hatch coupon test</li><li>0.5 mm float design with wing thread</li><li>Fuselage hatch/joint/fin-root mass lines to reconcile</li></ul><h3>Workstream sources</h3><ul><li>Ti-6Al-4V and Al7075 typical allowables as used in fus_core.MAT</li><li>DuPont Vespel SP-1 data (k 0.35 W/mK)</li></ul><h2>Workstream results: All-moving canard: structure, pivot and actuation</h2><div class="note"><span class="tag">WORKSTREAM RESULT</span> All-moving canard: structure, pivot and actuation · owner Design canard structure and actuation · <code>base:canard/chapter.json</code> · 2026-12-18 da58c44 · baseline revision in text: E <span class="pill warn">STALE: predates Rev F</span></div><p>3-D Euler CFD with the real fuselage shows the exposed canard panel's centre of pressure sits at 0.41 of its MAC (x about 0.755 m) and barely moves from M0.8 to M1.3, so the pivot is set at x = 0.757 m (29.8 in). Hinge torque falls to 9 lbf·in worst case (1.03 N·m); the Volz DA 26 is retained. Torque is not the constraint. Backlash is the item to verify: the DA 26 data sheet allows 0.5 deg, a linear describing-function screen against the 10.6 deg dash phase margin would want 0.05 deg, and the SAS workstream reports that its PD supersonic law tolerates 0.5 deg with no limit cycle at Mach 1.1, so the DA 26 stays and the check moves to simulation and bench. A 0.39 in tube shaft on 10 mm bearings carries 1.5 x limit load with margin 8.2; the drive drops 0.10 lb (0.04 kg) against the Rev E allocation.</p><div class="tblwrap"><table><tr><th>Quantity</th><th>Value</th><th>SI</th><th>Source</th></tr><tr><td>Canard pivot axis (x, absolute)</td><td>29.80 in</td><td>0.757 m</td><td>analysis/canard/sizing.json; params/canard_act.json</td></tr><tr><td>Pivot as fraction of exposed MAC</td><td>0.41 MAC</td><td></td><td>CFD, analysis/canard/cfd_body.json</td></tr><tr><td>Exposed-panel CP vs Mach</td><td>0.40 to 0.42 MAC at M0.8 to 1.3</td><td>x = 0.755 to 0.758 m</td><td>cfd_body.json (3-D Euler, body + canard)</td></tr><tr><td>Worst hinge torque, both panels, mission cases (incl. CP +/-0.07 MAC, CFD x1.3)</td><td>9 lbf·in</td><td>1.03 N·m</td><td>sizing.json</td></tr><tr><td>Worst hinge torque at structural limit (6 deg, M1.2 SL)</td><td>18 lbf·in</td><td>2.02 N·m</td><td>sizing.json</td></tr><tr><td>Actuator</td><td>Volz DA 26 (unchanged)</td><td>2.7 N·m rated, 5.0 N·m peak</td><td>Volz DA 26 datasheet</td></tr><tr><td>Backlash: linear describing-function screen limit (SAS workstream accepts 0.5 deg)</td><td>0.05 deg screen vs 0.5 deg DA 26 spec</td><td>verification item</td><td>sizing.json; revE_results.json sas_long; SAS thread note</td></tr><tr><td>Shaft</td><td>0.394 in OD x 0.315 in ID 17-4PH, MS 8.2</td><td>10 x 8 mm</td><td>sizing.json</td></tr><tr><td>Bearing reaction at 1.5 x limit vs C0</td><td>34 lbf vs 132 lbf</td><td>152 N vs 585 N</td><td>SKF 61800 listing</td></tr><tr><td>Panel FEA at 1.5 x limit: tip deflection, von Mises, first mode</td><td>0.004 in, 1.7 ksi, 1726 Hz</td><td>0.10 mm, 11.6 MPa</td><td>fea/canard/panel.inp (CalculiX)</td></tr><tr><td>Drive-train mass (servo, shaft, bearings, panels, housings)</td><td>0.92 lb</td><td>0.416 kg (Rev E allocation 0.46 kg)</td><td>sizing.json</td></tr></table></div><div class="tblwrap"><div class="tag">TBL 3.1  CFD cases (exposed right panel; x from canard root LE at centreline; angle = alpha body / delta canard in degrees)</div><table><tr><th>Case</th><th>Mach</th><th>alpha/delta</th><th>Normal force</th><th>CP x</th><th>CP [MAC]</th><th>CP y</th></tr><tr><td>cb_M110_a0_d3</td><td>1.1</td><td>0/3</td><td>6.9 lbf (30.5 N)</td><td>135.4 mm</td><td>0.40</td><td>102 mm</td></tr><tr><td>cb_M110_a3_d0</td><td>1.1</td><td>3/0</td><td>9.9 lbf (44.2 N)</td><td>131.6 mm</td><td>0.36</td><td>101 mm</td></tr><tr><td>cb_M130_a0_d3</td><td>1.3</td><td>0/3</td><td>8.9 lbf (39.6 N)</td><td>138.0 mm</td><td>0.42</td><td>102 mm</td></tr><tr><td>cb_M080_a0_d3</td><td>0.8</td><td>0/3</td><td>4.0 lbf (17.7 N)</td><td>135.3 mm</td><td>0.40</td><td>102 mm</td></tr><tr><td>cb_M095_a0_d3</td><td>0.95</td><td>0/3</td><td>5.5 lbf (24.3 N)</td><td>136.0 mm</td><td>0.40</td><td>102 mm</td></tr></table></div><div class="tblwrap"><div class="tag">TBL 3.2  Pivot candidates: worst-case hinge torque (both panels) and minimum aerodynamic spring</div><table><tr><th>Option</th><th>x [m]</th><th>MAC</th><th>Worst torque</th><th>Min aero stiffness</th></tr><tr><td>Aeroelastics &#x27;R2&#x27; (55 % of centreline root chord)</td><td>0.730 (28.72 in)</td><td>0.15</td><td>106.8 lbf·in (12.07 N·m)</td><td>0.7 N·m/rad</td></tr><tr><td>Avionics (0.35 exposed MAC)</td><td>0.751 (29.55 in)</td><td>0.35</td><td>43.4 lbf·in (4.91 N·m)</td><td>0.1 N·m/rad</td></tr><tr><td>Selected</td><td>0.757 (29.80 in)</td><td>0.41</td><td>25.3 lbf·in (2.86 N·m)</td><td>-2.7 N·m/rad</td></tr><tr><td>0.45 exposed MAC</td><td>0.761 (29.96 in)</td><td>0.45</td><td>31.4 lbf·in (3.55 N·m)</td><td>-9.4 N·m/rad</td></tr></table></div><div class="tblwrap"><div class="tag">TBL 3.3  Flight cases at the selected pivot (design torque includes CP +/-0.07 MAC and CFD factor 1.3)</div><table><tr><th>Case</th><th>M</th><th>Alt</th><th>q</th><th>alpha eff [deg]</th><th>Panel load</th><th>arm [mm]</th><th>Torque both</th></tr><tr><td>Approach</td><td>0.13</td><td>0.0 kft</td><td>0.2 psi (1 kPa)</td><td>8</td><td>0 lbf (2 N)</td><td>-1.7</td><td>0.4 lbf·in (0.04 N·m)</td></tr><tr><td>Takeoff rotation</td><td>0.25</td><td>0.0 kft</td><td>0.6 psi (4 kPa)</td><td>8</td><td>1 lbf (7 N)</td><td>-1.7</td><td>1.4 lbf·in (0.16 N·m)</td></tr><tr><td>Climb</td><td>0.60</td><td>9.8 kft</td><td>2.6 psi (18 kPa)</td><td>4</td><td>3 lbf (13 N)</td><td>-1.7</td><td>2.8 lbf·in (0.31 N·m)</td></tr><tr><td>Transonic</td><td>0.95</td><td>13.1 kft</td><td>5.6 psi (39 kPa)</td><td>4</td><td>6 lbf (29 N)</td><td>-1.0</td><td>5.5 lbf·in (0.62 N·m)</td></tr><tr><td>Dash M1.1 4 km</td><td>1.10</td><td>13.1 kft</td><td>7.6 psi (52 kPa)</td><td>3</td><td>6 lbf (27 N)</td><td>-1.6</td><td>5.5 lbf·in (0.63 N·m)</td></tr><tr><td>Dash M1.1 5 km</td><td>1.10</td><td>16.4 kft</td><td>6.6 psi (46 kPa)</td><td>3</td><td>5 lbf (23 N)</td><td>-1.6</td><td>4.8 lbf·in (0.55 N·m)</td></tr><tr><td>Low dash M1.1 SL</td><td>1.10</td><td>0.0 kft</td><td>12.4 psi (86 kPa)</td><td>3</td><td>10 lbf (44 N)</td><td>-1.6</td><td>9.1 lbf·in (1.03 N·m)</td></tr><tr><td>Stretch M1.2 SL</td><td>1.20</td><td>0.0 kft</td><td>14.8 psi (102 kPa)</td><td>3</td><td>11 lbf (51 N)</td><td>-0.3</td><td>8.9 lbf·in (1.01 N·m)</td></tr><tr><td>Limit M1.2 SL</td><td>1.20</td><td>0.0 kft</td><td>14.8 psi (102 kPa)</td><td>6</td><td>23 lbf (101 N)</td><td>-0.3</td><td>17.9 lbf·in (2.02 N·m)</td></tr><tr><td>Limit M1.3 10 kft</td><td>1.30</td><td>10.0 kft</td><td>12.0 psi (82 kPa)</td><td>6</td><td>18 lbf (79 N)</td><td>+1.0</td><td>15.2 lbf·in (1.72 N·m)</td></tr><tr><td>Flutter-thread case M1.3 10 kft</td><td>1.30</td><td>10.0 kft</td><td>12.0 psi (82 kPa)</td><td>10</td><td>29 lbf (131 N)</td><td>+1.0</td><td>25.3 lbf·in (2.86 N·m)</td></tr></table></div><h4>3.1 Decision summary</h4>
+<ul>
+<li><strong>Pivot axis: x = 0.757 m (29.8 in), a straight spanwise line at 0.41 of the exposed-panel MAC.</strong> The CP is at 0.755 to 0.758 m at every Mach tested. The 0.35 MAC option (avionics, 0.751 m) sits 0.25 in ahead of the selected axis; 55 % of centreline root chord (aeroelastics, 0.729 m) sits 1.1 in ahead and is the worst option for torque.</li>
+<li><strong>Actuator: Volz DA 26 unchanged.</strong> Worst-case hinge torque (both panels, CP +/-0.07 MAC, CFD factor 1.3) is 9 lbf·in (1.03 N·m) over the mission cases and 18 lbf·in (2.02 N·m) at the 6 deg structural limit, against 24 lbf·in (2.7 N·m) rated and 44 lbf·in (5.0 N·m) peak.</li>
+<li><strong>Structure:</strong> 0.39 in x 0.31 in 17-4PH tube shaft on four SKF 61800 bearings, margin of safety 8.2 at 1.5 x limit; CFRP/foam panels (first mode 1726 Hz, 1.7 ksi at 1.5 x limit).</li>
+<li><strong>Mass of the drive and panels:</strong> 0.92 lb (0.416 kg) against the 1.01 lb (0.46 kg) Rev E allocation for canard plus servo.</li>
+</ul>
+<h4>3.2 Method: hinge moment from 3-D CFD with the fuselage</h4>
+<p>The earlier hinge-moment estimates used the strip law in <code>stability._ac_frac</code> (aerodynamic centre 0.25 MAC subsonic rising to 0.50 MAC supersonic) on the full 0.035 m2 planform. Two things make that unsafe. First, the canard span (9.9 in, 0.251 m) is not much wider than the fuselage (radius 2.95 in, 0.075 m at x = 0.62 m), so only 16.3 in2 (105 cm2) of the 54 in2 planform is exposed and it is a very low aspect ratio panel (AR about 0.5). Second, the fuselage nose changes the local flow.</p>
+<p>I ran 3-D Euler CFD (OpenFOAM rhoCentralFoam, second-order, about 0.6 million cells, 3 km ISA) of the nose body plus canard and integrated the pressure on the exposed right panel. Cases: canard deflected 3 deg about a trial axis at body angle of attack 0 deg (Mach 0.8, 0.95, 1.1, 1.3) and body angle of attack 3 deg with the canard fixed (Mach 1.1). Forces were stable by 0.5 ms (change under 1 % from 0.5 to 1.0 ms). The torque about any axis follows from N and the centre of pressure, so one run serves every pivot candidate: torque = N (x_cp - x_p), positive (restoring) when the CP is aft of the pivot.</p>
+<p>Results (TBL 3.1): the exposed-panel CP is at x = 0.755 to 0.758 m, 0.40 to 0.42 of the exposed MAC, and moves by less than 0.1 in (3 mm) from Mach 0.8 to 1.3 (FIG 3.3). A very low aspect ratio swept panel has its centre of pressure near 40 % MAC already in subsonic flow, so there is no 0.25 to 0.50 MAC excursion to design around. The normal-force slope on the exposed panel is about 1.9 per rad (on exposed area). With the canard fixed, body angle of attack 3 deg gives 1.45 times the load of a 3 deg deflection: the fuselage nose upwash raises the effective angle (alpha_eff = delta + 1.45 alpha_body). Its CP is 0.15 in (4 mm) forward of the deflection-only value, inside the +/-0.07 MAC band (0.29 in, 7 mm) used for sizing.</p>
+<h4>3.3 Pivot decision</h4>
+<p>The scan (FIG 3.2) takes the worst case over eleven flight cases (TBL 3.3), each at the CP position +/-0.07 MAC and with a 1.3 factor on the CFD load (avionics' hinge-moment uncertainty). The minimum worst-case torque lies at x = 0.758 m, where the CP is. I take x = 0.757 m, 0.1 in (2 mm) forward of that, which costs 13 % more worst-case torque than the minimum scan point (2.52 N·m at 0.758 m) and keeps the aerodynamic spring close to zero. At the selected axis the worst-case torque is 25 lbf·in (2.86 N·m), at the flutter thread's 10 deg, M1.3 case; the same case needs 4.9 N·m at 0.35 MAC (1.7 x), 3.6 N·m at 0.45 MAC (1.2 x) and 12.4 N·m at x = 0.729 m (4.3 x). The aerodynamic spring (both panels) at the selected axis is -2.7 N·m/rad (-2.0 lbf·ft/rad) at its worst: a slightly destabilising spring about 40 times smaller than the 100 N·m/rad two-panel hinge stiffness (50 per panel) the aeroelastics thread asks for, so divergence is not a concern. 55 % of root chord (0.729 m) has a positive spring (+0.7 N·m/rad) but pays 4.3 x the torque for it.</p>
+<h4>3.4 Shaft, bearings and panel</h4>
+<p><strong>Layout.</strong> One continuous tube (10 mm OD x 8 mm ID, 156 mm long) crosses the fuselage at x = 0.757 m with a bearing pair at y = +/-2.28 in (+/-58 mm), inside the 2.95 in fuselage radius. Each panel is bonded and bolted to a 0.080 in (2 mm) Ti-6Al-4V tang that is clamped to the shaft end. A single DA 26 drives a horn on the shaft centre. Both panels move together (one piece, as avionics assumed); roll control remains on the wing elevons.</p>
+<p><strong>Loads.</strong> Limit case: 6 deg effective angle of attack at Mach 1.2 sea level (q = 14.8 psi, 102 kPa): 23 lbf (101 N) per panel at y = 4.00 in. Ultimate factor 1.5. Bending between the bearings is constant:</p>
+<p>M = 1.5 N (y_cp - y_b) = 1.5 x 101 N x 0.0436 m = 6.62 N·m (59 lbf·in)</p>
+<p>I = pi/64 (D^4 - d^4) = pi/64 (10^4 - 8^4) mm^4 = 290 mm^4</p>
+<p>sigma = M D / (2 I) = 116 MPa (17 ksi) against F_tu = 1070 MPa (155 ksi): margin of safety 8.2. The torque from the servo is negligible in the shaft stress. Each bearing reacts 152 N (34 lbf) at ultimate against a static rating of 585 N (132 lbf) (lower of the two values in the listing): margin 2.9. Bearing life is not an issue at these loads; a duplex pair per side gives moment stiffness and alignment tolerance.</p>
+<p><strong>FEA (CalculiX).</strong> The exposed panel is a homogeneous-equivalent solid (E_eq = 51 GPa from 0.5 mm CFRP skins over foam; same method as <code>export_fea.py</code>) clamped at the root: at 1.5 x limit (152 N) the tip deflects 0.10 mm (0.004 in), von Mises 12 MPa, first elastic mode 1726 Hz. The panel is a stiffness and flutter problem, not a strength problem; the aeroelastics thread's first elastic mode (2.6 kHz) was for a panel clamped at the centreline and should be rerun with this exposed geometry (1.7 kHz). The shaft beam model (B32R pipe, bearing springs) was run for bending modes (about 190 Hz) and reproduces the hand torsion stiffness in a static check (1.96e-4 m against 1.97e-4 m predicted). Its torsion mode disagrees with the hand formula and is listed as open.</p>
+<p><strong>Heating.</strong> Stagnation temperature at Mach 1.3, sea level is about 235 F (113 C): use a high-Tg resin (not standard epoxy), and bearing grease rated to 250 F. At Mach 1.1 and 4 km it is about 125 F (52 C).</p>
+<h4>3.5 Actuation</h4>
+<p><strong>Torque.</strong> TBL 3.3 lists every case. The mission design torque with the CP band and the 1.3 factor is 1.03 N·m, a peak-to-load ratio of 4.7; at the 6 deg limit 2.4, at the flutter thread's 10 deg case 1.7. Nominal torque (CP exactly where CFD puts it) is about 10 times smaller, so the margin is almost all uncertainty cover. A ServoMax20HD (2.35 N·m peak) covers the mission cases (1.03 N·m) and the 6 deg limit marginally (2.02 N·m); it is an option once its backlash and bandwidth are measured, as avionics notes.</p>
+<p><strong>Rate and bandwidth.</strong> The DA 26 no-load speed is 290 deg/s (rated 200 deg/s at 2.7 N·m). A sine of amplitude A at 24 Hz needs 2 pi 24 A rad/s peak, so the rate limit allows A up to 1.9 deg at 24 Hz (FIG 3.4); inertial and aerodynamic torques are negligible beside that limit. The SAS gust sim demands under 1 deg and under 5 deg/s, a 0.5 deg dither at 24 Hz needs 75 deg/s. The 24 Hz small-signal bandwidth is a vendor number that is not published; it must be measured on the bench (frequency response at +/-0.5 deg with a representative load).</p>
+<p><strong>Stiffness and drive-train mode.</strong> Total rotational inertia about the pivot (two panels, shaft, servo output) is 0.26 x 10^-4 kg·m2 (6.1e-04 lb·ft2). The shaft's torsional stiffness from the centre horn to a panel is 770 N·m/rad. With actuator output stiffness K the pitch mode is 222 Hz at 50 N·m/rad, 445 Hz at 200 N·m/rad; the 50 N·m/rad per-panel floor from aeroelastics gives well over 3 x the 24 Hz bandwidth. Servo output stiffness is not published and is the first bench measurement.</p>
+<p><strong>Backlash.</strong> The DA 26 data sheet gives backlash up to 0.5 deg. A numerical describing function (FIG 3.5) shows a 0.5 deg backlash at 1 deg amplitude costs 16.5 deg of phase and 16 % of gain; the Rev E linear dash-point loop has only 10.6 deg of phase margin, so my screening limit was 0.05 deg. The SAS workstream reports that its proportional-derivative supersonic law tolerates 0.5 deg of free-play with no limit cycle at Mach 1.1, so this is carried as a verification item (simulate the final SAS with a 0.5 deg backlash block), not a requirement. Aeroelastics asks for 0.1 deg at the hinge to protect the flutter margin; that is a separate check and should be confirmed with the final linkage.</p>
+<h4>3.6 Mass</h4>
+<p>Servo 0.60 lb (0.270 kg), shaft 0.076 lb (0.034 kg), four bearings 0.022 lb (0.010 kg), two panels with tangs 0.091 lb (0.041 kg), housings, horn and fasteners 0.132 lb (0.060 kg, ASSUMED): total 0.92 lb (0.416 kg). Avionics adds a shaft angle sensor (about 0.011 lb, 0.005 kg). Panel mass assumes CFRP skins 0.020 in (0.5 mm) each over 60 kg/m3 foam; the aeroelastics thread modelled solid CFRP.</p>
+<h4>3.7 Files</h4>
+<p><code>params/canard_act.json</code> (pivot, shaft, actuator); <code>src/ssrc/canard_act/</code> (cfd, cfdbody, sizing, fea, cad, figs, chapter, xlsx); <code>analysis/canard/</code> (CFD table, sizing, FEA); <code>fea/canard/</code> (CalculiX decks); <code>cad/canard/</code> (STEP); <code>freecad/canard_drive_build.FCMacro</code> (unverified); <code>canard/SSRC1_RevE_Canard_Workbook.xlsx</code> (live formulas).</p><figure><img loading="lazy" src="../img/canard_figs_fig1_planform.png" alt=""><figcaption>FIG 3.1 Canard planform, exposed panel, CFD centre of pressure and pivot candidates.<span class="src">ssrc.canard_act.figs</span></figcaption></figure><figure><img loading="lazy" src="../img/canard_figs_fig2_pivot_torque.png" alt=""><figcaption>FIG 3.2 Worst-case hinge torque against pivot position.<span class="src">ssrc.canard_act.sizing</span></figcaption></figure><figure><img loading="lazy" src="../img/canard_figs_fig3_cp_mach.png" alt=""><figcaption>FIG 3.3 Exposed-panel CP against Mach: CFD against the strip law used elsewhere.<span class="src">cfd_body.json</span></figcaption></figure><figure><img loading="lazy" src="../img/canard_figs_fig4_servo_amp.png" alt=""><figcaption>FIG 3.4 Actuator amplitude limit against frequency.<span class="src">ssrc.canard_act.sizing</span></figcaption></figure><figure><img loading="lazy" src="../img/canard_figs_fig5_backlash.png" alt=""><figcaption>FIG 3.5 Backlash phase lag in the SAS loop.<span class="src">ssrc.canard_act.sizing</span></figcaption></figure><h3>Open items (workstream)</h3><ul><li>CFD is inviscid on a coarse mesh (L1, 0.6 M cells); one mesh-refinement run at M1.1 is still owed. The CP band +/-0.07 MAC covers an uncertainty of about 0.3 in (7 mm).</li><li>Real-gas / boundary-layer and shock-induced CP shifts at M0.95 to 1.05 are bounded by the M0.8, 0.95, 1.1 CFD points only; wind-tunnel or finer CFD is needed to close it.</li><li>DA 26 backlash (0.5 deg) vs requirement (&lt;= 0.05 deg): needs an anti-backlash drive or a different actuator; bench backlash, stiffness and bandwidth measurement before purchase.</li><li>Servo output stiffness and bandwidth are not published; the 24 Hz requirement is verified only by the rate-limit argument (FIG 3.4).</li><li>Drive-train FE modal model disagrees with the hand formula for the torsion mode (static torsion stiffness agrees); the hand value is used. To be resolved.</li><li>Aero-heating: stagnation about 235 F (113 C) at M1.3 sea level; specify high-Tg resin, bearing grease rated 250 F.</li><li>FreeCAD macro (freecad/canard_drive_build.FCMacro) is unverified; no FreeCAD binary was available. STEP files are CadQuery-generated.</li><li>Servo envelope and horn dimensions are placeholders until the vendor drawing is available.</li></ul><h3>Workstream sources</h3><ul><li>Volz Servos, DA 26 datasheet (2.7 N·m rated, 5.0 N·m peak, 290 deg/s no load, 200 deg/s rated, backlash &lt;= 0.5 deg, 270 g; bandwidth and stiffness not published).</li><li>SKF 61800, 10x19x5 mm deep-groove ball bearing, RS Components listing (static load rating 830 N table / 585 N description; lower used).</li><li>OpenFOAM v1912 rhoCentralFoam, snappyHexMesh; second-order vanLeer after a first-order start (project cfd_run.py).</li><li>Dhondt, CalculiX CrunchiX User&#x27;s Manual (B32R pipe, C3D8I solids).</li><li>Rev E aeroelastics workstream, aeroelastics/REPORT.md section 3.4 (canard pivot recommendation, divergence criterion, free-play limit 0.1 deg).</li><li>Rev E avionics workstream, avionics/chapter.json (DA 26 selection, hinge cases, 0.35 MAC pivot).</li><li>analysis/revE_results.json sas_long: dash 3 km closed-loop PM 10.6 deg, GM 1.57, Ms 5.6 (Rev E integration thread).</li></ul><h2>Workstream results: Vertical fin and rudder</h2><div class="note"><span class="tag">WORKSTREAM RESULT</span> Vertical fin and rudder · owner Size Rev E fin structure thread · <code>base:fin/chapter.json</code> · 2026-12-18 2bc43fb · baseline revision in text: E <span class="pill warn">STALE: predates Rev F</span></div><p>The Rev E fin stays at 1.18 ft2 (0.11 m2), AR 2.4. Sideslip CFD at M1.1 puts dash Cn_beta at 0.59 per rad (model 0.93) because the body term is 28 % worse than modelled. A CFRP/foam box with 0.6 mm UD caps and shear webs meets all strength cases with positive margins; flutter and the 67 Hz installed-mode requirement drive the design. A 32 % chord, horn-balanced rudder on three hinges is driven by two 70 kgf-cm servos at a 3:1 horn.</p><div class="tblwrap"><table><tr><th>Quantity</th><th>Value</th><th>SI</th><th>Source</th></tr><tr><td>Fin area / aspect ratio / taper / t/c</td><td>1.18 ft2 / 2.4 / 0.3 / 4.5 %</td><td>0.110 m2; span 0.514 m; root chord 0.329 m</td><td>params/ssrc1_revE.json (kept; see Sizing)</td></tr><tr><td>Cn_beta at dash M1.1, 9,840 ft, CFD-calibrated</td><td>0.59 per rad (model 0.93)</td><td></td><td>fin/results/cfd_beta.json (3-D Euler, beta 3 deg), fin/results/calibration.json</td></tr><tr><td>CFD fin term / body term vs model</td><td>x0.94 / x1.28</td><td></td><td>fin/calibrate.py</td></tr><tr><td>Cn_beta landing (M0.25, 15 % fuel)</td><td>0.27 per rad; open-loop Dutch-roll zeta 0.06</td><td></td><td>stability.py (subsonic, not CFD-checked)</td></tr><tr><td>Closed-loop Dutch-roll zeta (yaw damper)</td><td>0.30 landing, 0.30 M0.9, 0.67 M1.1; rudder 0.3 deg per deg/s</td><td></td><td>fin/results/yaw_sas.json (reve_analysis.lat_sas)</td></tr><tr><td>Crosswind 15 kt at approach</td><td>beta 8.6 deg, rudder 3.4 deg of 20 deg</td><td></td><td>fin/sizing.py (CLmax 0.9 ASSUMED)</td></tr><tr><td>Rudder</td><td>32 % chord, 0.33 ft2, 86 % span, 3 hinges, 25 % horn balance, +-15 deg</td><td>0.030 m2</td><td>fin/structure.py</td></tr><tr><td>Max limit hinge moment</td><td>11.8 lbf ft</td><td>16.0 N m</td><td>fin/structure.py (flat-plate flap, ASSUMED relief factors)</td></tr><tr><td>Servo</td><td>2 x 70 kgf-cm class (150 g total) at 3:1 horn ratio: 31 lbf ft available, MS 0.29 at FS 2</td><td>41.4 N m</td><td>9imod BLS-HV70KG, KST SV6010-12 data (70 kgf-cm, 0.09 s/60 deg, ~83 g)</td></tr><tr><td>Fin + rudder structure mass</td><td>1.51 lb (+ servos 0.37 lb)</td><td>0.685 kg (+ 0.166 kg)</td><td>fin/structure.py; params model 0.756 kg</td></tr><tr><td>Limit / ultimate root moment, worst case</td><td>414 / 622 lbf ft</td><td>562 / 843 N m</td><td>fin/structure.py</td></tr><tr><td>Min margin of safety (cap/skin/web/bolts)</td><td>0.70</td><td></td><td>fin/structure.py, fin/attach.py (ASSUMED allowables, 0.7 knock-down)</td></tr><tr><td>First bending mode, clamped / installed</td><td>90 Hz / 73 Hz at K = 9,500 lbf ft/rad</td><td>K = 12.8 kN m/rad</td><td>fin/fea.py (CalculiX S8R, soft root row)</td></tr><tr><td>Requirement: installed f1 &gt;= 67 Hz (Flutter thread)</td><td>root K &gt;= 7,100 lbf ft/rad (9.6 kN m/rad) = 68 Hz; design K &gt;= 9,600 lbf ft/rad (13 kN m/rad) = 73 Hz</td><td></td><td>fin/results/fea_installed.json, fin/attach.py</td></tr><tr><td>Flutter screen ratio (TN 4197, 0.8 knock-down)</td><td>1.30 sea level, 1.44 at 9,840 ft</td><td></td><td>flutter.py</td></tr></table></div><div class="tblwrap"><div class="tag">TBL FIN 1  Limit load cases and hinge moment</div><table><tr><th>case</th><th>q, psf</th><th>limit side force, lbf</th><th>ult root moment, lbf ft</th><th>hinge moment, lbf ft</th></tr><tr><td>A dive gust: q_D 102 kPa, beta 3 deg</td><td>2130</td><td>546</td><td>622</td><td>7.8</td></tr><tr><td>B rudder at SAS limit: 0.7 q_D, beta 2 deg + rudder 3 deg</td><td>1491</td><td>442</td><td>503</td><td>9.1</td></tr><tr><td>C dash M1.1 3 km: beta 3 deg + rudder 3 deg</td><td>1240</td><td>504</td><td>574</td><td>11.8</td></tr><tr><td>D transonic M0.95 3 km: beta 3 deg + rudder 5 deg (SAS limit 5 deg below 35 kPa)</td><td>925</td><td>403</td><td>458</td><td>11.7</td></tr><tr><td>E landing crosswind 25 kt: beta 14 deg, rudder 15 deg</td><td>33</td><td>46</td><td>49</td><td>0.1</td></tr></table></div><div class="tblwrap"><div class="tag">TBL FIN 2  Layup and margins of safety along the span</div><table><tr><th>span in</th><th>chord in</th><th>ult shear lbf</th><th>ult moment lbf ft</th><th>cap mil</th><th>web each mil</th><th>MS cap</th><th>MS skin</th><th>web tau ksi</th></tr><tr><td>0.0</td><td>13.0</td><td>819</td><td>563</td><td>23.6</td><td>118</td><td>0.91</td><td>0.70</td><td>7.6</td></tr><tr><td>2.5</td><td>11.8</td><td>669</td><td>407</td><td>21.6</td><td>106</td><td>1.11</td><td>0.88</td><td>7.6</td></tr><tr><td>5.1</td><td>10.7</td><td>532</td><td>281</td><td>19.5</td><td>93</td><td>1.39</td><td>1.13</td><td>7.6</td></tr><tr><td>7.6</td><td>9.6</td><td>409</td><td>183</td><td>17.4</td><td>80</td><td>1.80</td><td>1.50</td><td>7.6</td></tr><tr><td>10.1</td><td>8.4</td><td>299</td><td>109</td><td>15.4</td><td>67</td><td>2.48</td><td>2.11</td><td>7.6</td></tr><tr><td>12.6</td><td>7.3</td><td>204</td><td>56</td><td>13.3</td><td>52</td><td>3.77</td><td>3.26</td><td>7.6</td></tr><tr><td>15.2</td><td>6.2</td><td>122</td><td>23</td><td>11.2</td><td>37</td><td>6.98</td><td>6.12</td><td>7.6</td></tr><tr><td>17.7</td><td>5.0</td><td>54</td><td>5</td><td>9.2</td><td>20</td><td>21.99</td><td>19.51</td><td>7.6</td></tr></table></div><div class="tblwrap"><div class="tag">TBL FIN 3  First bending mode vs root rotational stiffness (0.6 mm cap)</div><table><tr><th>root softness f</th><th>K, lbf ft/rad</th><th>f1, Hz</th><th>tip deflection at ult, in</th></tr><tr><td>1.0</td><td>47,382</td><td>89.7</td><td>1.6</td></tr><tr><td>0.3</td><td>14,215</td><td>78.4</td><td>2.1</td></tr><tr><td>0.2</td><td>9,476</td><td>72.7</td><td>2.5</td></tr><tr><td>0.15</td><td>7,107</td><td>68.0</td><td>2.8</td></tr><tr><td>0.1</td><td>4,738</td><td>61.0</td><td>3.5</td></tr><tr><td>0.05</td><td>2,369</td><td>48.5</td><td>5.5</td></tr><tr><td>0.02</td><td>948</td><td>33.7</td><td>11.2</td></tr></table></div><div class="tblwrap"><div class="tag">TBL FIN 4  Fin and rudder mass</div><table><tr><th>item</th><th>lb</th><th>kg</th></tr><tr><td>skin</td><td>0.932</td><td>0.423</td></tr><tr><td>caps</td><td>0.148</td><td>0.067</td></tr><tr><td>webs</td><td>0.050</td><td>0.023</td></tr><tr><td>core</td><td>0.072</td><td>0.033</td></tr><tr><td>hardware</td><td>0.265</td><td>0.120</td></tr><tr><td>rudder_horn</td><td>0.044</td><td>0.020</td></tr><tr><td>total</td><td>1.511</td><td>0.685</td></tr></table></div><p><strong>Directional stability.</strong> A 3-D second-order Euler CFD run at M1.1, 9,840 ft, beta = 3 deg (<code>fin/cfd_beta.py</code>, 1,783 s on 4 cores) gives whole-aircraft Cn_beta = 0.59 per rad at the dash CG against 0.93 from the strip/Munk model. The fin term is 6 % lower than the model (x0.94); the body's destabilising term is 28 % higher (x1.28), the same direction as the pitch calibration. The fin therefore keeps its 0.11 m2 size: Cn_beta 0.59 at dash (floor 0.10), 0.27 at landing, where the open-loop Dutch roll is lightly damped (zeta 0.06) and the yaw damper brings it to 0.30 with 0.3 deg of rudder per deg/s. If the body term were another 1.5x worse, Cn_beta at dash falls to 0.03 and the fin would need about 1.3 ft2 (0.12 m2); this is the open sensitivity (FIN 1). Euler pressure forces only, no viscous side force.</p>
+<p><strong>Loads.</strong> Four limit cases (dive q = 2,130 psf equivalent M1.2 sea level, beta 3 deg; rudder at the SAS limit; dash; transonic) and landing crosswind; ultimate = 1.5 x limit. Worst case: 819 lbf ultimate side force, 622 lbf ft root moment. CFD cross-check: fin side force at beta 3 deg, M1.1 is 259 lbf; the closed-form loads are about 20 % above the CFD-scaled value (conservative).</p>
+<p><strong>Layup.</strong> Skins: quasi-isotropic CFRP, 1.24 mm per face (set by the flutter screen, ratio 1.30 at sea level, not by strength). Caps: UD CFRP between the front web (22 % chord) and the hinge web (68 % chord), 0.6 mm at the root tapering to 0.2 mm; two +-45 CFRP webs, 3.0 mm each at the root tapering to zero (shear). Core: Rohacell 71 foam. Allowables are ASSUMED (0.7 knock-down on typical prepreg); coupon tests are required. Minimum margin of safety is 0.70 at the root skin and cap, 3.9 on root bolts (2 rows x 4 x M5).</p>
+<p><strong>Rudder, hinge and servo.</strong> 32 % chord flap on three hinges at 18, 50 and 82 % of the fin span, 25 % horn balance so the supersonic centre of pressure sits 0.25 c_r behind the hinge. Largest limit hinge moment 11.8 lbf ft (transonic, 5 deg rudder plus 3 deg sideslip). Two 70 kgf-cm class servos driving a 3:1 horn give 31 lbf ft (MS 0.29 at factor of safety 2) and +-15 deg of rudder. <strong>Requirement for the SAS thread: rudder command limited to 5 deg below 35 kPa (730 psf) and 3 deg above.</strong> Rudder rotation mode with servo/linkage stiffness 20-80 kN/m at a 0.018 m horn: 60-121 Hz, above the fin's first bending, so the rudder must also be mass-balanced (checked in the ground vibration test).</p>
+<p><strong>Modes and the 67 Hz requirement.</strong> Flutter asks for an installed first mode of at least 67 Hz. The clamped CalculiX S8R shell gives 90 Hz. Softening the root row to represent attachment compliance lowers it as in TBL FIN 3. The fin meets 67 Hz with a root rotational stiffness of at least 9.6 kN m/rad (7,100 lbf ft/rad); design target 13 kN m/rad (9,600 lbf ft/rad) giving 72.7 Hz. The bolted tongue joint is about 810 kN m/rad (stiff), so the requirement falls on the fuselage local structure: bulkhead pair and tongue box stiffness of at least 13.2 kN m/rad in series. UD cap thickness buys further margin (1.0 mm root: +3.7 Hz installed for +0.045 kg). Root stiffness is ASSUMED until a root static test measures it.</p><h3>Open items (workstream)</h3><ul><li>THERMAL (from fuselage thread): the 6 mm CFRP root tongue (x 2.46-2.77 m) sits over the Ti/Inconel aft tube at 530-680 F; epoxy CFRP is not acceptable there. Needs a thermal break (ceramic/G10 washers, Ti stand-off) or a Ti/BMI tongue; root K and bolt margins to be re-run once chosen. Tube bearing needs 1.0 mm Ti doublers under each bolt row (fuselage thread, +0.03 kg)</li><li>Euler CFD omits viscous side force and has one beta (3 deg) and one Mach (1.1); repeat at M1.2 and M0.95</li><li>Rudder hinge-moment coefficients are flat-plate estimates with ASSUMED relief; need a CFD with deflected rudder or wind-tunnel/ground load test</li><li>Root stiffness K &gt;= 13 kN m/rad is a requirement on the fuselage structure; unverified, needs a root static test and installed GVT</li><li>Allowables ASSUMED (0.7 knock-down); coupon tests</li><li>Rudder mass balance and rudder-fin flutter not analysed (fin shell is rudder-locked)</li><li>FreeCAD macro (fin/freecad/fin_build.FCMacro) unverified, no FreeCAD binary; CadQuery twin builds</li><li>Servo mass (0.166 kg) is counted in the avionics BOM, not in the fin structure mass; 70 kgf-cm servos run on 10-15 V and the listing gives no bandwidth or backlash: bench test required (rudder loop needs &gt;= 100 rad/s, backlash &lt; 0.3 deg)</li><li>Rudder travel +-15 deg at the 3:1 horn: hinge geometry checked (4 mm gap, 6.4 mm half-thickness at the hinge: corner clearance 2.2 mm at 15 deg); open-gap drag and hinge fairings not modelled</li><li>Shell FE stresses not extracted (CalculiX composite-shell stress output failed); margins are closed-form</li></ul><h3>Workstream sources</h3><ul><li>Martin, D. J., Summary of Flutter Experiences as a Guide to the Preliminary Design of Lifting Surfaces on Missiles, NACA TN 4197, 1958</li><li>Hoff, N. J., Mautner, S. E., The Buckling of Sandwich-Type Panels, J. Aeronautical Sciences 12(3), 1945 (wrinkling stress 0.5 (Es Ec Gc)^(1/3))</li><li>Evonik, ROHACELL IG/IG-F datasheet (E 92 MPa, G 29 MPa, shear strength 1.3 MPa, nominal 75 kg/m3)</li><li>9imod BLS-HV70KG (70 kg, 0.09 s, 83 g) and KST SV6010-12 (70 kgf-cm, 0.09 s) listings</li><li>Thin-airfoil trailing-edge flap effectiveness (Glauert); Ackeret flat-plate supersonic flap pressure 4 alpha/beta</li></ul><h2>Workstream results: Baseline fin system: up/down outboard pairs</h2><div class="note"><span class="tag">WORKSTREAM RESULT</span> Baseline fin system: up/down outboard pairs · owner Size Rev E fin structure thread · <code>base:finbase/chapter.json</code> · 2026-12-18 6a5128a · baseline revision in text: E <span class="pill warn">STALE: predates Rev F</span></div><p>The Rev E baseline fin system is four outboard fins at 70 % semispan (up 11 in, down 5.5 in, 1.51 ft2 total) with the centre fin deleted. Cn_beta matches the old fin in every state and Cl_beta falls from -0.56 to -0.19. Mass is neutral, drag rises 7 lbf (T/D 1.023). The coupled wing-fin first mode is 172 Hz bare-wing clamped (about 110 Hz installed) against the 67 Hz requirement. Down fins fit the tricycle gear exactly and must fold with a belly skid or dolly.</p><div class="tblwrap"><table><tr><th>Quantity</th><th>Value</th><th>SI</th><th>Source</th></tr><tr><td>Baseline fin system</td><td>4 outboard fins at 70 % semispan (y = +-8.7 in): up 10.9 in, down 5.5 in, root chord 9.4 in, total 1.51 ft2</td><td>up 278 mm, down 140 mm, chord 239 mm, 0.140 m2</td><td>params/tipfins.json</td></tr><tr><td>Centre fin</td><td>DELETED; hardpoint for a 0.36 ft2 dorsal stub if the tip-fin lift slope is 30 % low</td><td>0.033 m2</td><td>fin/tipbase.py</td></tr><tr><td>Cn_beta dash / landing (model; CFD-calibrated dash)</td><td>1.27 / 0.64 per rad (CFD-cal dash 0.88); centre fin 1.27 / 0.51</td><td></td><td>fin/tipbase.py</td></tr><tr><td>Cl_beta dash</td><td>-0.19 per rad (centre fin -0.56)</td><td></td><td>fin/tipbase.py</td></tr><tr><td>If tip-fin lift slope is 30 % low</td><td>Cn_beta dash 0.25 (CFD-cal), landing 0.16: above the 0.10 floor, SAS needed at landing</td><td></td><td>fin/tipbase.py</td></tr><tr><td>Fin structure mass (4 fins incl. wing doublers) + 2 rudder servos</td><td>1.73 lb + 0.37 lb</td><td>0.783 kg + 0.166 kg</td><td>fin/tipbase_struct.py</td></tr><tr><td>Net mass vs centre fin (+2 servos, + fuselage fin frame 0.10 kg removed)</td><td>-0.00 lb tricycle; +0.26 lb belly skid (down fins fold)</td><td>-0.002 / +0.118 kg</td><td>fin/tipbase_struct.py</td></tr><tr><td>Extra fin drag at M1.1, 9,840 ft / T/D</td><td>6.8 lbf; T/D 1.023 (centre fin 1.057)</td><td>30 N</td><td>CFD fin drag 110 N scaled by area</td></tr><tr><td>Up fin: skin, flutter ratio, clamped f1, ultimate side force</td><td>0.50 mm, 1.43, 251 Hz, 276 lbf</td><td>1228 N</td><td>fin/tipbase_struct.py</td></tr><tr><td>Wing panel + fins, coupled first mode (fuselage side rigid)</td><td>172 Hz with fins, 454 Hz bare; requirement 67 Hz; with a 0.64 root-flexibility knock-down (wing thread 291/454) about 110 Hz</td><td></td><td>fin/tipwing_fea.py</td></tr><tr><td>Wing local joint rotational stiffness at the fin line</td><td>5,455 lbf ft/rad</td><td>7.4 kN m/rad</td><td>fin/tipwing_fea.py (net ultimate moment 139 N m per wing panel)</td></tr><tr><td>Down-fin clearance, tricycle gear at 12 deg pitch, 5 deg roll</td><td>6.7 in wing-plane height vs 5.5 in fin + 1.2 in margin: fits exactly</td><td></td><td>fin/tipbase.py</td></tr><tr><td>Down fin vs belly skid / dolly</td><td>a 5.5 in down fin needs a 6.4 in skid at 5 deg belly landing (10.0 in at 12 deg): not practical; fold or shed</td><td>0.16 m / 0.25 m</td><td>fin/tipbase.py (skid at x 1.9 m ASSUMED)</td></tr></table></div><div class="tblwrap"><div class="tag">TBL BASE 1  Directional derivatives, centre fin vs pairs</div><table><tr><th>state</th><th>Cn_beta centre</th><th>Cn_beta pairs</th><th>Cn_beta pairs, lift x0.7</th><th>Cl_beta centre</th><th>Cl_beta pairs</th></tr><tr><td>dash</td><td>1.27</td><td>1.27</td><td>0.61</td><td>-0.56</td><td>-0.19</td></tr><tr><td>transonic</td><td>0.90</td><td>1.06</td><td>0.46</td><td>-0.46</td><td>-0.18</td></tr><tr><td>landing</td><td>0.51</td><td>0.64</td><td>0.16</td><td>-0.45</td><td>-0.20</td></tr></table></div><div class="tblwrap"><div class="tag">TBL BASE 2  Mass roll-up vs centre fin</div><table><tr><th>item</th><th>lb</th><th>kg</th></tr><tr><td>2 up fins (skin, caps, webs, core, hardware, doubler, rudder horn)</td><td>1.03</td><td>0.467</td></tr><tr><td>2 down fins</td><td>0.70</td><td>0.316</td></tr><tr><td>2 rudder servos (avionics BOM, not in fin mass)</td><td>0.37</td><td>0.166</td></tr><tr><td>centre fin removed</td><td>-1.51</td><td>-0.685</td></tr><tr><td>centre-fin servos removed</td><td>-0.37</td><td>-0.166</td></tr><tr><td>fuselage fin root frame removed (fuselage thread)</td><td>-0.22</td><td>-0.100</td></tr><tr><td>net, tricycle gear</td><td>-0.00</td><td>-0.002</td></tr><tr><td>fold mechanism for belly concept (2 down fins, ASSUMED)</td><td>+0.26</td><td>+0.120</td></tr><tr><td>net, belly skid + dolly</td><td>+0.26</td><td>+0.118</td></tr></table></div><p><strong>Decision.</strong> The Rev E baseline fin system is four outboard fins at 70 % semispan: two up fins 278 mm tall and two down fins 140 mm, each with root chord 239 mm (0.9 of the local wing chord, trailing edges aligned with the wing). The up fins carry the rudders (32 % chord, horn balance 25 %, one servo each). <strong>The centre fin is deleted.</strong> Sized for the baseline fin's Cn_beta in every state, the pairs give Cn_beta 1.27 at dash and 0.64 at landing (centre fin 1.27 / 0.51) and cut Cl_beta from -0.56 to -0.19. It removes the hot-tube root problem (the root tongue sat over the 530 to 680 F aft tube) and the 0.10 kg fuselage fin frame. Risk: the tip-fin lift slope is a strip model for low-aspect-ratio fins and has no CFD check. At a 30 % lower lift slope Cn_beta at dash falls to 0.25 (CFD-calibrated body term) and at landing to 0.16, still above the 0.10 floor but needing the SAS; a dorsal stub of 0.36 ft2 restores the nominal value, so the body should keep a stub hardpoint until a sideslip CFD of the pairs exists.</p>
+<p><strong>Structure.</strong> Each fin is the same CFRP/foam box as the old fin, scaled: skins 0.50 mm (minimum gauge; flutter ratio 1.43 up, 3.5 down), caps 0.6 mm at the root, +-45 webs. Ultimate side force is 276 lbf per up fin and 53 lbf per down fin, margins of safety 2.2 (up). Up and down fins form one through-spar so the wing sees only the net moment (up minus down), 139 N m (102 lbf ft) ultimate per wing panel; the wing thread's 6 g lift root moment is about 113 N m ultimate, so the wing root must be rechecked for the combined case (hand estimate: margin falls from +1.7 to about +0.2).</p>
+<p><strong>Root and wing-joint stiffness (flutter, 67 Hz).</strong> A coupled CalculiX shell model of one wing panel with both fins (wing skin 8 plies = 1.0 mm, clamped at the fuselage side) gives a first coupled mode of 172 Hz (bare panel 454 Hz). The wing thread's model, with a compliant root, gives 291 Hz for the wing; scaling by 291/454 gives about 110 Hz installed, 1.6 times the 67 Hz requirement. The wing joint at the fin line has a rotational stiffness of 7.4 kN m/rad (static, net 139 N m); the fin is bonded through a slot in the wing box with a doubler (0.04 kg per fin, in the mass). No bolted root and no connection to the engine tube is needed.</p>
+<p><strong>Ground clearance.</strong> With the tricycle gear the wing plane is 170 mm above ground at the fin trailing edge at 12 deg pitch and 5 deg roll, which just fits the 140 mm down fin plus 30 mm margin; at the 19.3 deg tail-scrape angle it would touch (clearance 104 mm). With a belly skid or dolly the fuselage sits 0.12 m above ground and a 140 mm down fin would need a 163 mm skid at a 5 deg landing attitude (254 mm at 12 deg). Therefore with the belly or dolly concept the down fins must fold up (0.12 kg, ASSUMED, locked in flight; Cn_beta without them at landing is dominated by the up fins) or be released. On a dolly launch the dolly must be narrower than 0.44 m between the fins and 0.14 m deep outside the fuselage footprint; for a runway launch with tricycle gear no change.</p>
+<p><strong>Mass and drag.</strong> Net mass change vs the centre fin is -0.00 lb with tricycle gear and +0.26 lb with folding down fins, i.e. neutral. Drag at M1.1 rises 7 lbf (T/D 1.023 vs 1.057); the fin CFD drag is scaled with area and not recomputed for the new interference.</p><h3>Open items (workstream)</h3><ul><li>Tip-fin lift slope and wing-tip flow are strip-model only: run a sideslip CFD (as revE_b3) on the pairs before freezing; stub hardpoint kept</li><li>Wing root bending recheck for the net fin moment (wing thread); hand estimate only</li><li>Coupled flutter (wing + fins, doublet lattice or CFD) not done; coupled modes with a rigid fuselage side only</li><li>Belly-skid concept: down-fin fold mechanism, lock stiffness and landing loads not designed (0.12 kg ASSUMED); skid contact x = 1.9 m ASSUMED</li><li>Down fins touch at the 19.3 deg tail-scrape attitude with the tricycle gear; takeoff rotation and landing flare limits must stay under 12 deg with roll</li><li>Rudder yaw power on two up fins only is 0.64 of the old rudder: SAS thread to check rudder authority and the 5 / 3 deg schedule</li><li>Dutch-roll damping with the new fins not recomputed (lateral model needs the pairs in stability.py)</li><li>Rev E params not edited: overlay in params/tipfins.json; integration thread owns applying it in reve.py/Design</li></ul><h3>Workstream sources</h3><ul><li>gear/chapter.json and analysis/gear (CG line 0.30 m, main gear x 2.12 m, 12 deg landing, 19.3 deg tail scrape)</li><li>analysis/revE_roll.json (Rev E thread): exposed 38 % elevon, q-limited deflection</li><li>wingstruct/chapter.json: 8-ply skin, 291 Hz wing first bending, 6 g lift loads</li></ul><h2>Workstream results: Outboard fins and roll authority (twin up, up/down)</h2><div class="note"><span class="tag">WORKSTREAM RESULT</span> Outboard fins and roll authority (twin up, up/down) · owner Size Rev E fin structure thread · <code>base:fintips/chapter.json</code> · 2026-12-18 4adf58d · baseline revision in text: ? </div><p>Roll authority at M1.1 is limited by Cl_beta = -0.56 per rad (tall fin) against Cl_da = 0.053 per rad. Twin up fins at equal Cn_beta cut Cl_beta by only 13 to 18 %; up/down pairs cut it by 73 to 77 % within the ground-clearance limit, at 1.2 to 1.5 times the fin area, 5 to 12 lbf of drag, 0.03 to 0.06 of T/D and 0.2 to 0.4 lb. Neither holds more than 2.1 deg of sideslip with +-5 deg of elevon; more elevon power is the cheaper lever.</p><div class="tblwrap"><table><tr><th>Quantity</th><th>Value</th><th>SI</th><th>Source</th></tr><tr><td>Baseline Cl_beta / roll authority (M1.1)</td><td>-0.56 per rad; +-1.5 deg elevon trims beta 0.14 deg, +-5 deg trims 0.48 deg</td><td>Cl_da 0.053 per rad</td><td>fin/results/tipfins.json</td></tr><tr><td>Requirement on |Cl_beta| to hold 1 deg sideslip</td><td>&lt;= 0.08 with +-1.5 deg elevon; &lt;= 0.27 with +-5 deg</td><td>3 deg: &lt;= 0.027 / 0.089</td><td>Cl_da delta / beta</td></tr><tr><td>Twin up fins, 60 % span</td><td>Cl_beta -0.49 (-13 %), area 1.56 ft2, +8 lbf drag, T/D 1.018</td><td></td><td>fin/tipfin_struct.py</td></tr><tr><td>Up/down pairs, down fin at clearance limit, 60 % span</td><td>Cl_beta -0.13 (-77 %), area 1.76 ft2, +12 lbf drag, T/D 0.998, mass +0.37 lb</td><td>down fin 0.144 m</td><td>fin/tipfin_struct.py</td></tr><tr><td>Up/down pairs at 70 % span</td><td>Cl_beta -0.15, area 1.44 ft2, +5 lbf, T/D 1.030, mass +0.18 lb</td><td></td><td>fin/tipfin_struct.py</td></tr><tr><td>Ground clearance (down fin)</td><td>limit 5.7 in at 12 deg pitch, 5 deg roll, 1.2 in margin; touches ground near 13 deg pitch with roll</td><td>0.144 m; at the 19.3 deg tail-scrape angle the limit is 0.04 m</td><td>gear/chapter.json (CG line 0.30 m, main gear x 2.12 m)</td></tr></table></div><div class="tblwrap"><div class="tag">TBL TIP 1  Layout comparison at equal fin Cn_beta (M1.1, 9,840 ft)</div><table><tr><th>layout</th><th>height up / down, in</th><th>total fin area, ft2</th><th>Cl_beta, per rad</th><th>max trimmable beta, deg (1.5 / 5 deg elevon)</th><th>elevon for beta 1 deg, deg</th><th>extra drag, lbf</th><th>T/D M1.1</th><th>mass vs baseline, lb</th><th>wing roll moment ult, lbf ft</th></tr><tr><td>baseline centre fin</td><td>20.2 / -</td><td>1.18 (1.00x)</td><td>-0.56</td><td>0.14 / 0.48</td><td>28.6</td><td>0.0</td><td>1.057</td><td>0.00</td><td>502</td></tr><tr><td>twin up at 60 % span</td><td>13.7 / -</td><td>1.56 (1.32x)</td><td>-0.49</td><td>0.16 / 0.55</td><td>24.8</td><td>7.9</td><td>1.018</td><td>-0.13</td><td>435</td></tr><tr><td>up/down at 60 % span</td><td>9.8 / 5.7</td><td>1.76 (1.49x)</td><td>-0.13</td><td>0.62 / 2.06</td><td>6.0</td><td>12.1</td><td>0.998</td><td>+0.37</td><td>99</td></tr><tr><td>twin up at 70 % span</td><td>14.0 / -</td><td>1.28 (1.08x)</td><td>-0.46</td><td>0.17 / 0.58</td><td>23.3</td><td>2.0</td><td>1.047</td><td>-0.12</td><td>409</td></tr><tr><td>up/down at 70 % span</td><td>10.1 / 5.5</td><td>1.44 (1.21x)</td><td>-0.15</td><td>0.53 / 1.76</td><td>7.2</td><td>5.3</td><td>1.030</td><td>+0.18</td><td>120</td></tr></table></div><div class="tblwrap"><div class="tag">TBL TIP 2  Fin structure, flutter and rudder hinge moment</div><table><tr><th>fin (each)</th><th>skin mm</th><th>flutter ratio</th><th>f1 clamped / root soft 0.2, Hz</th><th>min MS</th><th>rudder hinge moment lbf ft</th></tr><tr><td>baseline centre</td><td>1.24</td><td>1.30</td><td>90 / 73</td><td>0.70</td><td>11.8</td></tr><tr><td>twin 60 % up</td><td>0.53</td><td>1.30</td><td>198 / 158</td><td>1.59</td><td>7.4</td></tr><tr><td>up/down 60 % up</td><td>0.50</td><td>1.94</td><td>371 / 297</td><td>7.29</td><td>5.3</td></tr><tr><td>up/down 60 % down</td><td>0.50</td><td>4.10</td><td>962 / 780</td><td>46.72</td><td>3.1</td></tr><tr><td>twin 70 % up</td><td>0.77</td><td>1.30</td><td>144 / 114</td><td>0.96</td><td>4.9</td></tr><tr><td>up/down 70 % up</td><td>0.50</td><td>1.57</td><td>290 / 231</td><td>3.04</td><td>3.5</td></tr><tr><td>up/down 70 % down</td><td>0.50</td><td>3.49</td><td>862 / 694</td><td>31.91</td><td>1.9</td></tr></table></div><div class="tblwrap"><div class="tag">TBL TIP 3  Lower-aspect-ratio centre fin at equal Cn_beta</div><table><tr><th>centre fin AR</th><th>area ft2 (ratio)</th><th>root chord in</th><th>Cl_beta</th><th>extra drag lbf</th></tr><tr><td>2.4</td><td>1.18 (1.00x)</td><td>13</td><td>-0.56</td><td>0</td></tr><tr><td>2.0</td><td>1.43 (1.21x)</td><td>16</td><td>-0.61</td><td>5</td></tr><tr><td>1.6</td><td>1.86 (1.57x)</td><td>20</td><td>-0.67</td><td>14</td></tr><tr><td>1.3</td><td>3.43 (2.90x)</td><td>30</td><td>-0.92</td><td>47</td></tr><tr><td>1.0</td><td>6.46 (5.45x)</td><td>47</td><td>-1.62</td><td>110</td></tr></table></div><p><strong>Question.</strong> The centre fin gives Cl_beta = -0.56 per rad at M1.1. The wing elevons have Cl_da = 0.053 per rad, so +-1.5 deg trims only 0.14 deg of sideslip and +-5 deg trims 0.48 deg. Holding beta = 1 deg needs |Cl_beta| &lt;= 0.08 (+-1.5 deg) or &lt;= 0.27 (+-5 deg). Twin tip fins and up/down tip-fin pairs were sized for equal fin Cn_beta (the fin side-force term of the baseline, in all three states: M1.1, M0.9 and landing). Fin chord is the local wing chord; the model is the stability.py strip theory (Cy = -cla(AR_eff) S_f/S x 0.9), a single up fin gets an endplate factor 1.25 on AR (ASSUMED), an up/down pair acts as one fin of span h_up + h_down.</p>
+<p><strong>Twin up fins do not help.</strong> At 60 % span the fins are 0.35 m tall (centroid 0.13 m above the wing plane against 0.21 m for the centre fin), but they need 1.32x the area, so area times height barely changes: Cl_beta -0.56 -&gt; -0.49. Roll authority stays near zero. They cost 8 lbf of drag (T/D 1.057 -&gt; 1.018) and save 0.13 lb of structure because the loads and the moment arm are smaller.</p>
+<p><strong>Up/down pairs cancel most of Cl_beta, but the down fin is clearance-limited.</strong> Equal up and down heights would cancel it entirely (Cl_beta -0.02, +-1.5 deg trims 3.4 deg), but that needs 0.20 to 0.22 m down fins; at the 12 deg landing attitude with 5 deg of roll only 14 cm fits (gear thread: CG line 0.30 m above ground, main gear at 2.12 m). With the down fin at its limit the residual is Cl_beta -0.13 (-77 %): +-1.5 deg trims 0.62 deg and +-5 deg trims 2.1 deg. Cost: area 1.49x, +12 lbf drag and T/D 0.998 (below 1.0), mass +0.37 lb with two servos kept (both rudders on the up fins give 0.64 of baseline yaw control power). The wing sees about 80 % less roll moment from the fins, because up and down side loads cancel at the wing; the through-spar carries each fin's bending locally. The 70 % span variant is cheaper (area 1.21x, +5 lbf, T/D 1.030) with Cl_beta -0.15.</p>
+<p><strong>At the wing tip itself nothing fits.</strong> The delta tip chord is 0.072 m (2.8 in). Equal-Cn_beta fins there are 0.65 to 0.85 m tall (single) or 0.52 m up with 0.13 m down; infeasible. Moving inboard to 60 to 70 % span gives 0.24 to 0.30 m of chord. A lower-aspect-ratio centre fin does not help either (TBL TIP 3): Cl_beta grows as area x height.</p>
+<p><strong>Structure and flutter.</strong> Each outboard fin sees 185 to 430 lbf of ultimate side force (down fins 55 lbf). Skins are 0.50 to 0.77 mm, flutter ratio &gt;= 1.30, clamped first bending 144 to 371 Hz and 114 to 297 Hz with the soft root (f_root 0.2), all above 67 Hz. These are clamped to a rigid wing. The real constraint is the joint into a 4 % thick wing (13 mm at 60 % span): it needs a local rib or doubler (0.04 kg per fin, included in the mass) and a root stiffness that has not been computed. Not verified: wing local stiffness.</p>
+<p><strong>Conclusion.</strong> Tip fins do not fix roll authority by themselves. Twin up fins cut Cl_beta by 13 to 18 %. Up/down pairs cut it by 73 to 77 % within the ground-clearance limit, yet +-5 deg of elevon still trims only 1.8 to 2.1 deg of sideslip. They cost 0.18 to 0.37 lb of mass, 5 to 12 lbf of drag and 0.03 to 0.06 of T/D. The cheaper lever is more roll control power. With the baseline fin, +-5 deg of elevon needs Cl_da of 0.11 per rad to hold 1 deg of sideslip (0.34 for 3 deg), twice and six times today's 0.053. Recommendation for S&amp;C: keep the centre fin, raise Cl_da to at least 0.11 per rad (larger elevons or canard differential), and add a rudder-aileron interconnect so the SAS keeps beta near 1 deg. Adopt up/down pairs at 70 % span only if the elevon cannot grow, accepting about -0.03 T/D and +0.18 lb.</p><h3>Open items (workstream)</h3><ul><li>analysis/revE_roll.json from the Rev E thread was not on the PR #12 branch; Cl_da and elevon limits here come from reve_analysis.roll_control (25 % chord, 60 % span). Re-run with the Rev E table when it lands</li><li>Endplate factor 1.25 (single up fin) and wing-tip sidewash are ASSUMED; K_UP = 1.0 raises the area by about 8 percent (fin/results/tipfins_kup1.json)</li><li>Fin-wing junction interference drag and wing-tip vortex effects are not modelled; supersonic fin CLalpha from the slender strip model, not CFD</li><li>Wing local joint stiffness for the outboard fins not computed; needs wing FEA (wingstruct thread)</li><li>Elevon authority is the cheaper lever: needs a roll-control trade (larger elevons, canard differential, rudder-aileron interconnect) before committing to extra fins</li><li>Down fins limit touchdown pitch to about 13 deg with 5 deg roll; gear and tail-scrape budgets would have to be rechecked</li></ul><h3>Workstream sources</h3><ul><li>src/ssrc/stability.py strip/slender-body lateral derivatives (SSRC-1 repo)</li><li>gear/chapter.json: CG line height, gear positions, tail scrape angle</li><li>analysis/revE_perf.json thrust and CFD drag at M1.1</li></ul><footer><span class="wm" style="font-size:13px;color:var(--tx)">Benny</span><span>2026-12-22</span><span>SSRC-1 Rev G.2 rc4 baseline candidate · build ad69552</span><span style="margin-left:auto"><a href="sas.html">← Flight control and stability augmentation</a> &nbsp; <a href="aeroelastics.html">Aeroelasticity and flutter →</a></span></footer></main></div><div id="lb"><img alt=""></div><script>const lb=document.getElementById('lb');document.querySelectorAll('figure img:not(.anim)').forEach(i=>i.onclick=()=>{lb.firstChild.src=i.src;lb.style.display='flex'});lb.onclick=()=>lb.style.display='none';
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')}));document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+const md=document.documentElement;const sm=localStorage.getItem('mode');if(sm)md.dataset.mode=sm;
+document.getElementById('mode').onclick=()=>{md.dataset.mode=md.dataset.mode=='light'?'dark':'light';localStorage.setItem('mode',md.dataset.mode)};</script></body></html>

@@ -168,3 +168,6 @@ Built from the six-DOF, gear, propulsion and structure inputs relayed after F.1 
 
 ## Rev G.0 (2026-12-22, OPT-C; details docs/revG/REV_G0.md)
 `SSRC_REV=G` (params/revG_spec.json, params/ssrc1_revG.json, analysis/revG_*.json): single P550 + 2000 K dash reheat, wing 0.20 m2, ER-150, 0.31 m2 chute, tank 5.5 kg. Bill 24.94 kg, MC P50 25.77, P(<=25) 26 %; dash M1.05 at 9 km 76 % (97 % without Reynolds loss). Code: engine.py P550RG + rating_gain, reve.py REV[0] in "FG" and engine_model, massprops/revf.py G2-G5 (applied only when listed), engine_survey/ (survey, revg_mc.py). All other threads rebase on this commit.
+
+## Rev G.1 (2026-12-22 08:10Z, details docs/revG/REV_G1.md)
+`SSRC_REV=G1`: G.0 + M6 module 3.32 kg, gear 1.73 + chute 0.22, avionics -0.151, mains 1.67. Bill 24.66 kg; MC P50 25.62 (30 % <= 25); joint at M1.05, 8 km 43-52 % (closure-style mass), 22-27 % (reve_f_mc mass). Reconcile: the two mass-sampling bases differ by lever shortfall. Open items listed in REV_G1.md and WEIGHT_TRACKER.md (GP1 fuel volume, GX1 external drag).

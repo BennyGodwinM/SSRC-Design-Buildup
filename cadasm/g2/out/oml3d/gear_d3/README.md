@@ -1,0 +1,5 @@
+# G.2 long, gear_d3 (wheel stowed between the 30 % and 62 % spars). Units mm, x aft from nose tip, y right, z up. Scripts cadasm/g2/geard3.py, geard3_kin.py.
+Replaces MAINGEAR_FAIRING_R/L of gear_d2 (gear_d2 stays for CFD traceability); NOSEGEAR_POCKET as d2 (plateau to x 0.765); other bodies identical to ../long.
+Geometry: pivot (1.740, 0.082, -0.036) on the body flank, extended leg raked FORWARD 0.07 m so the axle stays at x 1.67 (track 0.47); stowed wheel (2.085, 0.115, -0.006), well 56 mm x 2.057-2.113 (28 mm clear of the 30 % spar at 2.032, 49 mm from the 62 % spar at 2.162). Leg 0.348 m, skew-axis swing 111.2 deg, hub knuckle 21.2 deg.
+Shape: leg cover 56 x 14 half-ellipse x 1.70-1.95, blending to the wheel-well bulge x 2.035-2.135: rounded trapezoid 60 mm flat + 30 mm cosine blends each side, 11.5 mm below the wing lower surface (wing 16.1 mm thick there), fore ramp 0.10 m, aft ramp 0.165 m (end x 2.30).
+Frontal (exposed, slice metric) 9.9 cm2 each, 19.8 pair (d2 13.9); wetted 0.058 m2 each (loft half-surface, crude; d2 0.041); skin 0.076 kg pair.

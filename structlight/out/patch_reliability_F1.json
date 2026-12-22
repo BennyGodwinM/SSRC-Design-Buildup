@@ -1,0 +1,26 @@
+{
+ "8 plies (S1)": {
+  "MS": 0.11,
+  "P_design": 0.3303,
+  "P_physical": 1.5e-05,
+  "dmass_half": 0
+ },
+ "12 plies": {
+  "MS": 0.24,
+  "P_design": 0.18029,
+  "P_physical": 5e-06,
+  "dmass_half": 0.017
+ },
+ "24 plies + web8": {
+  "MS": 0.445,
+  "P_design": 0.057285,
+  "P_physical": 0.0,
+  "dmass_half": 0.074
+ },
+ "28 plies": {
+  "MS": 0.49,
+  "P_design": 0.044775,
+  "P_physical": 0.0,
+  "dmass_half": 0.085
+ }
+}

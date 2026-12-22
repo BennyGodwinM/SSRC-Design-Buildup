@@ -7,3 +7,4 @@ Added: `oml3d.py` (CFD bodies), `skin_G2_long.json` plus SSRC_SKIN hook in src/s
 
 ## gear_d2 (thread "Model wing-root main gear in CAD", branch claude/project-thread-jpw7al pushed to the PR #96 branch)
 Done: geard2.py (shape, STL/STEP), geard2_kin.py (skew axis 104.7 deg, hub knuckle 20.9 deg), geard2_fig.py, REPORT_GEAR_D2.md. Not done: cover plateau start to x 1.62 for the actuator, retract/door solid parts, drawings, structure conflicts (servo y 0.14, fin patch y 0.10) resolved only on paper.
+2026-12-22 21:35Z: dimensioned sheets (geard2_draw.py) done; next = integrate gear_d2 into the full G.2 part set after the rc6 commit from the coordinator (drop old fairing parts/register rows, 235 mm up fin + wide patch, nose leg +60, elevon servo to behind the spar, rerun interference, regenerate drawings from /mnt/project-files/cadasm_g0/). Not started.

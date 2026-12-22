@@ -1,0 +1,124 @@
+"""gear_d2 dimensioned manufacturing sheets D-G2-GEAR-02-nn (one per part) + sizing checks. python3 -m cadasm.g2.geard2_draw
+Loads (ULTIMATE, rc5): vertical 578 N, spin-up drag 289 N (mu 0.5, 156 kt), side 257 N from 25 deg splay (gear_f/gear_knuckle_G2.json, gear_sink27_G2.json; structure BUILD_STRUCTURE 10.13). Knuckle resultant 635 N.
+Material allowables (ASSUMED handbook minima, MMPDS-class values rounded down): 7075-T6 Ftu 524 Fty 455 Fsu 303 MPa; Ti-6Al-4V Ftu 900; 4340 HT Ftu 1100; 17-4PH H1025 Ftu 1070. All sizes ASSUMED until bench-tested."""
+import os, json, math, csv, numpy as np
+import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+from matplotlib.backends.backend_pdf import PdfPages
+from matplotlib.patches import Rectangle, Circle
+from . import oml3d as O
+D = os.path.join(O.OUT, "gear_d2")
+FZ, FD, FS = 578., 289., 257.
+Lp = 0.345; lat = 0.145; arm_base = 0.155           # pivot->axle length, lateral offset, rod length below tube bottom
+chk = {}
+def tube(do, t): ri = do/2-t; I = math.pi/4*((do/2)**4-ri**4); return I, I/(do/2)
+# MG-101 oleo outer tube: base bending at the pivot (rod fully extended): drag 289 N x arm to pivot plus lateral component of vertical load
+Mp = math.hypot(FD*Lp*1e3/1e3, FZ*lat)    # N.m (drag couple, roll couple)
+for do, t in ((16, 1.5), (18, 1.5)):
+    I, Z = tube(do, t); s = Mp*1e3/Z; chk[f"MG-101 tube {do}x{t}"] = dict(M_Nm=round(Mp, 1), sigma_MPa=round(s, 0), MS_Ftu524=round(524/s-1, 2))
+# MG-102 rod Ti 12x1.5 bending at the tube mouth
+I, Z = tube(12, 1.5); Mr = Mp*arm_base/Lp; chk["MG-102 rod Ti 12x1.5"] = dict(M_Nm=round(Mr, 1), sigma_MPa=round(Mr*1e3/Z, 0), MS_Ftu900=round(900/(Mr*1e3/Z)-1, 2))
+# MG-103 knuckle pin 6 mm double shear + lug bearing
+Rn = 635.; A = math.pi*3**2; chk["MG-103 pin d6 4340"] = dict(tau_MPa=round(Rn/(2*A), 1), MS_Fsu650=round(650/(Rn/(2*A))-1, 1), bearing_MPa=round(Rn/(6*4), 1), MS_7075_Fbru700=round(700/(Rn/(6*4))-1, 1))
+# MG-104 axle stub 8 mm 4340, cantilever 12 mm
+M = FZ*0.012; Z = math.pi*8**3/32; chk["MG-104 axle d8 4340"] = dict(M_Nm=round(M, 1), sigma_MPa=round(M*1e3/Z, 0), MS_Ftu1100=round(1100/(M*1e3/Z)-1, 1))
+# MG-106 down-lock strut 8x1 7075, L 0.16, load = pitch couple 87 N.m over 0.05 m arm
+I, Z = tube(8, 1.0); P = 87/0.05; Pcr = math.pi**2*71000*I/160**2; chk["MG-106 strut 8x1 7075"] = dict(load_N=round(P), Pcr_N=round(Pcr), MS=round(Pcr/P-1, 2))
+# MG-110 saddle bearing (structure 10.13): 435 N per bolt, Ti 1.5 mm, M4: bearing = 435/(4*1.5)=72 MPa
+chk["MG-110 saddle Ti 1.0"] = dict(bearing_MPa=round(435/(4*1.0), 0), MS_Fbru1300=round(1300/(435/(4*1.0))-1, 1))
+# door hinge pin 2 mm Ti, door load 18 N inertia + 150 N aerodynamic (q 28 kPa on 64x64 mm = 115 N)
+chk["MG-108 door 64x64x0.6 4 ply"] = dict(q_load_N=round(28e3*0.064*0.064), note="held by 2 uplock latches + hinge; panel bending checked by 4-ply sandwich-free plate: sigma=0.75 q a^2/t^2 ~ 0.75*28e3*0.064^2/0.0006^2 -> exceeds plate, so core: 1 mm Rohacell 31 + 2 plies each face (t 1.6 mm)")
+json.dump(chk, open(os.path.join(D, "gear_d2_sizing.json"), "w"), indent=1)
+
+# ---------- drawing helpers
+def dim(ax, p0, p1, txt, off=6, vert=False):
+    (x0, y0), (x1, y1) = p0, p1
+    if not vert: yy = max(y0, y1)+off; ax.annotate("", (x0, yy), (x1, yy), arrowprops=dict(arrowstyle="<->", lw=.6)); ax.plot([x0, x0], [y0, yy], "k", lw=.3); ax.plot([x1, x1], [y1, yy], "k", lw=.3); ax.text((x0+x1)/2, yy+off*.25, txt, ha="center", fontsize=6.5)
+    else: xx = max(x0, x1)+off; ax.annotate("", (xx, y0), (xx, y1), arrowprops=dict(arrowstyle="<->", lw=.6)); ax.plot([x0, xx], [y0, y0], "k", lw=.3); ax.plot([x1, xx], [y1, y1], "k", lw=.3); ax.text(xx+off*.25, (y0+y1)/2, txt, va="center", fontsize=6.5)
+def rect(ax, x, y, w, h, fill="0.9"): ax.add_patch(Rectangle((x, y), w, h, fc=fill, ec="k", lw=.8))
+def circ(ax, x, y, r, fill="0.9"): ax.add_patch(Circle((x, y), r, fc=fill, ec="k", lw=.8))
+def cl(ax, x0, y0, x1, y1): ax.plot([x0, x1], [y0, y1], "k-.", lw=.4)
+def sheet(pdf, pn, title, mat, mass, draw, notes, tol, fits, fast, check):
+    fig = plt.figure(figsize=(11.7, 8.3)); ax = fig.add_axes([0.04, 0.38, 0.92, 0.56]); ax.set_aspect("equal"); ax.axis("off"); draw(ax); ax.autoscale_view()
+    fig.text(0.04, 0.965, f"D-G2-GEAR-02  {pn}  {title}", fontsize=10, weight="bold"); fig.text(0.04, 0.945, f"Material {mat}   mass {mass:.3f} kg each (calc from drawing)   dimensions mm, scale not fixed   third angle   Rev G.2 rc6 pending", fontsize=7)
+    t = fig.add_axes([0.04, 0.02, 0.92, 0.34]); t.axis("off")
+    txt = f"TOLERANCES: {tol}\nFITS: {fits}\nFASTENERS: {fast}\nSIZING CHECK (ultimate 578 N vertical, 289 N drag, 257 N side): {check}\nNOTES:\n" + "\n".join(f" {i+1}. {n}" for i, n in enumerate(notes))
+    t.text(0, 1, txt, va="top", fontsize=6.6, wrap=True, family="monospace")
+    pdf.savefig(fig); plt.close(fig)
+COMMON = ["Break all edges 0.2 max; no sharp internal corners on 7075 (R0.5 min).", "Mark PN, rev and R/L with vibro-etch; LH is the mirror (y -> -y) of this drawing unless noted.", "Rigging/assembly: see D-G2-GEAR-03 (assembly sequence); first article: jig fit + swept-envelope check, 36,800 rpm wheel spin, 50 cycles at 589 N vertical + 235 N side, brake tap before every gear-up (avionics sequence)."]
+masses = {}
+with PdfPages(os.path.join(D, "D-G2-GEAR-02_parts.pdf")) as pdf:
+    # 101 oleo outer tube 18 x 1.5, 190 long
+    def d101(ax):
+        rect(ax, 0, 0, 190, 18); rect(ax, 0, 1.5, 190, 15, "w"); cl(ax, -8, 9, 200, 9); dim(ax, (0, 18), (190, 18), "190 +/-0.2", 7); dim(ax, (190, 0), (190, 18), "OD 18 -0.05", 8, True)
+        ax.text(95, -9, "ID 15 H7 (+0.018/0), Ra 0.4 hone; wall 1.5; internal groove for rod seal at 12 from lower end", ha="center", fontsize=6.5)
+        circ(ax, 235, 9, 9); circ(ax, 235, 9, 7.5, "w"); dim(ax, (226, 18), (244, 18), "OD18", 6)
+        rect(ax, 0, 18, 12, 4); ax.text(2, 24, "pivot lug 12 x 4, bore 6 H7 at 6 from end (to rotary actuator output)", fontsize=6)
+    A = math.pi*(81-56.25); m = A*190*2.81e-6; masses["MG-101"] = m
+    sheet(pdf, "MG-101", "Oleo outer tube", "7075-T6 tube 18 x 1.5, per AMS 4122 (sourcing: stock tube, lathe)", m, d101, COMMON+["Upgrade from 16 x 1.5 booked: 16 x 1.5 fails the combined roll+pitch bending case (-0.06); 18 x 1.5 +0.22.", "Gas/oil damper: air-spring 6 bar precharge plus 2 ml silicone oil 100 cSt, orifice 1.2 mm; stroke 91 mm (2.13 m/s), 151 mm option needs 231 mm tubes (gear_sink27_G2.json).", "Anodise type II, seal pocket masked."], "general +/-0.2; bore H7; concentricity ID/OD 0.1; straightness 0.1 per 100", "rod guide bushing 12 F7/h6 (PTFE-bronze, COTS 12x15x10); piston head 15 g6", "pivot lug bore 6 H7 receives the 6 mm output shaft of MG-105", str(chk["MG-101 tube 18x1.5"]))
+    # 102 rod
+    def d102(ax):
+        rect(ax, 0, 0, 200, 12); rect(ax, 0, 1.5, 200, 9, "w"); dim(ax, (0, 12), (200, 12), "200 +/-0.2", 7); dim(ax, (200, 0), (200, 12), "OD 12 h6", 8, True)
+        rect(ax, -10, 2, 10, 8); ax.text(-12, -5, "M8x1 thread, 10 long (to knuckle block)", fontsize=6)
+        rect(ax, 0, -1.5, 25, 15, "0.75"); ax.text(2, 15, "piston head OD 15 g6, 25 long, groove for PTFE ring", fontsize=6)
+    A = math.pi*(36-20.25); m = A*200*4.43e-6+0.006; masses["MG-102"] = m
+    sheet(pdf, "MG-102", "Oleo rod", "Ti-6Al-4V seamless tube 12 x 1.5 (AMS 4943), hard-chrome or nitrided OD", m, d102, COMMON+["Chrome/nitride OD to 0.02 mm, Ra 0.2; bleed hole 1 mm in piston head.", "Booked 0.038 kg was a solid assumption; tube + plug + head 0.050."], "OD 12 h6; length +/-0.2; runout 0.05", "OD 12 h6 in 12 F7 bushing", "M8x1 thread class 6g into MG-103 with Loctite 648", str(chk["MG-102 rod Ti 12x1.5"]))
+    # 103 knuckle block
+    def d103(ax):
+        rect(ax, 0, 0, 30, 25); rect(ax, 0, 10, 30, 5, "w"); circ(ax, 15, 12.5, 3, "w"); dim(ax, (0, 25), (30, 25), "30 +/-0.1", 7); dim(ax, (30, 0), (30, 25), "25 +/-0.1", 6, True)
+        ax.text(0, -6, "Clevis slot 5.2 +0.1 wide x 15 deep; two 4 mm lugs; pin bore 6 H7 across; M8x1 blind tapped 10 deep top; cam pad 11 mm travel", fontsize=6)
+        cl(ax, 15, -4, 15, 30)
+    m = 30*20*25*2.81e-6*0.55; masses["MG-103"] = m
+    sheet(pdf, "MG-103", "Knuckle block (21 deg hub fold)", "7075-T651 bar 32 x 22 x 27 blank, machined", m, d103, COMMON+["Knuckle axis along x through the axle centre (gear_knuckle_G2.json); fold 20.9 deg; hard stop on the block face at the extended position; over-centre latch MG-107 locks it.", "Pin: 6 mm 4340 h6 x 24, double shear, retained by two e-clips; positive mechanical stop - an unlatched knuckle loses the leg."], "general +/-0.1; bore H7 0.01 position", "pin 6 h6 in bore 6 H7 (snug), lug fit 6 H7/h6", "M8x1 rod thread; 2 x M2 for latch bracket", str(chk["MG-103 pin d6 4340"]))
+    # 104 wheel + axle
+    def d104(ax):
+        circ(ax, 25, 25, 25); circ(ax, 25, 25, 4, "w"); dim(ax, (0, 50), (50, 50), "OD 50 (JP50MMWBS)", 6); rect(ax, 70, 0, 20, 50); rect(ax, 90, 21, 12, 8, "0.7"); dim(ax, (70, 50), (90, 50), "20", 6); ax.text(70, -8, "axle stub 8 mm 4340 x 12 cantilever, M8 nut; brake rotor 36 x 4 steel inside rim (0.031 kg)", fontsize=6)
+        cl(ax, 25, -4, 25, 54)
+    masses["MG-104"] = 0.065
+    sheet(pdf, "MG-104", "Wheel 50 x 20 with brake and axle stub (COTS wheel, custom stub)", "wheel: JP Hobby JP50MMWBS (published OD 50 mm; width and rating not published - verify); stub 4340 HT 1100 MPa", 0.065, d104, COMMON+["Wheel rating unpublished: spin to 36,800 rpm (1.2 x 30,700) and 589 N tyre load test before flight.", "Brake rotor capped at 350 K rise (rotor 0.044 kg for gear thread's cap)."], "stub OD 8 h6, bearing seat 8 k5", "bearing 8x14x4 each side (COTS 688)", "M8x0.75 castle nut + cotter, Loctite 243", str(chk["MG-104 axle d8 4340"]))
+    # 105 actuator housing
+    def d105(ax):
+        rect(ax, 0, 0, 36, 12); rect(ax, 2, 2, 32, 8, "w"); circ(ax, 6, 6, 3, "w"); dim(ax, (0, 12), (36, 12), "36 +/-0.2", 6); dim(ax, (36, 0), (36, 12), "12", 6, True)
+        rect(ax, 60, 0, 22, 12); rect(ax, 62, 2, 18, 8, "w"); dim(ax, (60, 12), (82, 12), "22", 6)
+        ax.text(0, -7, "CFRP-glass housing 1 mm wall, 4 x M2 inserts; contains micro servo/worm stage 10:1 (16 mm motor)", fontsize=6)
+    masses["MG-105"] = 0.040
+    sheet(pdf, "MG-105", "Skew-axis rotary actuator housing", "GFRP shell 1 mm, 7075 output shaft 6 mm", 0.040, d105, COMMON+["Output shaft axis along (0.53,-0.48,-0.70) measured in the aircraft frame; sets a 104.7 deg swing in about 3 s; mount with a 12 deg wedge shim on the ring saddle.", "Envelope sits inside the cover from x 1.62 (cover interior about 26 x 12 mm)."], "+/-0.2; shaft axis angular +/-0.3 deg", "shaft 6 H7/k6 to output arm", "4 x M2 (A2) into inserts; bolted to MG-110 saddle with 2 x M3", "torque 3.5 N.m worm output (assumed; actuator must hold 40 N.m static via irreversible worm + MG-106 down-lock)")
+    # 106 down-lock strut
+    def d106(ax):
+        rect(ax, 0, 0, 160, 8); rect(ax, 0, 1, 160, 6, "w"); dim(ax, (0, 8), (160, 8), "160 +/-0.2 (eye to eye)", 6); rect(ax, -10, 2, 10, 4); rect(ax, 160, 2, 10, 4); ax.text(0, -6, "M3 rod-end eyes (COTS) both ends; clevis MG-110/MG-103 7075 +0.04 kg booked", fontsize=6)
+    A = math.pi*(16-9); m = A*160*2.81e-6+0.012; masses["MG-106"] = m
+    sheet(pdf, "MG-106", "Down-lock strut", "7075-T6 tube 8 x 1 + rod-end eyes (COTS M3)", m, d106, COMMON+["Strut carries the 87 N.m pitch couple over a 0.05 m arm = 1.74 kN."], "+/-0.2", "rod-end M3 into tube bore, Loctite 638", "2 x M3 A2 bolts at clevis", str(chk["MG-106 strut 8x1 7075"]))
+    # 107 latch
+    def d107(ax):
+        rect(ax, 0, 0, 15, 12); circ(ax, 4, 6, 1.6, "w"); dim(ax, (0, 12), (15, 12), "15", 5); ax.text(0, -6, "pawl 3 mm 4340; over-centre spring 0.3 N.mm; COTS microswitch 6 x 3 x 2.5 on bracket", fontsize=6)
+    masses["MG-107"] = 0.012
+    sheet(pdf, "MG-107", "Over-centre latch pawl and limit switch", "pawl 4340 3 mm plate; bracket 7075", 0.012, d107, COMMON+["Latch holds 200 N; limit switch wired to the gear-down indication (red/green on the instrument view)."], "+/-0.1", "pivot 3 mm pin h6 in 3 H7", "2 x M2", "latch force 200 N on pawl 3 x 8: bearing 8 MPa, fine")
+    # 108 well door
+    def d108(ax):
+        rect(ax, 0, 0, 64, 64); dim(ax, (0, 64), (64, 64), "64 +/-0.2", 6); dim(ax, (64, 0), (64, 64), "64 +/-0.2", 6, True); circ(ax, 2, 32, 1.2, "w"); ax.text(5, 30, "hinge pin 2 mm Ti on the outboard edge, 2 hinge knuckles", fontsize=6)
+        rect(ax, 90, 0, 1.6, 64, "0.7"); dim(ax, (90, 64), (91.6, 64), "t 1.6 (sandwich)", 4)
+    m = 0.064*0.064*1.6*0.8+0.002; masses["MG-108"] = m
+    sheet(pdf, "MG-108", "Wheel-well door", "CFRP 2 plies 90 g/m2 each face + 1 mm Rohacell 31 core, Ti 2 mm hinge pin", m, d108, COMMON+["Plate bending at q 28 kPa on 64 x 64 x 0.6 would exceed a 4-ply single skin: sandwich 1.6 mm adopted (+0.003 kg vs 0.6 mm laminate).", "Door held by wheel-contact uplock; closes after the stowed wheel stops."], "+/-0.2; gap to bulge 0.5 +/-0.3", "hinge pin 2 h6 in 2 H7 knuckles", "none (hinge pin retained by e-clip)", str(chk["MG-108 door 64x64x0.6 4 ply"]))
+    # 109 slot door
+    def d109(ax):
+        rect(ax, 0, 0, 40, 25); dim(ax, (0, 25), (40, 25), "40 +/-0.2", 5); dim(ax, (40, 0), (40, 25), "25", 5, True)
+    m = 0.04*0.025*1.6*0.8+0.001; masses["MG-109"] = m
+    sheet(pdf, "MG-109", "Leg exit slot door", "CFRP sandwich 1.6 mm as MG-108", m, d109, COMMON+["Slot 25 x 40 in the Z4 skin with a 2-ply rim (structure 10.13); door follows the leg and rests in the cover roof."], "+/-0.2", "pin 2 h6", "none", "q on 40 x 25 mm: 28 N; fine")
+    # 110 saddle
+    def d110(ax):
+        rect(ax, 0, 0, 50, 70); circ(ax, 7, 10, 2.1, "w"); circ(ax, 43, 10, 2.1, "w"); circ(ax, 7, 60, 2.1, "w"); circ(ax, 43, 60, 2.1, "w"); circ(ax, 25, 35, 3, "w"); dim(ax, (0, 70), (50, 70), "50 (fore-aft)", 6); dim(ax, (50, 0), (50, 70), "70 (chord, wrapped on r 94.7 skin)", 6, True)
+        dim(ax, (7, 10), (43, 10), "36 +/-0.1", -8); ax.text(2, -8, "4 x M4 clearance 4.2 H12; pivot bore 6 H7; bond face lightly grit-blasted, 3M DP460", fontsize=6)
+    m = 0.050*0.070*0.001*4430+0.002; masses["MG-110"] = m
+    sheet(pdf, "MG-110", "Ti saddle on the x 1.66 ring (bonded first, bolts secondary)", "Ti-6Al-4V sheet 1.0 mm, formed to r 94.7 mm", m, d110, COMMON+["Structure BUILD_STRUCTURE 10.13: 87 N.m pitch + 77 N.m roll + 257 N side; bonded 0.012 m2 at 10 MPa (0.5 factor) MS >> 10; bolts secondary only.", "Skin local doubler 2 plies under the saddle; exit slot rim 2 plies."], "+/-0.1 hole pattern; form +/-0.3", "pivot bore 6 H7", "4 x M4 A4-80 with nutplates, Loctite 243, torque 2.2 N.m", str(chk["MG-110 saddle Ti 1.0"]))
+with PdfPages(os.path.join(D, "D-G2-GEAR-03_assembly.pdf")) as pdf3:
+    fig = plt.figure(figsize=(11.7, 8.3)); fig.text(0.04, 0.96, "D-G2-GEAR-03  gear_d2 assembly sequence and rigging (per side; LH mirrored)", fontsize=11, weight="bold")
+    steps = ["1 Bond MG-110 saddle to the Z4 skin on the x 1.66 ring (grit-blast, DP460, 2 plies doubler under; cure 24 h), THEN drill and fit 4 x M4 nutplates (bolts secondary).",
+    "2 Cut the 25 x 40 mm leg exit slot with a 2-ply rim; cut the 56 x 56 mm wheel well in the wing-root lower skin after bulge cure (router template), rim 24 mm wide 6-ply bonded first; 12-ply bypass strap only if the pin moves aft more than 7 mm.",
+    "3 Bolt MG-105 actuator to MG-110 with the 12 deg wedge shim; set the output shaft axis to (0.53,-0.48,-0.70) using the drilled jig plate (angular +/-0.3 deg).",
+    "4 Assemble MG-101/102 oleo (fill 2 ml oil, precharge 6 bar), thread MG-102 into MG-103 knuckle block, fit pin and e-clips, MG-104 wheel on stub, MG-107 latch and switch.",
+    "5 Fit MG-106 down-lock strut; rig: extended leg length 345 +/-1 mm pivot to axle, track 470 +/-3 mm, wheel toe 0 +/-0.3 deg, knuckle stop engaged, latch tested by hand at 200 N.",
+    "6 Cycle by hand 5 times: knuckle folds 20.9 deg, leg swings 104.7 deg; swept-envelope check with the jig (clearance rim to well >= 3.0 mm, door >= 3.0 mm, spar >= 10 mm).",
+    "7 Fit doors MG-108/109 (hinge pins e-clipped), gap 0.5 +/-0.3 mm; wire the limit switch to the gear-down indicator.",
+    "8 Acceptance: first-article jig fit; wheel spin test 36,800 rpm in the stowed pose with a tyre growth check (>= 3 mm to the well after growth, else reject the tyre); 589 N vertical + 235 N side, 50 retractions; brake tap automatic before every gear-up (avionics sequencing); record serial numbers."]
+    fig.text(0.04, 0.9, "\n\n".join(steps), va="top", fontsize=8, wrap=True); pdf3.savefig(fig); plt.close(fig)
+tot = sum(masses.values()); json.dump(dict(masses_kg=masses, total_per_side=tot), open(os.path.join(D, "gear_d2_masses.json"), "w"), indent=1)
+print(json.dumps(chk, indent=1)); print({k: round(v, 4) for k, v in masses.items()}, round(tot, 3))

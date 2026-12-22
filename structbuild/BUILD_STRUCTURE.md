@@ -224,6 +224,6 @@ Build: 2 mm aerogel blanket on the module shell (+0.09 kg). Ground-run fan (≥2
 | 8→6 patch plies | Hold | −0.012 | MS +0.16 → +0.08, not worth it |
 | Items added | | +0.09 blanket, +0.08 Ti frames, +0.01 corner doubler | |
 
-Net: −0.17 −0.15 −0.006 −0.20 + 0.18 = **−0.35 kg** if all conditional items hold (−0.18 kg without the module-shell item; hatch and fin savings alone −0.32 gross, +0.18 adds).
+Net: −0.17 −0.15 −0.006 −0.20 + 0.18 = **−0.35 kg** if all conditional items hold (−0.15 kg without the module-shell item).
 ### 10.5 Items oversized by the lower q (not yet quantified)
 Elevon pivot bearings (0.126 kg, LC4 at 120 kPa now excluded), canard stub-shaft and servos (12.7 N·m sized at the old q; ESTIMATE torque ×0.475 may allow a smaller COTS servo, ~0.02–0.03 kg per panel, avionics thread), flutter margins (flutter q margin grows ×2). Wing skins, spars and fuselage are NOT released: they are set by 6 g and thermal rules.

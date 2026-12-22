@@ -35,6 +35,16 @@
 
 **Criterion.** Pass: bus never below 9.5 V, FC no reset.
 
+## BT-09 FPV power, thermal, OSD
+**Procedure.** Run O4 Pro with OSD on the flight computer; log current at 12 V for 30 min inside the closed dorsal fairing at 25 C and in an oven at 50 C ambient; confirm all OSD panels render.
+
+**Criterion.** Pass: <= 0.9 A average, case <= 40 C at 25 C ambient with 10 mm foam insulation, no shutdown at 50 C for 20 min (else add heat spreader).
+
+## BT-10 FPV range, latency, interference
+**Procedure.** Glass-to-glass latency with an LED + photodiode loop; ground range walk to 2 km, then flight test at 3, 8, 11 km slant. Run with ELRS 900, ELRS 2.4 and GNSS active; record GNSS C/N0 with and without video TX.
+
+**Criterion.** Pass: latency <= 40 ms, link margin >= 10 dB at 11 km slant, GNSS C/N0 drop <= 3 dB-Hz.
+
 ## BT-08 GNSS and latency
 **Procedure.** Static lock time; measure loop latency from IMU sample to PWM edge with a logic analyzer.
 

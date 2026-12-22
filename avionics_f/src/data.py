@@ -3,8 +3,8 @@
 GAP_MM = 12.0; NET_RADIAL_MM = 10.0     # skin-to-duct gap at x 0.4-1.4 m (cadasm/master); 1 mm skin + 1 mm clearance
 ITEMS = [  # id, name, qty, L, W, H, kg each, source/status
  ("FC", "Cube Orange+ module on Mini carrier (stack with vibration mounts)", 1, 48, 38, 32, 0.060, "module 38.4x38.4x22.3 (CubePilot docs), carrier 47.5x38 (RobotShop); stack height and mass ASSUMED"),
- ("PKA", "Pack A 3S1P Samsung INR18650-35E, 3 cells in a row, heat-shrunk", 1, 66, 58, 20, 0.177, "35E dia 18.55 x 65.25 mm max (18650batterystore); 0.177 kg = 3 x 50 g x 1.10 + 12 g"),
- ("PKB", "Pack B 3S1P Samsung INR18650-35E", 1, 66, 58, 20, 0.177, "same"),
+ ("PKA", "Pack A 3S1P Molicel INR21700-P42A, 3 cells in a row, heat-shrunk", 1, 72, 67, 23, 0.243, "P42A dia 21.55 x 70.15 mm max (18650batterystore); 0.243 kg = 3 x 70 g x 1.10 + 12 g"),
+ ("PKB", "Pack B 3S1P Molicel INR21700-P42A", 1, 72, 67, 23, 0.243, "same"),
  ("PDB", "Power board: ideal diodes, fuses, current sense, BECs", 1, 50, 35, 9, 0.045, "ASSUMED (LTC4359-class ideal diode, 2 BECs on board)"),
  ("GNA", "GNSS A Matek SAM-M10Q-5883", 1, 26, 16, 8, 0.0075, "listing 26x16x8 mm, 7.5 g"),
  ("GNB", "GNSS B", 1, 26, 16, 8, 0.0075, "same"),
@@ -51,6 +51,8 @@ PINS = [  # connector, pin, signal, wire AWG, to, note
  ("J30 Wing-root connector L (15 pos micro-D class)", "1-15", "+12 V x3, GND x3, PWM x3, FB x2, spare x3", "18/24", "wing L servos", "separable at wing root bolts; gold contacts, locking"),
  ("J31 Wing-root connector R", "1-15", "mirror of J30", "18/24", "wing R servos", ""),
  ("J40 FTS out (Micro-Fit 4)", "1-4", "VALVE+ / VALVE- / FIRE+ / FIRE-", 20, "fuel valve, chute pyro", "two redundant fire lines"),
+ ("J24 FC SERIAL4 (JST-GH 6)", "1-6", "5 V / TX / RX / - / - / GND", 26, "DJI O4 Air Unit (MSP DisplayPort, 115200)", "SERIAL4_PROTOCOL=42, OSD_TYPE=5; 12 V to the unit comes from the PDB, not the 5 V pin"),
+ ("J25 Dorsal fairing connector (Micro-Fit 6)", "1-6", "12 V / GND / TX / RX / GND / spare", "22/26", "FPV air unit in dorsal fairing", "separable for fairing removal"),
  ("J50 Probe tubing", "-", "Pitot ports to ADN 1/2 (3 mm silicone)", "-", "nose probes", "pneumatic, not electrical"),
 ]
 # ---------------- sensors and failure management ----------------
@@ -64,6 +66,7 @@ SENSORS = [
  ("Pack A/B voltage and current", "PDB sense", "Power", "Any cell < 3.4 V under load or pack < 9.6 V: alarm and land; one pack lost: ideal diode OR keeps bus, mission continues on the other (33 Wh alone)"),
  ("Servo bus voltage", "PDB", "Brownout watch", "Bus < 9.5 V for 20 ms: log, reduce SAS rate demand"),
  ("RC link x3", "ELRS 900 MHz x2 + 2.4 GHz x1", "Command", "Loss of 900 MHz both: 2.4 GHz; all lost 3 s: failsafe return-to-launch, FTS timer"),
+ ("FPV video link", "DJI O4 Pro 5.8 GHz", "Pilot view and OSD", "Video loss does not affect control (ELRS). Loss > 2 s: ground shows LINK LOST; flight continues on the telemetry instruments view; no autonomous action"),
  ("FTS watchdog", "Independent board, own pin and regulator", "Termination", "FC heartbeat lost 2 s AND no link 5 s: engine cut, valve close, chute fire"),
 ]
 FMEA = [  # item, mode, effect, detect, mitigation, severity
@@ -75,6 +78,7 @@ FMEA = [  # item, mode, effect, detect, mitigation, severity
  ("Hobby servo gear/backlash growth", "backlash > 0.5 deg", "Limit cycle in SAS or flutter free-play", "pre-flight free-play check (F5)", "Replace after N flights; metal gear MG variant only", "MAJOR"),
  ("Air-data probe icing/blockage", "false Mach", "Wrong gain schedule", "node disagreement", "Two probes, dissimilar location, heater not needed at 5 km dry", "MAJOR"),
  ("GNSS spoof/loss supersonic", "no fix", "Nav and M&V log gap", "GPS status", "2 receivers, 500 m/s limit OK, IMU dead reckoning", "MINOR"),
+ ("FPV unit over-temperature", "shutdown above 40 C", "Video lost near the dash", "unit temp and heat soak test", "Insulate from skin, heat spreader to fuel-cooled structure, thermal soak at 52 C skin; flight continuable on telemetry", "MINOR"),
  ("Wing-root connector", "intermittent contact", "Servo dropout", "FB/PWM loss", "Locking micro-D, gold, strain relief; duplicate power pins; pre-flight wiggle check", "MAJOR"),
 ]
 BENCH = [
@@ -85,6 +89,8 @@ BENCH = [
  ("BT-05 Current and thermal", "Hold 20 %, 50 %, 100 % of design torque for 10 min each; log current and case temperature. Measure idle current at 10, 12, 12.6 V.", "Pass: idle <= 0.45 A at 12 V; case <= 70 C; averages feed power budget."),
  ("BT-06 Pack energy", "Discharge pack at the flight profile (43 W avg with 120 W 1 s peaks) to 3.4 V/cell; record Wh, sag and temperature.", "Pass: >= 33 Wh to cutoff, sag < 1.2 V at 12 A, case < 60 C."),
  ("BT-07 Failover", "With flight load on, pull pack A then pack B; scope the bus.", "Pass: bus never below 9.5 V, FC no reset."),
+ ("BT-09 FPV power, thermal, OSD", "Run O4 Pro with OSD on the flight computer; log current at 12 V for 30 min inside the closed dorsal fairing at 25 C and in an oven at 50 C ambient; confirm all OSD panels render.", "Pass: <= 0.9 A average, case <= 40 C at 25 C ambient with 10 mm foam insulation, no shutdown at 50 C for 20 min (else add heat spreader)."),
+ ("BT-10 FPV range, latency, interference", "Glass-to-glass latency with an LED + photodiode loop; ground range walk to 2 km, then flight test at 3, 8, 11 km slant. Run with ELRS 900, ELRS 2.4 and GNSS active; record GNSS C/N0 with and without video TX.", "Pass: latency <= 40 ms, link margin >= 10 dB at 11 km slant, GNSS C/N0 drop <= 3 dB-Hz."),
  ("BT-08 GNSS and latency", "Static lock time; measure loop latency from IMU sample to PWM edge with a logic analyzer.", "Pass: latency <= 8 ms (E.4 model 7.7 ms)."),
 ]
 # ---------------- parts ----------------
@@ -93,7 +99,7 @@ PARTS = [  # ref, description, part number, qty, unit kg, source/datasheet, stat
  ("SV-EI", "Inboard elevon actuator", "9imod BLS-HV70KG-180", 2, 0.083, "same", "same"),
  ("SV-EO", "Outboard elevon actuator", "Volz DA 15-N-12-BLDC-250", 2, 0.030, "https://www.unmannedsystemstechnology.com/wp-content/uploads/2016/01/DA-15-N-Datasheet.pdf", "DATASHEET: 0.6 N m peak, 0.5 deg backlash, 30 g, 10-16 V"),
  ("SV-FB", "Fallback actuator (all HV70 positions)", "Volz DA 26-30-5024", 0, 0.270, "https://www.unmannedsystemstechnology.com/wp-content/uploads/2016/01/DA-26-Datasheet.pdf", "DATASHEET: 5.0 N m peak, 12-32 V, 54x102.8x26 mm"),
- ("BAT", "Li-ion cell", "Samsung SDI INR18650-35E", 6, 0.050, "https://www.18650batterystore.com/products/samsung-35e-18650-3500mah-8a-battery", "DATASHEET via retailer: 50 g max, 3.35 Ah min at 0.2C, 8 A continuous; peak 11 A is short bursts (BT-06); fallback Molicel INR18650-P28A 46 g 2.8 Ah 35 A needs 4S or 3S2P"),
+ ("BAT", "Li-ion cell", "Molicel INR21700-P42A", 6, 0.070, "https://www.18650batterystore.com/products/molicel-p42a", "retailer: 70 g max, 4.0 Ah min, 45 A continuous, 21.55 x 70.15 mm. 18650 options (Samsung 35E 8 A, Molicel P28A 2.8 Ah) fail the energy or peak-current check with FPV"),
  ("FC", "Flight controller", "CubePilot Cube Orange+ Mini Set", 1, 0.060, "https://ardupilot.org/plane/docs/common-thecubeorange-overview.html", "triple IMU; mass UNVERIFIED, weigh"),
  ("GNSS", "GNSS receiver", "Matek SAM-M10Q-5883 (u-blox SAM-M10Q-00B)", 2, 0.0075, "https://www.racedayquads.com/products/matek-sam-m10q-5883-gnss-gps-module", "7.5 g; 500 m/s and 80 km limits per u-blox UBX-22013293"),
  ("BARO", "Pressure sensor, 2 per air-data node", "TE Connectivity MS5803-14BA (MS580314BA01-00)", 4, 0.001, "TE MS5803-14BA datasheet", "catalog PN; custom DroneCAN node board"),
@@ -101,10 +107,33 @@ PARTS = [  # ref, description, part number, qty, unit kg, source/datasheet, stat
  ("RX24", "ELRS 2.4 GHz receiver", "Happymodel EP1", 1, 0.0030, "ExpressLRS hardware list", "catalog PN"),
  ("BEC", "12 V to 5.3 V buck, 2.5 A", "Pololu D24V22F5", 2, 0.012, "Pololu product page", "catalog PN, input 4.5-36 V; mass ASSUMED"),
  ("IDIO", "Ideal-diode controller on the PDB", "Analog Devices LTC4359", 2, 0.001, "ADI LTC4359 datasheet", "catalog PN"),
+ ("FPV-AU", "FPV video transmitter + camera (digital HD, 5.8 GHz)", "DJI O4 Air Unit Pro", 1, 0.032, "https://www.dji.com/o4-air-unit/specs", "DATASHEET: 32 g with camera, 155 deg, 15 ms, 7.4-26.4 V, -10 to 40 C"),
+ ("FPV-AN", "FPV antennas (supplied)", "DJI O4 Air Unit Pro antenna x2", 2, 0.0021, "https://www.dji.com/o4-air-unit/specs", "DATASHEET 2.1 g each"),
+ ("FPV-GS", "Ground video receiver/display", "DJI Goggles N3 (or Goggles 3)", 1, 0, "https://www.dji.com/o4-air-unit/specs", "listed compatible by DJI; Goggles 3/N3 work with ArduPilot DisplayPort (forum report)"),
+ ("FPV-GA", "Ground antenna, 5.8 GHz patch + helical, RHCP, SMA", "COTS 5.8 GHz patch/helical set", 1, 0, "vendor chosen at order", "catalog class"),
  ("CONN-P", "Pack connector pair", "Amass XT30U-M / XT30U-F", 4, 0.003, "Amass catalog", "catalog PN"),
  ("CONN-S", "Signal connector (FC side)", "JST SM04B-GHS-TB header, GHR-04V-S housing, SSHL-002T-P0.2 contact", 14, 0.00055, "JST GH series datasheet", "catalog PNs, confirm pinout vs carrier"),
  ("CONN-W", "Power connector", "Molex Micro-Fit 3.0 43025-0200 receptacle / 43020-0200 plug", 12, 0.0013, "Molex Micro-Fit 3.0 drawing", "catalog PNs"),
  ("CONN-R", "Wing-root separable connector", "Micro-D 15 pos, locking (Glenair MWDM2L-15 series)", 2, 0.006, "Glenair MWDM2L datasheet", "series verified only; pick dash number on order"),
  ("WIRE", "Hookup wire, ETFE 150 C", "M22759/32-xx (16/18/20/22/24/26 AWG)", 1, 0.288, "https://nepp.nasa.gov/npsl/wire/22759/22759_32.htm", "NEPP spec; diameters verified, mass computed here"),
  ("ENC", "Canard shaft angle sensor", "ams AS5600 on small PCB with diametric magnet", 2, 0.003, "ams AS5600 datasheet", "catalog PN"),
+]
+# ---------------- COTS audit and workshop buildability ----------------
+COTS = [  # item, pick, class, note/action
+ ("Actuators canard + inboard elevons", "9imod BLS-HV70KG-180", "COTS (hobby retail)", "backlash unpublished: BT-01; fallback COTS Volz DA 26 (aerospace, quote)"),
+ ("Actuators outboard elevons", "Volz DA 15-N-12-BLDC-250", "COTS (aerospace catalog, quote)", "ok"),
+ ("Servo horns and clevises", "HV70 aluminium 25T horn + M2 clevis (retail)", "COTS", "replaces the old machined horns; lug/pin hardware per wing thread"),
+ ("Cells and packs", "Molicel INR21700-P42A, hand-built 3S1P with nickel strip", "COTS cells, assembled in workshop", "spot-welded strip (hobby spot welder) and balance lead; no COTS 3S 21700 pack found with a 12 V-bus fit"),
+ ("Flight computer", "CubePilot Cube Orange+ Mini Set", "COTS", "ok"),
+ ("GNSS", "Matek SAM-M10Q-5883 x2", "COTS", "ok"),
+ ("RC links", "Happymodel ES900RX, EP1 (ExpressLRS)", "COTS", "confirm ELRS MAVLink telemetry on 2.4 GHz"),
+ ("FPV", "DJI O4 Air Unit Pro + Goggles N3", "COTS", "ok; operating temp 40 C limit"),
+ ("Voltage conversion", "Pololu D24V22F5 x2", "COTS", "ok"),
+ ("Power OR / current sense", "LTC4359 ideal diodes + shunt on a hand-assembled board", "COTS ICs, one small custom board", "amateur-buildable (MSOP on a COTS breakout or perfboard adapter); alternative COTS: two Holybro PM02D modules into Cube POWER1/POWER2 and one diode OR per servo rail"),
+ ("Air-data sensing", "MS5803-14BA pairs on COTS breakouts + COTS STM32 board running DroneCAN", "COTS parts, one custom node (NOT fully COTS)", "ArduPilot has no native driver for a 0-250 kPa total-pressure sensor; no COTS DroneCAN unit found. Needs firmware work: the one non-COTS item"),
+ ("Flight termination", "Arduino Pro Mini (ATmega328P) + MOSFETs on perfboard", "COTS modules, one custom board", "uses ArduPilot AFS heartbeat; fully hand-buildable"),
+ ("Probes", "machined 304 stainless Pitot-static tube per NACA TR 1135", "CUSTOM (lathe)", "amateur-buildable on a hobby lathe; COTS alternative: Aeroprobe is too heavy; calibrate by CFD"),
+ ("Harness", "M22759/32 wire, JST-GH, Micro-Fit, XT30, micro-D", "COTS parts, hand-made", "crimp with COTS tools"),
+ ("Dorsal fairing and pod", "3D-printed plug, GFRP wet layup (RF transparent)", "workshop-built", "glass (not carbon) over the antennas and window; pod can be CFRP away from antennas"),
+ ("Servo blisters", "3D-printed plug, GFRP/CFRP layup on the wing lower skin", "workshop-built", "wing thread owns skin layup"),
 ]

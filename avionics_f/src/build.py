@@ -2,6 +2,7 @@
 import json, os, sys, math, datetime
 sys.path.insert(0, os.path.dirname(__file__))
 import levers as LV
+import fpv as FP
 from model import *
 import data as D
 import matplotlib; matplotlib.use("Agg")
@@ -28,7 +29,7 @@ tw = {y: tmax(y) for y in (0.12, 0.15, 0.20, 0.25)}
 BL, AM, TE, CO, VI = "#2F6FEB", "#E0900A", "#139C84", "#D8492F", "#7A63DB"
 plt.rcParams.update({"font.family": "DejaVu Sans", "axes.edgecolor": "#E3E5E9", "axes.linewidth": 0.8, "axes.grid": True, "grid.color": "#E3E5E9", "grid.linewidth": 0.6, "axes.axisbelow": True})
 L = [l for l in R["levers"] if l["id"] not in ("L1b", "L3b")]
-fig, ax = plt.subplots(figsize=(8.2, 3.9)); SH={"L1":"Servos to HV70 (canard split)","L2":"Packs 7S P28A to 3S 35E","L2b":"BECs 12 V","L3":"GNSS to SAM-M10Q x2","L4":"Hardware line double count","L5":"Elevon lead (pending DLM)","L6b":"2nd canard encoder","L6":"Cube mini carrier","L7":"Harness (new, missing)"}; names = [l["id"] + "  " + SH[l["id"]] for l in L]; vals = [l["dkg"] for l in L]
+fig, ax = plt.subplots(figsize=(8.2, 3.9)); SH={"L1":"Servos to HV70 (canard split)","L2":"Packs 7S to 3S P42A (21700)", "L8":"FPV O4 Pro + fairing (new)","L2b":"BECs 12 V","L3":"GNSS to SAM-M10Q x2","L4":"Hardware line double count","L5":"Elevon lead (pending DLM)","L6b":"2nd canard encoder","L6":"Cube mini carrier","L7":"Harness (new, missing)"}; names = [l["id"] + "  " + SH[l["id"]] for l in L]; vals = [l["dkg"] for l in L]
 ax.barh(names[::-1], vals[::-1], color=[BL if v < 0 else CO for v in vals[::-1]]); ax.axvline(0, color="#0B0C0E", lw=0.8)
 ax.set_xlabel("mass change vs Rev E.6 bill (kg), negative saves", family="monospace", fontsize=8); ax.tick_params(labelsize=7)
 fig.text(0.01, 0.01, "Source: avionics_f/out/levers.json; harness is an addition missing from the bill.", fontsize=6.5, family="monospace", color="#5B6068"); fig.tight_layout(rect=(0, 0.03, 1, 1)); fig.savefig(os.path.join(FIG, "fig1_levers.png"), dpi=170); plt.close(fig)
@@ -66,6 +67,9 @@ sheet("FMEA", ["Item", "Mode", "Effect", "Detection", "Mitigation", "Severity"],
 sheet("Bench", ["Test", "Procedure", "Pass/fail"], D.BENCH, [26, 110, 70])
 ws = sheet("Parts", ["Ref", "Item", "Part number", "Qty", "kg each", "kg total", "Datasheet / source", "Status"], [(p[0], p[1], p[2], p[3], p[4], None, p[5], p[6]) for p in D.PARTS], [10, 36, 50, 6, 9, 9, 80, 60])
 for i in range(2, ws.max_row+1): ws["F%d" % i] = "=D%d*E%d" % (i, i)
+sheet("FPV_link", ["Case", "Slant km", "FSPL dB", "Margin dB (DJI 15 km claim, 10 dB derate)"], [(r["case"], round(r["d_km"], 1), round(r["fspl_dB"], 1), round(r["margin_dB"], 1)) for r in FP.rows], [44, 10, 10, 40])
+sheet("FPV_camera", ["x_cam m", "height m", "mode", "tilt deg", "canard down deg", "canard side deg", "half V deg", "half H deg", "canard in view"], [(c["x_c"], c["dz"], c["mode"], c["tilt"], round(c["canard_down_deg"], 1), round(c["canard_side_deg"], 1), round(c["half_v"], 1), round(c["half_h"], 1), c["canard_in_view"]) for c in FP.cam], [9, 9, 30, 9, 14, 14, 10, 10, 14])
+sheet("COTS", ["Item", "Pick", "Class", "Note / action"], D.COTS, [34, 52, 34, 100])
 sheet("Packaging", ["ID", "Item", "Qty", "L mm", "W mm", "H mm", "kg each", "Vol cm3 (each x qty)", "Source"], [(i[0], i[1], i[2], i[3], i[4], i[5], i[6], round(i[2]*i[3]*i[4]*i[5]/1000, 1), i[7]) for i in D.ITEMS] + [("", "Servos:", "", "", "", "", "", "", "")] + [(s[0], s[1], 1, s[2], s[3], s[4], 0, round(s[2]*s[3]*s[4]/1000, 1), s[5]) for s in D.SERVO_ENV], [8, 60, 5, 8, 8, 8, 9, 14, 90])
 wb.save(os.path.join(ROOT, "avionics_f", "SSRC1_RevF_Avionics_Workbook.xlsx"))
 # ---------- markdown ----------

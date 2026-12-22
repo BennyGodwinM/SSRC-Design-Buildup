@@ -41,3 +41,25 @@ R (2100 K with late outer-layer fuel, 0.8 mm liner +0.40, C-D nozzle +0.15, fuel
 | 369.5 | 81 / 32 | 97 / 18 | 99 / 18 | 94 / 35 | 99 / 25 | 99 / 39 |
 **Verdict: full R is not net positive once drag is within about 30 N of 400 N; it only helps below that recovery, and at the best case it gives 18 % joint against 32 % baseline, because the +0.7 kg costs 25 points of mass probability and the dash saturates. The joint with R peaks near D9 about 430-440 N at 13 % (vs 7 % baseline), which is the region where R is a rescue, not an optimum. R-lite (8 % rating plus nozzle Cv, +25 N, +0.05 kg) is net positive everywhere (joint 16 % at 429.5 N vs 7 %, 28 % at 399.5 N vs 19 %, 35 % at 369.5 N vs 32 %); the liner and late-fuel part (+24 N for +0.4 kg) is positive only above about 430 N.** Thrust-only gains (no mass) would peak the joint at 39 %, which shows the mass cost is the issue: the 8 % rating is free in mass but is Gate B (burst margin Ti 1.23, Al 1.08).
 Baseline thrust check at M1.05, 9 km: PR #92 baseline P10/P50/P90 420/446/479 N; chain deterministic thrust 493 N (no Reynolds loss, no prior); my Monte-Carlo median with the mid Reynolds loss and the wide prior is 397 N, 11 % below their P50: part of why my dash probabilities sit below the afterburner thread's (99 % at 9 km). Reheat fuel flow 17.4 g/s (not the booked 21.2) saves about 0.07 kg of fuel over 20 s; not booked.
+
+## Update 10:40Z: corrected rating law (revG2/thrust_fix.py -> revG2/out/thrust_fix.json)
+Finding: `P550RG.rating_gain` 1.12 and the Monte-Carlo uplift U(0.5,1) x 0.12 (x1.06-1.12) correspond to a 4 % rating on the deck law (1.04^2.9 = 1.12) and then halve it; G.0 specifies 6 %, which on the deck law (thrust ~ N^k, k 2.6-3.5, PR #92) is x1.16-1.23 (8 % is x1.22-1.31). Every dash number above (and in the earlier tables) used the old x1.06-1.12, i.e. it was a 4 % rating at half realisation: median thrust at M1.05, 9 km, mid Reynolds 397 N (the afterburner thread reproduced it), against 437 N with the deck law at 6 %, 471 N for R-lite (8 % + nozzle Cv +8 N), 495 N with the tapered 2100 K liner (+24 N). Params and `engine.py` are unchanged (frozen G.2 rc1); the corrected law is in the scripts only and goes into engine.py for G.2 final.
+Reheat haircut: the triangular realisation tri(0.75, 0.92, 1.08) of the cycle reheat gain (median 0.92) is kept in the main table. Justification is weak: the reheat model is -8 % vs J85 and -25 % vs TJ-90 data already (customengine), and ABM efficiency is 0.89 P50 (0.98-1.0 in model B). I show both; a first-of-kind small reheat plus the nozzle two-position and the 0.89 efficiency justify some haircut, not a large one.
+Dash / joint (%, mid Reynolds, 9 km; mass P(<=25) 46 % at +0 kg, joint = mass x dash x 0.86 rig priors). Columns: old rating (= 4 %) | 6 % deck law | R-lite 8 % + Cv (+0.05 kg) | R-lite + tapered 2100 K (+0.15 kg):
+Haircut 0.92:
+| D9 N | old | 6 % | R-lite | R-lite + 2100 K |
+|---:|---|---|---|---|
+| 478.5 (externals) | 2/1 | 16/6 | 40/15 | 65/22 |
+| 440 (clean CFD) | 14/6 | 44/17 | 78/29 | 93/32 |
+| 429.5 | 19/8 | 57/22 | 87/33 | 96/33 |
+| 399.5 | 46/18 | 85/34 | 99/37 | 100/34 |
+| 384.5 | 66/26 | 94/37 | 100/38 | 100/34 |
+No haircut:
+| D9 N | old | 6 % | R-lite | R-lite + 2100 K |
+|---:|---|---|---|---|
+| 478.5 | 4/2 | 21/8 | 56/21 | 77/27 |
+| 440 | 19/7 | 62/24 | 87/33 | 96/33 |
+| 429.5 | 30/12 | 73/29 | 91/34 | 98/34 |
+| 399.5 | 63/25 | 92/36 | 99/37 | 100/34 |
+Full Reynolds (haircut 0.92), 9 km: 478.5 N: 10/4, 29/11, 45/16 (6 %, R-lite, R-lite + 2100 K); 429.5 N: 39/15, 69/26, 87/30; 399.5 N: 67/26, 91/34, 98/34. At 8 km the dash is 5-10 points lower (6 %, haircut, mid: 440 N 35 %, 399.5 N 78 %).
+Conclusions: (1) with the corrected 6 % rating the dash closes at about 400 N (85 %), i.e. needs about 40 N of drag recovery from the CFD clean value and about 80 N from the externals-included 478.5 N; before it needed 90-100 N. (2) The joint is now limited by mass (46 %) and the rig priors: its ceiling is 0.46 x 0.86 = 40 %; R-lite saturates the dash at 399.5 N (37 %), and the 2100 K liner costs 0.1 kg of mass points for no gain beyond 429 N. (3) The 6 % rating itself is Gate B (cost model: 6 % 0.45, 4 % 0.30, none 0.25); the old column is the 4 % outcome, and without any rating the dash is far lower. The 8 % rating (burst margin Ti 1.23, Al 1.08) should be treated as a stretch.

@@ -26,3 +26,7 @@ apt repo https://dl.openfoam.com/repos/deb (key https://dl.openfoam.com/pubkey.g
 
 ## Update 23:00Z (coordinator)
 - gear_c dropped. Queue 10 runs only dc_gear_d3b after gear_d3 finishes. The CAD part-set skin (skin_G2_long.json) is now authoritative; the CAD thread will export a CFD-ready OML of that skin with gear_d3b. Next case for a successor: jet-on dash drag at M1.05, 8 km, alpha 0 on that OML with the cone plume (item plumeC, M1.05 jet exit radius 47 mm swelling to 55 mm) and compare with the 226 N cone-plume baseline (total, plume included; airframe-only 212.9 N). Steps: copy the CAD export, add a body/CFG entry in ext_geom.py/run.py (pattern: dc_gear_d3 in run.py CFG, CADDIR_GEAR in ext_geom.py), run `abase <cfg> 1.05` (about 80 min) with `--tag g2c --alt 8000`, then split_dc.py.
+
+## Update 23:55Z
+- gear_d3 (+75.1 N): by x band on wing-labelled faces, +66 N at x 1.90-2.00 m (front face of the wing-root bulge), cover about +9 N, aft bulge +12 N. split_dc.py now writes wing_label_by_x_N and wing_label_by_y_N for such comparisons.
+- d3b was killed at 7 ms (superseded). Queue 12 (cfd/dragcut_queue12.sh) runs dc_gear_d3c (gear_d3c_cadskin, bulge 9.3 mm, 60 mm blends) then dc_gear_d3cT (grown tail, area_curve_G2_long_tail.csv = long body csv + CAD tail growth, peak +23.6 cm2 at x 2.45 m, with d3c fairings; owner needs +3 N resolution, low priority). Owner target: gear case at most +40 N over the 215.7 N baseline.

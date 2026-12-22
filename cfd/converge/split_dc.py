@@ -23,6 +23,8 @@ def run(case_name, alt, M, csv="/mnt/project-files/cadasm/g2/area_curve_G2_long.
     bd = lab == "body"
     for lo, hi in ((0, .12), (.12, .25), (.25, 1.10), (1.10, 1.80), (1.80, 2.30), (2.30, 2.56), (2.56, 9)):
         m = bd & (c[:, 0] >= lo) & (c[:, 0] < hi); out["body_by_x_N"][f"{lo}-{hi}"] = float(Dx[m].sum())
+    wg = lab == "wing"; out["wing_label_by_x_N"] = {f"{lo:.2f}-{lo+0.1:.2f}": float(Dx[wg & (c[:, 0] >= lo) & (c[:, 0] < lo + 0.1)].sum()) for lo in np.arange(1.5, 2.4, 0.1)}
+    out["wing_label_by_y_N"] = {f"|y|{lo:.2f}-{hi:.2f}": float(Dx[wg & (np.abs(c[:, 1]) >= lo) & (np.abs(c[:, 1]) < hi)].sum()) for lo, hi in ((0, 0.081), (0.081, 0.15), (0.15, 0.3))}
     pl = lab == "plume"; out["plume_detail"] = {"side_N": float(Dx[pl & (c[:, 0] < L + 0.59)].sum()), "end_cap_N": float(Dx[pl & (c[:, 0] >= L + 0.59)].sum()), "end_cap_area_cm2": float(Ar[pl & (c[:, 0] >= L + 0.59)].sum() * 1e4 * 1.0)}
     out["cum_body_x"] = np.arange(0, L + 0.05, 0.05).tolist(); out["cum_body_N"] = [float(Dx[bd & (c[:, 0] < x)].sum()) for x in out["cum_body_x"]]
     json.dump(out, open(os.path.join(HERE, "results", f"splitdc_{case_name}.json"), "w"), indent=1); S.shutil.rmtree(os.path.join(case, "VTK"), ignore_errors=True); return out

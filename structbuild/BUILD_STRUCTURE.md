@@ -1,0 +1,163 @@
+# SSRC-1 Rev F.2: structural design basis and build instructions
+`REV F.2` · `DRAFT` · 2026-12-22 · Benny
+
+Report-ready sections for the detailed design package. US customary units first, SI in parentheses. Every number that is not computed here carries its source or the tag ASSUMED. Figures are in `structbuild/figs/`, numbers in `structbuild/out/` and `structlight/out/`, code in `structbuild/` and `structlight/`. Rules from Benny: buildable in an amateur workshop, COTS first, retractable gear, cut weight as the design matures.
+
+## 1. Scope and status
+| Item | Status | Where |
+|---|---|---|
+| Wing panel, patch, spars, ribs, elevon pivot panel | FE done (Rev F.1 geometry, wing unchanged in F.2) | Sec. 3.1 |
+| Tip-fin root fitting | Solid sub-model done; shell stays the margin basis | Sec. 3.2 |
+| Fin-case reliability (Monte-Carlo) | Rerun on F.2: P(MS<0) 33 % | Sec. 3.3 |
+| Joints: hot slip joint, side hatches | Rerun with F.2 loads | Sec. 3.4 |
+| Joints: wing-lug stand-off stack, fin saddle | Not rerun (see 3.4 for why) | Sec. 3.4 |
+| Canard: two HV70, stub shafts, bearings, mounts | Sized by hand | Sec. 3.5 |
+| Layup schedules, tooling, bonding, fasteners, proof and inspection | Written (this document) | Sec. 4 to 8 |
+
+## 2. Theory and design basis
+**2.1 Factors.** Limit load = highest load expected in service (6 g pull-up, dash gust, landing, chute 1.2 kips). Ultimate = 1.5 x limit (project factor, no further factors on composites). Margin of safety MS = allowable / applied − 1, evaluated at ultimate. Failure index FI = applied / allowable = 1 / (1 + MS).
+
+**2.2 Laminates.** Plies are unidirectional T700S-class carbon, t_ply = 0.005 in (0.125 mm), 0 deg along the span (Toray T700S data sheet; transverse and shear values ASSUMED typical). Classical laminate theory gives the membrane stiffness A = Σ Q̄_k t_k and the smeared modulus E_eq = A / t. A ply is checked by strain transformation: ε_ply = T ε_lam, σ_ply = Q ε_ply, then maximum stress in fibre and a Hashin-type matrix/shear interaction (`wingstruct/laminate.py`). Design allowables are the lot-average strengths times a knock-down of 0.55 (ASSUMED, replaced by coupon data, Sec. 7.1).
+
+**2.3 Sandwich.** The fuselage uses thin faces (t_f) on foam (t_c). Section properties: D ≈ E_f t_f (t_c + t_f)² / 2. Failure modes are face stress, core shear (Rohacell 51/71 allowable 1.3 MPa, 190 psi), wrinkling σ_w = 0.5 (E_f E_c G_c)^(1/3), and local dimpling. Buckling of a cylinder under bending uses the NASA SP-8007 knock-down (0.45 ASSUMED). The joints thread models the sandwich as a homogeneous shell with t_eq = √3 h and E_eq = 2 E_f t_f / t_eq (CalculiX S4 has no composite sections).
+
+**2.4 Temperature.** Recovery temperature T_aw = T∞ (1 + r (γ−1)/2 M²) with r = 0.89. At M 1.2 sea level T_aw = 288 K × (1 + 0.89 × 0.2 × 1.44) = 362 K (192 F, 89 C). The Tg rule (CMH-17: wet Tg − 28 C) therefore needs a wet Tg of at least 117 C (243 F) on the outer skin, and more near the engine bay. An epoxy that cures at 250 F (121 C) usually has a wet Tg near 230 F: use a 356 F (180 C) class prepreg, or post-cure the 250 F system at 356 F free-standing. The engine bay uses BMI or high-Tg skins with aerogel and Ti foil (fuel/thermal thread, PR #25).
+
+**2.5 Fastened joints.** Bolt shear V = F / n, bearing σ_br = V / (d t), checked against bearing allowables (7075 800 MPa; CFRP 450 MPa × 0.55 knock-down, ASSUMED). A bolt group reacting a couple M over arm a carries F = M / a per row. Bonded joints are limited by adhesive shear (ASSUMED 20 MPa, 2.9 ksi, for a 0.1 mm paste bond line at 200 F) and by peel; bolts are provided as a mechanical backup, not as the primary path, where Sec. 3.2 says so.
+
+## 3. Verification results
+### 3.1 Wing panel (Rev F.1 geometry; F.2 does not change the wing)
+`wingstruct/` CalculiX shell model, all ultimate cases. Minimum margin without fin loads **+1.35** (patch region, LC1-LC8). With the tip-fin loads superposed the governing case is FIN+LC2 (+6 g, M 1.1) at **+0.11** in the patch, 1.8 in (47 mm) inboard of the slot edge and 0.6 in (15 mm) ahead of the rear spar line. Mass per wing half: skin 0.037 kg, patch 0.059 kg, total panel 0.239 kg. Wing first bending frequency ≈ 229 Hz (Rev E.3 value; F.1 patch trim leaves modes unchanged within 1 %). Source: `structlight/MC_SENSITIVITY.md`, `structlight/out/wing_trials_F1.json`.
+
+### 3.2 Tip-fin root fitting, solid sub-model (new)
+Model `structlight/finfit.py`: C3D8I solid window y = 5.5-11.8 in (0.14-0.30 m), ξ = 0.20-0.62 with skins as laminate-equivalent orthotropic layers, Rohacell 71 core, 10-ply rear spar web, 8-ply double ribs at the slot edges (0.04 in, 1 mm), 0.08 in (2 mm) 7075 angles, 7075 root block, fin loads applied to the block (up + down fin ultimate: F = 72 / 1386 / −14 N, M = −131 N·m), boundary displacements taken from the global shell run of the same case (cut-boundary submodelling). Mesh 0.12 in (3 mm) and 0.08 in (2 mm) agree within 1.5 %.
+
+| Component (FI, ultimate) | LC2 | LC3 | LC8 |
+|---|---|---|---|
+| Wing patch, solid, bonded angles | 0.37 | 0.40 | 0.37 |
+| Wing patch, global shell (same load) | 0.90 | 0.76 | 0.89 |
+| Double rib | 0.14 | 0.14 | 0.12 |
+| 7075 angle | 0.21 | 0.22 | 0.22 |
+| 7075 fin block | 0.18 | 0.21 | 0.18 |
+| Bolts-only (no bond), patch / rib / angle | 3.3 / 2.9 / 1.1 | 3.3 / 2.8 / 1.1 | 3.2 / 2.9 / 1.1 |
+
+Findings (FIG 3.4):
+1. **The angles must be bonded, bolts are the backup.** With the adhesive neglected (rib 2 mm) the four M3 per edge carry up to 110 lbf (0.5 kN) each and the 0.04 in rib and the patch go to FI 2.9-3.3. With the 7075 angle bonded over the full 2.9 in (74 mm) x 0.26 in (6.5 mm) face to the rib, every component is below FI 0.4. The adhesive area per edge is 0.75 in² (480 mm²); at 2.9 ksi it carries 2,160 lbf (9.6 kN) against the 2,100 lbf (9.4 kN) couple force implied by Mx = 131 N·m over the 0.55 in (14 mm) slot (MS +0.02), so the bond is also thin: **use a 3-ply (0.015 in) wrap-around doubler tying the angle flange to the skin as well**, or make the angle 0.31 in (8 mm) deeper. This is flagged for the first-article test, Sec. 7.
+2. **The solid model does not replace the shell margin.** In a model with zero direct fin load the solid skin still shows FI 1.5 at y 10.5 in (0.266 m), 0.2 in (4 mm) ahead of the rear spar line. That hot spot is driven by the displacement boundary (global shell field mapped onto a thin 0.2 in wedge) and exists with the fin load removed, so it is a sub-model artefact, not a fin result; the patch value 0.37 is boundary-driven too. The shell value (MS +0.11) stays the margin basis, the solid result is used for the hardware (angle, block, rib, bolts) and for load path.
+3. Not modelled: adhesive peel, bolt preload, rib-to-skin fillet, thermal gradient. Open item.
+
+### 3.3 Fin-case reliability (Monte-Carlo, N = 20,000, F.2 rerun)
+Inputs: wing load σ 8 %, fin load σ 20 % (ASSUMED, the sideslip CFD will tighten it), ply thickness σ 3 %, allowable σ 8 %. Response surface from FE trials. **MS mean +0.14, P5 −0.25, P50 +0.11, P95 +0.61; P(MS<0) = 33 %.** Fin load carries 75 % of the spread (elasticity 1.07; allowable −1.00; ply thickness −1.10; wing load −0.08). Eight patch plies stay (coordinator decision); against limit load and mean allowable the probability of failure is about 1 × 10⁻⁵. Source `structlight/out/mc_sens.json`. The margin goes up when the sideslip CFD gives a lower fin load: MS 0.11 → 0.29 at −15 % fin load (FI scales 1.07 per unit fin load).
+
+### 3.4 Joints and local fittings (F.2 rerun)
+- **Hot/cold slip joint** (BMI shell to Ti aft tube, 15 degree sector, 24 fingers, `joints/slip.py`, 537 C tube): load flux 26.8 kN/m (Rev E 23.4 kN/m envelope + 3.4 kN/m for the 1.8 kN chute pull; the centre-fin yaw term is no longer a separate load with tip fins, kept as a conservative envelope). Stresses rise 9-10 % over Rev E.6. Adopted finger configuration (12 mm finger, L12): thermal + ultimate Ti peak 341 MPa, bolt-zone peak 716 MPa (762 MPa hot case) against Ti-6Al-4V 825 MPa: **MS +0.08 hot, was +0.19. This is thin: keep the hole-edge chamfer and require a bolt-hole drill jig (Sec. 6.5).**
+- **Side hatches** (Z4, 11.8 x 3.2 in, 0.30 x 0.08 m; loads M 346 N·m, V 1394 N from F.2 zone loads, Rev E 329 / 1396): uncut shell 54 MPa; open cut-out 488 MPa (buckling factor 0.98, fails); with 8 x 2 mm CFRP edge caps plus end bands 187 MPa, buckling factor 1.39 → MS +0.39 for buckling. Same result as E.6 within 3 %. The belly hatch is replaced by the pod cut-out (rim caps 16 x 4 mm plus end frames, `structlight/fus_f1.py`).
+- **Not rerun, carries over:** the wing aft-root stand-off stack (`joints/unit.py wing`) is a local 25 min model whose hot-face temperature (540 C) and loads (flange couple 4890 N, 923 N lift) were tied to the hot tube at x = 2.62 m. In F.2 the wing rear spar frame is at x = 2.09 m (82 in), in the engine bay 0.11 m ahead of the hot joint, so the temperature at the lug must come from the fuel/thermal thread before the model is rerun: **OPEN, owner fuel/thermal + this thread**. The fin saddle posts on the hot tube are obsolete (tip fins attach to the wing, Sec. 3.2).
+- **Main gear into wing-root frames** (x 1.72 m, one-wheel landing Fz 1099 N, Fx 275 N per leg, `analysis/gear/loads.json`): included in the F.1 fuselage FE (`structlight/fus_f1.py`, results `fus_f1_*.json`).
+
+### 3.5 Canard: two HV70 servos, stub shafts (new, hand sizing)
+The shaft cannot cross the 3.2 in (82 mm) duct, so each panel has its own stub shaft, bearing pair and servo (12.7 N·m total, 6.35 N·m per panel). Loads at 0.068 m² (Rev E sizing scaled by S / 0.035): limit panel normal force 45 lbf (101 N x 1.94 = 196 N), ultimate 66 lbf (295 N), overhang 2.4 in (60.8 mm), per-panel torque 1.4 / 2.7 / 3.9 N·m (mission / 6 deg / 10 deg).
+
+Equations (reactions of a bearing pair with spacing L, overhang a):
+R_out = N_ult (a + L) / L  and  R_in = N_ult a / L; shaft bending M = N_ult a = 17.9 N·m; σ = M c / I; τ = T c / J; σ_vm = √(σ² + 3 τ²).
+Annulus between duct (82 mm) and fuselage skin at x 0.70 m is 1.26 in (32 mm), so L ≤ 1.26 in. At L = 1.3 in (34 mm): R_out = 185 lbf (822 N), R_in = 118 lbf (527 N). The SKF 61800 (C0 585 N, canard thread) **fails on the outer bearing (MS −0.29)**. Required static rating C0 ≥ 830 N at the outer position (FIG 3.6). Options: (a) a 6000-class 10 x 26 x 8 deep-groove (C0 ≈ 1.9 kN, UNVERIFIED, check the supplier table), which fits in a 0.31 in (8 mm) wide pocket; (b) a 12 x 8 mm 17-4PH H1025 stub (σ_vm 137 MPa, MS +6.8) in a pair of 61801 bearings spaced 1.3 in; keep the shaft 10 x 8 mm (σ_vm 321 MPa, MS +2.3) if the bearing is the 6000 class. Stub mass 0.5-1.1 oz (14-31 g) each. Servo mount: HV70 output torque 6.35 N·m x 1.5 = 9.5 N·m reacted by a bolt couple on a 1.2-1.6 in (30-40 mm) arm: 27-36 lbf (119-159 N) per bolt pair: M3 A286 shear MS +26, bearing in 0.08 in (2 mm) 7075 mount plate MS +29, in a 0.04 in (1 mm) CFRP plate MS +3.7, so the mount plate is 7075 or a 3-ply local doubler. Result file `structbuild/out/canard_stub.json`.
+
+## 4. Part cards: layup schedules
+Ply angles: 0 deg = span (wing, fin, canard), axial (fuselage tube). Ply thickness 0.005 in (0.125 mm) unless stated. Orientation sequence listed bottom to top (tool side first). Prepreg: 356 F class, 0.005 in UD tape and 0.14 mm plain-weave fabric (Rock West; price and availability in `mfg/`). Core Rohacell 71 IG-F (wing, 4.7 lb/ft³, 75 kg/m³), Rohacell 51 IG-F (fuselage).
+
+### 4.1 Wing panel (each of 2) — FIG 3.1, 4.1
+| Element | Layup / material | Notes |
+|---|---|---|
+| Upper and lower skin | [+45, −45, 0, 0, −45, +45], 6 ply, 0.030 in (0.75 mm) | Symmetric, ±45 outer plies against fluttering (flutter screen needs the ±45 plies) |
+| Fin patch, both skins | Skin + 8 extra 0 deg plies inserted at mid-plane, 14 ply, 0.069 in (1.75 mm) | From ξ = 0.34 to 0.62, y = 3.9-9.8 in (0.10-0.25 m). Stagger ply drops 0.12 in (3 mm) per ply, shortest ply nearest the skin |
+| Core | Rohacell 71 IG-F hot-wire cut, 0.4-0.6 in (10-15 mm) thick root to mid span | Fill 55 % of box volume after cut-outs (ASSUMED) |
+| Front spar (30 % c) web | [+45, −45, 0, 0, −45, +45] | Cap bands 10 % chord wide, skin + 4 extra 0 ply |
+| Rear spar (62 % c) web | [+45, −45, 0×6, −45, +45], 10 ply, 0.049 in (1.25 mm) | Box closes here; extended through the fin root |
+| Pivot beam (75 % c) web | same 10-ply as rear spar | Carries the 3 elevon bearing lugs |
+| Ribs | [+45, −45, 0×4, −45, +45], 8 ply (0.04 in, 1 mm) | At the hinge stations and slot edges (double ribs), tip. Root rib 0.12 in (3 mm) |
+| Root doubler | 0.064 in (1.625 mm) CFRP, bolt-bearing | 12 M3 (2 rows of 6) into the wing-root frames |
+| Elevon pivot panel | Skin [+45, −45, 0, 0, −45, +45] on foam; ribs 6 ply | ±5 deg, 3 bearings per panel, 0.5 mm radial float |
+
+Check list: the document `wingstruct/build_docs.py` mentions 4-ply 0.5 mm root ribs while `params_ws.json` carries 8-ply; this section follows params (8 ply). Confirm with the wing owner. Outer 2 in (50 mm) of each wing is solid laminate (no foam) because the tip is 0.12 in (3 mm) thick (`DFM.md`), +0.01 kg per half.
+
+### 4.2 Tip fins (up and down, each side)
+Skin: 12 ply, 0.059 in (1.5 mm) solid, **PROPOSED** [+45, −45, 0, 0, 0, 0]s with the 0 deg plies along the fin height; confirm with the fin thread flutter check (ratio 1.14 at the screen). t/c 3 %, root 0.19 in (4.8 mm) thick, up fin 0.0327 m² each (mass 0.29 kg), down fin smaller (0.095 kg total per side). Root fitting: Sec. 3.2 (7075 block, two 0.08 in angles, four M3 per edge plus bond, wrap-around doubler). No core: laminate cured between two machined plates (Sec. 5).
+
+### 4.3 Canard panels (each of 2)
+CFRP skins 2 x 0.020 in (0.5 mm = 4 ply [+45, −45, −45, +45]) on 3.7 lb/ft³ (60 kg/m³) foam, root tang 0.4 oz (12 g) pinned to the 17-4PH stub shaft. Panel mass 0.045 lb (20.7 g) at 0.035 m², x1.94 at 0.068 m² (0.04 kg). Stub shaft, bearings and servo mount per Sec. 3.5. Panel stiffness at 0.14 m exposed span needs the flutter recheck (CANARD_F2.md).
+
+### 4.4 Fuselage shell (lean2, Rev F.2 zones) — FIG 4.2
+| Zone | x range, in (m) | Skin | Frames |
+|---|---|---|---|
+| Z1 nose + lip | 0-13.8 (0-0.35) | 2 ply QI | Pitch 14 in (0.35 m), CFRP 6 x 6 x 1 mm; Al 7075 lip ring x < 5.9 in (0.15 m) |
+| Z2 avionics, canard, pod | 13.8-39.4 (0.35-1.00) | 1-ply faces (0.14 mm) on 1.0 mm Rohacell 51 | Pitch 21.7 in (0.55 m); canard stub frame at x 27.6 in (0.70 m), Al 7075; pod rim caps 16 x 4 mm CFRP at the cut-out x 0.40-0.92 m plus end frames |
+| Z3 fuel bay | 39.4-57.1 (1.00-1.45) | 1-ply faces on 1.2 mm core | Pitch 21.7 in; 4 annular bladders in the 8 mm (5.5 mm bump) annulus |
+| Z4 engine bay | 57.1-86.6 (1.45-2.20) | 1-ply BMI/high-Tg faces on 1.2 mm core + 3 mm aerogel | Pitch 13.8 in (0.35 m), CFRP frames 6 x 8 x 1 mm, Ti mount rings; main gear at x 1.72 m tying into the wing-root spar frames at x 1.86 and 2.09 m (7075 band 2.5 x 25 mm + waterjet CFRP plate) |
+| Z5 aft tube | 86.6-92.4 (2.20-2.35) | Ti-6Al-4V 0.4 mm (0.3 mm proven by hand check: buckling MS +10) | Ti rings 6 x 6 x 0.5 mm, pitch 5.9 in (0.15 m); chute hardpoint at the tail frame, 1.8 kN ultimate |
+| Z6 hot tail | 92.4-98.4 (2.35-2.50) | Inconel 625, 0.4 mm (0.25 mm proven: buckling MS +242 hand) | same rings |
+
+Faces: single plain-weave ply 0.0055 in (0.14 mm), quasi-iso by bias cut. Local 2-3 ply face patches at hatches (Sec. 3.4). Duct: 0.3 mm CFRP rings and 0.5 mm collapse-proof tube; engine mounts T02/T03 Ti.
+
+### 4.5 Hatches and cut-outs
+Side hatches: 11.8 x 3.2 in, corner radius 0.31 in (8 mm), edge caps 8 x 2 mm CFRP (restores I), end hoop bands 2.5 mm x 8 mm, door with 4 M3 per side (quarter-turn latches optional, +0.03 kg). Pod cut-out: rim caps 0.63 x 0.16 in (16 x 4 mm) CFRP, end frames 0.04 in (1 mm) CFRP ring, fairing separate.
+
+## 5. Tooling and mould approach (amateur workshop) — FIG 5.1
+Reference shop: vacuum bag and oven or hot box to 356 F, freezer for prepreg, hobby CNC router (about 2 x 3 ft), manual lathe and mill, TIG welder, spot welder, resin and filament printers, hot-wire foam cutter, impulse sealer, and waterjet or laser parts bought in (DFM.md).
+| Part | Tool | Build |
+|---|---|---|
+| Wing panel | Two-part CNC tooling-board mould (epoxy block 50-70 lb/ft³), surface sealed, release agent, 4 alignment pins | Foam core hot-wired from templates; spar and rib webs laid flat and bonded; skins laid in each half, core and webs closed into the mould, vacuum bag over the clamped halves, cure |
+| Tip fin | Two machined tooling plates, clamp bolts | 12 ply laid in each plate, closed on the root fitting block, cured under clamp pressure; thickness survey on first part (target 0.002 in, 0.05 mm, tolerance 0.1 mm) |
+| Canard panel | Two-part board mould | As wing, 4-ply skins |
+| Fuselage shell | Two female half-moulds (upper and lower, or four quarter shells in Z2-Z4) from CNC foam over a fibreglass skin | Face ply, core strips with butt joints filled by micro-balloon epoxy, second face ply, vacuum bag; halves bonded along 0.4 in (10 mm) longeron flanges |
+| Frames, doublers, hatch doors | Waterjet CFRP plate 1-3 mm (bought) | Drilled in a printed jig, bonded |
+| Duct | Mandrel (rolled aluminium tube or wax core), wet-out as 2 plies | Cured on the mandrel |
+| Aft Ti and Inconel tubes | Bought welded blank (outsourced) or rolled sheet with a lap seam (+0.11 kg) | Cut, formed on slip rolls, fitted to rings |
+| Engine mount rings | CNC machined from Ti plate (outsourced) | Hat section 8 x 12 mm, web 1 mm minimum |
+
+Mould quality rules: no steps on the aerodynamic surface larger than 0.004 in (0.1 mm); sealed and polished mould; gelcoat or two coats of release; trim line scribed. Tool temperature rating above the cure temperature (epoxy tooling board 356 F, check the grade).
+
+## 6. Process instructions
+**6.1 Kitting and storage.** Prepreg stored at 0 F (−18 C), out time logged (ASSUMED 3 weeks at room temperature for OOA tape). Thaw sealed to room temperature before opening. Cut plies with a plotter or a hand template, mark ply number and fibre angle on each, kit each part into a bag.
+
+**6.2 Layup.** Clean mould, release, place plies in the order of Sec. 4, debulk every 3 plies for 5 minutes at 25 inHg (85 kPa) vacuum. Ply drops staggered 0.12 in. Peel ply on bond surfaces. Witness coupon: a 12 x 12 in flat panel of the same layup in the same bag.
+
+**6.3 Bagging and cure.** Breather over peel ply and release film, edge breather every 3 in, bag, check leak rate below 1 inHg in 5 min. Cure per FIG 6.1 (supplier schedule governs); thermocouple on the thickest section (root patch next to the thin tip, thermal lag) and one in the oven; cool below 140 F under vacuum before releasing.
+
+**6.4 Bonding.** Surfaces: peel ply removed immediately before bonding, or abrade with 180 grit, wipe with isopropyl alcohol. Adhesive: two-part structural epoxy paste or film, rated for the local temperature, 3 % glass beads of 0.005 in (0.13 mm) to set bond-line thickness; clamp or bag pressure 5 psi (35 kPa), cure per data sheet. No bonded joint near the engine bay without a heat-rated adhesive (200 F or above).
+
+**6.5 Fasteners.**
+| Location | Fastener | Callout |
+|---|---|---|
+| Wing root to frames, 12 per wing | M3 A286 socket head, bearing washers 7075 | Torque 8 lbf·in (0.9 N·m) ASSUMED; all-metal locknut or safety wire above 250 F; drill through a printed jig |
+| Fin fitting, 4 per edge | M3 A286, in addition to bond | Bond first (Sec. 3.2), then bolt; torque 8 lbf·in |
+| Fuselage circumferential joints, 24 per flange; hot joint 48 | M3 A286 / Ti M3 on the hot joint | Drill with a jig, 1.5 D edge distance; hot joint holes chamfered |
+| Hatch doors, 4 per side | M3 or quarter-turn | Captive nut plate |
+| Servo mounts, canard | M3 A286 into 7075 plate | Thread locker only on cold side |
+| Gear | Bought ER-200 retracts and 90 mm oleos, bolted to wing-root frames | Per supplier torque; one-wheel landing Fz 1099 N, Fx 275 N |
+| Chute hardpoint | 7075 eye on tail frame, 1.8 kN ultimate | Proof 1.2 kN limit |
+
+## 7. Proof testing and inspection per part
+**7.1 Coupons.** With every batch: 6 plies tension strip coupons (0 and 90 deg) and a short-beam shear coupon from the witness panel, tested on a bench with a luggage scale or hydraulic jack and digital gauge. Required: 0 deg tension ≥ 0.55 × 2860 MPa equivalent after the layup knock-down; otherwise the batch fails and the margin tables are recomputed with the measured value. Fibre volume by burn-off: 55-62 %.
+**7.2 Per part.**
+| Part | Inspection | Proof / acceptance |
+|---|---|---|
+| Wing panel | Weigh (±5 % of 0.239 kg half), tap test all bond lines, thickness gauge at 8 points, root-bolt hole check, mould mark | Proof at limit on a six-pad whiffle tree: 154, 145, 132, 115, 91, 51 N per pad root to tip, 688 N (155 lbf) per wing (FIG 7.1); tip deflection within ±15 % of FE; no tap change after. First article to 150 % (1,030 N) on a spare |
+| Tip fin | Weigh, thickness survey 0.1 mm, fitting bond coverage (tap) | Side-load proof 100 % limit (≈ 924 N, 208 lbf, combined up + down fin) applied at the fin centroid, 1 in dial gauge at the fin tip; first article to 150 % on a spare |
+| Canard panel and stub | Backlash < 0.5 deg at the horn, free rotation with bearing pair, shaft fit 0.0005 in | Hang a 66 lbf (295 N) load at 2.4 in on the panel root: no permanent set; servo stall at 6.35 N·m holds the horn |
+| Fuselage shell | Weigh, tap test sandwich, hatch fit | Pseudo-test panel (4 ft strip) in 3-point bend to local buckling to confirm the 0.45 knock-down; hatch cut-out at limit with caps |
+| Frames, gear mounts | Bond coverage, bolt hole location | Gear mount 1,099 N vertical + 275 N drag on the bolted fitting |
+| Chute hardpoint | Weld or bond coverage | 1.2 kN pull proof, spare to 1.8 kN |
+| Hot joint | Hole chamfer, finger gap | Thermal soak to 700 F, fit check cold |
+**7.3 Acceptance gate.** No flight part flies until: coupon test passed, mass within 5 % of the bill, proof test passed, no tap indication. Rejected parts are kept to calibrate the tap test.
+
+## 8. Open items
+1. Coupon allowables (7.1) replace every ASSUMED knock-down.
+2. Fin side load: sideslip CFD from the CFD thread; refine P(MS<0) = 33 % (Sec. 3.3).
+3. Wing aft-root lug temperature in the engine bay and unit-stack rerun (Sec. 3.4); slip-joint hot-case margin +0.08.
+4. Solid fin-fitting model: adhesive peel and a clean boundary treatment (an artefact in the 6-ply skin behind the fin, Sec. 3.2); first-article test before flight.
+5. Servo-stall hinge moment and flutter at the 0.068 m² canard (CANARD_F2.md); bearing C0 values to verify.
+6. Mass lines: new stub shafts (about 0.06 lb, 28 g total), patch and doublers; tell the mass thread.
+
+Sources: Toray T700S data sheet; HexPly 8552 data sheet; Evonik Rohacell data (via Rock West table); SKF catalogue (61800, 6000-class: verify); NASA SP-8007; CMH-17 Tg rule; MMPDS-class typical values for 7075-T6 and Ti-6Al-4V (all as cited in `wingstruct/params_ws.json` and `src/ssrc/fus_core.py`).
+
+`Benny` · 2026-12-22 · FIG/TBL numbers refer to `structbuild/figs/`

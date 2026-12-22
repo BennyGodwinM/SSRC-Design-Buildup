@@ -14,7 +14,7 @@ from wingstruct.laminate import Laminate
 from wingstruct import run_static
 
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, "out"); os.makedirs(OUT, exist_ok=True)
-Y0, Y1 = 0.14, 0.30; XI0, XI1 = 0.20, 0.62
+Y0, Y1 = 0.14, float(os.environ.get("FF_Y1", 0.30)); XI0, XI1 = 0.20, 0.62
 CORE = (0.16, 0.27, 0.22, 0.60)   # y0, y1, xi0, xi1 of the region where the solid index replaces the global one
 NB = 3                       # boundary rows excluded from FI
 T_OUT = 0.375e-3            # outer surface sits this far outside the global shell plane
@@ -175,7 +175,7 @@ def boundary_u(sub, fem, Uglob):
     free = set(n for e in sub.el if e["kind"] in ("block", "angle") or (e["kind"] == "rib") for n in e["n"])
     for (i, j, l), n in sub.nid.items():
         if n not in sub.used or n in free: continue
-        if i in (0, sub.nx-1) or j in (0, sub.ny-1):
+        if i in (0, sub.nx-1) or j == 0 or (j == sub.ny-1 and Y1 < sub.g.semi-1e-6):
             x, y, z = sub.xyz[n]; th2 = g.th(y, sub.XI[i])/2
             a = fu(x, y); b = fl(x, y)
             if a is None or np.any(np.isnan(a)) or np.any(np.isnan(b)): continue
@@ -200,7 +200,7 @@ def fi_elements(sub, S):
     for e in sub.el:
         if e["id"] not in S or e["kind"] in (None, "foam"): continue
         i, j, l = e["ij"]
-        if i < NB or i > sub.nx-2-1 or j < NB or j > sub.ny-2-NB: continue      # boundary rows (prescribed-displacement artefacts) are not evaluated
+        if i < NB or i > sub.nx-2-1 or j < NB or j > sub.ny-2-(NB if Y1 < sub.g.semi-1e-6 else 0): continue      # boundary rows (prescribed-displacement artefacts) are not evaluated
         xic = 0.5*(sub.XI[i]+sub.XI[i+1]); yc = 0.5*(sub.Y[j]+sub.Y[j+1])
         if not (CORE[0] <= yc <= CORE[1] and CORE[2] <= xic <= CORE[3]): continue   # outside the core the global shell indices are used
         s = np.mean(np.array(S[e["id"]]), axis=0); sxx, syy, szz, sxy, sxz, syz = s
@@ -215,6 +215,7 @@ def fi_elements(sub, S):
 def run_case(sub, fem_global_U, sign, tag, d):
     from_dir = d; os.makedirs(d, exist_ok=True)
     ub = boundary_u(sub, sub.fem, fem_global_U); ld = block_loads(sub, sign, sub.fem)
+    if os.environ.get("FF_NOLOAD"): ld = {}
     p = os.path.join(d, tag+".inp"); sub.write(p, ub, ld)
     r = subprocess.run(["ccx", "-i", tag], cwd=d, capture_output=True, text=True, timeout=1800)
     dat = os.path.join(d, tag+".dat")
@@ -227,7 +228,7 @@ def run_case(sub, fem_global_U, sign, tag, d):
             du = np.array(U[a])-np.array(U[b]); bolts.append(dict(edge=edge, Fx=1.0e8*du[0], Fy=3.5e8*du[1], Fz=1.0e8*du[2]))
     return fi, bolts, U
 
-def main(mode="bond", h=3e-3, tags=("LC2", "LC3", "LC8")):
+def main(mode="bond", h=3e-3, rib_t=1.0e-3, tag=""):
     g = WingGeom(); ws = g.ws; fem = WingFEM(g); cap = {}
     orig = run_static.summarize
     def summ(fem_, r, c, g_, ult):
@@ -236,13 +237,14 @@ def main(mode="bond", h=3e-3, tags=("LC2", "LC3", "LC8")):
         return o
     run_static.summarize = summ; run_static.WingGeom = lambda: g
     run_static.run(fem=fem, tag="finfit_glob", verbose=False)
-    sub = Sub(g, ws, mode=mode, h=h); sub.fem = fem
+    if os.environ.get("FF_PY1"): ws["structure"]["tipfin"]["patch"]["y1"] = float(os.environ["FF_PY1"])
+    sub = Sub(g, ws, mode=mode, h=h, rib_t=rib_t); sub.fem = fem
     # trial mesh to obtain used nodes
     out = {}
     for name, c in cap.items():
         sign = {"LC2": 1.0, "LC3": -1.0, "LC8": 1.0}[name[:3]]
         sub.write(os.path.join(OUT, "tmp.inp"), {}, {})
-        fi, bolts, U = run_case(sub, c["U"], sign, f"ff_{mode}_{name[:3]}", os.path.join(HERE, "fea", f"ff_{mode}"))
+        fi, bolts, U = run_case(sub, c["U"], sign, f"ff_{mode}{tag}_{name[:3]}", os.path.join(HERE, "fea", f"ff_{mode}{tag}"))
         # global FI outside the window (window x/y test on element centre)
         outside = {}
         for e, v in c["fi"].items():
@@ -258,9 +260,10 @@ def main(mode="bond", h=3e-3, tags=("LC2", "LC3", "LC8")):
         locs = [(e, round(v[0], 3), v[1], v[3], [round(float(q), 4) for q in np.mean([sub.xyz[n] for n in next(x["n"] for x in sub.el if x["id"] == e)], axis=0)]) for e, v in top]
         out[name] = dict(FI_solid_max=max(v[0] for v in fi.values()), FI_by_kind=by, FI_global_outside=gl_out, FI_global_inside=gl_in, top=locs, bolts=bolts)
         print(name, {k: out[name][k] for k in ("FI_solid_max", "FI_global_outside", "FI_global_inside")}, by, flush=True)
-    json.dump(out, open(os.path.join(OUT, f"finfit_{mode}_{int(h*1e3)}mm.json"), "w"), indent=1, default=float)
+    json.dump(out, open(os.path.join(OUT, f"finfit_{mode}{tag}_{int(h*1e3)}mm.json"), "w"), indent=1, default=float)
     return out
 
 if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) > 1 else "bond"; h = float(sys.argv[2])*1e-3 if len(sys.argv) > 2 else 3e-3
-    main(mode, h)
+    rt = float(sys.argv[3])*1e-3 if len(sys.argv) > 3 else 1.0e-3
+    main(mode, h, rt, os.environ.get("FF_TAG", "")+os.environ.get("SSRC_REV", ""))

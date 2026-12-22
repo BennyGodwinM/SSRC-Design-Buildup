@@ -21,233 +21,44 @@
   ]
  },
  "rigid_L20/thermal+ult": {
-  "vm_max_TI_MPa": 286.11455692759364,
-  "vm_boltzone_TI_MPa": 646.1830344788866,
-  "vm_max_BM_MPa": 130.6444994596948,
+  "vm_max_TI_MPa": 316.36523249594194,
+  "vm_boltzone_TI_MPa": 716.8437977955659,
+  "vm_max_BM_MPa": 139.79052087836448,
   "vm_boltzone_BM_MPa": null,
-  "vm_max_BD_MPa": 200.66432922995818,
-  "vm_boltzone_BD_MPa": 443.68801789512776,
-  "vm_p95_TI_MPa": 121.46976268374347,
+  "vm_max_BD_MPa": 208.56496319200718,
+  "vm_boltzone_BD_MPa": 493.6290814273904,
+  "vm_p95_TI_MPa": 129.97576890059273,
   "T_max_C": 537.0,
-  "u_max_mm": 0.9899209999999999,
+  "u_max_mm": 1.043773,
   "T_ti_at_bolt_C": 105.5683,
   "T_bmi_at_bolt_C": 91.0,
   "bolt_RF_N": [
    [
-    316.527562696768
+    348.26645333227594
    ],
    [
-    310.14283007874786
+    342.4218480800367
    ]
   ]
  },
  "rigid_L20/mech": {
-  "vm_max_TI_MPa": 265.20289241256756,
-  "vm_boltzone_TI_MPa": 615.5829233058854,
-  "vm_max_BM_MPa": 132.74699570801388,
+  "vm_max_TI_MPa": 292.2473810226146,
+  "vm_boltzone_TI_MPa": 685.8256544361362,
+  "vm_max_BM_MPa": 142.04034213562522,
   "vm_boltzone_BM_MPa": null,
-  "vm_max_BD_MPa": 188.57044316273834,
-  "vm_boltzone_BD_MPa": 438.7882451876878,
-  "vm_p95_TI_MPa": 91.70411543367268,
+  "vm_max_BD_MPa": 207.73835242407114,
+  "vm_boltzone_BD_MPa": 488.8159007471486,
+  "vm_p95_TI_MPa": 97.72181245986872,
   "T_max_C": 20.0,
-  "u_max_mm": 0.6303106,
+  "u_max_mm": 0.6303107,
   "T_ti_at_bolt_C": 20.0,
   "T_bmi_at_bolt_C": 20.0,
   "bolt_RF_N": [
    [
-    313.3596655048015
+    345.38701697521674
    ],
    [
-    312.9676312320998
-   ]
-  ]
- },
- "finger_L12/thermal": {
-  "vm_max_TI_MPa": 169.5573877495564,
-  "vm_boltzone_TI_MPa": 122.27389455308557,
-  "vm_max_BM_MPa": 10.181488082529524,
-  "vm_boltzone_BM_MPa": null,
-  "vm_max_BD_MPa": 66.1491913351519,
-  "vm_boltzone_BD_MPa": 95.90714363061663,
-  "vm_p95_TI_MPa": 69.67783047539669,
-  "T_max_C": 537.0,
-  "u_max_mm": 0.6133716,
-  "T_ti_at_bolt_C": 182.4847,
-  "T_bmi_at_bolt_C": 91.0,
-  "bolt_RF_N": [
-   [
-    52.970922864157274
-   ],
-   [
-    52.970922864157274
-   ]
-  ]
- },
- "finger_L12/thermal+ult": {
-  "vm_max_TI_MPa": 313.51616186304074,
-  "vm_boltzone_TI_MPa": 646.3333877232076,
-  "vm_max_BM_MPa": 130.6444994596948,
-  "vm_boltzone_BM_MPa": null,
-  "vm_max_BD_MPa": 235.7064297243103,
-  "vm_boltzone_BD_MPa": 448.3262911681537,
-  "vm_p95_TI_MPa": 154.17719701342887,
-  "T_max_C": 537.0,
-  "u_max_mm": 0.9869114,
-  "T_ti_at_bolt_C": 182.4847,
-  "T_bmi_at_bolt_C": 91.0,
-  "bolt_RF_N": [
-   [
-    337.1715302455302
-   ],
-   [
-    299.6791148379421
-   ]
-  ]
- },
- "finger_L12/mech": {
-  "vm_max_TI_MPa": 286.07539476825605,
-  "vm_boltzone_TI_MPa": 647.9892354414236,
-  "vm_max_BM_MPa": 132.74699570801388,
-  "vm_boltzone_BM_MPa": null,
-  "vm_max_BD_MPa": 199.1089005599005,
-  "vm_boltzone_BD_MPa": 463.40884776952987,
-  "vm_p95_TI_MPa": 102.40037304120169,
-  "T_max_C": 20.0,
-  "u_max_mm": 0.6364177000000001,
-  "T_ti_at_bolt_C": 20.0,
-  "T_bmi_at_bolt_C": 20.0,
-  "bolt_RF_N": [
-   [
-    303.7664512760766
-   ],
-   [
-    323.1520945931707
-   ]
-  ]
- },
- "finger_L20/thermal": {
-  "vm_max_TI_MPa": 66.56306032695332,
-  "vm_boltzone_TI_MPa": 55.661660380803966,
-  "vm_max_BM_MPa": 10.181488082529524,
-  "vm_boltzone_BM_MPa": null,
-  "vm_max_BD_MPa": 24.173035330791393,
-  "vm_boltzone_BD_MPa": 35.192034711051186,
-  "vm_p95_TI_MPa": 39.20354342156566,
-  "T_max_C": 537.0,
-  "u_max_mm": 0.6195111,
-  "T_ti_at_bolt_C": 105.6771,
-  "T_bmi_at_bolt_C": 91.0,
-  "bolt_RF_N": [
-   [
-    27.144541247389412
-   ],
-   [
-    27.144541247389412
-   ]
-  ]
- },
- "finger_L20/thermal+ult": {
-  "vm_max_TI_MPa": 478.4594224585948,
-  "vm_boltzone_TI_MPa": 757.7418874059629,
-  "vm_max_BM_MPa": 130.6444994596948,
-  "vm_boltzone_BM_MPa": null,
-  "vm_max_BD_MPa": 218.16270541642848,
-  "vm_boltzone_BD_MPa": 532.0404707225217,
-  "vm_p95_TI_MPa": 143.3792961781548,
-  "T_max_C": 537.0,
-  "u_max_mm": 0.9912479000000001,
-  "T_ti_at_bolt_C": 105.6771,
-  "T_bmi_at_bolt_C": 91.0,
-  "bolt_RF_N": [
-   [
-    269.90424166549144
-   ],
-   [
-    372.9905883869801
-   ]
-  ]
- },
- "finger_L20/mech": {
-  "vm_max_TI_MPa": 441.82573617857304,
-  "vm_boltzone_TI_MPa": 770.3038364364322,
-  "vm_max_BM_MPa": 132.74699570801388,
-  "vm_boltzone_BM_MPa": null,
-  "vm_max_BD_MPa": 224.98723706676793,
-  "vm_boltzone_BD_MPa": 545.04360869615,
-  "vm_p95_TI_MPa": 131.9266717105563,
-  "T_max_C": 20.0,
-  "u_max_mm": 0.6471934,
-  "T_ti_at_bolt_C": 20.0,
-  "T_bmi_at_bolt_C": 20.0,
-  "bolt_RF_N": [
-   [
-    250.06283477654608
-   ],
-   [
-    384.26430757822146
-   ]
-  ]
- },
- "finger_L30/thermal": {
-  "vm_max_TI_MPa": 66.93334226554673,
-  "vm_boltzone_TI_MPa": 39.68900952429212,
-  "vm_max_BM_MPa": 10.181488082529524,
-  "vm_boltzone_BM_MPa": null,
-  "vm_max_BD_MPa": 19.83254206473287,
-  "vm_boltzone_BD_MPa": 28.02652007109947,
-  "vm_p95_TI_MPa": 31.924487756362424,
-  "T_max_C": 537.0,
-  "u_max_mm": 0.6244227,
-  "T_ti_at_bolt_C": 92.48473,
-  "T_bmi_at_bolt_C": 91.0,
-  "bolt_RF_N": [
-   [
-    23.453781429333393
-   ],
-   [
-    23.453781429333393
-   ]
-  ]
- },
- "finger_L30/thermal+ult": {
-  "vm_max_TI_MPa": 674.9354398448505,
-  "vm_boltzone_TI_MPa": 962.7526843438866,
-  "vm_max_BM_MPa": 130.64449945479893,
-  "vm_boltzone_BM_MPa": null,
-  "vm_max_BD_MPa": 269.93335543148424,
-  "vm_boltzone_BD_MPa": 670.9294838456394,
-  "vm_p95_TI_MPa": 170.2151010905423,
-  "T_max_C": 537.0,
-  "u_max_mm": 0.9943036,
-  "T_ti_at_bolt_C": 92.48473,
-  "T_bmi_at_bolt_C": 91.0,
-  "bolt_RF_N": [
-   [
-    211.01081731485337
-   ],
-   [
-    476.0240313075937
-   ]
-  ]
- },
- "finger_L30/mech": {
-  "vm_max_TI_MPa": 608.5427873387207,
-  "vm_boltzone_TI_MPa": 976.4622322742633,
-  "vm_max_BM_MPa": 132.7469957573606,
-  "vm_boltzone_BM_MPa": null,
-  "vm_max_BD_MPa": 276.0841327402463,
-  "vm_boltzone_BD_MPa": 683.3833017509082,
-  "vm_p95_TI_MPa": 161.14815112502683,
-  "T_max_C": 20.0,
-  "u_max_mm": 0.6845665,
-  "T_ti_at_bolt_C": 20.0,
-  "T_bmi_at_bolt_C": 20.0,
-  "bolt_RF_N": [
-   [
-    189.00480433140407
-   ],
-   [
-    483.8707694989964
+    344.97962029818666
    ]
   ]
  },
@@ -273,23 +84,86 @@
   ]
  },
  "rigid_L20/thermal+ult/hot": {
-  "vm_max_TI_MPa": 393.05518617257195,
-  "vm_boltzone_TI_MPa": 738.8102504669231,
-  "vm_max_BM_MPa": 130.27733356612617,
+  "vm_max_TI_MPa": 418.62139949364854,
+  "vm_boltzone_TI_MPa": 809.3702453600854,
+  "vm_max_BM_MPa": 139.3945228981999,
   "vm_boltzone_BM_MPa": null,
-  "vm_max_BD_MPa": 291.88582802298055,
-  "vm_boltzone_BD_MPa": 498.2638905516816,
-  "vm_p95_TI_MPa": 141.4309007332328,
+  "vm_max_BD_MPa": 297.9747369212663,
+  "vm_boltzone_BD_MPa": 545.3735590682251,
+  "vm_p95_TI_MPa": 146.12975935084467,
   "T_max_C": 537.0,
-  "u_max_mm": 1.025068,
+  "u_max_mm": 1.078919,
   "T_ti_at_bolt_C": 370.14,
   "T_bmi_at_bolt_C": 120.0,
   "bolt_RF_N": [
    [
-    336.90251072081605
+    366.8943157644775
    ],
    [
-    298.1074556220062
+    331.57280060291436
+   ]
+  ]
+ },
+ "finger_L12/thermal": {
+  "vm_max_TI_MPa": 169.5573877495564,
+  "vm_boltzone_TI_MPa": 122.27389455308557,
+  "vm_max_BM_MPa": 10.181488082529524,
+  "vm_boltzone_BM_MPa": null,
+  "vm_max_BD_MPa": 66.1491913351519,
+  "vm_boltzone_BD_MPa": 95.90714363061663,
+  "vm_p95_TI_MPa": 69.67783047539669,
+  "T_max_C": 537.0,
+  "u_max_mm": 0.6133716,
+  "T_ti_at_bolt_C": 182.4847,
+  "T_bmi_at_bolt_C": 91.0,
+  "bolt_RF_N": [
+   [
+    52.970922864157274
+   ],
+   [
+    52.970922864157274
+   ]
+  ]
+ },
+ "finger_L12/thermal+ult": {
+  "vm_max_TI_MPa": 340.7999501494374,
+  "vm_boltzone_TI_MPa": 716.0562841974595,
+  "vm_max_BM_MPa": 139.79052087836448,
+  "vm_boltzone_BM_MPa": null,
+  "vm_max_BD_MPa": 243.55886838427742,
+  "vm_boltzone_BD_MPa": 498.5137203461192,
+  "vm_p95_TI_MPa": 161.07302319093412,
+  "T_max_C": 537.0,
+  "u_max_mm": 1.041186,
+  "T_ti_at_bolt_C": 182.4847,
+  "T_bmi_at_bolt_C": 91.0,
+  "bolt_RF_N": [
+   [
+    366.0304775143594
+   ],
+   [
+    334.46533483583914
+   ]
+  ]
+ },
+ "finger_L12/mech": {
+  "vm_max_TI_MPa": 313.15842783257426,
+  "vm_boltzone_TI_MPa": 718.3464795658915,
+  "vm_max_BM_MPa": 142.04034213562522,
+  "vm_boltzone_BM_MPa": null,
+  "vm_max_BD_MPa": 218.7338762071981,
+  "vm_boltzone_BD_MPa": 514.1642816221793,
+  "vm_p95_TI_MPa": 108.19197530319137,
+  "T_max_C": 20.0,
+  "u_max_mm": 0.6364177999999999,
+  "T_ti_at_bolt_C": 20.0,
+  "T_bmi_at_bolt_C": 20.0,
+  "bolt_RF_N": [
+   [
+    335.38340268425225
+   ],
+   [
+    355.52933942285244
    ]
   ]
  },
@@ -315,23 +189,86 @@
   ]
  },
  "finger_L12/thermal+ult/hot": {
-  "vm_max_TI_MPa": 409.0270343362095,
-  "vm_boltzone_TI_MPa": 692.6163871174952,
-  "vm_max_BM_MPa": 130.27733356612617,
+  "vm_max_TI_MPa": 411.54643202910637,
+  "vm_boltzone_TI_MPa": 762.4951461344723,
+  "vm_max_BM_MPa": 139.3945228981999,
   "vm_boltzone_BM_MPa": null,
-  "vm_max_BD_MPa": 289.3386932408495,
-  "vm_boltzone_BD_MPa": 478.524023157576,
-  "vm_p95_TI_MPa": 150.94557163064778,
+  "vm_max_BD_MPa": 296.5015762706206,
+  "vm_boltzone_BD_MPa": 527.9266395971798,
+  "vm_p95_TI_MPa": 157.7962323892938,
   "T_max_C": 537.0,
-  "u_max_mm": 1.006266,
+  "u_max_mm": 1.06054,
   "T_ti_at_bolt_C": 370.14,
   "T_bmi_at_bolt_C": 120.0,
   "bolt_RF_N": [
    [
-    381.89414147611643
+    407.7245969225091
    ],
    [
-    281.9216023202319
+    318.8131152009089
+   ]
+  ]
+ },
+ "finger_L20/thermal": {
+  "vm_max_TI_MPa": 66.56306032695332,
+  "vm_boltzone_TI_MPa": 55.661660380803966,
+  "vm_max_BM_MPa": 10.181488082529524,
+  "vm_boltzone_BM_MPa": null,
+  "vm_max_BD_MPa": 24.173035330791393,
+  "vm_boltzone_BD_MPa": 35.192034711051186,
+  "vm_p95_TI_MPa": 39.20354342156566,
+  "T_max_C": 537.0,
+  "u_max_mm": 0.6195111,
+  "T_ti_at_bolt_C": 105.6771,
+  "T_bmi_at_bolt_C": 91.0,
+  "bolt_RF_N": [
+   [
+    27.144541247389412
+   ],
+   [
+    27.144541247389412
+   ]
+  ]
+ },
+ "finger_L20/thermal+ult": {
+  "vm_max_TI_MPa": 494.805935952891,
+  "vm_boltzone_TI_MPa": 829.2664805943724,
+  "vm_max_BM_MPa": 139.79052087836448,
+  "vm_boltzone_BM_MPa": null,
+  "vm_max_BD_MPa": 237.9546838812682,
+  "vm_boltzone_BD_MPa": 582.4293247729913,
+  "vm_p95_TI_MPa": 151.08817873175207,
+  "T_max_C": 537.0,
+  "u_max_mm": 1.0452599999999999,
+  "T_ti_at_bolt_C": 105.6771,
+  "T_bmi_at_bolt_C": 91.0,
+  "bolt_RF_N": [
+   [
+    296.25772289212034
+   ],
+   [
+    407.93518323823497
+   ]
+  ]
+ },
+ "finger_L20/mech": {
+  "vm_max_TI_MPa": 457.88103382591294,
+  "vm_boltzone_TI_MPa": 841.8427130769148,
+  "vm_max_BM_MPa": 142.04034213562522,
+  "vm_boltzone_BM_MPa": null,
+  "vm_max_BD_MPa": 245.1155389241001,
+  "vm_boltzone_BD_MPa": 595.3834787883816,
+  "vm_p95_TI_MPa": 138.9670921490366,
+  "T_max_C": 20.0,
+  "u_max_mm": 0.6471934,
+  "T_ti_at_bolt_C": 20.0,
+  "T_bmi_at_bolt_C": 20.0,
+  "bolt_RF_N": [
+   [
+    278.26159569399636
+   ],
+   [
+    418.2414951816926
    ]
   ]
  },
@@ -357,23 +294,86 @@
   ]
  },
  "finger_L20/thermal+ult/hot": {
-  "vm_max_TI_MPa": 415.5998079660171,
-  "vm_boltzone_TI_MPa": 704.6656197070168,
-  "vm_max_BM_MPa": 130.27733356612617,
+  "vm_max_TI_MPa": 427.0314948272475,
+  "vm_boltzone_TI_MPa": 777.1128971436586,
+  "vm_max_BM_MPa": 139.39452289817896,
   "vm_boltzone_BM_MPa": null,
-  "vm_max_BD_MPa": 286.19346936888576,
-  "vm_boltzone_BD_MPa": 491.04506400801364,
-  "vm_p95_TI_MPa": 145.8673108346908,
+  "vm_max_BD_MPa": 292.74441694870967,
+  "vm_boltzone_BD_MPa": 541.855926463406,
+  "vm_p95_TI_MPa": 151.8852280560524,
   "T_max_C": 537.0,
-  "u_max_mm": 1.0268950000000001,
+  "u_max_mm": 1.080908,
   "T_ti_at_bolt_C": 370.14,
   "T_bmi_at_bolt_C": 120.0,
   "bolt_RF_N": [
    [
-    368.41810145505895
+    388.26597906539325
    ],
    [
-    344.92041435084843
+    382.5669372259873
+   ]
+  ]
+ },
+ "finger_L30/thermal": {
+  "vm_max_TI_MPa": 66.93334226554673,
+  "vm_boltzone_TI_MPa": 39.68900952429212,
+  "vm_max_BM_MPa": 10.181488082529524,
+  "vm_boltzone_BM_MPa": null,
+  "vm_max_BD_MPa": 19.83254206473287,
+  "vm_boltzone_BD_MPa": 28.02652007109947,
+  "vm_p95_TI_MPa": 31.924487756362424,
+  "T_max_C": 537.0,
+  "u_max_mm": 0.6244227,
+  "T_ti_at_bolt_C": 92.48473,
+  "T_bmi_at_bolt_C": 91.0,
+  "bolt_RF_N": [
+   [
+    23.453781429333393
+   ],
+   [
+    23.453781429333393
+   ]
+  ]
+ },
+ "finger_L30/thermal+ult": {
+  "vm_max_TI_MPa": 690.7799570711826,
+  "vm_boltzone_TI_MPa": 1035.0851887310641,
+  "vm_max_BM_MPa": 139.790520888693,
+  "vm_boltzone_BM_MPa": null,
+  "vm_max_BD_MPa": 291.27695341063213,
+  "vm_boltzone_BD_MPa": 721.5409498547338,
+  "vm_p95_TI_MPa": 176.97188940560358,
+  "T_max_C": 537.0,
+  "u_max_mm": 1.048046,
+  "T_ti_at_bolt_C": 92.48473,
+  "T_bmi_at_bolt_C": 91.0,
+  "bolt_RF_N": [
+   [
+    226.28488368971398
+   ],
+   [
+    511.96319290955665
+   ]
+  ]
+ },
+ "finger_L30/mech": {
+  "vm_max_TI_MPa": 624.4101090462996,
+  "vm_boltzone_TI_MPa": 1048.7063343284262,
+  "vm_max_BM_MPa": 142.04034218846348,
+  "vm_boltzone_BM_MPa": null,
+  "vm_max_BD_MPa": 297.16670100594007,
+  "vm_boltzone_BD_MPa": 733.990338611872,
+  "vm_p95_TI_MPa": 168.63973484415715,
+  "T_max_C": 20.0,
+  "u_max_mm": 0.6845666,
+  "T_ti_at_bolt_C": 20.0,
+  "T_bmi_at_bolt_C": 20.0,
+  "bolt_RF_N": [
+   [
+    205.8876087903303
+   ],
+   [
+    519.2551991634805
    ]
   ]
  },
@@ -399,23 +399,23 @@
   ]
  },
  "finger_L30/thermal+ult/hot": {
-  "vm_max_TI_MPa": 583.2668951740478,
-  "vm_boltzone_TI_MPa": 902.7915372063494,
-  "vm_max_BM_MPa": 130.27733356129767,
+  "vm_max_TI_MPa": 599.1551126242504,
+  "vm_boltzone_TI_MPa": 975.5067848999144,
+  "vm_max_BM_MPa": 139.39452289808906,
   "vm_boltzone_BM_MPa": null,
-  "vm_max_BD_MPa": 266.8115674037076,
-  "vm_boltzone_BD_MPa": 626.4171938910567,
-  "vm_p95_TI_MPa": 166.3662466394009,
+  "vm_max_BD_MPa": 272.7378341954406,
+  "vm_boltzone_BD_MPa": 677.3917403573196,
+  "vm_p95_TI_MPa": 172.23435325401687,
   "T_max_C": 537.0,
-  "u_max_mm": 1.0535290000000002,
+  "u_max_mm": 1.107271,
   "T_ti_at_bolt_C": 370.14,
   "T_bmi_at_bolt_C": 120.0,
   "bolt_RF_N": [
    [
-    335.4896133561892
+    345.3994402446716
    ],
    [
-    452.574700120568
+    490.3054507648813
    ]
   ]
  }

@@ -19,3 +19,11 @@ To do, in order:
 2. Rerun joints FE on F.1 (`joints/` per joints/HANDOFF.md: hatch, slip, unit, hinge, build_docs; the hot joint moves to x about 2.2 m, wing lug and fin fitting positions follow the wing LE 1.64 m; mains now on the wing-root frames).
 3. Build-ready structural content for the package thread: layup schedules per part (wing 6-ply [45,-45,0,0,-45,45] + patch, fins, canard, fuselage sandwich zones, duct, frames), tooling and mould approach for amateur workshops (see structlight/DFM.md), bonding and fastener callouts, proof-test and inspection steps per part, with figures (benny-brand skill; units US customary with SI in parentheses).
 Context note: this thread is near its 300k budget; start a fresh thread from this file and PR #76.
+
+## Thread 3 (2026-12-22, Rev F.2) — fin fitting, joints, build content
+Branch same (claude/project-thread-ygzap4, PR #76), F.2 (b0fae18) merged. Run with `SSRC_REV=F2`.
+- `structlight/finfit.py` (`python3 -m structlight.finfit bond|bolts <mesh mm> <rib mm>`, ~1 min, env FF_Y1/FF_PY1/FF_NOLOAD/FF_TAG): C3D8I solid sub-model of the fin fitting with displacement boundaries from the global shell. Bonded angles: all hardware FI <= 0.22; bolts-only: rib/patch FI ~3. Skin hot spot (FI 1.5 behind the fin) is a boundary artefact (persists with zero fin load), so the shell (MS +0.11, P(MS<0) 33 %) stays the margin basis. Results `out/finfit_*F2_*.json`.
+- `mc_sens` rerun on F2: unchanged (33 %). Joints: `HATCH_LOADS=structlight/out/zone_loads_F2.json python3 -m joints.hatch side`, `SLIP_N_FLUX=26.8e3 python3 -m joints.slip` done (slip hot-case bolt zone MS +0.08, was +0.19). Not rerun: wing-lug unit stack (needs lug temperature, rear spar frame now x 2.09 m in the engine bay), fin saddle obsolete.
+- `structbuild/`: `BUILD_STRUCTURE.md` (report-ready sections 1-8), `SSRC1_RevF2_Structure_Build.html` (`python3 -m structbuild.build_html`), `figs.py` (figures), `canard_stub.py` (two-HV70 stub shaft/bearing sizing: 61800 bearing fails on the outer position at the 32 mm annulus, needs C0 >= 830 N).
+- Open: sideslip CFD fin load, coupon allowables, lug temperature, proof of adhesive on the fin angles, 6000-class bearing C0 (unverified).
+- Clean after FE runs: `git checkout fuselage wingstruct/out/lc2_fields.json`; fea dirs are gitignored.

@@ -6,7 +6,7 @@ import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 from matplotlib.backends.backend_pdf import PdfPages
 from matplotlib.patches import Rectangle, Circle
 from . import oml3d as O
-D = os.path.join(O.OUT, "gear_d3")
+D = os.path.join(O.OUT, os.environ.get("G3_DIR", "gear_d3"))
 FZ, FD, FS = 578., 289., 258.
 Lp = 0.348; lat = 0.153; arm_base = 0.155           # pivot->axle length, lateral offset, rod length below tube bottom
 chk = {}

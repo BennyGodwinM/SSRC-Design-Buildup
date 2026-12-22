@@ -11,7 +11,7 @@ from .gearvar import wing_half_t
 from .study2 import make
 from .geard2 import nose_pocket
 S = O.S
-P = dict(xp=1.74, x0=1.66, xc0=1.70, xc1=1.95, xb0=2.035, xb1=2.135, x1=2.30, a_cover=0.028, b_cover=0.014, hf=0.030, wb=0.030, b_bulge=0.0123, y_leg=0.082, y_wheel=0.115, nose_x1=0.765)
+P = dict(xp=1.74, x0=1.66, xc0=1.70, xc1=1.95, xb0=2.035, xb1=2.135, x1=2.30, a_cover=0.028, b_cover=float(os.environ.get("G3_BCOVER", 0.014)), hf=0.030, wb=0.030, b_bulge=0.0123, y_leg=0.082, y_wheel=0.115, nose_x1=0.765)
 def prof_ellipse(a, b, n=21): t = np.linspace(-1, 1, n); return t*a, b*np.sqrt(np.maximum(1-t*t, 0))
 def prof_trap(hf, wb, b, n=21):
     y = np.linspace(-(hf+wb), hf+wb, n); d = np.where(np.abs(y) <= hf, b, b*0.5*(1+np.cos(np.pi*(np.abs(y)-hf)/wb))); return y, d
@@ -37,7 +37,7 @@ def build_side(g, sg, p=P):
     return cq.Solid.makeLoft(ws, True), X
 if __name__ == "__main__":
     R = json.load(open(os.path.join(os.path.dirname(O.OUT), "study2.json")))["long"]; g, _ = make("long", np.array(R["growth_mm"]))
-    B = O.build("long"); base = os.path.join(O.OUT, "long"); d = os.path.join(O.OUT, "gear_d3"); os.makedirs(d, exist_ok=True)
+    B = O.build("long"); base = os.path.join(O.OUT, "long"); d = os.path.join(O.OUT, os.environ.get("G3_DIR", "gear_d3")); os.makedirs(d, exist_ok=True)
     new = {}
     for sg, nm in ((1, "R"), (-1, "L")): new["MAINGEAR_FAIRING_"+nm], X = build_side(g, sg)
     new["NOSEGEAR_POCKET"], _ = nose_pocket(g, P["nose_x1"])
@@ -49,7 +49,7 @@ if __name__ == "__main__":
             for e in (".step", ".stl"): shutil.copy(os.path.join(base, n+e), f+e)
     asm = cq.Assembly()
     for n, s in bodies.items(): asm.add(cq.Workplane("XY").add(s), name=n)
-    asm.save(os.path.join(d, "G2_long_gear_d3_OML_assembly.step"))
+    asm.save(os.path.join(d, "G2_long_%s_OML_assembly" % os.environ.get("G3_DIR", "gear_d3") + ".step"))
     side = new["MAINGEAR_FAIRING_R"]; body = bodies["BODY_OML"]; wing = bodies["WING_R"]
     # exposed frontal area: max over x of section area outside body and above... approximate: section area minus the part inside the body OML (slice test)
     xs = np.linspace(P["x0"]+0.02, P["x1"]-0.02, 60); fro = []; wet = side.Area()/1e6*0.5

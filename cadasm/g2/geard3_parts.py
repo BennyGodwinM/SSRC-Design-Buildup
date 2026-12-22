@@ -6,7 +6,7 @@ from matplotlib.backends.backend_pdf import PdfPages
 from . import oml3d as O
 from .geard3_kin import P, We, Ws, kk, Th, phi, rot, ae, le, ls, Lleg, Rb
 from .gearvar import wing_half_t
-OUT = os.path.join(O.OUT, "gear_d3", "mech"); os.makedirs(OUT, exist_ok=True)
+OUT = os.path.join(O.OUT, os.environ.get("G3_DIR", "gear_d3"), "mech"); os.makedirs(OUT, exist_ok=True)
 mm = 1000.0
 def cyl(p0, p1, r):
     p0 = np.array(p0)*mm; p1 = np.array(p1)*mm; d = p1-p0; return cq.Solid.makeCylinder(r*mm, float(np.linalg.norm(d)), cq.Vector(*p0), cq.Vector(*d))
@@ -16,6 +16,17 @@ def box(c, size, u=(1, 0, 0), v=(0, 1, 0)):
     return cq.Workplane(pl).rect(size[0]*mm, size[1]*mm).extrude(size[2]*mm/2, both=True).val()
 # parts defined in the EXTENDED pose; the stowed pose = rotate about axis kk through P by Th (leg + oleo + unit rotor), knuckle fold phi on wheel/hub
 down = le; axle = ae
+
+SO_ = float(os.environ.get("G3_SO", 0.0))
+if SO_ > 0:   # pivot stands off the CAD skin: bonded parts are curved shells on the part-set skin (ctx r_oml), housing shifted outboard so its inner edge clears the blanket
+    from ..ctx import Ctx
+    _c = Ctx(refresh_master=False)
+    def skin_patch(xc, yc, sx, sy, t_in, t_out):
+        xs = np.linspace(xc-sx/2, xc+sx/2, 9)
+        ro = [(float(x)*mm, (_c.r_oml(float(x))+t_out)*mm) for x in xs]; ri = [(float(x)*mm, (_c.r_oml(float(x))-t_in)*mm) for x in xs]
+        ring = cq.Workplane("XY").polyline(ro+ri[::-1]).close().revolve(360, (0, 0, 0), (1, 0, 0)).val()
+        win = cq.Workplane("XY").box(sx*mm, sy*mm, 0.2*mm, centered=(True, True, False)).translate((xc*mm, yc*mm, -0.2*mm)).val()
+        return ring.intersect(win)
 parts = {}
 parts["MG-101 oleo outer tube 18x1.5 (7075-T6, custom)"] = ("CUSTOM", cyl(P+0.01*down, P+0.19*down, 0.009), 0.0415, "lathe/tube stock, 7075-T6 (gear review: keep 18 x 1.5, strut load 625 N, bending about 100 N.m); two guide bushings spaced >= 0.12 m (MG-116)")
 parts["MG-102 oleo rod 12 mm (Ti 6Al4V or 17-4)"] = ("CUSTOM", cyl(P+0.17*down, P+(Lleg-0.02)*down, 0.006), 0.038, "turned in workshop")
@@ -34,6 +45,19 @@ parts["MG-115 external belt band 360 deg, x 1.74, 0.8 x 20 mm (7075 or Ti; one p
 parts["MG-116 oleo guide bushings x2, PTFE-lined bronze, spacing >= 0.12 m"] = ("COTS", cyl(P+0.015*down, P+0.150*down, 0.0075), 0.006, "gear review: leg axis tilt 27 deg, side load 258 N ultimate; breakout test < 5 N; spacing 0.135 m in the 0.18 m tube")
 parts["MG-117 well lower-skin doubler 12-ply UD-heavy x 2.03-2.14, y 0.06-0.18, INSIDE the skin, hole 56 x 56 + 6-ply 24 mm rim (structure 10.17)"] = ("CUSTOM", box(np.array([2.085, 0.115, -(float(wing_half_t(2.085, 0.115))+0.0123)+0.0016+0.0008]), (0.110, 0.120, 0.0016)), 0.028, "structure 10.17: +0.056 kg both sides incl. the 6-ply rim; 12 plies UD-heavy 150 g/m2 about 1.7 mm on the INSIDE of the lower skin, frame around the 56 mm cut-out: outside the wheel disc (r 25) so the stack under the wheel is unchanged; outer surface and bulge height unaffected")
 parts["MG-110 Ti saddle (bonded, bolts secondary)"] = ("CUSTOM", box(P+np.array([0, 0, 0.002]), (0.040, 0.030, 0.003)), 0.020, "per structure BUILD_STRUCTURE 10.13; mass booked there")
+
+if SO_ > 0:
+    _k = list(parts)
+    for key in _k:
+        pn = key.split()[0]; src, sh, m, note = parts[key]
+        if pn == "MG-110": parts[key] = (src, skin_patch(P[0], P[1], 0.040, 0.030, 0.0, 0.003), m+0.004, note+"; formed Ti hat, 8 mm pedestal to the pivot (+0.004 kg, G.2 CAD pivot standoff)")
+        if pn == "MG-114": parts[key] = (src, skin_patch(P[0], P[1], 0.070, 0.060, 0.0012, 0.0), m, note+"; curved shell inside the CAD skin")
+        if pn == "MG-109": parts[key] = (src, skin_patch(P[0]+0.012, P[1], 0.040, 0.025, 0.0, 0.0016), m, note)
+        if pn == "MG-105":
+            nn = np.array([0, P[1], P[2]]); nn /= np.linalg.norm(nn); tt = np.array([0, -nn[2], nn[1]]); xh = P[0]-0.04
+            cen = np.array([xh, 0, 0])+nn*(_c.r_oml(xh)+0.0067+0.0017)
+            parts[key] = (src, box(cen, (0.040, 0.036, 0.012), u=(1, 0, 0), v=tt), m, note+"; housing set tangent on the CAD skin, outside it (about 14 mm blister inside the 17.7 mm cover, 1.7 mm allowance for skin curvature)")
+
 def pose(shape, stowed, moving=True):
     if not stowed or not moving: return shape
     R = rot(kk, Th)
@@ -50,17 +74,17 @@ for name, (src, s, m, note) in parts.items():
 asm_e.save(os.path.join(OUT, "GEAR_D3_extended.step")); asm_s.save(os.path.join(OUT, "GEAR_D3_stowed.step"))
 tot = sum(r[3] for r in rows if not r[0].startswith("MG-115"))   # per side; the belt band is one per airframe
 band_kg = 0.045
-with open(os.path.join(O.OUT, "gear_d3", "gear_d3_parts.csv"), "w", newline="") as fh:
+with open(os.path.join(O.OUT, os.environ.get("G3_DIR", "gear_d3"), "gear_d3_parts.csv"), "w", newline="") as fh:
     w = csv.writer(fh); w.writerow(["pn", "description", "sourcing", "mass_kg_each_side_ASSUMED", "process_or_COTS_note"]); w.writerows(rows)
 # drawing sheet: GA with pose overlays + parts table + kinematic data
-with PdfPages(os.path.join(O.OUT, "gear_d3", "D-G2-GEAR-01.pdf")) as pdf:
-    im = plt.imread(os.path.join(O.OUT, "gear_d3", "gear_d3_fig1.png"))
+with PdfPages(os.path.join(O.OUT, os.environ.get("G3_DIR", "gear_d3"), "D-G2-GEAR-01.pdf")) as pdf:
+    im = plt.imread(os.path.join(O.OUT, os.environ.get("G3_DIR", "gear_d3"), "gear_d3_fig1.png"))
     fig = plt.figure(figsize=(11.7, 8.3)); ax = fig.add_axes([0.02, 0.38, 0.96, 0.58]); ax.imshow(im); ax.axis("off")
     ax.set_title("D-G2-GEAR-01  gear_d3 wing-root main gear, general arrangement (G.2 long, right side; left mirrored)  units m / mm", fontsize=9)
     t = fig.add_axes([0.03, 0.03, 0.94, 0.33]); t.axis("off")
     cell = [[r[0], r[1][:46], r[2], f"{r[3]:.3f}"] for r in rows]
     tb = t.table(cellText=cell+[["", "Total per side excl. MG-115 band (ASSUMED)", "", f"{tot:.3f}"]], colLabels=["PN", "Item", "Source", "kg"], loc="upper left", colWidths=[.08, .5, .1, .07]); tb.auto_set_font_size(False); tb.set_fontsize(6.5)
-    k = json.load(open(os.path.join(O.OUT, "gear_d3", "gear_d3_kin.json")))
+    k = json.load(open(os.path.join(O.OUT, os.environ.get("G3_DIR", "gear_d3"), "gear_d3_kin.json")))
     fig.text(0.74, 0.34, f"Skew-axis swing {k['skew_axis_angle_deg']:.1f} deg, axis dir {np.round(k['skew_axis_dir'],2).tolist()}\nHub knuckle {k['hub_fold_deg']:.1f} deg (axis x through axle)\nPivot {np.round(k['P'],3).tolist()} m, track {k['track_m']} m\nStowed wheel {k['W_stow']} m\nMin swept clearance to body {k['swept_min_clearance_to_body_mm']:.1f} mm\nStatus: ASSUMED sizes, not for manufacture", fontsize=7, va="top")
     pdf.savefig(fig); plt.close(fig)
 print(len(rows), "parts, total kg per side", round(tot, 3), "band", band_kg)
@@ -78,7 +102,7 @@ for name, (src, s, m, note) in parts.items():
     if name.startswith("MG-115"): continue
     asm_l.add(cq.Workplane("XY").add(mir(pose(s, True, name.split()[0] not in fixed))), name=name.split()[0]+"_L")
 asm_l.save(os.path.join(L, "GEAR_D3_LH_stowed.step"))
-with PdfPages(os.path.join(O.OUT, "gear_d3", "D-G2-GEAR-02_parts.pdf")) as pdf:
+with PdfPages(os.path.join(O.OUT, os.environ.get("G3_DIR", "gear_d3"), "D-G2-GEAR-02_parts.pdf")) as pdf:
     for name, (src, s, m, note) in parts.items():
         pn = name.split()[0]; vs, tr = s.tessellate(0.2, 0.2); V = np.array([[v.x, v.y, v.z] for v in vs])
         # local frame: principal axes of the vertex cloud so the views are meaningful

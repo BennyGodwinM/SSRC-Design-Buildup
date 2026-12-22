@@ -1,0 +1,3 @@
+# gear_d3b  (CFD OML for the wing-root gear with the pivot standoff)
+Same as gear_d3 (wheel stowed between the spars x 2.085, y 0.115; bulge 12.3 mm) EXCEPT the leg cover is 17.7 mm deep (was 14.0) over x 1.66-1.95 so the leg tube stands 8 mm off the skin at the pivot (pivot P = 1.740, 0.0893, -0.0390 m). Max exposed frontal area unchanged (21.19 cm2 pair, set by the bulge); cover is deeper only ahead of the wing LE. Built with G3_DIR=gear_d3b G3_BCOVER=0.0177 python3 -m cadasm.g2.geard3. Kinematics: gear_d3_kin.json (G3_SO=0.008). 
+WARNING: this STL set is built on the study2 CFD skin (r 89.5 mm at x 1.74); the CAD part-set skin (skin_G2_long.json + fuller ABM-1 tail) is 7 mm fatter there, see REPORT_PIVOT.md.

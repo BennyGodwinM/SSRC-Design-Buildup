@@ -8,9 +8,10 @@ def rot(k, th):
     k = k/np.linalg.norm(k); K = np.array([[0, -k[2], k[1]], [k[2], 0, -k[0]], [-k[1], k[0], 0]]); return np.eye(3)+np.sin(th)*K+(1-np.cos(th))*K@K
 R_ = json.load(open(os.path.join(os.path.dirname(O.OUT), "study2.json")))["long"]; g, _ = make("long", np.array(R_["growth_mm"]))
 Rb = lambda x: float(np.interp(x, g.x, g.oml))
-xp = 1.74; yp = 0.082; zp = -np.sqrt(Rb(xp)**2-yp**2); P = np.array([xp, yp, zp])
-Ws = np.array([2.085, 0.115, -0.006]); lat = 0.235-yp; Lleg = float(np.linalg.norm(Ws-P)); drop = np.sqrt(Lleg**2-lat**2-0.07**2)
-We = P+np.array([-0.07, lat, -drop]); le = (We-P)/Lleg; ae = np.array([0, 1.0, 0])      # axle direction, extended
+xp = float(os.environ.get("G3_XP", 1.74)); yp = float(os.environ.get("G3_YP", 0.082)); SO = float(os.environ.get("G3_SO", 0.0)); RAKE = float(os.environ.get("G3_RAKE", xp-1.67))
+zp = -np.sqrt(max(Rb(xp)**2-yp**2, 1e-6)); P = np.array([xp, yp, zp]); nrm = np.array([0, yp, zp])/np.hypot(yp, zp); P = P+SO*np.array([0, nrm[1], nrm[2]])   # SO = pivot standoff outside the OML (m)
+Ws = np.array([2.085, 0.115, -0.006]); lat = 0.235-P[1]; Lleg = float(np.linalg.norm(Ws-P)); drop = np.sqrt(Lleg**2-lat**2-RAKE**2)
+We = P+np.array([-RAKE, lat, -drop]); le = (We-P)/Lleg; ae = np.array([0, 1.0, 0])      # axle direction, extended
 ls = (Ws-P); Ls = np.linalg.norm(ls); ls /= Ls
 out = dict(P=P.tolist(), W_ext=We.tolist(), W_stow=Ws.tolist(), leg_len_ext=Lleg, dist_pivot_to_stowed_wheel=Ls, track_m=2*We[1])
 c_e = float(le@ae); out["angle_leg_axle_ext_deg"] = float(np.degrees(np.arccos(c_e)))
@@ -51,5 +52,5 @@ out["swept_min_clearance_to_body_mm"] = float(min(clear)*1000)
 # nominal clearances (mm) at the stowed pose: wheel 50 x 20 in a 56 mm well (x 1.967-2.023), leg tube r 8 in the r 14 cover (0.7 mm wall)
 out["stowed_clearances_mm"] = dict(wheel_rim_to_well_each_side=(56-50)/2, wheel_edge_to_30pct_spar=Ws[0]*1000-25-2032, cover_wall_to_leg_tube=14-0.7-8, wheel_to_door_vertical="see geard3.py: bulge 11.5 mm below a 16.1 mm wing: wheel top 3 mm under the upper inner skin, door 3 mm under the wheel")
 out["swept_samples"] = rows[::5]
-json.dump(out, open(os.path.join(O.OUT, "gear_d3", "gear_d3_kin.json"), "w"), indent=1)
+json.dump(out, open(os.path.join(O.OUT, os.environ.get("G3_DIR", "gear_d3"), "gear_d3_kin%s.json" % os.environ.get("G3_TAG", "")), "w"), indent=1)
 print(json.dumps({k: v for k, v in out.items() if k != "swept_samples"}, indent=1))

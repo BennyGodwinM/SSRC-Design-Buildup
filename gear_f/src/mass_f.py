@@ -22,6 +22,8 @@ def blister_drag(bays, M=1.1, h=3000.0):
 BAYS = {
  "E.3 baseline (100 mm / 80 mm wheels)": [dict(name="main", l=0.46, w=0.11, hh=0.045, n=2), dict(name="nose", l=0.34, w=0.085, hh=0.042, n=1)],
  "B 90 mm mains, 60 mm nose": [dict(name="main", l=0.40, w=0.098, hh=0.042, n=2), dict(name="nose", l=0.26, w=0.07, hh=0.036, n=1)],
+ "A JP ER-200 set (115 mm / 75 mm wheels)": [dict(name="main", l=0.50, w=0.125, hh=0.050, n=2), dict(name="nose", l=0.40, w=0.090, hh=0.045, n=1)],
+ "H COTS hybrid (82.5 mm / 50 mm wheels)": [dict(name="main", l=0.37, w=0.090, hh=0.040, n=2), dict(name="nose", l=0.22, w=0.06, hh=0.032, n=1)],
  "C 70 mm mains, 50 mm nose": [dict(name="main", l=0.33, w=0.078, hh=0.036, n=2), dict(name="nose", l=0.22, w=0.06, hh=0.032, n=1)],
 }
 SKIN_KGM2 = 0.55   # 0.6 mm CFRP skin + edge/door stiffening, ASSUMED
@@ -35,11 +37,23 @@ def items(concept, S, E_brake_J):
     """(item, lo, nom, hi, basis). kg."""
     wm = S["tube"]["kg_per_m"]*S["leg_len"]*2*1.15
     sink = lambda dT, c=500.0: E_brake_J/(c*dT)       # steel/Ti-class rotor mass for adiabatic stop at dT rise
-    if concept == "A":   # commercial 100 mm retract units scaled to 25 kg class
-        return [("Main units x2 (leg, oleo/rubber damper, wheel 100 mm, brake)", 1.00, 1.40, 1.80, "Multiplex GP-14 FES: 0.49 kg each incl. brake, damper, 100 mm wheel (shop.multiplex-rc.de), scaled x1.4 for 25 kg loads"),
-                ("Nose unit (leg, wheel, steering servo)", 0.25, 0.35, 0.50, "JP Hobby 8 kg set 0.622 kg for 3 gears + controller; scaled"),
-                ("Retract servos/actuators x3 + controller", 0.18, 0.25, 0.35, "commercial class"),
-                ("Doors/fairings x3 bays", 0.15, 0.22, 0.32, "assumed"), ("Mount structure to airframe", 0.14, 0.22, 0.32, "E.3 ring value"), ("Wiring", 0.04, 0.05, 0.08, "assumed")]
+    if concept in ("A", "H"):
+        bk = "A JP ER-200 set (115 mm / 75 mm wheels)" if concept == "A" else "H COTS hybrid (82.5 mm / 50 mm wheels)"
+        bays = BAYS[bk]
+        Sw = sum(b["n"]*0.5*np.pi*(3*(b["w"]/2+b["hh"])-np.sqrt((3*b["w"]/2+b["hh"])*(b["w"]/2+3*b["hh"])))*b["l"]*2 for b in bays); doors = SKIN_KGM2*Sw
+        common = [("Bay fairings + leg-mounted doors (CFRP 0.6 mm) [custom, hand layup]", 0.7*doors, doors, 1.5*doors, "wetted area x %.2f kg/m2" % SKIN_KGM2),
+                  ("Mount hardpoints to wing-root + fuselage side frames [custom, hobby mill/3D print]", 0.09, 0.14, 0.22, "analytic check in report sec. 6; FEA open"),
+                  ("Gear wiring (retract/brake leads, 3-way Y)", 0.03, 0.05, 0.08, "harness thread books the rest")]
+        if concept == "A":
+            return [("JP Hobby ER-200 full set JPH-EROLEB-200-SKY-PC21-2.28: 3 struts, 3 retracts, 115/75 mm wheels, magnetic brakes, sequencers (rated 30 kg)", 2.37, 2.445, 2.55, "datasheet 2,445 g, fanjetsusa.com; +/-3 % unit scatter")]+common
+        sink_ = sink(500.0)*1.2
+        return [("3x JP Hobby ER-150 retract units JPH-ER-150-15mmL(O)85deg (rated 20 kg)", 0.432, 0.432, 0.450, "datasheet 144 g each, turbines-rc.com; landing mass 22.9 kg exceeds the 20 kg rating: vendor confirmation needed"),
+                ("JP Hobby ER-200 V1-D controller / brake module (SKU ER-150JP)", 0.050, 0.050, 0.055, "datasheet 50 g, gator-rc.com"),
+                ("Main brake wheels x2, 82.5 mm (JP F-16 1/7 class) with magnetic brakes", 0.22, 0.28, 0.36, "set JPH-EROLEB-150-FT-F-16-1/7 is 1,090 g total for 12 kg class; wheel/brake split ASSUMED"),
+                ("Nose wheel 50 mm + custom fork and steering servo", 0.10, 0.15, 0.24, "COTS 50 mm wheel; fork custom (lathe)"),
+                ("Main legs x2 [custom CFRP tube 15 mm OD x 2 mm to fit the ER-150 15 mm socket, + 15 % fittings]", 0.8*1.55*wm, 1.55*wm, 1.35*1.55*wm, "ssrc.gear.loads.size_main, wall thickened 1->2 mm for the 15 mm OD (stress 424 MPa at ultimate); no COTS strut rated for 4 g at 25 kg found"),
+                ("Main damping x2 (elastomer sleeve; COTS 15 mm oleo if a rated part is found)", 0.06, 0.10, 0.18, "assumed"),
+                ("Added rotor heat sink if COTS magnetic brake cannot take %.0f kJ [custom steel disc]" % (E_brake_J/1e3), 0.08, sink_, sink_*1.35, "rotor = E/(c dT) x1.2, c 500, dT 500 K; COTS brake energy rating not published")]+common
     d = {"B": dict(wd=0.090, nd=0.060), "C": dict(wd=0.070, nd=0.050)}[concept]
     k = d["wd"]/0.09
     brake_sink = sink(500.0)*1.2
@@ -66,7 +80,7 @@ if __name__ == "__main__":
     S = loads.size_main(leg_len=0.23); res = {"leg": dict(tube=S["tube"], governing=S["governing"], leg_len=0.23)}
     ld = landing_energy(1.3); res["landing_nochute"] = {k: ld[k] for k in ("V_td", "roll", "E_brake_J", "peak_decel_g", "t_stop")}
     E = ld["E_brake_J"]; res["concepts"] = {}
-    for c in ("A", "B", "C"):
+    for c in ("A", "H", "B", "C"):
         it = items(c, S, E); lo, nom, hi = (sum(r[i] for r in it) for i in (1, 2, 3)); res["concepts"][c] = dict(items=it, lo=lo, nom=nom, hi=hi, mc=mc(it))
     # drag
     res["drag"] = {}

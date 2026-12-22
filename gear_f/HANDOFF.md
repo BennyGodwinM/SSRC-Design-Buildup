@@ -12,3 +12,9 @@ Outputs: SSRC1_RevF_Gear_Report.html, SSRC1_RevF_Gear_Workbook.xlsx, figs/, out/
 All vendor masses ASSUMED except anchors (Multiplex GP-14 0.49 kg/unit; JP Hobby 8 kg set 0.622 kg). Ground-roll sim differs from E.6 mission numbers (122 kt touchdown, 1,482 ft no chute here vs 110 kt, 1,035 ft). Nose blister sits in the inlet lip shock zone: needs CFD. Hardpoint mass 0.14 kg unverified by FEA.
 ## Open
 Weigh parts; CFD nose blister + pod; FEA hardpoints; rotor thermal/reflight; reconcile roll model; update bom.py G-rows (Rev F mass thread owns it).
+
+## Update 2026-12-22 (COTS-first, amateur-buildable, Benny standing rules)
+- Recommended concept H (COTS hybrid): 3x JP Hobby ER-150 retract (JPH-ER-150-15mmL(O)85, 144 g, rated 20 kg: confirm at 22.9 kg), JP controller/brake module (ER-150JP, 50 g), 82.5 mm brake wheels, custom CFRP legs, mount brackets, doors, steel rotor. Mass see out/mass_f.json (nominal ~1.5 kg, P50 ~1.6). All-COTS JP ER-200 set (JPH-EROLEB-200-SKY-PC21-2.28, 2,445 g, 30 kg) = ~2.9 kg with doors and mount. All-custom floor B 1.37 kg.
+- Landing-roll reconciliation (param_f.py): E.6 1,035 ft is ~5 % low under its own inputs (110 kt, mu 0.35 -> 1,086 ft); with 0.5 s brake delay 1,141 ft; 137 kt compact airframe ~1,730 ft, 36 kJ.
+- Mount check (mount_f.py, analytic): bearing MS +1.7 on 1.5 mm CFRP doubler (allowable ASSUMED). FEA of root frame and pull-through open.
+- Parametric: param_f.gear_mass(m_to, x_cg, x_main, x_nose, V_td_kt, ...). Weight-reduction list in report sec. 8.

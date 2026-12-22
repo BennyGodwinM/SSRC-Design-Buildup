@@ -1,16 +1,16 @@
 ---
 id: unconventional
 num: 25
-title: Studies behind Rev G.0 and Rev G.1 and the open options (custom engine, altitude engines, high-altitude links)
+title: Studies behind Rev G.0 to G.2 and the open options (custom engine, altitude engines, high-altitude links, ABM-1)
 group: Program
 status: draft
-blurb: The altitude and engine studies that led to Rev G.0 and Rev G.1 (now the baseline candidate, section 11B), and the custom-engine and link options that remain options.
+blurb: The altitude and engine studies that led to Rev G.0, G.1 and G.2 (provisional; the baseline candidate, section 11B), the afterburner thread's ABM-1 that Rev G.2 adopts, and the custom-engine and link options that remain options.
 links: [revg, mass, propulsion, performance]
 ---
 ::key Rev F.2 dry dash probability, M1.1 at 4 km | {{j:base:engine_survey/out/survey.json#cands.0.p.1.1_4000|pct|0}}
 ::key Rev G altitude concept (PR #91), P50 MTOW as claimed | {{j:inv:invention/out/rev_g.json#ladder.8.p50|kg|2}}
 ::key Custom-engine concept A nominal MTOW | {{j:ceng:customengine/out/results.json#concepts.12.mtow|kg|2}}
-::status Rev G is no longer an option under study: it was frozen as Rev G.0 and then booked as Rev G.1, the baseline candidate (single P550 with 2000 K reheat, dash at 8 to 9 km), and is described, with its bill, the reconciled mass basis and honest probabilities, in section 11B. This section keeps the studies behind it (the altitude insight, the engine survey, PR #91's claims) and the options that are still options: the custom engine (PR #92) and the high-altitude link note. Every claim below is the source thread's claim; the review items that could change it are listed with it and again in 25.7. The Rev F.2 P1000 (bill {{f2.mass.total}}, dry dash probability {{j:base:engine_survey/out/survey.json#cands.0.p.1.1_4000|pct|0}} at 4 km) is the reference that cannot meet 55 lb; Rev G.0 weighed {{g0.mass.total}} and Rev G.1 weighs {{mass.total}}.
+::status Rev G is no longer an option under study: it was frozen as Rev G.0, booked as Rev G.1 and is now Rev G.2 (provisional), the baseline candidate (single P550 with the ABM-1 reheat module, dash at Mach 1.05 and 8 km), and is described, with its bill, the reconciled mass basis and honest probabilities, in section 11B. This section keeps the studies behind it (the altitude insight, the engine survey, PR #91's claims) and the options that are still options: the custom engine (PR #92) and the high-altitude link note. Every claim below is the source thread's claim; the review items that could change it are listed with it and again in 25.7. The Rev F.2 P1000 (bill {{f2.mass.total}}, dry dash probability {{j:base:engine_survey/out/survey.json#cands.0.p.1.1_4000|pct|0}} at 4 km) is the reference that cannot meet 55 lb; Rev G.0 weighed {{g0.mass.total}}, Rev G.1 {{g1.mass.total}} and Rev G.2 (provisional) {{mass.total}}. The afterburner thread of the custom-engine study (PR #92) is no longer only an option: its ABM-1 module is part of Rev G.2 (25.8).
 
 ## 25.1 Why these options exist
 
@@ -110,7 +110,7 @@ The note adds 0.19 kg to any 8 km option. It differs from the earlier avionics f
 
 ## 25.7 Comparison with Rev F.2
 
-Rev G.1 (11B) is not a column here: it is the baseline candidate, with bill {{mass.total}}, P50 {{mass.mc_p50}} and P(≤ 25 kg) {{mass.p_le25}} on the reconciled basis F, P(dash) {{gd.bill.mid}} at Mach 1.05, 8 km (mid Reynolds loss) and a joint of {{gj.bill.mid}} booked. The columns below are the studies and options.
+Rev G.2 (provisional, 11B) is not a column here: it is the baseline candidate, with bill {{mass.total}}, P50 {{mass.mc_p50}} and P(≤ 25 kg) {{mass.p_le25}} on basis F, P(dash) {{g2.gd.mid}} at Mach 1.05, 8 km (mid Reynolds loss) and a joint of {{g2.gjmd.mid}} ({{g2.gj.mid}} with the assumed flame, wall and efficiency factors); Rev G.1 had {{g1.mass.total}}, {{g1.mass.p_le25}} and {{g1.gj.bill.mid}}. The columns below are the studies and options.
 
 | Quantity | Rev F.2 baseline | A: Rev G (claimed) | B: custom core A | B: P1000 uprate | C: 2 x P550 at 8 km |
 |---|---|---|---|---|---|
@@ -121,6 +121,18 @@ Rev G.1 (11B) is not a column here: it is the baseline candidate, with bill {{ma
 | Added time | baseline schedule | not scheduled | {{j:ceng:customengine/out/results.json#cost.A custom core + reheat + rating.months.1|x|0}} months | {{j:ceng:customengine/out/results.json#cost.2 P1000 dash uprate.months.1|x|1}} months | n/a |
 
 The MTOW rows are not directly comparable: Rev G includes all its levers on the P1000, while custom core A has its own mass model. Neither passes the rule at P50 without relying on an unproven item.
+
+## 25.8 Afterburner thread (PR #92) and how Rev G.2 uses it
+
+PROVISIONAL. The custom-engine study (25.4) had a second part, <code>customengine/abm/</code>, that designed and verified a P550 reheat module (ABM-1) and its throttled-inlet test rig. Rev G.2 adopts that module (section 6.12, 11B.10); this subsection records the study's own sensitivity picture and the options it did not take. All numbers are hand-typed from <code>REPORT_ABM.md</code> and <code>REPORT_ABM_R2.md</code>.
+
+::fig pf:customengine/abm/figs/figA1_tornado.png | Tornado of the ABM-1 joint probability against the assumed inputs (wake factor, spray size, wall layer factor, rating, burner efficiency). The stability prior dominates. | Source: customengine/abm/figs/figA1_tornado.png (PR #92)
+
+::fig pf:customengine/abm/figs/figA5_sweep.png | Design sweep of 36 module designs over duct diameter, gutter width and liner concept; ABM-1 sits on the knee of the joint probability. | Source: customengine/abm/figs/figA5_sweep.png (PR #92)
+
+::fig pf:customengine/abm/figs/figC1_sequence.png | Reheat light-off and nozzle release sequence (arm logic, fuel stage, igniter, one-shot nozzle release). | Source: customengine/abm/figs/figC1_sequence.png (PR #92)
+
+Options the afterburner thread kept as options and Rev G.2 does not book: the can pilot (rig option), the fuel jacket liner (fallback at 97 mm; channels and coking not designed), the reclosable nozzle (+0.10 to 0.15 kg, only if the six-DOF shows a go-around requirement), and the smaller ABM-1b (110 to 95 mm, 0.57 m, thin envelope margin, efficiency P10 0.60). A stuck-open nozzle gives 0.44 to 0.73 of the closed thrust (closed form).
 
 ::open Rev G concept review (superseded by the Rev G.0 freeze and Rev G.1, 11B): the post-review 26.2 kg P50 (relight limited to 6,000 m, three levers removed) is the coordinator's figure and is not in PR #91's files. Rerun the Rev G model with the 6 km relight limit and publish it before quoting a mass.
 ::open JetCat altitude relight and windmilling start are unproven; the engine manual and restart procedure were not retrieved. A rig test in a cold, low-pressure chamber or a flown test at 3 to 6 km decides whether any engine-off glide credit survives.

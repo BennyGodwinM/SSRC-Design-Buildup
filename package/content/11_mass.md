@@ -84,12 +84,12 @@ The engine swing is the largest because the engine is the largest group, not bec
 ::open Closing the rule needs about 2.3 kg plus 1 kg of margin beyond the earlier Rev F.1 bill; see 11.7 for the F.2 closure study. Candidates not yet adopted: delete the down tip fins (0.15 kg, drag and SAS impact), delete engine bay hatches (0.17 kg), a shorter fuselage if the 444 mm engine length is confirmed. None reaches 2.3 kg.
 ::open Engine length is modelled at 0.55 m but the vendor table gives 0.444 m; the data-sheet drawing carries no length dimension.
 
-## 11.7 Closure study: best path to 25 kg (Rev F.2)
+## 11.7 Closure study: best path to 25 kg (Rev F.2) and where Rev G.2 stands
 
 Benny kept all requirements, so the design is stated at its honest weight. The closure study below prices each requirement in kilograms, lists the remaining levers with judged probabilities, and compares engines. Probabilities in it are the mass thread's judgement (ASSUMED), not data.
 
 ::md base:docs/revF/CLOSURE_STUDY.md | closure study (PR #74, docs/revF/CLOSURE_STUDY.md)
 
-::note Outcome of the closure study: the F.2 route does not close, so the project moved the dash to altitude (25.2) and to a single P550 with reheat, first as Rev G.0 and then as Rev G.1 (bill {{mass.total}}; P(MTOW ≤ 25 kg) {{mass.p_le25}} on the reconciled mass basis, joint with the dash {{gj.bill.mid}}); see 11B. Section 11 itself remains the Rev F.2 reference.
+::note Outcome of the closure study: the F.2 route does not close, so the project moved the dash to altitude (25.2) and to a single P550 with reheat, first as Rev G.0, then Rev G.1 (bill {{g1.mass.total}}; P(MTOW ≤ 25 kg) {{g1.mass.p_le25}} on the reconciled mass basis, joint with the dash {{g1.gj.bill.mid}}), and now Rev G.2 (provisional: bill {{mass.total}}; P(MTOW ≤ 25 kg) {{mass.p_le25}}; joint with the dash {{g2.gjmd.mid}}, {{g2.gj.mid}} with the assumed flame, wall and efficiency factors, mid Reynolds loss); see 11B. Section 11 itself remains the Rev F.2 reference and is awaiting its Rev G.2 rerun.
 
 ::open The 55 lb (25 kg) Boom mass rule is not met: F.2 bill 60.7 lb, realistic about 58 lb after the savings list. The engine survey and the retract-gear and chute decisions are the open routes.

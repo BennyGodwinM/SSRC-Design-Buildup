@@ -5,7 +5,8 @@ Definition: G.1 + ABM-1 127 mm + O6 module (P08 3.025 kg), structure net -0.12 k
 Dash at M1.05, 8 km (down fins out, tail +10 N placeholder: 86.5/82.9/73.3 % none/mid/full Reynolds). **Joint (basis F): mass x dash 48/46/41 %; with flame holds 0.94, wall 0.99, efficiency gate 0.92: 41/39/35 %** (D: 40/38/33; A: 68/65/58).
 
 ## Placeholders (replace when the owner reports)
-| Item | Placeholder | Owner / what replaces it |
+Every row below is a PLACEHOLDER: an assumption standing in for a measurement or an owner's result. None of these values is a result; the G.2 numbers above that depend on them (dash, joint, tank, mass) are provisional until they are replaced.
+| Item | Placeholder (NOT a result) | Owner / what replaces it |
 |---|---|---|
 | Tail drag for ABM-1 fuller tail or engine 0.07 m forward | +10 N (about 2.5 %), -8 dash points; +0.05 kg | CFD (base drag), CAD/stability (CG) |
 | Clean G.0 drag, resize credit -8.5 % (chain only) | chain drag, sigma 6 % | CFD clean G.0 vs F.2 (about 10:00Z) |

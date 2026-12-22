@@ -77,16 +77,23 @@ for _h in (3000, 4000, 5000, 6000):
         _T["T." + _k] = ("base:analysis/{R}_perf.json", f"rows.{_r}.T", "N", 0)
         _T["D." + _k] = ("base:analysis/{R}_perf.json", f"rows.{_r}.D_cfd", "N", 0)
         _T["pr." + _k] = ("base:analysis/{R}_perf.json", f"rows.{_r}.P_TD_ge_1", "pct", 0)
-# ---- revision switch: SSRC_PKG_FACTS=F2|G0|G1 (default G1) picks the active baseline ({{key}}). Always available: {{f2.key}} (Rev F.2), {{g0.key}} (Rev G.0), {{g1.key}} (Rev G.1) ----
-_raw = os.environ.get("SSRC_PKG_FACTS", "G1").upper().replace(".", "")
+# ---- revision switch: SSRC_PKG_FACTS=F2|G0|G1|G2 (default G2, PROVISIONAL) picks the active baseline ({{key}}). Always available: {{f2.key}} (Rev F.2), {{g0.key}} (Rev G.0), {{g1.key}} (Rev G.1), {{g2.key}} (Rev G.2 provisional) ----
+_raw = os.environ.get("SSRC_PKG_FACTS", "G2").upper().replace(".", "")
 PKG_REV = {"G": "G0"}.get(_raw, _raw)
-if PKG_REV not in ("F2", "G0", "G1"): raise SystemExit("SSRC_PKG_FACTS must be F2, G0 or G1")
-IS_G = PKG_REV in ("G0", "G1")
-PFX = {"F2": "revF2", "G0": "revG", "G1": "revG1"}[PKG_REV]; PARAMS = {"F2": "base:params/ssrc1_revF2.json", "G0": "base:params/ssrc1_revG.json", "G1": "base:params/ssrc1_revG1.json"}[PKG_REV]
-REV_LABEL = {"F2": "Rev F.2", "G0": "Rev G.0", "G1": "Rev G.1"}[PKG_REV]
-def _set(prefix, R): return {prefix + k: (v[0].replace("{R}", R), *v[1:]) for k, v in _T.items() if "{R}" in v[0]}
-F = {k: (v[0].replace("{R}", PFX), *v[1:]) for k, v in _T.items()}
-for _p, _R in (("f2.", "revF2"), ("g0.", "revG"), ("g1.", "revG1")): F.update(_set(_p, _R))
+if PKG_REV not in ("F2", "G0", "G1", "G2"): raise SystemExit("SSRC_PKG_FACTS must be F2, G0, G1 or G2")
+IS_G = PKG_REV in ("G0", "G1", "G2")
+PFX = {"F2": "revF2", "G0": "revG", "G1": "revG1", "G2": "revG2"}[PKG_REV]; PARAMS = {"F2": "base:params/ssrc1_revF2.json", "G0": "base:params/ssrc1_revG.json", "G1": "base:params/ssrc1_revG1.json", "G2": "base:params/ssrc1_revG2.json"}[PKG_REV]
+REV_LABEL = {"F2": "Rev F.2", "G0": "Rev G.0", "G1": "Rev G.1", "G2": "Rev G.2 (provisional)"}[PKG_REV]
+def _exists(ref):
+    a, _, p = ref.partition(":"); return a != "base" or os.path.exists(os.path.join(refs.ROOT, p))
+FALLBACK = []   # keys that fall back to the Rev G.1 file because the Rev G.2 file does not exist yet (G.2 active only)
+def _set(prefix, R): return {prefix + k: (v[0].replace("{R}", R), *v[1:]) for k, v in _T.items() if "{R}" in v[0] and _exists(v[0].replace("{R}", R))}
+F = {}
+for _k, _v in _T.items():
+    _r = _v[0].replace("{R}", PFX)
+    if PKG_REV == "G2" and "{R}" in _v[0] and not _exists(_r): _r = _v[0].replace("{R}", "revG1"); FALLBACK.append(_k)
+    F[_k] = (_r, *_v[1:])
+for _p, _R in (("f2.", "revF2"), ("g0.", "revG"), ("g1.", "revG1"), ("g2.", "revG2")): F.update(_set(_p, _R))
 F.update({"f2." + k: v for k, v in _T.items() if "{R}" not in v[0] and k.startswith("mc.")})
 # Reconciled mass basis (docs/revG/MASS_BASIS.md, revG2/mass_basis.py): basis F = lumpy growth with mean = project policy. Active in G.1: mass.mc_* and mass.p_le25 read basis F.
 _MB = "base:revG2/out/mass_basis.json"
@@ -96,16 +103,37 @@ for _b, _n in (("A", "A_closure_flat0.77"), ("B", "B_mc_asis"), ("C", "C_mc_fixe
 F["mb.growth"] = (_MB, "policy_growth", "kg", 2); F["mb.bill"] = (_MB, "bill", "kg", 2); F["mb.sigma"] = (_MB, "row_sigma", "kg", 2); F["mb.contingency"] = (_MB, "contingency", "kg", 2)
 F["mb.putback"] = (_MB, "expected_shortfall.asis", "kg", 2); F["mb.putback_fixed"] = (_MB, "expected_shortfall.fixed", "kg", 2)
 for _g in ("0.00", "0.50", "0.77", "1.00", "1.25", "1.50", "1.74", "2.00"): F["mb.pgrowth." + _g.replace(".", "p")] = (_MB, f"p_le_25_vs_growth_mean.{_g}", "pct", 0)
-for _i, _c in enumerate(("bill", "fins", "shell", "m5", "tank50", "tank45")):
+for _i, _c in enumerate(("bill", "fins", "shell", "g2cand", "m5", "tank50", "tank45")):   # joint_table row order; row "G.2 candidate" sits at index 3 since the Rev G.2 merge
     F[f"gj.{_c}.shift"] = (_MB, f"joint_table.{_i}.shift_kg", "kg", 2); F[f"gj.{_c}.p50"] = (_MB, f"joint_table.{_i}.F_lumpy_policy_mean.p50", "kg", 2); F[f"gj.{_c}.pmass"] = (_MB, f"joint_table.{_i}.F_lumpy_policy_mean.p_mass", "pct", 0)
     for _j, _r in enumerate(("none", "mid", "full")):
         F[f"gj.{_c}.{_r}"] = (_MB, f"joint_table.{_i}.F_lumpy_policy_mean.joint.{_j}", "pct", 0)   # joint with dash at M1.05, 8 km, basis F
         F[f"gjA.{_c}.{_r}"] = (_MB, f"joint_table.{_i}.A_closure_flat0.77.joint.{_j}", "pct", 0)   # retired basis A, kept for comparison
         F[f"gjD.{_c}.{_r}"] = (_MB, f"joint_table.{_i}.D_policy_growth.joint.{_j}", "pct", 0)
         F[f"gd.{_c}.{_r}"] = (_MB, f"joint_table.{_i}.dash.{_j}", "pct", 0)                       # P(dash) M1.05 at 8 km, Reynolds-index loss none/mid/full
-if PKG_REV == "G1":
-    for _p in ("", "g1."):
+for _p in (("", "g1.") if PKG_REV == "G1" else ("g1.",)):
+    if True:
         for _q, _k in (("mass.mc_p10", "p10"), ("mass.mc_p50", "p50"), ("mass.mc_p80", "p80"), ("mass.mc_p90", "p90"), ("mass.p_le25", "p_le25"), ("mass.p_le26", "p_le26")): F[_p + _q] = F["mb.F." + _k]
+# ---- Rev G.2 (PROVISIONAL): revG2/out/g2_mc.json (revG2/g2_mc.py), docs/revG/REV_G2_PROVISIONAL.md. Basis F = lumpy growth. 'lit:' rows are hand-typed from a document or the coordinator and labelled where used ----
+_G2 = "base:revG2/out/g2_mc.json"
+for _k, _p, _kind, _nd in (("mass.total", "bill", "kg", 2), ("mass.bill_exc01", "bill_ex_C01", "kg", 2), ("mass.growth", "policy_growth", "kg", 2), ("mass.margin", "margin_after_growth", "kg", 2),
+                           ("mass.mc_p10", "bases.F_lumpy.p10", "kg", 2), ("mass.mc_p50", "bases.F_lumpy.p50", "kg", 2), ("mass.mc_p80", "bases.F_lumpy.p80", "kg", 2), ("mass.mc_p90", "bases.F_lumpy.p90", "kg", 2),
+                           ("mass.p_le25", "bases.F_lumpy.p_le_25", "pct", 0), ("mass.p_le26", "bases.F_lumpy.p_le_26", "pct", 0),
+                           ("mbD.p50", "bases.D_policy.p50", "kg", 2), ("mbD.p_le25", "bases.D_policy.p_le_25", "pct", 0), ("mbA.p50", "bases.A_flat0.77.p50", "kg", 2), ("mbA.p_le25", "bases.A_flat0.77.p_le_25", "pct", 0),
+                           ("factor.flame", "factors.flame", "x", 2), ("factor.wall", "factors.wall", "x", 2), ("factor.eff", "factors.eff", "x", 2)):
+    F["g2." + _k] = (_G2, _p, _kind, _nd)
+for _j, _r in enumerate(("none", "mid", "full")):
+    F[f"g2.gd.{_r}"] = (_G2, f"dash.{_j}", "pct", 0)                                   # P(dash) M1.05, 8 km, Reynolds-index loss none/mid/full
+    F[f"g2.gjmd.{_r}"] = (_G2, f"bases.F_lumpy.joint_mass_dash.{_j}", "pct", 0)         # mass x dash, basis F
+    F[f"g2.gj.{_r}"] = (_G2, f"bases.F_lumpy.joint_all.{_j}", "pct", 0)                 # mass x dash x flame x wall x efficiency, basis F
+    F[f"g2.gjD.{_r}"] = (_G2, f"bases.D_policy.joint_all.{_j}", "pct", 0); F[f"g2.gjA.{_r}"] = (_G2, f"bases.A_flat0.77.joint_all.{_j}", "pct", 0)
+F["g2.tank"] = ("lit:", "5.0", "kg", 1); F["g2.module"] = ("lit:", "3.025", "kg", 2)      # hand-typed: REV_G2_PROVISIONAL.md
+F["g2.fuel.p50"] = ("lit:", "4.7", "kg", 1); F["g2.fuel.p90"] = ("lit:", "5.0", "kg", 1); F["g2.fuel.p99"] = ("lit:", "5.1", "kg", 1)   # hand-typed: six-DOF fuel Monte-Carlo (coordinator), 8 km
+F["g2.qcap"] = ("lit:", "28", "kpa", 0)
+# G.1 comparison copies of the revision-independent probability keys (G.1 dash / joint / mass basis come from revG2/out/mass_basis.json, G.1 bill)
+if PKG_REV == "G2":
+    for _k in [k for k in F if k.startswith("g2.") and k[3:] in ("mass.total", "mass.bill_exc01", "mass.growth", "mass.margin", "mass.mc_p10", "mass.mc_p50", "mass.mc_p80", "mass.mc_p90", "mass.p_le25", "mass.p_le26")]: F[_k[3:]] = F[_k]
+    for _r in ("none", "mid", "full"): F[f"gd.bill.{_r}"] = F[f"g2.gd.{_r}"]; F[f"gj.bill.{_r}"] = F[f"g2.gj.{_r}"]
+    F["fuel.tank"] = F["g2.tank"]
 # Rev G dash Monte-Carlo (engine_survey/revg_mc.py): file holds the latest Rev G run (G.1 bill); g.* keys are always that file
 _G = "base:engine_survey/out/revG_mc.json"
 for _M in ("1.02", "1.05", "1.1"):
@@ -114,10 +142,11 @@ for _M in ("1.02", "1.05", "1.1"):
         F["g.pdash." + _k] = (_G, f"dash.{_M}_{_h}000.p_dash", "pct", 0); F["g.td50." + _k] = (_G, f"dash.{_M}_{_h}000.td_p50", "x", 2)
         F["g.joint." + _k] = (_G, f"dash.{_M}_{_h}000.joint", "pct", 0)
 F["g.mc_noshort.p_le25"] = (_G, "p_le_25", "pct", 0); F["g.mc_noshort.p50"] = (_G, "mtow_p50", "kg", 2)   # basis A (retired): closure-style flat +0.77 kg
-F["g.dry_p50"] = (f"base:analysis/{PFX}_mc_sens.json", "dash_dry_vs_reheat.dry_median", "x", 2)
+F["g.dry_p50"] = (f"base:analysis/{PFX if PKG_REV != 'G2' else 'revG1'}_mc_sens.json", "dash_dry_vs_reheat.dry_median", "x", 2)
 def fmt(kind, v, nd):
     if v is None: return "n/a"
     if kind == "kg":  return f"{v*KG:.{nd-1 if nd>1 else 1}f} lb ({v:.{nd}f} kg)"
+    if kind == "kpa": return f"{v:.{nd}f} kPa"
     if kind == "kt":  return f"{v:.0f} kt ({v*0.5144:.0f} m/s)"
     if kind == "pct": return f"{v*100:.{nd}f} %"
     if kind == "m":   return f"{v*M:.{nd}f} ft ({v:.{nd}f} m)"
@@ -130,9 +159,13 @@ def fmt(kind, v, nd):
     return f"{v:.{nd}f}"
 # derived (calc:) facts: product of two fact keys, e.g. booked joint probability = P(dash) x P(MTOW<=25 kg)
 for _M in ("1p02", "1p05", "1p1"):
-    for _h in (8, 9, 10): F[f"g.jointbooked.{_M}.h{_h}"] = ("calc:", f"g.pdash.{_M}.h{_h}*mass.p_le25", "pct", 0)
+    for _h in (8, 9, 10): F[f"g.jointbooked.{_M}.h{_h}"] = ("calc:", f"g.pdash.{_M}.h{_h}*g1.mass.p_le25", "pct", 0)
+for _k in [k for k in F if k.startswith(("gd.", "gj.", "gjA.", "gjD.", "mb.", "g.")) and not (PKG_REV == "G2" and k in [f"{a}.bill.{r}" for a in ("gd", "gj") for r in ("none", "mid", "full")])]: F["g1." + _k] = F[_k]
+if PKG_REV == "G2":   # gd.bill / gj.bill were remapped to Rev G.2 above; the G.1 originals stay reachable as g1.gd.* / g1.gj.*
+    for _r in ("none", "mid", "full"): F[f"g1.gd.bill.{_r}"] = ("base:revG2/out/mass_basis.json", f"joint_table.0.dash.{['none','mid','full'].index(_r)}", "pct", 0); F[f"g1.gj.bill.{_r}"] = ("base:revG2/out/mass_basis.json", f"joint_table.0.F_lumpy_policy_mean.joint.{['none','mid','full'].index(_r)}", "pct", 0)
 def get(key):
     ref, p, kind, nd = F[key]
+    if ref == "lit:": return float(p)
     if ref == "calc:":
         a, b = [get(x) for x in p.split("*")]; return None if a is None or b is None else a * b
     d = js(ref)
@@ -148,7 +181,8 @@ def chapter_result(cid, name):
     if not c: return None
     for r in c.get("results", []):
         if r["name"] == name: return r.get("us") or r.get("si")
-def resolve(text, missing):
+def resolve(text, missing, basis=None):
+    g1 = PKG_REV == "G2" and basis in ("G", "G1", "mixed")   # sections still on Rev G.0/G.1 results keep reading the G.1 set while G.2 is the active baseline
     def rc(m):
         v = chapter_result(m.group(1), m.group(2).strip())
         if v is None: missing.append(f"ch:{m.group(1)}:{m.group(2)}"); return f"[[?{m.group(2)}]]"
@@ -161,6 +195,7 @@ def resolve(text, missing):
     text = re.sub(r"\{\{j:([^#}]+)#([^|}]+)\|(\w+)\|(\d+)\}\}", rj, text)
     def r(m):
         k = m.group(1).strip()
+        if g1 and not k.startswith(("f2.", "g0.", "g1.", "g2.")) and "g1." + k in F: k = "g1." + k
         if k not in F: missing.append(k); return f"[[?{k}]]"
         v = get(k)
         if v is None: missing.append(k); return f"[[?{k}]]"
@@ -175,6 +210,12 @@ def checks():
         if a is None or b is None: out.append(("MISSING", name, note)); return
         if abs(a - b) > tol: out.append(("CONFLICT", name, f"{a:.3f} vs {b:.3f}: {note}"))
     rv = PFX
+    if PKG_REV == "G2":
+        chk("MTOW bill (g2_mc) vs revG2_eval mass", get("mass.total"), get("mass.eval"), 0.01, "revG2/out/g2_mc.json vs analysis/revG2_eval.json")
+        out.append(("NOTE", "Rev G.2 is PROVISIONAL", "docs/revG/REV_G2_PROVISIONAL.md: placeholders (tail drag +10 N, tank 5.0 kg, flame 0.94, wall 0.99, efficiency 0.92, module 3.025 kg, Reynolds exponent, clean G.0 drag credit) are inputs, not results; the dash probability chain is still the G.1 run with a drag placeholder"))
+        if FALLBACK: out.append(("NOTE", "Keys on a Rev G.1 file", "no revG2 file yet for: " + ", ".join(sorted(k for k in FALLBACK if "revG2/out" not in F[k][0])) + " (awaiting G.2 budget, closure and mc_sens files); sections and numbers using them say so"))
+        out.append(("NOTE", "Basis F for Rev G.2", "mass probabilities are basis F (lumpy growth, mean = policy growth 1.67 kg); basis D and A shown as comparison; mass_basis.json joint_table is still the G.1 bill (24.66 kg)"))
+        return out
     chk("MTOW bill vs Monte-Carlo nominal", get("mass.total"), js(f"base:analysis/{rv}_mc_sens.json")["nominal_kg"], 0.01, f"{rv}_budget.json vs {rv}_mc_sens.json")
     chk(f"MTOW bill vs {rv}_eval mass", get("mass.total"), get("mass.eval"), 0.05, f"{rv}_eval.json vs the bill; owner must rerun reve_eval under SSRC_REV")
     burn = get("mass.total") - get("mass.dash") if get("mass.dash") else None

@@ -24,7 +24,7 @@ def gen_fig(name):
     return mod.make(name.split(".")[1] if "." in name else None)
 def load_section(path, missing):
     meta, body = parse_front(open(path, encoding="utf-8").read())
-    body = facts.resolve(body, missing); blocks = []; buf = []; sec = Sec(meta, blocks, path); n = {"fig": 0, "tbl": 0, "eq": 0}
+    body = facts.resolve(body, missing, meta.get("basis")); blocks = []; buf = []; sec = Sec(meta, blocks, path); n = {"fig": 0, "tbl": 0, "eq": 0}
     def flush():
         t = "\n".join(buf).strip(); buf.clear()
         if not t: return
@@ -77,8 +77,11 @@ def load_section(path, missing):
         else: buf.append(ln)
         i += 1
     flush(); t = 0
-    if meta.get("basis") == "F2" and facts.PKG_REV != "F2":
+    bs = meta.get("basis")
+    if bs == "F2" and facts.PKG_REV != "F2":
         blocks.insert(0, {"t": "note", "text": f"Rev F.2 reference. This section still describes the Rev F.2 (P1000) subsystems and its numbers are read from the f2 fact set. It is awaiting its {facts.REV_LABEL} rerun; the {facts.REV_LABEL} baseline candidate is described in sections 1 and 11B."})
+    elif bs in ("G", "G1", "mixed") and facts.PKG_REV == "G2":
+        blocks.insert(0, {"t": "note", "text": "Awaiting Rev G.2 rerun. This section's numbers are from Rev G.0/G.1 workstream results (g1 fact set; parts marked Rev F.2 are older) and have not been rerun on Rev G.2 (provisional). They are not wrong as a Rev G.1 reference, but they do not describe the G.2 vehicle (ABM-1 afterburner, 5.0 kg tank, up fins only, 28 kPa cap). The G.2 baseline candidate is in sections 1 and 11B."})
     for b in blocks:
         if b["t"] == "table": t += 1; b["n"] = f'{sec.num}.{t}'
     return sec

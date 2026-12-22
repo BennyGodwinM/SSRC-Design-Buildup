@@ -14,7 +14,8 @@ reqs: [R3, R5, R6]
 ::key Reheat module M6 net of relight and controller (hand-typed from REV_G1.md) | 3.32 kg
 ::key Wet/dry thrust ratio, M1.1, 9 km, 2000 K (deck) | {{j:ceng:customengine/out/p550.json#geo.9000.ratio|x|2}}
 ::key Reheat fuel flow, 9 km (model) | {{j:ceng:customengine/out/p550.json#fuel.mf_ab_g_s|x|1}} g/s
-::key P(dash) M1.05, 8 km, none / mid / full Reynolds loss | {{gd.bill.none}} / {{gd.bill.mid}} / {{gd.bill.full}}
+::key ABM-1 module, Rev G.2 provisional (hand-typed from REV_G2_PROVISIONAL.md) | {{g2.module}}
+::key P(dash) M1.05, 8 km, Rev G.1, none / mid / full Reynolds loss | {{gd.bill.none}} / {{gd.bill.mid}} / {{gd.bill.full}}
 ::status The propulsion is one JetCat P550 turbojet with a dump-type reheat module burning at 2000 K, run at a 6 % rpm rating, for a Mach 1.05 dash at 8 to 9 km. At 9 km and Mach 1.1 the dry engine has T/D well below one (the invention thread's dry T/D is 0.64 to 0.78 at M1.0 to 1.1) and cannot reach Mach 1.0 without reheat; with reheat and the rating the deck gives a wet/dry thrust ratio of {{j:ceng:customengine/out/p550.json#geo.9000.ratio|x|2}} and a thrust-to-drag above one with a probability of {{gd.bill.none}} / {{gd.bill.mid}} / {{gd.bill.full}} at 8 km (no / mid / full Reynolds-index loss, Rev G.1 bill). Nothing here has run on hardware. Two gates decide whether the numbers are real: gate A, a throttled-inlet static test that measures reheat burner efficiency and pressure loss, and gate B, a stepped rating test on a sacrificial engine with an own controller. The P1000 of Rev F.2 is kept in 6.11 as the superseded reference.
 
 ## 6.1 What the engine has to do
@@ -241,7 +242,7 @@ The same data re-fit the model's burner efficiency and pressure loss and are fed
 
 ::gen p550.variants | Rev G.1 dash and joint probability at Mach 1.05 and 8 km for the booked bill and the variants (down fins and hatches, the unproven short module M5, smaller tanks), for no, mid and full Reynolds weights. | engine_survey/out/revG_mc.json (variants)
 
-## 6.10 The reheat module: design, mass and failure cases
+## 6.10 The reheat module M5/M6: design, mass and failure cases (Rev G.1; ABM-1 for Rev G.2 in 6.12)
 
 **Layout.** The module sits in the aft fuselage inside the engine mount tube: a transition diffuser, a film-cooled Inconel 625 liner 97 mm inside diameter (flow area {{j:ceng:customengine/out/p550.json#geo.9000.A_duct_cm2|x|0}} cm²), two V-gutter rings of diameters {{j:ceng:customengine/out/p550.json#flameholder.ring_dias_mm.0|x|0}} mm and 78 mm, four radial spray bars of eight 0.45 mm holes (the injection pressure drop of {{j:ceng:customengine/out/p550.json#fuel.inj_dp_bar|x|2}} bar is low; the report advises 0.30 mm holes or a stepped pump pressure), a surface-discharge igniter with a pilot jet at the first gutter, and a one-shot nozzle.
 
@@ -280,7 +281,54 @@ Rev F.2 flew a dry JetCat P1000-PRO of 1,100 N static thrust and 11 kg including
 ::gen prop.lapse | [Rev F.2 reference, P1000] Left: bare net thrust against Mach at four altitudes. Right: inlet recovery and ram pressure ratio against Mach. | propulsion/deck (PR #82)
 ::gen prop.mc | [Rev F.2 reference, P1000] Median T/D with P10 to P90 bars against altitude and P(T/D ≥ 1) from the wide pre-rig thrust prior. | propulsion/weight/out/weight.json (PR #82)
 
-## 6.12 Open items and source conflicts
+## 6.12 The ABM-1 afterburner module (Rev G.2, provisional)
+
+PROVISIONAL. Numbers in this subsection are hand-typed from the afterburner thread's reports (<code>customengine/abm/REPORT_ABM.md</code> and <code>REPORT_ABM_R2.md</code>, PR #92, DRAFT REV A, 2026-12-22) and labelled as such; nothing here is a measurement. They replace the M6 design of 6.10 for Rev G.2. The M5/M6 modules of 6.10 are kept as the Rev G.1 history.
+
+**What the verification found.** The thread took the predecessor's recommended short module (M5: 0.5 m duct, 0.5 mm film-cooled liner, one-shot nozzle, 18 s, 2.36 kg net) and checked each key number by two methods. (1) <b>Film cooling fails at this size.</b> A 2 % bleed film gives effectiveness below 0.05 beyond about 0.1 m in both a Stollery-type correlation and a turbulent-entrainment model, because the coolant mass flux is small against the 76 kg/m²s hot-gas flux (<i>x/(Ms)</i> is about 900 at 0.15 m against a validity range of about 100). The liner is protected by heat capacity, not by the film, and M5 peaks at 1383 K in an 18 s burn (63 % of draws pass the 1300 K limit). (2) <b>Flame stability, not efficiency, is the controlling risk.</b> M5's 6 mm gutters at 362 to 392 m/s lip velocity hold a flame only if the NASA-derived wake factor <i>k</i> is at least 2.9 (the data span 0.2 to 3.6). (3) <b>Efficiency is not limiting</b>: method A (spray evaporation × flame spread) gives a median 0.89 (P10 0.75), method B (NASA-calibrated) 0.98 to 1.00, both above the 0.72 Gate A threshold, but both rest on an assumed 35 µm spray.
+
+::fig pf:customengine/abm/figs/figA4_stability.png | Flameholder stability map: lean blow-out equivalence ratio against gutter width and lip velocity (two methods). Wider gutters and lower lip velocity hold the flame. | Source: customengine/abm/figs/figA4_stability.png (PR #92, afterburner thread)
+
+**Theory in brief.** *Gutter stability.* A V-gutter holds a flame when the residence time of the recirculating wake exceeds the chemical extinction time of the mixture: <i>τ<sub>wake</sub> = k d / U<sub>lip</sub> > τ<sub>ext</sub>(φ, T)</i>, with <i>d</i> the gutter width, <i>U<sub>lip</sub></i> the gas velocity past the gutter lip and <i>k</i> an empirical wake factor. The extinction time comes from a Cantera well-stirred reactor (Longwell): at 1216 K it falls from 0.14 ms at φ = 0.565 to 0.03 ms at φ = 0.944 (hand-typed, TBL 2.1 of the report). The second method is Zukoski–Marble scaling, calibrated on NASA TN D-7212, and both rank the options the same way. The held-flame probability is the share of the log-uniform <i>k</i> bracket 0.2 to 3.6 that exceeds the requirement; it is an assumed prior until the rig measures <i>k</i>. *Efficiency.* <i>η = (evaporated fraction) × (1 − exp(−t/τ<sub>c</sub>))</i>, with a transit time of 2.0 ms over 0.40 m. *Wall temperature.* A lumped wall with a sink: the 0.5 mm IN625 liner stores heat, <i>m c<sub>p</sub> dT/dt = q″ A − (radiation)</i>, with the gas-side coefficient from Dittus–Boelter (about 150 W/m²K at 127 mm); a larger duct lowers both the mass flux and <i>h</i>, which is why the 127 mm liner passes where the 97 mm one does not. *Pressure loss.* Gutter drag (<i>C<sub>d</sub> ≈ 1.2 × blockage</i>, half recovered), diffuser loss ζ = 0.10 and wall friction give 1.4 % cold total-pressure loss for the 127 mm duct against 5.5 % for 97 mm.
+
+**ABM-1 geometry** (hand-typed, REPORT_ABM.md TBL 1.2; mm): liner ID 127, 0.5 mm IN625, diffuser 0.20 m (72.5 to 127 mm), burner 0.40 m, one-shot nozzle 0.12 m, total 0.72 m (M5 was 0.98 m); gutter ring 18 mm wide in the baseline and 26 mm in the Rev G.2 choice O6; 6 spray bars with 30 COTS 0.20 mm orifices, fuel only to r = 57 mm so a 15 % unfueled outer layer insulates the wall; spark plug in the gutter wake; two V-band joints and a sliding rear mount; nozzle with 8 petals (dry throat 72.5, wet throat 91.5 mm) and a latch-pin servo.
+
+::fig pf:customengine/abm/figs/figD2_face.png | ABM-1 face view: gutter ring, struts and spray-bar pattern (fuel confined to r ≤ 57 mm). | Source: customengine/abm/figs/figD2_face.png (PR #92)
+
+::fig pf:customengine/abm/figs/figD3_nozzle.png | ABM-1 one-shot petal nozzle (dry throat 72.5 mm, wet throat 91.5 mm). | Source: customengine/abm/figs/figD3_nozzle.png (PR #92)
+
+**Round 2: held flame by design** (hand-typed, REPORT_ABM_R2.md TBL 2.1). Required wake factor and held-flame probability for each option (<i>k</i> bracket 0.2 to 3.6):
+
+| Option | k required | P hold | Mass | Note |
+|---|---:|---:|---:|---|
+| O0 baseline: 1 gutter 18 mm, 127 mm | 0.49 | 0.69 | +0.00 kg | ABM-1 |
+| O1 wide gutter 26 mm | 0.34 | 0.82 | +0.02 kg | fills the centre |
+| O2 blockage 0.40 | 0.57 | 0.64 | +0.03 kg | worse |
+| O3 diffusing bulge | 0.35 | 0.81 | +0.15 kg | same gain as O1 for more mass |
+| O4 staged fuel (60 % to the gutter zone) | 0.34 | 0.82 | +0.10 kg | second manifold and valve |
+| <b>O6 = O1 + O4 (26 mm gutter, staged fuel): Rev G.2</b> | <b>0.24</b> | <b>0.94</b> | <b>+0.12 kg</b> | chosen |
+| O7 = O3 + O1 + O4 | 0.17 | 1.00 | +0.27 kg | not worth it |
+| O5 can pilot | 0.08 (pilot only) | 1.00 (pilot) | +0.12 kg | rig option, main flame spread unproven |
+
+*TBL 6.12 Held-flame options. Staged fuel makes the outer zone leaner and costs some efficiency; the rig map decides.*
+
+**Wall, insulation and mass.** With fuel confined to r ≤ 57 mm the unfueled outer layer lowers the wall-side gas temperature rise; a second method (radial turbulent diffusion of enthalpy) gives an effective layer factor <i>w</i> of 0.40, 0.63 or 0.84 and wall peaks of 1059 to 1315 K, all under 1400 K, so the earlier <i>w</i> = 0.7 (1157 K) is inside the range; thrust cost at most −0.15 % gross (hand-typed). The structure thread's 2 mm aerogel blanket alone fails (1100 K at its hot face against a rating of about 920 K); the round-2 decision is 4 mm fibre inside plus 2 mm aerogel outside (outer 705 K, +0.04 kg over the booked 6 mm fibre). The net mass 2.79 kg (gross P50 3.13 kg) already includes 0.10 kg relight and 0.10 kg controller; the Rev G.2 module is {{g2.module}} (hand-typed: 2.79 + engine-ECU delta 0.075 + O6 0.12 + insulation 0.04).
+
+::fig pf:customengine/abm/figs/figA2_thermal.png | Liner wall temperature against time for the candidate liner configurations; the 0.5 mm heat-sink liner at 127 mm passes the 1300 K nominal limit. | Source: customengine/abm/figs/figA2_thermal.png (PR #92)
+
+::fig pf:customengine/abm/figs/figA3_efficiency.png | Burner efficiency against burner length for the two methods (spray evaporation × flame spread, and NASA-calibrated burnout). | Source: customengine/abm/figs/figA3_efficiency.png (PR #92)
+
+**Envelope in the Rev G.2 tail (CAD finding, hand-typed).** The 127 mm module does not fit the G.0 tail as booked: worst margin −28 mm with a 15 mm gap, −18.4 mm with the hybrid insulation; the owner chose a fuller tail (and the engine 0.07 m forward) for it, which is the +10 N and +0.05 kg placeholder of 11B.12. The smaller variant ABM-1b (liner 110 mm tapering to 95 mm, 0.57 m) fits by +0.2 mm with a bare nozzle section, −4.4 mm blanketed, with an efficiency P10 of 0.60, below the 0.72 gate; so the 127 mm module with the fuller tail is the Rev G.2 choice.
+
+::fig pf:customengine/abm/figs/figE1_envelope.png | Required skin radius against axial station for the module variants, against the Rev G tail skin radius from CAD. | Source: customengine/abm/figs/figE1_envelope.png (PR #92)
+
+**Gate A and the rig** (hand-typed from REPORT_ABM.md Section 3). The static bench runs the P550 with its inlet throttled to 0.64 bar (a perforated plate of about 38 cm² open area) so the engine is at the corrected state of Mach 1.1 at 9 km and the burner is at flight pressure, temperature and velocity; nozzle pressure ratio is not reproduced, so the stand measures the burner and flight thrust is recomputed. Gate A pass: light-off 20 of 20, no blow-out above φ = 0.79, efficiency ≥ 0.72 (go; 0.64 to 0.72 amber), pt7/pt5 ≥ 0.87, liner skin ≤ 1300 K at 15 s, wet/dry thrust within 8 % of 1.21, and the wall-gas probe confirming the unfueled outer layer. Programme: $43k P50 ($37 to 52k) and 14 months P50 (10 to 19); Gate A about month 9 on the stock engine controller.
+
+::fig pf:customengine/abm/figs/figR1_rig.png | Throttled-inlet thrust-stand layout (PR #82 stand with a 150 mm intake, perforated throttle plate and containment ring). | Source: customengine/abm/figs/figR1_rig.png (PR #92)
+
+**Joint probabilities.** The afterburner thread's own joint for the 127 mm ABM-1 (held flame × wall below 1400 K × dash × mass cap) was 48 % with MTOW 24.46 kg P50 and P(≤ 25 kg) 67 % (its mass chain, not the package's). The package number for Rev G.2 is the basis F joint of 11B.10: {{g2.gj.mid}} (mid Reynolds loss) with flame {{g2.factor.flame}}, wall {{g2.factor.wall}} and efficiency {{g2.factor.eff}}. <b>Unproven (say this plainly):</b> burner efficiency at this size, flame stability at 18 or 26 mm gutters, the effect of the unfueled outer layer on the wall, the 6 % rating, the Reynolds thrust loss, and the P550's altitude relight. No P550 reheat test data exist.
+
+## 6.13 Open items and source conflicts
 
 ::open Awaiting hardware. No P550 or reheat module has run. The P550 deck is a 0.5 scaling of the P1000 deck (customengine/decks/README.md), not vendor data; the P550 high-altitude envelope, relight limit and wheel material are not published (REPORT_P550_G0.md, REPORT_P550_DERISK.md). Gates A (burner efficiency ≥ 0.72, pt7/pt5 ≥ 0.87) and B (+6 % without vibration or EGT change) are the first two tests of the programme.
 ::open Conflict, module mass: bill 3.32 kg (M6 plus controller, Rev G.1), 3.70 kg (Rev G.0), 3.41 kg net and 3.77 kg gross (customengine preliminary design), 2.36 kg for the unproven short module M5. The bill is the booked value; the others are options.

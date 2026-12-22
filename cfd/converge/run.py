@@ -3,7 +3,7 @@ stages:  geom | mesh <coarse|medium|fine> | base <M> <level> [t_end] | all (tran
 import sys, os, json, argparse
 from common import *
 ap = argparse.ArgumentParser(); ap.add_argument("--params", default=os.path.join(ROOT, "params", "ssrc1_revE.json")); ap.add_argument("--tag", default="e6")
-ap.add_argument("stage"); ap.add_argument("--alt", type=float, default=3000.0); ap.add_argument("--base-tag", default=None); ap.add_argument("rest", nargs="*"); a = ap.parse_args()
+ap.add_argument("stage"); ap.add_argument("--alt", type=float, default=3000.0); ap.add_argument("--body-csv", default=None); ap.add_argument("--base-tag", default=None); ap.add_argument("rest", nargs="*"); a = ap.parse_args()
 tag = a.tag
 S.H = a.alt; S.freestream.__defaults__ = (a.alt,)      # altitude of the freestream (default 3 km)
 def done(nm): return os.path.exists(S.DB) and any(json.loads(l)["name"] == nm for l in open(S.DB))
@@ -21,12 +21,12 @@ def base(M, lv, t_end=0.056):
     r = S.post(case, nm, M, 0, 0, wall_s=t, extra=dict(level=lv, cells=S.cells(mesh_dir(lv)), dx0=DX0[lv], tag=tag), ntimes=5)
     print(nm, "CD %.5f spread %.5f cells %d" % (r["CD"], r["CD_spread"], r["cells"]), flush=True)
 # ---------------- F.1 configurations (clean airframe + external items) at the medium mesh
-CFG = {"clean": (), "all": ("pod", "fpv", "gear", "nose") + (("chute",) if tag.startswith("f2") else ()), "chute": ("chute",), "pod": ("pod",), "fpv": ("fpv",), "gear": ("gear",), "nose": ("nose",)}
+CFG = {"clean": (), "g2long": ("plume",), "tailR": ("tailR",), "bodyonly": ("bodyonly",), "smooth": ("bm_smooth",), "smoothwaist": ("bm_smoothwaist",), "swell15": ("bprime15",), "bprime20": ("bprime20", "fpv2"), "tailA": ("tailA",), "tailAj": ("tailAj",), "tailB": ("tailB",), "tailBj": ("tailBj",), "bprime": ("bprime", "fpv2"), "aprime": ("aprime", "fpv2"), "gear2": ("gear2",), "g0all_b": ("bprime", "gear2", "fpv2"), "g0all_a": ("aprime", "gear2", "fpv2"), "all": ("pod", "fpv", "gear", "nose") + (("chute",) if tag.startswith("f2") else ()), "chute": ("chute",), "pod": ("pod",), "fpv": ("fpv",), "gear": ("gear",), "nose": ("nose",)}
 def cfg_stl(cfg, **kw):
     import ext_geom
     ex = "_".join(f"{k}{v:g}" for k, v in sorted(kw.items()))
     out = os.path.join(ROOT, "cad", "revE", f"cfd_cv_{tag}_{cfg}{('_'+ex) if ex else ''}.stl")
-    if not os.path.exists(out): ext_geom.build(a.params, out, CFG[cfg], **kw)
+    if not os.path.exists(out): ext_geom.build(a.params, out, CFG[cfg], body_csv=a.body_csv, **kw)
     return out
 def fbase(M):                 # clean-airframe baseline (mesh from the clean geometry)
     nm = f"cv_{tag}_clean_M{int(round(M*100)):03d}_a0"
@@ -36,10 +36,10 @@ def fbase(M):                 # clean-airframe baseline (mesh from the clean geo
     S.set_ctl(case, 0.056, 0.004, start="latestTime", maxco=0.4); S.sh("sed -i 's/purgeWrite [0-9]*;/purgeWrite 6;/' system/controlDict", case); S.mpirun(case)
     r = S.post(case, nm, M, 0, 0, wall_s=t, extra=dict(cfg="clean", tag=tag, cells=S.cells(mc)), ntimes=5); print(nm, "CD %.5f" % r["CD"], flush=True)
 def fmap(cfg, M, alpha=0.0, **kw):   # mapped run of a configuration from the clean baseline (36 ms); kw = geometry kwargs, e.g. canard=-10
-    ex = "".join(f"_{k}{v:g}" for k, v in sorted(kw.items())); nm = f"cv_{tag}_{cfg}{ex}_M{int(round(M*100)):03d}_a{alpha:g}"
+    ex = "".join(f"_{k}{v:g}" for k, v in sorted(kw.items())); hs = "" if a.alt == 3000.0 else f"_h{a.alt/1000:g}"; nm = f"cv_{tag}_{cfg}{ex}_M{int(round(M*100)):03d}{hs}_a{alpha:g}"
     if done(nm): return
     stl = cfg_stl(cfg, **kw); mc = S.make_mesh(nm + "_mesh", stl)
-    base_case = os.path.join(S.CASES, f"cv_{a.base_tag or tag}_clean_M{int(round(M*100)):03d}_a0_base")
+    base_case = os.path.join(S.CASES, f"cv_{a.base_tag or tag}_clean_M{int(round(M*100)):03d}{hs}_a0_base")
     case = S.clone(mc, nm); S.shutil.copytree(os.path.join(mc, "constant", "polyMesh"), os.path.join(case, "constant", "polyMesh"), dirs_exist_ok=True)
     t_b = S.latest(base_case); tt = f"{t_b:g}"
     if not os.path.exists(os.path.join(base_case, tt, ".ascii")): S.ascii_state(base_case, t_b); open(os.path.join(base_case, tt, ".ascii"), "w").write("1")

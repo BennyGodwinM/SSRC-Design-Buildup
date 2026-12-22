@@ -18,6 +18,15 @@ EXT = dict(   # v2 (2026-12-22 08:00Z): streamlined fairings (ramp length >= 4-5
     fpv=dict(x0=0.98, x1=1.22, w=0.050, h=0.025, ramp_f=0.09, ramp_a=0.10),
     gear=dict(x0=1.45, x1=1.95, proud=0.045, z0=-0.065, z1=0.020, ramp_f=0.22, ramp_a=0.20),
     chute=dict(x0=2.15, x1=2.40, w=0.060, h=0.030, ramp_f=0.08, ramp_a=0.10),   # ASSUMED dorsal chute canister (F.2, 0.4 m2 chute)
+    bprime=dict(x0=0.15, p0=0.45, p1=0.80, x1=1.15, dr=0.030),     # avionics B-prime axisymmetric swell (G0_package_dims.json nose_gear_sharing)
+    bprime15=dict(x0=0.15, p0=0.40, p1=0.55, x1=0.80, dr=0.015),    # +15 mm swell forward of x 0.8 m (coordinator 09:19Z)
+    bprime20=dict(x0=0.15, p0=0.45, p1=0.80, x1=1.15, dr=0.020),    # trimmed swell (+20 mm), coordinator 08:42Z
+    tailR=dict(x0=1.85, xr=1.95, x1=2.50, r=0.080, xb=2.28, rb=0.053, jet=True),   # reheat-on: ABM-1 80 mm module, boat-tail to the 53 mm exit outer radius, plume stand-in
+    tailA=dict(x0=1.85, xr=1.95, x1=2.50, r=0.080, jet=False), tailAj=dict(x0=1.85, xr=1.95, x1=2.50, r=0.080, jet=True),   # (a) near-cylindrical 80 mm ABM-1 tail, blunt base annulus around the nozzle
+    tailB=dict(x0=1.80, xr=1.90, x1=2.50, r=0.080, xb=2.28, rb=0.060, jet=False), tailBj=dict(x0=1.80, xr=1.90, x1=2.50, r=0.080, xb=2.28, rb=0.060, jet=True),   # (b) fuller tail + short boat-tail
+    aprime=dict(),                                                  # avionics A-prime ventral pod, two sections
+    gear2=dict(x0=1.159, p0=1.359, p1=1.71, x1=1.91, yc=0.14, w=0.095, d=0.040, zc=-0.0456, n=2.5),   # G0 main gear fairings (gear_f/gear_fairings_G0.json)
+    fpv2=dict(x0=1.08, x1=1.17, w=0.026, h=0.009, ramp_f=0.045, ramp_a=0.045),
     nose=dict(x0=0.04, x1=0.34, w=0.040, h=0.020, ramp_f=0.10, ramp_a=0.12),
 )
 
@@ -30,17 +39,93 @@ def _prof_box(xs, hs, w, below, r_in, r_out_fn):
     return cq.Workplane("XZ").polyline(top + bot).close().extrude(w / 2, both=True)
 
 
-def build(params_path, out, items=("pod", "fpv", "gear", "nose"), **kw):
+def _swell(x0, p0, p1, x1, dr, r_in, n=61):
+    xs = np.linspace(x0, x1, n); h = np.where(xs < p0, 0.5 - 0.5 * np.cos(np.pi * (xs - x0) / (p0 - x0)), np.where(xs <= p1, 1.0, 0.5 + 0.5 * np.cos(np.pi * (xs - p1) / (x1 - p1))))
+    rs = [max(r_in(float(x)) + dr * float(k), 0.004) for x, k in zip(xs, h)]
+    return cq.Workplane("XY").add(cq.Solid.makeLoft([cq.Wire.makeCircle(float(r), cq.Vector(float(x), 0, 0), cq.Vector(1, 0, 0)) for x, r in zip(xs, rs)], True))
+
+
+def _superellipse_blister(e, n=7, m=40):
+    """Lofted blister along x: super-ellipse section (exponent e['n']), ogive ramps (sin), plus an inboard strip to the body for a fillet-like root."""
+    xs = np.concatenate([np.linspace(e["x0"], e["p0"], n), np.linspace(e["p1"], e["x1"], n)])
+    def sc(x):
+        if x < e["p0"]: return math.sin(0.5 * math.pi * (x - e["x0"]) / (e["p0"] - e["x0"]))
+        if x > e["p1"]: return math.sin(0.5 * math.pi * (e["x1"] - x) / (e["x1"] - e["p1"]))
+        return 1.0
+    wires = []
+    for x in xs:
+        k = max(sc(float(x)), 0.04); a_, b_ = 0.5 * e["w"] * k, 0.5 * e["d"] * k; pts = []
+        for t in np.linspace(0, 2 * math.pi, m, endpoint=False):
+            c, s_ = math.cos(t), math.sin(t)
+            pts.append(cq.Vector(float(x), e["yc"] + a_ * math.copysign(abs(c) ** (2 / e["n"]), c), e["zc"] + b_ * math.copysign(abs(s_) ** (2 / e["n"]), s_)))
+        wires.append(cq.Wire.makePolygon(pts, close=True))
+    return cq.Workplane("XY").add(cq.Solid.makeLoft(wires, True))
+
+
+class _AMod:
+    """Wrap an Aero object with a modified equivalent-body area distribution S_net_closed."""
+    def __init__(self, A, S): self._A = A; self.S_net_closed = S
+    def __getattr__(self, k): return getattr(self._A, k)
+
+
+def _mod_S(d, S, mods):
+    S = np.array(S, float); x = d.x
+    if "bm_smooth" in mods or "bm_smoothwaist" in mods:      # replace the nose wall-bevel + duct-ramp kink (x 0.05-0.45) by a Haack-like x^1.5 growth
+        i0 = np.searchsorted(x, 0.05); S0 = float(np.interp(0.05, x, S)); S1 = float(np.interp(0.45, x, S)); m = (x >= 0.05) & (x < 0.45)
+        S[m] = S0 + (S1 - S0) * ((x[m] - 0.05) / 0.40) ** 1.5
+    if "bm_smoothwaist" in mods:                              # -10 mm radius waist at the wing root chord (cosine bell, x 1.60-2.30)
+        k = np.where(np.abs(x - 1.95) < 0.35, 0.5 + 0.5 * np.cos(np.pi * (x - 1.95) / 0.35), 0.0); r = np.sqrt(np.maximum(S, 1e-8) / np.pi) - 0.010 * k
+        S = np.pi * np.maximum(r, 0.005) ** 2
+    return S
+
+
+def build(params_path, out, items=("pod", "fpv", "gear", "nose"), body_csv=None, **kw):
     P = json.load(open(params_path)); d = Design(P); A = Aero(d)
     r_eq = lambda x: float(np.sqrt(max(np.interp(x, d.x, np.asarray(A.S_net_closed)) / np.pi, 1e-6)))
     r_oml = lambda x: float(np.interp(x, d.x, d.r))
+    mods = [i for i in items if i.startswith("bm_")]
+    if body_csv:      # body skin from CAD: S_body_net(x) (OML area minus inlet capture), jet NOT subtracted aft (reheat-on plume stand-in is item "plume")
+        a_ = np.genfromtxt(body_csv, delimiter=",", names=True); Sb = np.interp(d.x, a_["x_m"], a_["S_body_net_m2"]); _orig = geom._body
+        geom._body = lambda d_, A_, nst=120: _orig(d_, _AMod(A_, Sb), nst); mods = ["csv"]
+    elif mods:
+        _orig = geom._body; geom._body = lambda d_, A_, nst=120: _orig(d_, _AMod(A_, _mod_S(d_, A_.S_net_closed, mods)), nst)
+    if "bodyonly" in items:
+        u = geom._body(d, A)
+        cq.exporters.export(u, out, tolerance=0.0010, angularTolerance=0.12); return out
     u = geom.build(params=params_path, tipfins=True, tipvar="b_aft60", tipfin_tc=0.030, tip_dx=_tipdx(params_path), **kw)
-    for it in items:
-        e = EXT[it]
-        if it == "pod":
+    geom_restore = None
+    if mods: geom._body = _orig
+    for it in [i for i in items if not i.startswith("bm_")]:
+        e = EXT.get(it, {})
+        if it == "plume":    # reheat-on plume stand-in (ASSUMED): exit radius 47 mm growing to 55 mm over 0.6 m, starting just inside the body end
+            solid = cq.Workplane("XY").add(cq.Solid.makeLoft([cq.Wire.makeCircle(0.047, cq.Vector(d.L - 0.012, 0, 0), cq.Vector(1, 0, 0)), cq.Wire.makeCircle(0.055, cq.Vector(d.L + 0.60, 0, 0), cq.Vector(1, 0, 0))], True))
+        elif it in ("tailA", "tailAj", "tailB", "tailBj", "tailR"):
+            xs = np.linspace(e["x0"], e["x1"], 60)
+            def rr(x):
+                r0 = r_eq(e["x0"]); k = min(max((x - e["x0"]) / (e["xr"] - e["x0"]), 0.0), 1.0); r = r0 + (e["r"] - r0) * (0.5 - 0.5 * math.cos(math.pi * k))
+                if "xb" in e and x > e["xb"]: r = e["r"] + (e["rb"] - e["r"]) * (x - e["xb"]) / (e["x1"] - e["xb"])
+                return max(r, r_eq(x))
+            body = cq.Workplane("XY").add(cq.Solid.makeLoft([cq.Wire.makeCircle(float(rr(x)), cq.Vector(float(x), 0, 0), cq.Vector(1, 0, 0)) for x in xs], True))
+            # flat base at x1 (loft ends are planar); jet stand-in: solid cylinder of the plume radius (0.0555 m) behind the base
+            solid = body
+            if e["jet"]:
+                pl = cq.Workplane("XY").add(cq.Solid.makeLoft([cq.Wire.makeCircle(0.047, cq.Vector(e["x1"] - 0.01, 0, 0), cq.Vector(1, 0, 0)), cq.Wire.makeCircle(0.055, cq.Vector(e["x1"] + 0.60, 0, 0), cq.Vector(1, 0, 0))], True))
+                solid = solid.union(pl, clean=False)       # reheat-on plume stand-in (ASSUMED): exit radius 47 mm (about 1.6 x dry exit area) growing to 55 mm over 0.6 m
+        elif it in ("bprime", "bprime20", "bprime15"):
+            solid = _swell(e["x0"], e["p0"], e["p1"], e["x1"], e["dr"], r_eq)
+        elif it == "aprime":
+            xs, hs = [0.215, 0.425, 0.705, 0.80], [0, 0.035, 0.035, 0.0]; g1 = _prof_box(xs, hs, 0.070, True, r_eq, r_oml)
+            xs, hs = [0.60, 0.705, 1.02, 1.176], [0, 0.026, 0.026, 0.0]; g2 = _prof_box(xs, hs, 0.092, True, r_eq, r_oml); solid = g1.union(g2)
+        elif it == "gear2":
+            solid = None
+            for sg in (-1, 1):
+                b = _superellipse_blister(dict(e, yc=sg * e["yc"]))
+                strip = _superellipse_blister(dict(e, yc=sg * 0.085, w=0.10, d=0.036, zc=e["zc"]))     # inboard root strip into the body (fillet stand-in)
+                b = b.union(strip); solid = b if solid is None else solid.union(b)
+        elif it == "pod":
             xs = [0.40, 0.50, 0.62, 0.70, 0.80, 0.92]; hs = [0.0, 0.024, 0.024, 0.015, 0.015, 0.0]   # FC stack (24 mm) then packs (15 mm); ramps 100 / 120 mm
             solid = _prof_box(xs, hs, e["w"], True, r_eq, r_oml)
-        elif it in ("fpv", "nose", "chute"):
+        elif it in ("fpv", "nose", "chute", "fpv2"):
             xs = [e["x0"], e["x0"] + e["ramp_f"], e["x1"] - e["ramp_a"], e["x1"]]; hs = [0, e["h"], e["h"], 0]
             solid = _prof_box(xs, hs, e["w"], it == "nose", r_eq, r_oml)
         elif it == "gear":
@@ -51,7 +136,7 @@ def build(params_path, out, items=("pod", "fpv", "gear", "nose"), **kw):
                 pts = [(x, sgn * (r_eq(x) - 0.004)) for x in xs] + [(x, sgn * (r_oml(x) + h)) for x, h in zip(xs[::-1], [0, e["proud"], e["proud"], 0][::-1])]
                 b = cq.Workplane("XY").workplane(offset=e["z0"]).polyline(pts).close().extrude(e["z1"] - e["z0"])
                 solid = b if solid is None else solid.union(b)
-        u = u.union(solid)
+        u = u.union(solid, clean=(not it.startswith("tail")))
     cq.exporters.export(u, out, tolerance=0.0010, angularTolerance=0.12)
     return out
 

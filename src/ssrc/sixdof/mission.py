@@ -8,7 +8,7 @@ from ..atmos import G0
 
 def wrap(a): return (a+math.pi) % (2*math.pi)-math.pi
 DEFAULT = dict(h_dash=4000.0, M_dash=1.2, dash_time=6.0, M_dash_min=1.02, V_R=25.0, theta_rot_deg=11.0, rot_rate_dps=8.0, V_climb=100.0, M_climb=0.80, x_td=1800.0, V_app=72.0, gs_deg=4.5,
-               iaf_dist=2500.0, h_fl=14.0, tau_flare=1.2, phi_max_dash=15.0, phi_max_turn=60.0, phi_max_final=35.0, t_brake=2.0, speed_cap_M=0.62, V_fin=75.0, thr_roll=1.0, flare_k=0.50, flare_kg=2.0, track_ctl=1.0, y_gain=0.008, hdg_lim=0.70)
+               iaf_dist=2500.0, h_fl=14.0, tau_flare=1.2, phi_max_dash=15.0, phi_max_turn=60.0, phi_max_final=35.0, t_brake=2.0, speed_cap_M=0.62, V_fin=75.0, thr_roll=1.0, shutdown=0.0, V_glide=85.0, flare_k=0.50, flare_kg=2.0, track_ctl=1.0, y_gain=0.008, hdg_lim=0.70)
 
 class Autopilot:
     def __init__(self, sas=None, **kw):
@@ -63,6 +63,7 @@ class Autopilot:
             if M >= P["M_dash_min"] and abs(gamma) < 0.17: self.dash_t += dt
             if t-self.t_phase > P["dash_time"]+30.0 or self.dash_t >= P["dash_time"] or nav["fuel"] < 0.35: self.dash_done = self.dash_t >= 5.0; self.set("decel", t, nav)
         elif ph == "decel":
+            if P["shutdown"] > 0: o["shutdown"] = True
             thr = 0.0; gamma_c = max(min((P["h_dash"]-h)/(6.0*V), 0.08), -0.08)
             if M < P["speed_cap_M"]: self.set("return", t, nav)
         elif ph in ("return", "descent"):
@@ -70,6 +71,7 @@ class Autopilot:
             Vt = P["speed_cap_M"]*a_snd if h > 1500.0 else P["V_fin"]+10.0; h_prof = max(h_iaf+0.0, 0.0)
             # descend at up to -8 deg until profile altitude reached
             h_des = h_iaf+60.0+max(0.0, dist-2500.0)*math.tan(5.5*DEG); gamma_c = min(max((h_des-h)/(6.0*V), -0.14), 0.05)
+            if P["shutdown"] > 0: gamma_c = min(gamma_c, max(min(0.02*(V-P["V_glide"]), 0.05), -0.20))      # engine-off glide: hold glide speed with pitch, never above the descent profile
             thr = 0.0 if V > Vt else None
             if thr is None: thr = min(max(0.35+0.04*(Vt-V), 0.0), 1.0)
             if dist < 3000.0 and h < h_iaf+1000.0 and abs(wrap(math.pi-psi)) < math.radians(75): self.set("final", t, nav)

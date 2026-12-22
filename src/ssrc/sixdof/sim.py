@@ -195,6 +195,7 @@ class Sim:
             out = self.ctrl.step(t, dt, S_, nav)
             self.servos["canard"].step(out["dc"], dt, qd, t)
             self.servos["elev_L"].step(out["dsym"]+out["da"], dt, qd, t); self.servos["elev_R"].step(out["dsym"]-out["da"], dt, qd, t)
+            if out.get("shutdown") and not self.eng.out: self.eng.out = True; self.events.append((t, "engine shutdown (planned)"))
             self.thr_cmd = out["thr"]; self.steer = out.get("steer", 0.0); self.brake = out.get("brake", 0.0)
             if out.get("gear") is not None: self.gear_cmd = out["gear"]
         # gear motion (3 s)

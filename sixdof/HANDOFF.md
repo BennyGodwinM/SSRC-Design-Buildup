@@ -16,3 +16,9 @@ Outputs: analysis/sixdof/*.json, sixdof/SSRC1_RevF_SixDOF_Report.html (+figs/).
 
 ## Open / assumed
 Servo bandwidth 100 rad/s, spool lags, sensor noise, Cl/Cn at M>1.1, alpha table fade M0.3-0.9 are ASSUMED. Autopilot is a harness. The 1.35x fuel runs extrapolate mass/CG linearly (what-if only).
+
+## Rev F.1 follow-up (merged a7795f5; run with `SSRC_REV=F`)
+- `SSRC_REV=F` selects params/ssrc1_revF.json, analysis/revF_perf.json, sixdof/vehicle_db_F.json, sixdof/lat_design_F.json. F.1 gear override in vehicle.py: mains x 1.72 m, H 0.31 m, nose 0.30 m (gear thread). Study 2 (analysis/sixdof/study2.json) was run on Rev E.6 geometry; takeoff study F.1 in analysis/sixdof/takeoff_study_F1.json (script was /tmp/toff.py; knobs: canard servo limit override, k_md canard moment scale, gp tail-scrape, xm).
+- F.1 takeoff: liftoff 152 kt, 397 ft (base). Pitch (canard) authority is the lever: canard limit 12->20 deg 138 kt; +canard moment x1.5 125 kt (x2 122 kt); mains to 1.60 m: 136 kt alone, 125 kt with limit 20 and x1.5; wing area (+20% lift) and tail-scrape 20 deg do nothing alone.
+- F.1 mission at 4.5 kg: runs out of fuel at final (touchdown 14 m/s sink). Needs ~1.1x-1.2x tank (about 5.0-5.4 kg incl. reserve) at 4 km, 6 s dash, IAF 2,500 m. Landing flare on F.1 gives 7 m/s sink even with fuel (touchdown theta 3 deg vs 8 on E.6; canard x1.5 and V_app 64-72 do not fix): flare law/alpha limiter needs retuning on F.1 — OPEN.
+- Lateral gains for F redesigned (Kr off above M0.4); dash DR zeta 0.14-0.19.

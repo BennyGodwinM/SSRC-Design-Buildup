@@ -168,7 +168,36 @@ def field_group():
         T = p.map(job_toff, [(v, th, rt, tr) for v in (50.0, 55.0) for (th, rt, tr) in ((11.0, 8.0, 1.0), (11.0, 8.0, 0.6), (11.0, 8.0, 0.45), (13.0, 14.0, 0.6))])
     save("field", dict(landing=L, takeoff=T)); return L, T
 
+# ------------------------------------------------------------------ study 2: minimum-fuel profile, gear station, landing options (coordinator request 05:55Z)
+def job_sens(a):
+    n, kw = a; return job_fuel((n, kw))
+SENS_BASE = dict(h_dash=5000.0, dash_time=7.0, iaf_dist=2500.0)
+def sens_variants():
+    v = {"base (5 km, 7 s dash, IAF 8,200 ft)": dict(SENS_BASE)}
+    for k, vals in (("h_dash", (3000.0, 4000.0)), ("dash_time", (5.0, 10.0, 12.0)), ("iaf_dist", (1500.0, 4000.0)), ("speed_cap_M", (0.5, 0.8)), ("phi_max_turn", (45.0,)), ("V_app", (60.0, 70.0)), ("M_dash", (1.1,)), ("M_climb", (0.7, 0.9))):
+        for x in vals: kw = dict(SENS_BASE); kw[k] = x; v[f"{k} = {x:g}"] = kw
+    return v
+def job_gear(a):
+    xm, = a; ap = Autopilot(V_R=50.0, theta_rot_deg=11.0, rot_rate_dps=8.0); s = Sim(ctrl=ap, env=Env(turb="none", seed=1, dt=0.0025), dt=0.0025, noise=False, seed=1); s.gp["xm"] = xm; s.init_ground(1.0, 0.0)
+    r = s.run(20.0, every=0.05, stop=lambda S: S.ctrl.phase == "accel" or S.fail or S.t > 19.0); ro = ap.mark.get("rotate", {}); j = np.where((r["h"] > r["h"][0]+0.04) & (r["t"] > ro.get("t", 0.0)))[0]; j = int(j[0]) if len(j) else None
+    xcg = float(r["xcg"][0]); return dict(x_main=xm, arm_m=float(xm-xcg), V_lof=(float(r["V"][j]) if j is not None else None), x_lof=(float(r["xN"][j]) if j is not None else None), tipback_deg=math.degrees(math.atan2(xm-xcg, s.gp["H"])))
+def job_land2(a):
+    V_app, mu, chute = a
+    ap = Autopilot(V_app=V_app); s = Sim(ctrl=ap, env=Env(turb="none", seed=1, dt=0.0025), dt=0.0025, noise=False, seed=1); s.brake_mu = mu
+    h0 = 220.0; s.init_flight(V_app/340.0, h0, 0.15, heading_deg=180.0, gamma_deg=-ap.P["gs_deg"]); s.x[0] = ap.P["x_td"]+h0/math.tan(ap.P["gs_deg"]*DEG); s.gear_down = s.gear_cmd = 1.0; ap.set("final", 0.0); ap.gear = 1.0
+    def stop(S):
+        if ap.td_marks and chute > 0: S.chute_CdA = chute
+        return S.ctrl.phase == "done" or S.fail
+    r = s.run(150.0, every=0.1, stop=stop); td = ap.td_marks or {}
+    return dict(V_app=V_app, mu=mu, chute=chute, landed=bool(td), V_td=td.get("V"), roll_m=(float(abs(r["xN"][-1]-td["x"])) if td else None), sink=(float(-td["sink"]) if td else None))
+def study2_group():
+    with Pool(4) as p:
+        sv = sens_variants(); S = p.map(job_sens, list(sv.items()))
+        G = p.map(job_gear, [(x,) for x in (1.80, 1.90, 2.00, 2.08)])
+        Ld = p.map(job_land2, [(v, mu, c) for v in (57.0, 60.0, 64.0) for mu in (0.45, 0.7) for c in (0.0, 0.4)])
+    save("study2", dict(sens={n: s_ for n, s_ in S}, gear=G, land=Ld)); return S, G, Ld
+
 if __name__ == "__main__":
     g = sys.argv[1:] or ["mission", "margins", "response"]
-    for x in g: t0 = time.time(); {"mission": mission_group, "margins": margins_group, "response": response_group, "fuel": fuel_group, "failures": failures_group, "mc": mc_group, "field": field_group}[x](); print(x, "done", round(time.time()-t0, 1), flush=True)
+    for x in g: t0 = time.time(); {"mission": mission_group, "margins": margins_group, "response": response_group, "fuel": fuel_group, "failures": failures_group, "mc": mc_group, "field": field_group, "study2": study2_group}[x](); print(x, "done", round(time.time()-t0, 1), flush=True)
 

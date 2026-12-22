@@ -43,4 +43,4 @@ if __name__ == "__main__":
     with Pool(4) as p: res = p.map(_job, Ms)
     out = {}
     for M, d in res: out[str(M)] = d; print(M, np.round(d["g"], 4), [round(z, 2) for z in d["zeta"]], "q", round(d["q"]), flush=True)
-    json.dump(out, open(os.path.join(ROOT, "sixdof", "lat_design.json"), "w"), indent=1)
+    json.dump(out, open(os.path.join(ROOT, "sixdof", "lat_design%s.json" % __import__("ssrc.sixdof.vehicle", fromlist=["SFX"]).SFX), "w"), indent=1)

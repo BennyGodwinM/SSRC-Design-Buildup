@@ -144,7 +144,7 @@ class Sim:
             psi = math.atan2(C[1][0], C[0][0]) + (steer if kind == 0 else 0.0); ex = (math.cos(psi), math.sin(psi)); ey = (-ex[1], ex[0])
             vl = vN[0]*ex[0]+vN[1]*ex[1]; vt = vN[0]*ey[0]+vN[1]*ey[1]
             if kind < 2:
-                mu_r = 0.04+(0.45*brake if kind == 1 else 0.0); Fl = -N*mu_r*math.tanh(vl/0.4); Ft = -N*0.8*math.tanh(vt/0.6)
+                mu_r = 0.04+(getattr(self, "brake_mu", 0.45)*brake if kind == 1 else 0.0); Fl = -N*mu_r*math.tanh(vl/0.4); Ft = -N*0.8*math.tanh(vt/0.6)
             else: Fl = -N*0.4*math.tanh(vl/0.3); Ft = -N*0.4*math.tanh(vt/0.3)
             FN = (Fl*ex[0]+Ft*ey[0], Fl*ex[1]+Ft*ey[1], -N)
             fb = (C[0][0]*FN[0]+C[1][0]*FN[1]+C[2][0]*FN[2], C[0][1]*FN[0]+C[1][1]*FN[1]+C[2][1]*FN[2], C[0][2]*FN[0]+C[1][2]*FN[1]+C[2][2]*FN[2])
@@ -164,6 +164,7 @@ class Sim:
         ca, sa, cb, sb = math.cos(al), math.sin(al), math.cos(be), math.sin(be)
         Fx = -Df*ca*cb-Yf*ca*sb+Lf*sa+cx["F"]; Fy = Yf*cb-Df*sb; Fz = -Df*sa*cb-Yf*sa*sb-Lf*ca
         Lm, Mm, Nm = qd*S*b*Cl, qd*S*c*Cm, qd*S*b*Cn
+        Fx -= qd*getattr(self, 'chute_CdA', 0.0)*ua/Vt      # drag parachute (deployed by the scenario after touchdown)
         if self.ground or zD > -2.0:
             Fg, Mg = self.ground_forces(x, C, cx, (u, v, w), (p, q, r), cx["steer"], cx["brake"]); Fx += Fg[0]; Fy += Fg[1]; Fz += Fg[2]; Lm += Mg[0]; Mm += Mg[1]; Nm += Mg[2]
         gx, gy, gz = G0*C[2][0]*-1.0*-1.0, 0, 0

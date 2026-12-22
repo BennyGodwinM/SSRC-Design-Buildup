@@ -19,7 +19,7 @@ class SAS:
         self.T = {k: np.array(v) for k, v in self.t.items() if k in ("M", "qp", "ql", "pitch", "lat")}
         self.lim_on, self.yaw_on, self.pitch_on, self.roll_on = lim_on, yaw_on, pitch_on, roll_on
         # no-rudder yaw gains (design q, Kr, Kay): takeoff, landing from norudderCFD (mean of +-Cn_da cases)
-        d = json.load(open(os.path.join(ROOT, 'sixdof', 'lat_design.json'))); o = sorted(d.values(), key=lambda v: v['q']); self.lat = dict(q=[v['q'] for v in o], Kp=[v['g'][0] for v in o], Kip=[v['g'][1] for v in o], Kr=[v['g'][2] for v in o]); self.dash_yaw = False
+        d = json.load(open(os.path.join(ROOT, 'sixdof', 'lat_design%s.json' % __import__('ssrc.sixdof.vehicle',fromlist=['SFX']).SFX))); o = sorted(d.values(), key=lambda v: v['q']); self.lat = dict(q=[v['q'] for v in o], Kp=[v['g'][0] for v in o], Kip=[v['g'][1] for v in o], Kr=[v['g'][2] for v in o]); self.dash_yaw = False
         self.yaw = dict(M=[0.25, 0.28, 0.6, 0.8], G=[[2.52, 0.0], [1.54, 0.06], [0.0, 0.0], [0.0, 0.0]], q=[4433.0, 5551.0, 5551.0, 5551.0])
         self.reset()
     def reset(self):

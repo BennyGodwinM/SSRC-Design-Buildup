@@ -14,7 +14,8 @@ SI units inside.
 import json, os, sys, hashlib, numpy as np
 from multiprocessing import Pool
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
-DB_PATH = os.path.join(ROOT, "sixdof", "vehicle_db.json")
+REV = os.environ.get("SSRC_REV", "E"); SFX = "" if REV == "E" else "_"+REV
+DB_PATH = os.path.join(ROOT, "sixdof", "vehicle_db%s.json" % SFX)
 MGRID = [0.10, 0.25, 0.40, 0.60, 0.80, 0.90, 0.95, 1.00, 1.05, 1.10, 1.20, 1.30, 1.40]
 FGRID = [0.0, 0.15, 0.30, 0.45, 0.60, 0.80, 1.0]
 CLGRID = [-0.4, -0.2, 0.0, 0.1, 0.2, 0.3, 0.4, 0.6, 0.8, 1.0, 1.3, 1.7]
@@ -40,8 +41,8 @@ def build(params_path=None, procs=4):
     from ssrc.reve import load_E, RevE
     from ssrc.aero import Aero
     from ssrc.atmos import isa
-    params_path = params_path or os.path.join(ROOT, "params", "ssrc1_revE.json")
-    P = load_E() if params_path.endswith("ssrc1_revE.json") else json.load(open(params_path))
+    params_path = params_path or os.path.join(ROOT, "params", "ssrc1_rev%s.json" % REV)
+    P = load_E() if params_path.endswith("ssrc1_rev%s.json" % REV) else json.load(open(params_path))
     h = hashlib.sha1(open(params_path, "rb").read()).hexdigest()[:12]
     with Pool(procs) as pool: nodes = pool.map(_node, [(M, P) for M in MGRID])
     R = RevE(P, 0.0); mass = []
@@ -64,7 +65,7 @@ def build(params_path=None, procs=4):
     tab["CL_de"] = [float(np.interp(M, [0.3, 0.6, 1.1], [0.88, 0.404, 0.404])) for M in MGRID]; tab["Cm_de"] = [float(np.interp(M, [0.3, 0.6, 1.1], [-0.66, -0.508, -0.508])) for M in MGRID]
     # drag polar
     A = Aero(R.d); R.set_fuel(0.0, 0.6); CD = []
-    perf = json.load(open(os.path.join(ROOT, "analysis", "revE_perf.json"))); dN = float((perf.get("cfd") or {}).get("dN") or 0.0)
+    perf = json.load(open(os.path.join(ROOT, "analysis", "rev%s_perf.json" % REV))); dN = float((perf.get("cfd") or {}).get("dN") or 0.0)
     T, p_, rho3, a3, mu = isa(3000.0); q0 = 0.5*float(rho3)*(1.1*float(a3))**2
     for M in MGRID:
         row = []
@@ -74,7 +75,8 @@ def build(params_path=None, procs=4):
         CD.append(row)
     gear = json.load(open(os.path.join(ROOT, "params", "gear.json"))); blister_cd = 0.0; gf = os.path.join(ROOT, "gear_f", "out", "geom_f.json")
     if os.path.exists(gf):           # Rev F retractable gear (PR #81): chosen stations; blister drag option B 63 N at M1.1, 3 km
-        gc = json.load(open(gf))["chosen"]; gear.update(x_main_m=gc["xm"], x_nose_m=gc["xn"], H_cl_m=gc["H"], half_track_m=gc["ym"], tail_scrape_deg=gc["ts_body"], source="gear_f/out/geom_f.json"); blister_cd = 63.0/(q0*S)
+        gc = json.load(open(gf))["chosen"]; gsc = 1.0; gear.update(x_main_m=gc["xm"]*gsc, x_nose_m=gc["xn"], H_cl_m=gc["H"], half_track_m=gc["ym"], tail_scrape_deg=gc["ts_body"], source="gear_f/out/geom_f.json"); blister_cd = 63.0/(q0*S)
+        if REV == "F": gear.update(x_main_m=1.72, H_cl_m=0.31, x_nose_m=0.30, source="gear thread F.1 recommendation (coordinator 06:01Z)")
     db = dict(params=os.path.relpath(params_path, ROOT), hash=h, M=MGRID, f=FGRID, mass=mass, fuel_full=fuel_full, S=S, b=nodes[0]["b"], c=c, tab=tab, CLgrid=CLGRID, CD=CD, dN=dN,
               cfd_ratio=r, sigma=SIGMA, lowspeed=dict(alpha=LS_ALPHA, CL=LS_CL, Cm=LS_CM, xref=LS_XREF),
               gear=gear, blister_cd=blister_cd, engine_install=float(P["engine"]["install_loss"]), name=P.get("name", "SSRC-1"))
@@ -82,7 +84,7 @@ def build(params_path=None, procs=4):
     return db
 
 def load(params_path=None, rebuild=False):
-    params_path = params_path or os.path.join(ROOT, "params", "ssrc1_revE.json")
+    params_path = params_path or os.path.join(ROOT, "params", "ssrc1_rev%s.json" % REV)
     h = hashlib.sha1(open(params_path, "rb").read()).hexdigest()[:12]
     if not rebuild and os.path.exists(DB_PATH):
         db = json.load(open(DB_PATH))

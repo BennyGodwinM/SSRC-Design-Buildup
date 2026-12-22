@@ -67,3 +67,16 @@ for nm, dm in (("G.2: structure firm -0.146, ST3 +0.104, ABM-1 -0.23, tank 5.0 -
                    joint_F=[pm["F_lumpy_policy_mean"]*x for x in dash_fin], joint_F_full=[pm["F_lumpy_policy_mean"]*x*PF_*PW_ for x in dash_fin]))
 out["g2_abm"] = G2; json.dump(out, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "out", "mass_basis.json"), "w"), indent=1)
 for r in G2: print(r["case"], round(r["p50_F"], 2), {k: round(v, 2) for k, v in r["p_mass"].items()}, [round(x, 2) for x in r["joint_F"]], [round(x, 2) for x in r["joint_F_full"]])
+
+# ---- G.2 module choice (08:46Z, PR #92 48c4286): ABM-1 127 mm + O6 with fuller tail vs ABM-1b 110->95 mm in existing tail
+# module row vs G.1 3.32: opt1 2.79+0.075 ECU +0.12 O6 +0.04 insulation = 3.025; opt2 2.48+0.075 = 2.555. Tail: opt1 +0.05 kg, +10 N (-8 dash points, 3.3 per 1 % drag)
+# opt2 efficiency gate P(eff >= 0.72) 0.70 is ASSUMED (report gives P10 0.60 only); opt1 efficiency taken as 1.0 (not limiting in ABM report, A 0.89 P50)
+base_dm = -0.146+0.104-0.56
+OPT = [("1: ABM-1 127 mm + O6, fuller tail, engine fwd", base_dm+(3.025-3.32)+0.05, [max(0, x-0.08) for x in dash_fin], 0.94, 0.99, 1.0),
+       ("2: ABM-1b in existing tail", base_dm+(2.555-3.32), dash_fin, 0.84, 0.99, 0.70)]
+R = []
+for nm, dm, ds, pfl, pw, pe in OPT:
+    pm = float(((B["F_lumpy_policy_mean"]+dm) <= 25).mean())
+    R.append(dict(case=nm, shift=dm, p_mass=pm, p50=float(np.percentile(B["F_lumpy_policy_mean"]+dm, 50)), dash=ds, flame=pfl, wall=pw, eff=pe, joint_mass_dash=[pm*x for x in ds], joint_all=[pm*x*pfl*pw*pe for x in ds]))
+out["g2_options"] = R; json.dump(out, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "out", "mass_basis.json"), "w"), indent=1)
+for r in R: print(r["case"], round(r["p50"], 2), round(r["p_mass"], 2), [round(x, 2) for x in r["dash"]], [round(x, 2) for x in r["joint_mass_dash"]], [round(x, 2) for x in r["joint_all"]])

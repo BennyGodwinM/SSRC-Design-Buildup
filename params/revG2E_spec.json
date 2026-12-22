@@ -21,7 +21,7 @@
   "engine_tail_gap_m": 0.72,
   "fuel_x_fwd_frac": 0.4222
  },
- "note": "Rev G.2 rc6 (2026-12-22 hand-booked deltas rebuilt): rc5 + d2 gear planning mass (-0.14) + well doubler (+0.075) + aft-only fin patch (-0.224) + heat shield + fuel load 5.15 kg (P80; tank volume for 5.4 kg). Aero geometry stays 2.57 m (drag basis jet-on CFD in rc5.py); 235 mm straight fin same area; d2 dash drag unbooked.",
+ "note": "Rev G.2 rc6 (2026-12-22 hand-booked deltas rebuilt): rc5 + d2 gear planning mass (-0.14) + well doubler (+0.075) + aft-only fin patch (-0.224) + heat shield + fuel load 5.15 kg (P80; tank volume for 5.4 kg). Aero geometry stays 2.57 m (drag basis jet-on CFD in rc5.py); 235 mm straight fin same area; d2 dash drag unbooked. rc6.1: + G22 avionics firm set (+0.079 vs G.0 set).",
  "levers_exclude": [
   "X1"
  ],
@@ -47,7 +47,8 @@
   "G18",
   "G19",
   "G20",
-  "G21"
+  "G21",
+  "G22"
  ],
  "engine_model": "P550RG",
  "mass_length_m": 2.5,

@@ -66,13 +66,14 @@ LEV = [
  ("G13", "M", "Rev G.2 rc1: avionics layout L (boards x 0.20-0.50, dorsal cells, servo buried): +0.066 kg (avionics thread 09:24Z)", lambda r: add(r, "Y96", "Avionics layout L increment", 0.066, 0.4, "EST")),
  ("G20", "M", "Rev G.2 rc6: main gear d2 (wing-root stowage, custom skew-axis retract, KST X10 Pro): gear + chute 1.68 kg vs rc5 1.96 (-0.28, gear_d2_mass_G2.json); PLANNING books half the saving (-0.14 kg, actuator 0.08 kg per side assumed) plus the wheel-well cap doubler and doubled root rib +0.075 kg (range 0.04-0.11, BUILD_STRUCTURE 10.15)", lambda r: add(add(r, "S47", "Gear d2 vs rc5 gear+chute 1.96 kg, planning half of -0.28 kg (GEAR_D2)", -0.14, 1.75, "ASSUMED"), "S48", "d2 wheel-well local doubler + root rib, midpoint of 0.04-0.11 kg (BUILD_STRUCTURE 10.15)", 0.075, 1.9, "ASSUMED")),
  ("G21", "M", "Rev G.2 rc6: up-fin patch aft-only 16-ply with 235 mm fin (0.9 % P(fail), BUILD_STRUCTURE 10.14) at the mass of the old 8-ply patch: removes the 24-ply patch +0.104 (in G10) and the 40-ply plug +0.12 (G17) = -0.224 kg; elevon servo foil heat shield +0.01", lambda r: add(add(r, "S49", "Up-fin patch: remove 24-ply (+0.104) and 40-ply plug (+0.12), rc6 aft-only 16-ply (BUILD_STRUCTURE 10.14)", -0.224, 2.25, "EST"), "S50", "Elevon servo foil heat shield (BUILD_STRUCTURE 10.14)", 0.01, 2.2, "EST")),
+ ("G22", "M", "Rev G.2 rc6.1: avionics firm set (avionics_f/G2_RC6_AVIONICS.md): net +0.079 kg vs the G.0 set (rudder servos +0.080, three separate 8 V rails +0.055); replaces G15's -0.056 (so +0.135 vs rc5); credible after bench -0.106 kg, dual canard servos (+0.060) and rudder blister not booked", lambda r: setkg(r, "Y97", 0.079)),
 ]
 def harness(r): return add(r, "Y92", "Wiring harness (avionics PR #78: 0.361 kg excludes engine power and gear wiring; ~0.015 overlap)", 0.34, 1.2, "EST")
 
 def apply(rows, rf):
     """rf = P["revF"]: dict(levers=[ids] or None for all, sL, sS, fuel_kg)."""
     rows = harness(rows); want = rf.get("levers")
-    NEW = ("N1", "N2", "N3", "N4", "N5", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9", "G10", "G11", "G12", "G13", "G14", "G15", "G16", "G17", "G18", "G19", "G20", "G21")   # F.2 levers: only when listed explicitly (keeps F.1 reproducible)
+    NEW = ("N1", "N2", "N3", "N4", "N5", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9", "G10", "G11", "G12", "G13", "G14", "G15", "G16", "G17", "G18", "G19", "G20", "G21", "G22")   # F.2 levers: only when listed explicitly (keeps F.1 reproducible)
     for lid, risk, nm, fn in LEV:
         if (want is None and lid not in NEW) or (want is not None and lid in want): rows = fn(rows)
     sL, sS = rf.get("sL", 1.0), rf.get("sS", 1.0); m0 = sum(r["kg"] for r in rows)

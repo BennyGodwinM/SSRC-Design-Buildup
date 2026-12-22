@@ -1,0 +1,57 @@
+{
+ "A as booked: D 127 const, L 0.40": {
+  "worst_blanketed_mm": -18.391608187134516,
+  "x_blanketed": 2.3503508771929824,
+  "worst_bare_nozzle_mm": -18.361541353383473,
+  "x_bare": 2.348796992481203,
+  "skin_needed_blanketed_max_extra_mm": 18.391608187134516,
+  "skin_needed_bare_extra_mm": 18.361541353383473,
+  "nozzle_outer_r_bare_mm": 49.25,
+  "nozzle_outer_r_blanketed_mm": 57.45,
+  "burner_end_x": 2.348796992481203
+ },
+ "B D 127 for 0.15 m then taper to 100": {
+  "worst_blanketed_mm": -7.005000000000024,
+  "x_blanketed": 2.47,
+  "worst_bare_nozzle_mm": -5.2372807017544005,
+  "x_bare": 2.1001754385964913,
+  "skin_needed_blanketed_max_extra_mm": 7.005000000000024,
+  "skin_needed_bare_extra_mm": 5.2372807017544005,
+  "nozzle_outer_r_bare_mm": 49.25,
+  "nozzle_outer_r_blanketed_mm": 57.45,
+  "burner_end_x": 2.348796992481203
+ },
+ "C D 115 for 0.15 m then taper to 100": {
+  "worst_blanketed_mm": -7.005000000000024,
+  "x_blanketed": 2.47,
+  "worst_bare_nozzle_mm": -4.897631578947383,
+  "x_bare": 2.348796992481203,
+  "skin_needed_blanketed_max_extra_mm": 7.005000000000024,
+  "skin_needed_bare_extra_mm": 4.897631578947383,
+  "nozzle_outer_r_bare_mm": 49.25,
+  "nozzle_outer_r_blanketed_mm": 57.45,
+  "burner_end_x": 2.348796992481203
+ },
+ "D D 110 for 0.10 m then taper to 95, L 0.35": {
+  "worst_blanketed_mm": -4.367500000000007,
+  "x_blanketed": 2.42,
+  "worst_bare_nozzle_mm": 0.21249999999999147,
+  "x_bare": 2.3,
+  "skin_needed_blanketed_max_extra_mm": 4.367500000000007,
+  "skin_needed_bare_extra_mm": 0.0,
+  "nozzle_outer_r_bare_mm": 49.25,
+  "nozzle_outer_r_blanketed_mm": 57.45,
+  "burner_end_x": 2.3
+ },
+ "E D 100 constant, L 0.35": {
+  "worst_blanketed_mm": -4.367500000000007,
+  "x_blanketed": 2.42,
+  "worst_bare_nozzle_mm": -2.2875000000000085,
+  "x_bare": 2.3,
+  "skin_needed_blanketed_max_extra_mm": 4.367500000000007,
+  "skin_needed_bare_extra_mm": 2.2875000000000085,
+  "nozzle_outer_r_bare_mm": 49.25,
+  "nozzle_outer_r_blanketed_mm": 57.45,
+  "burner_end_x": 2.3
+ }
+}

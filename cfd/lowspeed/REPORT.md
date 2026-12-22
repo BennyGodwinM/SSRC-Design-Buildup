@@ -75,3 +75,20 @@ See the table in `g0_takeoff_ground.json`. Canard +10 and +15 do not stall: slop
 
 ## A7 Sensitivity
 Mesh: fine vs medium CL +3%, Cm +3%; NP scatter +/-0.03 m. Model form (RANS, slip ground, no gear legs, pressure force only) not quantified; treat moment values as +/-15%.
+
+---
+# Addendum 2: Rev G.2 long OML neutral point and main-gear stowage variants (2026-12-22)
+Geometry: `build_g2.py` fuses the STEP bodies of `/mnt/project-files/cadasm/g2/oml3d/<folder>` (BODY, spine, nose pocket, main-gear fairings, wing, canard, upper fins; chute blister excluded) into one closed solid; `lowspeed_f.py --stl`. Medium mesh (about 250k cells), 126 kt, free air, canard 0, S 0.25 m2, cbar 0.4835 m, Cm nose-up about x 2.0066 m unless stated. x_np = secant between alpha 8 and 12.
+
+| variant | CL a8 | Cm a8 | CL a12 | Cm a12 | Cm@1.582 a8 / a12 | x_np 8-12 (m) |
+|---|---|---|---|---|---|---|
+| core (body+wing+canard+fins) | 0.244 | 0.242 | 0.397 | 0.395 | +0.024 / +0.036 | 1.544 |
+| long, original sponsons 95x40 mm | 0.252 | 0.375 | 0.439 | 0.628 | +0.149 / +0.230 | 1.382 |
+| a: low profile 60x26 mm | 0.242 | 0.287 | 0.407 | 0.482 | +0.071 / +0.113 | 1.463 |
+| b: under and behind wing | 0.236 | 0.254 | 0.392 | 0.407 | +0.042 / +0.053 | 1.551 |
+| c: centreline belly bulge | 0.242 | 0.239 | 0.394 | 0.392 | +0.022 / +0.036 | 1.541 |
+| d: wing-root bulge | 0.240 | 0.245 | 0.398 | 0.399 | +0.030 / +0.039 | 1.556 |
+Other alpha intervals (original sponsons): 4-8 1.287, 12-16 1.342 m; core: 4-8 1.573 m. Fine mesh (670k cells) full model: alpha 8 and 12 CL and Cm are 1 to 2% above medium.
+
+Findings: (1) body size is not the cause (core NP 1.54-1.57 m matches G.0 1.50-1.52 m); the original sponsons alone move the NP forward 0.17 to 0.29 m; spine and nose pocket have no effect. (2) Mechanism (alpha 12, full minus core, bins in `runs_lowspeed.jsonl` field `bins`): about +0.13 lift on the fairing region x 1.1-1.6 m and about -0.09 lift on the inboard wing and body x 1.8-2.3 m, net +0.04; Cm +0.233, of which +0.22 from the forward lift. (3) Variants b, c and d are within 0.003 to 0.013 m of the core NP; a (low profile) keeps 0.08 m of the shift. (4) Wing +0.06 m on the original-sponson model moves the NP +0.031 / +0.014 / +0.034 m (alpha 4-8 / 8-12 / 12-16), mean +0.026 m, about half of the +0.056 m estimate. (5) Ground effect at alpha 10 (original sponsons, mains x 1.67): CL 0.393, Cm 0.526 about 2.0066.
+Uncertainty: mesh +/-2% in CL and Cm, NP interval scatter +/-0.03 m; RANS, pressure force only; fairings are lifting lofts only through their shape, gear legs and wheels not modelled.

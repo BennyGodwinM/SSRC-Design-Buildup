@@ -1,0 +1,1511 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>23 Build and assembly procedures</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Serif:wght@500&family=Instrument+Sans:wght@700&display=swap" rel="stylesheet"><style>
+:root{--bg:#08090A;--sf:#0F1114;--bd:#1C1F24;--tx:#E8EAED;--mu:#8A9099;--bl:#6FA8FF;--bf:#4C8DFF;--am:#F5A524;--bt:#08090A}
+:root[data-mode=light]{--bg:#fff;--sf:#F6F7F9;--bd:#E3E5E9;--tx:#0B0C0E;--mu:#5B6068;--bl:#1F5FD0;--bf:#2F6FEB;--am:#A85F00;--bt:#fff}
+
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 'IBM Plex Sans',system-ui,sans-serif}
+h1,h2.t{font-family:'IBM Plex Serif',Georgia,serif;font-weight:500}
+h1{font-size:30px;margin:6px 0 4px;line-height:1.15}h2{font-size:21px;font-weight:600;margin:34px 0 8px;padding-top:10px;border-top:1px solid var(--bd)}h3{font-size:15px;font-weight:600;margin:20px 0 4px}
+a{color:var(--bl);text-decoration:none}a:hover{text-decoration:underline}
+.tag{display:inline-block;font:500 11px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--bl)}
+.tag.am{color:var(--am)}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+.wm{font:700 18px 'Instrument Sans',system-ui,sans-serif;letter-spacing:-.025em}
+.rule{width:44px;height:1.5px;background:var(--bf);margin:10px 0 18px}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;font-size:13px}
+th{font:500 11px 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.05em;color:var(--mu);text-align:left;border-bottom:1px solid var(--mu);padding:5px 8px}
+td{padding:5px 8px;border-bottom:1px solid var(--bd);vertical-align:top}td:not(:first-child){font-variant-numeric:tabular-nums}
+.tblwrap{overflow-x:auto}.tblwrap .tag{margin-top:6px}
+figure{margin:18px 0}figure img{max-width:100%;border:1px solid var(--bd);border-radius:12px;background:#fff;cursor:zoom-in}
+figcaption{font-size:12.5px;color:var(--mu);margin-top:6px}figcaption .tag{margin-right:6px}figcaption .src{display:block;font:11px 'IBM Plex Mono',monospace;margin-top:2px}
+.eq{display:flex;align-items:center;justify-content:space-between;margin:10px 0 10px 24px;font-size:16px}.eqn{font:12px 'IBM Plex Mono',monospace;color:var(--mu);margin-left:20px}
+.m{font-size:1.05em}.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px}.fr .nu{border-bottom:1px solid currentColor;padding:0 4px}.fr .de{padding:0 4px}
+.ov{border-top:1px solid currentColor;padding:0 2px}.up{font-style:normal}sup,sub{font-size:.72em;line-height:0}
+.open,.note,.status{border-left:2px solid var(--am);padding:6px 12px;margin:12px 0;background:var(--sf);border-radius:0 8px 8px 0}.note{border-color:var(--bf)}.status{border-color:#D8492F}
+.figmiss{border:1px dashed var(--am);padding:14px;color:var(--am);font:12px 'IBM Plex Mono',monospace;margin:12px 0}
+.pill{display:inline-block;border:1px solid var(--bd);border-radius:99px;padding:1px 9px;font:500 11px 'IBM Plex Mono',monospace;color:var(--mu)}
+.pill.ok{color:#139C84;border-color:#139C84}.pill.bad{color:#D8492F;border-color:#D8492F}.pill.warn{color:var(--am);border-color:var(--am)}
+code{font-family:'IBM Plex Mono',monospace;font-size:12px}
+@media (prefers-reduced-motion:no-preference){.reveal{opacity:0;transform:translateY(12px);transition:opacity .6s,transform .6s}.reveal.in{opacity:1;transform:none}}
+
+nav.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--bd);padding:10px 24px;display:flex;gap:18px;align-items:center}
+nav.top a{font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--mu)}nav.top a.on,nav.top a:hover{color:var(--bl);text-decoration:none}
+nav.top .wm{margin-right:auto;color:var(--tx)}
+.wrap{display:grid;grid-template-columns:250px minmax(0,780px);gap:34px;max-width:1200px;margin:0 auto;padding:22px 24px 60px}
+.side{position:sticky;top:60px;align-self:start;max-height:calc(100vh - 80px);overflow:auto;font-size:13px}.side a{display:block;padding:4px 8px;border-radius:8px;color:var(--mu)}.side a.on{background:var(--sf);color:var(--bl)}.side .g{font:500 10px 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);margin:14px 8px 3px}
+.main{min-width:0}.hero{max-width:1000px;margin:0 auto;padding:40px 24px 10px}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0;margin:14px 0;border-top:1px solid var(--bd)}.keys div{padding:12px 14px 12px 0;border-bottom:1px solid var(--bd)}.keys b{display:block;font:500 22px 'IBM Plex Serif',serif;color:var(--am)}.keys span{font:11px 'IBM Plex Mono',monospace;color:var(--mu);text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:0 28px}.grid a.it{display:block;padding:10px 0;border-bottom:1px solid var(--bd);color:var(--tx)}.grid a.it:hover{text-decoration:none;background:var(--sf)}.grid a.it small{display:block;color:var(--mu);font-size:12px}
+input.q{width:100%;padding:9px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--sf);color:var(--tx);font:13px 'IBM Plex Mono',monospace}#res a{display:block;padding:6px 0;border-bottom:1px solid var(--bd)}#res small{color:var(--mu)}
+.sectionkeys{margin:10px 0 18px}footer{margin:60px 0 0;padding-top:14px;border-top:1px solid var(--bd);color:var(--mu);font:11px 'IBM Plex Mono',monospace;display:flex;gap:12px;align-items:baseline}
+#lb{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;z-index:9;cursor:zoom-out}#lb img{max-width:95vw;max-height:94vh;background:#fff;border-radius:8px}
+.cite{font-size:.8em;vertical-align:super}.btn{display:inline-block;border:1px solid var(--bl);border-radius:99px;padding:3px 12px;margin:3px 8px 3px 0;font:12px 'IBM Plex Mono',monospace}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.side{display:none}}
+</style></head><body><nav class="top"><a class="wm" href="../index.html">Benny</a><a href="../index.html" class="">Master</a><a href="../matrix.html" class="">Requirements</a><a href="../figures.html" class="">Figures</a><a href="../status.html" class="">Stale &amp; open</a><a href="../report/report.html" class="">Report</a><a href="../decks.html" class="">Decks</a><a id="mode" href="#" style="cursor:pointer">◐</a></nav><div class="wrap"><aside class="side"><div class="g">Overview</div><a href="../s/exec.html" class="">0 Executive status</a><a href="../s/overview.html" class="">1 Overview and honest status</a><a href="../s/requirements.html" class="">2 Requirements and compliance</a><a href="../s/references.html" class="">22 References</a><div class="g">Vehicle</div><a href="../s/config.html" class="">3 Configuration and parametric source</a><a href="../s/mass.html" class="">11 Mass, center of gravity and the 55 lb rule</a><a href="../s/revg.html" class="">11B Rev G.2 rc4 baseline candidate and history</a><div class="g">Aerodynamics</div><a href="../s/aero.html" class="">4 Aerodynamics model, theory and drag buildup</a><a href="../s/cfd.html" class="">5 CFD: OpenFOAM, VLM and DUST</a><div class="g">Propulsion</div><a href="../s/propulsion.html" class="">6 Propulsion: JetCat P550, ABM-1 R-lite reheat, 6 to 8 % rating and the bench-test gates</a><div class="g">Flight</div><a href="../s/sc.html" class="">7 Stability and control</a><a href="../s/sas.html" class="">8 Flight control and stability augmentation</a><a href="../s/performance.html" class="">12 Performance: thrust-to-drag at Mach 1.05, 8 to 9 km, and the dash probability</a><a href="../s/gear.html" class="">13 Retractable landing gear, takeoff and landing</a><a href="../s/sixdof.html" class="">16 Six-DOF flight simulation on the P550 vehicle</a><div class="g">Structures</div><a href="../s/structures.html" class="">9 Structures, joints and FEA</a><a href="../s/aeroelastics.html" class="">10 Aeroelasticity and flutter</a><div class="g">Systems</div><a href="../s/avionics.html" class="">14 Avionics, servos, power and FPV</a><a href="../s/fuel_thermal.html" class="">15 Fuel system and thermal: P550 with a separate reheat fuel circuit</a><div class="g">Program</div><a href="../s/cad.html" class="">17 CAD assembly and drawing set</a><a href="../s/manufacturing.html" class="">18 Manufacturing and build procedures</a><a href="../s/cost.html" class="">19 Program cost and schedule for a team of three</a><a href="../s/test.html" class="">20 Test programme and flight operations</a><a href="../s/risks.html" class="">21 Risk register and open issues</a><a href="../s/build.html" class="on">23 Build and assembly procedures</a><a href="../s/assembly.html" class="">23A Whole-aircraft assembly sequence, weigh-as-you-build and mass properties</a><a href="../s/testplan.html" class="">24 Test procedures and flight test plan</a><a href="../s/flighttest.html" class="">24A Integrated test ladder, flight test plan and campaign risk</a><a href="../s/unconventional.html" class="">25 Studies behind Rev G.0 to G.2 rc2c and the open options (custom engine, altitude engines, high-altitude links, ABM-1)</a></aside><main class="main"><div class="tag">SECTION 23 · Program · <span class="pill warn">DRAFT</span></div><h1>Build and assembly procedures</h1><div class="rule"></div><div class="note">Awaiting Rev G.2 rerun. This section&#x27;s numbers are from Rev G.0/G.1 workstream results (g1 fact set; parts marked Rev F.2 are older) and have not been rerun on Rev G.2 (provisional). They are not wrong as a Rev G.1 reference, but they do not describe the G.2 vehicle (ABM-1 afterburner, 5.0 kg tank, up fins only, 28 kPa cap). The G.2 baseline candidate is in sections 1 and 11B.</div><div class="status">Rev G.2 rc2c adds the ABM-1 R-lite build pack, the structure G.2 delta and the avionics firm set (23.0); layup schedules, moulds and part cards (23.1a) are still the Rev F.2 set for the 0.25 m² wing, and no G.2 drawing set, part cards or engine-installation procedure exist. This section collects the structure build instructions (layups, tooling, bonding, cure, inspection; Rev F.2), the structure DFM review and avionics installation. The whole-aircraft assembly sequence is section 23A, the test ladder is 24A.</div><h2 id="23-0-rev-g-2-rc2c-build-status">23.0 Rev G.2 rc2c: build status</h2><p>Rev G.2 rc2c adds four documents the build must follow, all DRAFT (2026-12-22): the <strong>ABM-1 R-lite build pack</strong> (afterburner thread, PR #92: module build, rig build, Gate A, Gate B, controller, nozzle Cv test, BOM), the <strong>structure G.2 delta</strong> (<code>BUILD_STRUCTURE.md</code> 10.7 to 10.9, 9.0), the <strong>avionics firm set</strong> (14.0) and the <strong>CAD packaging study</strong> (17.0, a fit study, not a drawing set). What does not exist: a Rev G.2 layup schedule for the 0.20 m² wing, G.2 part cards, a G.2 drawing set, and an engine-installation and hot-section procedure (still a gap, below).</p><p><strong>Build order for the propulsion-critical items (afterburner build pack README, layout confirmed 10:27Z).</strong> Engine exit plane x 1.85 m, diffuser 0.15 m, burner 0.40 m (Ø127 mm untapered), nozzle 0.17 m, module ends x 2.57 m; CAD adds 2 mm tail-skin radius over x 2.05 to 2.45 m as build tolerance (drawn clearance on the flat 0.0 mm against the G.2 long OML table, +2.0 mm after that change). Configuration: 2000 K reheat, O6 (26 mm gutter plus staged fuel), 8 % rating for the dash seconds (Gate B), Cv 0.99 nozzle; fallback 2100 K with a tapered liner (+0.04 to +0.14 kg). Sequence: (1) build and weigh the module and bars, flow-test every bar and the nozzle release (module build sections 3 and 4); (2) build the throttled-inlet rig; (3) Gate A on the stock controller, then Gate B on the sacrificial engine with the own controller; (4) cold-flow nozzle Cv test (about $2.2 to 2.8 k, 2 to 3 weeks); (5) only then cut flight hardware. A bill of materials of $32.55 k ($40.7 k with contingency) covers the rig and module; Gate A is about month 9 on the stock engine controller in the Round 1 programme estimate ($43 k P50, 14 months P50).</p><p><strong>Structure build for G.2.</strong> The 24-ply up-fin patch and the solid root plug, the 3-ply tank shell, the external saddle doublers at the gear ring and wing-root frames (engine-bay skin recut to casing + 8 mm), the dorsal chute-pack doubler and the buried X10 elevon servo cut-out with a 2-ply doubler (y 0.14 m, 0.8 mm clearance) are specified in 9.0; the F.2 layup cards (23.1a) are the base.</p><figure><img loading="lazy" src="../img/.._.._.._mnt_project-files_customengine_abm_figG3_ga.png" alt="General arrangement of the module and engine in the G.2 tail (afterburner thread FIG G.3)."><figcaption><span class="tag">FIG 23.1</span> General arrangement of the module and engine in the G.2 tail (afterburner thread FIG G.3).<span class="src">Source: customengine/abm/figG3_ga.png (PR #92)</span></figcaption></figure><figure><img loading="lazy" src="../img/.._.._.._mnt_project-files_customengine_abm_figs_figD3_nozzle.png" alt="One-shot petal nozzle of the ABM-1 (dry throat 72.5 mm, wet throat 91.5 mm in the Round 1 drawing; the R-lite nozzle is Ø90 mm wet, Cv 0.99 target)."><figcaption><span class="tag">FIG 23.2</span> One-shot petal nozzle of the ABM-1 (dry throat 72.5 mm, wet throat 91.5 mm in the Round 1 drawing; the R-lite nozzle is Ø90 mm wet, Cv 0.99 target).<span class="src">Source: customengine/abm/figs/figD3_nozzle.png (PR #92, Round 1)</span></figcaption></figure><h2 id="23-0a-abm-1-r-lite-module-build-afterburner-build-pack-draft">23.0a ABM-1 R-lite module build (afterburner build pack, DRAFT)</h2><div class="note">Source: pf:customengine/abm/buildpack/10_MODULE_BUILD.md (ABM-1 module build (PR #92))</div><h4>10 · Module build (ABM-1, G.2 layout) · DRAFT</h4>
+<h4>1. Dimensions (mm; x_rel from the engine flange plane, fuselage station = 1850 + x_rel)</h4>
+<table>
+<thead>
+<tr>
+<th>Section</th>
+<th>x_rel</th>
+<th>Inner Ø</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Flange / V-band to P550 tail</td>
+<td>0</td>
+<td>104 (ASSUMED gas path; confirm on the engine)</td>
+<td>tail pipe shortened to the flange per datasheet</td>
+</tr>
+<tr>
+<td>Diffuser</td>
+<td>0-150</td>
+<td>104 -&gt; 127</td>
+<td>half-angle 4.4 deg, 0.5 mm IN625, 6 longitudinal rib strips optional</td>
+</tr>
+<tr>
+<td>Gutter plane</td>
+<td>150</td>
+<td>127</td>
+<td>V-gutter ring mean Ø70, 26 mm wide, 30 % blockage, 3 struts at 120 deg</td>
+</tr>
+<tr>
+<td>Burner</td>
+<td>150-550</td>
+<td>127</td>
+<td>0.5 mm IN625, one TIG seam; spray bars 26 mm upstream of the gutter (x_rel 124)</td>
+</tr>
+<tr>
+<td>Nozzle</td>
+<td>550-720</td>
+<td>127 -&gt; 90</td>
+<td>8 petals, half-angle 6.2 deg; wet throat Ø90 +-2 %, dry (closed) throat Ø72.5</td>
+</tr>
+<tr>
+<td>Insulation stack</td>
+<td>all</td>
+<td>OD +11.2 on radius</td>
+<td>4 mm ceramic fibre, 2 mm aerogel (high-temperature grade), 0.2 mm Ti shield, 5 mm gap (2 mm more with CAD tolerance); nozzle section blanketed by default, bare is a rig-gated -0.04 kg option</td>
+</tr>
+<tr>
+<td>Fallback 2100 K liner (only if the 8 % rating or Cv 0.99 fails): 0.5 mm to x_rel 350, 0.6 to 400, 0.7 to 520, 0.8 mm to 550 (ring sections welded; +0.14 kg at a 1400 K hot limit, +0.04 kg at 1450 K).</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>#### 2. Parts list</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>#</td>
+<td>Part</td>
+<td>Qty</td>
+<td>Material, gauge, process</td>
+</tr>
+<tr>
+<td>---</td>
+<td>---</td>
+<td>---</td>
+<td>---</td>
+</tr>
+<tr>
+<td>M1</td>
+<td>Flange adapter + V-band</td>
+<td>1</td>
+<td>IN625 or 321 SS, machined ring, 4 mm</td>
+</tr>
+<tr>
+<td>M2</td>
+<td>Diffuser</td>
+<td>1</td>
+<td>IN625 0.4 mm sheet, rolled cone, 1 seam</td>
+</tr>
+<tr>
+<td>M3</td>
+<td>Burner liner</td>
+<td>1</td>
+<td>IN625 0.5 mm, rolled cylinder, TIG seam, dye-penetrant checked</td>
+</tr>
+<tr>
+<td>M4</td>
+<td>V-gutter ring + 3 struts</td>
+<td>1</td>
+<td>IN625 1.0 mm, bent and TIG-welded</td>
+</tr>
+<tr>
+<td>M5</td>
+<td>Spray bars</td>
+<td>6</td>
+<td>316 SS tube OD 3.2 x 0.4; 5 orifices each, laser-drilled</td>
+</tr>
+<tr>
+<td>M6</td>
+<td>Fuel manifold A (core) + manifold B (gutter zone)</td>
+<td>1+1</td>
+<td>316 SS tube and fittings; B only with staging</td>
+</tr>
+<tr>
+<td>M7</td>
+<td>Nozzle petals + ring + pin release</td>
+<td>8</td>
+<td>IN625 0.5 mm petals, overlapped edges with fibre seal strip, throat stops</td>
+</tr>
+<tr>
+<td>M8</td>
+<td>Igniter (spark plug in the gutter wake, CDI)</td>
+<td>2 (1 after Gate A)</td>
+<td>RC-engine class</td>
+</tr>
+<tr>
+<td>M9</td>
+<td>Heat shield</td>
+<td>1</td>
+<td>Ti-6Al-4V 0.2 mm, rolled</td>
+</tr>
+<tr>
+<td>M10</td>
+<td>Insulation</td>
+<td>1 set</td>
+<td>fibre 4 mm + aerogel 2 mm</td>
+</tr>
+<tr>
+<td>M11</td>
+<td>Brackets and slide mount</td>
+<td>1 set</td>
+<td>2 mm Ti, 2 hardpoints</td>
+</tr>
+<tr>
+<td>M12</td>
+<td>Reheat pump, 2 valves in series, purge valve</td>
+<td>1</td>
+<td>COTS</td>
+</tr>
+<tr>
+<td>M13</td>
+<td>Controller + sensors (4 skin TCs, pt7 tap, position switch)</td>
+<td>1</td>
+<td>own board</td>
+</tr>
+<tr>
+<td>Total (net after engine tail removal 0.354, relight 0.10, ECU delta 0.05)</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Orifices: bars at 60 deg intervals; orifice radii 10.4, 20.7, 31.1, 41.5, 51.8 mm from the axis. Staged version: orifices at r 31.1 and 41.5 mm (gutter zone) are 0.28 mm and fed by manifold B (about 57 % of the fuel); the other three are 0.20 mm and fed by manifold A. Unstaged: all 0.20 mm. Fuel reaches only r &lt;= 57 mm (outer annulus unfuelled).</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>#### 3. Assembly sequence</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>1. Cut and roll M2, M3; TIG seams with argon back-purge; dye-penetrant and weigh. 2. Laser-drill orifices in M5 (service), flow-test each bar at 5 bar with water: flow within +-5 % of the mean. 3. Bend and weld M4; fit-check inside M3 (gutter plane x_rel 150). 4. Tack the gutter struts to the liner with slotted tabs (allow thermal growth). 5. Install bars at x_rel 124 through the liner with compression fittings and ceramic ferrules; leak test 20 bar water. 6. Form and fit nozzle petals M7 on the ring; set throat stops to Ø90 +-1; cycle the release pin 50 times. 7. Mount igniter(s) in the wake, 2 mm gap. 8. Fit TC wells at x_rel 250, 350, 450, 520, 545 (2 azimuth); route through the shield. 9. Wrap M10 and shield M9; check radial build 11.2 mm (+2 mm tolerance). 10. Fit brackets and the V-band; weigh the assembled module and record against the table. 11. Pressure-test the assembled liner to 0.5 bar internal (burner pressure is 1.2 bar absolute) and leak-check seams.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>#### 4. Inspection (record on the build sheet)</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Weight within 5 % of table; liner roundness within 1 mm; throat Ø90 +-2 % (go/no-go gauge); bar flow +-5 %; nozzle release 50 of 50; igniter spark visible at 10 bar ambient; no seam crack under dye penetrant.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>#### 5. Unproven or assumed</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Flange gas-path Ø104 and V-band interface (unpublished); orifice laser drilling at 0.20 mm and 0.28 mm in 0.4 mm tube; gauge-step joints; Cv 0.99 petal seal; aerogel hot-face temperature (968 K) against its rating; bare nozzle option; 0.0 mm clearance on the flat before the CAD tolerance.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table><div class="note">Source: pf:customengine/abm/buildpack/20_RIG_BUILD.md (throttled-inlet rig build (PR #92))</div><h4>20 · Test rig build (throttled-inlet static stand) · DRAFT</h4>
+<p><img alt="FIG R1" src="figR1_rig.png" /></p>
+<h4>1. Principle and limits</h4>
+<p>Sea-level static run with the inlet throttled to about 0.64 bar total reproduces the burner state at M1.05-1.1, 9 km (pressure, temperature, flow, velocity). <strong>It does not reproduce the nozzle pressure ratio:</strong> burner pt5 about 1.16 bar against 1.013 bar ambient gives NPR about 1.15 (flight 3.3-3.9), so the nozzle is unchoked. Consequences: the stand measures burner efficiency, cold loss, stability, wall temperature and exit Tt7 profile; it <strong>cannot</strong> show the C-D benefit or the flight nozzle Cv. Cv is inferred only from the unchoked discharge coefficient and must be treated as unproven at flight NPR. (Correction to the earlier lever table, which said NPR 3.9 was reachable: it is not.)</p>
+<h4>2. Layout</h4>
+<p>Linear-guide stand from PR #82 with 2 x Loadstar RAS1-500S load cells in parallel (published page). On the moving carriage: bellmouth and 2 m silencer, 150 mm duct 1.5 m with honeycomb and pitot rake, perforated throttle plate, 0.6 m settling section with total-pressure and temperature rakes, engine, module. The plate drop is internal so the cells see engine plus module thrust only.
+| Case | mass flow kg/s | p2 kPa | open area cm2 | 6 mm holes |
+|---|---|---|---|---|
+| flight state, 6 % rating | 0.58 | 64 | 37.9 | 134 |
+| 8 % rating | 0.60 | 64 | 39.2 | 139 |
+| dry corrected 0.64 bar | 0.55 | 64 | 35.9 | 127 |
+| M0.8 light-off 0.45 bar | 0.42 | 45 | 27.2 | 96 |
+Three plates, laser-cut 304 stainless 2 mm, swapped between runs; a second stage with 6 mm honeycomb if the face rake shows more than 3 % total-pressure non-uniformity.</p>
+<h4>3. Channels (1 kHz unless noted; LabJack T7-Pro + 2 expansion boards, published page)</h4>
+<p>Thrust (2 cells); pt rakes x4 (0-3 bar); pt5, pt7, p exit static; Tt5 x2 (type K), Tt7 x3 (type B rake, radiation corrected); liner skin TC x10 (5 axial x 2 azimuth: x_rel 250, 350, 450, 520, 545); shield TC x2; fuel flow core and reheat; fuel pressure x2; rpm; EGT probe; vibration x2 (accelerometers on the case); dynamic pressure 100 kHz (screech); nozzle position switch; valve states; exit-plane camera. Hardware overspeed trip and remote fuel shut-off independent of the DAQ.</p>
+<h4>4. Calibration and acceptance</h4>
+<p>Load cells: dead-weight 0, 100, 200, 300 N, hysteresis under 0.3 %. Pressure transducers vs a reference gauge at 3 points. Flow meters by timed collection at 1, 2, 3 L/min. TCs ice and boiling point. Pitot rake integrated flow vs engine datasheet mass flow within 5 %. Plate pressure drop at the three flow states within 5 % of the table. Cold-flow diffuser test on a blower before any hot run (stage 0): pressure recovery &gt;= 0.9 of ideal, tufts attached.</p>
+<h4>5. Site, safety, running</h4>
+<p>Remote start 50 m, dead-man throttle, remote fuel valve and CO2, flame camera, containment ring (10 mm A36, 300 mm ID, 60 mm wide, over the compressor plane), hearing protection (about 120 dB), 30 m exclusion, fuel 15 m away, fire watch, post-run purge. Local range or club rules not researched.</p>
+<h4>6. Unproven</h4>
+<p>Distortion behind the plate; load-cell zero drift with hot module radiation; Tt7 rake survival at 2000 K (type B bare bead, 3 off, one spare); wall-gas probe for the unfuelled outer layer (to be designed).</p><div class="note">Source: pf:customengine/abm/buildpack/30_GATE_A.md (Gate A burner test procedure (PR #92))</div><h4>30 · Gate A: burner test procedure · DRAFT</h4>
+<p>Purpose: decide go/no-go for the burner before flight hardware. Measures efficiency, cold loss, stability, wall temperature, exit profile, and the nozzle discharge coefficient (unchoked only).</p>
+<h4>Stages</h4>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Setup</th>
+<th>Runs</th>
+<th>Pass</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>cold-flow blower, diffuser, plate</td>
+<td>2 weeks</td>
+<td>recovery &gt;= 0.9 ideal, no separation, plate uniformity within 3 %</td>
+</tr>
+<tr>
+<td>1</td>
+<td>hot static, plate removed (about 2x flight burner pressure, thermal worst case)</td>
+<td>6-10</td>
+<td>sequencing, nozzle release 10/10, liner skin &lt;= 1300 K at 15 s, no leaks</td>
+</tr>
+<tr>
+<td>2</td>
+<td>throttled 0.64 bar (and 0.55 bar), 6 % rating off first</td>
+<td>40-60</td>
+<td>below</td>
+</tr>
+<tr>
+<td>3</td>
+<td>duty</td>
+<td>20 reheat runs of 15 s</td>
+<td>no gutter or liner damage</td>
+</tr>
+<tr>
+<td>#### Stage 2 run matrix</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Fuel split reheat/core set by phi_total 0.4, 0.55, 0.65, 0.79, 0.90 (each in 3 steps of 5 s, increasing, then decreasing to find hysteresis). Each point twice, at inlet Tt5 as the engine gives it. <strong>Staging test:</strong> every point with staging on and off; the result decides whether staging (+0.10 kg) is kept (keep unless the flame holds to phi 0.79 with margin at the 26 mm gutter alone and the lean-blow-out phi is below 0.70 without staging). <strong>Late outer fuelling test:</strong> outer-layer manifold off for 10 s then on for 5 s, log wall TCs (this is the 2100 K fallback; run it only after the 2000 K points).</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>#### Data reduction</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Efficiency: eta = (m_n cp7 Tt7 - m_g cp5 Tt5)/(m_f LHV) with Tt7 as the area-weighted mean of the 3-point type B rake (radiation-corrected, +-40 K) and cp from the Cantera table in <code>chemA.json</code>; second method from thrust and pt7 (momentum balance). Both must agree within 0.05 or the run is repeated. Cold loss: (pt5 - pt7)/pt5 with fuel off. Nozzle discharge coefficient: m / (A8 pt7 flow function) at the unchoked NPR; record the scatter, treat Cv at flight NPR as unproven. Screech: RMS of the 100 kHz pressure as % of pt7. Wall: peak of each TC; compare with the model (1163 K nominal, 1292 K hot for 0.5 mm, 15 s).</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>#### Criteria</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Quantity</td>
+<td>Go</td>
+<td>Amber</td>
+<td>No-go</td>
+</tr>
+<tr>
+<td>---</td>
+<td>---</td>
+<td>---</td>
+<td>---</td>
+</tr>
+<tr>
+<td>Efficiency (mean of the two methods)</td>
+<td>&gt;= 0.72</td>
+<td>0.64-0.72 (repeat, review measurement)</td>
+<td>&lt; 0.64</td>
+</tr>
+<tr>
+<td>Blow-out</td>
+<td>none above phi 0.79</td>
+<td>blow-out between 0.7 and 0.79</td>
+<td>blow-out below 0.7</td>
+</tr>
+<tr>
+<td>Light-off</td>
+<td>20 of 20</td>
+<td>18-19 of 20</td>
+<td>&lt; 18</td>
+</tr>
+<tr>
+<td>Screech</td>
+<td>&lt; 3 % of pt7</td>
+<td>3-5 %</td>
+<td>&gt; 5 %</td>
+</tr>
+<tr>
+<td>pt7/pt5</td>
+<td>&gt;= 0.87</td>
+<td>0.83-0.87</td>
+<td>&lt; 0.83</td>
+</tr>
+<tr>
+<td>Liner skin peak at 15 s</td>
+<td>&lt;= 1300 K</td>
+<td>1300-1400 K</td>
+<td>&gt; 1400 K or any burn-through</td>
+</tr>
+<tr>
+<td>Wet/dry thrust at the throttled state</td>
+<td>&gt;= 1.12</td>
+<td>1.05-1.12</td>
+<td>&lt; 1.05</td>
+</tr>
+<tr>
+<td>Outer layer (wall-side gas rise / bulk)</td>
+<td>&lt;= 0.8</td>
+<td>0.8-0.9</td>
+<td>&gt; 0.9</td>
+</tr>
+<tr>
+<td>After an amber: one redesign loop (gutter width, bar position, spray angle) and repeat only the failed rows. After any no-go: stop and report to the design owner.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>#### Records</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Run sheet with date, engine hours, inlet state, plate, fuel flow, result per criterion; raw 1 kHz logs; photos of liner and gutter after every 5 runs; weight of module before and after the campaign.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>#### Unproven</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>All criteria thresholds except 0.72 are my choices; the stability model uses a log-uniform wake factor prior (0.2-3.6) that these runs replace with a measurement; the engine's own pt5 response to the module back pressure is assumed small.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table><div class="note">Source: pf:customengine/abm/buildpack/40_GATE_B.md (Gate B rating test procedure (PR #92))</div><h4>40 · Gate B: rating (6 % and 8 %) on the sacrificial engine · DRAFT</h4>
+<p>Published: P550 datasheet, 26,000-83,000 rpm, EGT probe limit 750 C, Ø175 x 419 mm, 4.9 kg. <strong>Not published:</strong> wheel materials, burst speed, overspeed margin. Crude screen (centrifugal stress only): burst-speed margin at 6 % rating Ti 1.26, Al 1.10, hot Inconel turbine wheel 1.06; at 8 % 1.23, 1.08, 1.04. Rating rpm: 88,000 (6 %), 89,600 (8 %). Benchmark only: 14 CFR 33.27 asks certified engines to withstand 120 % of maximum permissible rpm (not read here; hobby engines are not certified).</p>
+<h4>Hardware</h4>
+<p>Own engine controller (see 50) with an independent hardware overspeed trip set at 109 % of 83,000 rpm (90,500) cutting fuel, two accelerometers on the case, EGT probe plus a bare TC at the turbine exit, remote fuel valve, containment ring (10 mm A36, 300 mm ID, 60 mm wide, over the compressor plane, 25 mm gap, 6 mm backup), coupon test of the ring (25 g slug at 250 m/s) before first use. Two engines: one stand engine, one sacrificial.</p>
+<h4>Sequence</h4>
+<ol>
+<li><strong>Baseline</strong> on stock ECU: 30 s holds at 70, 85, 100 % rpm, log thrust-vs-rpm slope, EGT, vibration. Slope gives the real k (deck 2.6-3.5).</li>
+<li><strong>Wheel identification</strong> without disassembly beyond the inlet: magnet and spark test on the exposed wheel, density from a scrap wheel of the same type if obtainable. Record the result; it does not replace the proof.</li>
+<li><strong>Steps</strong> with the own controller: +2, +4, +6 % above 83,000 rpm, 15 s each, 60 s cool between. Accept a step if vibration at 1x is &lt; 1.5 x baseline, EGT probe &lt; 750 C, rpm overshoot &lt; 1 %, no rub tone, thrust inside the deck band. Any failure stops the sequence at the previous step.</li>
+<li><strong>8 % dash hold:</strong> 10 s at 89,600 rpm, twice, with a 5 min cool between; inspect blade-tip clearance and growth by feeler or borescope after each, and after 3 hot cycles.</li>
+<li><strong>Proof (second engine only):</strong> 5 s at +11 % (92,100 rpm) behind containment, personnel 10 m away behind a wall. The screen puts the hot wheel's burst speed near 92,900 rpm, so this is 0.99 of it: pass means the screen is conservative, burst means it was right. Do not fly an engine that has seen the proof.</li>
+</ol>
+<h4>Seconds needed</h4>
+<p>Dash needs 5 s of Mach &gt; 1.0; with 1.5 s ramps each side and 1 s margin the rating is held about 8-10 s per dash, inside the 12 s reheat window; about 100 s over ten flights. Retire an engine after 150 s above 83,000 rpm (suggested limit; creep and low-cycle fatigue not computed).</p>
+<h4>Pass for flight at 8 %</h4>
+<p>Steps 1-4 clean and the proof passed. Otherwise fly at 6 % (R-lite gain falls from +24 N to about +8 N, Cv only). If even 6 % fails step 3, fly 4 % and tell the owner the dash chance drops by roughly 30 points.</p>
+<h4>Containment energy</h4>
+<p>Rotor energy 2.1 kJ at 83,000 rpm (assumed wheel mass 0.07 kg, radius 40 mm) rises 17 % to 2.45 kJ at 89,600 rpm; ring thickness grows about 8 %.</p>
+<h4>Unproven</h4>
+<p>Wheel material and burst margin; the +85 K EGT rise per 6 % (predecessor's figure); whether the stock ECU can be re-parameterised instead of replaced.</p><div class="note">Source: pf:customengine/abm/buildpack/70_NOZZLE_CV_TEST.md (cold-flow nozzle Cv test (PR #92))</div><h4>70 · Proving the nozzle Cv 0.99 and the C-D section: a low-cost cold-flow test · DRAFT</h4>
+<p><strong>Why it is needed:</strong> the static stand runs the nozzle at pressure ratio (NPR) about 1.15 and unchoked; in flight it is 3.3-3.9 and choked. Gate A therefore cannot show the flight Cv or the C-D benefit (+8 N for Cv 0.975 -&gt; 0.99, +6 N for C-D, P50). Both stay assumptions until tested at the flight pressure ratio.</p>
+<h4>Test: scale-model sector or full-circle nozzle on shop or rental air</h4>
+<ul>
+<li><strong>Article:</strong> a geometrically similar convergent nozzle at about 1:7.5, throat Ø12 mm (0.47 in) from Ø90 mm (3.5 in); same half-angle 6.2 deg, same throat radius of curvature ratio (&gt;= 0.5 throat diameters); optional divergent insert at area ratio 1.15-1.26 for the C-D check. A 1/8 sector with flat side walls is acceptable for the convergent contour; full circle is better. Machined in aluminium or 3D-printed resin for the contour comparison, then a metal copy.</li>
+<li><strong>Air:</strong> NPR 3.0-4.0 from a 7-10 bar supply. Choked flow at Ø12 mm and 3.5 bar absolute is about 0.09 kg/s (about 165 CFM free air, 0.078 m3/s); Ø10 mm needs about 0.065 kg/s (115 CFM). A small rental compressor of 185 CFM class would cover Ø12 mm for a few days (rental price not checked).</li>
+<li><strong>Measurements:</strong> thrust on a 100 N load cell (resolution about 0.1 N against an expected 25-35 N, so about 0.3-0.5 %); mass flow by a calibrated critical venturi or orifice meter (+-0.5 %); total pressure and temperature upstream (+-0.1 %).</li>
+<li><strong>Result:</strong> thrust coefficient C_F and discharge coefficient C_d against NPR 2.5-4.5, compared with the isentropic values; Cv = F_measured / F_ideal at the measured mass flow. Repeat with petal-gap simulation (slots cut to the 0.3 mm leak gap scaled) and with a thermal-distortion shim (0.5 mm scaled to 0.07 mm) to see their effect.</li>
+<li><strong>Pass:</strong> Cv &gt;= 0.985 for the convergent contour (the design assumes 0.99 with sampled range 0.955-0.99); C-D insert shows a thrust gain within +-30 % of the isentropic prediction at NPR 3.9.</li>
+<li><strong>Cost (estimates, not from price lists):</strong> load cell and amplifier about $500, critical venturi or flow meter about $400, pressure transducers about $300, machining or printing the articles $300-600, air supply rental for 3 days $500-800, test stand frame and plumbing $200: about <strong>$2.2-2.8k, 2-3 weeks</strong>.</li>
+</ul>
+<h4>What it does not show</h4>
+<p>Hot-gas effects (gamma 1.25-1.30 instead of 1.40, thermal distortion of petals at 1,400 K, seal behaviour hot), full-scale leakage and Reynolds number. Two further cheap checks cover part of that: (1) <strong>full-scale petal leak test:</strong> pressurise the real nozzle on the bench with cold air at 0.5 bar gauge and measure leak flow (target under 0.6 % of the throat flow); (2) <strong>hot discharge coefficient</strong> on the static stand at unchoked NPR 1.15 (Gate A) to bound the thermal effects. Flight-level confirmation only comes from a flight with a thrust-from-acceleration reduction.</p>
+<h4>Decision rule</h4>
+<p>If the cold test gives Cv &gt;= 0.985 and the leak test passes, treat 0.99 as supported (not proven hot) and keep R-lite; if Cv &lt; 0.975, the R-lite +8 N from Cv is lost and the nozzle contour or seals are revised before Gate A hardware is cut. The C-D section stays out unless it shows at least +10 N equivalent at NPR 3.9.</p><h2 id="23-1-structure-amateur-workshop-review-f-2-text-g-2-delta-in-23-0-and-9-0">23.1 Structure: amateur-workshop review (F.2 text; G.2 delta in 23.0 and 9.0)</h2><p>The structure workstream reviewed each lever and part for processes available to an amateur: hand layup, vacuum bagging, prepreg in a home oven, hot-wire foam, waterjet or hobby CNC, and 3D printing, with no autoclave.</p><div class="note">Source: struct:structlight/DFM.md (structure DFM review (PR #76))</div><h4>Design-for-manufacture review, amateur workshop (structure), 2026-12-22</h4>
+<p>Brief (Benny, 2026-12-22): the airframe must be buildable in an amateur workshop. Reference shop used below ("well-equipped amateur"): vacuum bag plus an oven or hot-box to 150 C, freezer for prepreg, hobby CNC router (about 600 x 900 mm) and manual lathe/mill, TIG welder (AC/DC, pulse), sheet-metal brake and slip rolls, spot or capacitor-discharge welder, resin and filament 3D printers, hot-wire foam cutter, impulse heat-sealer, and bought-in parts and outsourced waterjet/laser cutting (a bought blank counts as a purchased part, not as a shop process). No autoclave, no 5-axis, no RF welder, no vacuum furnace.
+Basis: Rev E.6 structure as merged (mfg plan PARTS table, <code>fuselage/data/sizing_lean2.json</code>, <code>wingstruct/</code>, <code>fin/results/</code>). The Rev F compact airframe (about 2.5 m, 0.20 m2 wing, PR #74) is not frozen; the verdicts below do not depend on size except where noted (thinner tips, shorter shell).</p>
+<h4>Verdict per part</h4>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Process in plan</th>
+<th>Amateur verdict</th>
+<th>Where it fails</th>
+<th>Alternative and mass effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wing panels (6-ply 0.75 mm skin on Rohacell 71, 4 % t/c)</td>
+<td>CNC/hot-wire foam, prepreg, vacuum bag, oven cure, 2-part mold</td>
+<td>OK with out-of-autoclave (VBO) prepreg</td>
+<td>Tip is about 3 mm thick (0.07 m chord at 4 %): 0.75 mm skins on 1.5 mm foam; mold match and bag bridging at the tip</td>
+<td>Make the outer 0.05 m a solid CFRP laminate (no foam), about +0.01 kg per half. Moves to a 1.0 mm shell if the Rev F chord is smaller</td>
+</tr>
+<tr>
+<td>Wing patch and doublers (8 extra 0-deg plies, 1.625 mm root doubler)</td>
+<td>Co-cured, local</td>
+<td>OK (ply drops cut by hand template)</td>
+<td>none</td>
+<td>none. W1 trim makes this easier (shorter patch)</td>
+</tr>
+<tr>
+<td>Elevon pivot panels, pivot beam, 3 bearings per panel, 0.5 mm radial float</td>
+<td>Foam panel + CNC 7075/Ti lugs, bought bearings</td>
+<td>OK</td>
+<td>Bearing alignment over 3 stations within 0.1 mm needs a drilling jig</td>
+<td>Printed or CNC drill jig; no mass effect</td>
+</tr>
+<tr>
+<td>Wing-root frames, G10 ring, root bolts</td>
+<td>7075 band 2.5 x 25 mm bent, waterjet CFRP plate</td>
+<td>OK</td>
+<td>none</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Canard (0.5 mm skins on 60 kg/m3 foam, 7075 shaft, 4 bearings)</td>
+<td>Mold + bond</td>
+<td>OK</td>
+<td>Shaft-to-panel bonded tang</td>
+<td>Pin the tang (already in plan); none</td>
+</tr>
+<tr>
+<td>Tip fins up (1.5 mm solid skin, 3 % t/c, 4.8 mm root)</td>
+<td>Foam core + prepreg</td>
+<td>OK</td>
+<td>At 3 % t/c the skins are effectively solid: core only 0.0024 kg; needs a two-part metal or tooling-board mold, thickness tolerance about 0.1 mm</td>
+<td>Cure between two machined tooling-board plates, no core (0 kg effect)</td>
+</tr>
+<tr>
+<td>Fuselage shell Z1-Z4 (single 0.14 mm ply faces, 1.0-1.2 mm foam)</td>
+<td>Prepreg faces on thermoformed Rohacell 51 in 2-piece female mold</td>
+<td>ONLY IF a 120 g/m2 prepreg exists</td>
+<td><code>fus_size.py</code> flags the 0.14 mm ply as ASSUMED: the common range quoted for 8552 fabrics is 193-370 g/m2. A 0.14 mm face is also hard to handle and dents</td>
+<td>See mass table A: +0.14 kg at 150 g/m2, +0.28 kg at 200 g/m2. Ask suppliers for 100-150 g/m2 spread-tow or 93 g/m2 fabric before freezing</td>
+</tr>
+<tr>
+<td>Inlet duct liner (0.3 mm, 12 stiffening rings)</td>
+<td>Wash-out printed mandrel</td>
+<td>OK, but duct collapse is MS +0.15 at 0.3 mm</td>
+<td>Collapse margin is the weakest in the structure; any wrinkle or thickness loss makes it negative</td>
+<td>Keep 0.3 mm only if built over the wash-out mandrel with rings co-cured; else 0.5 mm duct +0.07 kg (MS +0.97)</td>
+</tr>
+<tr>
+<td>Frames, longerons, hatches, doors</td>
+<td>Waterjet CFRP plate, bonded</td>
+<td>OK</td>
+<td>CFRP dust control when routing</td>
+<td>Outsource waterjet; none</td>
+</tr>
+<tr>
+<td>Aft Ti tube Z5 (0.3 mm) and Inconel tube Z6 (0.25 mm), slip joint</td>
+<td>Roll, TIG seam</td>
+<td>NOT in a normal amateur shop at 0.25-0.3 mm</td>
+<td>Pulse-TIG on 0.25 mm Inconel 625 burns through; Ti needs trailing shield and back purge; roundness of a rolled 0.25 mm tube</td>
+<td>Buy a laser-welded rolled blank from a job shop, or accept 0.4 mm gauge and a lap seam (rivets or CD spot welds): +0.11 kg (undoes lever 5)</td>
+</tr>
+<tr>
+<td>Engine mount rings (Ti hat-section 8 x 12 x 0.6 mm wall)</td>
+<td>Formed and welded Ti</td>
+<td>NOT in-house</td>
+<td>Forming a 0.6 mm hat-section ring to 0.126 m radius with welded closure</td>
+<td>CNC-machine from Ti plate by a shop (web 1.0 mm min): +0.03 kg over lever 6 (net lever 6 becomes 0.07)</td>
+</tr>
+<tr>
+<td>Circumferential joints (24 M3 per flange), hot joint 48 M3 Ti</td>
+<td>Bonded flanges plus bolts</td>
+<td>OK</td>
+<td>Bolt-hole pattern in 0.28 mm skin needs a drill jig and bonded bushings</td>
+<td>Printed jig; none</td>
+</tr>
+<tr>
+<td>Hatches (local 2-3 ply faces)</td>
+<td>Local plies</td>
+<td>OK</td>
+<td>none</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Fuel bladders, 4 annular compartments, 0.20 mm TPU</td>
+<td>Weld film</td>
+<td>Marginal</td>
+<td>RF welding is not available; impulse sealing is hard on an annular 8 mm gap and unproven for Jet-A over time</td>
+<td>Buy or commission bladders (PU-coated nylon, proven in RC jets); fit mass allowance +0.1 kg. Do not use the foam-core shell as an integral tank</td>
+</tr>
+<tr>
+<td>Thermal protection (aerogel, ceramic blanket, 0.05 mm Ti foil)</td>
+<td>Wrap</td>
+<td>OK</td>
+<td>none</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Landing gear</td>
+<td>Bought gear, CFRP legs</td>
+<td>OK</td>
+<td>Retract actuators and brakes are bought; leg tube is bought CFRP tube</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Paint</td>
+<td>Clear coat outside hot zone</td>
+<td>OK</td>
+<td>none</td>
+<td>none</td>
+</tr>
+</tbody>
+</table>
+<h4>Mass effects of amateur-proofing (kg, vs the lever list)</h4>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Best</th>
+<th>Worst</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. Fuselage and duct plies: 120 g/m2 not available</td>
+<td>0</td>
+<td>+0.30</td>
+<td>0.65 kg of face laminate; 150 g/m2 = +0.14, 200 g/m2 = +0.28; duct +0.02</td>
+</tr>
+<tr>
+<td>B. Wet layup instead of prepreg (no freezer or oven control): resin content 40 % vs 32 %, allowables about -15 %</td>
+<td>0</td>
+<td>+0.25</td>
+<td>About 2.0 kg of CFRP laminate x 10 %; wing patch to 9 plies (+0.01); this takes the wing patch from MS +0.11 to about +0.03 so keep prepreg for the wing and fins</td>
+</tr>
+<tr>
+<td>C. Aft tube built in-house (0.4 mm, lap seam)</td>
+<td>0</td>
+<td>+0.11</td>
+<td>Lever 5 only holds with an outsourced welded blank</td>
+</tr>
+<tr>
+<td>D. Mount rings machined</td>
+<td>0</td>
+<td>+0.03</td>
+<td></td>
+</tr>
+<tr>
+<td>E. Tip foam deleted (solid outer wing and fin laminate)</td>
+<td>0</td>
+<td>+0.02</td>
+<td></td>
+</tr>
+<tr>
+<td>F. Fuel bladder supplier</td>
+<td>0</td>
+<td>+0.10</td>
+<td></td>
+</tr>
+<tr>
+<td>Total</td>
+<td>0</td>
+<td>about +0.8</td>
+<td>Recommended path (prepreg, quoted 150 g/m2 cloth, outsourced Ti blank, machined rings): about +0.3 kg against the lever totals</td>
+</tr>
+</tbody>
+</table>
+<h4>What is not yet checked</h4>
+<ul>
+<li>Coupon allowables for the actual cloth (X1 test set in the mfg plan) replace every ASSUMED knock-down here.</li>
+<li>Wing and fin molds: tooling-board mold tolerance (about 0.2 mm) versus the 0.1 mm thickness tolerance needed at 3 % t/c; a thickness survey on the first fin is the check.</li>
+<li>Cure oven uniformity for a 0.7 m wing half with a 6.7 mm-thick root next to a 3 mm tip (thermal lag), needs a witness-coupon thermocouple on the first cure.</li>
+<li>Compact airframe: every area and thickness above scales with the Rev F params; rerun after PR #74 freezes.</li>
+</ul>
+<h4>COTS-first review (Benny 2026-12-22: always prioritise COTS)</h4>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>COTS route</th>
+<th>Mass effect vs plan</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tip fin skins (1.5 mm solid, 3 % t/c, camber radius about 1.3 m)</td>
+<td>Two COTS 1.5 mm CFRP plates (twill, cut by waterjet) bonded over a CNC foam wedge, no mold; tip fin down 0.5 mm plate</td>
+<td>about 0 to +0.02 kg (plate Vf about 50 % vs 60 %)</td>
+<td>idea, needs a coupon bend test</td>
+</tr>
+<tr>
+<td>Wing skins (6 plies, +-45/0)</td>
+<td>COTS 0.5 mm twill plate rotated 45 deg plus 0.25 mm UD tape for the 0 deg plies, bonded to hot-wired Rohacell</td>
+<td>+0.04 to +0.08 kg (plate resin), loses spanwise-0 stiffness: flutter screen to be rechecked</td>
+<td>not recommended for the wing (flutter 1B separation); fine for ribs, patch and doublers</td>
+</tr>
+<tr>
+<td>Frames, doublers, hatch doors</td>
+<td>COTS CFRP plate 1-3 mm, waterjet</td>
+<td>0 (already planned)</td>
+<td>adopted</td>
+</tr>
+<tr>
+<td>Gear legs</td>
+<td>COTS CFRP tube (planned)</td>
+<td>0</td>
+<td>adopted</td>
+</tr>
+<tr>
+<td>Aft hot tubes Z5/Z6</td>
+<td>COTS thin-wall stainless (321/304) exhaust tube, ID about 150 mm, 0.5 mm</td>
+<td>about +0.28 kg over Ti 0.3 / IN625 0.25 mm</td>
+<td>fall-back if no welding shop is available; check the engine maker for an extension tube first (unverified)</td>
+</tr>
+<tr>
+<td>Engine mount rings and tabs T02/T03 (0.26 kg)</td>
+<td>Engine-maker mounting clamps or COTS machined mount kit (unverified availability and mass)</td>
+<td>unknown</td>
+<td>ask vendor</td>
+</tr>
+<tr>
+<td>Fuel bladders</td>
+<td>COTS RC fuel bladders (cylindrical, 1-2 L) in place of 4 annular bags</td>
+<td>+0.10 to +0.20 kg and a different tank layout (fuel thread must repackage)</td>
+<td>decision for the fuel/Rev F thread</td>
+</tr>
+<tr>
+<td>Fasteners, bearings, hinges, pins, nut plates</td>
+<td>COTS M3 A286/Ti, flanged miniature bearings, piano or pin hinges</td>
+<td>0</td>
+<td>adopted</td>
+</tr>
+<tr>
+<td>Hatch latches</td>
+<td>COTS quarter-turn fasteners</td>
+<td>+0.03 kg over bolts</td>
+<td>optional</td>
+</tr>
+<tr>
+<td>Canard shaft</td>
+<td>COTS ground steel or 7075 rod cut and drilled</td>
+<td>0</td>
+<td>adopted</td>
+</tr>
+<tr>
+<td>Duct liner</td>
+<td>No COTS equivalent (diffuser taper); a straight COTS CFRP tube for the constant-area section is worth checking</td>
+<td>unknown</td>
+<td>open</td>
+</tr>
+</tbody>
+</table><div class="note">Source: struct:structlight/LEVERS.md (structural lever list (PR #76))</div><h4>Structural mass levers (running list; FE reruns on Rev F.1 2026-12-22)</h4>
+<p>Basis: merged Rev E.6 bill (<code>src/ssrc/massprops/bom.py</code>, 28.36 kg incl. 4.5 kg fuel) and the workstream data in <code>wingstruct/</code>, <code>fuselage/data/sizing_lean2.json</code>, <code>fin/results/final_b*.json</code>, <code>canard/REPORT.md</code>, <code>aeroelastics/dlm/REPORT_DLM.md</code>. First pass is bookkeeping plus hand checks; FEA proof follows. Units: kg (lb).</p>
+<p>Context: structure is already lean. Fuselage skin is single 0.14 mm faces (MS +5 to +14, min gauge). Wing skin is 6 plies (MS +0.17, flutter/frequency-separation limited). So most of the gain is double counts and over-allocations.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Lever</th>
+<th>kg saved</th>
+<th>Risk</th>
+<th>Proof</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>W1</td>
+<td>Tip-fin root patch (8 extra 0-deg plies) starts at 34 % chord (fin attach 34-62 %) instead of 10 %: patch 0.121 -&gt; 0.059 kg per half. FE min MS (FIN+LC2) +0.11 vs +0.12 baseline, non-fin cases +1.35; wing modes 165.6/185.7/222.5 Hz vs 166.3/185.7/222.7</td>
+<td>0.124</td>
+<td>low</td>
+<td>CalculiX, <code>structlight/wing_trials.py</code> (trial w6), <code>out/wing_trials*.json</code>, <code>out/wing_modal_patch.json</code>; <code>params_ws.json</code> patch xi0 = 0.34</td>
+<td>PROVEN (FE)</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Tip-fin local wing doubler counted twice: <code>fin/tipfin_struct.py:20</code> puts a constant 0.04 kg <code>wing_local_doubler</code> in every fin <code>mass_kg</code> (x4 = 0.16), while <code>wingstruct/analysis.py:71</code> already adds <code>2 x wing_doubler_kg</code> (0.12) for the same attachment doublers, and the wing FE (patch + 1.625 mm doubler) carries the fin loads without the fin-side doubler</td>
+<td>0.12</td>
+<td>low</td>
+<td>code reading</td>
+<td>confirmed in code</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Canard S25 6 kg/m2 rule (0.27) vs canard thread bottom-up (panels 0.041 + shaft 0.034 + bearings 0.010 + housings 0.060 at 0.035 m2; panels scaled to 0.045 m2 = 0.157); Y05 also lists canard bearings</td>
+<td>0.11</td>
+<td>low-med</td>
+<td><code>canard/REPORT.md</code> 3.6</td>
+<td>bookkeeping</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Gear mount ring G10 4 -&gt; 2.5 mm (FE sweep Mises 63 -&gt; about 125 MPa vs 400 allowable, lug deflection 0.25 -&gt; about 1 mm; t=2 mm gives 179 MPa, 1.7 mm). Retractable gear only. Merging into the wing-root frame is NOT possible: the frame is at MS +0.47 by hand (7075 band, 90 N.m per frame)</td>
+<td>0.083</td>
+<td>low</td>
+<td><code>analysis/gear/fea.json</code> ring_sweep (gear thread FE, interpolated)</td>
+<td>PROVEN (FE, interpolated)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Tip-fin hardware 0.060 -&gt; 0.035 kg per fin (constant in <code>tipfin_struct.py:20</code>; 8 M3 bolts, nut plates, 2 Al angles) and rudder horn 0.015 per up fin deleted (no rudder)</td>
+<td>0.13</td>
+<td>low</td>
+<td>bottom-up estimate</td>
+<td>ASSUMED</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Aft tube: Ti Z5 0.4 -&gt; 0.3 mm, Inconel Z6 0.4 -&gt; 0.25 mm. FE rerun: thermal von Mises 146.9 vs 148.8 MPa (Z5), compressive -24 MPa vs knocked-down critical 70 MPa (Ti 0.3 mm), LC1 buckling factor 14.6 (was 17.4)</td>
+<td>0.11</td>
+<td>med</td>
+<td>CalculiX, <code>structlight/fus_trials.py</code>, <code>out/fus_fea_Z5_0.3_Z6_0.25.json</code></td>
+<td>PROVEN (FE)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Engine mount ring wall 0.9 -&gt; 0.6 mm (MS cold +1.39, hot +1.03, b/t 20); longeron caps 8x2 -&gt; 6x1.8 mm (MS +20 -&gt; +24, hatch stiffness to recheck)</td>
+<td>0.10</td>
+<td>low-med</td>
+<td>hand checks <code>structlight/handchecks.py</code></td>
+<td>hand check</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Paint and fastener allowance S32 0.35 (ASSUMED) -&gt; clear coat outside the hot zone</td>
+<td>0.10</td>
+<td>low</td>
+<td>80 g/m2 x about 1.7 m2</td>
+<td>ASSUMED</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Up-fin skin 1.5 -&gt; 1.2 mm</td>
+<td>0.06</td>
+<td>med</td>
+<td>FE-coupled DLM margin 2.56 (need 1.53), TN 4197 screen 1.02, MS +0.43 (<code>fin/results/final_b_skin.json</code>); only valid to M0.95, GVT is the proof</td>
+<td>from fin thread</td>
+</tr>
+<tr>
+<td>-</td>
+<td>Total</td>
+<td>about 0.93 (0.85 on skid, no lever 3)</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td>Delete the two down tip fins (0.272 kg, about 37 N drag)</td>
+<td>0.27</td>
+<td>high (aero)</td>
+<td>Cl_beta and Cn_beta loss: Rev F SAS/stability decision</td>
+<td>out of structures scope</td>
+</tr>
+</tbody>
+</table>
+<p>| 10 | Option: delete the two engine-bay side hatches (J02 0.12 kg local plies plus about 0.05 kg of T04); engine-bay access then by splitting the x=1.75/2.5 m joints | about 0.15 | med (operations, not strength) | joints PR #41 hatch FE showed the open hatches needed local plies; without them the shell is continuous | NOT proven, decision for Benny/mfg |</p>
+<p>Checked and rejected: wing-root frames (7075 band MS +0.47 by hand, no spare capacity), ring frames and frame pitch (0.118 kg total, MS not governing but too small to matter), 6 -&gt; 5 skin plies (flutter screen 0.95, MS +0.13 with fin).
+Not levers: wing skin (6 plies, wing 1B must stay 1.1x the pivot-panel mode), fuselage skin (min gauge), fuselage frames.</p>
+<h4>Basis and limits</h4>
+<ul>
+<li>FEA reruns done for W1 (wing static + modal) and 5 (fuselage buckle + thermal); lever 3 uses the gear thread's thickness sweep; others are hand checks from the fuselage thread's analytic functions at the new gauges, <code></code>structlight/handchecks.py<code>(</code>FUS_VARIANT=lean2 PYTHONPATH=src python3 -m structlight.handchecks<code>, output</code>structlight/out/handchecks.json`).</li>
+<li>Levers 1, 2, 4, 7 are bookkeeping or ASSUMED-row corrections: they need the owning thread (fin, canard, wing) to confirm there is no real hardware behind the removed mass.</li>
+<li>Lever 8 trades flutter margin the TN 4197 screen (knock-down 0.8) does not like; FE-coupled DLM is only valid to M0.95, so GVT is the proof.</li>
+<li>Contingency C01 is 3 % of dry (0.695 kg) and is applied to every row, including bottom-up CALC rows; Rev F may justify a lower factor.</li>
+</ul>
+<h4>Amateur-workshop effect (see DFM.md)</h4>
+<p>Levers 5 and 6 assume an outsourced welded Ti/Inconel blank and machined Ti rings; built in-house they lose 0.11 kg and 0.03 kg. The shell lever set assumes 120 g/m2 face cloth that has not been quoted: at 150 g/m2 add 0.14 kg. Recommended amateur-proof path costs about +0.3 kg against the totals above (worst case +0.8 kg).</p>
+<h4>Running list: further weight ideas as the design matures (not proven)</h4>
+<ul>
+<li>Rev F compact airframe (2.5 m, 0.20 m2 wing): shell area -11 % and wing mass about x0.8 should come from scaling, about -0.35 kg; rerun <code>wing_trials.py</code> and <code>fus_trials.py</code> on the new params.</li>
+<li>Fuselage core Rohacell 51 -&gt; 31 in Z2/Z3 (core 1.0-1.2 mm, MS crush and wrinkling +5): about -0.03 kg, check wrinkling.</li>
+<li>Hatch frame and longeron caps merged into the hatch local plies (J01-J03 + T01): about -0.05 kg, needs hatch FE.</li>
+<li>Bolt count at the x=1.0 and 1.75 m joints (bearing MS +0.6 at x=1.0, so no reduction there; x=0.35 has +1.4, 24 -&gt; 16 bolts is about -0.01 kg).</li>
+<li>Down-fin deletion (-0.27 kg) and side-hatch deletion (-0.15 kg): decisions, see table rows 9 and 10.</li>
+</ul>
+<h4>Rev F.1 rerun status (2026-12-22)</h4>
+<ul>
+<li>Wing FE rerun on F.1 geometry/mass (SSRC_REV=F): S1 patch trim holds (FIN MS +0.11 vs +0.12 with the old patch, non-fin +1.36). A stale fin-load reference point was found and fixed in <code>wingstruct/fem.py</code> (fin loads were applied at the E.6 absolute x; now follow the wing LE; without the fix F.1 showed a false -0.31). See MC_SENSITIVITY.md for gauge/load sensitivities and the Monte-Carlo: P(MS&lt;0) 33 %, driven by fin side-load uncertainty.</li>
+<li>Fuselage: hand checks shifted to the 2.5 m zones pass with larger margins than E.6; <code>fus_fea</code> fails on the 2.5 m mesh (degenerate tail shell), so no new FE for the hot section. Gap flagged.</li>
+<li>COTS-first options are in DFM.md; none beats the current plan on mass except gear tubes and plates already planned.</li>
+</ul>
+<h4>F.1 fuselage FE (2026-12-22, <code>structlight/fus_f1.py</code>, <code>out/fus_f1_*.json</code>)</h4>
+<p>Mesher fixed (<code>fus_fea.Mesh</code> dropped sliver stations; 2.5 m runs). New load cases: wing-root shear and flange couple at the spar frames, one-wheel gear landing at x 1.72 m (gear thread numbers), belly pod cut-out x 0.40-0.92 m (half-angle 40 deg ASSUMED, closed by the pod's own structure).
+- Pod cut-out with no rim: Z2 face stress 904 MPa at the corner (pull-up), 1142 MPa (gear), allowable 350 MPa: FAILS. With CFRP rim caps 16 x 4 mm along both edges (+0.058 kg, assumed 12 x 3 mm gives 341 MPa, MS +0.03) and end frames (about 0.06 kg): Z2 318 MPa (pull-up), 306 (engine), 157 (gear): MS +0.10 on the corner of a coarse mesh. New mass for the pod rim about +0.12 kg unless the pod structure carries it.
+- Wing-root frames: with only the zone frames the engine-bay shell reaches 853 MPa; two 7075 rings 3 x 14 mm give 323 MPa (MS +0.08), 3 x 20 mm give 287 MPa (MS +0.22) at 0.21 kg, i.e. the S33 0.22 kg line is right: no saving.
+- Pull-up, engine, gear: other zones below 125 MPa; buckling factor 8.7 (LC1 at limit); thermal von Mises Z5 127 MPa with Ti 0.3 mm / Inconel 0.25 mm.
+- Shell bump +5 mm for fuel: radius +5 % raises buckling and bending margins, mass +about 0.01 kg (not meshed).
+- Main gear into the wing-root frames is within the frame margins above (gear case 123 MPa in the engine bay zone; gear ring 2.5 mm lever 3 stands as the gear lugs now sit on the wing frames: G10 may be deleted by gear thread PR #81).</p><h2 id="23-1a-build-ready-structure-instructions-rev-f-2-text-with-the-rev-g-0-and-g-2-deltas-in-its-sections-10-1-to-10-9">23.1a Build-ready structure instructions (Rev F.2 text, with the Rev G.0 and G.2 deltas in its sections 10.1 to 10.9)</h2><div class="note">Source: struct:structbuild/BUILD_STRUCTURE.md (structure build instructions (PR #76, structbuild/))</div><h4>SSRC-1 Rev F.2: structural design basis and build instructions</h4>
+<p><code>REV F.2</code> · <code>DRAFT</code> · 2026-12-22 · Benny</p>
+<p>Report-ready sections for the detailed design package. US customary units first, SI in parentheses. Every number that is not computed here carries its source or the tag ASSUMED. Figures are in <code>structbuild/figs/</code>, numbers in <code>structbuild/out/</code> and <code>structlight/out/</code>, code in <code>structbuild/</code> and <code>structlight/</code>. Rules from Benny: buildable in an amateur workshop, COTS first, retractable gear, cut weight as the design matures.</p>
+<h4>1. Scope and status</h4>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Status</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wing panel, patch, spars, ribs, elevon pivot panel</td>
+<td>FE done (Rev F.1 geometry, wing unchanged in F.2)</td>
+<td>Sec. 3.1</td>
+</tr>
+<tr>
+<td>Tip-fin root fitting</td>
+<td>Solid sub-model done; shell stays the margin basis</td>
+<td>Sec. 3.2</td>
+</tr>
+<tr>
+<td>Fin-case reliability (Monte-Carlo)</td>
+<td>Rerun on F.2: P(MS&lt;0) 33 %</td>
+<td>Sec. 3.3</td>
+</tr>
+<tr>
+<td>Joints: hot slip joint, side hatches</td>
+<td>Rerun with F.2 loads</td>
+<td>Sec. 3.4</td>
+</tr>
+<tr>
+<td>Joints: wing-lug stand-off stack, fin saddle</td>
+<td>Wing lug rerun on F.2 loads and 540 C; fin saddle obsolete</td>
+<td>Sec. 3.4</td>
+</tr>
+<tr>
+<td>Canard: two HV70, stub shafts, bearings, mounts</td>
+<td>Sized by hand</td>
+<td>Sec. 3.5</td>
+</tr>
+<tr>
+<td>Layup schedules, tooling, bonding, fasteners, proof and inspection</td>
+<td>Written (this document)</td>
+<td>Sec. 4 to 8</td>
+</tr>
+</tbody>
+</table>
+<h4>2. Theory and design basis</h4>
+<p><strong>2.1 Factors.</strong> Limit load = highest load expected in service (6 g pull-up, dash gust, landing, chute 1.2 kips). Ultimate = 1.5 x limit (project factor, no further factors on composites). Margin of safety MS = allowable / applied − 1, evaluated at ultimate. Failure index FI = applied / allowable = 1 / (1 + MS).</p>
+<p><strong>2.2 Laminates.</strong> Plies are unidirectional T700S-class carbon, t_ply = 0.005 in (0.125 mm), 0 deg along the span (Toray T700S data sheet; transverse and shear values ASSUMED typical). Classical laminate theory gives the membrane stiffness A = Σ Q̄_k t_k and the smeared modulus E_eq = A / t. A ply is checked by strain transformation: ε_ply = T ε_lam, σ_ply = Q ε_ply, then maximum stress in fibre and a Hashin-type matrix/shear interaction (<code>wingstruct/laminate.py</code>). Design allowables are the lot-average strengths times a knock-down of 0.55 (ASSUMED, replaced by coupon data, Sec. 7.1).</p>
+<p><strong>2.3 Sandwich.</strong> The fuselage uses thin faces (t_f) on foam (t_c). Section properties: D ≈ E_f t_f (t_c + t_f)² / 2. Failure modes are face stress, core shear (Rohacell 51/71 allowable 1.3 MPa, 190 psi), wrinkling σ_w = 0.5 (E_f E_c G_c)^(1/3), and local dimpling. Buckling of a cylinder under bending uses the NASA SP-8007 knock-down (0.45 ASSUMED). The joints thread models the sandwich as a homogeneous shell with t_eq = √3 h and E_eq = 2 E_f t_f / t_eq (CalculiX S4 has no composite sections).</p>
+<p><strong>2.4 Temperature.</strong> Recovery temperature T_aw = T∞ (1 + r (γ−1)/2 M²) with r = 0.89. At M 1.2 sea level T_aw = 288 K × (1 + 0.89 × 0.2 × 1.44) = 362 K (192 F, 89 C). The Tg rule (CMH-17: wet Tg − 28 C) therefore needs a wet Tg of at least 117 C (243 F) on the outer skin, and more near the engine bay. An epoxy that cures at 250 F (121 C) usually has a wet Tg near 230 F: use a 356 F (180 C) class prepreg, or post-cure the 250 F system at 356 F free-standing. The engine bay uses BMI or high-Tg skins with aerogel and Ti foil (fuel/thermal thread, PR #25).</p>
+<p><strong>2.5 Fastened joints.</strong> Bolt shear V = F / n, bearing σ_br = V / (d t), checked against bearing allowables (7075 800 MPa; CFRP 450 MPa × 0.55 knock-down, ASSUMED). A bolt group reacting a couple M over arm a carries F = M / a per row. Bonded joints are limited by adhesive shear (ASSUMED 20 MPa, 2.9 ksi, for a 0.1 mm paste bond line at 200 F) and by peel; bolts are provided as a mechanical backup, not as the primary path, where Sec. 3.2 says so.</p>
+<h4>3. Verification results</h4>
+<h4>3.1 Wing panel (Rev F.1 geometry; F.2 does not change the wing)</h4>
+<p><code>wingstruct/</code> CalculiX shell model, all ultimate cases. Minimum margin without fin loads <strong>+1.35</strong> (patch region, LC1-LC8). With the tip-fin loads superposed the governing case is FIN+LC2 (+6 g, M 1.1) at <strong>+0.11</strong> in the patch, 1.8 in (47 mm) inboard of the slot edge and 0.6 in (15 mm) ahead of the rear spar line. Mass per wing half: skin 0.037 kg, patch 0.059 kg, total panel 0.239 kg. Wing first bending frequency ≈ 229 Hz (Rev E.3 value; F.1 patch trim leaves modes unchanged within 1 %). Source: <code>structlight/MC_SENSITIVITY.md</code>, <code>structlight/out/wing_trials_F1.json</code>.</p>
+<h4>3.2 Tip-fin root fitting, solid sub-model (new)</h4>
+<p>Model <code>structlight/finfit.py</code>: C3D8I solid window y = 5.5-11.8 in (0.14-0.30 m), ξ = 0.20-0.62 with skins as laminate-equivalent orthotropic layers, Rohacell 71 core, 10-ply rear spar web, 8-ply double ribs at the slot edges (0.04 in, 1 mm), 0.08 in (2 mm) 7075 angles, 7075 root block, fin loads applied to the block (up + down fin ultimate: F = 72 / 1386 / −14 N, M = −131 N·m), boundary displacements taken from the global shell run of the same case (cut-boundary submodelling). Mesh 0.12 in (3 mm) and 0.08 in (2 mm) agree within 1.5 %.</p>
+<table>
+<thead>
+<tr>
+<th>Component (FI, ultimate)</th>
+<th>LC2</th>
+<th>LC3</th>
+<th>LC8</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wing patch, solid, bonded angles</td>
+<td>0.37</td>
+<td>0.40</td>
+<td>0.37</td>
+</tr>
+<tr>
+<td>Wing patch, global shell (same load)</td>
+<td>0.90</td>
+<td>0.76</td>
+<td>0.89</td>
+</tr>
+<tr>
+<td>Double rib</td>
+<td>0.14</td>
+<td>0.14</td>
+<td>0.12</td>
+</tr>
+<tr>
+<td>7075 angle</td>
+<td>0.21</td>
+<td>0.22</td>
+<td>0.22</td>
+</tr>
+<tr>
+<td>7075 fin block</td>
+<td>0.18</td>
+<td>0.21</td>
+<td>0.18</td>
+</tr>
+<tr>
+<td>Bolts-only (no bond), patch / rib / angle</td>
+<td>3.3 / 2.9 / 1.1</td>
+<td>3.3 / 2.8 / 1.1</td>
+<td>3.2 / 2.9 / 1.1</td>
+</tr>
+</tbody>
+</table>
+<p>Findings (FIG 3.4):
+1. <strong>The angles must be bonded, bolts are the backup, and the bond area must grow.</strong> With the adhesive neglected (rib 2 mm) the four M3 per edge carry up to 110 lbf (0.5 kN) each and the 0.04 in rib and the patch go to FI 2.9-3.3. With the angle bonded every component is below FI 0.4. The couple force per slot edge is Mx / 0.55 in = 131 N·m / 14 mm = 2,100 lbf (9.4 kN). A flat 0.08 in angle bonds only 0.75 in² (481 mm², web face on the rib): at 2.9 ksi (20 MPa) that is MS +0.03 with no knock-down and <strong>−0.49 with the 0.5 peel and ageing factor (ASSUMED), so it is not acceptable.</strong> Fix (design change FIN-ANGLE-2): make the angle a <strong>7075 channel</strong>, web 0.08 in (2 mm) on the rib and two flanges 0.2 x 0.06 in (5 x 1.5 mm) bonded to the inner skin faces, and add a <strong>3-ply (0.015 in, 0.375 mm) CFRP wrap strap</strong> laid first around the rib end and 0.8 in (20 mm) onto each skin. Bond area 1.9 in² (1,221 mm²): MS +1.61 without and <strong>+0.30 with the 0.5 factor</strong>. The strap carries half the couple force each side, 169 MPa over 74 x 0.375 mm (MS +1.08 against 350 MPa), lap shear 3.2 MPa (MS +2.2 with the factor). Mass +0.2 oz (5.7 g) per slot edge, <strong>+0.023 kg per aircraft</strong> (4 edges). The solid model already assumed a fully bonded angle, so its stresses stand. Coupon: a single-lap 7075 to CFRP bond coupon per batch (Sec. 7.1).
+2. <strong>The solid model does not replace the shell margin.</strong> In a model with zero direct fin load the solid skin still shows FI 1.5 at y 10.5 in (0.266 m), 0.2 in (4 mm) ahead of the rear spar line. That hot spot is driven by the displacement boundary (global shell field mapped onto a thin 0.2 in wedge) and exists with the fin load removed, so it is a sub-model artefact, not a fin result; the patch value 0.37 is boundary-driven too. The shell value (MS +0.11) stays the margin basis, the solid result is used for the hardware (angle, block, rib, bolts) and for load path.
+3. Not modelled: adhesive peel, bolt preload, rib-to-skin fillet, thermal gradient. Open item.</p>
+<h4>3.3 Fin-case reliability (Monte-Carlo, N = 20,000, F.2 rerun)</h4>
+<p>Inputs: wing load σ 8 %, fin load σ 20 % (ASSUMED, the sideslip CFD will tighten it), ply thickness σ 3 %, allowable σ 8 %. Response surface from FE trials. <strong>MS mean +0.14, P5 −0.25, P50 +0.11, P95 +0.61; P(MS&lt;0) = 33 %.</strong> Fin load carries 75 % of the spread (elasticity 1.07; allowable −1.00; ply thickness −1.10; wing load −0.08). Eight patch plies stay (coordinator decision); against limit load and mean allowable the probability of failure is about 1 × 10⁻⁵. Source <code>structlight/out/mc_sens.json</code>. The margin goes up when the sideslip CFD gives a lower fin load: MS 0.11 → 0.29 at −15 % fin load (FI scales 1.07 per unit fin load).</p>
+<h4>3.4 Joints and local fittings (F.2 rerun)</h4>
+<ul>
+<li><strong>Hot/cold slip joint</strong> (BMI shell to Ti aft tube, 15 degree sector, 24 fingers, <code>joints/slip.py</code>, 537 C tube): load flux 26.8 kN/m (Rev E 23.4 kN/m envelope + 3.4 kN/m for the 1.8 kN chute pull; the centre-fin yaw term is no longer a separate load with tip fins, kept as a conservative envelope). Stresses rise 9-10 % over Rev E.6. Adopted finger (12 mm, L12): thermal + ultimate hot-case Ti peak 412 MPa away from the bolts against the 555 MPa hot allowable used in the joints report (MS +0.35, was +0.45). The 716-762 MPa bolt-zone number printed by the model is the point-tie singularity, not a margin (the report always hand-checked it); the hand check uses the tie reactions: hot case 92 lbf (408 N) per M3, bolt line at 370 C (Ti) and 120 C (BMI doubler). Ti tube 0.4 mm bearing (Fbru 1400 MPa x 0.65 hot knock-down ASSUMED): <strong>MS +1.68</strong>. <strong>BMI doubler, 4-ply 0.022 in (0.56 mm): bearing MS +0.02 (Fbr 450 MPa x 0.55, ASSUMED) is the thin item.</strong> Lightest fix: <strong>5-ply doubler 0.028 in (0.70 mm) over x 2.45-2.50 m: MS +0.27, +0.013 lb (6.0 g)</strong>; a 6-ply (0.84 mm) gives +0.53 for 12 g. A bonded Ti bearing washer or 4 bolts per finger cost more mass (+53 g for the bolts). Recommend the 5-ply doubler, then coupon-check the bearing allowable (Sec. 7.1).</li>
+<li><strong>Side hatches</strong> (Z4, 11.8 x 3.2 in, 0.30 x 0.08 m; loads M 346 N·m, V 1394 N from F.2 zone loads, Rev E 329 / 1396): uncut shell 54 MPa; open cut-out 488 MPa (buckling factor 0.98, fails); with 8 x 2 mm CFRP edge caps plus end bands 187 MPa, buckling factor 1.39 → MS +0.39 for buckling. Same result as E.6 within 3 %. The belly hatch is replaced by the pod cut-out (rim caps 16 x 4 mm plus end frames, <code>structlight/fus_f1.py</code>).</li>
+<li><strong>Wing aft-root stand-off stack</strong> (<code>joints/unit.py wing</code>, rerun on F.2: flange couple 5.5 kN vs 4.89 kN, so axial load per post 1,384 N, lateral 258 N; hot face 1,000 F / 540 C as in the propulsion thread's note for any post touching the shroud or frame; lug at x ≈ 2.28 m, rear spar frame x 2.09 m). Adopted stack (18 mm Ti post, 8 mm polyimide break, Ti-6Al-4V M4 bolt): lug underside 123 C (unchanged), combined peak von Mises (sum of maxima, conservative) pad 591, post 909, washer 115, lug block 395, bolt 597 MPa, <strong>3 to 8 % above Rev E.6 (pad 552, post 860, lug 383, bolt 569)</strong>; stack growth 97 µm, axial stiffness 26 MN/m. Conclusions of the joints report stand: CFRP or Ti lug block only (7075 limit 120 C is missed by 3 C), a 0.5 mm radial float is required (rigid mounting turns 0.35 mm of hot-frame growth into 11 kN), radiation onto the lug is not modelled (open). The ground-run and soak-back temperatures are not in this steady model: see Sec. 9, which makes a fan and a starter cool-down mandatory. The fin saddle posts on the hot tube are obsolete (tip fins attach to the wing, Sec. 3.2).</li>
+<li><strong>Main gear into wing-root frames</strong> (x 1.72 m, one-wheel landing Fz 1099 N, Fx 275 N per leg, <code>analysis/gear/loads.json</code>): included in the F.1 fuselage FE (<code>structlight/fus_f1.py</code>, results <code>fus_f1_*.json</code>).</li>
+</ul>
+<h4>3.5 Canard: two HV70 servos, stub shafts (new, hand sizing)</h4>
+<p>The shaft cannot cross the 3.2 in (82 mm) duct, so each panel has its own stub shaft, bearing pair and servo (12.7 N·m total, 6.35 N·m per panel). Loads at 0.068 m² (Rev E sizing scaled by S / 0.035): limit panel normal force 45 lbf (101 N x 1.94 = 196 N), ultimate 66 lbf (295 N), overhang 2.4 in (60.8 mm), per-panel torque 1.4 / 2.7 / 3.9 N·m (mission / 6 deg / 10 deg).</p>
+<p>Equations (reactions of a bearing pair with spacing L, overhang a):
+R_out = N_ult (a + L) / L  and  R_in = N_ult a / L; shaft bending M = N_ult a = 17.9 N·m; σ = M c / I; τ = T c / J; σ_vm = √(σ² + 3 τ²).
+Annulus between duct (82 mm) and fuselage skin at x 0.70 m is 1.34 in (34 mm), so with 0.31 in (8 mm) wide bearings centred 0.16 in (4 mm) from each end the centre spac</p><h2 id="23-2-avionics-installation-f-2-packaging-and-wiring-g-2-firm-set-in-14-0">23.2 Avionics installation (F.2 packaging and wiring; G.2 firm set in 14.0)</h2><div class="note">Source: avi:avionics_f/PACKAGING.md (pod packaging (PR #78))</div><h4>Packaging (Rev F avionics)</h4>
+<p>Gap skin-to-duct 12 mm (cadasm master) -&gt; 10 mm net. Installed volume 483 cm3 (1.5x). Recommended: ventral pod x 0.40-0.92 m, 70 mm wide, FC stack 24 mm proud (x 0.40-0.62), packs 12 mm proud (x 0.62-0.92). Canard: one HV70 per panel in side pods x 0.70-0.82 (shaft cannot cross the 82 mm duct). Elevon HV70: lower-surface blister 3.5 mm at y 0.15 m. Outboard DA 15-N flush to y 0.17 m. Envelope table in the report TBL 5.1/5.2 and workbook sheet Packaging. Drag of pod 10-22 N (ASSUMED coefficients, CFD needed).</p><div class="note">Source: avi:avionics_f/WIRING.md (wiring (PR #78))</div><h4>Wiring, harness and pin list (Rev F)</h4>
+<h4>Harness runs</h4>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>From</th>
+<th>To</th>
+<th>m</th>
+<th>Conductors</th>
+<th>g</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H01</td>
+<td>Pack A/B</td>
+<td>PDB (2 runs)</td>
+<td>0.5</td>
+<td>[(16, 4)]</td>
+<td>30.3</td>
+<td>ideal-diode OR, 2 x (+,-)</td>
+</tr>
+<tr>
+<td>H02</td>
+<td>PDB</td>
+<td>Servo trunk L (bay to wing root L)</td>
+<td>1.95</td>
+<td>[(18, 2)]</td>
+<td>38.5</td>
+<td>12 V rail, ~12 A peak</td>
+</tr>
+<tr>
+<td>H03</td>
+<td>PDB</td>
+<td>Servo trunk R (bay to wing root R)</td>
+<td>1.95</td>
+<td>[(18, 2)]</td>
+<td>38.5</td>
+<td>12 V rail</td>
+</tr>
+<tr>
+<td>H04</td>
+<td>Wing root L</td>
+<td>Inboard elevon L servo</td>
+<td>0.35</td>
+<td>[(20, 2), (24, 1)]</td>
+<td>5.4</td>
+<td>power + PWM</td>
+</tr>
+<tr>
+<td>H05</td>
+<td>Wing root R</td>
+<td>Inboard elevon R servo</td>
+<td>0.35</td>
+<td>[(20, 2), (24, 1)]</td>
+<td>5.4</td>
+<td></td>
+</tr>
+<tr>
+<td>H06</td>
+<td>Wing root L</td>
+<td>Outboard elevon L servo</td>
+<td>0.45</td>
+<td>[(22, 2), (24, 2)]</td>
+<td>6.1</td>
+<td>power + PWM + position feedback</td>
+</tr>
+<tr>
+<td>H07</td>
+<td>Wing root R</td>
+<td>Outboard elevon R servo</td>
+<td>0.45</td>
+<td>[(22, 2), (24, 2)]</td>
+<td>6.1</td>
+<td></td>
+</tr>
+<tr>
+<td>H08</td>
+<td>FC PWM out</td>
+<td>Wing root L/R (signals)</td>
+<td>2.05</td>
+<td>[(24, 4)]</td>
+<td>22.2</td>
+<td>4 PWM, 2 ground returns shared</td>
+</tr>
+<tr>
+<td>H09</td>
+<td>PDB</td>
+<td>Canard servo</td>
+<td>0.55</td>
+<td>[(20, 2), (24, 1)]</td>
+<td>8.5</td>
+<td></td>
+</tr>
+<tr>
+<td>H10</td>
+<td>FC</td>
+<td>Canard shaft angle sensor</td>
+<td>0.55</td>
+<td>[(26, 4)]</td>
+<td>3.9</td>
+<td>I2C/SPI or analog + 5 V</td>
+</tr>
+<tr>
+<td>H11</td>
+<td>FC CAN1</td>
+<td>Air-data nodes x2 + CAN gyros x2</td>
+<td>0.6</td>
+<td>[(24, 4)]</td>
+<td>6.5</td>
+<td>twisted pair + 5 V + GND</td>
+</tr>
+<tr>
+<td>H12</td>
+<td>FC</td>
+<td>GNSS A and B (UART)</td>
+<td>0.35</td>
+<td>[(26, 8)]</td>
+<td>5.0</td>
+<td>2 x (TX,RX,5V,GND)</td>
+</tr>
+<tr>
+<td>H13</td>
+<td>FC</td>
+<td>ELRS RX x3 (CRSF/SBUS)</td>
+<td>0.4</td>
+<td>[(26, 9)]</td>
+<td>6.4</td>
+<td></td>
+</tr>
+<tr>
+<td>H14</td>
+<td>FC TELEM</td>
+<td>Telemetry radio</td>
+<td>0.3</td>
+<td>[(26, 4)]</td>
+<td>2.1</td>
+<td></td>
+</tr>
+<tr>
+<td>H15</td>
+<td>FC</td>
+<td>Engine ECU serial/PWM + kill (aft to engine)</td>
+<td>1.7</td>
+<td>[(24, 4)]</td>
+<td>18.4</td>
+<td>throttle, kill, RS-232 telemetry</td>
+</tr>
+<tr>
+<td>H16</td>
+<td>PDB</td>
+<td>FTS board (bay)</td>
+<td>0.2</td>
+<td>[(22, 2), (26, 2)]</td>
+<td>2.4</td>
+<td></td>
+</tr>
+<tr>
+<td>H17</td>
+<td>FTS</td>
+<td>Fuel valve (fuel bay)</td>
+<td>0.9</td>
+<td>[(22, 2)]</td>
+<td>7.4</td>
+<td></td>
+</tr>
+<tr>
+<td>H18</td>
+<td>FTS</td>
+<td>Parachute release / pyro (aft, x = 2.63 m)</td>
+<td>2.2</td>
+<td>[(20, 4)]</td>
+<td>55.7</td>
+<td>2 x (fire,return), redundant</td>
+</tr>
+<tr>
+<td>H19</td>
+<td>FC 5 V rail</td>
+<td>Backup receiver / buzzer / status LED</td>
+<td>0.4</td>
+<td>[(26, 4)]</td>
+<td>2.9</td>
+<td></td>
+</tr>
+<tr>
+<td>H20</td>
+<td>PDB</td>
+<td>Two 12 V to 5.3 V BECs</td>
+<td>0.25</td>
+<td>[(22, 4)]</td>
+<td>4.1</td>
+<td></td>
+</tr>
+<tr>
+<td>H22</td>
+<td>PDB</td>
+<td>Dorsal FPV air unit: 12 V power</td>
+<td>1.2</td>
+<td>[(22, 2)]</td>
+<td>9.9</td>
+<td>DJI O4 Pro 7.4-26.4 V input</td>
+</tr>
+<tr>
+<td>H23</td>
+<td>FC SERIAL</td>
+<td>Dorsal FPV air unit: MSP DisplayPort UART</td>
+<td>1.2</td>
+<td>[(26, 3)]</td>
+<td>6.4</td>
+<td>TX, RX, GND</td>
+</tr>
+<tr>
+<td>H21</td>
+<td>Ground umbilical</td>
+<td>PDB external power + CAN ground link</td>
+<td>0.5</td>
+<td>[(18, 2), (24, 2)]</td>
+<td>12.6</td>
+<td>keeps pre-flight power off the packs</td>
+</tr>
+</tbody>
+</table>
+<p>Wire g/m: {16: 12.62, 18: 8.23, 20: 5.28, 22: 3.44, 24: 2.25, 26: 1.49, 28: 0.97}. Totals: wire 0.305 kg, coax 0.007, connectors 0.046, sleeve 0.020, total <strong>0.378 kg</strong>.</p>
+<h4>Connector and pin list</h4>
+<table>
+<thead>
+<tr>
+<th>Connector</th>
+<th>Pin</th>
+<th>Signal</th>
+<th>AWG</th>
+<th>To</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>J1 Pack A (XT30)</td>
+<td>1/2</td>
+<td>+V_A / GND_A (9.0-12.6 V)</td>
+<td>16</td>
+<td>PDB D1</td>
+<td>ideal-diode OR with pack B</td>
+</tr>
+<tr>
+<td>J2 Pack B (XT30)</td>
+<td>1/2</td>
+<td>+V_B / GND_B</td>
+<td>16</td>
+<td>PDB D2</td>
+<td></td>
+</tr>
+<tr>
+<td>J3 Pack balance A (JST-XH 4)</td>
+<td>1-4</td>
+<td>B0, C1, C2, C3</td>
+<td>26</td>
+<td>PDB cell monitor</td>
+<td>per-cell voltage telemetry, 3.4 V/cell cutoff alarm</td>
+</tr>
+<tr>
+<td>J4 Pack balance B (JST-XH 4)</td>
+<td>1-4</td>
+<td>B0, C1, C2, C3</td>
+<td>26</td>
+<td>PDB cell monitor</td>
+<td></td>
+</tr>
+<tr>
+<td>J5 Ground umbilical (Micro-Fit 4)</td>
+<td>1/2/3/4</td>
+<td>+EXT (12 V) / GND / CAN_H / CAN_L</td>
+<td>18</td>
+<td>PDB / FC CAN2</td>
+<td>pre-flight power and log download</td>
+</tr>
+<tr>
+<td>J10 FC POWER1 (JST-GH 6)</td>
+<td>1-6</td>
+<td>5.3 V BEC1 / 5.3 V / I_sense / V_sense / GND / GND</td>
+<td>22</td>
+<td>PDB</td>
+<td>ArduPilot pixhawk power-module pinout; verify on carrier</td>
+</tr>
+<tr>
+<td>J11 FC POWER2 (JST-GH 6)</td>
+<td>1-6</td>
+<td>5.3 V BEC2 ...</td>
+<td>22</td>
+<td>PDB</td>
+<td>second power input: redundant</td>
+</tr>
+<tr>
+<td>J12 FC MAIN OUT 1</td>
+<td>S/V/G</td>
+<td>Canard L PWM</td>
+<td>24</td>
+<td>SV-CL</td>
+<td>PWM 333 Hz, 1500 us center</td>
+</tr>
+<tr>
+<td>J12 FC MAIN OUT 2</td>
+<td>S/V/G</td>
+<td>Canard R PWM</td>
+<td>24</td>
+<td>SV-CR</td>
+<td></td>
+</tr>
+<tr>
+<td>J12 FC MAIN OUT 3</td>
+<td>S/V/G</td>
+<td>Inboard elevon L PWM</td>
+<td>24</td>
+<td>SV-EL</td>
+<td></td>
+</tr>
+<tr>
+<td>J12 FC MAIN OUT 4</td>
+<td>S/V/G</td>
+<td>Inboard elevon R PWM</td>
+<td>24</td>
+<td>SV-ER</td>
+<td></td>
+</tr>
+<tr>
+<td>J12 FC MAIN OUT 5</td>
+<td>S/V/G</td>
+<td>Outboard elevon L PWM</td>
+<td>24</td>
+<td>SV-OL</td>
+<td>plus POS FB to ADC1</td>
+</tr>
+<tr>
+<td>J12 FC MAIN OUT 6</td>
+<td>S/V/G</td>
+<td>Outboard elevon R PWM</td>
+<td>24</td>
+<td>SV-OR</td>
+<td>plus POS FB to ADC2</td>
+</tr>
+<tr>
+<td>J12 FC MAIN OUT 7</td>
+<td>S/V/G</td>
+<td>Engine throttle (ECU PWM)</td>
+<td>24</td>
+<td>JetCat ECU</td>
+<td></td>
+</tr>
+<tr>
+<td>J12 FC MAIN OUT 8</td>
+<td>S/V/G</td>
+<td>Engine kill / ECU enable</td>
+<td>24</td>
+<td>ECU</td>
+<td>FTS can also cut</td>
+</tr>
+<tr>
+<td>J13 FC AUX 1-4</td>
+<td>S/V/G</td>
+<td>Gear sequence valve, nose steer, spare, spare</td>
+<td>24</td>
+<td>gear thread</td>
+<td>counted in G11</td>
+</tr>
+<tr>
+<td>J14 FC CAN1 (JST-GH 4)</td>
+<td>1-4</td>
+<td>5 V / CAN_H / CAN_L / GND</td>
+<td>24</td>
+<td>ADN-A, ADN-B</td>
+<td>DroneCAN 1 Mbit, 120 ohm at each end</td>
+</tr>
+<tr>
+<td>J15 FC CAN2 (JST-GH 4)</td>
+<td>1-4</td>
+<td>5 V / CAN_H / CAN_L / GND</td>
+<td>24</td>
+<td>umbilical J5</td>
+<td>ground tools only</td>
+</tr>
+<tr>
+<td>J16 FC GPS1 (JST-GH 6)</td>
+<td>1-6</td>
+<td>5 V / TX / RX / SCL / SDA / GND</td>
+<td>26</td>
+<td>GNSS A</td>
+<td>UART, 5 Hz UBX</td>
+</tr>
+<tr>
+<td>J17 FC GPS2 (JST-GH 6)</td>
+<td>1-6</td>
+<td>5 V / TX / RX / SCL / SDA / GND</td>
+<td>26</td>
+<td>GNSS B</td>
+<td></td>
+</tr>
+<tr>
+<td>J18 FC TELEM1 (JST-GH 6)</td>
+<td>1-6</td>
+<td>5 V / TX / RX / CTS / RTS / GND</td>
+<td>26</td>
+<td>telemetry radio</td>
+<td>MAVLink to ground station</td>
+</tr>
+<tr>
+<td>J19 FC TELEM2 (JST-GH 6)</td>
+<td>1-6</td>
+<td>5 V / TX / RX / CTS / RTS / GND</td>
+<td>24</td>
+<td>JetCat ECU serial (RS-232 level shifter)</td>
+<td>engine data in log</td>
+</tr>
+<tr>
+<td>J20 FC RC IN</td>
+<td>S/V/G</td>
+<td>CRSF from ELRS 900 MHz RX-1</td>
+<td>26</td>
+<td>RX-1</td>
+<td>RX-2 and RX-3 on SERIAL5 and SBUS-capable path</td>
+</tr>
+<tr>
+<td>J21 FC AUX 5</td>
+<td>S/V/G</td>
+<td>FTS heartbeat/watchdog</td>
+<td>26</td>
+<td>FTS</td>
+<td>FTS cuts engine and fires chute on loss of heartbeat plus link</td>
+</tr>
+<tr>
+<td>J22 FC ADC1/ADC2</td>
+<td>S/G</td>
+<td>DA 15-N position feedback L, R</td>
+<td>26</td>
+<td>SV-OL, SV-OR</td>
+<td>analog 0-3.3 V</td>
+</tr>
+<tr>
+<td>J23 FC I2C</td>
+<td>4</td>
+<td>Canard L/R shaft angle sensors (AS5600 class)</td>
+<td>26</td>
+<td>ENC-L, ENC-R</td>
+<td>address-selectable</td>
+</tr>
+<tr>
+<td>J30 Wing-root connector L (15 pos micro-D class)</td>
+<td>1-15</td>
+<td>+12 V x3, GND x3, PWM x3, FB x2, spare x3</td>
+<td>18/24</td>
+<td>wing L servos</td>
+<td>separable at wing root bolts; gold contacts, locking</td>
+</tr>
+<tr>
+<td>J31 Wing-root connector R</td>
+<td>1-15</td>
+<td>mirror of J30</td>
+<td>18/24</td>
+<td>wing R servos</td>
+<td></td>
+</tr>
+<tr>
+<td>J40 FTS out (Micro-Fit 4)</td>
+<td>1-4</td>
+<td>VALVE+ / VALVE- / FIRE+ / FIRE-</td>
+<td>20</td>
+<td>fuel valve, chute pyro</td>
+<td>two redundant fire lines</td>
+</tr>
+<tr>
+<td>J24 FC SERIAL4 (JST-GH 6)</td>
+<td>1-6</td>
+<td>5 V / TX / RX / - / - / GND</td>
+<td>26</td>
+<td>DJI O4 Air Unit (MSP DisplayPort, 115200)</td>
+<td>SERIAL4_PROTOCOL=42, OSD_TYPE=5; 12 V to the unit comes from the PDB, not the 5 V pin</td>
+</tr>
+<tr>
+<td>J25 Dorsal fairing connector (Micro-Fit 6)</td>
+<td>1-6</td>
+<td>12 V / GND / TX / RX / GND / spare</td>
+<td>22/26</td>
+<td>FPV air unit in dorsal fairing</td>
+<td>separable for fairing removal</td>
+</tr>
+<tr>
+<td>J50 Probe tubing</td>
+<td>-</td>
+<td>Pitot ports to ADN 1/2 (3 mm silicone)</td>
+<td>-</td>
+<td>nose probes</td>
+<td>pneumatic, not electrical</td>
+</tr>
+</tbody>
+</table><div class="note">Source: pf:avionics_f/G2_AVIONICS_FIRM.md (Rev G.2 firm avionics set (avionics thread, DRAFT REV A))</div><hr />
+<p>status: DRAFT REV A (Rev G.2 layout L, 2.57 m body)
+date: 2026-12-22</p>
+<hr />
+<h4>G.2 firm avionics set</h4>
+<p><code>SECTION 1  SERVO SET AGAINST HINGE MOMENTS AT THE 28 kPa CAP</code>
+Earlier hinge moments are at about 50 kPa, so they scale by 28/50 = 0.56; the wing is 0.20 m2 (x 0.8 against 0.25); safety factor 1.25 included below. Torque available at the surface = KST X10 Pro torque (1.13 N m at 8.4 V, 1.03 at 7.4 V; 30 x 10 x 33.5 mm, 25 g, -10 to +65 C; robu.in datasheet; stall current, backlash not listed) x lever ratio. The elevon deflection limit is only 5 deg, so a 3:1 lever needs 15 deg of servo travel.
+| Surface | Need N m (SF incl.) | X10 x lever | Available | Margin |
+|---|---:|---|---:|---:|
+| Inboard elevon (each) | 1.99 | 1 x 3:1 | 3.39 | 1.70 |
+| Outboard elevon (each) | 0.36 | 1 x 1.5:1 | 1.69 | 4.7 |
+| Canard 10 deg flutter case (per panel, half of 5.4) | 2.71 | 1 x 2.8:1 | 3.16 | 1.17 |
+| Canard 20 deg low q (per panel) | 2.12 | 1 x 2.8:1 | 3.16 | 1.49 (needs 56 deg servo travel) |
+DA 15-N-12 (0.6 N m, 30 g, 14.6 mm thick) would also cover the outboard elevon but not the inboard one, and is 5 g heavier and does not bury in the 10.8 mm root. Gated: backlash divided by the lever, stiffness (x9 reflected), 8 V rail, -10 C limit in a cold bay.</p>
+<p><code>SECTION 2  POWER AND PACKS</code>
+Servo idle falls from about 19 W (4 HV70 at 0.4 A, 12 V) to about 3 W (7 X10, ASSUMED 0.03 A at 8 V), so P_avg 59.6 W becomes 43.7 W and the 25 min x 1.5 need 27.6 Wh (was 37.3). Pack A 3S P42A 37.2 Wh usable (margin 1.35); pack B 3S P28A 26.0 Wh carries return-only loads. Engine pack with ground-power start and one relight: pump/ECU 17.8 + reheat pump 0.75 + nozzle 0.3 + igniter 0.2 + relight 2.06 = 21.1 Wh; 4S P28A 34.7 Wh (1.64), 3S P28A 26.0 Wh (1.23, ECU minimum voltage unverified).</p>
+<p><code>SECTION 3  HARNESS ON THE 2.57 m BODY</code>
+Stations from CAD layout L: boards x 0.35, cells x 0.20-1.0, elevon servos x 2.15 at y 0.14, engine controller x 1.55, chute pack x 1.15, FPV x 1.10. Bottom-up from NEPP M22759/32 diameters +20 %: <strong>0.346 kg</strong> (was 0.356). Shorter runs to chute (2.20 to 0.85 m), FPV (1.20 to 0.75), canard and controller are offset by the 12 AWG engine feed (0.70 m, starter relight current) and the 8 V trunks staying 1.95 m. With a 16 AWG feed (relight without starter) 0.317 kg.</p>
+<p><code>SECTION 4  LEDGER AGAINST THE G.0 SET (kg, negative saves)</code>
+See out/g2set.json. Book now: S1 five X10 servos for elevons and chute door -0.106; S6 harness -0.010; engine controller for the 8 % rating and staged valves +0.060. Gated by bench: S2 canard X10 -0.106 (BT-01 backlash, BT-03 bandwidth, flutter freeplay); S3 pack B P28A -0.079; S4 engine pack 3S -0.050; S5 flat FC + standby -0.046 (IMU independence review); S7 one 8 V buck -0.020.</p><div class="open"><span class="tag am">OPEN</span> GAP: engine installation and hot-section procedure beyond the rig installation notes.</div><h2 id="23-3-rev-g-0-changes-to-the-build-summary-sources-in-9-13-13-6-and-14-8-to-14-9-g-2-changes-in-23-0">23.3 Rev G.0 changes to the build (summary, sources in 9.13, 13.6 and 14.8 to 14.9; G.2 changes in 23.0)</h2><p>The structure build instructions above are the F.2 text; the structure thread's Rev G.0 delta (section 10 of the same file) changes: fin attachment (24-ply patch and a load limiter in place of the 8-ply patch), a titanium spar frame at each of the two hot-module frames, a 2 mm aerogel blanket on the SS321 aft module shell, a pod cut-out corner radius of at least 10 mm with a 2-ply doubler, the slip doubler back to 4 plies, and the chute hardpoint on the x 1.85 m frame. The gear adds two external main blisters with doors (751 mm long each) and a nose-gear bay in the pod; the avionics add an engine controller, reheat pump, igniters and a nozzle actuator, and either a ventral pod or a body swell that CFD has not yet ranked. The ground-run and shutdown rules of structure section 9 (fan at 25 m/s, 60 s cool-down) apply to every run.</p><div class="open"><span class="tag am">OPEN</span> Awaiting rerun: the layup schedules, moulds and part cards of 23.1a are the F.2 set (wing 0.25 m²); the 0.20 m² wing changes every layup area and the prepreg quantity, and the Rev G part cards are not yet issued. Engine installation and hot-section procedure remain a gap (see above).</div><h2>Related sections</h2><ul><li><a href="structures.html">Structures, joints and FEA</a></li><li><a href="cad.html">CAD assembly and drawing set</a></li><li><a href="manufacturing.html">Manufacturing and build procedures</a></li></ul><footer><span class="wm" style="font-size:13px;color:var(--tx)">Benny</span><span>2026-12-22</span><span>SSRC-1 Rev G.2 rc4 baseline candidate · build ad69552</span><span style="margin-left:auto"><a href="references.html">← References</a> &nbsp; <a href="assembly.html">Whole-aircraft assembly sequence, weigh-as-you-build and mass properties →</a></span></footer></main></div><div id="lb"><img alt=""></div><script>const lb=document.getElementById('lb');document.querySelectorAll('figure img:not(.anim)').forEach(i=>i.onclick=()=>{lb.firstChild.src=i.src;lb.style.display='flex'});lb.onclick=()=>lb.style.display='none';
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')}));document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+const md=document.documentElement;const sm=localStorage.getItem('mode');if(sm)md.dataset.mode=sm;
+document.getElementById('mode').onclick=()=>{md.dataset.mode=md.dataset.mode=='light'?'dark':'light';localStorage.setItem('mode',md.dataset.mode)};</script></body></html>

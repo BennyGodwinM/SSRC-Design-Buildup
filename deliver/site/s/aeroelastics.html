@@ -1,0 +1,843 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>10 Aeroelasticity and flutter</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Serif:wght@500&family=Instrument+Sans:wght@700&display=swap" rel="stylesheet"><style>
+:root{--bg:#08090A;--sf:#0F1114;--bd:#1C1F24;--tx:#E8EAED;--mu:#8A9099;--bl:#6FA8FF;--bf:#4C8DFF;--am:#F5A524;--bt:#08090A}
+:root[data-mode=light]{--bg:#fff;--sf:#F6F7F9;--bd:#E3E5E9;--tx:#0B0C0E;--mu:#5B6068;--bl:#1F5FD0;--bf:#2F6FEB;--am:#A85F00;--bt:#fff}
+
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 'IBM Plex Sans',system-ui,sans-serif}
+h1,h2.t{font-family:'IBM Plex Serif',Georgia,serif;font-weight:500}
+h1{font-size:30px;margin:6px 0 4px;line-height:1.15}h2{font-size:21px;font-weight:600;margin:34px 0 8px;padding-top:10px;border-top:1px solid var(--bd)}h3{font-size:15px;font-weight:600;margin:20px 0 4px}
+a{color:var(--bl);text-decoration:none}a:hover{text-decoration:underline}
+.tag{display:inline-block;font:500 11px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--bl)}
+.tag.am{color:var(--am)}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+.wm{font:700 18px 'Instrument Sans',system-ui,sans-serif;letter-spacing:-.025em}
+.rule{width:44px;height:1.5px;background:var(--bf);margin:10px 0 18px}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;font-size:13px}
+th{font:500 11px 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.05em;color:var(--mu);text-align:left;border-bottom:1px solid var(--mu);padding:5px 8px}
+td{padding:5px 8px;border-bottom:1px solid var(--bd);vertical-align:top}td:not(:first-child){font-variant-numeric:tabular-nums}
+.tblwrap{overflow-x:auto}.tblwrap .tag{margin-top:6px}
+figure{margin:18px 0}figure img{max-width:100%;border:1px solid var(--bd);border-radius:12px;background:#fff;cursor:zoom-in}
+figcaption{font-size:12.5px;color:var(--mu);margin-top:6px}figcaption .tag{margin-right:6px}figcaption .src{display:block;font:11px 'IBM Plex Mono',monospace;margin-top:2px}
+.eq{display:flex;align-items:center;justify-content:space-between;margin:10px 0 10px 24px;font-size:16px}.eqn{font:12px 'IBM Plex Mono',monospace;color:var(--mu);margin-left:20px}
+.m{font-size:1.05em}.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px}.fr .nu{border-bottom:1px solid currentColor;padding:0 4px}.fr .de{padding:0 4px}
+.ov{border-top:1px solid currentColor;padding:0 2px}.up{font-style:normal}sup,sub{font-size:.72em;line-height:0}
+.open,.note,.status{border-left:2px solid var(--am);padding:6px 12px;margin:12px 0;background:var(--sf);border-radius:0 8px 8px 0}.note{border-color:var(--bf)}.status{border-color:#D8492F}
+.figmiss{border:1px dashed var(--am);padding:14px;color:var(--am);font:12px 'IBM Plex Mono',monospace;margin:12px 0}
+.pill{display:inline-block;border:1px solid var(--bd);border-radius:99px;padding:1px 9px;font:500 11px 'IBM Plex Mono',monospace;color:var(--mu)}
+.pill.ok{color:#139C84;border-color:#139C84}.pill.bad{color:#D8492F;border-color:#D8492F}.pill.warn{color:var(--am);border-color:var(--am)}
+code{font-family:'IBM Plex Mono',monospace;font-size:12px}
+@media (prefers-reduced-motion:no-preference){.reveal{opacity:0;transform:translateY(12px);transition:opacity .6s,transform .6s}.reveal.in{opacity:1;transform:none}}
+
+nav.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--bd);padding:10px 24px;display:flex;gap:18px;align-items:center}
+nav.top a{font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--mu)}nav.top a.on,nav.top a:hover{color:var(--bl);text-decoration:none}
+nav.top .wm{margin-right:auto;color:var(--tx)}
+.wrap{display:grid;grid-template-columns:250px minmax(0,780px);gap:34px;max-width:1200px;margin:0 auto;padding:22px 24px 60px}
+.side{position:sticky;top:60px;align-self:start;max-height:calc(100vh - 80px);overflow:auto;font-size:13px}.side a{display:block;padding:4px 8px;border-radius:8px;color:var(--mu)}.side a.on{background:var(--sf);color:var(--bl)}.side .g{font:500 10px 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);margin:14px 8px 3px}
+.main{min-width:0}.hero{max-width:1000px;margin:0 auto;padding:40px 24px 10px}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0;margin:14px 0;border-top:1px solid var(--bd)}.keys div{padding:12px 14px 12px 0;border-bottom:1px solid var(--bd)}.keys b{display:block;font:500 22px 'IBM Plex Serif',serif;color:var(--am)}.keys span{font:11px 'IBM Plex Mono',monospace;color:var(--mu);text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:0 28px}.grid a.it{display:block;padding:10px 0;border-bottom:1px solid var(--bd);color:var(--tx)}.grid a.it:hover{text-decoration:none;background:var(--sf)}.grid a.it small{display:block;color:var(--mu);font-size:12px}
+input.q{width:100%;padding:9px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--sf);color:var(--tx);font:13px 'IBM Plex Mono',monospace}#res a{display:block;padding:6px 0;border-bottom:1px solid var(--bd)}#res small{color:var(--mu)}
+.sectionkeys{margin:10px 0 18px}footer{margin:60px 0 0;padding-top:14px;border-top:1px solid var(--bd);color:var(--mu);font:11px 'IBM Plex Mono',monospace;display:flex;gap:12px;align-items:baseline}
+#lb{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;z-index:9;cursor:zoom-out}#lb img{max-width:95vw;max-height:94vh;background:#fff;border-radius:8px}
+.cite{font-size:.8em;vertical-align:super}.btn{display:inline-block;border:1px solid var(--bl);border-radius:99px;padding:3px 12px;margin:3px 8px 3px 0;font:12px 'IBM Plex Mono',monospace}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.side{display:none}}
+</style></head><body><nav class="top"><a class="wm" href="../index.html">Benny</a><a href="../index.html" class="">Master</a><a href="../matrix.html" class="">Requirements</a><a href="../figures.html" class="">Figures</a><a href="../status.html" class="">Stale &amp; open</a><a href="../report/report.html" class="">Report</a><a href="../decks.html" class="">Decks</a><a id="mode" href="#" style="cursor:pointer">◐</a></nav><div class="wrap"><aside class="side"><div class="g">Overview</div><a href="../s/exec.html" class="">0 Executive status</a><a href="../s/overview.html" class="">1 Overview and honest status</a><a href="../s/requirements.html" class="">2 Requirements and compliance</a><a href="../s/references.html" class="">22 References</a><div class="g">Vehicle</div><a href="../s/config.html" class="">3 Configuration and parametric source</a><a href="../s/mass.html" class="">11 Mass, center of gravity and the 55 lb rule</a><a href="../s/revg.html" class="">11B Rev G.2 rc4 baseline candidate and history</a><div class="g">Aerodynamics</div><a href="../s/aero.html" class="">4 Aerodynamics model, theory and drag buildup</a><a href="../s/cfd.html" class="">5 CFD: OpenFOAM, VLM and DUST</a><div class="g">Propulsion</div><a href="../s/propulsion.html" class="">6 Propulsion: JetCat P550, ABM-1 R-lite reheat, 6 to 8 % rating and the bench-test gates</a><div class="g">Flight</div><a href="../s/sc.html" class="">7 Stability and control</a><a href="../s/sas.html" class="">8 Flight control and stability augmentation</a><a href="../s/performance.html" class="">12 Performance: thrust-to-drag at Mach 1.05, 8 to 9 km, and the dash probability</a><a href="../s/gear.html" class="">13 Retractable landing gear, takeoff and landing</a><a href="../s/sixdof.html" class="">16 Six-DOF flight simulation on the P550 vehicle</a><div class="g">Structures</div><a href="../s/structures.html" class="">9 Structures, joints and FEA</a><a href="../s/aeroelastics.html" class="on">10 Aeroelasticity and flutter</a><div class="g">Systems</div><a href="../s/avionics.html" class="">14 Avionics, servos, power and FPV</a><a href="../s/fuel_thermal.html" class="">15 Fuel system and thermal: P550 with a separate reheat fuel circuit</a><div class="g">Program</div><a href="../s/cad.html" class="">17 CAD assembly and drawing set</a><a href="../s/manufacturing.html" class="">18 Manufacturing and build procedures</a><a href="../s/cost.html" class="">19 Program cost and schedule for a team of three</a><a href="../s/test.html" class="">20 Test programme and flight operations</a><a href="../s/risks.html" class="">21 Risk register and open issues</a><a href="../s/build.html" class="">23 Build and assembly procedures</a><a href="../s/assembly.html" class="">23A Whole-aircraft assembly sequence, weigh-as-you-build and mass properties</a><a href="../s/testplan.html" class="">24 Test procedures and flight test plan</a><a href="../s/flighttest.html" class="">24A Integrated test ladder, flight test plan and campaign risk</a><a href="../s/unconventional.html" class="">25 Studies behind Rev G.0 to G.2 rc2c and the open options (custom engine, altitude engines, high-altitude links, ABM-1)</a></aside><main class="main"><div class="tag">SECTION 10 · Structures · <span class="pill warn">DRAFT</span></div><h1>Aeroelasticity and flutter</h1><div class="rule"></div><div class="keys"><div><b>2.70</b><span>Minimum flutter ratio, Rev G.2 screen (wing area only; no rerun)</span></div><div><b>2.55</b><span>Minimum flutter ratio, Rev F.2 screen (reference)</span></div><div><b>2.55</b><span>Wing screen ratio, Rev F.2</span></div><div><b>3.52</b><span>Canard screen ratio, Rev F.2</span></div></div><div class="note">Awaiting Rev G.2 rerun. This section&#x27;s numbers are from Rev G.0/G.1 workstream results (g1 fact set; parts marked Rev F.2 are older) and have not been rerun on Rev G.2 (provisional). They are not wrong as a Rev G.1 reference, but they do not describe the G.2 vehicle (ABM-1 afterburner, 5.0 kg tank, up fins only, 28 kPa cap). The G.2 baseline candidate is in sections 1 and 11B.</div><div class="status">Rev G.2 rc2c has no flutter rerun: only the TN 4197 screen on the 0.20 m² wing (2.70, 10.0). The 28 kPa cap doubles the flutter q margin, the X10 servos and the swept-fin option add bench and DLM gates, and the DLM, modal and placard results below are Rev E results labelled as such. The Rev F.2 screen (reference design) gives a wing flutter speed ratio of 2.55 and a canard ratio of 3.52, above the 1.15 criterion (1.53 if the transonic dip is allowed for as 1.15/0.75). These are screens, not clearance: the doublet-lattice runs and structure modes are Rev E (wing 6 to 10 ply skins, no tip fins in the baseline) and have not been redone at the F.2 geometry; no ground vibration test (GVT) has been done. The thin item is the tip-fin installed first mode (needs at least 67 Hz installed, measured only by GVT).</div><h2 id="10-0-rev-g-2-rc2c-what-changed-for-flutter-and-what-has-not-been-rerun">10.0 Rev G.2 rc2c: what changed for flutter, and what has not been rerun</h2><p><strong>No flutter, DLM or GVT run exists on Rev G.2.</strong> The Rev G.0 freeze states "flutter ... still E.6/F.2 geometry" (REV_G0.md). The only G.2 number is the TN 4197 screen in <code>analysis/revG2_eval.json</code> (wing 0.20 m², canard-delta geometry): wing screen ratio 2.70, canard 3.52, minimum 2.70, against 2.55 for the Rev F.2 wing (0.25 m²). The G.0, G.1 and G.2 files all print the same 2.70, so this is a screen that responds to wing area, not a re-analysis; it is above the 1.15 criterion (1.53 with the transonic-dip allowance) and is quoted as a screen, not a clearance. The wing area falls from 0.25 m² (F.2) to 0.20 m² (G.0 onwards, rc2c unchanged).</p><p><strong>What the Rev G.2 baseline changes for the flutter argument</strong> (structure and avionics threads, 2026-12-22):</p><div class="tblwrap"><div class="tag">TBL 10.1</div><table>
+<thead>
+<tr>
+<th>Change</th>
+<th>Effect on flutter</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dynamic-pressure cap 28 kPa (dash q 24 to 27 kPa at Mach 1.05, 8 to 9 km) against 59 kPa in the F-series fin case</td>
+<td>flutter dynamic-pressure margin grows ×2 (flutter is a q-driven instability); the speed margin must still be shown at the transonic band</td>
+<td>BUILD_STRUCTURE.md 10.5</td>
+</tr>
+<tr>
+<td>Down tip fins deleted, up fin only</td>
+<td>fewer fin masses on the tips; the remaining up fin carries the fin case alone</td>
+<td>9.0</td>
+</tr>
+<tr>
+<td>Up-fin root: 24-ply patch, a solid root plug above that</td>
+<td>stiffer root, which raises the installed fin first mode (requirement R1: ≥ 67 Hz); not computed</td>
+<td>9.0; BUILD_STRUCTURE.md 10.9</td>
+</tr>
+<tr>
+<td>Swept fins (40 to 45°, option only)</td>
+<td>aft tip mass shift of about 0.02 m on 0.25 kg per side; ASSUMED −3 to −5 % flutter speed; <strong>rerun the wing flutter (DLM and GVT) before accepting sweep</strong></td>
+<td>BUILD_STRUCTURE.md 10.9</td>
+</tr>
+<tr>
+<td>Elevon and chute-door servos change to KST X10 (1.5:1 and 3:1 levers), canard X10 gated</td>
+<td>servo stiffness is the actuator link in the flutter model: bench pass criteria BT-02 ≥ 35 N·m/rad per elevon panel (DLM F3) and ≥ 100 N·m/rad canard goal, backlash ≤ 0.5° at the surface (BT-01); the stiffness reflected through a lever scales with the ratio squared</td>
+<td>G2_AVIONICS_FIRM.md, BENCH_TESTS.md</td>
+</tr>
+<tr>
+<td>Buried elevon servo in the 10.8 mm wing root at y 0.14 m</td>
+<td>local cut-out with a 2-ply doubler; wing torsion stiffness effect not computed</td>
+<td>BUILD_STRUCTURE.md 10.8</td>
+</tr>
+<tr>
+<td>Fuselage 2.57 m, engine-bay skin recut to casing + 8 mm, external saddle doublers</td>
+<td>fuselage 1B frequency (was 69 against 58.6 Hz in two sources) not recomputed; requirement R3 (≥ 60 Hz) stays the gate</td>
+<td>10.5, 9.0</td>
+</tr>
+</tbody>
+</table></div><p><em>TBL 10.0 Rev G.2 inputs to the aeroelastic argument.</em> Everything below (10.1 to 10.5) is theory valid for any revision, plus Rev E/F.2 data labelled as such. The doublet-lattice margins, mode tables, fin attachment stiffness and the placard are Rev E results on the Rev E wing (6 to 10 ply skins, no tip fins in the baseline); the 0.75 transonic-dip knock-down and the 1 % modal damping are assumptions that move the margin directly.</p><p><strong>Pending (owner: structure and aeroelastics).</strong> DLM rerun at 0.20 m² wing with the up fin only and the 24-ply root; FE-coupled run across the transonic band; GVT on the first article (installed fin f1, fuselage 1B, free-play of every surface). No picture in this section is Rev G.2; the aeroelastic figures are the Rev E workstream figures and are flagged where they appear.</p><h2 id="10-1-governing-theory-revision-independent">10.1 Governing theory (revision-independent)</h2><p>Flutter is a dynamic instability in which aerodynamic forces on a vibrating surface feed energy into the structure. Two ideas are needed: unsteady aerodynamics that lag the motion, and coalescence of two structural modes.</p><p><strong>Typical section.</strong> A rigid airfoil of semichord <i>b</i> on a plunge spring <i>K<sub>h</sub></i> and a torsion spring <i>K<sub>α</sub></i> about an elastic axis a distance <i>ab</i> behind mid-chord (centre of gravity <i>x<sub>α</sub>b</i> behind the elastic axis) has the equations of motion <span class="cite">[<a class="cite" href="#ref-BAH">57</a>, <a class="cite" href="#ref-HodgesPierce">58</a>]</span> (<i>h</i> positive down, <i>L</i> positive up)</p><div class="eq"><span class="eqb">begin<i>b</i><i>m</i><i>a</i><i>t</i><i>r</i><i>i</i><i>x</i>&thinsp;<i>m</i>&thinsp;&amp;&thinsp;<i>S</i><sub><i>α</i></sub>\&thinsp;<i>S</i><sub><i>α</i></sub>&thinsp;&amp;&thinsp;<i>I</i><sub><i>α</i></sub>end<i>b</i><i>m</i><i>a</i><i>t</i><i>r</i><i>i</i><i>x</i>begin<i>B</i><i>m</i><i>a</i><i>t</i><i>r</i><i>i</i><i>x</i><i><i>h</i></i>&#776;\&thinsp;<i><i>α</i></i>&#776;end<i>B</i><i>m</i><i>a</i><i>t</i><i>r</i><i>i</i><i>x</i>+begin<i>b</i><i>m</i><i>a</i><i>t</i><i>r</i><i>i</i><i>x</i><i>K</i><sub><i>h</i></sub>&amp;0\0&amp;<i>K</i><sub><i>α</i></sub>end<i>b</i><i>m</i><i>a</i><i>t</i><i>r</i><i>i</i><i>x</i>begin<i>B</i><i>m</i><i>a</i><i>t</i><i>r</i><i>i</i><i>x</i><i>h</i>\&thinsp;<i>α</i>end<i>B</i><i>m</i><i>a</i><i>t</i><i>r</i><i>i</i><i>x</i>=begin<i>B</i><i>m</i><i>a</i><i>t</i><i>r</i><i>i</i><i>x</i>-<i>L</i>\&thinsp;<i>M</i><sub><i>α</i></sub>end<i>B</i><i>m</i><i>a</i><i>t</i><i>r</i><i>i</i><i>x</i>,&thinsp;&emsp;&thinsp;<i>S</i><sub><i>α</i></sub>=<i>m</i>,<i>x</i><sub><i>α</i></sub>&thinsp;<i>b</i>,;&thinsp;<i>I</i><sub><i>α</i></sub>=<i>m</i>,<i>r</i><sub><i>α</i></sub><sup>2</sup><i>b</i><sup>2</sup></span><span class="eqn">(10.1)</span></div><p>The mass ratio <i>μ</i> = <i>m</i>/(π ρ <i>b</i>²) and the frequency ratio ω<sub>h</sub>/ω<sub>α</sub> set the flutter speed. For harmonic motion at reduced frequency <i>k</i> = ω<i>b</i>/<i>V</i> the unsteady lift and moment contain Theodorsen's circulation function <span class="cite">[<a class="cite" href="#ref-Theodorsen">59</a>]</span>,</p><div class="eq"><span class="eqb"><i>C</i>(<i>k</i>)=<span class="fr"><span class="nu"><i>H</i><sub>1</sub><sup>(2)</sup>(<i>k</i>)</span><span class="de"><i>H</i><sub>1</sub><sup>(2)</sup>(<i>k</i>)+<i>i</i><i>H</i><sub>0</sub><sup>(2)</sup>(<i>k</i>)</span></span>,&thinsp;&emsp;&thinsp;<i>L</i>&thinsp;=&thinsp;<i>π</i><i>ρ</i><i>b</i><sup>2</sup>[<i><i>h</i></i>&#776;+<i>V</i><i><i>α</i></i>&#775;-<i>b</i><i>a</i><i><i>α</i></i>&#776;]+2<i>π</i><i>ρ</i><i>V</i>&thinsp;<i>b</i>,<i>C</i>(<i>k</i>)[<i><i>h</i></i>&#775;+<i>V</i><i>α</i>+<i>b</i>(<span class="fr"><span class="nu">1</span><span class="de">2</span></span>-<i>a</i>)<i><i>α</i></i>&#775;]</span><span class="eqn">(10.2)</span></div><p>with Hankel functions of the second kind. The first bracket is apparent (added) mass, the second is circulatory lift lagging the motion. Assuming structural damping <i>g</i> as the free variable (the <strong>k-method</strong>), the determinant of the complex eigenproblem</p><div class="eq"><span class="eqb">[<b><i>K</i></b>(1+<i>i</i><i>g</i>)-<i>ω</i><sup>2</sup>(<b><i>M</i></b>+<i>\mathbf{A}</i>&#770;(<i>k</i>))]begin<i>B</i><i>m</i><i>a</i><i>t</i><i>r</i><i>i</i><i>x</i><i>h</i>\<i>α</i>end<i>B</i><i>m</i><i>a</i><i>t</i><i>r</i><i>i</i><i>x</i>=0</span><span class="eqn">(10.3)</span></div><p>gives, for each <i>k</i>, a complex eigenvalue λ = ω²/(1+<i>ig</i>); then <i>g</i> = −Im λ / Re λ and <i>V</i> = ω<i>b</i>/<i>k</i>. The <strong>flutter speed</strong> is the first airspeed at which the required damping <i>g</i> of a branch crosses zero from below. Physically the torsion mode picks up plunge phasing from the circulatory lift lag, the two frequencies coalesce, and one branch loses damping.</p><figure><img loading="lazy" src="../img/cache_gen_struct_flutter_ts.png" alt="V-g and V-ω diagrams for a typical section solved here with the k-method and Theodorsen&#x27;s C(k). The damping crossing and frequency coalescence near V/(bωα) of about 2.8 mark flutter. Generic parameters, not SSRC data."><figcaption><span class="tag">FIG 10.1</span> V-g and V-ω diagrams for a typical section solved here with the k-method and Theodorsen&#x27;s C(k). The damping crossing and frequency coalescence near V/(bωα) of about 2.8 mark flutter. Generic parameters, not SSRC data.<span class="src">computed here (figs_gen/struct.py)</span></figcaption></figure><p>The qualitative lessons used in this design: flutter speed rises with torsional stiffness (ω<sub>α</sub>), falls as the centre of gravity moves aft of the elastic axis (<i>x<sub>α</sub></i>), and falls as the two frequencies approach each other. The last point is the design rule that governs the SSRC-1 wing skin below. Mass balance of control surfaces (moving the surface centre of gravity to the hinge line) removes the <em>x<sub>α</sub></em> coupling for the flap mode.</p><h2 id="10-2-from-section-to-wing-doublet-lattice-and-quasi-steady-screens">10.2 From section to wing: doublet-lattice and quasi-steady screens</h2><p>A real surface is a plate or box. The workstream used three levels, in increasing fidelity:</p><ol>
+<li><strong>Typical-section screen, NACA TN 4197.</strong> Martin's empirical flutter-speed screen for missile-type lifting surfaces <span class="cite">[<a class="cite" href="#ref-Martin4197">60</a>]</span>, which expresses the flutter Mach number from stiffness, thickness and aspect ratio. With a 0.8 knock-down it is conservative and was used for the Rev F.2 screen above; it is reported unmodified.</li>
+<li><strong>Rayleigh-Ritz modes plus quasi-steady aerodynamics (corrected piston theory and a line-load strip).</strong> Piston theory gives <i>dp</i> = −2ρ<i>a</i>(<i>w<sub>t</sub></i> + κ<i>V w<sub>x</sub></i>) with κ = <i>M</i>/β capped at 2.5 <span class="cite">[<a class="cite" href="#ref-BAH">57</a>]</span>. It is valid only supersonically, and misses the transonic dip, so the source multiplies modelled flutter speed by 0.75 (assumed from the drop in the AGARD 445.6 index near M0.96).</li>
+<li><strong>Doublet-lattice method (DLM).</strong> The unsteady lifting pressure is represented by horseshoe doublets on a lattice of panels; the downwash at control points is related to pressure by an aerodynamic influence matrix <i>A</i>(<i>M</i>, <i>k</i>) <span class="cite">[<a class="cite" href="#ref-AlbanoRodden">61</a>]</span>:</li>
+</ol><div class="eq"><span class="eqb"><i><b><i>w</i></b></i>&#772;=<b><i>D</i></b>,Δ<b><i>C</i></b><sub><i>p</i></sub>,&thinsp;&emsp;&thinsp;<b><i>Q</i></b><sub><i>a</i><i>e</i><i>r</i><i>o</i></sub>(<i>k</i>)=<b><i>φ</i></b><sup><i>T</i></sup>,<b><i>S</i></b>,<b><i>D</i></b><sup>-1</sup>,<b><i>φ</i></b></span><span class="eqn">(10.4)</span></div><p>The generalised aerodynamic force matrix <i>Q</i>(<i>k</i>), computed on the structural mode shapes φ, feeds the same k-method or p-k solution as above. DLM is subsonic: the project's validated range is Mach 0.3 to 0.95, checked against Helmbold lift slopes and Theodorsen plunge lift, and the source's own FE-coupled run confirms it only to M0.95. Piston theory is used above M1.05. <strong>The dash at M1.1 to 1.2 therefore lies between the two validated regimes, and the transonic band (M0.95 to 1.05) is not covered by either.</strong></p><p>The criterion is a flutter speed margin <i>V<sub>f</sub></i>/<i>V<sub>D</sub></i> ≥ 1.15 (a 15 % speed margin in the style of MIL-A-8870C), and 1.15/0.75 = 1.53 if the transonic dip is allowed for.</p><figure><img loading="lazy" src="../img/aeroelastics_dlm_figs_fig_dlm_valid.png" alt="[Rev E] DLM validation: lift slope and plunge lift against Helmbold and Theodorsen."><figcaption><span class="tag">FIG 10.2</span> [Rev E] DLM validation: lift slope and plunge lift against Helmbold and Theodorsen.<span class="src">aeroelastics/dlm (stale)</span></figcaption></figure><figure><img loading="lazy" src="../img/aeroelastics_dlm_figs_fig_dlm_mach.png" alt="[Rev E] DLM flutter margin against Mach."><figcaption><span class="tag">FIG 10.3</span> [Rev E] DLM flutter margin against Mach.<span class="src">aeroelastics/dlm (stale)</span></figcaption></figure><figure><img loading="lazy" src="../img/aeroelastics_figs_fig9_3_envelope.png" alt="[Rev E] Flutter envelope with the placard."><figcaption><span class="tag">FIG 10.4</span> [Rev E] Flutter envelope with the placard.<span class="src">aeroelastics/ (stale)</span></figcaption></figure><h2 id="10-3-modal-analysis-and-the-frequency-separation-rule">10.3 Modal analysis and the frequency-separation rule</h2><p>Modes come from CalculiX shell models (and the Ritz plate model, validated against CalculiX within 5 % for the first four modes: wing 277 Hz Ritz against 275 Hz FE, fin 68.3 against 68.2 Hz, canard 540 against 540 Hz, hand-typed from the Rev E aeroelastics chapter table 9.1). The undamped modal problem is</p><div class="eq"><span class="eqb">(<b><i>K</i></b>-<i>ω</i><sub><i>i</i></sub><sup>2</sup><b><i>M</i></b>)<b><i>φ</i></b><sub><i>i</i></sub>=0,&thinsp;&emsp;&thinsp;<b><i>M</i></b><sub><i>g</i><i>e</i><i>n</i></sub>=<b><i>φ</i></b><sup><i>T</i></sup><b><i>M</i></b><b><i>φ</i></b>,&thinsp;&emsp;&thinsp;<i>f</i><sub><i>i</i></sub>=<span class="fr"><span class="nu"><i>ω</i><sub><i>i</i></sub></span><span class="de">2<i>π</i></span></span></span><span class="eqn">(10.5)</span></div><p>The wing-skin design is governed by <strong>frequency separation</strong>: wing first bending (1B) must stay at least 1.1 times the pivot-panel mode. At 6 plies the 1B mode falls to 159 Hz against the 167 Hz panel mode, they coalesce, and the DLM reports flutter with a margin of 0.48 (no tip fins). At 8 plies 1B rises to 188 Hz and the margin is 6.4; at 10 plies it is 7.1.</p><figure><img loading="lazy" src="../img/cache_gen_struct_modes.png" alt="Lowest four wing modes for four skin layups from the DLM thread&#x27;s finite-element data. The cluster near 160 to 167 Hz is wing 1B beside the panel modes."><figcaption><span class="tag">FIG 10.5</span> Lowest four wing modes for four skin layups from the DLM thread&#x27;s finite-element data. The cluster near 160 to 167 Hz is wing 1B beside the panel modes.<span class="src">analysis/aeroelastics/dlm_results9.json (Rev E skins, STALE)</span></figcaption></figure><figure><img loading="lazy" class="anim" src="../img/assets_anim_wing_bending.gif" alt="Animation (illustrative): first two bending modes of the wing treated as a clamped-free beam, oscillating at the true frequency ratio of the finite-element modes, slowed down and exaggerated. The shapes are beam theory, not the finite-element vectors."><figcaption><span class="tag">ANIM 10.6</span> Animation (illustrative): first two bending modes of the wing treated as a clamped-free beam, oscillating at the true frequency ratio of the finite-element modes, slowed down and exaggerated. The shapes are beam theory, not the finite-element vectors.<span class="src">frequencies from analysis/aeroelastics/results.json (wing.modes_Hz)</span></figcaption></figure><figure><img loading="lazy" src="../img/cache_gen_struct_flutter_dlm.png" alt="DLM flutter speed margin against Mach for the four skin layups, sea level (solid) and 9.8 kft (dashed). Only the 4-ply and 6-ply skins fall under the criterion."><figcaption><span class="tag">FIG 10.7</span> DLM flutter speed margin against Mach for the four skin layups, sea level (solid) and 9.8 kft (dashed). Only the 4-ply and 6-ply skins fall under the criterion.<span class="src">analysis/aeroelastics/dlm_results9.json (Rev E skins, STALE)</span></figcaption></figure><p>The Rev F wing uses the 6-ply skin [45, −45, 0, 0, −45, 45] (0.75 mm). Its margin is <strong>0.48 without tip fins</strong> in that run, but the later FE-coupled runs with tip fins (4.5 for 12 ply, 2.1 for 6 ply, against the 1.53 requirement, hand-typed from the DLM chapter erratum) and the structures thread's note that a 6-ply skin with the fin gives 2.1 and a flutter screen of 0.95 for a 5-ply skin are all in the record. These do not agree; see the open item.</p><div class="open"><span class="tag am">OPEN</span> Source conflict (flutter of the 6-ply wing): the DLM chapter&#x27;s baseline-without-fins run gives a margin of 0.48 (flutter, wing 1B coalescing with the panel mode), the same chapter&#x27;s erratum gives 2.1 for 6 plies with fins (FE-coupled PR #40 3.4 to 4.0), the Rev E wing chapter gives 0.96 on the TN 4197 screen at sea level M1.2 (conservative), and the F.2 screen gives 2.55. These differ in model (DLM, FE-coupled, screen), in layup assumed, and in whether the tip fins are included. The package does not choose; the GVT decides. Treat the wing as **not cleared**.</div><h2 id="10-4-tip-fins-canard-and-elevon">10.4 Tip fins, canard and elevon</h2><p><strong>Tip fin.</strong> The fin is the critical surface in the screening model: with a clamped first mode of 74 Hz the TN 4197 margin is 1.43 at sea level and 1.44 at 10,000 ft (hand-typed, Rev E aeroelastics chapter), but a 15 % drop of the installed first mode (63 Hz) takes it to 1.21 and flutter appears near Mach 1.0 to 1.1 in the line-load model. <strong>Requirement R1: installed fin first mode ≥ 67 Hz (0.90 of 74 Hz)</strong>, equivalent to a root bending stiffness of at least 28.9 kN·m/rad (21,300 lbf-ft/rad). The Rev E saddle root provides 25 kN·m/rad (section 9.10), which is the same order as the requirement, so this is verified only by GVT with the fin mounted. The FE-coupled DLM gives fin margin 2.56 for a 1.2 mm up-fin skin (against 1.53 needed) only valid to M0.95 (source: structlight LEVERS lever 8).</p><p><strong>Canard.</strong> The all-moving canard shows no flutter or divergence for any hinge spring in the Rev E study (the pitch mode is aerodynamically restored and the elastic modes are above 2.6 kHz), so the problem is servo torque, covered in section 9.9. At F.2 area the F.2 screen gives 3.52. Free-play of 0.5 deg (data sheet) is accepted on flutter grounds provided hinge stiffness is at least 50 N·m/rad per panel and the surface is clear at <i>k</i> = 0.</p><p><strong>Elevon.</strong> A heavily balanced elevon (hinge arm 0.10 of flap chord) is feasible only if mass-balanced to zero static unbalance: 35 g (1.2 oz) of lead per panel and held by at least 35 N·m/rad of servo stiffness at M0.95 sea level; left unbalanced it flutters with margins 0.96 to 6.1 depending on where the flap mode falls relative to wing bending (DLM chapter). Static aeroelastics: no divergence or reversal, elastic-to-rigid roll effectiveness ≥ 0.94 at every Mach and altitude tested.</p><figure><img loading="lazy" src="../img/aeroelastics_figs_fig9_1_vg_fin.png" alt="[Rev E] V-g plot for the tip fin."><figcaption><span class="tag">FIG 10.8</span> [Rev E] V-g plot for the tip fin.<span class="src">aeroelastics/ (stale)</span></figcaption></figure><figure><img loading="lazy" src="../img/aeroelastics_figs_fig9_2_fin_attach.png" alt="[Rev E] Fin flutter margin against installed attachment stiffness."><figcaption><span class="tag">FIG 10.9</span> [Rev E] Fin flutter margin against installed attachment stiffness.<span class="src">aeroelastics/ (stale)</span></figcaption></figure><figure><img loading="lazy" src="../img/aeroelastics_figs_fig9_4_canard.png" alt="[Rev E] Canard hinge moment against pivot location."><figcaption><span class="tag">FIG 10.10</span> [Rev E] Canard hinge moment against pivot location.<span class="src">aeroelastics/ (stale)</span></figcaption></figure><figure><img loading="lazy" src="../img/aeroelastics_figs_fig9_6_modes.png" alt="[Rev E] Mode shapes of fin, wing and canard."><figcaption><span class="tag">FIG 10.11</span> [Rev E] Mode shapes of fin, wing and canard.<span class="src">aeroelastics/ (stale)</span></figcaption></figure><figure><img loading="lazy" src="../img/aeroelastics_dlm_figs_fig_dlm_fin.png" alt="[Rev E] DLM tip-fin flutter results."><figcaption><span class="tag">FIG 10.12</span> [Rev E] DLM tip-fin flutter results.<span class="src">aeroelastics/dlm (stale)</span></figcaption></figure><h2 id="10-5-placard-sas-coupling-and-ground-vibration-test">10.5 Placard, SAS coupling and ground vibration test</h2><p>The Rev E placard recommendation is Mach 1.3 above 10,000 ft and a dynamic-pressure limit of 85 kPa (1,775 lbf/ft², Mach 1.09 at sea level) below, because Mach 1.2 at sea level (102 kPa) is not supported by the fin margin once installation stiffness is considered. Servo and structure interact: with a 150 rad/s servo and 15 ms delay the SAS loop gain at fuselage mode 1 is at most −10.5 dB (shell effective thickness 0.4 mm, 64 Hz), and the 6 dB margin is lost without a notch if fuselage 1B falls below about 55 Hz (section 8). <strong>Requirement R3: measured fuselage 1B ≥ 60 Hz, otherwise a gyro low-pass or notch.</strong> The ground vibration test per the GVT plan:</p><div class="tblwrap"><div class="tag">TBL 10.2</div><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Measure</th>
+<th>Accept</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fin installed</td>
+<td>f1 with tip excitation</td>
+<td>≥ 67 Hz; stop and stiffen at 63 to 67 Hz</td>
+</tr>
+<tr>
+<td>Multi-point random, 10 to 600 Hz</td>
+<td>modes, damping, shapes (PolyMAX or ERA)</td>
+<td>damping ≥ 0.5 %; each frequency within 10 % of model</td>
+</tr>
+<tr>
+<td>Canard and elevon hinge torque cycle</td>
+<td>stiffness and free-play</td>
+<td>canard ≥ 37 lbf-ft/rad (50 N·m/rad), free-play ≤ 0.1°; elevon ≤ 0.2°</td>
+</tr>
+<tr>
+<td>Fuselage 1B and gyro mode slope</td>
+<td>f1 and φ′(x<sub>gyro</sub>)φ(x<sub>canard</sub>)</td>
+<td>≥ 60 Hz</td>
+</tr>
+<tr>
+<td>Servo-on coupling test</td>
+<td>loop response, 20 to 120 Hz sweep</td>
+<td>≥ 6 dB at every mode below 200 Hz (MIL-F-9490D)</td>
+</tr>
+</tbody>
+</table></div><p>Any measured frequency 10 % below prediction, or any new mode under 60 Hz in a lifting surface, triggers a model update and a rerun of the flutter and divergence cases before taxi. Instrumentation (hand-typed from the GVT plan): 24 triaxial accelerometers of at most 2 g each, impact hammer, 10 lbf (44 N) shaker, 32 data channels at ≥ 5 kHz.</p><div class="open"><span class="tag am">OPEN</span> Rerun the DLM at the Rev F.2 geometry (wing 2.691 ft² (0.25 m²), canard 0.7319 ft² (0.068 m²)) with the tip fins, then add the transonic band M0.95 to 1.05 by a CFD-coupled check or flight test with a stepped-envelope buildup.</div><div class="open"><span class="tag am">OPEN</span> GVT executes on hardware: installed fin f1, fuselage 1B, free-play of every moving surface, damping.</div><div class="open"><span class="tag am">OPEN</span> The 0.75 transonic-dip knock-down and the 1 % modal damping are ASSUMED; both move the margin directly.</div><h2>Related sections</h2><ul><li><a href="sas.html">Flight control and stability augmentation</a></li><li><a href="structures.html">Structures, joints and FEA</a></li></ul><h2>Workstream results: Aeroelasticity and flutter</h2><div class="note"><span class="tag">WORKSTREAM RESULT</span> Aeroelasticity and flutter · owner Clear Rev E flutter and aeroelastics · <code>base:aeroelastics/chapter.json</code> · 2026-12-18 fd5de61 · baseline revision in text: E <span class="pill warn">STALE: predates Rev F</span></div><p>Ritz plate modes validated against CalculiX (within 5 %) feed corrected-piston and quasi-steady line-load flutter models. The fin is the critical surface: it clears the 1.15 speed margin if its installed first mode is at least 67 Hz (0.90 of 74 Hz clamped) and loses it near 63 Hz. The wing shows no flutter, divergence or reversal; the canard shows none either, but a pivot at 30 % chord needs 26 lbf-ft (35 N-m) of servo torque at 10 deg, so a pivot at 0.35 to 0.45 of exposed MAC (x about 0.75 to 0.76 m) is recommended. SAS-fuselage coupling is benign for fuselage f1 of at least 60 Hz.</p><div class="tblwrap"><table><tr><th>Quantity</th><th>Value</th><th>SI</th><th>Source</th></tr><tr><td>Fin first mode, clamped / required installed</td><td>74 Hz / 67 Hz</td><td>74 Hz / 67 Hz</td><td>analysis/aeroelastics/results.json</td></tr><tr><td>Fin Martin TN 4197 margin, sea level / 10,000 ft</td><td>1.43 / 1.44</td><td></td><td>ssrc/flutter.py</td></tr><tr><td>Fin flutter pass probability, installed ratio &gt;= 0.90 / 0.85 / all</td><td>100 % / 86 % / 45 %</td><td></td><td>Monte-Carlo N=150</td></tr><tr><td>Wing first mode (exposed panel)</td><td>377 Hz</td><td>377 Hz</td><td>analysis/aeroelastics/results.json</td></tr><tr><td>Canard hinge moment, 10 deg, worst case M0.9-1.3 (root-chord 30 % pivot at M1.3 / 0.45 MAC pivot)</td><td>26.2 / 3.8 lbf-ft</td><td>35.5 / 5.2 N-m</td><td>analysis/aeroelastics/results.json</td></tr><tr><td>Fuselage mode 1 (t_eff 0.4 to 1.2 mm)</td><td>64 to 111 Hz</td><td></td><td>ae_beam.py</td></tr><tr><td>SAS loop gain at fuselage mode 1, worst case</td><td>-10.5 dB</td><td></td><td>ae_beam.py</td></tr><tr><td>Placard recommended</td><td>M1.3 above 10,000 ft; q &lt;= 1,775 psf below</td><td>85 kPa</td><td>REPORT.md R5</td></tr></table></div><div class="tblwrap"><div class="tag">Ritz vs CalculiX first four modes (Hz)</div><table><tr><th>Surface</th><th>Ritz</th><th>CalculiX</th><th>Max error</th></tr><tr><td>Wing</td><td>277/670/809/1202</td><td>275/677/828/1246</td><td>3.5 %</td></tr><tr><td>Canard</td><td>540/1357/2007/2778</td><td>540/1359/2063/2838</td><td>2.7 %</td></tr><tr><td>Fin</td><td>68/230/376/525</td><td>68/234/370/551</td><td>4.7 %</td></tr></table></div><div class="tblwrap"><div class="tag">Fin flutter margin vs installed stiffness (sea level)</div><table><tr><th>Installed f1 ratio</th><th>Line-load margin</th><th>Martin margin</th></tr><tr><td>1.00</td><td>no flutter</td><td>1.43</td></tr><tr><td>0.90</td><td>no flutter</td><td>1.28</td></tr><tr><td>0.85</td><td>0.72</td><td>1.21</td></tr><tr><td>0.80</td><td>0.73</td><td>1.14</td></tr><tr><td>0.70</td><td>0.69</td><td>1.00</td></tr></table></div><h4>Aeroelastic clearance of SSRC-1 Rev E (flutter, divergence, control reversal, servo-SAS coupling)</h4>
+<p>STATUS: DRAFT, REV E, 2026-12-18. Screening-level analysis; ground vibration test (GVT) and a doublet-lattice or CFD-coupled check are required before flight.</p>
+<h4>1. Summary</h4>
+<ul>
+<li><strong>Fin is the critical surface.</strong> With the fin first-mode frequency at its modelled clamped value (74 Hz, 0.756 kg (1.67 lb) fin, Table 9.1) no flutter appears below Mach 3 in either aerodynamic model, and the NACA TN 4197 screen gives a margin of 1.43 at sea level and 1.44 at 10,000 ft against the 1.15 requirement. The margin is lost quickly when the fin root is softer than the model: a 15 % drop in first-mode frequency (installed 63 Hz) gives flutter near Mach 1.0 to 1.1 in the line-load model and a Martin margin of 1.21 (Fig 9.2). <strong>Requirement R1: installed fin first-mode frequency at least 67 Hz (0.90 x 74 Hz), verified by GVT with the fin mounted.</strong> This corresponds to a root bending attachment stiffness of at least 21,300 lbf-ft/rad (28,900 N-m/rad) in the idealised root spring used here.</li>
+<li><strong>Wing is not flutter-critical.</strong> The exposed delta panel (4 % t/c, 0.55 mm skins) has first mode 377 Hz clamped and shows no flutter, divergence or control reversal in any case run, including attachment stiffness cut to 30 % of nominal. The engine cut-out through the wing root is not modelled; this stays open.</li>
+<li><strong>Canard hinge location drives servo torque, not flutter.</strong> The all-moving canard shows no flutter or divergence for any hinge spring including free-play (pitch mode is aerodynamically restored and the elastic modes are above 2.6 kHz). But with the hinge at 30 % of root chord the aerodynamic hinge moment is 26 lbf-ft (35 N-m) for both panels at 10 deg and Mach 1.3, 10,000 ft, roughly 360 kg-cm, above hobby-servo capability. <strong>Recommendation R2 (corrected 2026-12-18 after avionics review): move the pivot to 0.35 to 0.45 of the exposed-panel MAC (x about 0.75 to 0.76 m).</strong> Percent-of-root-chord labels used earlier (0.55 = x 0.73 m = only 0.15 MAC) are superseded. With cp rising from 0.25 MAC subsonic to 0.45 (M1.1) and 0.50 (M1.3), +/-0.07, the worst-case total hinge moment at 10 deg is 9.5 N-m at 0.35 MAC, 7.4 at 0.40, 5.2 at 0.45 (minimum), 6.6 at 0.55. A pivot aft of the subsonic cp gives slightly negative aero stiffness subsonic, harmless with hinge stiffness of at least 50 N-m/rad per panel and 0.1 deg free-play (Table 9.4).</li>
+<li><strong>Servo-SAS-structure coupling is benign if the fuselage first bending frequency is at least 60 Hz or the gyro path is filtered.</strong> With a 150 rad/s servo and 15 ms delay the SAS loop gain at fuselage mode 1 is at most -10.5 dB (shell effective thickness 0.4 mm, 64 Hz). The 6 dB margin is lost without a notch if f1 falls below about 55 Hz. <strong>Requirement R3: GVT-measured fuselage f1 at least 60 Hz, otherwise add a gyro low-pass or notch at f1.</strong></li>
+<li><strong>Elevons: no valid-regime flutter or reversal.</strong> Elastic-to-rigid roll effectiveness stays at 0.94 or better at every Mach and altitude tested (no reversal). A piston-theory flutter point at Mach 0.92 sea level for hinge springs of 44 lbf-ft/rad (60 N-m/rad) or less lies outside the model's validity (subsonic) and is not credited; the quasi-steady line-load model shows none. A doublet-lattice check is the stated follow-up. <strong>Requirement R4 (revised): see 3.6: a balanced hinge (arm 0.3 cf) is acceptable only with mass balance; datasheet free-play of 0.5 deg is acceptable on flutter grounds when the surface passes at k = 0.</strong></li>
+<li><strong>Placard recommendation R5:</strong> Mach 1.3 above 10,000 ft, and a dynamic-pressure limit of 85 kPa (1,775 psf) below, which is Mach 1.09 at sea level. The previous assumption of Mach 1.2 at sea level (q = 102 kPa) is not supported by the fin margin once installation stiffness is considered.</li>
+</ul>
+<h4>2. Method</h4>
+<ol>
+<li><strong>Structure.</strong> Each surface is a thin plate with lenticular thickness 4 (t/c) c xi (1 - xi), solved by Rayleigh-Ritz (polynomial basis, 25 terms, clamped at the exposed root) with Kirchhoff bending energy. The wing and fin use a CFRP/foam sandwich stiffness D = E_s t_s (h - t_s)^2 / (2 (1 - nu^2)); for the plate-twist term this equals the closed-box torsion stiffness 4 A^2 G t / s, so a sandwich skin pair is represented consistently in bending and torsion. The canard is solid CFRP. The fin includes the 0.6 mm spar-cap strip at 25 to 45 % chord. Mass is distributed skin + core + spar; the 0.26 kg of root fitting and hinge allowance sits at the root and does not enter the modes.</li>
+<li><strong>Validation.</strong> The Ritz modes reproduce the CalculiX homogeneous-equivalent models in analysis/revE_fea.json within 0.6 % (wing mode 1), 0.0 % (canard mode 1) and 0.2 % (fin mode 1); the first four modes agree within 5 % (Table 9.1).</li>
+<li><strong>Aerodynamics.</strong> Two quasi-steady models bracket the loads. (a) Corrected piston theory, dp = -2 rho a (w_t + kappa V w_x) with kappa = M / beta capped at 2.5 (Ackeret steady slope; Ashley and Zartarian 1956), run with and without a 3-D relief factor taken from the project lift-curve model (ssrc/stability.py). (b) A line-load strip model with the load at the Mach-dependent aerodynamic centre (0.25 chord subsonic to 0.50 supersonic) and the downwash sampled at the same point, using the 3-D lift slope. Neither includes apparent-mass or wake-lag terms.</li>
+<li><strong>Solution.</strong> Eigenvalues of (M p^2 + C p + K + Ka) q = 0, swept in airspeed at the matched density and sound speed of each altitude, 1 % modal structural damping (ASSUMED). V_f is the first speed where the maximum real part crosses zero.</li>
+<li><strong>Transonic dip.</strong> Quasi-steady theories miss the transonic dip. Modelled V_f is multiplied by 0.75 (ASSUMED from the drop of the AGARD 445.6 flutter-speed index near Mach 0.96; Yates 1988). The Martin screen (NACA TN 4197, with the 0.8 knock-down already used by ssrc/flutter.py) is reported unmodified.</li>
+<li><strong>Requirement.</strong> V_f at least 1.15 x V_D at each altitude, V_D = min(1.3 a, speed at q = 85 kPa) (MIL-A-8870C style 15 % speed margin).</li>
+<li><strong>Static aeroelastics.</strong> Divergence from det(K + Ka(V)) = 0 and control reversal from the static solution under a prescribed elevon deflection with line-load wing incidence feedback.</li>
+<li><strong>Fuselage and SAS.</strong> Free-free Euler-Bernoulli FE beam with lumped component masses (ssrc.mass), EI = E pi r^3 t_eff with t_eff = 0.4 to 1.2 mm (ASSUMED, drives f1 = 64 to 111 Hz). Loop gain from canard deflection to gyro rate includes a second-order servo (60 or 150 rad/s), 15 ms delay and the Rev E SAS rate gains from analysis/revE_results.json.</li>
+</ol>
+<h4>3. Results</h4>
+<h3>3.1 Modal validation (TBL 9.1)</h3>
+<table>
+<thead>
+<tr>
+<th>Surface</th>
+<th>Ritz f1/f2/f3/f4 (Hz)</th>
+<th>CalculiX f1/f2/f3/f4 (Hz)</th>
+<th>Max error</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wing (centreline root)</td>
+<td>277 / 670 / 809 / 1,202</td>
+<td>275 / 677 / 828 / 1,246</td>
+<td>3.5 %</td>
+</tr>
+<tr>
+<td>Canard</td>
+<td>540 / 1,357 / 2,007 / 2,778</td>
+<td>540 / 1,359 / 2,063 / 2,838</td>
+<td>2.7 %</td>
+</tr>
+<tr>
+<td>Fin (homogeneous equivalent)</td>
+<td>68.3 / 230 / 376 / 525</td>
+<td>68.2 / 234 / 370 / 551</td>
+<td>4.7 %</td>
+</tr>
+</tbody>
+</table>
+<p>Installed-layup panels (used in all flutter runs): wing exposed panel 377 / 970 / 1,223 Hz (clamped at fuselage radius 0.095 m, 0.216 kg per panel); fin 74.1 / 283 / 384 / 657 Hz (0.496 kg distributed); canard panel pitch mode 25 to 250 Hz for hinge springs 3.7 to 370 lbf-ft/rad (5 to 500 N-m/rad), first elastic mode 2.6 kHz. The CalculiX fin (68 Hz) was built with the default 0.9 mm skin; the actual layup (1.24 mm skins plus spar caps) gives 74 Hz.</p>
+<h3>3.2 Fin flutter (TBL 9.2, FIG 9.1 to 9.3)</h3>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Line-load model margin (SL / 10,000 ft)</th>
+<th>Martin TN 4197 margin (SL / 10,000 ft)</th>
+<th>Verdict at 1.15</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nominal, f1 = 74 Hz</td>
+<td>no flutter below M3</td>
+<td>1.43 / 1.44</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>Installed 0.95 f1 (70 Hz)</td>
+<td>no flutter</td>
+<td>1.35 / 1.37</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>0.90 f1 (67 Hz)</td>
+<td>no flutter</td>
+<td>1.28 / 1.30</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>0.875 f1 (65 Hz)</td>
+<td>1.94 / no flutter</td>
+<td>1.25 / 1.26</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>0.85 f1 (63 Hz)</td>
+<td>0.72 / 1.27</td>
+<td>1.21 / 1.23</td>
+<td>fail (SL)</td>
+</tr>
+<tr>
+<td>0.80 f1 (59 Hz)</td>
+<td>0.73 / 0.62</td>
+<td>1.14 / 1.15</td>
+<td>fail</td>
+</tr>
+<tr>
+<td>0.70 f1 (52 Hz)</td>
+<td>0.69 / 1.23</td>
+<td>1.00 / 1.01</td>
+<td>fail</td>
+</tr>
+</tbody>
+</table>
+<p>Margins include the 0.75 transonic knock-down on the line-load result. The line-load failure at 0.85 f1 is a higher mode (about 250 Hz, torsion-like) crossing zero damping near Mach 1.0 to 1.1 (Fig 9.1, right), a signature of the transonic dip. Monte-Carlo over layup stiffness (log-normal, sigma 10 %), mass (sigma 5 %) and attachment ratio (uniform 0.70 to 1.00, N = 150): pass probability is 100 % (52 of 52 samples) when the installed ratio is at least 0.90, 86 % at 0.85 or higher, 67 % at 0.80 or higher and 45 % over the whole range. The attachment ratio is the controlling variable, so the GVT acceptance criterion in R1 is the design control.</p>
+<h3>3.3 Wing and elevon</h3>
+<ul>
+<li>Wing exposed panel: no flutter or divergence in either aerodynamic model at 0, 4,900, 9,800 and 16,400 ft to Mach 4, at attachment stiffness down to 30 % (first mode 113 Hz), and with skin stiffness cut to 50 %.</li>
+<li>Elevon (25 % chord, 30 to 95 % of exposed span, hinge at 75 % chord, flap effectiveness tau = 0.61): elastic-to-rigid roll effectiveness is 0.997 at Mach 0.3, 0.975 at Mach 0.9 sea level and 0.944 at Mach 1.1, 10,000 ft. No reversal below 40 times the flight dynamic pressure.</li>
+<li>Elevon hinge-spring sweep: see R4. Flutter points reported by corrected piston theory at Mach 0.92 sea level are outside its validity and are listed as an unresolved item, not as a finding.</li>
+</ul>
+<h3>3.4 Canard (TBL 9.4, FIG 9.4)</h3>
+<p>Pivot fractions in the table below are of the centreline root chord (0.199 m); the exposed-panel MAC is 0.106 m with LE at x = 0.714 m. Worst-case hinge moment in MAC terms (10 deg, both panels, cp +/-0.07 MAC): 0.35 MAC 9.5 N-m, 0.45 MAC 5.2 N-m. CFD (revE_a3) gives canard lift only (57 N at 3 deg), not hinge moment; a canard-only moment extraction is needed to confirm cp(M).</p>
+<table>
+<thead>
+<tr>
+<th>Pivot (fraction of root chord, x)</th>
+<th>k_aero per panel at M0.3 / M0.9 / M1.1 / M1.3 (lbf-ft/rad)</th>
+<th>Total hinge moment at 10 deg, M1.3, 10,000 ft</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.30 (0.68 m)</td>
+<td>3.4 / 22.8 / 45.0 / 74.9</td>
+<td>26.2 lbf-ft (35.5 N-m)</td>
+<td>baseline, servo too small</td>
+</tr>
+<tr>
+<td>0.50 (0.72 m)</td>
+<td>1.1 / 8.1 / 22.9 / 40.5</td>
+<td>14.1 lbf-ft</td>
+<td>positive at every Mach</td>
+</tr>
+<tr>
+<td>0.55 (0.73 m)</td>
+<td>0.6 / 4.4 / 17.5 / 31.9</td>
+<td>11.1 lbf-ft</td>
+<td>superseded: this is 0.15 MAC, see R2</td>
+</tr>
+<tr>
+<td>0.65 (0.75 m)</td>
+<td>-0.5 / -3.0 / 6.4 / 14.6</td>
+<td>5.1 lbf-ft</td>
+<td>negative subsonic: divergence below k_hinge / 0.0001 per kPa; needs zero free-play</td>
+</tr>
+</tbody>
+</table>
+<p>Divergence at a 0.65 pivot needs k_hinge / |k_aero/q| of dynamic pressure: 246 kPa for a 18 lbf-ft/rad (25 N-m/rad) hinge, 984 kPa for 74 lbf-ft/rad (100), against an 85 kPa limit. With free-play (k = 0) the 0.65 pivot floats to the stops at Mach 0.55, so the hinge needs a preloaded linkage or the 0.55 pivot. At the 0.30 and 0.55 pivots, no flutter or divergence for any k including 0.</p>
+<h3>3.5 Servo and SAS coupling (FIG 9.5)</h3>
+<p>Fuselage free-free bending at 60 % fuel: 64 / 150 / 292 Hz for t_eff = 0.4 mm, 84 / 198 / 386 Hz at 0.7 mm, 111 / 259 / 505 Hz at 1.2 mm. Worst-case loop gain at mode 1 (open loop, no notch): -10.5 dB (150 rad/s servo) and -26 dB (60 rad/s servo). Gain margin of 6 dB is lost when f1 drops below about 55 Hz without filtering (-6.8 dB at 55 Hz, -1.7 dB at 45 Hz, +6.5 dB at 32 Hz). At the dash points the rate gain is 0.004 or less, and the accelerometer-based alpha path is smaller still. Servo bandwidth (24 Hz) is well below the canard pitch mode (at least 25 Hz for k = 5 N-m/rad, 137 Hz at 150 N-m/rad).</p>
+<h3>3.6 Balanced hinges and free-play (elevon, rudder) (TBL 9.6)</h3>
+<p>Model: flap = last 25 % of local chord on the wing (elevon, 30 to 95 % exposed span) and last 30 % on the fin (rudder, 30 to 95 % span); rigid flap rotation about a spanwise hinge with spring k; hinge arm 0.5 cf (hinge at flap leading edge) or 0.3 cf (aero-balanced, hinge set back 0.2 cf); flap mass as the skin ("as built") or lead added ahead of the hinge until the static unbalance is zero. Free-play is represented as k = 0 (free-floating flap), the worst case at small amplitude; the describing-function stiffness ratio for half-width d at amplitude A is 1 - (2/pi)(asin(d/A) + (d/A) sqrt(1 - (d/A)^2)) (Woolston, Runyan and Andrews 1957): 0.0 at A = d, 0.61 at 2d, 0.87 at 5d. Margins include the 0.75 dip factor; piston values are valid only for M of at least 1.05.</p>
+<table>
+<thead>
+<tr>
+<th>Surface, hinge arm, mass</th>
+<th>Static unbalance (lb-in per panel)</th>
+<th>Lead for zero unbalance (lb per panel)</th>
+<th>Margin at k = 200 / 60 / 20 / 5 / 0 N-m/rad, sea level (piston, M of at least 1.05)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Elevon, 0.5 cf, as built</td>
+<td>0.061</td>
+<td>0.12 (55 g)</td>
+<td>none / 1.59 / 1.60 / 1.65 / 1.67</td>
+</tr>
+<tr>
+<td>Elevon, 0.3 cf, as built</td>
+<td>0.037</td>
+<td>0.10 (44 g)</td>
+<td>none / 1.20 / <strong>1.12</strong> / 1.20 / 1.22</td>
+</tr>
+<tr>
+<td>Elevon, 0.5 or 0.3 cf, balanced</td>
+<td>0</td>
+<td>0.12 / 0.10</td>
+<td>none flutter at any k including 0</td>
+</tr>
+<tr>
+<td>Rudder, 0.5 cf, as built</td>
+<td>0.170</td>
+<td>0.36 (161 g)</td>
+<td>none / 2.31 / 2.15 / 2.10 / 2.08</td>
+</tr>
+<tr>
+<td>Rudder, 0.3 cf, as built</td>
+<td>0.102</td>
+<td>0.23 (105 g)</td>
+<td>2.62 / 1.24 / <strong>0.73</strong> / <strong>0.75</strong> / <strong>0.75</strong></td>
+</tr>
+<tr>
+<td>Rudder, 0.5 cf, balanced</td>
+<td>0</td>
+<td>0.36</td>
+<td>1.52 at k = 200, none at k of 60 or less</td>
+</tr>
+<tr>
+<td>Rudder, 0.3 cf, balanced</td>
+<td>0</td>
+<td>0.23</td>
+<td>no flutter for k of 60 or less; 0.72 at k = 200 (model edge, see below)</td>
+</tr>
+</tbody>
+</table>
+<p>Findings.
+1. <strong>Aero-balancing the hinge (arm 0.3 cf) lowers the flutter margin of an unbalanced surface</strong>: the elevon falls from 1.6 to 1.12 to 1.22 and the rudder from 2.1 to 0.73. It removes aerodynamic restoring stiffness from the flap mode. It is acceptable only with mass balance (static unbalance of about zero), which also removes the free-play sensitivity completely in this model: no flutter at k = 0. The mass cost is 44 g per elevon panel (88 g for the pair) and 105 g for the rudder. That is 0.19 kg against a Rev E margin of about 0.3 kg, so the lighter servo and the balance weight roughly cancel; a hinge arm of 0.5 cf needs less lead (55 g per elevon panel, 161 g rudder) only if full balance is wanted.
+2. <strong>Allowable free-play for flutter:</strong> for every configuration that passes at k = 0 (elevon at 0.5 cf as built or balanced at either arm; rudder at 0.5 cf as built or balanced at k of 60 or less; rudder at 0.3 cf only if balanced) free-play does not reduce the flutter margin below 1.15 at any size, so the flutter-allowable free-play is not limited by this analysis and the datasheet backlash of 0.5 deg is acceptable. The wing thread's 0.1 deg placeholder is not needed on flutter grounds. Where the configuration fails at k = 0 (elevon 0.3 cf unbalanced, rudder 0.3 cf unbalanced) the allowable free-play is zero (preload the linkage) or the surface must be balanced.
+3. <strong>Keep the flap-mode frequency away from the fin first mode (74 Hz).</strong> The balanced rudder at 0.3 cf with a very stiff hinge (k = 200) flutters at the model edge (M 1.05) because the flap mode falls near the fin bending mode; use a rudder hinge frequency at least 1.5 times the fin f1 or at most 0.7 times it, and let the GVT confirm.
+4. Limits: the piston model starts at Mach 1.05; no subsonic flap buzz is covered (the line-load model shows none but has no apparent-mass term), and the canard is not part of this table (its pivot trade is in 3.4). Free-play also matters for SAS limit cycles (backlash inside the control loop), which is a control-design check for the avionics and SAS threads, not a flutter result; this analysis keeps the canard at 0.1 deg because a pivot behind the subsonic cp has slightly negative aero stiffness.</p>
+<h4>4. Requirements and verification</h4>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>Verified by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1</td>
+<td>Installed fin f1 at least 67 Hz; fin root attachment at least 21,300 lbf-ft/rad bending</td>
+<td>GVT (fin on airframe)</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>Canard pivot at 0.35 to 0.45 exposed MAC (x about 0.75 to 0.76 m); hinge spring at least 37 lbf-ft/rad (50 N-m/rad); free-play at most 0.1 deg</td>
+<td>bench hinge test, GVT</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>Fuselage f1 at least 60 Hz, else gyro notch or low-pass at f1</td>
+<td>GVT, loop test</td>
+</tr>
+<tr>
+<td>R4</td>
+<td>Elevon and rudder: static unbalance about the hinge at or below zero (lead 44 to 55 g per elevon panel, 105 to 161 g rudder) if the hinge arm is 0.3 cf; free-play at most 0.5 deg (datasheet) on flutter grounds; rudder hinge frequency outside 0.7 to 1.5 times fin f1</td>
+<td>bench, GVT</td>
+</tr>
+<tr>
+<td>R5</td>
+<td>Placard M1.3 above 10,000 ft, q at most 85 kPa below</td>
+<td>flight-test card, FTS limit</td>
+</tr>
+<tr>
+<td>R6</td>
+<td>Re-run this model with measured GVT modes; require V_f at least 1.15 V_D</td>
+<td>post-GVT update</td>
+</tr>
+</tbody>
+</table>
+<h4>5. Open items</h4>
+<ol>
+<li>Doublet-lattice and CFD-coupled flutter checks (project CFD thread) for Mach 0.8 to 1.3; the transonic knock-down 0.75 is assumed.</li>
+<li>Wing with the engine cut-out and real carry-through (structures thread); wing attachment was an idealised root spring.</li>
+<li>Fin attachment stiffness from a real fuselage FE model; the 21,300 lbf-ft/rad requirement is for the idealised bending root spring (twist spring set to half).</li>
+<li>Hinge servo and linkage stiffness data from the chosen servos; dynamic stiffness above servo bandwidth.</li>
+<li>Fuselage t_eff and structural damping (1 %) are assumptions until GVT.</li>
+<li>Elevon dimensions (25 % chord, 30 to 95 % span) are assumed; elevon hinge moment and mass-balance weight not sized.</li>
+</ol>
+<h4>6. Sources</h4>
+<ul>
+<li>Martin, D. J., "Summary of Flutter Experiences as a Guide to the Preliminary Design of Lifting Surfaces on Missiles," NACA TN 4197, 1958 (via ssrc/flutter.py).</li>
+<li>Ashley, H. and Zartarian, G., "Piston Theory, a New Aerodynamic Tool for the Aeroelastician," J. Aeronautical Sciences 23(12), 1956.</li>
+<li>Lighthill, M. J., "Oscillating Airfoils at High Mach Number," J. Aeronautical Sciences 20(6), 1953.</li>
+<li>Yates, E. C. Jr., "AGARD Standard Aeroelastic Configurations for Dynamic Response I: Wing 445.6," AGARD-R-765, 1988 (NTRS 19880001820 lists the weakened-model frequencies 9.60, 38.17, 48.35, 91.54 Hz).</li>
+<li>MIL-A-8870C, Airplane Strength and Rigidity, Vibration, Flutter and Divergence (15 % speed margin).</li>
+<li>Bisplinghoff, Ashley and Halfman, Aeroelasticity, Dover, 1996 (divergence, reversal, typical-section theory).</li>
+</ul><figure><img loading="lazy" src="../img/aeroelastics_figs_fig9_1_vg_fin.png" alt=""><figcaption>Fin V-g and V-f, nominal and 0.85 installed stiffness<span class="src">aeroelastics/ae_figs.py</span></figcaption></figure><figure><img loading="lazy" src="../img/aeroelastics_figs_fig9_2_fin_attach.png" alt=""><figcaption>Fin margin versus installed stiffness<span class="src">aeroelastics/ae_figs.py</span></figcaption></figure><figure><img loading="lazy" src="../img/aeroelastics_figs_fig9_3_envelope.png" alt=""><figcaption>Flight envelope, placard and fin flutter speed<span class="src">aeroelastics/ae_figs.py</span></figcaption></figure><figure><img loading="lazy" src="../img/aeroelastics_figs_fig9_4_canard.png" alt=""><figcaption>Canard aero hinge stiffness and pitch mode<span class="src">aeroelastics/ae_figs.py</span></figcaption></figure><figure><img loading="lazy" src="../img/aeroelastics_figs_fig9_5_sas.png" alt=""><figcaption>Fuselage modes and SAS loop gain<span class="src">aeroelastics/ae_figs.py</span></figcaption></figure><figure><img loading="lazy" src="../img/aeroelastics_figs_fig9_6_modes.png" alt=""><figcaption>First mode of each exposed panel<span class="src">aeroelastics/ae_figs.py</span></figcaption></figure><h3>Open items (workstream)</h3><ul><li>Doublet-lattice / CFD-coupled flutter check M0.8 to 1.3 (0.75 dip knock-down is assumed)</li><li>Wing FEA with engine cut-out and carry-through</li><li>Fin root attachment stiffness from real fuselage FE</li><li>Servo and linkage dynamic stiffness from chosen servos</li><li>GVT (GVT_PLAN.md) to replace assumed fuselage t_eff, damping and free-play</li><li>Adopt canard pivot move (R2) and placard (R5) in the Rev E integration</li></ul><h3>Workstream sources</h3><ul><li>Martin, D. J., NACA TN 4197, Summary of Flutter Experiences as a Guide to the Preliminary Design of Lifting Surfaces on Missiles, 1958</li><li>Ashley, H. and Zartarian, G., Piston Theory, J. Aeronautical Sciences 23(12), 1956</li><li>Yates, E. C. Jr., AGARD-R-765, AGARD Standard Aeroelastic Configurations, Wing 445.6, 1988</li><li>MIL-A-8870C, Airplane Strength and Rigidity, Vibration, Flutter and Divergence</li><li>Zimmerman, N. H. and Weissenburger, J. T., J. Aircraft 1(4), 1964</li></ul><h2>Workstream results: Flutter verification: doublet-lattice analysis</h2><div class="note"><span class="tag">WORKSTREAM RESULT</span> Flutter verification: doublet-lattice analysis · owner Verify flutter with doublet-lattice · <code>base:aeroelastics/dlm/chapter.json</code> · 2026-12-18 124d57c · baseline revision in text: E <span class="pill warn">STALE: predates Rev F</span></div><p>A doublet-lattice flutter model (validated against Helmbold lift slopes and Theodorsen plunge lift) built on the structures threads' FE modes replaces the piston-theory screening for Mach 0.3 to 0.95. The baseline without tip fins is flutter-free with speed margins of 6.4 to 7.6 (fin none), provided every flap is mass-balanced to zero static unbalance. The avionics balanced elevon (hinge arm 0.10) is feasible only if balanced (35 g per panel) and held by at least 35 N-m/rad of servo stiffness. Four of the eight +-45 plies of the PR #43 skin can go (8-ply skin, margin 6.4) but not more (wing 1B must stay 1.1x above the 167 Hz pivot-panel mode). Tip-fin pairs of 0.39 kg per side at 70% span clear the requirement in this screening model (margin 4.5 with the 12-ply skin, 2.9 at 8 plies), consistent with the FE-coupled run of PR #40 (3.4 to 4.0); an earlier 0.55 result was a model error (see erratum). The placard (M1.3 above 10,000 ft, q at most 85 kPa below) is confirmed as sufficient, and a GVT plan with revised criteria is included.</p><div class="tblwrap"><table><tr><th>Quantity</th><th>Value</th><th>SI</th><th>Source</th></tr><tr><td>Fin installed first mode (FE) / flutter</td><td>80.7 Hz / none to Mach 0.95</td><td></td><td>analysis/aeroelastics/dlm_results.json</td></tr><tr><td>Fin flutter onset (installed f1 ratio to 89.7 Hz)</td><td>0.74 (66 Hz), margin 1.82</td><td></td><td>dlm_results2.json</td></tr><tr><td>Rudder, balanced / unbalanced (k 200)</td><td>1.9 to 2.1 / 1.47</td><td></td><td>dlm_results6_p*.json</td></tr><tr><td>Elevon (arm 0.10) lead for zero unbalance, per panel</td><td>1.25 oz</td><td>35 g</td><td>dlm_results3_arm0.1.json</td></tr><tr><td>Elevon (arm 0.10) servo stiffness needed (Mach 0.95 SL)</td><td>26 lbf-ft/rad</td><td>35 N-m/rad</td><td>dlm_results6_p*.json</td></tr><tr><td>Wing margin, 12 / 10 / 8 / 6-ply skin (no tip fins)</td><td>7.6 / 7.1 / 6.4 / 0.48</td><td></td><td>dlm_results9.json</td></tr><tr><td>Tip fins 0.39 kg per side, margin / fins 0.20 m forward</td><td>4.5 / 2.1 (rigid-root fin; PR #40 FE-coupled 3.4 to 4.0)</td><td></td><td>dlm_results8.json</td></tr><tr><td>Fuselage first bending (FE)</td><td>58.6 Hz (below 60 Hz floor)</td><td></td><td>fuselage/data/sizing_lean2.json</td></tr></table></div><div class="tblwrap"><div class="tag">Fin speed margin vs installed first-mode frequency</div><table><tr><th>Installed f1 (Hz)</th><th>Ratio</th><th>Worst margin</th></tr><tr><td>89.7</td><td>1.00</td><td>none</td></tr><tr><td>80.7</td><td>0.90</td><td>none</td></tr><tr><td>70.0</td><td>0.78</td><td>none</td></tr><tr><td>66.4</td><td>0.74</td><td>1.82</td></tr><tr><td>64.6</td><td>0.72</td><td>1.59</td></tr><tr><td>62.8</td><td>0.70</td><td>1.38</td></tr></table></div><div class="tblwrap"><div class="tag">Wing skin plies, no tip fins</div><table><tr><th>Skin</th><th>Wing 1B (Hz)</th><th>Margin</th></tr><tr><td>12 (8 x45 + 4 x0)</td><td>226</td><td>7.6</td></tr><tr><td>10</td><td>208</td><td>7.1</td></tr><tr><td>8 (4 x45 + 4 x0)</td><td>188</td><td>6.4</td></tr><tr><td>6 (4 x45 + 2 x0)</td><td>159</td><td>0.48</td></tr></table></div><div class="tblwrap"><div class="tag">Tip-fin cases (12-ply skin)</div><table><tr><th>Case</th><th>Margin</th></tr><tr><td>0.39 kg per side, candidate position</td><td>4.48</td></tr><tr><td>0.15 kg per side</td><td>5.81</td></tr><tr><td>0.10 m forward</td><td>5.92</td></tr><tr><td>0.20 m forward</td><td>2.07</td></tr></table></div><h4>Flutter verification with the doublet-lattice method (SSRC-1 Rev E.3)</h4>
+<p>STATUS: DRAFT, 2026-12-18. Replaces the piston-theory screening in <code>aeroelastics/REPORT.md</code> for Mach 0.3 to 0.95 and re-bases every surface on the structures threads' FE data. Units: US customary with SI in parentheses where a number is a result; tables use SI. Requirement IDs F1 to F9 are traced in Section 8 and in <code>GVT_PLAN_DLM.md</code>.</p>
+<h4>1. Summary and verdicts</h4>
+<blockquote>
+<p><strong>ERRATUM (2026-12-18, after PR #40 comparison).</strong> The first tip-fin results (margin 0.55) were wrong for two reasons in <code>tipfin.py</code>: (1) the fin mass and side force were doubled (modal mass is already per half-wing); (2) the fin followed the wing's local slope point by point along its root chord, which gives a fin roll inertia of several times the wing's modal mass (a rigid fin cannot do that). Both fixed: the fin is now a rigid body fitted (least squares) to the wing along its root line, and all tip-fin cases were rerun (<code>dlm_results7/8/10</code>). Result: margin <strong>4.5</strong> with the 12-ply skin (3.0 with the fin side force removed), which agrees with the FE-coupled p-k run of PR #40 (3.4 to 4.0). The old red flag is withdrawn. Statements below quoting 0.55 to 0.8, 53/72 Hz or 'move fins forward' are superseded by this erratum and Section 6.2 table.</p>
+</blockquote>
+<ol>
+<li><strong>Baseline without tip fins is flutter-free to Mach 0.95</strong> with a 6.4 to 7.6 speed margin (requirement 1.15; 1.53 if the transonic dip is allowed for as 1.15/0.75). Fin, wing with balanced pivoting elevon panels, canard and fuselage bending are all clear. Piston theory above Mach 1.05 with the FE-calibrated surfaces also shows no fin flutter (Section 3.5).</li>
+<li><strong>Up/down tip-fin pairs at 70 % span (0.39 kg (0.86 lb) per side) at y = 0.221 m (0.725 ft): margin 4.5 (12-ply), 2.9 (8-ply), 2.1 (6-ply), Mach 0.7 to 0.95</strong>, above the 1.53 requirement, and consistent with the FE-coupled result of PR #40 (3.4 to 4.0). Without the fin side force the margin is 3.0, so the fin side force helps in this model. Still screening: no wing-fin aerodynamic interference, the fin root is idealised as rigid on the wing, fuselage side rigid. Moving the fins forward does not help (0.20 m forward: 2.1).</li>
+<li><strong>Avionics' heavily balanced elevon (hinge arm 0.10 of flap chord, about 40 % overhang, DA 26) is feasible on flutter grounds only if mass-balanced to zero static unbalance</strong> (35 g (1.2 oz) of lead per panel at the 25 %-chord, outboard-60 % geometry, 71 g (2.5 oz) per pair, below the 88 g (3.1 oz) avionics assumed). Left unbalanced it flutters at hinge stiffness 30 to 100 N-m/rad (22 to 74 lbf-ft/rad) with margins 0.96 to 6.1 depending on where the flap mode falls relative to wing bending. The over-balanced hinge is aerodynamically unstable subsonic (floating flap diverges): the servo must hold at least 1.5 x 0.00036 x q (35 N-m/rad at q = 64 kPa, Mach 0.95 sea level) or free-play becomes a limit cycle. Space: the wing is only 18 mm (0.72 in) thick at the inboard end of the elevon (Section 5).</li>
+<li><strong>Wing skin (PR #43, 12 plies, 8 of them +-45 deg): 4 of the 8 +-45 plies can be dropped</strong> (12-ply to 8-ply, 4 x +-45 and 4 x 0) with no tip fins: margin 6.4, wing 1B 188 Hz against the 167 Hz pivot-panel mode. Saves about 0.10 kg (0.23 lb) per side (wingstruct sweep rate 0.026 kg per ply per side). <strong>Do not drop further</strong>: at 6 plies wing 1B falls to 159 Hz, coalesces with the 167 Hz panel mode and flutters (margin 0.48). The governing rule is frequency separation: wing 1B at least 1.1 x the pivot-panel mode. Strength is the structures thread's call (their FE margin at fewer plies was not re-run here). With tip fins all layups tested (down to 6 plies) clear 1.53 in the corrected model (4.4 / 2.9 / 2.1); the 6-ply no-fin case (0.48) is a frequency-separation effect and stays excluded.</li>
+<li><strong>Fin installed (FE: 80.7 Hz) is flutter-free</strong> to Mach 0.95; flutter appears only below installed f1 of 66 Hz (0.74 of 89.7 Hz clamped). R1 (at least 67 Hz) stands; the FE-based expectation is 80.7 Hz, 20 % above it.</li>
+<li><strong>Rudder: mass balance is mandatory</strong> (an unbalanced rudder flutters at hinge stiffness 0 and 60 N-m/rad, has margin 1.47 at 200 (148 lbf-ft/rad) and is clear only at 1,500 N-m/rad (1,100 lbf-ft/rad) or more; balanced margin 1.9 to 2.1).</li>
+<li><strong>Placard (M1.3 above 10,000 ft, q at most 85 kPa (1,775 psf) below): confirmed as sufficient, not shown necessary</strong> for the tip-fin-free baseline. Keep it as the flight-test envelope; do not relax before GVT and flight flutter testing. Between Mach 0.95 and 1.05 no method here is valid (Section 7).</li>
+<li><strong>Free-play of 0.5 deg: acceptable on flutter grounds for balanced elevon, rudder and canard</strong> (balanced elevon and rudder with arm 0.5 pass at zero hinge stiffness; with arm 0.3 or less a floating flap diverges at zero stiffness but is clear at 10 N-m/rad or more; canard pitch stiffness down to 3 N-m/rad makes no difference). For an unbalanced surface, free-play produces a limit cycle of about 2.5 x the half-width (0.6 deg at 0.5 deg total play) and a flutter at low hinge stiffness; for the over-balanced arm 0.10 hinge a free floating flap diverges, so the allowance only holds with a stiff servo (F9).</li>
+<li><strong>Fuselage first bending is 58.6 Hz (FE), below the 60 Hz floor.</strong> The flutter margin with the fuselage mode coupled to the fin is 4.9; the SAS loop needs the gyro notch or filter (F6).</li>
+<li><strong>Method caveat found and fixed:</strong> a 10-box lattice under-resolves the flap hinge moment (the hinge-arm 0.10 case had zero aerodynamic stiffness at 10 boxes and an over-balanced one at 16). All flap results in this report that depend on the hinge arm use 16 chordwise boxes (Section 4.3).</li>
+</ol>
+<h4>2. Method</h4>
+<p><strong>Aerodynamics.</strong> Doublet-lattice method of Albano and Rodden (1969), planar surfaces, subsonic, with the kernel in the Rodden-Taylor-McIntosh (1998) form: coplanar kernel K = exp(-i kr x0) K1 / r^2, K1 = -I1(u1, k1) - (M r/R) exp(-i k1 u1)/sqrt(1 + u1^2), I1 evaluated by Gauss-Legendre in u = sinh t, and the parabolic-numerator, analytic 1/y0^2 integration with the finite-part self term. The wing, canard and (as a separate planar problem) the tip fins are lattices of 1/4-chord doublet lines with 3/4-chord control points; symmetric or antisymmetric motion by mirror images. <code>dlm_core.py</code>.</p>
+<p><strong>Validation</strong> (<code>validate.py</code>, Fig 1): steady lift slope of rectangular wings of aspect ratio 2, 4 and 8 at Mach 0, 0.5 and 0.8 is within 1 to 5 % of Helmbold (the lifting-surface value is a few percent below Helmbold at aspect ratio 4 and 8); plunge lift of an aspect-ratio-24 wing at mid-span is within 6 to 7 % of Theodorsen in magnitude and 2.3 deg in phase for reduced frequency 0.05 to 1.0 (the remainder is finite span). Prandtl-Glauert behaviour checked at Mach 0.5.</p>
+<p><strong>Structure.</strong> Each surface is a Rayleigh-Ritz plate (<code>aeroelastics/ae_core.py</code>) whose stiffness is scaled so its first mode equals the structures thread's FE value, then mass-normalised modes enter the DLM (<code>modes.py</code>): fin 89.7 Hz clamped (fin FE, PR #28), installed 80.7 Hz (FE root-row stiffness in series with the fuselage FE root stiffness 53.7 kN-m/rad (39.6 klbf-ft/rad) and the 810 kN-m/rad joint); wing 209 Hz (wingstruct FE, original layup) and, for the Rev E.3 rework, 225.5 Hz with the pivot-panel mode at 167.4 Hz (PR #43); canard exposed panel 1,726 Hz (FE) with a rigid pitch mode about the fixed pivot x = 0.757 m (PR #35, 2 in exposed per side); fuselage free-free beam tuned to the FE 58.6 Hz.</p>
+<p><strong>Flutter solver.</strong> Hassig p-k with Q(M, kr) tabulated at eight reduced frequencies per Mach number (kr above 10 per metre held at the kr = 10 value, so only low-speed damping is approximate), 1 % modal structural damping (assumed), one root tracked per dry mode with a root already claimed excluded (a branch-collapse bug in the first version was found and fixed; results were re-run). The margin is a density multiplier s at fixed Mach number and altitude at which any root first has positive real part; the <strong>speed margin is sqrt(s)</strong> (constant Mach and altitude), scanned from s = 0.3 to 80. A value of 0.55 therefore means "unstable already at the lowest scanned density", and "none" means stable to s = 80 (speed margin 8.9).</p>
+<h4>3. Results, baseline structure</h4>
+<h3>3.1 Fin (installed, clamped, degraded roots)</h3>
+<table>
+<thead>
+<tr>
+<th>Installed f1 (Hz)</th>
+<th>Ratio to 89.7</th>
+<th>Worst speed margin M0.5-0.95</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>89.7 (clamped)</td>
+<td>1.00</td>
+<td>none (above 8.9)</td>
+<td></td>
+</tr>
+<tr>
+<td>80.7 (FE installed)</td>
+<td>0.90</td>
+<td>none</td>
+<td></td>
+</tr>
+<tr>
+<td>71.8</td>
+<td>0.80</td>
+<td>none</td>
+<td></td>
+</tr>
+<tr>
+<td>70.0</td>
+<td>0.78</td>
+<td>none</td>
+<td></td>
+</tr>
+<tr>
+<td>66.4</td>
+<td>0.74</td>
+<td>1.82</td>
+<td>M0.8 SL</td>
+</tr>
+<tr>
+<td>64.6</td>
+<td>0.72</td>
+<td>1.59</td>
+<td>M0.9 SL</td>
+</tr>
+<tr>
+<td>62.8</td>
+<td>0.70</td>
+<td>1.38</td>
+<td>M0.9 SL</td>
+</tr>
+<tr>
+<td>80.7 + fuselage lateral mode 58.6 Hz</td>
+<td>0.90</td>
+<td>4.9</td>
+<td>M0.9 SL, 100 Hz</td>
+</tr>
+</tbody>
+</table>
+<p>Fig 2. R1 is unchanged at 67 Hz (0.75 ratio, margin about 1.9). The fuselage mode lowers the margin from above 8.9 to 4.9 (coupled flutter near 100 Hz) but it stays clear.</p>
+<h3>3.2 Rudder (16 boxes)</h3>
+<table>
+<thead>
+<tr>
+<th>Rudder (cf 0.32), installed fin</th>
+<th>k (N-m/rad)</th>
+<th>Margin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>arm 0.5, as built</td>
+<td>0</td>
+<td>unstable (0.55 floor)</td>
+</tr>
+<tr>
+<td></td>
+<td>200</td>
+<td>1.47 (below 1.53)</td>
+</tr>
+<tr>
+<td></td>
+<td>1,500</td>
+<td>none</td>
+</tr>
+<tr>
+<td>arm 0.5, mass-balanced</td>
+<td>0 / 60</td>
+<td>1.98 / 1.93</td>
+</tr>
+<tr>
+<td>arm 0.3, mass-balanced</td>
+<td>60</td>
+<td>2.12</td>
+</tr>
+</tbody>
+</table>
+<p>Fig 3 (right). Mass balance is required. The 60 N-m/rad rudder mode (58 to 73 Hz) is close to fin f1 (81 Hz), which is why the balanced margin is only about 2.</p>
+<h3>3.3 Wing and elevon (original 25 % chord elevon, 16 boxes)</h3>
+<table>
+<thead>
+<tr>
+<th>Elevon</th>
+<th>k (N-m/rad)</th>
+<th>Margin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>arm 0.5, as built</td>
+<td>60 / 150 / 300</td>
+<td>0.87 / 0.69 / 6.14</td>
+</tr>
+<tr>
+<td>arm 0.5, balanced</td>
+<td>0 / 300</td>
+<td>4.64 / 4.96</td>
+</tr>
+<tr>
+<td>arm 0.3, as built</td>
+<td>100 / 300</td>
+<td>0.62 / 6.14</td>
+</tr>
+<tr>
+<td>arm 0.3, balanced</td>
+<td>0 / 30 / 100</td>
+<td>diverges / 5.43 / 5.45</td>
+</tr>
+<tr>
+<td>arm 0.1, as built</td>
+<td>30 / 100 / 300</td>
+<td>6.14 / 0.96 / 6.13</td>
+</tr>
+<tr>
+<td>arm 0.1, balanced</td>
+<td>0 / 10 / 30 / 100 / 300</td>
+<td>diverges / 5.42 / 5.42 / 5.44 / 5.49</td>
+</tr>
+</tbody>
+</table>
+<p>Fig 3 (left). Two distinct failure modes: (a) an unbalanced elevon flutters when the flap-mode frequency lands near a wing mode (flap about 220 to 325 Hz against wing 1B 181 to 208 Hz); (b) a balanced elevon with a hinge arm of 0.3 or less and zero hinge stiffness diverges (floating flap, aerodynamic hinge stiffness -0.00035 m3 x q). Wing root compliance does not matter: installed wing f1 down to 0.4 of clamped gives margins of 5.3 to 6.2 (compliance moves wing 1B away from the elevon mode). The engine cut-out was not modelled with FE (open, Section 9); the compliance bracket above covers it for flutter. Antisymmetric motion equals symmetric to within 1 %.</p>
+<h3>3.4 Canard and fuselage</h3>
+<p>Canard, wing and fuselage bending, coplanar, symmetric: margin 4.5 to 4.6 for canard pitch stiffness of 3, 25, 100 and 400 N-m/rad (2.2 to 295 lbf-ft/rad), limited by the wing, not the canard. The canard has no flutter even at 3 N-m/rad (free-play bound). The coplanar lattice puts the canard wake on the wing (conservative for flutter, wrong for the wake position). Pivot x = 0.757 m: hinge moment results are in the canard thread's chapter.</p>
+<h3>3.5 Supersonic bridge (piston theory, FE-calibrated surfaces)</h3>
+<p>Re-running the existing corrected piston and line-load models (<code>aeroelastics/ae_run.vf_methods</code>, with the 0.75 dip) on the FE-calibrated fin and wing: <strong>no fin flutter</strong> at any Mach up to 3.2 at 0, 3,000 and 5,000 m (installed or clamped); no wing flutter except one line-load point (margin 2.38 at sea level against the q = 85 kPa limit). The old fin result (margin 1.43) was for a fin 17 % softer (74 Hz) than the FE.</p>
+<h3>3.6 Predicted flight-test tracks</h3>
+<p><code>dlm_tracks.json</code> and Fig 9.15 give the expected frequency and damping of fin 1 and the fuselage mode (fin installed: 80 Hz at Mach 0.3 rising to 90 Hz at Mach 0.9, damping 4.5 % to 12 %; fuselage 59 to 60 Hz at 1.4 to 1.8 %) and of the wing (179 Hz, 1.8 to 2.1 % at Mach 0.3 to 187 Hz, 5.5 % at Mach 0.9), for flight-flutter envelope expansion.</p>
+<h4>4. Flap hinge moment and resolution</h4>
+<p>4.1 Aerodynamic hinge stiffness per unit dynamic pressure (m3, positive restoring; Mach 0.7, steady) from a converged lattice: elevon arm 0.5: +0.00054; arm 0.3: +0.00010 (balanced and unbalanced share the geometry); arm 0.10: -0.00035; rudder arm 0.5: +0.00224. At a 10-box lattice the arm 0.10 value was -0.00002 and arm 0.3 was +0.00021: the lattice puts only 2 to 3 boxes on a 25 % flap. The converged values (16 boxes, flap 4 boxes) change at most by 6 % when going to 24 boxes (<code>dlm_results6_*.json</code>).</p>
+<p>4.2 Consequence: avionics' hinge torque model (supersonic, load centre aft of the hinge) holds above Mach 1.05; subsonic the load centre moves forward (0.25 c) and the arm 0.10 hinge reverses sign (Section 5).</p>
+<p>4.3 All cases in 3.2, 3.3, 5 and 6 that depend on the hinge arm were re-run at 16 chordwise boxes; the 10-box cases (<code>dlm_results.json</code>) are retained for the fin, wing and canard elastic modes, where flap resolution does not enter.</p>
+<h4>5. Avionics elevon feasibility (PR #39: arm 0.10 c, pivoting outboard panel, about 40 % overhang, DA 26)</h4>
+<p>Geometry from <code>avionics/src/hinge.py</code> (25 % chord, outboard 60 % of semispan), 4 %-thick wing, FE-calibrated wing (209 Hz), 16-box lattice.</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Static unbalance as built</td>
+<td>0.00034 kg-m per panel (small: the 40 % overhang already balances most of the panel)</td>
+</tr>
+<tr>
+<td>Lead to reach zero unbalance</td>
+<td>35.4 g (1.25 oz) per panel, 71 g (2.5 oz) per pair; avionics assumed 88 g per pair (OK)</td>
+</tr>
+<tr>
+<td>Lead capacity (strip 0.4 cf ahead of the hinge, half the local thickness, lead 11,340 kg/m3)</td>
+<td>223 g (7.9 oz) per panel (OK, 6 x)</td>
+</tr>
+<tr>
+<td>Flutter, balanced, k = 0 to 300 N-m/rad</td>
+<td>margin 5.4 to 5.5 for k at least 10; k = 0 diverges (floating flap)</td>
+</tr>
+<tr>
+<td>Flutter, unbalanced</td>
+<td>k = 300: 6.13; k = 100: 0.96 (flutters); k = 30: 6.14; flap mode against wing 1B decides</td>
+</tr>
+<tr>
+<td>DA 26 (0.270 kg) or ServoMax20HD (0.156 kg) in the wing at y = 0.15 m, balanced</td>
+<td>margin 5.9 / 5.9 (k = 300) and 5.7 / 5.7 (k = 100): servo mass is not a flutter driver</td>
+</tr>
+<tr>
+<td>Hinge stiffness needed against flap divergence</td>
+<td>1.5 x 0.00036 x 64 kPa = 35 N-m/rad (26 lbf-ft/rad) per full panel at Mach 0.95 sea level; the DA 26 stiffness is not published</td>
+</tr>
+<tr>
+<td>Subsonic hinge moment (5 deg, Mach 0.95 sea level)</td>
+<td>about 2 N-m (1.5 lbf-ft), reversed sign relative to the supersonic torque; within the 5 N-m DA 26 peak</td>
+</tr>
+<tr>
+<td>Thickness</td>
+<td>18.4 mm (0.72 in) at the inboard end of the elevon (y = 0.126 m), less outboard</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Verdict.</strong> Feasible for flutter if (1) mass-balanced to zero static unbalance, (2) servo plus linkage stiffness at least 35 N-m/rad (26 lbf-ft/rad) per panel, measured on the bench, and (3) free-play at most 0.5 deg (a free-play region of a floating over-balanced flap is a bounded limit cycle, not a divergence). <strong>Not feasible unbalanced.</strong> Packaging is not demonstrated: a DA 26 does not fit inside an 18 mm wing and needs a fairing or a fuselage-side servo with a torque tube; its datasheet envelope is not in the repository. The Rev E.3 rework (hinge at 75 % chord, 38 % flap, arm 0.158) has a milder aerodynamic stiffness (-3 to -10 N-m/rad at sea level Mach 0.7 to 0.95 for the single panel, -0.6 to -9.9 for the split panels): <code>dlm_hinge_stiffness_rework.json</code>.</p>
+<h4>6. Rev E.3 baseline: reworked wing, split pivoting panels, tip fins</h4>
+<p>Model: PR #43 wing FE data (pivot panel 167.4 Hz, wing 1B 225.5 Hz, 0.2828 kg exposed half-wing mass including the balance weight), elevon split at y = 0.221 m into two pivoting panels of 38 % chord (hinge at 75 % chord, arm 0.158; panel stiffness set so each panel's servo mode is 167.4 Hz: k = 231 N-m/rad inboard and 26 N-m/rad outboard), mass-balanced. Plate bending and twist scaled from the skin laminate A-matrix (CLT, T700 data in <code>wingstruct/params_ws.json</code>) for the ply study. Tip fins: up/down pairs at 70 % semispan, up 0.2575 m (10.1 in) and down 0.1408 m (5.5 in) tall, chord 0.239 m (9.4 in), area 0.1334 m2 for the pair of pairs (<code>fin/results/tipfin_struct.json</code>), 0.39 kg (0.86 lb) per side (coordinator figure; the candidate file gives 0.38 kg), fin first bending 289.9 Hz. Fin inertia (translation and roll of the fin about the wing plane, which is the dominant term) enters the modal mass matrix; fin side forces come from a separate planar DLM of the fin plane driven by the wing bending slope (roll) and twist gradient.</p>
+<h3>6.1 Skin plies (no tip fins)</h3>
+<table>
+<thead>
+<tr>
+<th>Skin</th>
+<th>+-45 plies</th>
+<th>0 plies</th>
+<th>Wing 1B (Hz)</th>
+<th>Pivot panel (Hz)</th>
+<th>Worst margin</th>
+<th>Mass vs 12-ply</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12 (baseline)</td>
+<td>8</td>
+<td>4</td>
+<td>226</td>
+<td>167</td>
+<td>7.6</td>
+<td>0</td>
+</tr>
+<tr>
+<td>10</td>
+<td>6</td>
+<td>4</td>
+<td>208</td>
+<td>167</td>
+<td>7.1</td>
+<td>-0.052 kg</td>
+</tr>
+<tr>
+<td>8</td>
+<td>4</td>
+<td>4</td>
+<td>188</td>
+<td>167</td>
+<td>6.4</td>
+<td>-0.104 kg</td>
+</tr>
+<tr>
+<td>6</td>
+<td>4</td>
+<td>2</td>
+<td>159</td>
+<td>164</td>
+<td>0.48 (flutter at 159 Hz)</td>
+<td>-0.156 kg</td>
+</tr>
+<tr>
+<td>4</td>
+<td>2</td>
+<td>2</td>
+<td>132</td>
+<td>163</td>
+<td>0.74</td>
+<td>-0.208 kg</td>
+</tr>
+</tbody>
+</table>
+<p>Answer: <strong>drop 4 of the 8 +-45 plies (to the 8-ply skin) if strength allows; keep at least 4 plies at 0 deg</strong> and wing 1B at least 1.1 x the pivot-panel frequency. The model uses an isotropic-scaling plate, so the real torsion mode could move; the GVT must confirm wing 1B and the panel mode.</p>
+<h3>6.2 Tip fins (12-ply skin)</h3>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Worst margin</th>
+<th>Lowest modes (Hz)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fins at the candidate position (fin TE at wing TE - 0.01 m), rigid root</td>
+<td>4.48</td>
+<td>94, 161, 167</td>
+</tr>
+<tr>
+<td>Fin mass only (fin aerodynamics off)</td>
+<td>2.97</td>
+<td></td>
+</tr>
+<tr>
+<td>Fin mass 0.25 kg per side</td>
+<td>5.24</td>
+<td></td>
+</tr>
+<tr>
+<td>Fin mass 0.15 kg per side</td>
+<td>5.81</td>
+<td></td>
+</tr>
+<tr>
+<td>Fins 0.10 m forward</td>
+<td>5.92</td>
+<td></td>
+</tr>
+<tr>
+<td>Fins 0.20 m forward</td>
+<td>2.07</td>
+<td></td>
+</tr>
+<tr>
+<td>Antisymmetric, 12-ply / 8-ply</td>
+<td>4.47 / 2.89</td>
+<td></td>
+</tr>
+<tr>
+<td>12-ply / 10-ply / 8-ply / 6-ply, symmetric</td>
+<td>4.48 / 4.40 / 2.89 / 2.10</td>
+<td></td>
+</tr>
+<tr>
+<td>Superseded: point-by-point fin kinematics (v1 model, mass and side force corrected)</td>
+<td>0.61</td>
+<td>73, 100, 167</td>
+</tr>
+</tbody>
+</table>
+<p>The case with the fin aerodynamics on and mass off is not meaningful (the fin mode has no mass, a spurious 2.2 kHz flutter results) and is excluded. Fig 6.</p>
+<p>Reading: the flutter is a low-frequency wing bending and torsion coalescence driven by the aft-placed fin mass and enlarged by the fin side force. It persists at lower fin mass, so mass reduction alone does not cure it; moving the fin mass forward does (margin 2.0 at 0.20 m, about the wing mid-chord at the fin station). The first two wing modes with fins are 53 and 72 Hz against 226 Hz without, so the fin inertia changes the wing structurally, not slightly. <strong>These numbers are a red flag, not a prediction</strong>: no wing-fin interference is modelled, the fin attaches rigidly at one station, and the Ritz wing modes give large mode slopes at the fin station.</p>
+<h4>7. Placard and transonic coverage</h4>
+<p>The DLM stops at Mach 0.95 and has no shock dynamics. Piston theory begins at Mach 1.05 (3.5). Between 0.95 and 1.05, and for flap buzz (a shock-driven, single-degree-of-freedom flap instability at transonic and low supersonic speed; Control-surface buzz, Aeronautical Research Council report, Cranfield Aerade 1826.2/3947 gives the mechanisms: negative aerodynamic damping, shock-induced separation ahead of the hinge, and shocks on the flap), nothing here applies. What this analysis supports: (a) at Mach 0.95 the baseline margins are 4.6 (wing), 1.9 (balanced rudder) and none (fin), so the dip would have to cut the speed margin by 75 % (wing) or 40 % (rudder) for the 1.15 requirement to fail; (b) keep every flap mass-balanced and stiff, which is the standard defence against buzz; (c) test it: Section 6 of the GVT plan. <strong>Placard recommendation unchanged</strong>: M1.3 above 10,000 ft, q at most 85 kPa below; revisit after GVT and flight flutter at 10,000 ft. The q limit is not flutter-driven in this analysis; it stays as an envelope-expansion limit.</p>
+<h4>8. Requirements (supersede R1 to R6 of <code>aeroelastics/REPORT.md</code>)</h4>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>Basis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1</td>
+<td>Installed fin f1 at least 67 Hz (FE 80.7 Hz)</td>
+<td>3.1</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>Fin f2, f3 within 10 % of 307 and 374 Hz installed</td>
+<td>model update</td>
+</tr>
+<tr>
+<td>F3</td>
+<td>Flap-mode frequency outside 0.7 to 1.5 x wing 1B (or flap balanced and wing 1B at least 1.1 x flap)</td>
+<td>3.3, 6.1</td>
+</tr>
+<tr>
+<td>F4</td>
+<td>Every flap (elevon panels, rudder) mass-balanced to zero static unbalance about the hinge (elevon 35 g per panel at arm 0.10, 85 g at arm 0.30)</td>
+<td>3.2, 3.3, 5</td>
+</tr>
+<tr>
+<td>F5</td>
+<td>Free-play at most 0.5 deg (elevon, rudder) and 0.05 deg (canard)</td>
+<td>8, canard thread</td>
+</tr>
+<tr>
+<td>F6</td>
+<td>Fuselage f1 at least 60 Hz or gyro notch (FE 58.6 Hz: notch or filter required)</td>
+<td>3.4</td>
+</tr>
+<tr>
+<td>F7</td>
+<td>Wing f1 installed at least 150 Hz; wing 1B at least 1.1 x pivot-panel frequency</td>
+<td>3.3, 6.1</td>
+</tr>
+<tr>
+<td>F8</td>
+<td>Modal damping at least 0.5 %</td>
+<td>assumption 1 %</td>
+</tr>
+<tr>
+<td>F9</td>
+<td>Servo plus linkage stiffness of a balanced hinge at least 1.5 x</td>
+<td>k_aero</td>
+</tr>
+<tr>
+<td>F10</td>
+<td>Tip fins at y = 0.221 m clear the 1.53 requirement (4.5, FE-coupled PR #40 3.4 to 4.0); keep fin mass at or below 0.39 kg per side and repeat when the fin attachment FE and interference are available</td>
+<td>6.2</td>
+</tr>
+</tbody>
+</table>
+<h4>9. Open items</h4>
+<ol>
+<li>Wing engine cut-out and carry-through FE (root stiffness bracketed only; wing flutter is insensitive to it in this model).</li>
+<li>Tip-fin flutter: FE-coupled model, interference (CFD or non-planar DLM), real fin attachment and mass distribution; fin thread's final geometry.</li>
+<li>Transonic: CFD-coupled or unsteady Euler check at Mach 0.95 to 1.05; flap buzz by test.</li>
+<li>Servo stiffness data (DA 26, ServoMax) and elevon/rudder hinge free-play measurements.</li>
+<li>The plate model's torsion stiffness is isotropic-scaled from CLT ratios; wing FE torsion mode not reproduced (FE third mode 576 Hz versus 655 Hz).</li>
+<li>Canard wake not offset from the wing plane.</li>
+<li>Fuselage damping and shell thickness (FE gives f1 only).</li>
+<li>Strength check of the 8-ply skin (structures thread).</li>
+</ol>
+<h4>10. Sources</h4>
+<ul>
+<li>Albano, E., Rodden, W. P., "A Doublet-Lattice Method for Calculating Lift Distributions on Oscillating Surfaces in Subsonic Flows," AIAA J. 7(2), 279-285, 1969.</li>
+<li>Rodden, W. P., Taylor, P. F., McIntosh, S. C., "Further Refinement of the Subsonic Doublet-Lattice Method," J. Aircraft 35(5), 720-727, 1998.</li>
+<li>Theodorsen, T., "General Theory of Aerodynamic Instability and the Mechanism of Flutter," NACA Report 496, 1935.</li>
+<li>Helmbold lift-slope formula and Prandtl-Glauert rule: Bisplinghoff, Ashley, Halfman, Aeroelasticity, Dover, 1996.</li>
+<li>Hassig, H. J., "An Approximate True Damping Solution of the Flutter Equation by Determinant Iteration," J. Aircraft 8(11), 1971 (p-k method).</li>
+<li>Control-surface buzz, Aeronautical Research Council report, Cranfield Aerade record 1826.2/3947 (https://aerade.cranfield.ac.uk/handle/1826.2/3947), abstract used for the buzz mechanisms.</li>
+<li>Martin, D. J., NACA TN 4197, 1958; Ashley and Zartarian, J. Aeronautical Sciences 23(12), 1956; Yates, AGARD-R-765, 1988; MIL-A-8870C (15 % speed margin); Zimmerman and Weissenburger, J. Aircraft 1(4), 1964.</li>
+<li>Repository data: fin FE <code>fin/results/fea.json</code>, <code>fea_installed.json</code>, <code>attach.json</code>; fuselage <code>fuselage/data/finroot_lean2.json</code>, <code>sizing_lean2.json</code>; wing <code>wingstruct/out/wing_structure_results.json</code> (PR #43); canard <code>analysis/canard/*.json</code>, <code>params/canard_act.json</code> (PR #35); tip fins <code>fin/results/tipfin_struct.json</code> (PR #40); avionics <code>avionics/src/hinge.py</code>, <code>roll_option.py</code> (PR #39).</li>
+</ul><figure><img loading="lazy" src="../img/aeroelastics_dlm_figs_fig_dlm_valid.png" alt=""><figcaption>DLM validation: steady lift slope and plunge lift<span class="src">aeroelastics/dlm/figs.py</span></figcaption></figure><figure><img loading="lazy" src="../img/aeroelastics_dlm_figs_fig_dlm_fin.png" alt=""><figcaption>Fin margin vs installed first mode<span class="src">aeroelastics/dlm/figs.py</span></figcaption></figure><figure><img loading="lazy" src="../img/aeroelastics_dlm_figs_fig_dlm_flap.png" alt=""><figcaption>Elevon and rudder margin vs hinge stiffness<span class="src">aeroelastics/dlm/figs.py</span></figcaption></figure><figure><img loading="lazy" src="../img/aeroelastics_dlm_figs_fig_dlm_mach.png" alt=""><figcaption>Margin vs Mach by surface<span class="src">aeroelastics/dlm/figs.py</span></figcaption></figure><figure><img loading="lazy" src="../img/aeroelastics_dlm_figs_fig_dlm_rework.png" alt=""><figcaption>Rev E.3 wing plies and tip-fin cases<span class="src">aeroelastics/dlm/figs.py</span></figcaption></figure><figure><img loading="lazy" src="../img/aeroelastics_dlm_figs_fig_dlm_tracks.png" alt=""><figcaption>Predicted damping tracks for flight test<span class="src">aeroelastics/dlm/figs.py</span></figcaption></figure><h3>Open items (workstream)</h3><ul><li>Tip-fin flutter: FE-coupled model, interference, real attachment</li><li>Wing engine cut-out FE</li><li>Transonic (Mach 0.95 to 1.05) and flap buzz: CFD-coupled check and flight test</li><li>Servo stiffness data for DA 26 and ServoMax</li><li>Strength check of the 8-ply skin</li><li>GVT (GVT_PLAN_DLM.md)</li></ul><h3>Workstream sources</h3><ul><li>Albano, E. and Rodden, W. P., A Doublet-Lattice Method for Calculating Lift Distributions on Oscillating Surfaces in Subsonic Flows, AIAA J. 7(2), 1969</li><li>Rodden, W. P., Taylor, P. F., McIntosh, S. C., Further Refinement of the Subsonic Doublet-Lattice Method, J. Aircraft 35(5), 1998</li><li>Theodorsen, T., General Theory of Aerodynamic Instability and the Mechanism of Flutter, NACA Report 496, 1935</li><li>Hassig, H. J., An Approximate True Damping Solution of the Flutter Equation by Determinant Iteration, J. Aircraft 8(11), 1971</li><li>Control-surface buzz, Aeronautical Research Council report, Cranfield Aerade 1826.2/3947</li><li>MIL-A-8870C, Airplane Strength and Rigidity, Vibration, Flutter and Divergence</li></ul><footer><span class="wm" style="font-size:13px;color:var(--tx)">Benny</span><span>2026-12-22</span><span>SSRC-1 Rev G.2 rc4 baseline candidate · build ad69552</span><span style="margin-left:auto"><a href="structures.html">← Structures, joints and FEA</a> &nbsp; <a href="mass.html">Mass, center of gravity and the 55 lb rule →</a></span></footer></main></div><div id="lb"><img alt=""></div><script>const lb=document.getElementById('lb');document.querySelectorAll('figure img:not(.anim)').forEach(i=>i.onclick=()=>{lb.firstChild.src=i.src;lb.style.display='flex'});lb.onclick=()=>lb.style.display='none';
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')}));document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+const md=document.documentElement;const sm=localStorage.getItem('mode');if(sm)md.dataset.mode=sm;
+document.getElementById('mode').onclick=()=>{md.dataset.mode=md.dataset.mode=='light'?'dark':'light';localStorage.setItem('mode',md.dataset.mode)};</script></body></html>

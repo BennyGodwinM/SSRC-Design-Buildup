@@ -1,0 +1,249 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>0 Executive status</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Serif:wght@500&family=Instrument+Sans:wght@700&display=swap" rel="stylesheet"><style>
+:root{--bg:#08090A;--sf:#0F1114;--bd:#1C1F24;--tx:#E8EAED;--mu:#8A9099;--bl:#6FA8FF;--bf:#4C8DFF;--am:#F5A524;--bt:#08090A}
+:root[data-mode=light]{--bg:#fff;--sf:#F6F7F9;--bd:#E3E5E9;--tx:#0B0C0E;--mu:#5B6068;--bl:#1F5FD0;--bf:#2F6FEB;--am:#A85F00;--bt:#fff}
+
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 'IBM Plex Sans',system-ui,sans-serif}
+h1,h2.t{font-family:'IBM Plex Serif',Georgia,serif;font-weight:500}
+h1{font-size:30px;margin:6px 0 4px;line-height:1.15}h2{font-size:21px;font-weight:600;margin:34px 0 8px;padding-top:10px;border-top:1px solid var(--bd)}h3{font-size:15px;font-weight:600;margin:20px 0 4px}
+a{color:var(--bl);text-decoration:none}a:hover{text-decoration:underline}
+.tag{display:inline-block;font:500 11px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--bl)}
+.tag.am{color:var(--am)}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+.wm{font:700 18px 'Instrument Sans',system-ui,sans-serif;letter-spacing:-.025em}
+.rule{width:44px;height:1.5px;background:var(--bf);margin:10px 0 18px}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;font-size:13px}
+th{font:500 11px 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.05em;color:var(--mu);text-align:left;border-bottom:1px solid var(--mu);padding:5px 8px}
+td{padding:5px 8px;border-bottom:1px solid var(--bd);vertical-align:top}td:not(:first-child){font-variant-numeric:tabular-nums}
+.tblwrap{overflow-x:auto}.tblwrap .tag{margin-top:6px}
+figure{margin:18px 0}figure img{max-width:100%;border:1px solid var(--bd);border-radius:12px;background:#fff;cursor:zoom-in}
+figcaption{font-size:12.5px;color:var(--mu);margin-top:6px}figcaption .tag{margin-right:6px}figcaption .src{display:block;font:11px 'IBM Plex Mono',monospace;margin-top:2px}
+.eq{display:flex;align-items:center;justify-content:space-between;margin:10px 0 10px 24px;font-size:16px}.eqn{font:12px 'IBM Plex Mono',monospace;color:var(--mu);margin-left:20px}
+.m{font-size:1.05em}.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px}.fr .nu{border-bottom:1px solid currentColor;padding:0 4px}.fr .de{padding:0 4px}
+.ov{border-top:1px solid currentColor;padding:0 2px}.up{font-style:normal}sup,sub{font-size:.72em;line-height:0}
+.open,.note,.status{border-left:2px solid var(--am);padding:6px 12px;margin:12px 0;background:var(--sf);border-radius:0 8px 8px 0}.note{border-color:var(--bf)}.status{border-color:#D8492F}
+.figmiss{border:1px dashed var(--am);padding:14px;color:var(--am);font:12px 'IBM Plex Mono',monospace;margin:12px 0}
+.pill{display:inline-block;border:1px solid var(--bd);border-radius:99px;padding:1px 9px;font:500 11px 'IBM Plex Mono',monospace;color:var(--mu)}
+.pill.ok{color:#139C84;border-color:#139C84}.pill.bad{color:#D8492F;border-color:#D8492F}.pill.warn{color:var(--am);border-color:var(--am)}
+code{font-family:'IBM Plex Mono',monospace;font-size:12px}
+@media (prefers-reduced-motion:no-preference){.reveal{opacity:0;transform:translateY(12px);transition:opacity .6s,transform .6s}.reveal.in{opacity:1;transform:none}}
+
+nav.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--bd);padding:10px 24px;display:flex;gap:18px;align-items:center}
+nav.top a{font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--mu)}nav.top a.on,nav.top a:hover{color:var(--bl);text-decoration:none}
+nav.top .wm{margin-right:auto;color:var(--tx)}
+.wrap{display:grid;grid-template-columns:250px minmax(0,780px);gap:34px;max-width:1200px;margin:0 auto;padding:22px 24px 60px}
+.side{position:sticky;top:60px;align-self:start;max-height:calc(100vh - 80px);overflow:auto;font-size:13px}.side a{display:block;padding:4px 8px;border-radius:8px;color:var(--mu)}.side a.on{background:var(--sf);color:var(--bl)}.side .g{font:500 10px 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);margin:14px 8px 3px}
+.main{min-width:0}.hero{max-width:1000px;margin:0 auto;padding:40px 24px 10px}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0;margin:14px 0;border-top:1px solid var(--bd)}.keys div{padding:12px 14px 12px 0;border-bottom:1px solid var(--bd)}.keys b{display:block;font:500 22px 'IBM Plex Serif',serif;color:var(--am)}.keys span{font:11px 'IBM Plex Mono',monospace;color:var(--mu);text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:0 28px}.grid a.it{display:block;padding:10px 0;border-bottom:1px solid var(--bd);color:var(--tx)}.grid a.it:hover{text-decoration:none;background:var(--sf)}.grid a.it small{display:block;color:var(--mu);font-size:12px}
+input.q{width:100%;padding:9px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--sf);color:var(--tx);font:13px 'IBM Plex Mono',monospace}#res a{display:block;padding:6px 0;border-bottom:1px solid var(--bd)}#res small{color:var(--mu)}
+.sectionkeys{margin:10px 0 18px}footer{margin:60px 0 0;padding-top:14px;border-top:1px solid var(--bd);color:var(--mu);font:11px 'IBM Plex Mono',monospace;display:flex;gap:12px;align-items:baseline}
+#lb{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;z-index:9;cursor:zoom-out}#lb img{max-width:95vw;max-height:94vh;background:#fff;border-radius:8px}
+.cite{font-size:.8em;vertical-align:super}.btn{display:inline-block;border:1px solid var(--bl);border-radius:99px;padding:3px 12px;margin:3px 8px 3px 0;font:12px 'IBM Plex Mono',monospace}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.side{display:none}}
+</style></head><body><nav class="top"><a class="wm" href="../index.html">Benny</a><a href="../index.html" class="">Master</a><a href="../matrix.html" class="">Requirements</a><a href="../figures.html" class="">Figures</a><a href="../status.html" class="">Stale &amp; open</a><a href="../report/report.html" class="">Report</a><a href="../decks.html" class="">Decks</a><a id="mode" href="#" style="cursor:pointer">◐</a></nav><div class="wrap"><aside class="side"><div class="g">Overview</div><a href="../s/exec.html" class="on">0 Executive status</a><a href="../s/overview.html" class="">1 Overview and honest status</a><a href="../s/requirements.html" class="">2 Requirements and compliance</a><a href="../s/references.html" class="">22 References</a><div class="g">Vehicle</div><a href="../s/config.html" class="">3 Configuration and parametric source</a><a href="../s/mass.html" class="">11 Mass, center of gravity and the 55 lb rule</a><a href="../s/revg.html" class="">11B Rev G.2 rc4 baseline candidate and history</a><div class="g">Aerodynamics</div><a href="../s/aero.html" class="">4 Aerodynamics model, theory and drag buildup</a><a href="../s/cfd.html" class="">5 CFD: OpenFOAM, VLM and DUST</a><div class="g">Propulsion</div><a href="../s/propulsion.html" class="">6 Propulsion: JetCat P550, ABM-1 R-lite reheat, 6 to 8 % rating and the bench-test gates</a><div class="g">Flight</div><a href="../s/sc.html" class="">7 Stability and control</a><a href="../s/sas.html" class="">8 Flight control and stability augmentation</a><a href="../s/performance.html" class="">12 Performance: thrust-to-drag at Mach 1.05, 8 to 9 km, and the dash probability</a><a href="../s/gear.html" class="">13 Retractable landing gear, takeoff and landing</a><a href="../s/sixdof.html" class="">16 Six-DOF flight simulation on the P550 vehicle</a><div class="g">Structures</div><a href="../s/structures.html" class="">9 Structures, joints and FEA</a><a href="../s/aeroelastics.html" class="">10 Aeroelasticity and flutter</a><div class="g">Systems</div><a href="../s/avionics.html" class="">14 Avionics, servos, power and FPV</a><a href="../s/fuel_thermal.html" class="">15 Fuel system and thermal: P550 with a separate reheat fuel circuit</a><div class="g">Program</div><a href="../s/cad.html" class="">17 CAD assembly and drawing set</a><a href="../s/manufacturing.html" class="">18 Manufacturing and build procedures</a><a href="../s/cost.html" class="">19 Program cost and schedule for a team of three</a><a href="../s/test.html" class="">20 Test programme and flight operations</a><a href="../s/risks.html" class="">21 Risk register and open issues</a><a href="../s/build.html" class="">23 Build and assembly procedures</a><a href="../s/assembly.html" class="">23A Whole-aircraft assembly sequence, weigh-as-you-build and mass properties</a><a href="../s/testplan.html" class="">24 Test procedures and flight test plan</a><a href="../s/flighttest.html" class="">24A Integrated test ladder, flight test plan and campaign risk</a><a href="../s/unconventional.html" class="">25 Studies behind Rev G.0 to G.2 rc2c and the open options (custom engine, altitude engines, high-altitude links, ABM-1)</a></aside><main class="main"><div class="tag">SECTION 0 · Overview · <span class="pill warn">DRAFT</span></div><h1>Executive status</h1><div class="rule"></div><div class="keys"><div><b>Rev G.2 rc4 (F.2 is the reference)</b><span>Baseline</span></div><div><b>51.6 lb (23.40 kg), 55.1 lb (24.99 kg) / 50 %</b><span>MTOW bill ex-C01, P50 / P(≤ 25 kg), policy growth</span></div><div><b>53.8 lb (24.39 kg) / 77 %</b><span>Same, audited growth</span></div><div><b>UNDER REVIEW (rc5)</b><span>Dash and joint probability</span></div><div><b>$285k / $316k, July 2030</b><span>Cost P50 / P80, end P50 (G.0 bill; dash odds predate CFD)</span></div></div><div class="status">Rev G.2 is a candidate, not a closed design. The airframe mass has been brought to 51.6 lb (23.40 kg) ex-C01 with every requirement kept (retractable gear, chute, FPV, COTS first, buildable in an amateur workshop); on the project growth policy it has a 50 % chance of meeting 25 kg, and 77 % on the audited growth basis. Whether it can reach Mach 1.05 at 8 km is not known: the drag basis is under review (closed-base suction found in part of the 3-D Euler CFD), the corrected dash and joint probabilities are awaited as rc5, and two engine test gates stand between the design and a flying aircraft. Revisions: mass rc4; afterburner, gear, avionics, structure and six-DOF rc2c; CAD drawing set G.0 (G.2 is a fit study only); cost priced on the G.0 bill.</div><h2 id="0-1-what-is-supported-by-analysis">0.1 What is supported by analysis</h2><div class="tblwrap"><div class="tag">TBL 0.1</div><table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Evidence</th>
+<th>Revision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bill 51.6 lb (23.40 kg) ex-C01; P50 55.1 lb (24.99 kg) (policy) / 53.8 lb (24.39 kg) (audited)</td>
+<td>bottom-up bill, Monte-Carlo with lumpy growth (section 11B.0)</td>
+<td>rc4</td>
+</tr>
+<tr>
+<td>One P550 plus R-lite afterburner module 6.5 lb (2.96 kg) fits the 2.57 m body (tail growth a few mm)</td>
+<td>afterburner thread analysis, two-method verification, CAD fit study (sections 6, 17)</td>
+<td>rc2c</td>
+</tr>
+<tr>
+<td>Gear plus chute 4.3 lb (1.94 kg), retractable aft-fold mains, 135 kt touchdown design</td>
+<td>gear thread, six-DOF landing runs (section 13)</td>
+<td>rc2c</td>
+</tr>
+<tr>
+<td>Tank 10.9 lb (4.95 kg) covers the 20 s-burn mission (extrapolated to k 1.24)</td>
+<td>six-DOF fuel runs (sections 15, 16)</td>
+<td>rc4</td>
+</tr>
+<tr>
+<td>Structure carries the 28 kPa dynamic-pressure cap with a 24-ply up-fin patch, given a SAS sideslip limiter</td>
+<td>structure thread (section 9)</td>
+<td>rc2c</td>
+</tr>
+<tr>
+<td>Avionics firm set, net −0.056 kg, FPV with instruments view</td>
+<td>avionics thread (section 14)</td>
+<td>rc2c</td>
+</tr>
+<tr>
+<td>Canard 0.068 m² gives 2.7 times the authority of 0.045 m² and saturates past about 10°</td>
+<td>low-speed CFD, PR #95 (section 5)</td>
+<td>F.2 / G.0 geometry</td>
+</tr>
+</tbody>
+</table></div><h2 id="0-2-what-is-unproven-and-which-test-proves-it">0.2 What is unproven, and which test proves it</h2><div class="tblwrap"><div class="tag">TBL 0.2</div><table>
+<thead>
+<tr>
+<th>Unproven</th>
+<th>Why it matters</th>
+<th>Proving test</th>
+<th>Section</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Drag at Mach 1.05, 8 km and the dash probability</td>
+<td>decides whether the dash is possible; corrected numbers due as rc5</td>
+<td>corrected CFD (G.0, F.2, G.2 reheat-on), drag-cut variants, then flight</td>
+<td>5, 12.0</td>
+</tr>
+<tr>
+<td>Burner efficiency, flame holding and liner wall (priors 0.92, 0.85, 0.99)</td>
+<td>the reheat gain is the dash</td>
+<td>Gate A: afterburner bench with throttled inlet</td>
+<td>6, 20</td>
+</tr>
+<tr>
+<td>6 % engine rating (8 % for the dash seconds) and P550 high-altitude envelope</td>
+<td>thrust margin at 8 km</td>
+<td>Gate B: rating test on a sacrificial P550 with own controller</td>
+<td>6, 20</td>
+</tr>
+<tr>
+<td>R-lite nozzle Cv credit (+8 N)</td>
+<td>part of the R-lite gain</td>
+<td>cold-flow nozzle Cv test</td>
+<td>20</td>
+</tr>
+<tr>
+<td>Mass at 25 kg</td>
+<td>legal compliance</td>
+<td>weigh-as-you-build with hold points; engine weighed on receipt</td>
+<td>11, 23A</td>
+</tr>
+<tr>
+<td>Landing with a failed chute (strip about 2,100 ft) and go-around at 25 m</td>
+<td>test-site requirement</td>
+<td>drop rig, taxi tests, flight ladder</td>
+<td>13, 24A</td>
+</tr>
+<tr>
+<td>Flutter, SAS margins and stability on the G.2 geometry</td>
+<td>no G.2 rerun exists</td>
+<td>DLM and GVT, SAS rerun on the G.2 plant</td>
+<td>8, 10</td>
+</tr>
+<tr>
+<td>Fuel at k 1.24 and 100-run fuel Monte-Carlo</td>
+<td>tank and mass</td>
+<td>six-DOF Monte-Carlo, flight data</td>
+<td>15, 16</td>
+</tr>
+<tr>
+<td>Airspace route for supersonic flight at altitude</td>
+<td>no route is assumed</td>
+<td>not a test; a regulatory path</td>
+<td>21</td>
+</tr>
+</tbody>
+</table></div><h2 id="0-3-ranked-risks-likelihood-impact-rc2c-scoring">0.3 Ranked risks (likelihood × impact, rc2c scoring)</h2><div class="tblwrap"><div class="tag">TBL 0.3</div><table>
+<thead>
+<tr>
+<th>Rank</th>
+<th>ID</th>
+<th>Risk</th>
+<th>Score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>R01</td>
+<td>MTOW above the 25.0 kg rule</td>
+<td>20</td>
+</tr>
+<tr>
+<td>2</td>
+<td>R03</td>
+<td>Dash not achieved</td>
+<td>20</td>
+</tr>
+<tr>
+<td>3</td>
+<td>R04</td>
+<td>Drag recovery undemonstrated; drag basis under review</td>
+<td>20</td>
+</tr>
+<tr>
+<td>4</td>
+<td>R13</td>
+<td>No airspace route for supersonic flight</td>
+<td>20</td>
+</tr>
+<tr>
+<td>5</td>
+<td>R20</td>
+<td>Gate B rating (6 %, 8 %) not cleared</td>
+<td>16</td>
+</tr>
+<tr>
+<td>6</td>
+<td>R06</td>
+<td>Landing energy and strip length</td>
+<td>16</td>
+</tr>
+<tr>
+<td>7</td>
+<td>R16</td>
+<td>Airframe or engine loss in test</td>
+<td>16</td>
+</tr>
+<tr>
+<td>8</td>
+<td>R08</td>
+<td>Failure departure</td>
+<td>15</td>
+</tr>
+<tr>
+<td>9</td>
+<td>R19</td>
+<td>Gate A failure, including light-off at Mach 0.9</td>
+<td>15</td>
+</tr>
+<tr>
+<td>10</td>
+<td>R02</td>
+<td>Fuel exceeds tank</td>
+<td>12</td>
+</tr>
+</tbody>
+</table></div><p>The full register with mitigations, owners and evidence is section 21; the scores are judgement and await the project owner's review.</p><h2 id="0-4-slots-awaiting-rev-g-2-rc5">0.4 Slots awaiting Rev G.2 rc5</h2><div class="tblwrap"><div class="tag">TBL 0.4</div><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clean drag, Mach 1.05, 8 km / 9 km</td>
+<td>PENDING (rc5) / PENDING (rc5)</td>
+</tr>
+<tr>
+<td>P(dash), 6 % rating / R-lite</td>
+<td>PENDING (rc5) / PENDING (rc5)</td>
+</tr>
+<tr>
+<td>Joint with mass, flame, wall, efficiency</td>
+<td>PENDING (rc5) / PENDING (rc5)</td>
+</tr>
+</tbody>
+</table></div><p>Indicative values from the coordinator (2026-12-22 15:11Z), NOT booked, to be replaced by rc5: with the jet exhaust modelled, dash drag at Mach 1.05, 8 km is about 396 N expected and 409 N booked, against 510 N from the earlier recalibration; dash probability 96 to 100 %; joint probability 41 to 46 % on policy growth and 61 to 65 % on audited growth at the 6 % rating.</p><h2 id="0-5-reading-guide">0.5 Reading guide</h2><p>Every section's banner names the revision its numbers come from. Sections marked "Rev F.2 reference" describe the P1000 design; "awaiting Rev G.2 rerun" sections carry Rev G.0 or G.1 results. The status page lists every one. The package is published on GitHub Pages with these under-review banners on the drag, dash and joint figures (project owner decision, 2026-12-22).</p><h2>Related sections</h2><ul><li><a href="overview.html">Overview and honest status</a></li><li><a href="revg.html">Rev G.2 rc4 baseline candidate and history</a></li><li><a href="performance.html">Performance: thrust-to-drag at Mach 1.05, 8 to 9 km, and the dash probability</a></li><li><a href="risks.html">Risk register and open issues</a></li></ul><footer><span class="wm" style="font-size:13px;color:var(--tx)">Benny</span><span>2026-12-22</span><span>SSRC-1 Rev G.2 rc4 baseline candidate · build ad69552</span><span style="margin-left:auto"> &nbsp; <a href="overview.html">Overview and honest status →</a></span></footer></main></div><div id="lb"><img alt=""></div><script>const lb=document.getElementById('lb');document.querySelectorAll('figure img:not(.anim)').forEach(i=>i.onclick=()=>{lb.firstChild.src=i.src;lb.style.display='flex'});lb.onclick=()=>lb.style.display='none';
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')}));document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+const md=document.documentElement;const sm=localStorage.getItem('mode');if(sm)md.dataset.mode=sm;
+document.getElementById('mode').onclick=()=>{md.dataset.mode=md.dataset.mode=='light'?'dark':'light';localStorage.setItem('mode',md.dataset.mode)};</script></body></html>

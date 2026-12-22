@@ -1,0 +1,493 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>20 Test programme and flight operations</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Serif:wght@500&family=Instrument+Sans:wght@700&display=swap" rel="stylesheet"><style>
+:root{--bg:#08090A;--sf:#0F1114;--bd:#1C1F24;--tx:#E8EAED;--mu:#8A9099;--bl:#6FA8FF;--bf:#4C8DFF;--am:#F5A524;--bt:#08090A}
+:root[data-mode=light]{--bg:#fff;--sf:#F6F7F9;--bd:#E3E5E9;--tx:#0B0C0E;--mu:#5B6068;--bl:#1F5FD0;--bf:#2F6FEB;--am:#A85F00;--bt:#fff}
+
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 'IBM Plex Sans',system-ui,sans-serif}
+h1,h2.t{font-family:'IBM Plex Serif',Georgia,serif;font-weight:500}
+h1{font-size:30px;margin:6px 0 4px;line-height:1.15}h2{font-size:21px;font-weight:600;margin:34px 0 8px;padding-top:10px;border-top:1px solid var(--bd)}h3{font-size:15px;font-weight:600;margin:20px 0 4px}
+a{color:var(--bl);text-decoration:none}a:hover{text-decoration:underline}
+.tag{display:inline-block;font:500 11px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--bl)}
+.tag.am{color:var(--am)}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+.wm{font:700 18px 'Instrument Sans',system-ui,sans-serif;letter-spacing:-.025em}
+.rule{width:44px;height:1.5px;background:var(--bf);margin:10px 0 18px}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;font-size:13px}
+th{font:500 11px 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.05em;color:var(--mu);text-align:left;border-bottom:1px solid var(--mu);padding:5px 8px}
+td{padding:5px 8px;border-bottom:1px solid var(--bd);vertical-align:top}td:not(:first-child){font-variant-numeric:tabular-nums}
+.tblwrap{overflow-x:auto}.tblwrap .tag{margin-top:6px}
+figure{margin:18px 0}figure img{max-width:100%;border:1px solid var(--bd);border-radius:12px;background:#fff;cursor:zoom-in}
+figcaption{font-size:12.5px;color:var(--mu);margin-top:6px}figcaption .tag{margin-right:6px}figcaption .src{display:block;font:11px 'IBM Plex Mono',monospace;margin-top:2px}
+.eq{display:flex;align-items:center;justify-content:space-between;margin:10px 0 10px 24px;font-size:16px}.eqn{font:12px 'IBM Plex Mono',monospace;color:var(--mu);margin-left:20px}
+.m{font-size:1.05em}.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px}.fr .nu{border-bottom:1px solid currentColor;padding:0 4px}.fr .de{padding:0 4px}
+.ov{border-top:1px solid currentColor;padding:0 2px}.up{font-style:normal}sup,sub{font-size:.72em;line-height:0}
+.open,.note,.status{border-left:2px solid var(--am);padding:6px 12px;margin:12px 0;background:var(--sf);border-radius:0 8px 8px 0}.note{border-color:var(--bf)}.status{border-color:#D8492F}
+.figmiss{border:1px dashed var(--am);padding:14px;color:var(--am);font:12px 'IBM Plex Mono',monospace;margin:12px 0}
+.pill{display:inline-block;border:1px solid var(--bd);border-radius:99px;padding:1px 9px;font:500 11px 'IBM Plex Mono',monospace;color:var(--mu)}
+.pill.ok{color:#139C84;border-color:#139C84}.pill.bad{color:#D8492F;border-color:#D8492F}.pill.warn{color:var(--am);border-color:var(--am)}
+code{font-family:'IBM Plex Mono',monospace;font-size:12px}
+@media (prefers-reduced-motion:no-preference){.reveal{opacity:0;transform:translateY(12px);transition:opacity .6s,transform .6s}.reveal.in{opacity:1;transform:none}}
+
+nav.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--bd);padding:10px 24px;display:flex;gap:18px;align-items:center}
+nav.top a{font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--mu)}nav.top a.on,nav.top a:hover{color:var(--bl);text-decoration:none}
+nav.top .wm{margin-right:auto;color:var(--tx)}
+.wrap{display:grid;grid-template-columns:250px minmax(0,780px);gap:34px;max-width:1200px;margin:0 auto;padding:22px 24px 60px}
+.side{position:sticky;top:60px;align-self:start;max-height:calc(100vh - 80px);overflow:auto;font-size:13px}.side a{display:block;padding:4px 8px;border-radius:8px;color:var(--mu)}.side a.on{background:var(--sf);color:var(--bl)}.side .g{font:500 10px 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);margin:14px 8px 3px}
+.main{min-width:0}.hero{max-width:1000px;margin:0 auto;padding:40px 24px 10px}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0;margin:14px 0;border-top:1px solid var(--bd)}.keys div{padding:12px 14px 12px 0;border-bottom:1px solid var(--bd)}.keys b{display:block;font:500 22px 'IBM Plex Serif',serif;color:var(--am)}.keys span{font:11px 'IBM Plex Mono',monospace;color:var(--mu);text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:0 28px}.grid a.it{display:block;padding:10px 0;border-bottom:1px solid var(--bd);color:var(--tx)}.grid a.it:hover{text-decoration:none;background:var(--sf)}.grid a.it small{display:block;color:var(--mu);font-size:12px}
+input.q{width:100%;padding:9px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--sf);color:var(--tx);font:13px 'IBM Plex Mono',monospace}#res a{display:block;padding:6px 0;border-bottom:1px solid var(--bd)}#res small{color:var(--mu)}
+.sectionkeys{margin:10px 0 18px}footer{margin:60px 0 0;padding-top:14px;border-top:1px solid var(--bd);color:var(--mu);font:11px 'IBM Plex Mono',monospace;display:flex;gap:12px;align-items:baseline}
+#lb{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;z-index:9;cursor:zoom-out}#lb img{max-width:95vw;max-height:94vh;background:#fff;border-radius:8px}
+.cite{font-size:.8em;vertical-align:super}.btn{display:inline-block;border:1px solid var(--bl);border-radius:99px;padding:3px 12px;margin:3px 8px 3px 0;font:12px 'IBM Plex Mono',monospace}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.side{display:none}}
+</style></head><body><nav class="top"><a class="wm" href="../index.html">Benny</a><a href="../index.html" class="">Master</a><a href="../matrix.html" class="">Requirements</a><a href="../figures.html" class="">Figures</a><a href="../status.html" class="">Stale &amp; open</a><a href="../report/report.html" class="">Report</a><a href="../decks.html" class="">Decks</a><a id="mode" href="#" style="cursor:pointer">◐</a></nav><div class="wrap"><aside class="side"><div class="g">Overview</div><a href="../s/exec.html" class="">0 Executive status</a><a href="../s/overview.html" class="">1 Overview and honest status</a><a href="../s/requirements.html" class="">2 Requirements and compliance</a><a href="../s/references.html" class="">22 References</a><div class="g">Vehicle</div><a href="../s/config.html" class="">3 Configuration and parametric source</a><a href="../s/mass.html" class="">11 Mass, center of gravity and the 55 lb rule</a><a href="../s/revg.html" class="">11B Rev G.2 rc4 baseline candidate and history</a><div class="g">Aerodynamics</div><a href="../s/aero.html" class="">4 Aerodynamics model, theory and drag buildup</a><a href="../s/cfd.html" class="">5 CFD: OpenFOAM, VLM and DUST</a><div class="g">Propulsion</div><a href="../s/propulsion.html" class="">6 Propulsion: JetCat P550, ABM-1 R-lite reheat, 6 to 8 % rating and the bench-test gates</a><div class="g">Flight</div><a href="../s/sc.html" class="">7 Stability and control</a><a href="../s/sas.html" class="">8 Flight control and stability augmentation</a><a href="../s/performance.html" class="">12 Performance: thrust-to-drag at Mach 1.05, 8 to 9 km, and the dash probability</a><a href="../s/gear.html" class="">13 Retractable landing gear, takeoff and landing</a><a href="../s/sixdof.html" class="">16 Six-DOF flight simulation on the P550 vehicle</a><div class="g">Structures</div><a href="../s/structures.html" class="">9 Structures, joints and FEA</a><a href="../s/aeroelastics.html" class="">10 Aeroelasticity and flutter</a><div class="g">Systems</div><a href="../s/avionics.html" class="">14 Avionics, servos, power and FPV</a><a href="../s/fuel_thermal.html" class="">15 Fuel system and thermal: P550 with a separate reheat fuel circuit</a><div class="g">Program</div><a href="../s/cad.html" class="">17 CAD assembly and drawing set</a><a href="../s/manufacturing.html" class="">18 Manufacturing and build procedures</a><a href="../s/cost.html" class="">19 Program cost and schedule for a team of three</a><a href="../s/test.html" class="on">20 Test programme and flight operations</a><a href="../s/risks.html" class="">21 Risk register and open issues</a><a href="../s/build.html" class="">23 Build and assembly procedures</a><a href="../s/assembly.html" class="">23A Whole-aircraft assembly sequence, weigh-as-you-build and mass properties</a><a href="../s/testplan.html" class="">24 Test procedures and flight test plan</a><a href="../s/flighttest.html" class="">24A Integrated test ladder, flight test plan and campaign risk</a><a href="../s/unconventional.html" class="">25 Studies behind Rev G.0 to G.2 rc2c and the open options (custom engine, altitude engines, high-altitude links, ABM-1)</a></aside><main class="main"><div class="tag">SECTION 20 · Program · <span class="pill warn">DRAFT</span></div><h1>Test programme and flight operations</h1><div class="rule"></div><div class="keys"><div><b>week 59 from 2026-12-28 (about 2028-02, cost model G.2 provisional); go at burner efficiency 0.72 or more, repeat or review at 0.64 to 0.72, stop below 0.64 (ABM build pack 30_GATE_A.md, R3.4, 2026-12-22)</b><span>Gate A, afterburner bench (task T25), P50</span></div><div><b>week 74 (about 2028-05); +2, +4, +6 % steps, then 8 % for 10 s twice, proof at +11 % on the second engine only (build pack 40_GATE_B.md); 6 % from light-off and 8 % for the dash seconds is the R-lite schedule</b><span>Gate B, stepped rating test (task T27), P50</span></div><div><b>efficiency 8 %, flame holding 6 %, wall limit 1 %; any one ends the program (16 % of campaigns)</b><span>Gate A stop causes in the cost plan (analysed)</span></div><div><b>6 % full 45 %, 4 % rating 30 %, none 25 %</b><span>Gate B rating shortfall in the cost plan (ASSUMED, predates the CFD)</span></div><div><b>week 192 from 2026-12-28 (P50 / P80 dates 2030-07-08 / 2031-03-31)</b><span>Program over (cost plan G-F, two airframes, G.2 provisional), P50</span></div><div><b>27 % with rate uncertainty, 37 % at modal flight rates given gate A passed (ASSUMED rates and gate B odds)</b><span>P(Boom attempt flown), two airframes (cost model; dash odds predate the CFD)</span></div><div><b>about 2,100 ft (640 m) of runway with the chute failed; roll-out with chute 694 to 745 ft (REV_G2_RC2.md rc2c entry, hand-typed). A test-site requirement.</b><span>Failed-chute strip requirement, rc2c</span></div><div><b>7.9 % below deck net thrust, or a 695 °C EGT cap</b><span>Thrust-shortfall gate (Rev E dash point M1.1 at 4 km, kept as the static acceptance test; not the G.2 dash)</span></div><div><b>1.8 N RSS, 0.16 % of 1,100 N class thrust</b><span>Rig measurement uncertainty</span></div></div><div class="status">DRAG BASIS UNDER REVIEW: the drag, dash-probability and joint numbers in this section (rc2c / rc4, including the x1.87 recalibration) are NOT headline numbers; a second CFD thread found that part of the 3-D Euler pressure drag was suction on closed blunt bases (a modelling artefact), and corrected numbers are expected as Rev G.2 rc5. Mass, subsystem and procedure content stands. The program is a sequence of gates chosen by risk reduction per dollar. Rev G.2 rc2c puts &lt;b&gt;two engine gates first&lt;/b&gt;: the afterburner bench (gate A) and the rating test on a sacrificial P550 (gate B; 6 % from light-off, 8 % for the dash seconds in the R-lite schedule). The reheat gain and the rating are the numbers the Mach 1.05 dash at 8 km rests on (P(dash) 31 % with the 6 % rating, 63 % with R-lite, mid Reynolds loss) and neither has run on hardware. The cost plan (G.2 provisional run, priced on the G.0 bill) makes the airframe build wait for gate A and the integration wait for gate B, and books 16 % for a stop at gate A (analysed: efficiency, flame holding, wall limit) and ASSUMED odds for the gate B rating shortfall. The rig, the proof tests and the GVT are well enough defined to schedule; the flight ladder is the nine stages S0 to S8 of the cost model (two airframe sets), with go/no-go criteria in section 24A (still Rev F.2), and the range and airspace route for a supersonic attempt does not exist. This section is the overview and the reasoning; procedures are in sections 23 (build) and 24 (test procedures and flight-test plan).</div><h2 id="20-0-rev-g-2-rc2c-what-changes-in-the-test-program">20.0 Rev G.2 rc2c: what changes in the test program</h2><ul>
+<li><b>Gate A</b> tests the 127 mm ABM-1 burner on the throttled-inlet stand (0.64 bar, nozzle pressure ratio about 1.15). It can prove efficiency, cold loss, flame stability, wall temperature and the exit profile; it <b>cannot</b> prove the flight nozzle Cv 0.99 (+8 N of R-lite's +24 N) or any C-D benefit, because flight pressure ratio is 3.3 to 3.9 (REPORT_ABM_R3.md, R3.4 correction; REV_G2F_PREP.md 11:25Z). That credit stays unproven until a cold-flow nozzle test (buildpack 70_NOZZLE_CV_TEST.md) or flight.</li>
+<li><b>Light-off at Mach 0.9</b> at 8 km (REV_G2F_PREP.md 11:40Z, afterburner R3.5): flame hold is 0.83 to 0.87 there against 0.94 at the dash point, needs spark ignition and about 50 % fuel at light-off. This is a <b>new hard-light risk for gate A</b>; the stand must test the relight state, and the cost model does not contain it.</li>
+<li><b>Gate B</b> now covers 6 % (88,000 rpm) and 8 % (89,600 rpm, 8 to 10 s per dash) rather than 6 % alone; burst-speed margins from the crude screen are Ti 1.23, aluminium 1.08, hot Inconel wheel 1.04 at 8 % (wheel material unpublished). If 8 % cannot be cleared, R-lite falls from +24 N to about +8 N (REPORT_ABM_R3.md); if neither the 8 % rating nor the Cv credit holds, R-lite gives nothing over the 6 % case.</li>
+<li><b>Burn window:</b> a 20 s burn costs +0.09 kg fuel and no liner mass (wall 1,314 K hot against the 1,400 K limit); 25 s is at the wall limit. The six-DOF dash criterion is at least 5 s above Mach 1.02 within the burn limit (about 9.5 to 10 s at k 1.10 to 1.22; k 1.24 is just outside the tested range, REV_G2_RC2.md rc2b).</li>
+<li><b>Tail fit:</b> the untapered 127 mm burner has zero clearance on the 2.57 m skin flat (R3.4 layout: diffuser 0.15 m, burner 0.40 m, nozzle 0.17 m). Any added insulation or a shrinking 5 mm gap costs radius directly; the gate A hardware must be built to the G.2 drawing, not the earlier 0.20 m diffuser.</li>
+<li><b>Landing and strip:</b> the failed-chute strip is about 2,100 ft with the chute failed (rc2c entry), design touchdown 135 kt (coordinator, rc2c); the six-DOF G.2 run (REV_G2F_PREP.md 11:50Z) gave touchdown P50 143 kt with the 12 degree alpha limiter and liftoff P50 119 kt, P90 127 kt. The flight ladder (24A) needs the strip requirement and the limiter set as go/no-go items.</li>
+<li><b>Cost plan and afterburner build pack:</b> the gate A rig and module build pack is $32.6 k, $40.7 k with contingency (R3.4); gate B budgets two engines at $12 k (R3.2). The cost model prices the module, bench and two engines at $29,706 (Afterburner group) and the thrust rig at $10,023 on the G.0 bill; the two are not yet reconciled.</li>
+</ul><figure><img loading="lazy" src="../img/.._.._.._mnt_project-files_customengine_abm_buildpack_figR1_rig.png" alt="Throttled-inlet burner rig for gate A (ABM build pack, G.2)."><figcaption><span class="tag">FIG 20.1</span> Throttled-inlet burner rig for gate A (ABM build pack, G.2).<span class="src">customengine/abm/buildpack (PR #92), 2026-12-22</span></figcaption></figure><figure><img loading="lazy" src="../img/.._.._.._mnt_project-files_customengine_abm_buildpack_figC1_sequence.png" alt="Reheat arm, light-off and nozzle-release sequence the gates must exercise."><figcaption><span class="tag">FIG 20.2</span> Reheat arm, light-off and nozzle-release sequence the gates must exercise.<span class="src">customengine/abm/buildpack (PR #92)</span></figcaption></figure><h2 id="20-1-theory-testing-buys-information">20.1 Theory: testing buys information</h2><p>The project has a handful of large uncertainties: the reheat gain and the rating of the P550 (neither measured), the thrust (log-sigma 0.09 before any rig data on the F.2 dry engine), the drag (±12 %), the structure at the stated gauges, the flutter margin and the closed-loop response. Each test is worth running in proportion to how much it narrows an uncertainty that matters, divided by its cost and by the risk it adds. A one-at-a-time sensitivity gives the test its pass threshold. If net thrust <i>T</i> must exceed drag <i>D</i> for the dash, the allowable shortfall below the predicted thrust is</p><div class="eq"><span class="eqb"><i>δ</i><sub><i>m</i><i>a</i><i>x</i></sub>&thinsp;=&thinsp;1&thinsp;-&thinsp;<span class="fr"><span class="nu"><i>D</i></span><span class="de"><i>T</i><sub><i>p</i><i>r</i><i>e</i><i>d</i></sub></span></span>&thinsp;=&thinsp;1&thinsp;-&thinsp;<span class="fr"><span class="nu">1</span><span class="de"><i>T</i>/<i>D</i></span></span></span><span class="eqn">(20.1)</span></div><p>For the Rev E rig threshold (a dry-engine point, kept as the static-thrust acceptance test; the Rev G dash is at 8 to 9 km) at M1.1 and 4 km the thrust thread finds 7.9 % (T/D of 1.086 with the Rev E drag), and for 3 and 5 km 3.0 % and 11.8 %. A measured thrust more than that below the deck means the dash does not close at that altitude; a measurement inside it leaves the margin quoted in section 12. This is how every gate below is written: <b>a threshold taken from a sensitivity, a measurement, and a decision</b>.</p><h3>Value of a de-risk gate</h3><p>A gate in front of an expensive stage has an expected value that can be written down. Let <i>P<sub>s</sub></i> be the probability that the gate says stop, <i>C<sub>full</sub></i> the cost of the campaign that would have followed and <i>C<sub>stop</sub></i> the cost of ending at the gate. Running the gate first saves, in expectation,</p><div class="eq"><span class="eqb">Δ<i>C</i>&thinsp;=&thinsp;<i>P</i><sub><i>s</i></sub>,(<i>C</i><sub><i>f</i><i>u</i><i>l</i><i>l</i></sub>&thinsp;-&thinsp;<i>C</i><sub><i>s</i><i>t</i><i>o</i><i>p</i></sub>)&thinsp;-&thinsp;<i>C</i><sub><i>g</i><i>a</i><i>t</i><i>e</i></sub>,</span><span class="eqn">(20.2)</span></div><p>where <i>C<sub>gate</sub></i> is already inside <i>C<sub>stop</sub></i> (the bench is paid whatever the result). With the cost plan's gate A stop probability of 16 % (analysed priors, not measurements; the assumed gate B shortfall odds are not in this term), a stop cost near the P10 of $135,632 and a full-campaign P50 of $285,457, the first term is about $30 k (arithmetic on the three quoted values), and it grows if the second airframe set is ordered only after the bench. The gate also has an information value beyond saving money: the dash probability is the product of the burner and rating outcomes (section 21.1), so each gate tells the program whether to continue, fall back (rating capped at 4 % or 6 %, M1.03, a shorter module) or stop. This is why the gates come before the airframe, not after it. The thresholds themselves are sensitivities (the table in section 21.1): a burner efficiency of 0.72 is the go line (gain scale 0.9 in the G.0 de-risk report, where below it the joint falls by about 14 points per 0.1 even with the full rating; that table is the G.0 reference, not a rc2c result).</p><h3>Build-up approach</h3><p>Verification proceeds from component to system, so that a failure is found where it is cheap: component bench (servo, pack, FPV unit), subsystem (engine on the rig, wing proof load), integrated ground (engine in the airframe, taxi) and finally flight, expanding the envelope in small steps with a decision after each. Verification methods are analysis, inspection, demonstration and test <span class="cite">[<a class="cite" href="#ref-NASASEH">96</a>]</span>; this programme uses test wherever the model carries an ASSUMED input.</p><h3>Measurement uncertainty</h3><p>A thrust rig measures force on load cells, corrected for the momentum of the air entering the intake of a static engine. Independent error terms combine in quadrature,</p><div class="eq"><span class="eqb"><i>u</i><sub><i>F</i></sub>&thinsp;=&thinsp;√<span class="ov">∑<sub><i>k</i></sub>&thinsp;<i>u</i><sub><i>k</i></sub><sup>2</sup></span>,</span><span class="eqn">(20.3)</span></div><p>and the rig workstream lists six terms (load cell, friction, calibration, tare and umbilicals, thermal zero, DAQ) with a root-sum-square of 1.8 N, small against the 7.9 % gate. The rig is therefore limited by the exhaust-gas-temperature (EGT) offset between the probe the controller limits and the model turbine temperature, not by load-cell accuracy.</p><h2 id="20-2-test-ladder">20.2 Test ladder</h2><p>The ordering below follows the cost model's tasks (G.2 provisional run, G-F option: full test, two airframe sets; priced on the G.0 bill), with each finish week at P50 from the cost Monte-Carlo. Gates A and B come before the airframe build; the flight tasks T50 to T52 are a campaign simulation, so their weeks include losses, rebuild waits and re-flown stages, and the stop branch of gate A (which ends the program) is included in the weeks of everything after T25.</p><figure><img loading="lazy" src="../img/cache_gen_prog_ladder.png" alt="Test and flight-test tasks of the cost plan (G.2 provisional run) with P10 to P80 spread and P50 dates."><figcaption><span class="tag">FIG 20.3</span> Test and flight-test tasks of the cost plan (G.2 provisional run) with P10 to P80 spread and P50 dates.<span class="src">cost/out/results.json (PR #84)</span></figcaption></figure><div class="tblwrap"><div class="tag">TBL 20.1</div><table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>Test</th>
+<th>Decision it supports</th>
+<th>Cost-plan task, P50 week</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G1</td>
+<td>Thrust rig phase A: static thrust, EGT offset, acceptance</td>
+<td>Engine accepted; confirms R03</td>
+<td>T21, week 32</td>
+</tr>
+<tr>
+<td><strong>GA</strong></td>
+<td><strong>Gate A: throttled-inlet afterburner bench (T24 build, T25 test)</strong></td>
+<td><strong>Go, amber or stop for the reheat route (R19)</strong></td>
+<td>T25, week 59</td>
+</tr>
+<tr>
+<td><strong>GB</strong></td>
+<td><strong>Gate B: stepped rating test on the sacrificial P550, controller on the stand (T26, T27)</strong></td>
+<td><strong>Rating 6 %, 4 % or none (R20, R21)</strong></td>
+<td>T27, week 74</td>
+</tr>
+<tr>
+<td>G2</td>
+<td>Structural proof tests: wing, fin, aft tube</td>
+<td>Release to integration (R12)</td>
+<td>T37, week 104</td>
+</tr>
+<tr>
+<td>G3</td>
+<td>Weigh, CG, GVT, servo frequency response</td>
+<td>Flutter margin, CG window (R10)</td>
+<td>T41, week 125</td>
+</tr>
+<tr>
+<td>G4</td>
+<td>Taxi, brakes, retract, engine-in-airframe runs</td>
+<td>Flight readiness (R05, R06)</td>
+<td>T42, week 128</td>
+</tr>
+<tr>
+<td>G5</td>
+<td>Flight readiness and range safety review</td>
+<td>Flight approval</td>
+<td>T43, week 130</td>
+</tr>
+<tr>
+<td>G6</td>
+<td>Subsonic envelope, chute and landing data, stages S0 to S4 (3, 1, 3, 2 and 3 successful flights)</td>
+<td>SAS tuning, drag calibration</td>
+<td>T50, week 183</td>
+</tr>
+<tr>
+<td>G7</td>
+<td>Transonic, supersonic and dash build-up, stages S5 to S7 (3, 2 and 2 flights) and the 30-day Boom notice</td>
+<td>Dash performance, flutter in flight</td>
+<td>T51n, week 190</td>
+</tr>
+<tr>
+<td>G8</td>
+<td>Boom attempt (S8): two qualifying flights in one day</td>
+<td>The goal</td>
+<td>T52, week 192</td>
+</tr>
+</tbody>
+</table></div><p>The Phase B ram-air rig of the F.2 plan (old gate G2, task T23) is dropped from Rev G.0 on; the throttled-inlet bench of gate A replaces it. The figure shows the same plan with P10 to P80 ranges. The week values are from the Monte-Carlo and are crew-limited estimates (3 people at 20 h/week), not commitments. These gate labels (GA, GB, G1 to G8) are the cost-plan labels of this section; section 24A numbers its own ladder G0 to G10.</p><h3>Campaign policy: two airframe sets, ordered after gate A</h3><p>The ladder is flown with a spare airframe. In the cost model a lost airframe sends the campaign back through half of the earlier stages once the spare is ready (rebuild wait 4 to 16 weeks), and the engine is lost in 25 % of airframe losses (ASSUMED). The mean number of airframe losses per G-F campaign is 1.1 and the Boom attempt is reached in 28 % of runs. The test consequence is that the first-flight gates (G4, G5) must be passed with margin: each lost airframe costs a rebuild wait of weeks to months plus re-flown stages, and the spare set can only absorb a small number of losses. Because gate A can stop the program, the second airframe set should not be committed before the bench result is known. Section 24A holds the flight-by-flight criteria.</p><h2 id="20-2a-de-risk-programme-afterburner-bench-gate-a-and-rating-test-gate-b">20.2a De-risk programme: afterburner bench (gate A) and rating test (gate B)</h2><p>Everything in the dash rests on two modelled numbers: the reheat gain of the ABM-1 module (burner efficiency, flame holding and pressure loss at 0.64 bar) and the engine rating (6 % from light-off, 8 % for the dash seconds). <b>Two source documents are used and kept apart.</b> The G.2 rc2c procedures (20.2b) come from the ABM build pack (customengine/abm/buildpack/30_GATE_A.md and 40_GATE_B.md, R3.4, 2026-12-22, draft). The instrumentation, prediction and fallback tables below it come from the earlier G.0 P550 de-risk report (customengine/p550, REPORT_P550_DERISK.md, draft Rev A, 2026-12-22), written for the 2000 K M6 module; they are hand-typed and labelled, and where they disagree with the build pack the build pack governs.</p><figure><img loading="lazy" src="../img/cache_gen_prog_gates_tree.png" alt="Gate tree of the cost plan: gate A (analysed stop events: efficiency, flame holding, wall), gate B (ASSUMED rating shortfall) and the controller branch with the dash-chance multipliers booked in the cost model."><figcaption><span class="tag">FIG 20.4</span> Gate tree of the cost plan: gate A (analysed stop events: efficiency, flame holding, wall), gate B (ASSUMED rating shortfall) and the controller branch with the dash-chance multipliers booked in the cost model.<span class="src">cost/out/results.json events; multipliers from cost/HANDOFF.md</span></figcaption></figure><figure><img loading="lazy" src="../img/cache_gen_prog_gates_map.png" alt="Joint probability of mass and dash at Mach 1.05 and 9 km against realised reheat gain scale and rating (G.0 reference, hand-typed from REPORT_P550_DERISK.md, its own mass distribution): go above the 0.9 line, amber 0.8 to 0.9, stop below 0.8."><figcaption><span class="tag">FIG 20.5</span> Joint probability of mass and dash at Mach 1.05 and 9 km against realised reheat gain scale and rating (G.0 reference, hand-typed from REPORT_P550_DERISK.md, its own mass distribution): go above the 0.9 line, amber 0.8 to 0.9, stop below 0.8.<span class="src">customengine/p550 (DERISK report, TBL 1.1)</span></figcaption></figure><h3>Gate A: throttled-inlet burner bench (instrumentation and prediction, G.0 de-risk report)</h3><p><strong>Predicted number to compare against.</strong> On the static stand the nozzle is not choked, so the thrust ratio is lower than in flight. The closed form for the bench state (inlet total pressure 0.64 bar, designed throats exit at 101 kPa) gives dry 230 N, wet 279 N, wet/dry 1.21 (flight: 1.56), burner exit total pressure 132 kPa (dry) and 124 kPa (wet) (DERISK report, a model prediction at the bench state). The bench measures the burner; the flight gain is then recomputed from the measured burner efficiency and pressure-loss ratio and fed back into the dash probability.</p><p><strong>Rig.</strong> Engine on a thrust stand (the bench P550, task P01b), a bellmouth with a butterfly throttle (inlet total pressure 0.64 bar at design, 0.45 bar for the M0.8 light-off case), burner and nozzle at design geometry, reheat fuel from its own pump and flow meter, a burst shield and the bench controller (bill lines AB12 to AB15). The pressure drop across the throttle is about 37 kPa at 0.55 kg/s.</p><div class="tblwrap"><div class="tag">TBL 20.2</div><table>
+<thead>
+<tr>
+<th>Measurement</th>
+<th>Device</th>
+<th>Range / accuracy</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Thrust</td>
+<td>load cell on a flexure stand</td>
+<td>1,000 N, ±0.25 %</td>
+<td>wet/dry ratio</td>
+</tr>
+<tr>
+<td>Engine inlet total pressure</td>
+<td>4-probe rake, absolute transducers</td>
+<td>0 to 150 kPa, ±0.25 %</td>
+<td>corrected state</td>
+</tr>
+<tr>
+<td>Burner inlet pt5 and exit pt7</td>
+<td>wall taps plus Kiel probes</td>
+<td>0 to 400 kPa, ±0.25 %</td>
+<td>pressure-loss ratio, flameholder state</td>
+</tr>
+<tr>
+<td>Tt5</td>
+<td>4 type-K thermocouples</td>
+<td>to 1,250 K</td>
+<td>burner inlet</td>
+</tr>
+<tr>
+<td>Tt7</td>
+<td>4-point rake, type B or S thermocouples with radiation correction</td>
+<td>to 2,100 K, ±40 K after correction</td>
+<td>burner efficiency</td>
+</tr>
+<tr>
+<td>Fuel flow, core and reheat</td>
+<td>two turbine meters</td>
+<td>±1 %</td>
+<td>efficiency, SFC</td>
+</tr>
+<tr>
+<td>Wall temperatures</td>
+<td>12 thermocouples on liner and shell</td>
+<td>to 1,400 K</td>
+<td>cooling check</td>
+</tr>
+<tr>
+<td>Dynamic pressure</td>
+<td>5 kHz piezo at the flameholder</td>
+<td>screech and rumble</td>
+<td>stability</td>
+</tr>
+</tbody>
+</table></div><p>With Tt7 uncertain by ±40 K on a burner rise of about 870 K and fuel flow ±1 %, burner efficiency is good to about ±0.05, smaller than the go/amber separation (0.72 against 0.64). The error combination is the same root-sum-square as in 20.1.</p><div class="tblwrap"><div class="tag">TBL 20.3</div><table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Points</th>
+<th>Pass</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Light-off</td>
+<td>20 lights at inlet 0.45, 0.55, 0.65, 0.75 bar</td>
+<td>20 of 20, lit within 1 s of fuel</td>
+</tr>
+<tr>
+<td>Stability map</td>
+<td>equivalence ratio 0.3 to 0.9, inlet 0.55 and 0.64 bar</td>
+<td>no blow-out above 0.45; screech below 3 % of pt7</td>
+</tr>
+<tr>
+<td>Gain</td>
+<td>full reheat at 0.64 bar, 3 repeats</td>
+<td>burner efficiency ≥ 0.72 go, 0.64 to 0.72 amber; pt7/pt5 ≥ 0.87; wet/dry within 8 % of 1.21 (≥ 1.12)</td>
+</tr>
+<tr>
+<td>Thermal</td>
+<td>3 runs of 45 s</td>
+<td>liner below 1,250 K, no hot spot above 1,350 K, shell below 700 K</td>
+</tr>
+<tr>
+<td>Nozzle</td>
+<td>20 cycles under load</td>
+<td>stays on schedule, no bind</td>
+</tr>
+<tr>
+<td>Duty</td>
+<td>20 reheat runs of 30 to 45 s</td>
+<td>no performance fade above 5 %</td>
+</tr>
+</tbody>
+</table></div><p>The result is available about 3 to 4 months after the engine is on the stand and costs roughly $15 to 20 k (the report's own estimate, not a cost-plan line). Decision: <b>go</b> at gain scale ≥ 0.9 (burner efficiency ≥ 0.72) with 6 % realised; <b>amber</b> 0.8 to 0.9 (efficiency 0.64 to 0.72; every rating point is then needed; the G.0 cost run added a redesign loop of 6 to 14 weeks; the G.2 provisional cost run models only the stop events, not an amber loop); <b>stop</b> below 0.8 (efficiency below 0.64), after which the program ends in the cost plan.</p><h3>Gate B: stepped rating test</h3><p><strong>Own controller.</strong> The stock P550 controller is locked, so the plan uses two COTS boards: engine control (rpm, EGT, pump, start sequence, limits) and reheat sequencing (fuel valve, spark, nozzle servo, bleed valve, burn-through sensor), with a shared watchdog and a hard overspeed trip wired outside the software. In the G.0 report the rating schedule raises the rpm limit to +6 % and the EGT limit by 85 K only when reheat is armed above M0.80 and for at most 45 s; the rc2c schedule is 6 % from light-off (about Mach 0.9) and 8 % for about 10 s at the dash (20.2b). Whether the P550 sensors, start sequence and pump can be driven by an aftermarket controller is unverified; a controller bench spin-up on the first sacrificial engine decides it (task T26; the cost plan books 25 % (ASSUMED) for incompatibility and a rework of 4 to 12 weeks).</p><p><strong>Protocol (G.0 de-risk report; superseded by 20.2b).</strong> A sacrificial P550 behind a burst shield: dwell 20 s each at +2, +4 and +6 %, then 20 dwells at +6 %. Stop if casing vibration at the blade-pass line rises more than 10 % or a new line appears, EGT exceeds the limit by more than 10 K, rpm overshoots by more than 1 %, or the spool-down time changes. Borescope after the first, 5th and 20th dwells; wheel material and mass checked on the sacrificial engine.</p><p><strong>Burst margin.</strong> On a crude screen (hub stress 0.4 ρ U², tip speed 521 m/s, burst at 0.9 of ultimate; ASSUMED, DERISK report TBL 3.1) the speed margin at +6 % is about 1.26 for a titanium wheel, 1.10 for aluminium and 1.06 for Inconel 718, against 1.20 typical for certified engines. The wheel material of the P550 is not in the published documents reviewed, so the stepped test is the proxy; if the wheel is aluminium the rating is capped at 4 %. A Larson-Miller screen (ASSUMED) gives about 3.5 h of blade life at +6 % and +85 K, about 630 dashes of 20 s, so the turbine is a consumable with a count limit rather than a campaign risk; burst margin, not creep, is the limiting evidence.</p><h3>Fallbacks and the decision tree (G.0 de-risk report, reference)</h3><div class="tblwrap"><div class="tag">TBL 20.4</div><table>
+<thead>
+<tr>
+<th>Case (DERISK report, hand-typed, G.0)</th>
+<th>Hardware</th>
+<th>MTOW P50, P(≤ 25 kg), report's basis</th>
+<th>P(dash) M1.05, 8 / 9 / 10 km</th>
+<th>Joint at 9 km</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Baseline</td>
+<td>6 % rating, 30 s reheat</td>
+<td>23.67 kg, 88 %</td>
+<td>94 / 97 / 98 %</td>
+<td>85 %</td>
+</tr>
+<tr>
+<td>Rating limited to 4 %</td>
+<td>45 s budget</td>
+<td>24.06 kg, 72 %</td>
+<td>84 / 90 / 91 %</td>
+<td>65 %</td>
+</tr>
+<tr>
+<td>No rating</td>
+<td>45 s</td>
+<td>23.78 kg, 85 %</td>
+<td>33 / 44 / 51 %</td>
+<td>37 %</td>
+</tr>
+<tr>
+<td>Twin TJ40 with 1400 K reheat</td>
+<td>no rating, 30 s</td>
+<td>24.90 kg, 42 %</td>
+<td>93 / 96 / 97 %</td>
+<td>41 %</td>
+</tr>
+</tbody>
+</table></div><p>After gate A, a gain scale below 0.8 means the route is no longer the best. If the gain is fine but the rating is capped at 4 %, accept Mach 1.05 at a joint near 65 % on the report's basis or drop the target to Mach 1.03 (joint 66 %) with GNSS-cross-checked winds; if the rating is capped at 0 %, nothing in the COTS family closes and the remaining routes are the custom 0.85-scale core (23.6 kg, $294 k, 64 months) or a waiver. These joint figures use the report's own G.0 mass distribution and 9 km; on Rev G.2 rc2c the joint at 8 km, mid Reynolds loss, is 13 % / 19 % (6 % rating, policy / audited growth) and 25 % / 38 % (R-lite), so the rows above are history (see the conflict in 21.4).</p><p><strong>Order of work (G.0 DERISK report).</strong> Months 0 to 3: buy one P550 for the stand and one sacrificial; build the burner and throttled-inlet rig; first light-offs unthrottled. Months 3 to 5: burner gain test, gate A. Months 4 to 9: own controller on the stand with the stock sensors, wheel material identified, stepped rating test, gate B. Months 9 to 15: duty cycle, flight hardware, integration, then the six-DOF and flight tests. The cost-plan P50 dates (G.2 provisional run; gate A week 59, gate B week 74) are later than that month count because the three-person crew and lead times are modelled.</p><h2 id="20-2b-gate-procedures-on-the-rev-g-2-rc2c-build-pack-abm-1-r-lite">20.2b Gate procedures on the Rev G.2 rc2c build pack (ABM-1, R-lite)</h2><p>Source: customengine/abm/buildpack/30_GATE_A.md and 40_GATE_B.md (R3.4, 2026-12-22, DRAFT; hand-typed, labelled), with the R3.2 and R3.5 addenda of REPORT_ABM_R3.md. All thresholds except efficiency 0.72 are the afterburner thread's own choices, not requirements derived from the dash.</p><h3>Gate A stages</h3><div class="tblwrap"><div class="tag">TBL 20.5</div><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Setup</th>
+<th>Runs</th>
+<th>Pass</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>cold-flow blower, diffuser, plate</td>
+<td>2 weeks</td>
+<td>recovery at least 0.9 of ideal, no separation, plate uniformity within 3 %</td>
+</tr>
+<tr>
+<td>1</td>
+<td>hot static, plate removed (about twice the flight burner pressure, thermal worst case)</td>
+<td>6 to 10</td>
+<td>sequencing, nozzle release 10 of 10, liner skin at most 1,300 K at 15 s, no leaks</td>
+</tr>
+<tr>
+<td>2</td>
+<td>throttled 0.64 bar (and 0.55 bar), 6 % rating off first</td>
+<td>40 to 60</td>
+<td>criteria below</td>
+</tr>
+<tr>
+<td>3</td>
+<td>duty</td>
+<td>20 reheat runs of 15 s</td>
+<td>no gutter or liner damage</td>
+</tr>
+</tbody>
+</table></div><p>Stage 2 matrix: fuel split by total equivalence ratio 0.4, 0.55, 0.65, 0.79, 0.90, three 5 s steps rising then falling (hysteresis), each point twice. Staging is tested on and off (staging, +0.10 kg, is kept unless the flame holds to phi 0.79 with margin on the 26 mm gutter alone and lean blow-out is below phi 0.70 without staging). The late outer-layer fuelling test is the 2100 K fallback and runs only after the 2000 K points. <b>New in R3.5:</b> light-off at the Mach 0.9 burner state (inlet 0.45 to 0.55 bar, with 6 % rating on first) with spark ignition and about 50 % fuel (flame factor 0.85 in the rc2c joint).</p><div class="tblwrap"><div class="tag">TBL 20.6</div><table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Go</th>
+<th>Amber</th>
+<th>No-go</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Efficiency (mean of thermocouple and momentum methods, agreeing within 0.05)</td>
+<td>at least 0.72</td>
+<td>0.64 to 0.72: repeat, review the measurement</td>
+<td>below 0.64</td>
+</tr>
+<tr>
+<td>Blow-out</td>
+<td>none above phi 0.79</td>
+<td>between 0.7 and 0.79</td>
+<td>below 0.7</td>
+</tr>
+<tr>
+<td>Light-off</td>
+<td>20 of 20</td>
+<td>18 or 19 of 20</td>
+<td>fewer than 18</td>
+</tr>
+<tr>
+<td>Screech</td>
+<td>below 3 % of pt7</td>
+<td>3 to 5 %</td>
+<td>above 5 %</td>
+</tr>
+<tr>
+<td>pt7 / pt5</td>
+<td>at least 0.87</td>
+<td>0.83 to 0.87</td>
+<td>below 0.83</td>
+</tr>
+<tr>
+<td>Liner skin peak at 15 s</td>
+<td>at most 1,300 K</td>
+<td>1,300 to 1,400 K</td>
+<td>above 1,400 K or any burn-through</td>
+</tr>
+<tr>
+<td>Wet / dry thrust at the throttled state</td>
+<td>at least 1.12</td>
+<td>1.05 to 1.12</td>
+<td>below 1.05</td>
+</tr>
+<tr>
+<td>Outer layer (wall-side gas rise / bulk)</td>
+<td>at most 0.8</td>
+<td>0.8 to 0.9</td>
+<td>above 0.9</td>
+</tr>
+</tbody>
+</table></div><p>After an amber, one redesign loop (gutter width, bar position, spray angle) and repeat only the failed rows; after any no-go stop and report to the design owner. Records: run sheet per criterion, raw 1 kHz logs, photos every 5 runs, module weight before and after. <b>Unproven:</b> the stability model's wake-factor prior (log-uniform 0.2 to 3.6) is what these runs replace; the cost model's analysed gate A odds (efficiency 0.92, flame 0.94, wall 0.99 pass) are priors, not these results. The nozzle discharge coefficient is measured only at the unchoked stand pressure ratio; flight Cv stays unproven.</p><h3>Gate B sequence (6 % and 8 % rating)</h3><ol>
+<li>Baseline on the stock controller: 30 s holds at 70, 85 and 100 % rpm to log the thrust-versus-rpm slope (the real exponent k, deck 2.6 to 3.5), EGT and vibration.</li>
+<li>Wheel identification without disassembly beyond the inlet (magnet and spark test; density of a scrap wheel if obtainable). It does not replace the proof.</li>
+<li>Own controller, steps +2, +4 and +6 % above 83,000 rpm, 15 s each with 60 s cooling. Accept a step if vibration at the 1x line is below 1.5 times baseline, probe EGT below 750 C, rpm overshoot below 1 %, no rub tone and thrust inside the deck band; any failure stops the sequence at the previous step.</li>
+<li>8 % dash hold: 10 s at 89,600 rpm, twice, 5 min cooling between, blade-tip clearance by feeler or borescope after each and after 3 hot cycles. R3.5 adds 25 s at 6 % three times (the 20 to 25 s burn) before the 8 % holds.</li>
+<li>Proof on the second engine only: 5 s at +11 % (92,100 rpm) behind containment, personnel 10 m away behind a wall. The screen puts the hot wheel's burst speed near 92,900 rpm, so this is 0.99 of it: a pass means the screen is conservative, a burst means it was right. Do not fly an engine that has seen the proof.</li>
+</ol><p>Hardware: own controller with an independent hardware overspeed trip at 109 % of 83,000 rpm (90,500 rpm), two case accelerometers, EGT probe plus a bare thermocouple at turbine exit, remote fuel valve, containment ring (10 mm A36, 300 mm ID, 60 mm wide, 25 mm gap, 6 mm backup, coupon-tested with a 25 g slug at 250 m/s). Rotor energy 2.1 kJ at 83,000 rpm (assumed wheel mass 0.07 kg, radius 40 mm) rises 17 % to 2.45 kJ at 89,600 rpm. Retire an engine after 150 s above 83,000 rpm (suggested; creep and low-cycle fatigue not computed). <b>Decision:</b> pass for flight at 8 % needs steps 1 to 4 clean and the proof passed; otherwise fly 6 % (R-lite gain falls from +24 N to about +8 N, Cv only); if even 6 % fails step 3, fly 4 % and the dash chance falls by roughly 30 points (build pack). The extra thrust of 8 % over 6 % is +17 N P50, so the rating is only needed for the 8 to 10 s of the dash.</p><p>The rc2c rating credit is therefore split (REV_G2F_PREP.md, 11:25Z): 8 % rating +17 N (decided at gate B) and nozzle Cv +8 N (not decidable on the stand; needs the cold-flow nozzle test in buildpack 70_NOZZLE_CV_TEST.md or flight). The cost model has no 8 % branch; its gate B is the 6 / 4 / 0 % test with assumed odds.</p><figure><img loading="lazy" src="../img/.._.._.._mnt_project-files_customengine_abm_figs_figE1_envelope.png" alt="Envelope of the ABM-1 module against the G.2 tail skin (zero clearance on the flat; R3.3 and R3.4)."><figcaption><span class="tag">FIG 20.6</span> Envelope of the ABM-1 module against the G.2 tail skin (zero clearance on the flat; R3.3 and R3.4).<span class="src">customengine/abm/figs (PR #92)</span></figcaption></figure><figure><img loading="lazy" src="../img/.._.._.._mnt_project-files_customengine_abm_figs_figA4_stability.png" alt="Flame-stability map used for the gate A criteria (wake-factor prior replaced by the bench)."><figcaption><span class="tag">FIG 20.7</span> Flame-stability map used for the gate A criteria (wake-factor prior replaced by the bench).<span class="src">customengine/abm/figs (PR #92)</span></figcaption></figure><h2 id="20-3-thrust-rig">20.3 Thrust rig</h2><p>In Rev G the thrust rig keeps its Phase A role: a static stand on a concrete pad with load cells, an EGT probe, DAQ and safety, which runs the P550 to measure thrust against throttle, the EGT offset and the acceptance limits. The F.2 Phase B (ram-air plenum for the M1.1 points) is dropped; the throttled-inlet burner bench of gate A (20.2a) takes its place for the reheat, and drag and thrust at the dash are calibrated in flight. The rig workstream (PR #82, Rev E/F.2 basis, P1000 engine) costs Phase A at $22,781 including a dry P1000 (9,281 without it); the Rev G.0 cost model prices the whole rig group at $10,023 and the reheat module and bench group at $29,706 in G-F, against $10,023 for the rig in the lean test. Hazards (hot plume, fire, noise, overspeed) and the stand design are in the rig report; the procedure is in section 6.3 and 24.4. The static-thrust decision thresholds below are the Rev E drag values and remain the acceptance test for the engine on the stand: T/D reaches 1.00 at 7.9 % below deck net thrust, or at a 695 °C probe EGT cap (M1.1, 4 km); they are not the Rev G dash thresholds (see the open items).</p><h2 id="20-4-bench-structural-and-ground-vibration-tests">20.4 Bench, structural and ground vibration tests</h2><p><strong>Bench tests</strong> (avionics BT-01 to BT-09 and gear tests) are in 24.1 and 24.2: servos, packs and the FPV thermal case must pass before the weight levers that rely on them are counted. <strong>Structural proof tests</strong> load the wing, the fin and the aft tube to limit load plus the program's factor; they verify the FEA at the real layup. A failure forces a rebuild; the cost model gives it 20 % chance.</p><p><strong>Ground vibration test.</strong> A GVT excites the assembled airframe, usually with a shaker or an impact hammer, measures the response at many points and extracts mode frequencies, shapes and damping. The estimate of the frequency response function <i>H(ω)</i> from force <i>F</i> and acceleration response <i>X</i> uses averaged spectra,</p><div class="eq"><span class="eqb"><i>H</i><sub>1</sub>(<i>ω</i>)&thinsp;=&thinsp;<span class="fr"><span class="nu"><i>S</i><sub><i>F</i><i>X</i></sub>(<i>ω</i>)</span><span class="de"><i>S</i><sub><i>F</i><i>F</i></sub>(<i>ω</i>)</span></span>,</span><span class="eqn">(20.4)</span></div><p>and the measured frequencies are compared with the finite-element and flutter models; a mode-shape match is scored with the modal assurance criterion, <i>MAC = |φ<sub>a</sub><sup>T</sup>φ<sub>e</sub>|² / ((φ<sub>a</sub><sup>T</sup>φ<sub>a</sub>)(φ<sub>e</sub><sup>T</sup>φ<sub>e</sub>))</i>. The measured frequencies update the flutter screen of section 10, whose minimum ratio is 2.70 (chain value from the facts register; no DLM on the G.2 wing yet) against the 1.15 criterion, so a large downward shift in the fin or canard mode is the signal to stop. The plan is in 24.3; the cost model gives a 25 % chance of a finding that needs a modification.</p><h2 id="20-5-ground-and-taxi-tests">20.5 Ground and taxi tests</h2><p>Engine-in-airframe runs check intake and exhaust, EGT in the installation, fuel feed and the hot-section heating that threatens the avionics (R11). Taxi tests check steering, brakes, retraction cycles, gear loads and, at the last step, a high-speed taxi to the rotation speed. The six-DOF simulation on Rev G.2 (REV_G2F_PREP.md, 11:50Z, wing 0.20 m&sup2;, 24.9 kg) puts liftoff at P50 119 kt and P90 127 kt with a roll of 318 to 359 ft and touchdown at P50 143 kt (P99 154 kt) with the 12 degree alpha limiter; the F.1 six-DOF figure was 152 kt (78 m/s) (history). The G.2 figures set runway length and the speed at which a rejected takeoff is still possible; the strip needed with a failed chute is about 2,100 ft (rc2c) and the test site must provide it; the taxi gate is only passed when the actual runway and brake capacity are compatible with the simulated roll and a rejected-takeoff case.</p><h2 id="20-6-flight-test">20.6 Flight test</h2><p>The flight-test plan itself (sortie by sortie, with gates, chase and recovery procedures) belongs to section 24. The principles it should follow are standard envelope expansion: one variable changed per flight, a build-up in airspeed, altitude and control gain, an abort criterion before each step and data review before the next, and a go/no-go table tied to sensitivities. For this vehicle the gates that matter, and the sections that supply them, are:</p><div class="tblwrap"><div class="tag">TBL 20.7</div><table>
+<thead>
+<tr>
+<th>Flight phase</th>
+<th>What is checked</th>
+<th>Source of threshold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First flights</td>
+<td>Trim, SAS sign and gain, canard authority, rotation</td>
+<td>Six-DOF modes and margins (section 16)</td>
+</tr>
+<tr>
+<td>Approach and landing</td>
+<td>Flare, sink rate, chute deployment</td>
+<td>Landing Monte-Carlo (section 16), gear (section 13)</td>
+</tr>
+<tr>
+<td>Subsonic envelope</td>
+<td>Drag calibration, thrust against rig, flutter-free to M0.9</td>
+<td>Section 12, section 10</td>
+</tr>
+<tr>
+<td>Transonic ladder</td>
+<td>Acceleration through M0.95 to 1.02, SAS stability at dash</td>
+<td>T/D sensitivity (section 12), Dutch-roll damping (section 16)</td>
+</tr>
+<tr>
+<td>Boom attempt</td>
+<td>Mach above 1.02 for the required time (G.2: at 8 km, M1.05, at least 5 s above M1.02 within the 20 s burn)</td>
+<td>Boom rules <span class="cite">[<a class="cite" href="#ref-BoomRules">1</a>]</span>, six-DOF dash criterion (REV_G2F_PREP.md 11:30Z)</td>
+</tr>
+</tbody>
+</table></div><h2 id="20-7-range-airspace-and-operations">20.7 Range, airspace and operations</h2><p>A supersonic radio-controlled attempt (4 to 5 km in the F.2 plan, 8 km in G.2) is not covered by the model-aircraft rules the project knows of <span class="cite">[<a class="cite" href="#ref-FAR">45</a>]</span>. The cost workstream carries the route as task T08 (agreement lead 12 to 60 weeks) with no model for a refusal, so the 27 % P(attempt flown) is conditional on the airspace being granted (and the G.2 dash at 8 km needs a range approval of its own). The test programme is crew- and range-limited, so a hosting range with airspace, a recovery plan and a witness arrangement for the Boom attempt must be approached before the airframe is built, not after.</p><div class="open"><span class="tag am">OPEN</span> Gate A and gate B are untested. The cost-plan gate A odds (efficiency 8 %, flame 6 %, wall 1 % fail) are analysis priors and the gate B odds (4 % rating 30 %, no rating 25 %) are ASSUMED and predate the CFD. The pass criteria of 20.2b are a draft build pack; the P550 wheel material, altitude relight envelope (including the Mach 0.9 light-off) and aftermarket-controller compatibility are unknown. The nozzle Cv 0.99 cannot be shown on the stand.</div><div class="open"><span class="tag am">OPEN</span> The G.0 de-risk report&#x27;s joint probabilities (85 % at 9 km) use a mass distribution (P(≤ 25 kg) 88 %) that conflicts with the rc2c basis (50 % policy, 77 % audited); only the gate thresholds, not the joint levels, are carried here.</div><div class="open"><span class="tag am">OPEN</span> Flight-test plan with go/no-go gates: section 24A is Rev F.2 and awaiting rerun for the G.2 ladder (dash M1.05 at 8 km, strip 2,100 ft, alpha limiter, 20 s burn, relight).</div><div class="open"><span class="tag am">OPEN</span> Range, airspace and the legal route for a supersonic attempt, and for a dash at 8 km: unknown, ASSUMED cost and lead time in the cost plan; P(attempt flown) assumes the route is granted.</div><div class="open"><span class="tag am">OPEN</span> Per-flight loss and repeat rates in the campaign model (stage table in section 19.2) are ASSUMED and no common-cause failure is modelled, so the campaign probabilities are upper bounds until the first subsonic flights give real rates.</div><div class="open"><span class="tag am">OPEN</span> Rig thresholds quoted in 20.1 and 20.3 use the Rev E drag table at M1.1 and 4 km; the G.2 dash is Mach 1.05 at 8 km (chain drag 115 lbf (510 N), P(T/D ≥ 1) 31 % 6 % rating, 63 % R-lite, mid Reynolds loss), so the shortfall thresholds must be recomputed on the rc2c drag and mass before the rig runs. The F.2 chain gave a T/D of 1.14 at M1.1, 4 km.</div><div class="open"><span class="tag am">OPEN</span> Six-DOF dash on rc2c at k 1.24 (just outside the tested range, marginal against the break-even k of about 1.25) and the landing figures with the 12 to 14 degree limiter need a rerun on the rc2c vehicle.</div><div class="open"><span class="tag am">OPEN</span> GVT acceptance criteria (frequency shift, MAC) are not set.</div><div class="open"><span class="tag am">OPEN</span> Instrumentation and data plan for the flights (what is logged, how the aero and thrust models are updated) is a gap in section 24.</div><h2>Related sections</h2><ul><li><a href="propulsion.html">Propulsion: JetCat P550, ABM-1 R-lite reheat, 6 to 8 % rating and the bench-test gates</a></li><li><a href="avionics.html">Avionics, servos, power and FPV</a></li><li><a href="cost.html">Program cost and schedule for a team of three</a></li><li><a href="risks.html">Risk register and open issues</a></li><li><a href="testplan.html">Test procedures and flight test plan</a></li></ul><h2>Workstream results: Test and flight operations</h2><div class="note"><span class="tag">WORKSTREAM RESULT</span> Test and flight operations · owner Plan Rev E flight tests and Boom compliance · <code>base:flighttest/chapter.json</code> · 2026-12-18 48a4414 · baseline revision in text: E <span class="pill warn">STALE: predates Rev F</span></div><p>Rev E has 0.30 kg (0.66 lb, 1.2 %) of mass margin and a single-flight prize probability of 57% / 68% / 78% at 3 / 4 / 5 km. Both flights, if independent: 33% / 46% / 60% [derived from R10]. Flight test is a 10-step envelope ladder (about 23 flights) that holds CG forward until the measured neutral point and SAS margins are known. Required first: thrust rig (EGT 842 C model vs 750 C limit), GVT, HIL fault injection, link and termination test. Ground tests G1 to G11, a 10-step flight ladder (F1 to F10), range box and FAA path are given.</p><div class="tblwrap"><table><tr><th>Quantity</th><th>Value</th><th>SI</th><th>Source</th></tr><tr><td>Single-flight prize probability (3/4/5 km)</td><td>57% / 68% / 78%</td><td></td><td>analysis/revE_mc.json</td></tr><tr><td>Both flights, independent (3/4/5 km)</td><td>33% / 46% / 60%</td><td></td><td>derived from revE_mc.json</td></tr><tr><td>Nadir boom, M1.1, 3/4/5 km</td><td>1.9 / 1.5 / 1.2 psf</td><td>93 / 70 / 55 Pa</td><td>flighttest/build.py (Whitham, R9)</td></tr><tr><td>Range box</td><td>14 x 5 mi</td><td>22 x 8 km</td><td>flighttest/build.py</td></tr><tr><td>Landing speed, full fuel (CLmax 0.9 assumed)</td><td>81 kt</td><td>42 m/s</td><td>derived</td></tr><tr><td>Planned envelope-expansion flights</td><td>23</td><td></td><td>flighttest/data.py</td></tr></table></div><div class="tblwrap"><div class="tag">Ground tests</div><table><tr><th>ID</th><th>Test</th><th>Purpose</th><th>Method</th><th>Pass criterion</th><th>Resolves</th></tr><tr><td>G1</td><td>Static engine run in airframe</td><td>Thrust, EGT, bay and shell temperatures, fuel flow, FOD, noise</td><td>Airframe tied to a load-cell cradle on a blast pad; step to 100 %; 3 runs of 30 s; 15 m exclusion radius</td><td>Thrust within 5 % of rig value; EGT below limit - 20 K; shell bondline &lt; resin Tg - 30 K</td><td>F02, F04, R03</td></tr><tr><td>G2</td><td>Bay thermal soak</td><td>Heat shield and 8 mm shell temperature after 3 consecutive runs</td><td>Thermocouples on shell, firewall, fuel lines; repeat two flights&#x27; worth of duty cycles</td><td>No part above 80 % of its rated temperature; no resin softening</td><td>F09, F19, R16</td></tr><tr><td>G3</td><td>Fuel system attitude and g test</td><td>Pickup and flow at 0 to 2 g and +/-20 deg</td><td>Tilt rig plus centrifuge-style slosh table (or truck bump test); flow meter calibration</td><td>No unport; flow within 2 % of commanded; totaliser within 3 %</td><td>F05</td></tr><tr><td>G4</td><td>Structural proof and inspection method</td><td>Wing, canard, fin root loads and buckling of 0.55 mm skin</td><td>Static load to 1.5 x limit load (limit load factor to be set by S&amp;C; +6 g / -2 g [assumed]); tap-test and photo baseline</td><td>No permanent set, no skin buckle before 1.5 x limit; baseline signatures recorded</td><td>F07, F09</td></tr><tr><td>G5</td><td>Ground vibration and surface freeplay</td><td>Wing, canard, fin, fuselage modes; hinge slop; servo bandwidth</td><td>Shaker/impact test; compare to FEA (wing 275 Hz, fin 82 Hz); servo bode under hinge load</td><td>Frequencies within 10 % of FEA; freeplay &lt; 0.1 deg; servo &gt;= 100 rad/s [R10]</td><td>F06, F07, F08, F11</td></tr><tr><td>G6</td><td>Turnaround rehearsal</td><td>Same-day refly within allowed repairs</td><td>Time a refuel, data download, inspection, battery swap, engine inspection; no major component swap</td><td>&lt;= 2 h with a crew of 4</td><td>F23, R13</td></tr><tr><td>G7</td><td>Avionics HIL and fault injection</td><td>SAS, autopilot, failsafe, redundancy</td><td>6-DOF model in loop; inject IMU, servo, link, power and GNSS faults</td><td>No loss of control for any single fault; recoveries within 0.5 s</td><td>F10, F15, F16, R18</td></tr><tr><td>G8</td><td>Range, link and termination test</td><td>Control link range, failsafe action, geofence, flight termination</td><td>Walking and car range test to 12 km; link margin &gt;= 12 dB; test parachute trigger on a rig</td><td>Link margin met; failsafe within 1 s; termination reliable</td><td>F13, F21</td></tr><tr><td>G9</td><td>Air-data calibration</td><td>Pitot-static and GNSS chain</td><td>Wind-tunnel or towed test to 0.3 to 0.5 M if possible; flight calibration against GNSS reciprocal runs</td><td>Mach error &lt; 0.01 subsonic; transonic correction table made</td><td>F14, F24</td></tr><tr><td>G10</td><td>Launch and taxi rehearsal</td><td>Launch cradle or gear; runway rolling; rotation</td><td>Taxi at 40 %, 70 % of takeoff speed; cradle release timed; abort drill</td><td>Cradle or gear load-tested at 1.5 x; abort stops in the runway</td><td>F17</td></tr><tr><td>G11</td><td>Range safety review</td><td>Hazard acceptance by range owner</td><td>Review of FMEA, flight termination, boom plan, emergency plan</td><td>Signed range approval</td><td>F20, F21, R01</td></tr></table></div><div class="tblwrap"><div class="tag">Flight envelope-expansion ladder</div><table><tr><th>Step</th><th>Mach</th><th>CG</th><th>Flights</th><th>Objective</th><th>Exit gate</th></tr><tr><td>F1</td><td>0.2-0.3</td><td>Forward (SM +20 % [assumed], ballast)</td><td>2</td><td>Handling, SAS functional, landing practice, engine ops</td><td>Pilot rating acceptable; SAS stable gains; landing logged</td></tr><tr><td>F2</td><td>0.4-0.6</td><td>Forward</td><td>2</td><td>Trim data, gain scheduling, air-data calibration passes</td><td>Trim map matches model within 20 %; Mach error &lt; 0.01</td></tr><tr><td>F3</td><td>0.7</td><td>Forward</td><td>2</td><td>Flutter point 1 (surface doublets), inlet pressure data</td><td>Damping zeta &gt;= 0.03, no downward trend; extrapolated flutter speed &gt;= 1.15 x next step</td></tr><tr><td>F4</td><td>0.8</td><td>Forward</td><td>2</td><td>Transonic onset; practise altitude-hold rule (10 m window)</td><td>Altitude held within 5 m for 20 s</td></tr><tr><td>F5</td><td>0.85-0.9</td><td>Forward then +2 % MAC steps</td><td>3</td><td>Pitch trim change, buffet, engine face dynamics, flutter point 2</td><td>SAS margin &gt;= 6 dB; no surge</td></tr><tr><td>F6</td><td>0.95</td><td>Step aft in 2 % MAC increments</td><td>3</td><td>CG-aft progression; transonic pitch model check</td><td>Measured neutral point within 0.1 m of model</td></tr><tr><td>F7</td><td>0.98 then 1.0 for 2 s</td><td>Mid</td><td>2</td><td>Thrust-minus-drag at the transonic rise; first Mach 1.0 touch</td><td>Measured T/D &gt;= 1.02; EGT inside limit</td></tr><tr><td>F8</td><td>1.02 for 5 s</td><td>Mid</td><td>2</td><td>First supersonic dash; M&amp;V chain verification</td><td>Mach 1.02 indicated and GNSS agree within 0.015</td></tr><tr><td>F9</td><td>1.05-1.1 for 10 s</td><td>Dash CG (60 % fuel)</td><td>3</td><td>Expanded supersonic envelope, flutter point 3, dynamic stability</td><td>No flutter or departure; SAS margin &gt;= 6 dB; altitude held</td></tr><tr><td>F10</td><td>Full profile, two flights</td><td>Final</td><td>2 (same day)</td><td>Rehearse reciprocal headings, same-day turnaround, M&amp;V package</td><td>Both runs meet every Boom criterion in Sec. 1; turnaround within daylight</td></tr></table></div><div class="tblwrap"><div class="tag">Measurement and verification chain</div><table><tr><th>Item</th><th>Method</th><th>Weakness</th></tr><tr><td>Air-data chain 1</td><td>Heated pitot-static probe with a transonic position-error table (G9). Mach from Rayleigh pitot relation behind the normal shock above M1.</td><td>Static-port error near M1; icing</td></tr><tr><td>Air-data chain 2</td><td>Second probe on the other side of the nose, independent sensors and logger.</td><td>Shared sensor mount</td></tr><tr><td>GNSS chain</td><td>Dual-band GNSS, 10 Hz or faster, plus IMU; ground speed vector. Reciprocal flights cancel steady wind in the mean of the two ground speeds.</td><td>Antenna shadow; ionosphere</td></tr><tr><td>Atmosphere</td><td>On-board temperature plus local balloon or weather-station sounding for speed of sound. a = 20.05 sqrt(T) (m/s, T in K); dT of 3 K gives 0.5 % in a.</td><td>Temperature gradient aloft</td></tr><tr><td>Uncertainty budget [derived]</td><td>RSS: GNSS speed 0.1 m/s; wind residual 5 m/s (single run) or ~2 m/s (reciprocal mean); temperature 3 K = 0.5 % in a (0.005 in M); probe 0.01. Total about 0.02 in Mach with reciprocal cancellation. Aim for &gt;= 1.05 indicated to clear M1.0 net of uncertainty.</td><td>Boom&#x27;s protocol (indicated 1.02) is not public; keep raw data</td></tr><tr><td>Logging</td><td>Two independent loggers, &gt;= 50 Hz, GPS time stamped, SD plus telemetry copy; raw files hashed after each flight.</td><td>Logger fault</td></tr></table></div><div class="tblwrap"><div class="tag">Estimated sonic boom (Whitham)</div><table><tr><th>Mach</th><th>Height ft (m)</th><th>psf (Pa)</th><th>vs 0.11 psf</th></tr><tr><td>M1.1</td><td>9,843 (3 km)</td><td>1.93 (93 Pa)</td><td>18 x</td></tr><tr><td>M1.1</td><td>13,123 (4 km)</td><td>1.47 (70 Pa)</td><td>13 x</td></tr><tr><td>M1.1</td><td>16,404 (5 km)</td><td>1.15 (55 Pa)</td><td>10 x</td></tr><tr><td>M1.02</td><td>9,843 (3 km)</td><td>2.51 (120 Pa)</td><td>23 x</td></tr><tr><td>M1.02</td><td>13,123 (4 km)</td><td>1.91 (91 Pa)</td><td>17 x</td></tr><tr><td>M1.02</td><td>16,404 (5 km)</td><td>1.50 (72 Pa)</td><td>14 x</td></tr></table></div><h4>Airspace and range</h4>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>What it says</th>
+<th>Consequence</th>
+<th>Src</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>14 CFR 91.817(a)</td>
+<td>No person may operate a civil aircraft in the U.S. at true Mach &gt; 1 except under an authorization issued under 91.818.</td>
+<td>Applies to civil unmanned aircraft on our reading (14 CFR 1.1 defines aircraft broadly). Legal confirmation needed.</td>
+<td>R3</td>
+</tr>
+<tr>
+<td>14 CFR 91.818</td>
+<td>Special flight authorization (SFA) to exceed Mach 1. Issuing one is a federal action needing NEPA review (FAA Order 1050.1G). The FAA page lists only aircraft companies (Boom XB-1, Hermeus). Lead time is not stated.</td>
+<td>No known individual or RC precedent. NEPA review of a one-day, 55 lb test is a large burden; ask whether a categorical exclusion exists.</td>
+<td>R4, R5</td>
+</tr>
+<tr>
+<td>FAA NPRM FAA-2026-6935 (2026)</td>
+<td>Would repeal the 91.817 ban and allow supersonic flight if boom overpressure at the surface &lt;= 0.11 psf with an FAA finding. SFAs under 91.818 stay for test operations in controlled areas.</td>
+<td>Our boom estimate (Sec. 3) is 10 to 20 times that limit, so the NPRM route does not help. Treat as background; the SFA remains the path.</td>
+<td>R6</td>
+</tr>
+<tr>
+<td>49 U.S.C. 44809 (recreational)</td>
+<td>Recreational flight needs a CBO's safety guidelines, visual line of sight, Class G flight at &lt;= 400 ft AGL, registration, knowledge test. Aircraft of 55 lb or more additionally need CBO-approved standards and a designated fixed site (c)(3).</td>
+<td>Rev E (54.2 lb) is below 55 lb, but a 4 to 5 km altitude is far above 400 ft and at speed the aircraft is not visible. A prize attempt is a competition for a cash prize; whether it is 'strictly recreational' is a legal question. Do not assume the exception applies.</td>
+<td>R7, R8</td>
+</tr>
+<tr>
+<td>14 CFR Part 107 (small UAS)</td>
+<td>Default for sub-55 lb non-recreational operations: 400 ft AGL, VLOS, a ground-speed limit (about 87 kt), registration, Remote ID.</td>
+<td>Each of altitude, VLOS and speed needs a waiver. Waivers for supersonic speed have no precedent. [verify the waivable-section list with the FAA before relying on it]</td>
+<td>R8</td>
+</tr>
+<tr>
+<td>Special-use airspace</td>
+<td>Operating inside a restricted area, warning area or military range (e.g. R-2515 at Edwards, White Sands, Spaceport America) puts airspace control with the range owner, who may issue its own authorization.</td>
+<td>Most credible path: a range owner who hosts the flight, plus an SFA for the boom. Candidates from search listings only (Mojave/Edwards, Spaceport America, White Sands); none verified for UAS use. A civil operation may still require 91.818.</td>
+<td>R5</td>
+</tr>
+</tbody>
+</table>
+<p>At M0.8 to 1.02 and 13.1 kft the speed of sound is 325 m/s (1065 ft/s). Accelerating at 2 to 3 m/s^2 (assumed; model excess acceleration at M1.02 is 4 to 6 m/s^2 but falls near M1.0) takes 36 to 24 s and 7.0 to 10.5 km (4.4 to 6.6 mi). A 10 s dash at M1.1 covers 3.6 km. With 2 km to slow down, one straight run is 13 to 16 km. A 3 g turn at M0.9 has radius 3.1 km, so the box is about 22 x 8 km (14 x 5 mi) before safety buffers [derived].</p>
+<h4>Rules for every flight step</h4>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Flutter</td>
+<td>Do not step to the next Mach until measured damping zeta &gt;= 0.03 and the extrapolated flutter speed &gt;= 1.15 x next-step speed [assumed practice].</td>
+</tr>
+<tr>
+<td>Altitude</td>
+<td>Hard floor: 10 m below the highest point reached from M0.8 onward on prize-profile steps (F7 onward).</td>
+</tr>
+<tr>
+<td>Stability</td>
+<td>Stop and revisit if measured neutral point is more than 0.1 m from the model at any step, or SAS gain margin &lt; 6 dB.</td>
+</tr>
+<tr>
+<td>Engine</td>
+<td>Stop if EGT &gt; limit - 20 K, rpm &gt; 105 %, surge indication, or thrust more than 5 % below the prediction.</td>
+</tr>
+<tr>
+<td>Link</td>
+<td>Abort and recover if link margin &lt; 6 dB or a link-loss failsafe triggers.</td>
+</tr>
+<tr>
+<td>Weather</td>
+<td>Surface wind &lt;= 10 kt, no turbulence reports, no cloud on the track, 3 h of spare daylight, temperature within the rig-tested band.</td>
+</tr>
+<tr>
+<td>Mass</td>
+<td>Weigh before every flight: refuse takeoff above 24.9 kg (54.9 lb).</td>
+</tr>
+<tr>
+<td>Go/no-go</td>
+<td>Every flight has a signed briefing card. Any open abort-item stops the flight.</td>
+</tr>
+</tbody>
+</table>
+<p>Full plan: flighttest/out/plan.html.</p><h3>Open items (workstream)</h3><ul><li>O1 legal opinion on 91.817/91.818/44809 for an unmanned prize flight</li><li>O2 hosting range and authorization lead time</li><li>O3 gear decision and any Boom query (Benny)</li><li>O4 engine start system vs &#x27;stored gas&#x27; rule</li><li>O5 refine boom estimate with real area distribution</li><li>O6 thrust rig EGT result</li><li>O7 RANS check of pitch model before F6</li><li>O8 Boom M&amp;V protocol</li></ul><h3>Workstream sources</h3><ul><li>Boom Supersonic, Boom Prize rules (Sec. 2, 3.1-3.8, 4, 7, 8)</li><li>DroneXL, Boom Prize fine print, 2026-07-18</li><li>14 CFR 91.817, Civil aircraft sonic boom (LII)</li><li>14 CFR 91.818, Special flight authorization to exceed Mach 1 (LII)</li><li>FAA, Special Flight Authorization to operate at supersonic speeds</li><li>FAA NPRM, Enabling Supersonic Overland Flight, Docket FAA-2026-6935 (0.11 psf interim limit)</li><li>49 U.S.C. 44809, Exception for limited recreational operations of UAS</li><li>FAA, Recreational flyers (400 ft, VLOS, CBO, registration, Remote ID)</li><li>Whitham, G.B., The flow pattern of a supersonic projectile, Comm. Pure Appl. Math. 5(3), 1952</li><li>SSRC-1 Rev E handoff, analysis/revE_perf.json, revE_mc.json, revE_sas_sim.json</li><li>SSRC-1 thrust-rig test plan</li><li>Boom Prize research note (PR #2)</li></ul><footer><span class="wm" style="font-size:13px;color:var(--tx)">Benny</span><span>2026-12-22</span><span>SSRC-1 Rev G.2 rc4 baseline candidate · build ad69552</span><span style="margin-left:auto"><a href="cost.html">← Program cost and schedule for a team of three</a> &nbsp; <a href="risks.html">Risk register and open issues →</a></span></footer></main></div><div id="lb"><img alt=""></div><script>const lb=document.getElementById('lb');document.querySelectorAll('figure img:not(.anim)').forEach(i=>i.onclick=()=>{lb.firstChild.src=i.src;lb.style.display='flex'});lb.onclick=()=>lb.style.display='none';
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')}));document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+const md=document.documentElement;const sm=localStorage.getItem('mode');if(sm)md.dataset.mode=sm;
+document.getElementById('mode').onclick=()=>{md.dataset.mode=md.dataset.mode=='light'?'dark':'light';localStorage.setItem('mode',md.dataset.mode)};</script></body></html>

@@ -1,25 +1,52 @@
 ---
 id: revg
 num: 11B
-title: Rev G.2 (provisional) baseline candidate
+title: Rev G.2 rc4 baseline candidate and history
 group: Vehicle
 status: draft
-blurb: One JetCat P550 with the 127 mm ABM-1 afterburner and a 6 % rating, wing 0.20 m², Mach 1.05 dash at 8 km. PROVISIONAL. G.0 to G.1 to G.2 progression, reconciled mass basis, probabilities, movers, ABM-1, placeholders, gates and risks. G.1, G.0 and F.2 kept for comparison.
+blurb: One JetCat P550 with the 127 mm ABM-1 afterburner and a 6 % rating, wing 0.20 m², Mach 1.05 dash at 8 km. Dash and joint numbers UNDER REVIEW (drag basis). G.0 to G.1 to G.2 progression, reconciled mass basis, probabilities, movers, ABM-1, placeholders, gates and risks. G.1, G.0 and F.2 kept for comparison.
 links: [mass, performance, unconventional, overview]
 reqs: [R1, R3, R6, R13]
 ---
-::key MTOW bill, Rev G.2 (provisional) | {{mass.total}}
-::key P50 MTOW, basis F | {{mass.mc_p50}}
-::key P(MTOW ≤ 25 kg), basis F | {{mass.p_le25}}
-::key P(dash) M1.05, 8 km, none / mid / full Reynolds loss | {{g2.gd.none}} / {{g2.gd.mid}} / {{g2.gd.full}}
-::key Joint with flame, wall, efficiency (none / mid / full) | {{g2.gj.none}} / {{g2.gj.mid}} / {{g2.gj.full}}
-::status PROVISIONAL (frozen reference until clean-CFD drag and the fuel Monte-Carlo land). Rev G.2 is the baseline candidate, not a proven design: G.1 plus the ABM-1 afterburner (127 mm, 26 mm gutter, staged fuel), a fuller tail, the engine 0.07 m forward, up fins only, a 5.0 kg tank and a 28 kPa dynamic-pressure cap. The booked bill is {{mass.total}} ({{mass.bill_exc01}} without the placeholder row C01) against {{fuel.cap_rule}}, margin after the growth allowance {{mass.margin}}. On basis F (lumpy growth, mean = policy growth {{mass.growth}}) the MTOW P50 is {{mass.mc_p50}}, P80 {{mass.mc_p80}} and P(MTOW ≤ 25 kg) is {{mass.p_le25}} (basis D {{g2.mbD.p_le25}}, retired basis A {{g2.mbA.p_le25}}). The Mach 1.05 dash at 8 km has P(T/D ≥ 1) {{g2.gd.none}} / {{g2.gd.mid}} / {{g2.gd.full}} (none / mid / full Reynolds loss, with a +10 N tail-drag placeholder). Joint with the mass rule: {{g2.gjmd.none}} / {{g2.gjmd.mid}} / {{g2.gjmd.full}}; with the assumed flame ({{g2.factor.flame}}), wall ({{g2.factor.wall}}) and efficiency ({{g2.factor.eff}}) factors: {{g2.gj.none}} / {{g2.gj.mid}} / {{g2.gj.full}}. The factors, the tail drag and the tank are placeholders (11B.12), not results. Two gates decide whether it is real: the ABM-1 bench test and the engine rating test.
+::key MTOW bill, Rev G.2 rc4 (ex-C01; C01 {{g2c.c01}} held) | {{mass.total}}
+::key P50 MTOW, policy growth / audited growth | {{mass.mc_p50}} / {{g2c.aud.p50}}
+::key P(MTOW ≤ 25 kg), policy / audited | {{mass.p_le25}} / {{g2c.aud.p_le25}}
+::key Tank, reheat module, gear plus chute | {{g2c.tank}} / {{g2c.module}} / {{g2c.gear_chute}}
+::key Dash probability and joint, M1.05 at 8 km | UNDER REVIEW (rc5)
+::status Rev G.2 rc4 (mass side) is the baseline candidate. The bill is {{mass.total}} ex-C01 against the {{fuel.cap_rule}} rule; MTOW P50 is {{mass.mc_p50}} and P(MTOW ≤ 25 kg) is {{mass.p_le25}} on the project growth policy, and {{g2c.aud.p50}} and {{g2c.aud.p_le25}} on the audited growth basis. The dash probability and the joint probability are not stated as headline numbers: a second CFD thread found that a large share of the 3-D Euler pressure drag was suction on closed blunt bases, a modelling artefact, so the 440 N and 491 N CFD totals, the x1.87 recalibration and every dash and joint figure in rc2 to rc4 are under review. They are kept below as the story so far, each labelled, with empty slots for the corrected numbers expected in rc5. Rev F.2 (P1000, Mach 1.1) is the reference design. Gates: ABM-1 afterburner bench test and the engine rating test.
+
+## 11B.0 Rev G.2 rc2c to rc4: what is booked and what is under review
+
+Sources: <code>docs/revG/REV_G2_RC2.md</code>, <code>docs/revG/REV_G2_RC4.md</code>, <code>revG2/out/rc4.json</code> (mass side), <code>revG2/out/rc2.json</code> (rc2c dash tables, shown as history).
+
+**Mass side (stands).** Bill {{mass.total}} ex-C01; the 0.55 kg C01 contingency is held outside the Monte-Carlo (with C01 the bill is {{g2c.bill_c01}}). Reheat module {{g2c.module}} (R-lite, G16), gear plus chute {{g2c.gear_chute}} (135 kt touchdown design, aft-fold mains), tank {{g2c.tank}} (six-DOF fuel 4.49 kg at k 1.24, 6 % rating, 20 s burn, plus 0.15 kg ground idle and 0.30 kg reserve; the six-DOF fuel at k 1.24 is extrapolated and its 100-run Monte-Carlo is pending). Two mass bases are always shown: <b>policy growth</b> (status-based growth mean {{g2c.pol.growth}}, MTOW P50 {{g2c.pol.p50}}, P80 {{g2c.pol.p80}}, P(≤ 25 kg) {{g2c.pol.p_le25}}) and <b>audited growth</b> (module 10 %, fuel a load, COTS gear 3 %, avionics 5 %; mean {{g2c.aud.growth}}, P50 {{g2c.aud.p50}}, P80 {{g2c.aud.p80}}, P(≤ 25 kg) {{g2c.aud.p_le25}}). Margin after growth against 25 kg: {{g2c.margin_pol}} (policy), {{g2c.margin_aud}} (audited). Earlier rc2c values (tank 4.9 kg: P50 24.80 / 24.20 kg, 57 % / 82 %) are superseded by the rc4 tank.
+
+| Step | What changed | Source |
+|---|---|---|
+| Rev G.2 provisional (e540b34) | ABM-1 module, bill 23.82 kg, tank 5.0 kg | REV_G2_PROVISIONAL.md |
+| rc1 (47aba85) | 2.57 m tail, bill 24.07 kg | REV_G2_RC1.md |
+| rc2 / rc2b / rc2c | chain recalibrated, R-lite booked (2.96 kg), tank 4.9 kg, gear plus chute 1.94 kg | REV_G2_RC2.md |
+| rc4 | six-DOF dash criterion, tank {{g2c.tank}} | REV_G2_RC4.md |
+
+**Dash and joint (under review).** The rc2c and rc4 dash tables rest on a chain whose transonic increment was scaled by x1.87 to match clean 3-D Euler drag of 440 N for G.0 and 491 N for F.2 at Mach 1.05, 9 km (the old chain gave 357 N; its body wave drag was a stale Rev D table, 103 N against 215 N in CFD). The review found part of that CFD total is closed-base suction: the plume stand-in end cap (163.7 N of a 383.6 N G.2 case), and perhaps the closed aft end and nose closure of the earlier cases. A re-check of G.0 and F.2 found the G.0 aft 76 N is mostly real boat-tail wave drag, only 9.2 N of nose-lip annulus is artefact; restated pressure drag is 279 N (G.0) and 303 N (F.2), a refit of the factor gives about 1.83, and the G.2 reheat-on run has not been done. Until rc5 these figures are not headline numbers. For the record only, the last booked values were (8 km, mid Reynolds loss): rc2c P(T/D ≥ 1) {{g2c.dash.a.h8.mid}} for the 6 % rating and {{g2c.dash.b.h8.mid}} for R-lite; rc4 on the six-DOF criterion {{rc4.dash.a.mid}} and {{rc4.dash.b.mid}} (R-lite break-even k 1.40 assumed; {{rc4.dash.b2.mid}} at 1.34); joint with the mass rule, flame 0.85, wall 0.99 and efficiency 0.92 (audited growth): {{rc4.joint.a.mid.aud}} and {{rc4.joint.b.mid.aud}}. Earlier dash figures for every revision (F.2, G.0, G.1, G.2 provisional) were optimistic because they used the old chain.
+
+| Slot for Rev G.2 rc5 | Value |
+|---|---|
+| Clean drag, Mach 1.05, 8 km | {{rc5.drag8}} |
+| Clean drag, Mach 1.05, 9 km | {{rc5.drag9}} |
+| Transonic increment scale (now 1.87, under review) | {{rc5.kscale}} |
+| P(dash), 6 % rating, mid Reynolds | {{rc5.dash.a.mid}} |
+| P(dash), R-lite, mid Reynolds | {{rc5.dash.b.mid}} |
+| Joint with mass, flame, wall, efficiency, 6 % rating | {{rc5.joint.a.mid}} |
+| Joint, R-lite | {{rc5.joint.b.mid}} |
+
+Placeholders still open (REV_G2_RC2.md and RC4.md): fitted-skin CFD drag, fairing 15 N (Euler +4 N), spine 15 N, tail 3 to 5 N, shaping credit 0 N, R-lite nozzle Cv +8 N (no cold-flow test), flame 0.85 and efficiency 0.92 (rig priors), R-lite break-even k beyond 1.34, 9 km not rerun with six-DOF, shell volume for the tank. Everything below 11B.1 is history or comparison from earlier revisions and says so in its heading.
 
 ## 11B.1 Definition, route and progression G.0 → G.1 → G.2
 
 The route in order: <b>F.2 reference</b> (P1000, no reheat) does not close the 55 lb rule (section 1, 11.7) → <b>closure study and engine survey</b> find no COTS engine that closes 25 kg with a good dry dash probability at 4 km (25.5) → <b>altitude insight</b>: drag at fixed Mach scales with static pressure, thrust with density to a power below one, so a dash at 8 to 9 km needs far less thrust margin (12, 25.2) → <b>Rev G.0</b> (<code>SSRC_REV=G</code>): one P550 with a 0.65 m reheat module, bill {{g0.mass.total}} → <b>Rev G.1</b> (<code>SSRC_REV=G1</code>): booked inputs G6 to G8, bill {{g1.mass.total}}, mass basis reconciled (11B.5) → <b>Rev G.2 (provisional)</b> (<code>SSRC_REV=G2</code>, <code>params/ssrc1_revG2.json</code>, <code>docs/revG/REV_G2_PROVISIONAL.md</code>): the ABM-1 afterburner replaces the M6 module, bill {{mass.total}}. Rev G.2 is the active baseline candidate and is PROVISIONAL; G.1, G.0 and F.2 stay as comparison columns.
 
-Rev G.2 definition (hand-typed from <code>docs/revG/REV_G2_PROVISIONAL.md</code>, labelled; numbers in the table are read from <code>revG2/out/g2_mc.json</code>):
+Rev G.2 provisional definition (history; current definition in 11B.0) (hand-typed from <code>docs/revG/REV_G2_PROVISIONAL.md</code>, labelled; numbers in the table are read from <code>revG2/out/g2_mc.json</code>):
 
 - G.1 plus the <b>ABM-1</b> 127 mm afterburner with the O6 option (26 mm gutter, staged fuel with 60 % to the gutter zone), module 3.025 kg (2.79 + engine-ECU delta 0.075 + O6 0.12 + insulation 0.04); a fuller tail for it and the engine moved 0.07 m forward.
 - Structure net −0.12 kg: hatches and down fins out, 24-ply up-fin patch, titanium frames, shell-as-structure −0.07 (conditional). Tail placeholder +0.05 kg.
@@ -170,7 +197,7 @@ Both views stay visible. The <b>optimistic claims</b> are the Rev G.0 thread's 6
 
 **Bottom line (MASS_BASIS.md):** on the corrected basis the G.1 joint is about {{g1.gj.bill.mid}} (mid), not 43 to 52 %, and about {{gj.fins.mid}} with the structure input. Also available, from the dash file <code>engine_survey/out/revG_mc.json</code> with the Reynolds loss sampled uniformly: P(dash) M1.05 {{g.pdash.1p05.h8}} at 8 km, {{g.pdash.1p05.h9}} at 9 km, {{g.pdash.1p05.h10}} at 10 km, and Mach 1.1 {{g.pdash.1p1.h9}} at 9 km.
 
-For comparison the Rev G altitude study (PR #91) claims P(≤ 25 kg) of {{j:inv:invention/out/rev_g.json#ladder.8.P25|pct|0}} with all levers on the F.2 P1000 base (25.3, claimed); that is a different route from the single-P550 vehicle.
+For comparison the Rev G altitude study (PR #91) claims P(≤ 25 kg) of {{j:inv:invention/out/rev_g.json#ladder.6.P25|pct|0}} for the dead-stick Option B on the F.2 P1000 base (P50 25.68 kg per the study ladder, claimed); that is a different route from the single-P550 vehicle.
 
 ## 11B.7 Ranked movers: what changes the joint (Rev G.1 bill)
 
@@ -207,7 +234,7 @@ Ranked by effect on the joint (basis F, mid): the <b>M5 short reheat module</b> 
 - Not rerun: 3-D CFD, FEA, flutter on the new wing (the chain gives a minimum ratio of {{g1.flutter.min}}), SAS plant, CAD master, gear stations, pitch calibration, cost and schedule.
 - Chain landing: approach {{g1.app.kt}} with a 110 kt alpha-limiter floor, about 125 kt as F.2.
 
-## 11B.10 Rev G.2 (provisional): the ABM-1 afterburner and what changed
+## 11B.10 Rev G.2 provisional (HISTORY, superseded by 11B.0): the ABM-1 afterburner and what changed
 
 PROVISIONAL. The afterburner thread (PR #92, <code>customengine/abm/</code>, reports <code>REPORT_ABM.md</code> and <code>REPORT_ABM_R2.md</code>) took the M5 module to build-ready detail and verified each key number by two methods. Three of its choices did not survive: the 2 % bleed film does not protect the liner (film effectiveness below 0.05 beyond 0.1 m, so the wall is protected by heat capacity only); 6 mm gutters at 362 to 392 m/s lip velocity probably do not hold a flame (9 % of the sampled wake-factor bracket); and efficiency is not the problem, stability, wall heat and mass are. The ABM-1 (127 mm liner, 0.40 m burner, 18 mm gutter, fuel only to r = 57 mm so a 15 % unfueled outer layer insulates the wall, 0.5 mm IN625 heat-sink liner, 15 s burn, no film, net 2.79 kg) was the answer; round 2 chose option O6 (26 mm gutter, staged fuel) to raise the held-flame probability from 0.69 to 0.94 for +0.12 kg. Details, theory and drawings are in 6.12. What Rev G.2 changes against G.1 (hand-typed from the provisional document):
 
@@ -235,14 +262,14 @@ The ranked movers on the G.2 joint (mid Reynolds loss, basis F) are in the figur
 
 ::gen revg.g2movers | Rev G.2 (provisional): change in the joint probability (basis F, mid Reynolds loss) for each lever or placeholder outcome, from revG2/out/g2_mc.json. Positive = helps. | revG2/out/g2_mc.json
 
-## 11B.11 Rev G.2 gates, test plan and risks (PROVISIONAL)
+## 11B.11 Rev G.2 gates, test plan and risks (provisional text; current risks in section 21)
 
 1. <b>Gate A, ABM-1 burner test.</b> Stability map over equivalence ratio 0.4 to 0.94 with no blow-out above 0.79 (the flame-holding factor {{g2.factor.flame}} is a prior until this passes), burner efficiency at or above 0.72 (the efficiency factor {{g2.factor.eff}}), liner skin at or below 1300 K at 15 s (wall factor {{g2.factor.wall}}), pressure ratio at or above 0.87, wall-gas probe confirming the unfueled outer layer. Programme from the afterburner thread: about $43k P50 and 14 months P50, Gate A about month 9 on the stock engine controller (see 24 and 6.12).
 2. <b>Gate B, engine rating test.</b> Over-rating the P550 by 6 % with an own controller on a sacrificial engine: vibration, EGT, wheel identification. Unchanged from G.1.
 3. <b>Rig and drag.</b> Clean-CFD drag of G.0/G.2 (resize credit −8.5 % is chain-only), tail drag of the fuller tail, throttled-inlet Reynolds back-to-back. The 5.0 kg tank is tied to the six-DOF fuel Monte-Carlo.
 4. Risks that are new in G.2: the engine moved 0.07 m forward and the fuller tail change CG and base drag (CAD and stability thread); the tail envelope still needs about +4 to 18 mm of aft skin radius in the afterburner thread's CAD finding (ABM-1b with a blanketed nozzle 4.4 mm, the 127 mm module 18.4 mm, hand-typed from REPORT_ABM_R2.md); 3 of 24 six-DOF fuel runs did not land and about half the landings exceeded 2.13 m/s sink in wind; the SAS limiter must hold the 28 kPa cap; a stuck-open one-shot nozzle gives about 0.44 to 0.73 of the closed thrust (round 2, closed form), so no go-around at full weight.
 
-## 11B.12 Placeholders: inputs, not results
+## 11B.12 Placeholders: inputs, not results (provisional list; rc2c to rc4 list in 11B.0)
 
 PROVISIONAL. The table is copied from <code>docs/revG/REV_G2_PROVISIONAL.md</code>. Each row is a <b>placeholder</b> (an assumption standing in for a measurement or an owner's result), not a result of this design; the numbers above that depend on them will move when the owner reports.
 

@@ -4,19 +4,35 @@ num: 12
 title: Performance: thrust-to-drag at Mach 1.05, 8 to 9 km, and the dash probability
 group: Flight
 status: draft
-basis: G
+basis: mixed
 blurb: Excess thrust and T/D for the P550 with reheat and a 6 % rating, the altitude argument, the Rev G.1 dash Monte-Carlo (none, mid and full Reynolds loss), sensitivity, joint probability with the mass rule, boom-rule duty and approach speed.
 links: [mass, gear, propulsion, revg]
 reqs: [R3]
 ---
-::key P(T/D ≥ 1), M1.05, 8 km, Rev G.2 (provisional), none / mid / full Reynolds loss | {{g2.gd.none}} / {{g2.gd.mid}} / {{g2.gd.full}}
-::key Same, Rev G.1 | {{g1.gd.bill.none}} / {{g1.gd.bill.mid}} / {{g1.gd.bill.full}}
-::key P(T/D ≥ 1), M1.05, 9 km (Reynolds loss sampled uniformly) | {{g.pdash.1p05.h9}}
-::key Median T/D, M1.05, 8 km | {{g.td50.1p05.h8}}
-::key Joint with P(MTOW ≤ 25 kg), Rev G.2 mass × dash, mid | {{g2.gjmd.mid}}
-::key Joint with flame, wall, efficiency factors, Rev G.2, mid | {{g2.gj.mid}}
-::key Dash mass, Rev G.2 (chain file, burn 2.0 kg) | {{g2.mass.dash}}
-::status PROVISIONAL Rev G.2: the Mach 1.05 dash at 8 km has P(T/D ≥ 1) {{g2.gd.none}} / {{g2.gd.mid}} / {{g2.gd.full}} (none / mid / full Reynolds loss) with a +10 N tail-drag placeholder, joint {{g2.gjmd.mid}} (mid) with the mass rule and {{g2.gj.mid}} with the assumed flame, wall and efficiency factors; the chain rows at 3 to 6 km are on the G.2 drag in 12.10. The dash Monte-Carlo behind the 8 km number is still the Rev G.1 run (the G.2 rerun is open), and the rest of this section is the Rev G.1 analysis, awaiting its Rev G.2 rerun. Rev G.1: the dash is Mach 1.05 at 8 to 9 km on one P550 with reheat at 2000 K and a 6 % rating. With the Reynolds-index loss sampled uniformly between none and full (engine_survey/out/revG_mc.json), P(T/D ≥ 1) is {{g.pdash.1p05.h8}} at 8 km, {{g.pdash.1p05.h9}} at 9 km and {{g.pdash.1p05.h10}} at 10 km; the median T/D at 8 km is {{g.td50.1p05.h8}}, so the margin is thin and the probability is set by three unmeasured things: the reheat gain, the realised rating and the Reynolds loss. At 8 km the probability for no, mid and full Reynolds weight is {{gd.bill.none}}, {{gd.bill.mid}} and {{gd.bill.full}}. Combined with the mass rule on the reconciled basis the Rev G.1 joint is {{g1.gj.bill.mid}} (mid) booked. All of this is a model; the bench tests of section 6.9 are the way to narrow it. The Rev F.2 P1000 dry dash at 4 km is kept as the comparison in 12.7.
+::key Dash and joint, Mach 1.05 at 8 km | UNDER REVIEW (rc5)
+::key Last booked (rc2c, history), 6 % rating / R-lite, mid Reynolds | {{g2c.dash.a.h8.mid}} / {{g2c.dash.b.h8.mid}}
+::key Chain drag at 8 km / 9 km, clean airframe (rc2c, under review) | {{g2c.D8}} / {{g2c.D9}}
+::key Dash mass, Rev G.2 provisional chain file | {{g2.mass.dash}}
+::status The performance numbers are under review. The theory in 12.1 to 12.3 stands. The dash probabilities derived from the CFD-recalibrated chain (rc2c and rc4) are not headline numbers until Rev G.2 rc5, because a share of the 3-D Euler pressure drag that calibrated the chain was suction on closed blunt bases. 12.0 states the story so far and holds empty slots for the corrected values; 12.5 to 12.10 are the earlier G.1 and G.2-provisional analyses, kept as labelled history, and every dash figure in them was optimistic because the old chain under-predicted drag (357 N against 440 N in the first clean-G.0 CFD).
+
+## 12.0 Rev G.2 rc2c to rc4: the drag story and what the dash probability is today
+
+<b>What was found.</b> The first 3-D Euler runs of the clean airframe at Mach 1.05, 9 km gave {{g2c.drag_g0}} for Rev G.0 and {{g2c.drag_f2}} for Rev F.2, against {{g2c.drag_oldchain}} in the fast chain. The chain's body wave drag came from a stale Rev D table (103 N against 215 N in CFD), and wing, fin and canard interference was about 98 N above the chain. The chain was recalibrated with a x{{g2c.drag_scale}} factor on its transonic increment (rc2), which raised the chain drag to {{g2c.D9}} at 9 km and {{g2c.D8}} at 8 km, and the dash probability fell for every revision.
+
+<b>What the review found next.</b> A second CFD thread traced 163.7 N of the 383.6 N pressure drag on a CAD G.2 case to the flat end cap of the plume stand-in solid, an artefact. Re-checking the earlier cases, the G.0 aft-closure drag is mostly real boat-tail wave drag (58 N on the steep casing taper), only 9.2 N is nose-lip artefact, and the restated pressure drag is 279 N (G.0) and 303 N (F.2). A refit gives a scale of about 1.83 against 1.87, but the G.2 reheat-on run has not been done, so the calibration, every k value and every dash and joint number stays under review (source: docs/revG/REV_G2_RC4.md, 13:15Z and 13:25Z entries).
+
+<b>Method of the dash probability (unchanged).</b> P(dash) is the fraction of Monte-Carlo draws in which thrust over drag at Mach 1.05 clears the break-even drag factor from the six-DOF (at least 5 s above Mach 1.02 within the 20 s burn): k<sub>BE</sub> = {{rc4.kBE}} for the 6 % rating, and 1.40 (assumed; 1.34 lower bound) for R-lite. Thrust draws combine the engine deck, cycle ratio, reheat realisation (triangular 0.75, 0.92, 1.08), the rating law, a Reynolds-index loss and the R-lite adds; drag is scaled by N(1, 0.06). The joint multiplies by P(MTOW ≤ 25 kg) and by flame 0.85, wall 0.99 and efficiency 0.92 (rig priors).
+
+<b>Last booked values, history only (8 km, mid Reynolds loss).</b> rc2c, static T/D: 6 % rating {{g2c.dash.a.h8.mid}}, R-lite {{g2c.dash.b.h8.mid}}; at 9 km {{g2c.dash.a.h9.mid}} and {{g2c.dash.b.h9.mid}}. rc4, six-DOF criterion: {{rc4.dash.a.none}} / {{rc4.dash.a.mid}} / {{rc4.dash.a.full}} (6 %, none / mid / full) and {{rc4.dash.b.none}} / {{rc4.dash.b.mid}} / {{rc4.dash.b.full}} (R-lite, k<sub>BE</sub> 1.40). Joint with the mass rule and rig priors, audited growth, mid: {{rc4.joint.a.mid.aud}} and {{rc4.joint.b.mid.aud}}; policy growth {{rc4.joint.a.mid.pol}} and {{rc4.joint.b.mid.pol}}.
+
+| Slot for Rev G.2 rc5 | Value |
+|---|---|
+| Clean drag, Mach 1.05, 8 km / 9 km | {{rc5.drag8}} / {{rc5.drag9}} |
+| Transonic increment scale | {{rc5.kscale}} |
+| P(dash), 6 % rating / R-lite, mid Reynolds | {{rc5.dash.a.mid}} / {{rc5.dash.b.mid}} |
+| Joint with mass, flame, wall, efficiency | {{rc5.joint.a.mid}} / {{rc5.joint.b.mid}} |
+
+Drag-reduction experiments (thread "Cut transonic drag with CFD experiments", /mnt/project-files/cfd_dragcut/): one baseline run exists (Euler pressure drag 384 N at Mach 1.05, 8 km on the CAD G.2 geometry, which includes the artefact cap); the variants are pending (see section 5).
 
 ## 12.1 Governing relation
 
@@ -133,7 +149,7 @@ $$ V_s = \sqrt{\frac{2W}{\rho S C_{L,max}}}, \qquad V_{app} = 1.3\,V_s $$
 
 [@Raymer]. With the 0.20 m² wing and a trimmed C<sub>L,max</sub> of {{land.clmax}} (landing CG at 15 % fuel, canard-limited) the stall speed is {{land.vs}} and the approach {{land.vapp}} in the Rev G.1 chain. REV_G0.md adds that the 110 kt alpha-limiter floor puts the practical approach at about 125 kt, the same as Rev F.2 ({{f2.land.vapp}} in its chain), because the wing loading at landing stays near 90 kg/m² (landing mass of about 18 kg on 0.20 m² against 91 kg/m² for F.2). The chain's sensitivity: wing area ±10 % moves the approach by {{j:base:analysis/revG1_mc_sens.json#sens_approach.0.swing|x|1}} kt, C<sub>L,max</sub> ±0.05 by {{j:base:analysis/revG1_mc_sens.json#sens_approach.1.swing|x|1}} kt and the landing mass ±1 kg by {{j:base:analysis/revG1_mc_sens.json#sens_approach.2.swing|x|1}} kt.
 
-## 12.10 Rev G.2 (provisional): T/D and dash probability
+## 12.10 Rev G.2 provisional (HISTORY, superseded by 12.0): T/D and dash probability
 
 PROVISIONAL. The chain file <code>analysis/revG2_perf.json</code> (run <code>SSRC_REV=G2</code>, dash mass {{g2.mass.dash}}) re-evaluates thrust and drag at 3 to 6 km for the G.2 vehicle with CFD-based drag (the CFD delta for the up-fin-only configuration, tip-fin pairs −30 N). It does <i>not</i> contain 8 km rows; the 8 km dash probability comes from <code>revG2/out/g2_mc.json</code> (a rerun of the dash model on the G.2 bill with a +10 N tail-drag placeholder). The G.2 numbers are therefore: dash at Mach 1.05, 8 km, P(T/D ≥ 1) = {{g2.gd.none}} / {{g2.gd.mid}} / {{g2.gd.full}} for none / mid / full Reynolds-index loss, joint with the mass rule {{g2.gjmd.none}} / {{g2.gjmd.mid}} / {{g2.gjmd.full}} and with the assumed flame, wall and efficiency factors {{g2.gj.none}} / {{g2.gj.mid}} / {{g2.gj.full}}. Against G.1 ({{g1.gd.bill.none}} / {{g1.gd.bill.mid}} / {{g1.gd.bill.full}}) the dash drops about one point at mid: the lighter bill and the removed down fins help, the fuller tail and forward engine cost about 8 points through the +10 N placeholder.
 

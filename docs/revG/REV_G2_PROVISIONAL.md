@@ -26,3 +26,5 @@ P(T/D >= 1), M1.05, none/mid/full Reynolds, 9 km: chain 96/90/74 %; CFD 440 N 23
 Meaning: if the CFD number stands, the dash does not close at M1.05 on the present thrust prior; the joint collapses to under 10 %. It is not yet a verdict: the chain carries a Rev E CFD delta calibration, and the same CFD on clean F.2 (about 70 min) tells whether the offset is a G.0 effect (resize/geometry) or a general chain-versus-Euler bias. Euler pressure drag on a 1.3:1 blunt nose or inlet is known to be sensitive to mesh and nose geometry in this project.
 
 Addendum 09:25Z, to book in G.2 final (not in e540b34 params): 2 mm tank wall +0.14 kg with 1 mm bump +3 N; pod A' +13-25 N (replaces the swell); fuselage drag table to be replaced by a G.2-body Euler run (chain body 103 N vs CFD 215 N). See LEVER_TRACKER.md.
+
+Addendum 09:55Z: placeholder `shell growth +1.6 mm` is WITHDRAWN; G.2 final carries 15 mm equivalent growth over x 0.3-1.2 m (range 12-19), +25 N (13-40), +0.13 kg. Provisional params e540b34 contain no bump and no 2 mm wall mass. See LEVER_TRACKER.md "FUEL VOLUME: one statement".

@@ -1,0 +1,297 @@
+<!doctype html><html><head><meta charset='utf-8'><title>SSRC-1 P550 reheat de-risking</title><link href='https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:wght@500&family=Instrument+Sans:wght@700&display=swap' rel='stylesheet'><style>:root{--bg:#fff;--surf:#F6F7F9;--bd:#E3E5E9;--tx:#0B0C0E;--mu:#5B6068;--bl:#1F5FD0}body{font:14px/1.45 'IBM Plex Sans',system-ui,sans-serif;color:var(--tx);background:var(--bg);max-width:860px;margin:32px auto;padding:0 20px}
+h1{font:500 30px/1.2 'IBM Plex Serif',Georgia,serif;margin:0 0 8px}h2{font:500 22px 'IBM Plex Serif',Georgia,serif;margin:30px 0 8px;border-top:1px solid var(--bd);padding-top:14px}h3{font-size:15px;font-weight:600;margin:20px 0 4px}
+code{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.06em;color:var(--bl)}p>code:only-child{display:inline-block;border:1px solid var(--bd);border-radius:999px;padding:1px 9px;text-transform:uppercase;margin-top:18px}
+table{border-collapse:collapse;width:100%;font-size:12px;margin:8px 0}th,td{border-bottom:1px solid var(--bd);padding:4px 6px;text-align:left;vertical-align:top}th{color:var(--mu);font-weight:600}img{max-width:100%;border:1px solid var(--bd);border-radius:12px;margin:8px 0}
+footer{margin-top:40px;border-top:1px solid var(--bd);padding-top:8px;color:var(--mu);font-size:12px}footer b{font:700 14px 'Instrument Sans',system-ui,sans-serif;letter-spacing:-.025em;color:var(--tx)}</style></head><body><h1>SSRC-1 P550 reheat: de-risking the reheat gain and the 6 % rating (M1.05 dash)</h1>
+<p><code>SECTION 0  BASIS</code></p>
+<p>Design carried forward on Benny's choice of <strong>M1.05</strong>: JetCat P550, 2000 K reheat from M0.80, 6 % rpm rating, 30 s reheat budget, 9 km. Joint probability of mass and dash 85 % at 9 km (MTOW 23.67 kg P50, P(&lt;= 25 kg) 88 %). Everything rests on two numbers: the reheat gain (burner efficiency and pressure loss at 1.0-1.3 bar) and the 6 % rating. Both are modelled, not measured.</p>
+<p><code>SECTION 1  WHAT EACH NUMBER IS WORTH (go / no-go thresholds)</code></p>
+<p>Joint probability (%) at M1.05, 9 km, hardware built for 30 s and a 6 % rating (MTOW distribution fixed), against reheat gain scale (1.0 = model; assumed proportional to burner efficiency, design 0.80) and the rating actually realised:</p>
+<table>
+<thead>
+<tr>
+<th>Reheat gain scale</th>
+<th>no rating</th>
+<th>+2 %</th>
+<th>+4 %</th>
+<th>+6 %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.6</td>
+<td>2</td>
+<td>10</td>
+<td>25</td>
+<td>47</td>
+</tr>
+<tr>
+<td>0.7</td>
+<td>6</td>
+<td>18</td>
+<td>41</td>
+<td>63</td>
+</tr>
+<tr>
+<td>0.8</td>
+<td>14</td>
+<td>34</td>
+<td>55</td>
+<td>76</td>
+</tr>
+<tr>
+<td>0.9</td>
+<td>25</td>
+<td>47</td>
+<td>69</td>
+<td>81</td>
+</tr>
+<tr>
+<td>1.0</td>
+<td>38</td>
+<td>61</td>
+<td>79</td>
+<td>85</td>
+</tr>
+<tr>
+<td>1.1</td>
+<td>51</td>
+<td>73</td>
+<td>82</td>
+<td>87</td>
+</tr>
+<tr>
+<td>1.2</td>
+<td>63</td>
+<td>80</td>
+<td>86</td>
+<td>88</td>
+</tr>
+<tr>
+<td>1.3</td>
+<td>74</td>
+<td>84</td>
+<td>87</td>
+<td>88</td>
+</tr>
+</tbody>
+</table>
+<p><em>TBL 1.1 Source: customengine/p550_derisk.py. A realised 4 % rating with a 30 s budget assumes the fuel budget is not extended; with 45 s the 4 % mass cost is in section 4.</em></p>
+<p>Thresholds that follow (gain scale = burner efficiency / 0.80): <strong>go</strong> if gain scale &gt;= 0.9 (burner efficiency &gt;= 0.72) with 6 % realised (joint &gt;= 81 %); <strong>amber</strong> 0.8-0.9 (efficiency 0.64-0.72, joint 76-81 % with the full rating, so every rating point is needed); <strong>stop</strong> below 0.8 (joint under 76 % even with the full rating and falling about 14 points per 0.1). Rating: 4 % realised needs gain scale &gt;= 1.0 to stay at about 79 %; no rating needs a gain scale of 1.3 (74 %), which no data in hand supports.</p>
+<p><code>SECTION 2  BENCH TEST OF THE REHEAT GAIN</code></p>
+<p><strong>Predicted number to compare against.</strong> On the throttled-inlet static stand the nozzle is not choked, so the thrust ratio is much lower than in flight. Closed form with the same flow and temperatures as the 9 km, M1.1 point and the designed throats exit at 101 kPa: dry 230 N, wet 279 N, <strong>wet/dry 1.21</strong> (flight: 1.56); burner exit total pressure 132 (dry) and 124 kPa (wet). This is a <strong>model prediction at the bench state</strong>, valid only to the stated assumptions; the bench test measures the burner, and the flight gain is then recomputed from the measured burner efficiency and total-pressure ratio.</p>
+<p><strong>Rig.</strong> Engine on a thrust stand, bellmouth with a butterfly throttle (inlet total pressure 0.64 bar at design, 0.45 bar for the M0.8 light-off case), burner and nozzle at design geometry, reheat fuel from its own pump and flow meter. Pressure drop across the throttle about 37 kPa at 0.55 kg/s.</p>
+<p><strong>Instrumentation.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Measurement</th>
+<th>Device</th>
+<th>Range / accuracy</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Thrust</td>
+<td>load cell on a flexure stand</td>
+<td>1,000 N, +/- 0.25 %</td>
+<td>wet/dry ratio</td>
+</tr>
+<tr>
+<td>Engine inlet total pressure</td>
+<td>4-probe rake, absolute transducers</td>
+<td>0-150 kPa, +/- 0.25 %</td>
+<td>sets the corrected state</td>
+</tr>
+<tr>
+<td>Burner inlet pt5 and exit pt7</td>
+<td>wall taps plus Kiel probes</td>
+<td>0-400 kPa, +/- 0.25 %</td>
+<td>pressure-loss ratio, flameholder state</td>
+</tr>
+<tr>
+<td>Tt5</td>
+<td>4 type-K thermocouples</td>
+<td>to 1,250 K</td>
+<td>burner inlet</td>
+</tr>
+<tr>
+<td>Tt7</td>
+<td>4-point rake, type B or S thermocouples (type K tops out near 1,520 K) with radiation correction</td>
+<td>to 2,100 K, +/- 40 K after correction</td>
+<td>burner efficiency</td>
+</tr>
+<tr>
+<td>Fuel flow, core and reheat</td>
+<td>two turbine meters</td>
+<td>+/- 1 %</td>
+<td>efficiency, SFC</td>
+</tr>
+<tr>
+<td>Wall temperatures</td>
+<td>12 thermocouples on liner and shell</td>
+<td>to 1,400 K</td>
+<td>cooling check</td>
+</tr>
+<tr>
+<td>Dynamic pressure</td>
+<td>5 kHz piezo at the flameholder</td>
+<td>screech and rumble</td>
+<td>stability</td>
+</tr>
+<tr>
+<td>rpm, EGT, vibration</td>
+<td>engine pick-up, 2 accelerometers on the casing</td>
+<td>150 kHz sample for the blade-pass line</td>
+<td>rating test</td>
+</tr>
+<tr>
+<td>IR camera and video</td>
+<td>through a window or on the nozzle</td>
+<td></td>
+<td>flame position, hot spots</td>
+</tr>
+</tbody>
+</table>
+<p>Burner efficiency from the energy balance: with Tt7 uncertain by +/- 40 K on a burner rise of about 870 K and fuel flow +/- 1 %, the estimate is good to about +/- 0.05, which is smaller than the go/amber band (0.72 vs 0.64).</p>
+<p><strong>Test matrix and pass criteria.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Points</th>
+<th>Pass</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Light-off</td>
+<td>20 lights at inlet 0.45, 0.55, 0.65, 0.75 bar</td>
+<td>20 of 20, lit within 1 s of fuel</td>
+</tr>
+<tr>
+<td>Stability map</td>
+<td>equivalence ratio 0.3 to 0.9 in steps, inlet 0.55 and 0.64 bar</td>
+<td>no blow-out above 0.45; screech amplitude below 3 % of pt7</td>
+</tr>
+<tr>
+<td>Gain</td>
+<td>full reheat at 0.64 bar, 3 repeats</td>
+<td>burner efficiency &gt;= 0.72 (go), 0.64-0.72 (amber); pt7/pt5 &gt;= 0.87; wet/dry thrust within 8 % of 1.21, i.e. &gt;= 1.12</td>
+</tr>
+<tr>
+<td>Thermal</td>
+<td>3 runs of 45 s</td>
+<td>liner below 1,250 K, no hot spot above 1,350 K, shell below 700 K</td>
+</tr>
+<tr>
+<td>Nozzle</td>
+<td>20 cycles under load</td>
+<td>stays on schedule, no bind</td>
+</tr>
+<tr>
+<td>Duty</td>
+<td>20 reheat runs of 30-45 s</td>
+<td>no performance fade above 5 %</td>
+</tr>
+</tbody>
+</table>
+<p>The same data re-fit the model (burner efficiency and pressure loss) and are fed back into the dash probability above. The bench result is available in about 3-4 months (stage 2 of the test plan, section 6 of the preliminary design) and costs roughly $15-20k of the $93k (my estimate, not a WBS line), so it is the first gate: it retires the reheat gain before any money goes on the rating.</p>
+<p><code>SECTION 3  THE 6 % RATING</code></p>
+<p><strong>Own-controller architecture</strong> (all COTS, because the stock controller is locked and may not be queried):
+- Two boards: engine control (rpm, EGT, pump, start sequence, limits) and reheat sequencing (fuel valve, spark, nozzle servo, bleed valve, burn-through sensor). They share a watchdog and a hard overspeed trip wired outside the software (a comparator on the rpm pulse chain cuts the fuel valve).
+- Inputs: engine rpm pick-up, two EGT thermocouples, duct pressure, fuel pressure, pump speed, pilot throttle (PWM) and mode switch. Outputs: brushless pump drive, main and start fuel valves, spark unit, nozzle servo, bleed valve.
+- Control law: closed loop on rpm (acceleration and deceleration schedules by compressor-inlet temperature), EGT override, rating schedule that raises the rpm limit to +6 % and the EGT limit to +85 K only when reheat is armed above M0.80 and for at most 45 s, then ramps back.
+- Logging at 1 kHz; every dash is stored and counted against turbine life.
+- <strong>Open risk:</strong> whether the P550 sensors, start sequence and pump can be driven by an aftermarket controller is unverified; a controller bench spin-up on the first sacrificial engine decides it (month 6-9).</p>
+<p><strong>Stepped rating test</strong> on a sacrificial P550 behind a burst shield: dwell 20 s each at +2, +4, +6 %, then 20 dwells at +6 %. Stop criteria: casing vibration rises more than 10 % at the blade-pass line or any new line appears, EGT above limit by more than 10 K, rpm overshoot above 1 %, any change in the spool-down time. Borescope after the first, 5th and 20th dwells.</p>
+<p><strong>Burst margin (ASSUMED: hub stress = 0.4 rho U2^2, tip speed 521 m/s from the first report's compressor sizing, 0.9 x UTS as the burst criterion).</strong> Margin on speed:</p>
+<table>
+<thead>
+<tr>
+<th>Wheel material</th>
+<th>rated</th>
+<th>+4 %</th>
+<th>+6 %</th>
+<th>+8 %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ti-6Al-4V</td>
+<td>1.33</td>
+<td>1.28</td>
+<td>1.26</td>
+<td>1.23</td>
+</tr>
+<tr>
+<td>2618 aluminium</td>
+<td>1.16</td>
+<td>1.12</td>
+<td>1.10</td>
+<td>1.08</td>
+</tr>
+<tr>
+<td>Inconel 718 (hot wheel)</td>
+<td>1.12</td>
+<td>1.08</td>
+<td>1.06</td>
+<td>1.04</td>
+</tr>
+</tbody>
+</table>
+<p><em>TBL 3.1 Typical certified engines require 1.20 on speed; this crude screen would pass a titanium wheel at +6 % (about 1.26) and fail an aluminium one (about 1.10). The P550 wheel material and the margin it was designed with are not in the published documents I reviewed; the hub-stress factor is a guess.</em> Evidence needed before the rating is flown: wheel material (weigh and measure the wheel on the sacrificial engine, density 4.4 vs 2.8 g/cm3), a spin test of the sacrificial wheel to 1.2 x the rated speed in a containment pit (not available to a small team without a service), or the stepped rating test above as a proxy. <strong>If the wheel is aluminium, cap the rating at 4 % and use the fallback.</strong></p>
+<p><strong>Turbine life</strong> (Larson-Miller, 100 h at 1,200 K blade, C = 20, ASSUMED): +6 % rating, +85 K gives about 3.5 h of blade life, equal to about 630 dashes of 20 s, which is plenty, so the turbine is a consumable with a count limit of 40 dashes plus an inspection, not a risk to the campaign. Burst margin, not creep, is the limiting evidence.</p>
+<p><code>SECTION 4  FALLBACKS</code></p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Hardware</th>
+<th>MTOW kg P50 (P(&lt;= 25 kg))</th>
+<th>P(dash) M1.05, 8 / 9 / 10 km</th>
+<th>Joint at 9 km</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Baseline</td>
+<td>6 % rating, 30 s</td>
+<td>23.67 (88 %)</td>
+<td>94 / 97 / 98 %</td>
+<td>85 %</td>
+</tr>
+<tr>
+<td>Rating limited to 4 %</td>
+<td>45 s budget (pessimistic case does not reach M1.05)</td>
+<td>24.06 (72 %)</td>
+<td>84 / 90 / 91 %</td>
+<td>65 %</td>
+</tr>
+<tr>
+<td>No rating</td>
+<td>45 s</td>
+<td>23.78 (85 %)</td>
+<td>33 / 44 / 51 %</td>
+<td>37 %</td>
+</tr>
+<tr>
+<td>Twin PBS TJ40 + 1400 K reheat</td>
+<td>no rating, 30 s</td>
+<td>24.90 (42 %)</td>
+<td>93 / 96 / 97 %</td>
+<td>41 %</td>
+</tr>
+</tbody>
+</table>
+<p><em>TBL 4.1 The twin TJ40 mass is 24.9 kg here because it now carries the 0.30 kg relight allowance and a 30 s budget; the earlier ranking figure (24.4 kg) used 20 s and no relight, and TJ40 availability and its M0.8 / 9,000 m envelope are unverified.</em></p>
+<p>Decision tree: after the burner bench test, if the gain scale is below 0.8, the route is no longer the best; if the gain is fine but the rating is capped at 4 %, accept M1.05 at joint 65 % or drop the target to M1.03 (joint 66 %) with GNSS cross-checked winds; if the rating is capped at 0 %, nothing in the COTS family closes and the remaining options are the custom 0.85-scale core (23.6 kg, $294k, 64 months) or a waiver conversation Benny has ruled out.</p>
+<p><code>SECTION 5  ORDER OF WORK</code></p>
+<ol>
+<li>Month 0-3: buy one P550 for the stand (plus one sacrificial); build the burner and throttled-inlet rig; first light-offs unthrottled.</li>
+<li>Month 3-5: burner gain test (Section 2). <strong>Gate A: gain scale &gt;= 0.9.</strong></li>
+<li>Month 4-9: own controller on the stand with the stock sensors; identify the wheel material; stepped rating test. <strong>Gate B: +6 % without vibration or EGT change.</strong></li>
+<li>Month 9-15: duty cycle, flight hardware, integration; then the six-DOF and flight tests.</li>
+</ol>
+<p>Open items: the wheel material and its design margin, the aftermarket controller compatibility, the Tt7 measurement at 2,000 K on a small team's budget, and the fact that none of this has run on hardware yet.</p></body></html>

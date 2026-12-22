@@ -1,0 +1,414 @@
+{
+ "id": "test",
+ "title": "Test and flight operations",
+ "owner": "Plan Rev E flight tests and Boom compliance",
+ "status": "draft",
+ "abstract": "Rev E has 0.30 kg (0.66 lb, 1.2 %) of mass margin and a single-flight prize probability of 57% / 68% / 78% at 3 / 4 / 5 km. Both flights, if independent: 33% / 46% / 60% [derived from R10]. Flight test is a 10-step envelope ladder (about 23 flights) that holds CG forward until the measured neutral point and SAS margins are known. Required first: thrust rig (EGT 842 C model vs 750 C limit), GVT, HIL fault injection, link and termination test. Ground tests G1 to G11, a 10-step flight ladder (F1 to F10), range box and FAA path are given.",
+ "results": [
+  {
+   "name": "Single-flight prize probability (3/4/5 km)",
+   "us": "57% / 68% / 78%",
+   "si": "",
+   "source": "analysis/revE_mc.json"
+  },
+  {
+   "name": "Both flights, independent (3/4/5 km)",
+   "us": "33% / 46% / 60%",
+   "si": "",
+   "source": "derived from revE_mc.json"
+  },
+  {
+   "name": "Nadir boom, M1.1, 3/4/5 km",
+   "us": "1.9 / 1.5 / 1.2 psf",
+   "si": "93 / 70 / 55 Pa",
+   "source": "flighttest/build.py (Whitham, R9)"
+  },
+  {
+   "name": "Range box",
+   "us": "14 x 5 mi",
+   "si": "22 x 8 km",
+   "source": "flighttest/build.py"
+  },
+  {
+   "name": "Landing speed, full fuel (CLmax 0.9 assumed)",
+   "us": "81 kt",
+   "si": "42 m/s",
+   "source": "derived"
+  },
+  {
+   "name": "Planned envelope-expansion flights",
+   "us": "23",
+   "si": "",
+   "source": "flighttest/data.py"
+  }
+ ],
+ "tables": [
+  {
+   "caption": "Ground tests",
+   "head": [
+    "ID",
+    "Test",
+    "Purpose",
+    "Method",
+    "Pass criterion",
+    "Resolves"
+   ],
+   "rows": [
+    [
+     "G1",
+     "Static engine run in airframe",
+     "Thrust, EGT, bay and shell temperatures, fuel flow, FOD, noise",
+     "Airframe tied to a load-cell cradle on a blast pad; step to 100 %; 3 runs of 30 s; 15 m exclusion radius",
+     "Thrust within 5 % of rig value; EGT below limit - 20 K; shell bondline < resin Tg - 30 K",
+     "F02, F04, R03"
+    ],
+    [
+     "G2",
+     "Bay thermal soak",
+     "Heat shield and 8 mm shell temperature after 3 consecutive runs",
+     "Thermocouples on shell, firewall, fuel lines; repeat two flights' worth of duty cycles",
+     "No part above 80 % of its rated temperature; no resin softening",
+     "F09, F19, R16"
+    ],
+    [
+     "G3",
+     "Fuel system attitude and g test",
+     "Pickup and flow at 0 to 2 g and +/-20 deg",
+     "Tilt rig plus centrifuge-style slosh table (or truck bump test); flow meter calibration",
+     "No unport; flow within 2 % of commanded; totaliser within 3 %",
+     "F05"
+    ],
+    [
+     "G4",
+     "Structural proof and inspection method",
+     "Wing, canard, fin root loads and buckling of 0.55 mm skin",
+     "Static load to 1.5 x limit load (limit load factor to be set by S&C; +6 g / -2 g [assumed]); tap-test and photo baseline",
+     "No permanent set, no skin buckle before 1.5 x limit; baseline signatures recorded",
+     "F07, F09"
+    ],
+    [
+     "G5",
+     "Ground vibration and surface freeplay",
+     "Wing, canard, fin, fuselage modes; hinge slop; servo bandwidth",
+     "Shaker/impact test; compare to FEA (wing 275 Hz, fin 82 Hz); servo bode under hinge load",
+     "Frequencies within 10 % of FEA; freeplay < 0.1 deg; servo >= 100 rad/s [R10]",
+     "F06, F07, F08, F11"
+    ],
+    [
+     "G6",
+     "Turnaround rehearsal",
+     "Same-day refly within allowed repairs",
+     "Time a refuel, data download, inspection, battery swap, engine inspection; no major component swap",
+     "<= 2 h with a crew of 4",
+     "F23, R13"
+    ],
+    [
+     "G7",
+     "Avionics HIL and fault injection",
+     "SAS, autopilot, failsafe, redundancy",
+     "6-DOF model in loop; inject IMU, servo, link, power and GNSS faults",
+     "No loss of control for any single fault; recoveries within 0.5 s",
+     "F10, F15, F16, R18"
+    ],
+    [
+     "G8",
+     "Range, link and termination test",
+     "Control link range, failsafe action, geofence, flight termination",
+     "Walking and car range test to 12 km; link margin >= 12 dB; test parachute trigger on a rig",
+     "Link margin met; failsafe within 1 s; termination reliable",
+     "F13, F21"
+    ],
+    [
+     "G9",
+     "Air-data calibration",
+     "Pitot-static and GNSS chain",
+     "Wind-tunnel or towed test to 0.3 to 0.5 M if possible; flight calibration against GNSS reciprocal runs",
+     "Mach error < 0.01 subsonic; transonic correction table made",
+     "F14, F24"
+    ],
+    [
+     "G10",
+     "Launch and taxi rehearsal",
+     "Launch cradle or gear; runway rolling; rotation",
+     "Taxi at 40 %, 70 % of takeoff speed; cradle release timed; abort drill",
+     "Cradle or gear load-tested at 1.5 x; abort stops in the runway",
+     "F17"
+    ],
+    [
+     "G11",
+     "Range safety review",
+     "Hazard acceptance by range owner",
+     "Review of FMEA, flight termination, boom plan, emergency plan",
+     "Signed range approval",
+     "F20, F21, R01"
+    ]
+   ]
+  },
+  {
+   "caption": "Flight envelope-expansion ladder",
+   "head": [
+    "Step",
+    "Mach",
+    "CG",
+    "Flights",
+    "Objective",
+    "Exit gate"
+   ],
+   "rows": [
+    [
+     "F1",
+     "0.2-0.3",
+     "Forward (SM +20 % [assumed], ballast)",
+     "2",
+     "Handling, SAS functional, landing practice, engine ops",
+     "Pilot rating acceptable; SAS stable gains; landing logged"
+    ],
+    [
+     "F2",
+     "0.4-0.6",
+     "Forward",
+     "2",
+     "Trim data, gain scheduling, air-data calibration passes",
+     "Trim map matches model within 20 %; Mach error < 0.01"
+    ],
+    [
+     "F3",
+     "0.7",
+     "Forward",
+     "2",
+     "Flutter point 1 (surface doublets), inlet pressure data",
+     "Damping zeta >= 0.03, no downward trend; extrapolated flutter speed >= 1.15 x next step"
+    ],
+    [
+     "F4",
+     "0.8",
+     "Forward",
+     "2",
+     "Transonic onset; practise altitude-hold rule (10 m window)",
+     "Altitude held within 5 m for 20 s"
+    ],
+    [
+     "F5",
+     "0.85-0.9",
+     "Forward then +2 % MAC steps",
+     "3",
+     "Pitch trim change, buffet, engine face dynamics, flutter point 2",
+     "SAS margin >= 6 dB; no surge"
+    ],
+    [
+     "F6",
+     "0.95",
+     "Step aft in 2 % MAC increments",
+     "3",
+     "CG-aft progression; transonic pitch model check",
+     "Measured neutral point within 0.1 m of model"
+    ],
+    [
+     "F7",
+     "0.98 then 1.0 for 2 s",
+     "Mid",
+     "2",
+     "Thrust-minus-drag at the transonic rise; first Mach 1.0 touch",
+     "Measured T/D >= 1.02; EGT inside limit"
+    ],
+    [
+     "F8",
+     "1.02 for 5 s",
+     "Mid",
+     "2",
+     "First supersonic dash; M&V chain verification",
+     "Mach 1.02 indicated and GNSS agree within 0.015"
+    ],
+    [
+     "F9",
+     "1.05-1.1 for 10 s",
+     "Dash CG (60 % fuel)",
+     "3",
+     "Expanded supersonic envelope, flutter point 3, dynamic stability",
+     "No flutter or departure; SAS margin >= 6 dB; altitude held"
+    ],
+    [
+     "F10",
+     "Full profile, two flights",
+     "Final",
+     "2 (same day)",
+     "Rehearse reciprocal headings, same-day turnaround, M&V package",
+     "Both runs meet every Boom criterion in Sec. 1; turnaround within daylight"
+    ]
+   ]
+  },
+  {
+   "caption": "Measurement and verification chain",
+   "head": [
+    "Item",
+    "Method",
+    "Weakness"
+   ],
+   "rows": [
+    [
+     "Air-data chain 1",
+     "Heated pitot-static probe with a transonic position-error table (G9). Mach from Rayleigh pitot relation behind the normal shock above M1.",
+     "Static-port error near M1; icing"
+    ],
+    [
+     "Air-data chain 2",
+     "Second probe on the other side of the nose, independent sensors and logger.",
+     "Shared sensor mount"
+    ],
+    [
+     "GNSS chain",
+     "Dual-band GNSS, 10 Hz or faster, plus IMU; ground speed vector. Reciprocal flights cancel steady wind in the mean of the two ground speeds.",
+     "Antenna shadow; ionosphere"
+    ],
+    [
+     "Atmosphere",
+     "On-board temperature plus local balloon or weather-station sounding for speed of sound. a = 20.05 sqrt(T) (m/s, T in K); dT of 3 K gives 0.5 % in a.",
+     "Temperature gradient aloft"
+    ],
+    [
+     "Uncertainty budget [derived]",
+     "RSS: GNSS speed 0.1 m/s; wind residual 5 m/s (single run) or ~2 m/s (reciprocal mean); temperature 3 K = 0.5 % in a (0.005 in M); probe 0.01. Total about 0.02 in Mach with reciprocal cancellation. Aim for >= 1.05 indicated to clear M1.0 net of uncertainty.",
+     "Boom's protocol (indicated 1.02) is not public; keep raw data"
+    ],
+    [
+     "Logging",
+     "Two independent loggers, >= 50 Hz, GPS time stamped, SD plus telemetry copy; raw files hashed after each flight.",
+     "Logger fault"
+    ]
+   ]
+  },
+  {
+   "caption": "Estimated sonic boom (Whitham)",
+   "head": [
+    "Mach",
+    "Height ft (m)",
+    "psf (Pa)",
+    "vs 0.11 psf"
+   ],
+   "rows": [
+    [
+     "M1.1",
+     "9,843 (3 km)",
+     "1.93 (93 Pa)",
+     "18 x"
+    ],
+    [
+     "M1.1",
+     "13,123 (4 km)",
+     "1.47 (70 Pa)",
+     "13 x"
+    ],
+    [
+     "M1.1",
+     "16,404 (5 km)",
+     "1.15 (55 Pa)",
+     "10 x"
+    ],
+    [
+     "M1.02",
+     "9,843 (3 km)",
+     "2.51 (120 Pa)",
+     "23 x"
+    ],
+    [
+     "M1.02",
+     "13,123 (4 km)",
+     "1.91 (91 Pa)",
+     "17 x"
+    ],
+    [
+     "M1.02",
+     "16,404 (5 km)",
+     "1.50 (72 Pa)",
+     "14 x"
+    ]
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "path": "../figs/ladder.png",
+   "caption": "Planned flight envelope ladder",
+   "source": "flighttest/build.py"
+  },
+  {
+   "path": "../figs/boom.png",
+   "caption": "Estimated nadir sonic boom overpressure",
+   "source": "flighttest/build.py"
+  }
+ ],
+ "animations": [],
+ "body_md": "## Airspace and range\n| Rule | What it says | Consequence | Src |\n|---|---|---|---|\n| 14 CFR 91.817(a) | No person may operate a civil aircraft in the U.S. at true Mach > 1 except under an authorization issued under 91.818. | Applies to civil unmanned aircraft on our reading (14 CFR 1.1 defines aircraft broadly). Legal confirmation needed. | R3 |\n| 14 CFR 91.818 | Special flight authorization (SFA) to exceed Mach 1. Issuing one is a federal action needing NEPA review (FAA Order 1050.1G). The FAA page lists only aircraft companies (Boom XB-1, Hermeus). Lead time is not stated. | No known individual or RC precedent. NEPA review of a one-day, 55 lb test is a large burden; ask whether a categorical exclusion exists. | R4, R5 |\n| FAA NPRM FAA-2026-6935 (2026) | Would repeal the 91.817 ban and allow supersonic flight if boom overpressure at the surface <= 0.11 psf with an FAA finding. SFAs under 91.818 stay for test operations in controlled areas. | Our boom estimate (Sec. 3) is 10 to 20 times that limit, so the NPRM route does not help. Treat as background; the SFA remains the path. | R6 |\n| 49 U.S.C. 44809 (recreational) | Recreational flight needs a CBO's safety guidelines, visual line of sight, Class G flight at <= 400 ft AGL, registration, knowledge test. Aircraft of 55 lb or more additionally need CBO-approved standards and a designated fixed site (c)(3). | Rev E (54.2 lb) is below 55 lb, but a 4 to 5 km altitude is far above 400 ft and at speed the aircraft is not visible. A prize attempt is a competition for a cash prize; whether it is 'strictly recreational' is a legal question. Do not assume the exception applies. | R7, R8 |\n| 14 CFR Part 107 (small UAS) | Default for sub-55 lb non-recreational operations: 400 ft AGL, VLOS, a ground-speed limit (about 87 kt), registration, Remote ID. | Each of altitude, VLOS and speed needs a waiver. Waivers for supersonic speed have no precedent. [verify the waivable-section list with the FAA before relying on it] | R8 |\n| Special-use airspace | Operating inside a restricted area, warning area or military range (e.g. R-2515 at Edwards, White Sands, Spaceport America) puts airspace control with the range owner, who may issue its own authorization. | Most credible path: a range owner who hosts the flight, plus an SFA for the boom. Candidates from search listings only (Mojave/Edwards, Spaceport America, White Sands); none verified for UAS use. A civil operation may still require 91.818. | R5 |\n\nAt M0.8 to 1.02 and 13.1 kft the speed of sound is 325 m/s (1065 ft/s). Accelerating at 2 to 3 m/s^2 (assumed; model excess acceleration at M1.02 is 4 to 6 m/s^2 but falls near M1.0) takes 36 to 24 s and 7.0 to 10.5 km (4.4 to 6.6 mi). A 10 s dash at M1.1 covers 3.6 km. With 2 km to slow down, one straight run is 13 to 16 km. A 3 g turn at M0.9 has radius 3.1 km, so the box is about 22 x 8 km (14 x 5 mi) before safety buffers [derived].\n\n## Rules for every flight step\n| Topic | Rule |\n|---|---|\n| Flutter | Do not step to the next Mach until measured damping zeta >= 0.03 and the extrapolated flutter speed >= 1.15 x next-step speed [assumed practice]. |\n| Altitude | Hard floor: 10 m below the highest point reached from M0.8 onward on prize-profile steps (F7 onward). |\n| Stability | Stop and revisit if measured neutral point is more than 0.1 m from the model at any step, or SAS gain margin < 6 dB. |\n| Engine | Stop if EGT > limit - 20 K, rpm > 105 %, surge indication, or thrust more than 5 % below the prediction. |\n| Link | Abort and recover if link margin < 6 dB or a link-loss failsafe triggers. |\n| Weather | Surface wind <= 10 kt, no turbulence reports, no cloud on the track, 3 h of spare daylight, temperature within the rig-tested band. |\n| Mass | Weigh before every flight: refuse takeoff above 24.9 kg (54.9 lb). |\n| Go/no-go | Every flight has a signed briefing card. Any open abort-item stops the flight. |\n\nFull plan: flighttest/out/plan.html.",
+ "sources": [
+  {
+   "key": "R1",
+   "cite": "Boom Supersonic, Boom Prize rules (Sec. 2, 3.1-3.8, 4, 7, 8)",
+   "url": "https://boomsupersonic.com/prize"
+  },
+  {
+   "key": "R2",
+   "cite": "DroneXL, Boom Prize fine print, 2026-07-18",
+   "url": "https://dronexl.co/2026/07/18/boom-prize-first-amateur-supersonic-rc-airplane/"
+  },
+  {
+   "key": "R3",
+   "cite": "14 CFR 91.817, Civil aircraft sonic boom (LII)",
+   "url": "https://www.law.cornell.edu/cfr/text/14/91.817"
+  },
+  {
+   "key": "R4",
+   "cite": "14 CFR 91.818, Special flight authorization to exceed Mach 1 (LII)",
+   "url": "https://www.law.cornell.edu/cfr/text/14/91.818"
+  },
+  {
+   "key": "R5",
+   "cite": "FAA, Special Flight Authorization to operate at supersonic speeds",
+   "url": "https://www.faa.gov/about/office_org/headquarters_offices/apl/aee/env_policy/sfa_supersonic"
+  },
+  {
+   "key": "R6",
+   "cite": "FAA NPRM, Enabling Supersonic Overland Flight, Docket FAA-2026-6935 (0.11 psf interim limit)",
+   "url": "https://www.faa.gov/newsroom/ARM-260115-001_Supersonic_NPRM_06-10-26.pdf"
+  },
+  {
+   "key": "R7",
+   "cite": "49 U.S.C. 44809, Exception for limited recreational operations of UAS",
+   "url": "https://www.law.cornell.edu/uscode/text/49/44809"
+  },
+  {
+   "key": "R8",
+   "cite": "FAA, Recreational flyers (400 ft, VLOS, CBO, registration, Remote ID)",
+   "url": "https://www.faa.gov/uas/recreational_fliers"
+  },
+  {
+   "key": "R9",
+   "cite": "Whitham, G.B., The flow pattern of a supersonic projectile, Comm. Pure Appl. Math. 5(3), 1952",
+   "url": ""
+  },
+  {
+   "key": "R10",
+   "cite": "SSRC-1 Rev E handoff, analysis/revE_perf.json, revE_mc.json, revE_sas_sim.json",
+   "url": ""
+  },
+  {
+   "key": "R11",
+   "cite": "SSRC-1 thrust-rig test plan",
+   "url": ""
+  },
+  {
+   "key": "R12",
+   "cite": "Boom Prize research note (PR #2)",
+   "url": ""
+  }
+ ],
+ "open_items": [
+  "O1 legal opinion on 91.817/91.818/44809 for an unmanned prize flight",
+  "O2 hosting range and authorization lead time",
+  "O3 gear decision and any Boom query (Benny)",
+  "O4 engine start system vs 'stored gas' rule",
+  "O5 refine boom estimate with real area distribution",
+  "O6 thrust rig EGT result",
+  "O7 RANS check of pitch model before F6",
+  "O8 Boom M&V protocol"
+ ]
+}

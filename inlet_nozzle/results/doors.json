@@ -1,0 +1,122 @@
+[
+ {
+  "point": "SL static",
+  "Mt_target": 0.5,
+  "A_required_m2": 0.00984728154808005,
+  "A_capture_m2": 0.007557970725395527,
+  "A_door_m2": 0.002289310822684522,
+  "door_over_capture": 0.3029001971378656
+ },
+ {
+  "point": "SL static",
+  "Mt_target": 0.6,
+  "A_required_m2": 0.008732760870492273,
+  "A_capture_m2": 0.007557970725395527,
+  "A_door_m2": 0.0011747901450967456,
+  "door_over_capture": 0.15543724470238218
+ },
+ {
+  "point": "SL static",
+  "Mt_target": 0.7,
+  "A_required_m2": 0.008043173604697838,
+  "A_capture_m2": 0.007557970725395527,
+  "A_door_m2": 0.00048520287930231033,
+  "door_over_capture": 0.06419750709962144
+ },
+ {
+  "point": "SL M0.1 (rotation)",
+  "Mt_target": 0.5,
+  "A_required_m2": 0.009835483684290052,
+  "A_capture_m2": 0.007557970725395527,
+  "A_door_m2": 0.002277512958894525,
+  "door_over_capture": 0.30133921414141723
+ },
+ {
+  "point": "SL M0.1 (rotation)",
+  "Mt_target": 0.6,
+  "A_required_m2": 0.008722298295338141,
+  "A_capture_m2": 0.007557970725395527,
+  "A_door_m2": 0.0011643275699426137,
+  "door_over_capture": 0.1540529346098627
+ },
+ {
+  "point": "SL M0.1 (rotation)",
+  "Mt_target": 0.7,
+  "A_required_m2": 0.00803353721254593,
+  "A_capture_m2": 0.007557970725395527,
+  "A_door_m2": 0.00047556648715040353,
+  "door_over_capture": 0.06292250981502921
+ },
+ {
+  "point": "SL M0.3 (climb-out)",
+  "Mt_target": 0.5,
+  "A_required_m2": 0.009742438846703758,
+  "A_capture_m2": 0.007557970725395527,
+  "A_door_m2": 0.002184468121308231,
+  "door_over_capture": 0.2890283914395438
+ },
+ {
+  "point": "SL M0.3 (climb-out)",
+  "Mt_target": 0.6,
+  "A_required_m2": 0.008639784323039528,
+  "A_capture_m2": 0.007557970725395527,
+  "A_door_m2": 0.0010818135976440012,
+  "door_over_capture": 0.1431354575122924
+ },
+ {
+  "point": "SL M0.3 (climb-out)",
+  "Mt_target": 0.7,
+  "A_required_m2": 0.007957539001458588,
+  "A_capture_m2": 0.007557970725395527,
+  "A_door_m2": 0.00039956827606306075,
+  "door_over_capture": 0.05286713730187813
+ },
+ {
+  "point": "3 km M0.5",
+  "Mt_target": 0.5,
+  "A_required_m2": 0.009973827280997055,
+  "A_capture_m2": 0.007557970725395527,
+  "A_door_m2": 0.0024158565556015275,
+  "door_over_capture": 0.31964354499072234
+ },
+ {
+  "point": "3 km M0.5",
+  "Mt_target": 0.6,
+  "A_required_m2": 0.0088449840885804,
+  "A_capture_m2": 0.007557970725395527,
+  "A_door_m2": 0.0012870133631848728,
+  "door_over_capture": 0.17028557134527936
+ },
+ {
+  "point": "3 km M0.5",
+  "Mt_target": 0.7,
+  "A_required_m2": 0.008146535054638674,
+  "A_capture_m2": 0.007557970725395527,
+  "A_door_m2": 0.0005885643292431464,
+  "door_over_capture": 0.07787332746149865
+ },
+ {
+  "point": "5 km M0.6",
+  "Mt_target": 0.5,
+  "A_required_m2": 0.010148063593802643,
+  "A_capture_m2": 0.007557970725395527,
+  "A_door_m2": 0.0025900928684071158,
+  "door_over_capture": 0.3426968643453656
+ },
+ {
+  "point": "5 km M0.6",
+  "Mt_target": 0.6,
+  "A_required_m2": 0.008999500240805595,
+  "A_capture_m2": 0.007557970725395527,
+  "A_door_m2": 0.0014415295154100675,
+  "door_over_capture": 0.1907297034859352
+ },
+ {
+  "point": "5 km M0.6",
+  "Mt_target": 0.7,
+  "A_required_m2": 0.00828884975390824,
+  "A_capture_m2": 0.007557970725395527,
+  "A_door_m2": 0.0007308790285127133,
+  "door_over_capture": 0.09670307746190226
+ }
+]

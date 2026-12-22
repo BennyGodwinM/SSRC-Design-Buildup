@@ -1,0 +1,63 @@
+{
+ "leg": {
+  "rc": 0,
+  "tip_u": [
+   -0.008250969,
+   -0.009682802,
+   -0.003202957
+  ],
+  "n_stress_rows": 160,
+  "mises_max_Pa": 477012374.7840429,
+  "analytic_tip_perp_m": 0.013217258555047347,
+  "analytic_root_sigma_Pa": 547475968.806165,
+  "sigma_allow_Pa": 600000000.0,
+  "case": "one_wheel",
+  "tail": "p to 1 cpu(s) for the stress calculation.\n\n Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.\n\n Factoring the system of equations using the symmetric spooles solver\n Using up to 1 cpu(s) for spooles.\n\n Using up to 1 cpu(s) for the stress calculation.\n\n\n Job finished\n\n________________________________________\n\nTotal CalculiX Time: 0.046852\n________________________________________\n",
+  "tip_u_mag_m": 0.013118463231416019
+ },
+ "ring": {
+  "rc": 0,
+  "t": 0.004,
+  "E": 50000000000.0,
+  "r_in": 0.11306702702702703,
+  "r_out": 0.11706702702702704,
+  "mises_max_Pa": 63057279.61546926,
+  "u_lug_max_m": 0.00025383414394498086,
+  "n_rows": 3072,
+  "allow_Pa": 400000000.0,
+  "case": "one_wheel",
+  "loads": {
+   "Fx": 274.70878312499997,
+   "Fy": 0.0,
+   "Fz": 1098.8351324999999
+  },
+  "tail": "p to 1 cpu(s) for the stress calculation.\n\n Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.\n\n Factoring the system of equations using the symmetric spooles solver\n Using up to 1 cpu(s) for spooles.\n\n Using up to 1 cpu(s) for the stress calculation.\n\n\n Job finished\n\n________________________________________\n\nTotal CalculiX Time: 0.064775\n________________________________________\n"
+ },
+ "ring_sweep": [
+  {
+   "t": 0.002,
+   "mises": 178948531.30838627,
+   "u": 0.0016555467237746313
+  },
+  {
+   "t": 0.003,
+   "mises": 95248641.80213466,
+   "u": 0.000541520902223892
+  },
+  {
+   "t": 0.004,
+   "mises": 63057279.61546926,
+   "u": 0.00025383414394498086
+  },
+  {
+   "t": 0.006,
+   "mises": 36556782.99446108,
+   "u": 9.212206413672315e-05
+  },
+  {
+   "t": 0.008,
+   "mises": 25130108.812649082,
+   "u": 4.620835625956748e-05
+  }
+ ]
+}

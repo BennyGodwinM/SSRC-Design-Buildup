@@ -1,0 +1,128 @@
+{
+ "id": "sc",
+ "title": "Stability and control",
+ "owner": "Rev E integration thread",
+ "status": "draft",
+ "abstract": "Rev E (canard-delta) static margin is 25 % at Mach 0.3 and 54 % at Mach 1.1 with 60 % fuel; at 15 % fuel it is 12 % subsonic and 41 % at Mach 1.1, so the transonic crossing (Mach 1.05) needs about 60 % fuel or more and the Mach 1.1 dash more than about 25 %. The supersonic neutral point is calibrated to 3-D Euler CFD, which is unconverged (20 ms) and disagrees with the 3-D CFD thread sweep (+36 %), so the margin is a bounded estimate. Landing trims to CLmax 0.71 (approach 119 kt, 61 m/s).",
+ "results": [
+  {
+   "name": "Static margin M0.3, 60 % fuel",
+   "us": "25 %",
+   "si": "",
+   "source": "analysis/revE_results.json sm_table"
+  },
+  {
+   "name": "Static margin M1.1, 60 % fuel",
+   "us": "54 %",
+   "si": "",
+   "source": "analysis/revE_results.json sm_table (CFD-calibrated)"
+  },
+  {
+   "name": "Static margin M1.05 (transonic dip), 60 % fuel",
+   "us": "53 %",
+   "si": "",
+   "source": "analysis/revE_results.json"
+  },
+  {
+   "name": "Landing trimmed CLmax",
+   "us": "0.71",
+   "si": "",
+   "source": "analysis/revE_eval.json"
+  },
+  {
+   "name": "Wing root LE",
+   "us": "6.03 ft",
+   "si": "1.837 m",
+   "source": "params/ssrc1_revE.json"
+  },
+  {
+   "name": "Neutral point shift from CFD at M1.1",
+   "us": "-0.01 ft",
+   "si": "-0.002 m",
+   "source": "params cfd_pitch_cal (alpha=3 single-point, 20 ms; alpha0-corrected shift is about +0.10 m smaller)"
+  }
+ ],
+ "tables": [
+  {
+   "caption": "Static margin (percent of MAC, nominal derivatives) by fuel state; fuel in a single tank, centroid 1.02 m",
+   "head": [
+    "State",
+    "Mass",
+    "CG",
+    "M0.3",
+    "M0.95",
+    "M1.05",
+    "M1.1",
+    "M1.2"
+   ],
+   "rows": [
+    [
+     "Full fuel",
+     "62.5 lb (28.36 kg)",
+     "5.64 ft (1.718 m)",
+     "36 %",
+     "70 %",
+     "63 %",
+     "64 %",
+     "71 %"
+    ],
+    [
+     "60 % fuel (dash)",
+     "58.6 lb (26.56 kg)",
+     "5.79 ft (1.765 m)",
+     "25 %",
+     "59 %",
+     "53 %",
+     "54 %",
+     "61 %"
+    ],
+    [
+     "15 % fuel (landing)",
+     "54.1 lb (24.54 kg)",
+     "5.99 ft (1.827 m)",
+     "12 %",
+     "46 %",
+     "40 %",
+     "41 %",
+     "48 %"
+    ]
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "path": "figs/fig_E2_static_margin.png",
+   "caption": "Static margin versus Mach and fuel state.",
+   "source": "src/ssrc/reve_figs.py"
+  },
+  {
+   "path": "figs/fig_E3_canard_sweep.png",
+   "caption": "Canard area sweep: static margin and trimmed CLmax.",
+   "source": "src/ssrc/reve_analysis.py canard_sweep"
+  },
+  {
+   "path": "figs/fig_E4_trim.png",
+   "caption": "Trim: canard deflection and angle of attack.",
+   "source": "src/ssrc/reve_analysis.py trim_table"
+  }
+ ],
+ "body_md": "**Model.** Planar vortex-lattice (validated within 2 % of Helmbold) gives the canard wake (wing lift 0.80x at low speed); the fuselage uses the Munk term. The supersonic neutral point and lift slope are calibrated to 3-D Euler CFD at Mach 1.1 (canard on and off, linear in canard area), faded in between Mach 0.9 and 1.05 and held above 1.1 (assumed). The bottom-up mass model (mass chapter) supplies CG and inertia.\n\n**CFD calibration status.** The alpha=3 deg runs are 20 ms long and the single-point estimate counted the alpha=0 offset as alpha-dependent. Subtracting the alpha=0 run puts the neutral point at 2.020 m (SM +2.9 % at 2.0066 m) rather than 1.923 m; the 3-D CFD thread sweep gives about +36 %. The design is verified with the pessimistic calibration, so it is safe if the true neutral point is further aft.\n\n**Design response.** The wing is placed for +3 % landing margin at 15 % fuel; the fuel tank centroid sits at 1.02 m (0.364 L); a single tank, no transfer pump; engine 0.2 m forward of Rev D. Margin at Mach 1.05 is about 0 % at 60 % fuel, so the transonic crossing must start with at least 60 % fuel; Mach 1.1 stays positive down to about 25 % fuel.\n\n**Control power.** Roll from elevons: 0.24 deg for 180 deg/s at Mach 1.1.",
+ "sources": [
+  {
+   "key": "Katz",
+   "cite": "Katz and Plotkin, Low-Speed Aerodynamics, 2nd ed.",
+   "url": ""
+  },
+  {
+   "key": "analysis",
+   "cite": "analysis/revE_results.json, revE_cfd_alpha.json",
+   "url": ""
+  }
+ ],
+ "open_items": [
+  "Re-calibrate on the converged 3-D CFD sweep (python3 -m ssrc.reve calibrate).",
+  "Body Cn_beta term is 28 % worse in CFD (fin thread PR #28): re-run lateral SAS with it.",
+  "No CFD above alpha 3 deg or at Mach 0.95 to 1.05 (transonic dip unverified).",
+  "Landing CLmax 0.92 gives Vapp about 104 kt: check against the gear and runway length (PR #22)."
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "note": "Rev E.6 performance with the SAS alpha limiter (PR #38 pitchup.py): 1 g at 12 deg alpha needs about 110 kt, so rotation and touchdown >= 110 kt. Distances scaled from the lowspeed perf model (PR #20) with ground roll ~ V^2 (ASSUMED); no drag chute; brake mu 0.35.",
+ "touchdown_kt": 110.0,
+ "approach_kt": 125.05818534855901,
+ "rotation_kt": 110.0,
+ "landing_roll_brake_m": 315.570493596932,
+ "landing_roll_brake_ft": 1035.386789491534,
+ "takeoff_ground_roll_m": 39.04747051674982,
+ "takeoff_50ft_m": 89.48196026568112,
+ "e6_trim_limited": {
+  "Vs_kt": 91.7,
+  "Vapp_kt": 119.2,
+  "Vtd_kt": 105.4,
+  "CLmax_trim": 0.694,
+  "note": "trim-limited speeds from reve_eval; below the 110 kt floor"
+ },
+ "gear_implications": "Touchdown 110 kt and approach 125 kt are the design speeds for gear/tyre rating and brakes; a drag chute (CdS in PR #20) shortens the roll but needs a deployment check above its rated speed."
+}

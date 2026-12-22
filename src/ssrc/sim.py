@@ -37,7 +37,10 @@ class Sim:
             al_t, de_t, _ = self.S.trim(max(M, 0.3), h)
             # gain scheduling by dynamic pressure: authority ~ 1/q
             qref = 5.0e4; gs = np.clip(qref/max(qb, 2e3), 0.15, 4.0)
-            de_cmd = np.radians(de_t) + gs*(0.25*(gam-gam_cmd) + 0.025*q)
+            de_cmd = np.radians(de_t) + gs*(0.25*(gam-gam_cmd) + getattr(self,'kq',0.025)*q)
+            if getattr(self, 'alpha_aug', False):   # SAS alpha feedback, only where the airframe is statically unstable / under-stable
+                kk = (Dv['Cm_a']+getattr(self,'aug_sm',0.05)*Dv['CLa'])/Dv['Cm_d'] if abs(Dv['Cm_d']) > 1e-6 else 0.0
+                if kk > 0: de_cmd += -kk*(alpha-np.radians(al_t))
             de_cmd = np.clip(de_cmd, -self.dmax, self.dmax)
             delta += np.clip(de_cmd-delta, -self.rate*dt, self.rate*dt)
             # forces

@@ -1,0 +1,30 @@
+# FreeCAD macro: rebuilds the Rev E exposed wing panel (OML, spars, ribs, elevon, hinge pins) from wingstruct/cad/wing_geometry.json.
+# UNTESTED in FreeCAD (no FreeCAD binary in the build container); the cadquery STEP files in wingstruct/cad/ are the verified geometry.
+# Regenerate the JSON with:  python3 -m wingstruct.cad   (single source: params/ssrc1_revE.json + wingstruct/params_ws.json)
+import json, os, FreeCAD, Part
+from FreeCAD import Vector as V
+here = os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() else os.getcwd()
+G = json.load(open(os.path.join(here, "..", "cad", "wing_geometry.json")))["geometry"]
+chord = lambda y: G["cr"] - G["tanL"]*y
+xle = lambda y: G["x0"] + G["tanL"]*y
+th = lambda y, xi: 4*G["tc"]*chord(y)*xi*(1-xi)
+def section(y, n=24):
+    c = chord(y); x0 = xle(y); up = []; lo = []
+    for i in range(n+1):
+        xi = i/float(n); t = th(y, xi); up.append(V(x0+xi*c, y, t/2)); lo.append(V(x0+xi*c, y, -t/2))
+    pts = up + lo[::-1][1:-1] + [up[0]]
+    return Part.Wire(Part.makePolygon(pts))
+y0, y1 = G["y_b"], G["semi"]; ys = [y0 + (y1-y0)*k/5.0 for k in range(6)]
+oml = Part.makeLoft([section(y) for y in ys], True, True)
+doc = FreeCAD.newDocument("SSRC1_RevE_wing")
+doc.addObject("Part::Feature", "wing_oml").Shape = oml
+for name, xi in (("spar_front", G["xi_f"]), ("spar_rear", G["xi_r"])):
+    pts = [V(xle(y)+xi*chord(y)+s*0.0006, y, -0.05) for y, s in ((y0, -1), (y0, 1), (y1, 1), (y1, -1))]
+    slab = Part.Face(Part.Wire(Part.makePolygon(pts+[pts[0]]))).extrude(V(0, 0, 0.1))
+    doc.addObject("Part::Feature", name).Shape = oml.common(slab)
+for k, y in enumerate(G["ribs"]):
+    slab = Part.makeBox(0.8, 0.0012, 0.1, V(xle(y)-0.01, y-0.0006, -0.05)); doc.addObject("Part::Feature", "rib_%d" % k).Shape = oml.common(slab)
+for k, y in enumerate(G["y_hinge"]):
+    xi = 0.75; x = xle(y)+xi*chord(y); z = -th(y, xi)/2
+    pin = Part.makeCylinder(G["pin_d"]/2, 0.012, V(x, y-0.006, z), V(0, 1, 0)); doc.addObject("Part::Feature", "hinge_pin_%d" % k).Shape = pin
+doc.recompute()

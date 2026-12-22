@@ -43,7 +43,9 @@ class Design:
         self.A_jet = np.pi*self.r_jet**2
 
         self.x_eng_face = self.L - P["engine"].get("tail_gap", 0.10) - self.engine.length
-        self.r = np.maximum(self._r_knots, self.r_min())
+        self.r = np.maximum(self._r_knots, self.r_min(baseline=True))   # OML is always defined by the baseline duct, so a diffuser change (inlet.diffuser_half_angle_deg) never moves the outer mold line
+        _b = self.p["fuselage"].get("shell_bump_dr_m", 0.0)   # shell radius growth for fuel volume, added after the max (fuel thread PR #25 / master PR #32): ramps in over 0.25-0.30 m, ends at the 0.15 m stop ahead of the engine face
+        if _b: self.r = self.r + _b*np.clip((self.x-0.25)/0.05, 0, 1)*np.clip((self.x_eng_face-0.15-self.x)/0.05+1, 0, 1)*(self.x <= self.x_eng_face-0.10)
 
     # ---- geometry helpers
     @property
@@ -64,17 +66,21 @@ class Design:
                             tc=s["tc"], y0=0.0, y1=semi, plane=plane))
         # note: for 'h' planforms the Mach-cut routine mirrors y; vertical fin uses sin(phi)
         return out
-    def r_min(self):
-        rd = self.duct_radius(); xe = self.x_eng_face
+    def r_min(self, baseline=False):
+        rd = self.duct_radius(baseline=baseline); xe = self.x_eng_face
         il = self.p["inlet"]; le = il.get("lip_edge_m", 0.004); bev = max(il.get("lip_bevel_m", 0.0), 1e-6)
         wall = 0.004 + self.p['engine'].get('wall_extra_m', 0.010)*np.clip(self.x/0.25, 0, 1)
         wall = np.where(self.x < bev, le + (0.004 + self.p['engine'].get('wall_extra_m', 0.010)*np.clip(bev/0.25, 0, 1) - le)*self.x/bev + 0.010*(np.clip(self.x/0.25, 0, 1)-np.clip(bev/0.25, 0, 1))*0, wall)   # sharp cowl lip: knife edge le blends linearly to the full wall over the bevel length
         rm = rd + np.where(self.x < xe + self.p["engine"].get("aft_taper_frac", 0.45)*self.engine.length, wall, 0.006)
         return rm
-    def duct_radius(self):
-        """Inlet duct inner radius profile: throat at capture size, diffuses linearly to engine-face radius."""
+    def duct_radius(self, baseline=False):
+        """Inlet duct inner radius profile: throat at capture size, diffuses linearly to engine-face radius.
+        Optional params['inlet']['diffuser_half_angle_deg'] (fuel/thermal workstream): shorter, steeper diffuser ending at the same station (x0 later than 0.2 m)
+        which frees annular volume for fuel; OML unchanged (baseline=True returns the default profile used to define the OML)."""
         rc = np.sqrt(self.inlet_capture_area(self.p["mission"]["altitude_test_m"])/np.pi)
-        x0, x1 = 0.20, self.x_eng_face - 0.15
+        x0, x1 = self.p["inlet"].get("throat_len_m", 0.20), self.x_eng_face - 0.15   # constant-area throat length (inlet thread PR #27: 0.05 m, 0.6 % RANS loss)
+        th = self.p.get("inlet", {}).get("diffuser_half_angle_deg")
+        if th and not baseline: x0 = max(x1-(self.r_eng_casing-rc)/np.tan(np.radians(th)), self.p["inlet"].get("throat_len_m", 0.20))
         rd = np.where(self.x < x0, rc, np.where(self.x < x1, rc + (self.r_eng_casing-rc)*(self.x-x0)/(x1-x0), self.r_eng_casing))
         xt = self.x_eng_face + self.p["engine"].get("aft_taper_frac", 0.45)*self.engine.length      # exhaust cone/tailpipe taper start
         xi = np.clip((self.x-xt)/(self.L-xt), 0, 1); n = self.p['engine'].get('aft_shape_n', 1.0)

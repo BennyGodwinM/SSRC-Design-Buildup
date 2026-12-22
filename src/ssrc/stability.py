@@ -89,15 +89,25 @@ class Stab:
         Cy_b = Cy_b_v - 2*(self.A_end)/S*0.5
         # dihedral effect: sweep (Cl_beta_Lambda ~ -CL*tan(L)/..), vertical tail height, wing-body position (mid-wing 0)
         CLtrim = self.m*G0/(max(self._q(M, h), 1.0)*S)
-        Cl_b = -0.04*CLtrim/0.1*np.tan(w["sweep_le"])*0.25 + Cy_b_v*self.z_v/b*(-1) - 0.02
+        Cl_b = -0.04*CLtrim/0.1*np.tan(w["sweep_le"])*0.25 + Cy_b_v*self.z_v/b - 0.02      # Rev E: sign fixed (fin above CG: Cy_b_v<0 gives NEGATIVE, stabilising Cl_b); earlier revisions had an extra (-1)
         # damping (strip-theory style, low confidence)
         Cl_p = -(cla_w/12)*(1+3*w["taper"])/(1+w["taper"])*0.5
-        Cn_r = 2*Cy_b_v*(lv/b)**2*(-1) * (1) - 0.01
+        Cn_r = 2*Cy_b_v*(lv/b)**2 - 0.01      # Rev E: sign fixed (fin yaw damping is NEGATIVE Cn_r; Cy_b_v<0). Earlier revisions had an extra (-1), giving a spurious unstable Dutch roll
         Cl_r = 0.1*CLtrim + 0.0
         Cn_p = -0.05*CLtrim
         # lateral control: differential tail (taileron) + rudder
         Cl_da = -0.5*cla_t*(ht["area"]/S)*(self.x_t-self.x_cg)*0 - 0.5*cla_t*(ht["area"]/S)*(ht["semi"]*0.6/b)*eta
         Cn_dr = -Cy_b_v*lv/b*0.9*0.6/0.9     # rudder 60 % chord effectiveness vs all-moving fin
+        tf = d.p.get("tipfins")
+        if tf:   # Rev E.4: outboard up/down fin pairs replace the centre fin (params/tipfins.json, fin thread PR #40): side-force slope per fin, rolling arm = height above the wing plane
+            Cy_i, Cn_i, Cl_i, Cr_i, Cd_i = 0.0, 0.0, 0.0, 0.0, 0.0
+            for f in tf["fins"]:
+                hf = f["height_m"]; Af = f["area_m2"]; lam = f["taper"]; crf = f["root_chord_m"]; ar_f = hf*hf/Af
+                mac_f = (2/3)*crf*(1+lam+lam*lam)/(1+lam); ym = hf*(1+2*lam)/(3*(1+lam)); x_f = f["x_le_root_m"]+np.tan(np.radians(f["sweep_le_deg"]))*ym+0.40*mac_f; z_f = f["vertical_sign"]*ym
+                cy = -_cla_surface(M, ar_f, np.radians(f["sweep_le_deg"]), lam)*(Af/S)*0.9; l_f = x_f-self.x_cg
+                Cy_i += cy; Cn_i += -cy*l_f/b; Cl_i += cy*z_f/b; Cr_i += 2*cy*(l_f/b)**2
+                if f["role"] == "up": Cd_i += -cy*l_f/b*0.9*0.6/0.9
+            Cn_b += Cn_i-Cn_b_v; Cy_b += Cy_i-Cy_b_v; Cl_b += Cl_i-Cy_b_v*self.z_v/b; Cn_r += Cr_i-2*Cy_b_v*(lv/b)**2; Cn_dr = Cd_i; Cn_b_v = Cn_i
         return dict(M=M, CLa_wb=CLa_wb, CLa_t=CLa_t, CLa=CLa, CLd=CL_d, Cm_a=Cm_a, Cm_d=Cm_d, Cm_q=Cm_q, SM=SM, x_ac=x_ac,
                     Cm_B=Cm_B, Cn_b=Cn_b, Cn_b_v=Cn_b_v, Cn_b_B=Cn_b_B, Cy_b=Cy_b, Cl_b=Cl_b, Cl_p=Cl_p, Cn_r=Cn_r, Cl_r=Cl_r, Cn_p=Cn_p,
                     Cl_da=Cl_da, Cn_dr=Cn_dr, CLtrim=CLtrim)

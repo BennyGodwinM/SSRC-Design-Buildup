@@ -1,0 +1,9 @@
+tbase 1.1
+tctl 1.1 0 tc35 tipfin_tc=0.035
+tctl 1.1 0 tc30 tipfin_tc=0.030
+tatt 1.1 0 4
+tctl 1.1 0 elev10 elevon=10
+tctl 1.1 0 ail10 aileron=10
+tctl 1.1 0 rud10 rudder=10
+tatt 1.1 4 0
+tatt 1.1 -2 0

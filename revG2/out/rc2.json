@@ -1,17 +1,17 @@
 {
- "bill_ex_C01": 23.22878953556485,
+ "bill_ex_C01": 23.348789535564848,
  "mass": {
   "policy_F": {
-   "growth": 1.6659403553125705,
-   "p50": 24.798847423546736,
-   "p80": 25.777448536536415,
-   "p_le_25": 0.57337
+   "growth": 1.6779403553125705,
+   "p50": 24.925347565747586,
+   "p80": 25.89591123352467,
+   "p_le_25": 0.52725
   },
   "audited": {
-   "growth": 1.087284118659884,
-   "p50": 24.20282000365758,
-   "p80": 24.91114478960015,
-   "p_le_25": 0.82397
+   "growth": 1.099284118659884,
+   "p50": 24.335847662774764,
+   "p80": 25.04559357489638,
+   "p_le_25": 0.78667
   }
  },
  "dash": [
@@ -130,216 +130,216 @@
    "cfg": "A 6% rating",
    "reynolds": "none",
    "basis": "policy_F",
-   "p_mass": 0.57337,
+   "p_mass": 0.52725,
    "dash": 0.37922077922077924,
-   "joint": 0.16833291336
+   "joint": 0.15479276657142857
   },
   {
    "h": 8000,
    "cfg": "A 6% rating",
    "reynolds": "none",
    "basis": "audited",
-   "p_mass": 0.82397,
+   "p_mass": 0.78667,
    "dash": 0.37922077922077924,
-   "joint": 0.24190535015999998
+   "joint": 0.23095462433142858
   },
   {
    "h": 8000,
    "cfg": "A 6% rating",
    "reynolds": "mid",
    "basis": "policy_F",
-   "p_mass": 0.57337,
+   "p_mass": 0.52725,
    "dash": 0.3142857142857143,
-   "joint": 0.13950878436
+   "joint": 0.12828715585714284
   },
   {
    "h": 8000,
    "cfg": "A 6% rating",
    "reynolds": "mid",
    "basis": "audited",
-   "p_mass": 0.82397,
+   "p_mass": 0.78667,
    "dash": 0.3142857142857143,
-   "joint": 0.20048320115999999
+   "joint": 0.19140759961714288
   },
   {
    "h": 8000,
    "cfg": "A 6% rating",
    "reynolds": "full",
    "basis": "policy_F",
-   "p_mass": 0.57337,
+   "p_mass": 0.52725,
    "dash": 0.21818181818181817,
-   "joint": 0.09684907344000002
+   "joint": 0.089058852
   },
   {
    "h": 8000,
    "cfg": "A 6% rating",
    "reynolds": "full",
    "basis": "audited",
-   "p_mass": 0.82397,
+   "p_mass": 0.78667,
    "dash": 0.21818181818181817,
-   "joint": 0.13917842064
+   "joint": 0.13287800304000003
   },
   {
    "h": 8000,
    "cfg": "B R-lite 8%+Cv",
    "reynolds": "none",
    "basis": "policy_F",
-   "p_mass": 0.55601,
+   "p_mass": 0.50904,
    "dash": 0.7428571428571429,
-   "joint": 0.31976421048000003
+   "joint": 0.29275152192000004
   },
   {
    "h": 8000,
    "cfg": "B R-lite 8%+Cv",
    "reynolds": "none",
    "basis": "audited",
-   "p_mass": 0.81067,
+   "p_mass": 0.77011,
    "dash": 0.7428571428571429,
-   "joint": 0.46622048616
+   "joint": 0.4428942215657143
   },
   {
    "h": 8000,
    "cfg": "B R-lite 8%+Cv",
    "reynolds": "mid",
    "basis": "policy_F",
-   "p_mass": 0.55601,
+   "p_mass": 0.50904,
    "dash": 0.6311688311688312,
-   "joint": 0.27168777324000004
+   "joint": 0.24873643296
   },
   {
    "h": 8000,
    "cfg": "B R-lite 8%+Cv",
    "reynolds": "mid",
    "basis": "audited",
-   "p_mass": 0.81067,
+   "p_mass": 0.77011,
    "dash": 0.6311688311688312,
-   "joint": 0.3961243990800001
+   "joint": 0.3763052302114286
   },
   {
    "h": 8000,
    "cfg": "B R-lite 8%+Cv",
    "reynolds": "full",
    "basis": "policy_F",
-   "p_mass": 0.55601,
+   "p_mass": 0.50904,
    "dash": 0.5064935064935064,
-   "joint": 0.2180210526
+   "joint": 0.19960331039999996
   },
   {
    "h": 8000,
    "cfg": "B R-lite 8%+Cv",
    "reynolds": "full",
    "basis": "audited",
-   "p_mass": 0.81067,
+   "p_mass": 0.77011,
    "dash": 0.5064935064935064,
-   "joint": 0.31787760419999994
+   "joint": 0.30197333288571426
   },
   {
    "h": 9000,
    "cfg": "A 6% rating",
    "reynolds": "none",
    "basis": "policy_F",
-   "p_mass": 0.57337,
+   "p_mass": 0.52725,
    "dash": 0.6033057851239669,
-   "joint": 0.2678023621636364
+   "joint": 0.24626121954545455
   },
   {
    "h": 9000,
    "cfg": "A 6% rating",
    "reynolds": "none",
    "basis": "audited",
-   "p_mass": 0.82397,
+   "p_mass": 0.78667,
    "dash": 0.6033057851239669,
-   "joint": 0.3848494207090909
+   "joint": 0.3674278114363636
   },
   {
    "h": 9000,
    "cfg": "A 6% rating",
    "reynolds": "mid",
    "basis": "policy_F",
-   "p_mass": 0.57337,
+   "p_mass": 0.52725,
    "dash": 0.4380165289256198,
-   "joint": 0.1944318519818182
+   "joint": 0.17879239227272728
   },
   {
    "h": 9000,
    "cfg": "A 6% rating",
    "reynolds": "mid",
    "basis": "audited",
-   "p_mass": 0.82397,
+   "p_mass": 0.78667,
    "dash": 0.4380165289256198,
-   "joint": 0.2794112232545455
+   "joint": 0.26676265761818174
   },
   {
    "h": 9000,
    "cfg": "A 6% rating",
    "reynolds": "full",
    "basis": "policy_F",
-   "p_mass": 0.57337,
+   "p_mass": 0.52725,
    "dash": 0.24793388429752067,
-   "joint": 0.11005576527272727
+   "joint": 0.10120324090909091
   },
   {
    "h": 9000,
    "cfg": "A 6% rating",
    "reynolds": "full",
    "basis": "audited",
-   "p_mass": 0.82397,
+   "p_mass": 0.78667,
    "dash": 0.24793388429752067,
-   "joint": 0.1581572961818182
+   "joint": 0.1509977307272727
   },
   {
    "h": 9000,
    "cfg": "B R-lite 8%+Cv",
    "reynolds": "none",
    "basis": "policy_F",
-   "p_mass": 0.55601,
+   "p_mass": 0.50904,
    "dash": 0.8705234159779615,
-   "joint": 0.3747183903272727
+   "joint": 0.34306334312727277
   },
   {
    "h": 9000,
    "cfg": "B R-lite 8%+Cv",
    "reynolds": "none",
    "basis": "audited",
-   "p_mass": 0.81067,
+   "p_mass": 0.77011,
    "dash": 0.8705234159779615,
-   "joint": 0.5463444137454545
+   "joint": 0.5190093336
   },
   {
    "h": 9000,
    "cfg": "B R-lite 8%+Cv",
    "reynolds": "mid",
    "basis": "policy_F",
-   "p_mass": 0.55601,
+   "p_mass": 0.50904,
    "dash": 0.7327823691460055,
-   "joint": 0.31542750578181816
+   "joint": 0.2887811685818182
   },
   {
    "h": 9000,
    "cfg": "B R-lite 8%+Cv",
    "reynolds": "mid",
    "basis": "audited",
-   "p_mass": 0.81067,
+   "p_mass": 0.77011,
    "dash": 0.7327823691460055,
-   "joint": 0.4598975128363636
+   "joint": 0.4368876035999999
   },
   {
    "h": 9000,
    "cfg": "B R-lite 8%+Cv",
    "reynolds": "full",
    "basis": "policy_F",
-   "p_mass": 0.55601,
+   "p_mass": 0.50904,
    "dash": 0.5619834710743802,
-   "joint": 0.24190680894545455
+   "joint": 0.22147127214545456
   },
   {
    "h": 9000,
    "cfg": "B R-lite 8%+Cv",
    "reynolds": "full",
    "basis": "audited",
-   "p_mass": 0.81067,
+   "p_mass": 0.77011,
    "dash": 0.5619834710743802,
-   "joint": 0.35270335570909095
+   "joint": 0.3350566584
   }
  ],
  "D": {

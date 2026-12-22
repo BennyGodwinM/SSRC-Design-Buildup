@@ -16,11 +16,11 @@
    "taper": 0.1
   },
   "fin_area": 0.11,
-  "fuel_kg": 4.9,
+  "fuel_kg": 4.95,
   "fuel_bulge_m": 0.0,
   "engine_tail_gap_m": 0.72
  },
- "note": "Rev G.2 rc2b (11:58Z): rc2 with tank 4.9 kg from six-DOF 20 s-burn mission fuel 4.41 kg (6% rating, k 1.22; ~4.43 at k 1.24) + 0.15 ground + 0.30 reserve. Fits the 5.0 kg volume (no shell growth).",
+ "note": "Rev G.2 rc4 (12:40Z): tank 4.95 kg = six-DOF mission fuel 4.49 kg at k 1.24 (6% rating, 20 s burn) + 0.15 ground + 0.30 reserve; G17 plug booked; dash on six-DOF criterion (revG2/rc4.py).",
  "levers_exclude": [
   "X1"
  ],
@@ -41,7 +41,8 @@
   "G13",
   "G14",
   "G15",
-  "G16"
+  "G16",
+  "G17"
  ],
  "engine_model": "P550RG",
  "mass_length_m": 2.5,

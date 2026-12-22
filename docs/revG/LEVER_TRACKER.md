@@ -42,3 +42,15 @@ Housekeeping for G.2: fix "Rev E" name fields in params/ssrc1_revG*.json and ana
 ## Six-DOF fuel (08:29Z, prelim, PR #80 branch, P550 deck, full Reynolds loss, 8 km close-in racetrack)
 Burn 4.21 + 0.15 ground idle = 4.36 kg; with 0.10 unusable + 60 s idle reserve tank about 4.8 kg nominal (5.5 kg is 0.7 kg over before dispersions). Breakdown: takeoff 0.10, climb 2.12, accel 0.36 (reheat 11.7 s), dash 0.32, idle descent 0.83, landing 0.42. 28 kPa cap held in climb/descent; at M1.05 27.4 kPa only if reheat trimmed near M1.06. Reheat about 12 s supports the short-duty module.
 G.2 candidate: tank 4.8-5.0 kg (size at fuel MC P90, policy to be stated). TK row becomes credible at 5.0 kg (-0.56). Candidate on basis F: structure firm + ST3 + tank 5.0, no M5: MTOW shift -0.60, P(<=25) 45 %, joint 43/41/37 % (basis A 79/76/68, D 36/34/31).
+
+## ABM-1 replaces M5 and M6 (08:40Z, customengine/abm, PR #92 7d683b3)
+M5 (0.5 m, 2.36 kg) withdrawn: 2 % film bleed gives effectiveness < 0.05, liner peaks about 1,380 K, 6 mm gutters hold flame only at the top of the wake-factor range. ABM-1: 127 mm liner, 0.40 m burner, 0.72 m total, one 18 mm V-gutter, fuel only to r = 57 mm, 0.5 mm IN625 heat-sink liner, 15 s, no film; net 2.79 kg (gross P10-P90 2.94-3.32). Booked in G.2 as P08 = 3.09 kg (2.79 + 0.30 relight/controller as before; 2.79 already holds 0.10 relight + 0.10 controller, up to 0.20 may be double counted: resolve with the afterburner thread). Optional blanket +0.25.
+Visible factors in the joint: P(flame holds) 0.72 (ASSUMED log-uniform wake factor 0.2-3.6, ABM-1 needs k >= 0.49; the rig replaces it), P(wall < 1,400 K) 0.99 (peak 1,157 K, P90 1,228 K, two analytical methods sharing one heat-transfer coefficient).
+Basis F, joint at M1.05 8 km none/mid/full Reynolds (mass x dash, then x flame x wall):
+| G.2 case | MTOW P50 | P(<=25) | mass x dash | with flame and wall |
+|---|---:|---:|---|---|
+| structure firm, ST3, ABM-1, tank 5.0 | 24.91 | 53 % | 50/48/43 | 36/35/31 |
+| same, tank 5.5 kept | 25.47 | 34 % | 32/30/27 | 23/22/19 |
+| same, tank 4.8 | 24.77 | 58 % | 55/53/47 | 39/38/34 |
+| tank 5.0 and ABM-1 blanket +0.25 | 25.16 | 44 % | 42/40/36 | 30/29/26 |
+Both reports agree the unmeasured items (flame stability, burner efficiency, 6 % rating, Reynolds loss) now carry more of the risk than mass.

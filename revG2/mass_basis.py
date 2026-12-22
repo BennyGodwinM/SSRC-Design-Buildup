@@ -55,3 +55,15 @@ for nm, dm, ds in CASES:
 out["joint_table"] = J
 json.dump(out, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "out", "mass_basis.json"), "w"), indent=1)
 for r in J: print(r["case"][:50], {k: (round(v["p_mass"], 2), [round(x, 2) for x in v["joint"]]) for k, v in r.items() if isinstance(v, dict)})
+
+# ---- G.2 ABM-1 cases (customengine/abm, 08:40Z): module row P08 3.32 -> 3.09 (ABM-1 net 2.79 + 0.30 relight/controller as before; the 2.79 already holds 0.10 relight + 0.10 controller, so up to 0.20 may be double counted)
+# visible factors: P_flame 0.72 and P_wall 0.99 (ABM report joint 0.48 = flame x wall x dash 0.99 x mass 0.67; flame prior log-uniform k 0.2-3.6 is ASSUMED, ABM-1 needs k >= 0.49 -> 0.69), dash and mass from this file
+PF_, PW_ = 0.72, 0.99
+G2 = []
+for nm, dm in (("G.2: structure firm -0.146, ST3 +0.104, ABM-1 -0.23, tank 5.0 -0.56", -0.146+0.104-0.23-0.56), ("same, tank 5.5 kg kept", -0.146+0.104-0.23), ("same, tank 4.8 kg (-0.7)", -0.146+0.104-0.23-0.70),
+               ("tank 5.0 and ABM-1 +0.25 blanket", -0.146+0.104-0.23+0.25-0.56)):
+    pm = {bk: float(((B[bk]+dm) <= 25).mean()) for bk in ("A_closure_flat0.77", "D_policy_growth", "F_lumpy_policy_mean")}
+    G2.append(dict(case=nm, shift=dm, p_mass=pm, p50_F=float(np.percentile(B["F_lumpy_policy_mean"]+dm, 50)), p_dash=dash_fin, P_flame=PF_, P_wall=PW_,
+                   joint_F=[pm["F_lumpy_policy_mean"]*x for x in dash_fin], joint_F_full=[pm["F_lumpy_policy_mean"]*x*PF_*PW_ for x in dash_fin]))
+out["g2_abm"] = G2; json.dump(out, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "out", "mass_basis.json"), "w"), indent=1)
+for r in G2: print(r["case"], round(r["p50_F"], 2), {k: round(v, 2) for k, v in r["p_mass"].items()}, [round(x, 2) for x in r["joint_F"]], [round(x, 2) for x in r["joint_F_full"]])

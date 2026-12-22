@@ -1,0 +1,97 @@
+{
+ "meta": {
+  "hw": 0.004,
+  "cfg": {
+   "Y_IN": 0.076,
+   "CAPN": 8,
+   "PATCH": 16,
+   "PATCH_XI0": 0.34,
+   "PATCH_Y0": 0.15,
+   "PATCH_Y1": 0.25,
+   "WELL": 0,
+   "WELL_X": [
+    2.057,
+    2.113
+   ],
+   "WELL_Y": [
+    0.087,
+    0.143
+   ],
+   "WELL_R": 0.008,
+   "DBL_PLIES": 0,
+   "RIM_PLIES": 0,
+   "RIM_W": 0.024,
+   "DBL_X": [
+    2.03,
+    2.14
+   ],
+   "DBL_Y": [
+    0.06,
+    0.18
+   ],
+   "H_FAR": 0.0035,
+   "H_SLOT": 0.004,
+   "STRIP_LOAD": 1,
+   "GEAR_KG": 0.3,
+   "KFIN": 1.0
+  },
+  "nodes": 3923,
+  "tris": 3756
+ },
+ "results": {
+  "LC1": {
+   "FI_global_nonfin": 0.2601591495957403,
+   "FI_raw_global_nonfin": 1.0830948338985233,
+   "where_global": [
+    2.1311,
+    0.0838,
+    "L",
+    "s+8x0"
+   ],
+   "FI_root_zone_info": 0.31666018553171105,
+   "sumRF": [
+    0.0,
+    -0.0,
+    -402.2
+   ],
+   "applied_Fz": 493.1,
+   "t_s": 19
+  },
+  "LC5": {
+   "FI_global_nonfin": 0.9301898124642617,
+   "FI_raw_global_nonfin": 3.674549031653482,
+   "where_global": [
+    2.1311,
+    0.0838,
+    "L",
+    "s+8x0"
+   ],
+   "FI_root_zone_info": 1.1128039263619076,
+   "sumRF": [
+    0.0,
+    -0.0,
+    -792.0
+   ],
+   "applied_Fz": 880.4,
+   "t_s": 16
+  },
+  "FIN+LC8": {
+   "FI_global_nonfin": 1.3755143557725016,
+   "FI_raw_global_nonfin": 2.4414412025496612,
+   "where_global": [
+    2.178,
+    0.1893,
+    "U",
+    "s+16x0"
+   ],
+   "FI_root_zone_info": 0.36544387282881413,
+   "sumRF": [
+    -23.3,
+    -533.4,
+    -613.7
+   ],
+   "applied_Fz": 598.9,
+   "t_s": 16
+  }
+ }
+}

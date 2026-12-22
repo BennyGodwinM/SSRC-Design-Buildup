@@ -1,0 +1,13 @@
+{
+ "skin_FI_max": 135.48390401176303,
+ "skin_FI_at_xyz": [
+  1.731,
+  0.0725,
+  -0.0639
+ ],
+ "pedestal_ref_disp_mm": null,
+ "nodes": 4412,
+ "elems": 4340,
+ "belems": 0,
+ "mesh": "63x70"
+}

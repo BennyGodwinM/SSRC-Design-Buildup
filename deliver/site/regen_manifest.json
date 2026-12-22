@@ -1,13 +1,13 @@
 {
  "facts": {
-  "mass.total": "51.6 lb (23.40 kg)",
+  "mass.total": "51.3 lb (23.29 kg)",
   "mass.growth": "3.7 lb (1.68 kg)",
-  "mass.margin": "-0.2 lb (-0.08 kg)",
+  "mass.margin": "0.1 lb (0.03 kg)",
   "mass.mc_p10": "52.0 lb (23.58 kg)",
-  "mass.mc_p50": "55.1 lb (24.99 kg)",
-  "mass.mc_p80": "57.2 lb (25.96 kg)",
+  "mass.mc_p50": "54.8 lb (24.88 kg)",
+  "mass.mc_p80": "57.0 lb (25.85 kg)",
   "mass.mc_p90": "58.2 lb (26.41 kg)",
-  "mass.p_le25": "50 %",
+  "mass.p_le25": "55 %",
   "mass.p_le26": "84 %",
   "mass.mc_n": "40,000",
   "mass.engine": "20.2 lb (9.18 kg)",
@@ -31,7 +31,7 @@
   "mc.pboom3": "78 %",
   "mc.pboom4": "92 %",
   "mc.pboom5": "92 %",
-  "fuel.tank": "10.9 lb (4.95 kg)",
+  "fuel.tank": "10.5 lb (4.75 kg)",
   "gear.xm": "6.82 ft (2.08 m)",
   "gear.xn": "0.98 ft (0.30 m)",
   "gear.H": "0.85 ft (0.26 m)",
@@ -652,15 +652,15 @@
   "g2.fuel.p99": "11.2 lb (5.1 kg)",
   "g2.qcap": "28 kPa",
   "mass.bill_exc01": "51.3 lb (23.27 kg)",
-  "g2c.bill": "51.6 lb (23.40 kg)",
+  "g2c.bill": "51.3 lb (23.29 kg)",
   "g2c.pol.growth": "3.7 lb (1.68 kg)",
-  "g2c.pol.p50": "55.1 lb (24.99 kg)",
-  "g2c.pol.p80": "57.2 lb (25.96 kg)",
-  "g2c.pol.p_le25": "50 %",
-  "g2c.aud.growth": "2.4 lb (1.10 kg)",
-  "g2c.aud.p50": "53.8 lb (24.39 kg)",
-  "g2c.aud.p80": "55.3 lb (25.10 kg)",
-  "g2c.aud.p_le25": "77 %",
+  "g2c.pol.p50": "54.8 lb (24.88 kg)",
+  "g2c.pol.p80": "57.0 lb (25.85 kg)",
+  "g2c.pol.p_le25": "55 %",
+  "g2c.aud.growth": "2.5 lb (1.11 kg)",
+  "g2c.aud.p50": "53.5 lb (24.29 kg)",
+  "g2c.aud.p80": "55.1 lb (25.00 kg)",
+  "g2c.aud.p_le25": "80 %",
   "g2c.D8": "115 lbf (510 N)",
   "g2c.D9": "100 lbf (444 N)",
   "g2c.dash.a.h8.none": "38 %",
@@ -751,20 +751,85 @@
   "rc4.joint.b2.full.pol": "32 %",
   "rc4.joint.b2.full.aud": "46 %",
   "rc4.kBE": "1.31",
-  "rc5.drag8": "PENDING (rc5)",
-  "rc5.drag9": "PENDING (rc5)",
-  "rc5.dash.a.mid": "PENDING (rc5)",
-  "rc5.dash.b.mid": "PENDING (rc5)",
-  "rc5.joint.a.mid": "PENDING (rc5)",
-  "rc5.joint.b.mid": "PENDING (rc5)",
-  "rc5.kscale": "PENDING (rc5)",
+  "rc5.dash.k10.a.none": "100 %",
+  "rc5.joint.k10.a.none.pol": "42 %",
+  "rc5.joint.k10.a.none.aud": "62 %",
+  "rc5.dash.k10.a.mid": "100 %",
+  "rc5.joint.k10.a.mid.pol": "42 %",
+  "rc5.joint.k10.a.mid.aud": "62 %",
+  "rc5.dash.k10.a.full": "100 %",
+  "rc5.joint.k10.a.full.pol": "42 %",
+  "rc5.joint.k10.a.full.aud": "62 %",
+  "rc5.dash.k10.b.none": "100 %",
+  "rc5.joint.k10.b.none.pol": "44 %",
+  "rc5.joint.k10.b.none.aud": "64 %",
+  "rc5.dash.k10.b.mid": "100 %",
+  "rc5.joint.k10.b.mid.pol": "44 %",
+  "rc5.joint.k10.b.mid.aud": "64 %",
+  "rc5.dash.k10.b.full": "100 %",
+  "rc5.joint.k10.b.full.pol": "44 %",
+  "rc5.joint.k10.b.full.aud": "64 %",
+  "rc5.dash.k11.a.none": "99 %",
+  "rc5.joint.k11.a.none.pol": "42 %",
+  "rc5.joint.k11.a.none.aud": "62 %",
+  "rc5.dash.k11.a.mid": "98 %",
+  "rc5.joint.k11.a.mid.pol": "41 %",
+  "rc5.joint.k11.a.mid.aud": "61 %",
+  "rc5.dash.k11.a.full": "96 %",
+  "rc5.joint.k11.a.full.pol": "41 %",
+  "rc5.joint.k11.a.full.aud": "60 %",
+  "rc5.dash.k11.b.none": "100 %",
+  "rc5.joint.k11.b.none.pol": "44 %",
+  "rc5.joint.k11.b.none.aud": "64 %",
+  "rc5.dash.k11.b.mid": "100 %",
+  "rc5.joint.k11.b.mid.pol": "44 %",
+  "rc5.joint.k11.b.mid.aud": "64 %",
+  "rc5.dash.k11.b.full": "99 %",
+  "rc5.joint.k11.b.full.pol": "44 %",
+  "rc5.joint.k11.b.full.aud": "63 %",
+  "rc5.dash.k124.a.none": "83 %",
+  "rc5.joint.k124.a.none.pol": "35 %",
+  "rc5.joint.k124.a.none.aud": "52 %",
+  "rc5.dash.k124.a.mid": "76 %",
+  "rc5.joint.k124.a.mid.pol": "32 %",
+  "rc5.joint.k124.a.mid.aud": "47 %",
+  "rc5.dash.k124.a.full": "63 %",
+  "rc5.joint.k124.a.full.pol": "27 %",
+  "rc5.joint.k124.a.full.aud": "39 %",
+  "rc5.dash.k124.b.none": "97 %",
+  "rc5.joint.k124.b.none.pol": "43 %",
+  "rc5.joint.k124.b.none.aud": "62 %",
+  "rc5.dash.k124.b.mid": "93 %",
+  "rc5.joint.k124.b.mid.pol": "41 %",
+  "rc5.joint.k124.b.mid.aud": "59 %",
+  "rc5.dash.k124.b.full": "87 %",
+  "rc5.joint.k124.b.full.pol": "39 %",
+  "rc5.joint.k124.b.full.aud": "55 %",
+  "rc5.dash.a.none": "100 %",
+  "rc5.joint.a.none": "42 %",
+  "rc5.dash.a.mid": "100 %",
+  "rc5.joint.a.mid": "42 %",
+  "rc5.dash.a.full": "100 %",
+  "rc5.joint.a.full": "42 %",
+  "rc5.dash.b.none": "100 %",
+  "rc5.joint.b.none": "44 %",
+  "rc5.dash.b.mid": "100 %",
+  "rc5.joint.b.mid": "44 %",
+  "rc5.dash.b.full": "100 %",
+  "rc5.joint.b.full": "44 %",
+  "rc5.drag8": "92 lbf (409 N)",
+  "rc5.drag8exp": "89 lbf (396 N)",
+  "rc5.drag8top": "103 lbf (459 N)",
+  "rc5.drag9": "not run (8 km only)",
+  "rc5.kscale": "not used in rc5",
+  "rc5.bill_c01": "52.6 lb (23.84 kg)",
   "g2c.c01": "1.2 lb (0.55 kg)",
-  "g2c.tank": "10.9 lb (4.95 kg)",
+  "g2c.tank": "10.5 lb (4.75 kg)",
   "g2c.module": "6.5 lb (2.96 kg)",
-  "g2c.gear_chute": "4.3 lb (1.94 kg)",
-  "g2c.bill_c01": "52.8 lb (23.95 kg)",
-  "g2c.margin_pol": "-0.2 lb (-0.08 kg)",
-  "g2c.margin_aud": "1.1 lb (0.50 kg)",
+  "g2c.gear_chute": "4.3 lb (1.96 kg)",
+  "g2c.bill_c01": "52.6 lb (23.84 kg)",
+  "g2c.margin_pol": "0.1 lb (0.03 kg)",
+  "g2c.margin_aud": "1.3 lb (0.60 kg)",
   "g2c.k": "1.24",
   "g2c.drag_g0": "99 lbf (440 N)",
   "g2c.drag_f2": "110 lbf (491 N)",
@@ -1014,224 +1079,224 @@
   [
    "NOTE",
    "Mass source",
-   "bill and growth read revG2/out/rc4.json (rc4, tank 4.95 kg); analysis/revG2_*.json is the G.2 provisional chain (bill 23.82 kg) and is used only for geometry and history; docs/revG/REV_G2_RC2.md quotes a bill ex-C01 of 24.03 kg at rc2 (tank 5.6 kg), which rc2b to rc4 superseded"
+   "bill and growth read revG2/out/rc5_k10.json (rc5, tank 4.75 kg); analysis/revG2_*.json is the G.2 provisional chain (bill 23.82 kg) and is used only for geometry and history; docs/revG/REV_G2_RC2.md quotes a bill ex-C01 of 24.03 kg at rc2 (tank 5.6 kg), which rc2b to rc4 superseded"
   ],
   [
    "NOTE",
-   "Drag, dash and joint UNDER REVIEW",
-   "closed-base suction found in part of the 3-D Euler CFD behind the x1.87 recalibration (REV_G2_RC4.md 13:15Z and 13:25Z); rc2c and rc4 dash and joint tables are history; slots rc5.* take the corrected numbers"
+   "Drag basis",
+   "rc5 dash drag is the CAD jet-on CFD (409 N booked); the rc2c to rc4 chain recalibration (x1.87) was withdrawn after closed-base suction was found; old dash tables are history (REV_G2_RC4.md, REV_G2_RC5.md)"
   ],
   [
    "NOTE",
    "Hand-typed values",
-   "tank 4.95 kg, module 2.96 kg, gear plus chute 1.94 kg, C01 0.55 kg, drag 440/491/357 N, x1.87 are typed from docs/revG/REV_G2_RC2.md and REV_G2_RC4.md (g2c.* lit rows in facts.py)"
+   "tank 4.75 kg, module 2.96 kg, gear plus chute 1.96 kg, C01 0.55 kg, drag 409/396/459 N (rc5) and 440/491/357 N, x1.87 (history) are typed from docs/revG/REV_G2_RC2.md and REV_G2_RC5.md (g2c.* lit rows in facts.py)"
   ],
   [
-   "AWAITING G.2 rc4",
+   "AWAITING G.2 rc5",
    "chapter requirements (base:flighttest/chapter_requirements.json)",
-   "text baseline Rev E, committed 2026-12-18 48a4414; owner must rerun on Rev G.2 rc4"
+   "text baseline Rev E, committed 2026-12-18 48a4414; owner must rerun on Rev G.2 rc5"
   ],
   [
-   "AWAITING G.2 rc4",
+   "AWAITING G.2 rc5",
    "chapter config (base:models/master/chapter.json)",
-   "text baseline Rev E, committed 2026-12-18 ac36519; owner must rerun on Rev G.2 rc4"
+   "text baseline Rev E, committed 2026-12-18 ac36519; owner must rerun on Rev G.2 rc5"
   ],
   [
-   "AWAITING G.2 rc4",
+   "AWAITING G.2 rc5",
    "chapter cfd (base:cfd/revE_sweep/chapter.json)",
-   "text baseline Rev E, committed 2026-12-19 f27b43e; owner must rerun on Rev G.2 rc4"
+   "text baseline Rev E, committed 2026-12-19 f27b43e; owner must rerun on Rev G.2 rc5"
   ],
   [
-   "AWAITING G.2 rc4",
+   "AWAITING G.2 rc5",
    "chapter lowspeed (base:lowspeed/chapter.json)",
-   "text baseline Rev E, committed 2026-12-18 568dd78; owner must rerun on Rev G.2 rc4"
+   "text baseline Rev E, committed 2026-12-18 568dd78; owner must rerun on Rev G.2 rc5"
   ],
   [
-   "AWAITING G.2 rc4",
+   "AWAITING G.2 rc5",
    "chapter inlet_nozzle (base:inlet_nozzle/chapter.json)",
-   "text baseline Rev E, committed 2026-12-18 d7253a9; owner must rerun on Rev G.2 rc4"
+   "text baseline Rev E, committed 2026-12-18 d7253a9; owner must rerun on Rev G.2 rc5"
   ],
   [
-   "AWAITING G.2 rc4",
+   "AWAITING G.2 rc5",
    "chapter sc (base:docs/revE/chapter_sc.json)",
-   "text baseline Rev E, committed 2026-12-19 231f7cd; owner must rerun on Rev G.2 rc4"
+   "text baseline Rev E, committed 2026-12-19 231f7cd; owner must rerun on Rev G.2 rc5"
   ],
   [
-   "AWAITING G.2 rc4",
+   "AWAITING G.2 rc5",
    "chapter canard (base:canard/chapter.json)",
-   "text baseline Rev E, committed 2026-12-18 da58c44; owner must rerun on Rev G.2 rc4"
+   "text baseline Rev E, committed 2026-12-18 da58c44; owner must rerun on Rev G.2 rc5"
   ],
   [
-   "AWAITING G.2 rc4",
+   "AWAITING G.2 rc5",
    "chapter sas (mass:docs/sas/chapter.json)",
-   "text baseline Rev E, committed 2026-12-19 e6e3df0; owner must rerun on Rev G.2 rc4"
+   "text baseline Rev E, committed 2026-12-19 e6e3df0; owner must rerun on Rev G.2 rc5"
   ],
   [
-   "AWAITING G.2 rc4",
+   "AWAITING G.2 rc5",
    "chapter structures_wing (base:wingstruct/chapter.json)",
-   "text baseline Rev E, committed 2026-12-18 e93e2af; owner must rerun on Rev G.2 rc4"
+   "text baseline Rev E, committed 2026-12-18 e93e2af; owner must rerun on Rev G.2 rc5"
   ],
   [
-   "AWAITING G.2 rc4",
+   "AWAITING G.2 rc5",
    "chapter fuselage_structure (base:fuselage/chapter.json)",
-   "text baseline Rev ?, committed 2026-12-18 fa3b9f8; owner must rerun on Rev G.2 rc4"
+   "text baseline Rev ?, committed 2026-12-18 fa3b9f8; owner must rerun on Rev G.2 rc5"
   ],
   [
-   "AWAITING G.2 rc4",
+   "AWAITING G.2 rc5",
    "chapter joints_fittings (base:joints/chapter.json)",
-   "text baseline Rev ?, committed 2026-12-18 f9ada47; owner must rerun on Rev G.2 rc4"
+   "text baseline Rev ?, committed 2026-12-18 f9ada47; owner must rerun on Rev G.2 rc5"
   ],
   [
-   "AWAITING G.2 rc4",
+   "AWAITING G.2 rc5",
    "chapter fin (base:fin/chapter.json)",
-   "text baseline Rev E, committed 2026-12-18 2bc43fb; owner must rerun on Rev G.2 rc4"
+   "text baseline Rev E, committed 2026-12-18 2bc43fb; owner must rerun on Rev G.2 rc5"
   ],
   [
-   "AWAITING G.2 rc4",
+   "AWAITING G.2 rc5",
    "chapter fin_baseline (base:finbase/chapter.json)",
-   "text baseline Rev E, committed 2026-12-18 6a5128a; owner must rerun on Rev G.2 rc4"
+   "text baseline Rev E, committed 2026-12-18 6a5128a; owner must rerun on Rev G.2 rc5"
   ],
   [
-   "AWAITING G.2 rc4",
+   "AWAITING G.2 rc5",
    "chapter fin_tips (base:fintips/chapter.json)",
-   "text baseline Rev ?, committed 2026-12-18 4adf58d; owner must rerun on Rev G.2 rc4"
+   "text baseline Rev ?, committed 2026-12-18 4adf58d; owner must rerun on Rev G.2 rc5"
   ],
   [
-   "AWAITING G.2 rc4",
+   "AWAITING G.2 rc5",
    "chapter flutter (base:aeroelastics/chapter.json)",
-   "text baseline Rev E, committed 2026-12-18 fd5de61; owner must rerun on Rev G.2 rc4"
+   "text baseline Rev E, committed 2026-12-18 fd5de61; owner must rerun on Rev G.2 rc5"
   ],
   [
-   "AWAITING G.2 rc4",
+   "AWAITING G.2 rc5",
    "chapter flutter_dlm (base:aeroelastics/dlm/chapter.json)",
-   "text baseline Rev E, committed 2026-12-18 124d57c; owner must rerun on Rev G.2 rc4"
+   "text baseline Rev E, committed 2026-12-18 124d57c; owner must rerun on Rev G.2 rc5"
   ],
   [
-   "AWAITING G.2 rc4",
+   "AWAITING G.2 rc5",
    "chapter avionics (base:avionics/chapter.json)",
-   "text baseline Rev E, committed 2026-12-18 1980b2b; owner must rerun on Rev G.2 rc4"
+   "text baseline Rev E, committed 2026-12-18 1980b2b; owner must rerun on Rev G.2 rc5"
   ],
   [
-   "AWAITING G.2 rc4",
+   "AWAITING G.2 rc5",
    "chapter fuel_thermal (base:fuel_thermal/chapter.json)",
-   "text baseline Rev E, committed 2026-12-18 c97a7fe; owner must rerun on Rev G.2 rc4"
+   "text baseline Rev E, committed 2026-12-18 c97a7fe; owner must rerun on Rev G.2 rc5"
   ],
   [
-   "AWAITING G.2 rc4",
+   "AWAITING G.2 rc5",
    "chapter mission (base:mission/chapter.json)",
-   "text baseline Rev E, committed 2026-12-18 3ec7226; owner must rerun on Rev G.2 rc4"
+   "text baseline Rev E, committed 2026-12-18 3ec7226; owner must rerun on Rev G.2 rc5"
   ],
   [
-   "AWAITING G.2 rc4",
+   "AWAITING G.2 rc5",
    "chapter manufacturing (base:mfg/chapter.json)",
-   "text baseline Rev E, committed 2026-12-18 a4ca0ec; owner must rerun on Rev G.2 rc4"
+   "text baseline Rev E, committed 2026-12-18 a4ca0ec; owner must rerun on Rev G.2 rc5"
   ],
   [
-   "AWAITING G.2 rc4",
+   "AWAITING G.2 rc5",
    "chapter test (base:flighttest/chapter.json)",
-   "text baseline Rev E, committed 2026-12-18 48a4414; owner must rerun on Rev G.2 rc4"
+   "text baseline Rev E, committed 2026-12-18 48a4414; owner must rerun on Rev G.2 rc5"
   ],
   [
-   "AWAITING G.2 rc4",
+   "AWAITING G.2 rc5",
    "chapter risks (base:flighttest/chapter_risks.json)",
-   "text baseline Rev ?, committed 2026-12-18 48a4414; owner must rerun on Rev G.2 rc4"
+   "text baseline Rev ?, committed 2026-12-18 48a4414; owner must rerun on Rev G.2 rc5"
   ],
   [
-   "AWAITING G.2 rc4",
+   "AWAITING G.2 rc5",
    "section 4 Aerodynamics model, theory and drag buildup",
    "numbers from Rev G.0/G.1 results (g1 fact set); awaiting its Rev G.2 (provisional) rerun, not wrong as a Rev G.1 reference"
   ],
   [
-   "AWAITING G.2 rc4",
+   "AWAITING G.2 rc5",
    "section 5 CFD: OpenFOAM, VLM and DUST",
    "numbers from Rev G.0/G.1 results (g1 fact set); awaiting its Rev G.2 (provisional) rerun, not wrong as a Rev G.1 reference"
   ],
   [
-   "AWAITING G.2 rc4",
+   "AWAITING G.2 rc5",
    "section 6 Propulsion: JetCat P550, ABM-1 R-lite reheat, 6 to 8 % rating and the bench-test gates",
    "numbers from Rev G.0/G.1 results (g1 fact set); awaiting its Rev G.2 (provisional) rerun, not wrong as a Rev G.1 reference"
   ],
   [
-   "AWAITING G.2 rc4",
+   "AWAITING G.2 rc5",
    "section 7 Stability and control",
-   "describes Rev F.2 subsystems (f2 fact set); awaiting its Rev G.2 rc4 rerun, not wrong as a Rev F.2 reference"
+   "describes Rev F.2 subsystems (f2 fact set); awaiting its Rev G.2 rc5 rerun, not wrong as a Rev F.2 reference"
   ],
   [
-   "AWAITING G.2 rc4",
+   "AWAITING G.2 rc5",
    "section 8 Flight control and stability augmentation",
-   "describes Rev F.2 subsystems (f2 fact set); awaiting its Rev G.2 rc4 rerun, not wrong as a Rev F.2 reference"
+   "describes Rev F.2 subsystems (f2 fact set); awaiting its Rev G.2 rc5 rerun, not wrong as a Rev F.2 reference"
   ],
   [
-   "AWAITING G.2 rc4",
+   "AWAITING G.2 rc5",
    "section 9 Structures, joints and FEA",
    "numbers from Rev G.0/G.1 results (g1 fact set); awaiting its Rev G.2 (provisional) rerun, not wrong as a Rev G.1 reference"
   ],
   [
-   "AWAITING G.2 rc4",
+   "AWAITING G.2 rc5",
    "section 10 Aeroelasticity and flutter",
    "numbers from Rev G.0/G.1 results (g1 fact set); awaiting its Rev G.2 (provisional) rerun, not wrong as a Rev G.1 reference"
   ],
   [
-   "AWAITING G.2 rc4",
+   "AWAITING G.2 rc5",
    "section 11 Mass, center of gravity and the 55 lb rule",
-   "describes Rev F.2 subsystems (f2 fact set); awaiting its Rev G.2 rc4 rerun, not wrong as a Rev F.2 reference"
+   "describes Rev F.2 subsystems (f2 fact set); awaiting its Rev G.2 rc5 rerun, not wrong as a Rev F.2 reference"
   ],
   [
-   "AWAITING G.2 rc4",
+   "AWAITING G.2 rc5",
    "section 12 Performance: thrust-to-drag at Mach 1.05, 8 to 9 km, and the dash probability",
    "numbers from Rev G.0/G.1 results (g1 fact set); awaiting its Rev G.2 (provisional) rerun, not wrong as a Rev G.1 reference"
   ],
   [
-   "AWAITING G.2 rc4",
+   "AWAITING G.2 rc5",
    "section 14 Avionics, servos, power and FPV",
    "numbers from Rev G.0/G.1 results (g1 fact set); awaiting its Rev G.2 (provisional) rerun, not wrong as a Rev G.1 reference"
   ],
   [
-   "AWAITING G.2 rc4",
+   "AWAITING G.2 rc5",
    "section 15 Fuel system and thermal: P550 with a separate reheat fuel circuit",
    "numbers from Rev G.0/G.1 results (g1 fact set); awaiting its Rev G.2 (provisional) rerun, not wrong as a Rev G.1 reference"
   ],
   [
-   "AWAITING G.2 rc4",
+   "AWAITING G.2 rc5",
    "section 16 Six-DOF flight simulation on the P550 vehicle",
    "numbers from Rev G.0/G.1 results (g1 fact set); awaiting its Rev G.2 (provisional) rerun, not wrong as a Rev G.1 reference"
   ],
   [
-   "AWAITING G.2 rc4",
+   "AWAITING G.2 rc5",
    "section 17 CAD assembly and drawing set",
    "numbers from Rev G.0/G.1 results (g1 fact set); awaiting its Rev G.2 (provisional) rerun, not wrong as a Rev G.1 reference"
   ],
   [
-   "AWAITING G.2 rc4",
+   "AWAITING G.2 rc5",
    "section 18 Manufacturing and build procedures",
    "numbers from Rev G.0/G.1 results (g1 fact set); awaiting its Rev G.2 (provisional) rerun, not wrong as a Rev G.1 reference"
   ],
   [
-   "AWAITING G.2 rc4",
+   "AWAITING G.2 rc5",
    "section 19 Program cost and schedule for a team of three",
    "numbers from Rev G.0/G.1 results (g1 fact set); awaiting its Rev G.2 (provisional) rerun, not wrong as a Rev G.1 reference"
   ],
   [
-   "AWAITING G.2 rc4",
+   "AWAITING G.2 rc5",
    "section 23 Build and assembly procedures",
    "numbers from Rev G.0/G.1 results (g1 fact set); awaiting its Rev G.2 (provisional) rerun, not wrong as a Rev G.1 reference"
   ],
   [
-   "AWAITING G.2 rc4",
+   "AWAITING G.2 rc5",
    "section 23A Whole-aircraft assembly sequence, weigh-as-you-build and mass properties",
    "numbers from Rev G.0/G.1 results (g1 fact set); awaiting its Rev G.2 (provisional) rerun, not wrong as a Rev G.1 reference"
   ],
   [
-   "AWAITING G.2 rc4",
+   "AWAITING G.2 rc5",
    "section 24 Test procedures and flight test plan",
-   "describes Rev F.2 subsystems (f2 fact set); awaiting its Rev G.2 rc4 rerun, not wrong as a Rev F.2 reference"
+   "describes Rev F.2 subsystems (f2 fact set); awaiting its Rev G.2 rc5 rerun, not wrong as a Rev F.2 reference"
   ],
   [
-   "AWAITING G.2 rc4",
+   "AWAITING G.2 rc5",
    "section 24A Integrated test ladder, flight test plan and campaign risk",
    "numbers from Rev G.0/G.1 results (g1 fact set); awaiting its Rev G.2 (provisional) rerun, not wrong as a Rev G.1 reference"
   ]
  ],
- "build": "ad69552",
+ "build": "ba65da0",
  "date": "2026-12-22"
 }

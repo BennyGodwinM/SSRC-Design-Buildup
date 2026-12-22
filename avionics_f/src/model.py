@@ -8,7 +8,10 @@ SRC = {
  "DA15N": "Volz DA 15-N datasheet https://www.unmannedsystemstechnology.com/wp-content/uploads/2016/01/DA-15-N-Datasheet.pdf",
  "DA22": "servodatabase.com Volz DA 22-30-4128 https://servodatabase.com/servo/volz/da-22-30-4128 ; DA 22-12-2615 https://servodatabase.com/servo/volz/da-22-12-2615",
  "HV70": "HobbyKing 9imod BLS-HV70KG-180 listing https://hobbyking.com/9imod-bls-hv70kg-180-hv-10-15v-waterproof-180-mg-metal-cased-digital-brushless-car-truck-robotic-servo-70kg-0-09sec-83g.html",
- "P28A": "Molicel INR18650-P28A via nkon.nl https://www.nkon.nl/en/rechargeable/li-ion/18650-size/molicel-inr18650-p28a-2800mah-35a.html (46 g, 2.8 Ah, 35 A)",
+ "P42A": "Molicel INR21700-P42A https://www.18650batterystore.com/products/molicel-p42a (70 g max, 4.0 Ah min, 45 A, 21.55 x 70.15 mm)",
+ "35E": "Samsung INR18650-35E https://www.18650batterystore.com/products/samsung-35e-18650-3500mah-8a-battery (50 g max, 8 A)",
+ "O4": "DJI O4 Air Unit specs https://www.dji.com/o4-air-unit/specs (Pro: 32 g with camera, 155 deg, 15 ms, 15 km FCC, 7.4-26.4 V, -10 to 40 C)",
+ "ARDU_OSD": "ArduPilot OSD panels https://ardupilot.org/plane/docs/common-osd-overview.html; DisplayPort setup https://ardupilot.org/plane/docs/common-displayport.html; O4 report https://discuss.ardupilot.org/t/support-for-the-dji-04-air-unit-pro-and-goggles-3-with-ardupilot-fpv/131559",
  "M10Q": "Matek SAM-M10Q-5883 listing https://www.racedayquads.com/products/matek-sam-m10q-5883-gnss-gps-module (7.5 g); u-blox SAM-M10Q datasheet UBX-22013293 (500 m/s, 80 km limits)",
  "CUBE": "ArduPilot Cube Orange+ overview https://ardupilot.org/plane/docs/common-thecubeorange-overview.html (triple IMU, 14 PWM, 2 CAN)",
  "NEPP": "NASA NEPP M22759/32 finished diameters https://nepp.nasa.gov/npsl/wire/22759/22759_32.htm (mass computed from geometry here)",
@@ -50,4 +53,4 @@ def power(servo_set, V=11.0):
             I = s["I_idle"] + (s["I_stall"]-s["I_idle"])*T/pk; Ip = s["I_stall"]*0.6; Vs = V
         W += I*Vs; Wp += Ip*Vs
     return W, Wp
-LOGIC_AVG = [("Cube Orange+ + carrier", 3.0, 5.0), ("GNSS x2 (SAM-M10Q, 10 mA at 3 V each)", 0.1, 0.2), ("Air-data nodes x2", 1.2, 1.2), ("ELRS RX x3", 1.5, 2.4), ("Telemetry downlink", 1.5, 2.5), ("FTS board", 0.3, 3.0), ("Valve/chute release (hold)", 0.5, 4.0), ("CAN gyros x2", 0.1, 0.1)]
+LOGIC_AVG = [("Cube Orange+ + carrier", 3.0, 5.0), ("GNSS x2 (SAM-M10Q, 10 mA at 3 V each)", 0.1, 0.2), ("Air-data nodes x2", 1.2, 1.2), ("ELRS RX x3", 1.5, 2.4), ("Telemetry downlink", 1.5, 2.5), ("FTS board", 0.3, 3.0), ("Valve/chute release (hold)", 0.5, 4.0), ("CAN gyros x2", 0.1, 0.1), ("FPV: DJI O4 Air Unit Pro + camera (ASSUMED, no published power)", 9.0, 12.0)]

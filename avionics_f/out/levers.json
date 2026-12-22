@@ -27,41 +27,41 @@
  "energy": {
   "servo_hv70_W": 33.60788973638186,
   "servo_da15_W": 4.902712643678161,
-  "logic_W": 9.318181818181817,
-  "P_avg": 47.828784198241834,
-  "P_pk": 121.2840909090909
+  "logic_W": 19.545454545454543,
+  "P_avg": 58.05605692551457,
+  "P_pk": 134.92045454545453
  },
- "E_flight": 19.928660082600764,
- "E_need": 29.892990123901146,
+ "E_flight": 24.190023718964405,
+ "E_need": 36.28503557844661,
  "T_flight_h": 0.4166666666666667,
  "packs": {
   "(3, 1)": {
    "S": 3,
    "P": 1,
-   "kg": 0.17700000000000005,
-   "Wh_nom": 36.599999999999994,
-   "Wh_use": 33.048
+   "kg": 0.24300000000000005,
+   "Wh_nom": 45.3,
+   "Wh_use": 38.88
   },
   "(3, 2)": {
    "S": 3,
    "P": 2,
-   "kg": 0.3420000000000001,
-   "Wh_nom": 73.19999999999999,
-   "Wh_use": 66.096
+   "kg": 0.4740000000000001,
+   "Wh_nom": 90.6,
+   "Wh_use": 77.76
   },
   "(4, 1)": {
    "S": 4,
    "P": 1,
-   "kg": 0.23200000000000004,
-   "Wh_nom": 48.8,
-   "Wh_use": 44.064
+   "kg": 0.32000000000000006,
+   "Wh_nom": 60.4,
+   "Wh_use": 51.84
   },
   "(7, 1)": {
    "S": 7,
    "P": 1,
-   "kg": 0.3970000000000001,
-   "Wh_nom": 85.39999999999999,
-   "Wh_use": 77.11200000000001
+   "kg": 0.5510000000000002,
+   "Wh_nom": 105.7,
+   "Wh_use": 90.72
   }
  },
  "harness": {
@@ -371,6 +371,34 @@
     "note": ""
    },
    {
+    "id": "H22",
+    "frm": "PDB",
+    "to": "Dorsal FPV air unit: 12 V power",
+    "length_m": 1.2,
+    "cond": [
+     [
+      22,
+      2
+     ]
+    ],
+    "kg": 0.009907853211427918,
+    "note": "DJI O4 Pro 7.4-26.4 V input"
+   },
+   {
+    "id": "H23",
+    "frm": "FC SERIAL",
+    "to": "Dorsal FPV air unit: MSP DisplayPort UART",
+    "length_m": 1.2,
+    "cond": [
+     [
+      26,
+      3
+     ]
+    ],
+    "kg": 0.006424825779963916,
+    "note": "TX, RX, GND"
+   },
+   {
     "id": "H21",
     "frm": "Ground umbilical",
     "to": "PDB external power + CAN ground link",
@@ -389,11 +417,11 @@
     "note": "keeps pre-flight power off the packs"
    }
   ],
-  "wire_kg": 0.28837186508184126,
+  "wire_kg": 0.30470454407323305,
   "coax_kg": 0.006719999999999999,
   "conn_kg": 0.0461,
   "sleeve_kg": 0.02,
-  "total_kg": 0.3611918650818413,
+  "total_kg": 0.3775245440732331,
   "conn": [
    [
     "JST GH 4/6/8-pin pairs (FC, GNSS, RX, CAN)",
@@ -464,11 +492,11 @@
   },
   {
    "id": "L2",
-   "name": "Avionics packs: 2 x 7S1P P28A (0.702 kg) to 2 x 3S1P Samsung INR18650-35E (50 g, 3.4 Ah, 8 A) on a 12 V servo bus (no 28 V, no 12 V converter)",
-   "dkg": -0.34799999999999986,
-   "risk": "MEDIUM (usable 33 Wh vs need 30 Wh at 1.5x; 3S sag under servo stall)",
+   "name": "Avionics packs: 2 x 7S1P P28A (0.702 kg) to 2 x 3S1P Molicel INR21700-P42A (70 g, 4.0 Ah min, 45 A) on a 12 V servo bus (no 28 V, no 12 V converter)",
+   "dkg": -0.21599999999999986,
+   "risk": "MEDIUM (usable 39 Wh vs need 36 Wh at 1.5x; 3S sag under servo stall)",
    "confidence": "medium",
-   "evidence": "Flight load 48 W avg, 19.9 Wh for 25 min, x1.5 = 29.9 Wh; 3S1P 35E usable 33.0 Wh each (alone)",
+   "evidence": "Flight load 58 W avg, 24.2 Wh for 25 min, x1.5 = 36.3 Wh; 3S1P P42A usable 38.9 Wh each (alone)",
    "needs": "Bench current of HV70 (idle spec 0.4 A); ground umbilical for pre-flight; cell-level cutoff at 3.4 V/cell"
   },
   {
@@ -535,16 +563,25 @@
    "needs": "Weigh both carriers"
   },
   {
+   "id": "L8",
+   "name": "FPV system (new requirement): DJI O4 Air Unit Pro + camera 0.032, 2 antennas 0.004, dorsal GFRP fairing 0.012, mounts 0.012 ASSUMED; cabling is in the harness",
+   "dkg": 0.06,
+   "risk": "MEDIUM (temperature limit 40 C, power ASSUMED 9 W)",
+   "confidence": "medium",
+   "evidence": "O4 datasheet 32 g with camera; fairing and mounts ASSUMED",
+   "needs": "Bench BT-09, thermal soak, drag CFD"
+  },
+  {
    "id": "L7",
    "name": "Harness: bottom-up wire, coax, connectors and sleeving, NOT in the bom (S32 is fasteners/paint/potting)",
-   "dkg": 0.3611918650818413,
+   "dkg": 0.3775245440732331,
    "risk": "HIGH if left out (+0.2 kg is real)",
    "confidence": "medium",
    "evidence": "21 wire runs x NEPP finished diameters (+20 %% splices) plus coax and connectors",
    "needs": "Mass thread must add a harness line; trim by moving receivers aft with their antennas"
   }
  ],
- "gross": -1.1079999999999999,
- "net_with_harness": -0.7468081349181586,
+ "gross": -0.9159999999999999,
+ "net_with_harness": -0.5384754559267668,
  "sag_V": 0.9000000000000001
 }

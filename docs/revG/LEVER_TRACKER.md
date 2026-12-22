@@ -38,3 +38,7 @@ Delete chute (violates requirement, X1 excluded), brake deletion, engine casing 
 | SAS1 | Sideslip/fin-load limiter as a SAS requirement | 0 | REQUIREMENT for G.2 |
 | Q1 | 28 kPa cap adopted as operating limit | 0 | G.2 |
 Housekeeping for G.2: fix "Rev E" name fields in params/ssrc1_revG*.json and analysis/revG_eval.json.
+
+## Six-DOF fuel (08:29Z, prelim, PR #80 branch, P550 deck, full Reynolds loss, 8 km close-in racetrack)
+Burn 4.21 + 0.15 ground idle = 4.36 kg; with 0.10 unusable + 60 s idle reserve tank about 4.8 kg nominal (5.5 kg is 0.7 kg over before dispersions). Breakdown: takeoff 0.10, climb 2.12, accel 0.36 (reheat 11.7 s), dash 0.32, idle descent 0.83, landing 0.42. 28 kPa cap held in climb/descent; at M1.05 27.4 kPa only if reheat trimmed near M1.06. Reheat about 12 s supports the short-duty module.
+G.2 candidate: tank 4.8-5.0 kg (size at fuel MC P90, policy to be stated). TK row becomes credible at 5.0 kg (-0.56). Candidate on basis F: structure firm + ST3 + tank 5.0, no M5: MTOW shift -0.60, P(<=25) 45 %, joint 43/41/37 % (basis A 79/76/68, D 36/34/31).

@@ -45,7 +45,7 @@ rv = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..
 dk = lambda name: [rv[name]["dash_1.05_8000_%s_reynolds" % c] for c in ("no", "mid", "full")] if False else [rv[name]["dash_1.05_8000_no_reynolds"], rv[name]["dash_1.05_8000_mid_reynolds"], rv[name]["dash_1.05_8000_full_reynolds"]]
 dash_bill = dk("bill"); dash_fin = dk([k for k in rv if k.startswith("bookable")][0])   # fins deleted (-2.1 % drag)
 CASES = [("G.1 bill", 0.0, dash_bill), ("+ structure firm (hatches -0.17, fins -0.15, frames +0.08, aerogel +0.09, doubler/corner +0.004), fins out", -0.146, dash_fin),
-         ("+ conditional shell-as-structure -0.20", -0.346, dash_fin), ("+ M5 0.5 m module -0.60 (burner eff >= 0.72 unproven)", -0.946, dash_fin), ("+ tank 5.0 kg (-0.56)", -1.506, dash_fin), ("+ tank 4.5 kg (-1.12)", -2.066, dash_fin)]
+         ("+ conditional shell-as-structure -0.20", -0.346, dash_fin), ("G.2 candidate: structure firm + 24-ply fin patch +0.104 + tank 5.0 kg (-0.56), no M5", -0.602, dash_fin), ("+ M5 0.5 m module -0.60 (burner eff >= 0.72 unproven)", -0.946, dash_fin), ("+ tank 5.0 kg (-0.56)", -1.506, dash_fin), ("+ tank 4.5 kg (-1.12)", -2.066, dash_fin)]
 J = []
 for nm, dm, ds in CASES:
     row = dict(case=nm, shift_kg=dm, dash=ds)

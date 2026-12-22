@@ -4,6 +4,7 @@ num: 23
 title: Build and assembly procedures
 group: Program
 status: draft
+basis: F2
 blurb: Amateur-workshop layup, tooling, joints, gear and avionics installation, as written by the source threads. Gaps marked.
 links: [manufacturing, structures, cad]
 reqs: [R4]

@@ -4,15 +4,16 @@ num: 18
 title: Manufacturing and build procedures
 group: Program
 status: draft
+basis: F2
 blurb: Amateur-workshop process, composite process theory, layup schedules per part, tooling, cure cycle, DFM verdicts, COTS-first substitutions, inspection and the mass added back.
 chapters: [manufacturing]
 links: [cost, structures, cad]
 reqs: [R4]
 ---
-::key Bill mass, Rev F.2 | {{mass.total}}
+::key Bill mass, Rev F.2 | {{f2.mass.total}}
 ::key Structure bill: fuselage | {{j:base:analysis/revF2_budget.json#groups.2.kg|kg|2}}
 ::key Structure bill: wing, canard, fins | {{j:base:analysis/revF2_budget.json#groups.3.kg|kg|2}}
-::status The process plan is workable in a well-equipped amateur shop (vacuum bag, oven or hot box to 300 °F (150 °C), hobby CNC, freezer, outsourced waterjet and welding blanks) for every part except the thin titanium and Inconel aft tubes, the 0.6 mm titanium mount rings and the annular fuel bladders, which must be bought or machined elsewhere. The lean shell mass assumes a 120 g/m² cloth that has not been quoted. The recommended amateur-proof route adds about 0.3 kg (0.66 lb) against the structural lever totals, and 0.8 kg (1.8 lb) if everything goes wrong. The mass target is already missed (bill {{mass.total}} against the 55 lb rule), so every addition here widens the gap. Layup schedules in 18.4 are the design intent; proof-test levels and inspection acceptance in 18.7 are proposals of this package and have not been reviewed by the structures owner.
+::status The process plan is workable in a well-equipped amateur shop (vacuum bag, oven or hot box to 300 °F (150 °C), hobby CNC, freezer, outsourced waterjet and welding blanks) for every part except the thin titanium and Inconel aft tubes, the 0.6 mm titanium mount rings and the annular fuel bladders, which must be bought or machined elsewhere. The lean shell mass assumes a 120 g/m² cloth that has not been quoted. The recommended amateur-proof route adds about 0.3 kg (0.66 lb) against the structural lever totals, and 0.8 kg (1.8 lb) if everything goes wrong. The mass target is already missed (bill {{f2.mass.total}} against the 55 lb rule), so every addition here widens the gap. Layup schedules in 18.4 are the design intent; proof-test levels and inspection acceptance in 18.7 are proposals of this package and have not been reviewed by the structures owner.
 
 ## 18.1 Reference shop and COTS-first rule
 
@@ -139,6 +140,6 @@ The costed plan below is Rev E.3 (baseline cost $74,089 cash with P80 $98,532; l
 ::fig base:mfg/out/fig_gantt.png | [Rev E] Build schedule. | mfg/ (stale)
 ::fig base:mfg/out/fig_risk.png | [Rev E] Monte-Carlo cost distribution. | mfg/ (stale)
 
-::open Rerun the part list and hours at the Rev F.2 areas (wing {{geom.wing_area}}, canard {{geom.canard}}); the compact airframe changes every layup area and the prepreg quantity.
+::open Rerun the part list and hours at the Rev F.2 areas (wing {{f2.geom.wing_area}}, canard {{f2.geom.canard}}); the compact airframe changes every layup area and the prepreg quantity.
 ::open Replace each ASSUMED knock-down and cloth weight with coupon data (X1) and quotes before the structural build rule "build-ready" is declared met.
 ::open Per-part proof-test loads and acceptance numbers in 18.7 need the structures owner's agreement.

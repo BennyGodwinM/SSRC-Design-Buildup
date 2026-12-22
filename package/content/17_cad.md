@@ -4,6 +4,7 @@ num: 17
 title: CAD assembly and drawing set
 group: Program
 status: draft
+basis: F2
 blurb: Parametric CAD generated from the master geometry file; 96-sheet drawing set, STEP exports, mass reconciliation and interference check. What is modelled, what is not.
 links: [config, manufacturing, mass]
 ---
@@ -34,7 +35,7 @@ Sheets use third-angle projection [@ASMEY143]. The renderer builds hidden-line-r
 
 The stations that no workstream had frozen for Rev F.1 live in <code>cadasm/stations.json</code> so they can be edited without touching code: the main gear is placed at the master dash CG plus <i>x<sub>m</sub> − x<sub>cg</sub></i> = {{j:cad:cadasm/stations.json#xm_offset_from_cg|m|3}} (the gear E.6 choice of 2.08 m with CG at 1.766 m) unless an override is given, and the canard pivot sits at {{j:cad:cadasm/stations.json#canard_pivot_frac_root_chord|pct|1}} of the canard root chord. The gear station is still moving: the gear thread reports that the Rev F.2 stations differ (see section 13, mains at 1.91 to 1.93 m with a tail bumper or a 1.4× canard).
 
-The Rev F.2 geometry that this section must follow is: wing {{geom.wing_area}}, span {{geom.span}}, canard {{geom.canard}}, fin {{geom.fin}} and CG at {{geom.xcg}} (from <code>analysis/revF2_eval.json</code>).
+The Rev F.2 geometry that this section must follow is: wing {{f2.geom.wing_area}}, span {{f2.geom.span}}, canard {{f2.geom.canard}}, fin {{f2.geom.fin}} and CG at {{f2.geom.xcg}} (from <code>analysis/revF2_eval.json</code>).
 
 ## 17.3 What the model contains
 
@@ -75,7 +76,7 @@ The set has a general series (D-000 index, D-001 general arrangement, D-002 thre
 | Landing gear | {{j:cad:cadasm/out/model.json#mass.rows.11.cad_kg|kg|2}} | {{j:cad:cadasm/out/model.json#mass.rows.11.bom_kg|kg|2}} | {{j:cad:cadasm/out/model.json#mass.rows.11.delta_kg|kg|2}} |
 | Avionics, servos, power | {{j:cad:cadasm/out/model.json#mass.rows.12.cad_kg|kg|2}} | {{j:cad:cadasm/out/model.json#mass.rows.12.bom_kg|kg|2}} | {{j:cad:cadasm/out/model.json#mass.rows.12.delta_kg|kg|2}} |
 
-The 13 modelled groups sum to {{j:cad:cadasm/out/model.json#mass.cad_modelled_kg|kg|2}} against {{j:cad:cadasm/out/model.json#mass.bom_modelled_kg|kg|2}} in the bill for the same rows. A further {{j:cad:cadasm/out/model.json#mass.unmodelled_kg|kg|2}} of bill rows (longerons, joints, shock units, retract actuators, fasteners, hatch patches, fuel feed and hopper) have no geometry, giving {{j:cad:cadasm/out/model.json#mass.cad_plus_unmod_kg|kg|2}} against the dry bill of {{j:cad:cadasm/out/model.json#mass.bom_dry_kg|kg|2}} in that file. Two groups are worth reading: the CAD canard and tip fins are far lighter than their bill rows probably because the model carries only skin and core while the bill includes fittings and shafts (not checked), and the avionics envelopes are boxes, not hardware. This CAD file's bill totals {{j:cad:cadasm/out/model.json#mass.bom_total_kg|kg|2}} at takeoff, which is not the Rev F.2 bill of {{mass.total}}: the CAD was run before the Rev F.2 mass freeze.
+The 13 modelled groups sum to {{j:cad:cadasm/out/model.json#mass.cad_modelled_kg|kg|2}} against {{j:cad:cadasm/out/model.json#mass.bom_modelled_kg|kg|2}} in the bill for the same rows. A further {{j:cad:cadasm/out/model.json#mass.unmodelled_kg|kg|2}} of bill rows (longerons, joints, shock units, retract actuators, fasteners, hatch patches, fuel feed and hopper) have no geometry, giving {{j:cad:cadasm/out/model.json#mass.cad_plus_unmod_kg|kg|2}} against the dry bill of {{j:cad:cadasm/out/model.json#mass.bom_dry_kg|kg|2}} in that file. Two groups are worth reading: the CAD canard and tip fins are far lighter than their bill rows probably because the model carries only skin and core while the bill includes fittings and shafts (not checked), and the avionics envelopes are boxes, not hardware. This CAD file's bill totals {{j:cad:cadasm/out/model.json#mass.bom_total_kg|kg|2}} at takeoff, which is not the Rev F.2 bill of {{f2.mass.total}}: the CAD was run before the Rev F.2 mass freeze.
 
 ## 17.6 What is unverified
 

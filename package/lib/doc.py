@@ -77,6 +77,8 @@ def load_section(path, missing):
         else: buf.append(ln)
         i += 1
     flush(); t = 0
+    if meta.get("basis") == "F2" and facts.PKG_REV != "F2":
+        blocks.insert(0, {"t": "note", "text": f"Rev F.2 reference. This section still describes the Rev F.2 (P1000) subsystems and its numbers are read from the f2 fact set. It is awaiting its {facts.REV_LABEL} rerun; the {facts.REV_LABEL} baseline candidate is described in sections 1 and 11B."})
     for b in blocks:
         if b["t"] == "table": t += 1; b["n"] = f'{sec.num}.{t}'
     return sec

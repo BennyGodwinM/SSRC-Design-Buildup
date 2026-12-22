@@ -4,6 +4,7 @@ num: 24
 title: Test procedures and flight test plan
 group: Program
 status: draft
+basis: F2
 blurb: Bench tests, gear tests, thrust rig, GVT and the flight-test ladder, as collected from source threads. Gaps marked.
 chapters: [test]
 links: [test, propulsion, avionics]

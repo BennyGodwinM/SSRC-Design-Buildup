@@ -4,6 +4,7 @@ num: 14
 title: Avionics, servos, power and FPV
 group: Systems
 status: draft
+basis: F2
 blurb: Hinge moments and servo sizing, power and pack energy, FPV link budget, wiring, packaging and bench tests, with honest margins.
 chapters: [avionics]
 links: [sas, mass, fuel_thermal]

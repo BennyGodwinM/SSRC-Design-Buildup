@@ -4,6 +4,7 @@ num: 9
 title: Structures, joints and FEA
 group: Structures
 status: draft
+basis: F2
 blurb: Load cases and V-n, beam, shell and laminate theory, wing, canard, fuselage and tip-fin checks, joints, margins of safety with Monte-Carlo, weight levers.
 chapters: [structures_wing, fuselage_structure, joints_fittings, canard, fin, fin_baseline, fin_tips]
 links: [mass, aeroelastics, manufacturing]
@@ -17,11 +18,11 @@ reqs: [R4, R7]
 
 ## 9.1 What is being designed
 
-The airframe is a small delta wing (area {{geom.wing_area}}, span {{geom.span}}, aspect ratio {{geom.ar}}) with two pivoting elevon panels per side, a canard of {{geom.canard}}, tip fins, a thin-gauge sandwich fuselage around a single turbojet, and a hot aft tube. Design mass is the bill total of {{mass.total}} against the 55 lb (25 kg) boom rule; **the weight rule is not met** and every structural lever below is judged against that gap (section 11). Structure is built in an amateur workshop with commercial off-the-shelf (COTS) parts first: CFRP plate for frames and doublers, bought tube for gear legs, bought bearings, M3 fasteners, bought fuel bladders. Section 18 gives the processes.
+The airframe is a small delta wing (area {{f2.geom.wing_area}}, span {{f2.geom.span}}, aspect ratio {{f2.geom.ar}}) with two pivoting elevon panels per side, a canard of {{f2.geom.canard}}, tip fins, a thin-gauge sandwich fuselage around a single turbojet, and a hot aft tube. Design mass is the bill total of {{f2.mass.total}} against the 55 lb (25 kg) boom rule; **the weight rule is not met** and every structural lever below is judged against that gap (section 11). Structure is built in an amateur workshop with commercial off-the-shelf (COTS) parts first: CFRP plate for frames and doublers, bought tube for gear legs, bought bearings, M3 fasteners, bought fuel bladders. Section 18 gives the processes.
 
 Bill masses: fuselage structure {{j:base:analysis/revF2_budget.json#groups.2.kg|kg|2}}; wing, canard and tip fins {{j:base:analysis/revF2_budget.json#groups.3.kg|kg|2}}; landing gear {{j:base:analysis/revF2_budget.json#groups.4.kg|kg|2}}.
 
-::open Source conflict: the structures thread (PR #76) used the Rev F.1 geometry (canard 0.045 m², 6 ply wing skin of 0.75 mm); the Rev F.2 evaluation here has a canard of {{geom.canard}}. The structural checks below carry both, and the canard is rechecked by scaling only (section 9.9).
+::open Source conflict: the structures thread (PR #76) used the Rev F.1 geometry (canard 0.045 m², 6 ply wing skin of 0.75 mm); the Rev F.2 evaluation here has a canard of {{f2.geom.canard}}. The structural checks below carry both, and the canard is rechecked by scaling only (section 9.9).
 
 ## 9.2 Load cases and the V-n diagram
 
@@ -33,12 +34,12 @@ The gust lines use the Pratt formula for the incremental load factor [@Pratt],
 
 $$ \Delta n = \frac{K_g\,\rho\,U_e\,V\,a\,S}{2W}, \qquad K_g = \frac{0.88\,\mu_g}{5.3+\mu_g}, \qquad \mu_g = \frac{2W/S}{\rho\,\bar c\,a\,g} $$
 
-with <i>a</i> the lift-curve slope. For this low-aspect-ratio delta the Helmbold slope is used, <i>a</i> = 2π<i>AR</i> / (2+√(4+<i>AR</i>²)) [@Helmbold]. The trimmed <i>C<sub>L,max</sub></i> is {{land.clmax}} (canard-authority limited, not wing stall), the wing loading is {{j:base:analysis/revF2_eval.json#geom.wing_load_psf|x|1}} lbf/ft², and the dash is M1.1 at 9.8 to 16.4 kft (3 to 5 km).
+with <i>a</i> the lift-curve slope. For this low-aspect-ratio delta the Helmbold slope is used, <i>a</i> = 2π<i>AR</i> / (2+√(4+<i>AR</i>²)) [@Helmbold]. The trimmed <i>C<sub>L,max</sub></i> is {{f2.land.clmax}} (canard-authority limited, not wing stall), the wing loading is {{j:base:analysis/revF2_eval.json#geom.wing_load_psf|x|1}} lbf/ft², and the dash is M1.1 at 9.8 to 16.4 kft (3 to 5 km).
 
 ::gen struct.vn | V-n diagram at sea level from the Rev F.2 bill mass, wing area and trimmed CLmax. Dashed lines: Pratt gust lines (subsonic lift slope, drawn to M0.9). VD is M1.3 at sea level. | analysis/revF2_budget.json, revF2_eval.json
 ::fig base:wingstruct/figs/fig2_vn.png | [Rev E] V-n diagram from the wing thread, 0.80 of lift on the wing; the +6 g limit is reached above 195 kt and the gust line peaks near 4.6 g close to Mach 1. | wingstruct/ (stale)
 
-The sea-level corner speed is high because the trimmed lift coefficient is only {{land.clmax}}: the airframe reaches +6 g only above about 230 kt, so the corner case (LC1) is flown at high dynamic pressure, which is why a delta wing of this size is stiffness and flutter limited rather than lift limited. The Rev E wing chapter lists the sizing cases below (source: wingstruct chapter TBL 2.1, Rev E.6 mass 61.5 lb; numbers hand-typed from that table, STALE until rerun at the Rev F.2 mass).
+The sea-level corner speed is high because the trimmed lift coefficient is only {{f2.land.clmax}}: the airframe reaches +6 g only above about 230 kt, so the corner case (LC1) is flown at high dynamic pressure, which is why a delta wing of this size is stiffness and flutter limited rather than lift limited. The Rev E wing chapter lists the sizing cases below (source: wingstruct chapter TBL 2.1, Rev E.6 mass 61.5 lb; numbers hand-typed from that table, STALE until rerun at the Rev F.2 mass).
 
 | Case | n (g) | Mach | q lbf/ft² (Pa) | Exposed-panel force lbf (N) | Hinge moment lbf-in (N·m) |
 |---|---|---|---|---|---|

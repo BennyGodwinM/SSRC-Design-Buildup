@@ -4,6 +4,7 @@ num: 23A
 title: Whole-aircraft assembly sequence, weigh-as-you-build and mass properties
 group: Program
 status: draft
+basis: F2
 blurb: Step-by-step build order for a team of 3 in an amateur workshop, hold points, COTS versus made, and mass checkpoints against the Rev F.2 bill.
 links: [build, manufacturing, mass, gear]
 reqs: [R4]

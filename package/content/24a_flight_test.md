@@ -4,6 +4,7 @@ num: 24A
 title: Integrated test ladder, flight test plan and campaign risk
 group: Program
 status: draft
+basis: F2
 blurb: Component to Boom-attempt test ladder with go/no-go gates, flight cards, envelope expansion, wind limits, emergencies, data plan, risk register and Monte-Carlo of the campaign.
 links: [testplan, test, propulsion, avionics, gear, sixdof, cost]
 ---

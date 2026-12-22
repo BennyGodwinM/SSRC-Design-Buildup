@@ -4,12 +4,13 @@ num: 10
 title: Aeroelasticity and flutter
 group: Structures
 status: draft
+basis: F2
 blurb: Typical-section theory, Theodorsen and doublet-lattice methods, flutter speed margin, modal analysis, fin installation stiffness and the ground vibration test plan.
 chapters: [flutter, flutter_dlm]
 links: [structures, sas]
 reqs: [R10]
 ---
-::key Minimum flutter ratio, Rev F.2 screen | {{flutter.min}}
+::key Minimum flutter ratio, Rev F.2 screen | {{f2.flutter.min}}
 ::key Wing screen ratio | {{j:base:analysis/revF2_eval.json#flutter.wing.ratio|x|2}}
 ::key Canard screen ratio | {{j:base:analysis/revF2_eval.json#flutter.canard.ratio|x|2}}
 ::status The Rev F.2 screen gives a wing flutter speed ratio of {{j:base:analysis/revF2_eval.json#flutter.wing.ratio|x|2}} and a canard ratio of {{j:base:analysis/revF2_eval.json#flutter.canard.ratio|x|2}}, above the 1.15 criterion (1.53 if the transonic dip is allowed for as 1.15/0.75). These are screens, not clearance: the doublet-lattice runs and structure modes are Rev E (wing 6 to 10 ply skins, no tip fins in the baseline) and have not been redone at the F.2 geometry; no ground vibration test (GVT) has been done. The thin item is the tip-fin installed first mode (needs at least 67 Hz installed, measured only by GVT).
@@ -98,6 +99,6 @@ The Rev E placard recommendation is Mach 1.3 above 10,000 ft and a dynamic-press
 
 Any measured frequency 10 % below prediction, or any new mode under 60 Hz in a lifting surface, triggers a model update and a rerun of the flutter and divergence cases before taxi. Instrumentation (hand-typed from the GVT plan): 24 triaxial accelerometers of at most 2 g each, impact hammer, 10 lbf (44 N) shaker, 32 data channels at ≥ 5 kHz.
 
-::open Rerun the DLM at the Rev F.2 geometry (wing {{geom.wing_area}}, canard {{geom.canard}}) with the tip fins, then add the transonic band M0.95 to 1.05 by a CFD-coupled check or flight test with a stepped-envelope buildup.
+::open Rerun the DLM at the Rev F.2 geometry (wing {{f2.geom.wing_area}}, canard {{f2.geom.canard}}) with the tip fins, then add the transonic band M0.95 to 1.05 by a CFD-coupled check or flight test with a stepped-envelope buildup.
 ::open GVT executes on hardware: installed fin f1, fuselage 1B, free-play of every moving surface, damping.
 ::open The 0.75 transonic-dip knock-down and the 1 % modal damping are ASSUMED; both move the margin directly.

@@ -63,7 +63,7 @@ def build(secs, cited, ctx, outdir):
 <p style="max-width:680px">Master page for the SSRC-1 design package: one page per discipline and subsystem, with theory, method, inputs, results with uncertainty, and open items. Every number on these pages is read from the workstream outputs at build time (<code>python3 package/build.py</code>). Units are US customary with SI in parentheses.</p>
 <div class="keys">{cards}</div>
 <h2>What does not close yet</h2><ul>{honest}</ul>
-<p><a class="btn" href="report/report.html">NTRS-style report (HTML)</a><a class="btn" href="report/SSRC1_RevF_Detailed_Design_Report.pdf">Report (PDF)</a><a class="btn" href="decks.html">Slide decks</a><a class="btn" href="matrix.html">Requirements to evidence</a><a class="btn" href="status.html">Stale and conflicting numbers</a></p>
+<p><a class="btn" href="report/report.html">NTRS-style report (HTML)</a><a class="btn" href="report/SSRC1_Detailed_Design_Report.pdf">Report (PDF)</a><a class="btn" href="decks.html">Slide decks</a><a class="btn" href="matrix.html">Requirements to evidence</a><a class="btn" href="status.html">Stale and conflicting numbers</a></p>
 <input class="q" id="q" placeholder="search the package (mass, T/D, flutter, gear...)"><div id="res"></div>
 {gh}
 <footer><span class="wm" style="font-size:13px;color:var(--tx)">Benny</span><span>{ctx["date"]}</span><span>build {ctx["build"]}</span></footer></div>'''

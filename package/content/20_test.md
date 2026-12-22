@@ -4,6 +4,7 @@ num: 20
 title: Test programme and flight operations
 group: Program
 status: draft
+basis: F2
 blurb: Why and in what order to test, thrust rig, bench and structural tests, GVT, taxi, the flight ladder with go/no-go gates and range path. Procedures live in sections 23 and 24.
 chapters: [test]
 links: [propulsion, avionics, risks, testplan, cost]
@@ -67,7 +68,7 @@ The rig has two phases. Phase A is a static stand on a concrete pad with load ce
 
 $$ H_1(\omega) = \frac{S_{FX}(\omega)}{S_{FF}(\omega)}, $$
 
-and the measured frequencies are compared with the finite-element and flutter models; a mode-shape match is scored with the modal assurance criterion, <i>MAC = |φ<sub>a</sub><sup>T</sup>φ<sub>e</sub>|² / ((φ<sub>a</sub><sup>T</sup>φ<sub>a</sub>)(φ<sub>e</sub><sup>T</sup>φ<sub>e</sub>))</i>. The measured frequencies update the flutter screen of section 10, whose minimum ratio is {{flutter.min}} against the 1.15 criterion, so a large downward shift in the fin or canard mode is the signal to stop. The plan is in 24.3; the cost model gives a {{j:cost:cost/out/results.json#events.p_gvt.p|pct|0}} chance of a finding that needs a modification.
+and the measured frequencies are compared with the finite-element and flutter models; a mode-shape match is scored with the modal assurance criterion, <i>MAC = |φ<sub>a</sub><sup>T</sup>φ<sub>e</sub>|² / ((φ<sub>a</sub><sup>T</sup>φ<sub>a</sub>)(φ<sub>e</sub><sup>T</sup>φ<sub>e</sub>))</i>. The measured frequencies update the flutter screen of section 10, whose minimum ratio is {{f2.flutter.min}} against the 1.15 criterion, so a large downward shift in the fin or canard mode is the signal to stop. The plan is in 24.3; the cost model gives a {{j:cost:cost/out/results.json#events.p_gvt.p|pct|0}} chance of a finding that needs a modification.
 
 ## 20.5 Ground and taxi tests
 
@@ -92,6 +93,6 @@ A supersonic radio-controlled attempt at 4 to 5 km above ground is not covered b
 ::open Flight-test plan with go/no-go gates is not written (section 24 gaps); the table in 20.6 lists the structure only.
 ::open Range, airspace and the legal route for a supersonic attempt at 4 to 5 km: unknown, ASSUMED cost and lead time in the cost plan; P(attempt flown) assumes the route is granted.
 ::open Per-flight loss and repeat rates in the campaign model (stage table in section 19.2) are ASSUMED and no common-cause failure is modelled, so the campaign probabilities are upper bounds until the first subsonic flights give real rates.
-::open Rig thresholds quoted here use the Rev E drag table; they shift with the Rev F.2 drag and mass ({{td.h4.m1p1}} T/D at M1.1, 4 km in the F.2 table) and must be recomputed before the rig runs.
+::open Rig thresholds quoted here use the Rev E drag table; they shift with the Rev F.2 drag and mass ({{f2.td.h4.m1p1}} T/D at M1.1, 4 km in the F.2 table) and must be recomputed before the rig runs.
 ::open GVT acceptance criteria (frequency shift, MAC) are not set.
 ::open Instrumentation and data plan for the flights (what is logged, how the aero and thrust models are updated) is a gap in section 24.

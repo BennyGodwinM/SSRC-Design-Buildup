@@ -4,21 +4,22 @@ num: 11
 title: Mass, center of gravity and the 55 lb rule
 group: Vehicle
 status: draft
+basis: F2
 blurb: Bottom-up bill, growth allowance, Monte-Carlo MTOW and sensitivity. Does not close.
 links: [performance, gear]
 reqs: [R1, R7]
 ---
-::key MTOW bill | {{mass.total}}
+::key MTOW bill | {{f2.mass.total}}
 ::key Boom rule | {{fuel.cap_rule}}
-::key Margin after growth | {{mass.margin}}
-::key P(MTOW ≤ rule) | {{mass.p_le25}}
-::status The Rev F.2 airframe does not meet the Boom MTOW rule. The bill is {{mass.total}} against {{fuel.cap_rule}}, and after the growth allowance the shortfall is {{mass.margin}}. The Monte-Carlo gives a probability of {{mass.p_le25}} of meeting the rule as designed.
+::key Margin after growth | {{f2.mass.margin}}
+::key P(MTOW ≤ rule) | {{f2.mass.p_le25}}
+::status The Rev F.2 airframe does not meet the Boom MTOW rule. The bill is {{f2.mass.total}} against {{fuel.cap_rule}}, and after the growth allowance the shortfall is {{f2.mass.margin}}. The Monte-Carlo gives a probability of {{f2.mass.p_le25}} of meeting the rule as designed.
 
 ## 11.1 Why mass is the governing requirement
 
 Boom prize rule 3.1 sets a maximum take-off mass of 55 lb (25 kg) including fuel and landing gear [@BoomRules]. Mass enters every other discipline. Wing loading sets approach speed, mass sets induced drag and therefore T/D, and mass with its distribution sets the CG, and with it the static margin and the gear station. The airframe, gear and avionics are small compared with the engine, so mass closure is a question of how much of a fixed engine and fuel load the rest can absorb.
 
-The engine and its installation weigh {{mass.engine}}, about half of MTOW. A fixed turbojet (11 kg data-sheet mass) plus 4.5 kg of fuel consumes most of the allowance before the first structural part is counted.
+The engine and its installation weigh {{f2.mass.engine}}, about half of MTOW. A fixed turbojet (11 kg data-sheet mass) plus 4.5 kg of fuel consumes most of the allowance before the first structural part is counted.
 
 ## 11.2 Method: bottom-up bill of mass
 
@@ -30,9 +31,9 @@ $$ x_{cg} = \frac{\sum_i m_i x_i}{\sum_i m_i} $$
 
 $$ I_{yy} = \sum_i m_i\left[(x_i - x_{cg})^2 + k_i^2\right] $$
 
-where <i>m<sub>i</sub></i> is the mass of row <i>i</i>, <i>x<sub>i</sub></i> its station measured aft of the nose, and <i>k<sub>i</sub></i> its radius of gyration about its own CG. The airplane CG at full fuel is {{geom.xcg}} aft of the nose in the Rev F.1 evaluation.
+where <i>m<sub>i</sub></i> is the mass of row <i>i</i>, <i>x<sub>i</sub></i> its station measured aft of the nose, and <i>k<sub>i</sub></i> its radius of gyration about its own CG. The airplane CG at full fuel is {{f2.geom.xcg}} aft of the nose in the Rev F.1 evaluation.
 
-A growth allowance on top of the bill follows the usual practice of adding mass to early weight estimates as detail matures [@Raymer]. The growth over the flat contingency is {{mass.growth}}.
+A growth allowance on top of the bill follows the usual practice of adding mass to early weight estimates as detail matures [@Raymer]. The growth over the flat contingency is {{f2.mass.growth}}.
 
 ::gen mass.groups | Rev F.2 bill of mass by subsystem. The engine and installation is about half of MTOW. | analysis/revF2_budget.json, src/ssrc/massprops/bom.py
 
@@ -50,18 +51,18 @@ The bill is a point estimate. To express the uncertainty, each row mass is sampl
 
 $$ \hat p = \frac{1}{n}\sum_{k=1}^{n} \mathbf{1}\left[m_k \le m_{rule}\right], \qquad \sigma_{\hat p} = \sqrt{\frac{\hat p(1-\hat p)}{n}} $$
 
-The method follows [@MetropolisUlam]. With <i>n</i> = {{mass.mc_n}} samples the standard error of a probability near 0.06 is about 0.001.
+The method follows [@MetropolisUlam]. With <i>n</i> = {{f2.mass.mc_n}} samples the standard error of a probability near 0.06 is about 0.001.
 
 ::gen mass.quantiles | Monte-Carlo MTOW quantiles against the Boom rule. | analysis/revF_mc_sens.json, src/ssrc/reve_f_mc.py
 
 | Quantile | MTOW |
 |---|---|
-| P10 | {{mass.mc_p10}} |
-| P50 | {{mass.mc_p50}} |
-| P80 | {{mass.mc_p80}} |
-| P90 | {{mass.mc_p90}} |
+| P10 | {{f2.mass.mc_p10}} |
+| P50 | {{f2.mass.mc_p50}} |
+| P80 | {{f2.mass.mc_p80}} |
+| P90 | {{f2.mass.mc_p90}} |
 
-The probability that MTOW is at or below the rule is {{mass.p_le25}}; the probability of staying below 26 kg (57.3 lb) is {{mass.p_le26}}. The distribution sits entirely above the rule, so no realistic scatter in row masses closes the gap. Closure needs a design change, a waiver, or an engine change.
+The probability that MTOW is at or below the rule is {{f2.mass.p_le25}}; the probability of staying below 26 kg (57.3 lb) is {{f2.mass.p_le26}}. The distribution sits entirely above the rule, so no realistic scatter in row masses closes the gap. Closure needs a design change, a waiver, or an engine change.
 
 ## 11.5 Sensitivity
 
@@ -75,7 +76,7 @@ The engine swing is the largest because the engine is the largest group, not bec
 
 ## 11.6 What closes and what does not
 
-1. The airframe levers recover several kilograms from the Rev E.6 bill but stop at {{mass.total}}.
+1. The airframe levers recover several kilograms from the Rev E.6 bill but stop at {{f2.mass.total}}.
 2. The engine and its installation is fixed by the choice of the JetCat P1000-PRO [@JetCatP1000].
 3. Mission fuel needs about 5.4 to 5.9 kg against the 4.5 kg tank, which moves MTOW further from the rule.
 4. The project owner decided not to contact Boom and to keep cutting weight as the design matures. The mass thread's compact 0.20 m² wing saved only about 0.7 kg and cost approach speed, so it was set aside for Rev F.1.

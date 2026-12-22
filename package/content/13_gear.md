@@ -4,12 +4,13 @@ num: 13
 title: Retractable landing gear, takeoff and landing
 group: Flight
 status: draft
+basis: F2
 blurb: Gear stations, COTS selection, brake energy and the takeoff and landing speeds that do not yet close.
 links: [mass, performance]
 reqs: [R2, R5]
 ---
-::key Gear group in bill | {{gear.bill}}
-::key Approach speed | {{land.vapp}}
+::key Gear group in bill | {{f2.gear.bill}}
+::key Approach speed | {{f2.land.vapp}}
 ::key Touchdown speed (no chute) | {{gear.vtd}}
 ::key Landing roll, no chute | {{gear.roll}}
 ::status Takeoff and landing speeds are high for a runway RC jet. The gear workstream computes touchdown at {{gear.vtd}} and a landing roll of {{gear.roll}} without a parachute, with {{gear.ebrake}} of brake energy. The six-DOF simulation (PR #80) shows liftoff near 160 to 170 kt because the mains sit behind the CG and the canard cannot rotate the aircraft earlier. This does not close in Rev F.1.
@@ -33,7 +34,7 @@ The Rev F.2 chosen stations are a nose gear at {{gear.xn}} aft of the nose, retr
 
 ## 13.3 Selection: COTS first
 
-The gear workstream compared an all-COTS JP Hobby ER-200 set, three ER-150 retract units with COTS brake wheels and custom CFRP legs (concept H), and an all-custom design. Concept H was chosen because the all-COTS ER-200 set costs 1.3 kg more and the all-custom floor is only 0.18 kg lighter [@JPHobby]. The gear group in the bill is {{gear.bill}}.
+The gear workstream compared an all-COTS JP Hobby ER-200 set, three ER-150 retract units with COTS brake wheels and custom CFRP legs (concept H), and an all-custom design. Concept H was chosen because the all-COTS ER-200 set costs 1.3 kg more and the all-custom floor is only 0.18 kg lighter [@JPHobby]. The gear group in the bill is {{f2.gear.bill}}.
 
 ::fig gear:gear_f/figs/fig2_mass.png | Gear mass for each concept with the low and high bounds. | gear_f/src/mass_f.py (PR #81)
 

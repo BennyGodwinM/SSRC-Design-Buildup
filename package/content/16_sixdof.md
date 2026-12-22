@@ -4,14 +4,15 @@ num: 16
 title: Six-DOF flight simulation
 group: Flight
 status: draft
+basis: F2
 blurb: Rigid-body equations, linear modes, SAS, mission fuel, takeoff, landing, failure cases and Monte-Carlo. Several results do not close.
 links: [performance, gear, sas]
 reqs: [R8, R9]
 ---
 ::key Best landed fuel burn, F.1 mission | {{j:sixdof:analysis/sixdof/fuel_study.json#baseline 4 km, 12 s dash.fuel_burn_kg|kg|2}}
 ::key Liftoff speed, F.1 base case | {{j:sixdof:analysis/sixdof/takeoff_study_F1.json#0.1|kt|0}}
-::key Tank, Rev F.2 | {{fuel.tank}}
-::status The simulation does not close the mission on the current design. With the 4.5 kg Rev F.1 tank the aircraft runs out of fuel before touchdown; the mission needs about 5.0 to 5.4 kg (5.9 kg with reserve), which the 5.2 kg Rev F.2 tank only just covers and which adds mass against a vehicle that is already {{mass.total}}, above the 55.1 lb rule. Liftoff is pitch-authority limited at {{j:sixdof:analysis/sixdof/takeoff_study_F1.json#0.1|kt|0}}, failure cases depart, and the SAS plant used one canard moment 8 times lower than the CFD value in the earlier hand-off. These are simulation results on Rev E.6 and Rev F.1 vehicle files; Rev F.2 has not been re-run.
+::key Tank, Rev F.2 | {{f2.fuel.tank}}
+::status The simulation does not close the mission on the current design. With the 4.5 kg Rev F.1 tank the aircraft runs out of fuel before touchdown; the mission needs about 5.0 to 5.4 kg (5.9 kg with reserve), which the 5.2 kg Rev F.2 tank only just covers and which adds mass against a vehicle that is already {{f2.mass.total}}, above the 55.1 lb rule. Liftoff is pitch-authority limited at {{j:sixdof:analysis/sixdof/takeoff_study_F1.json#0.1|kt|0}}, failure cases depart, and the SAS plant used one canard moment 8 times lower than the CFD value in the earlier hand-off. These are simulation results on Rev E.6 and Rev F.1 vehicle files; Rev F.2 has not been re-run.
 
 ## 16.1 Governing equations
 
@@ -119,4 +120,4 @@ Of the 19 injected failures (10 at the M1.1 dash, 9 on approach) six depart (cou
 ::open Landing roll: P50 1,190 ft with brakes only, with a 0.4 m² chute 374 ft; the chute is not in the F.2 mass bill or in the sim's drag build-up as a verified device.
 ::open Failure cases: 6 of 19 depart; no FDI or redundancy is modelled. Yaw (Kr) feedback destabilises the nonlinear loop above M0.4 and is switched off there.
 ::open Assumed inputs: servo bandwidth 100 rad/s, spool lags, sensor noise, <i>C<sub>l</sub></i> and <i>C<sub>n</sub></i> above M1.1 and the alpha-table fade between M0.3 and M0.9 are assumed, and the autopilot is a test harness, not flight software.
-::open Boom-pass probability: the six-DOF Monte-Carlo gave P(at least 5 s above M1.02) of 64, 75 and 100 % at 3, 4 and 5 km (hand-off), against {{mc.pboom3}}, {{mc.pboom4}} and {{mc.pboom5}} in section 12; the two use different dash definitions and different vehicle files.
+::open Boom-pass probability: the six-DOF Monte-Carlo gave P(at least 5 s above M1.02) of 64, 75 and 100 % at 3, 4 and 5 km (hand-off), against {{f2.mc.pboom3}}, {{f2.mc.pboom4}} and {{f2.mc.pboom5}} in section 12; the two use different dash definitions and different vehicle files.

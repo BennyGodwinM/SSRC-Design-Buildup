@@ -4,14 +4,15 @@ num: 21
 title: Risk register and open issues
 group: Program
 status: draft
+basis: F2
 blurb: Eighteen scored risks with likelihood, consequence, mitigation, owner and evidence, a 5x5 risk matrix, and the theory behind the scoring.
 chapters: [risks]
 links: [test, cost, performance, sixdof]
 ---
 ::key Risks scored 15 or higher | R01, R02, R03, R06, R08, R13 (L x C of 15 to 25)
-::key MTOW against rule | {{mass.total}} against 55.1 lb (25.0 kg)
+::key MTOW against rule | {{f2.mass.total}} against 55.1 lb (25.0 kg)
 ::key P(T/D at M1.1 above 1), dry prior | {{j:base:analysis/revF2_mc_sens.json#dash_dry_vs_reheat.dry_P_TD_ge_1|pct|0}}
-::status Six risks are red. The first, R01, is a certainty on current data: the Rev F.2 bill is {{mass.total}} and the Monte-Carlo gives {{mass.p_le25}} probability of 25.0 kg or less, so the 55 lb rule is not met without a rule waiver, a launch-method change or about 2.3 kg of additional cuts. The other red items are fuel against tank, thrust, landing, failure departure without FDI and the supersonic airspace route. The register is a judgement document: likelihoods that come from a model are marked, the rest are assessed and should be reviewed by the project owner.
+::status Six risks are red. The first, R01, is a certainty on current data: the Rev F.2 bill is {{f2.mass.total}} and the Monte-Carlo gives {{f2.mass.p_le25}} probability of 25.0 kg or less, so the 55 lb rule is not met without a rule waiver, a launch-method change or about 2.3 kg of additional cuts. The other red items are fuel against tank, thrust, landing, failure departure without FDI and the supersonic airspace route. The register is a judgement document: likelihoods that come from a model are marked, the rest are assessed and should be reviewed by the project owner.
 
 ## 21.1 Theory: risk as likelihood times consequence
 
@@ -44,16 +45,16 @@ A rig run that cuts σ to a few percent moves this probability to near 0 or near
 
 | ID | Risk | L | C | Score | Evidence (from data unless stated) | Mitigation | Owner |
 |---|---|---|---|---|---|---|---|
-| R01 | MTOW above the 25.0 kg Boom rule | 5 | 5 | 25 | Bill {{mass.total}}; P(at most 25.0 kg) {{mass.p_le25}}; MC P50 {{mass.mc_p50}} | Lever ladder (section 11), launch-method decision, rule waiver only by project owner | Mass thread, project owner |
-| R02 | Mission fuel exceeds tank | 4 | 4 | 16 | Six-DOF burn {{j:sixdof:analysis/sixdof/fuel_study.json#baseline 4 km, 12 s dash.fuel_burn_kg|kg|2}} (12 s dash at 4 km), tank {{fuel.tank}}; 5 km needs {{j:sixdof:analysis/sixdof/fuel_study.json#5 km, 12 s dash.fuel_burn_kg|kg|2}} | Tank to 5.4 kg, cut idle time on the return, shorter dash | Mission, six-DOF, mass |
+| R01 | MTOW above the 25.0 kg Boom rule | 5 | 5 | 25 | Bill {{f2.mass.total}}; P(at most 25.0 kg) {{f2.mass.p_le25}}; MC P50 {{f2.mass.mc_p50}} | Lever ladder (section 11), launch-method decision, rule waiver only by project owner | Mass thread, project owner |
+| R02 | Mission fuel exceeds tank | 4 | 4 | 16 | Six-DOF burn {{j:sixdof:analysis/sixdof/fuel_study.json#baseline 4 km, 12 s dash.fuel_burn_kg|kg|2}} (12 s dash at 4 km), tank {{f2.fuel.tank}}; 5 km needs {{j:sixdof:analysis/sixdof/fuel_study.json#5 km, 12 s dash.fuel_burn_kg|kg|2}} | Tank to 5.4 kg, cut idle time on the return, shorter dash | Mission, six-DOF, mass |
 | R03 | Thrust below deck, EGT cap | 4 | 4 | 16 | P(T/D at least 1) {{j:base:analysis/revF2_mc_sens.json#dash_dry_vs_reheat.dry_P_TD_ge_1|pct|0}} dry prior; EGT cap removes 85 N | Thrust rig Phase A, then reheat option | Propulsion |
 | R04 | Drag above CFD (pod, fairing, gear bays) | 3 | 4 | 12 | Drag ±12 % moves T/D by 0.28; pod and bays missing from table | CFD of pod and blisters, flight drag calibration | Aero, CFD |
 | R05 | Liftoff speed, rotation authority | 4 | 3 | 12 | Six-DOF liftoff {{j:sixdof:analysis/sixdof/takeoff_study_F1.json#0.1|kt|0}} vs 112 kt gear figure | Larger canard, mains forward, tail bumper | Gear, S&C |
-| R06 | Landing roll and flare | 4 | 4 | 16 | Approach {{land.vapp}}; no-chute roll {{gear.roll}}; 71 % of landings inside limits | 0.4 m² chute, flare retune, wind-drift correction | Gear, six-DOF |
+| R06 | Landing roll and flare | 4 | 4 | 16 | Approach {{f2.land.vapp}}; no-chute roll {{gear.roll}}; 71 % of landings inside limits | 0.4 m² chute, flare retune, wind-drift correction | Gear, six-DOF |
 | R07 | SAS plant moment mismatch (canard Cmδ, 8× low) | 3 | 4 | 12 | Six-DOF hand-off item 5 | Reconcile with CFD, rerun margins | SAS, six-DOF |
 | R08 | Failure departure, no FDI | 3 | 5 | 15 | 6 of 19 injected failures depart | Redundant rate sensing, fault monitor, failure-case redesign | SAS, avionics |
 | R09 | Dutch-roll damping at the dash | 3 | 3 | 9 | Open-loop ζ {{j:sixdof:analysis/sixdof/linear_modes.json#9.dr.zeta|x|2}}; closed-loop 0.14 to 0.19 | Yaw gain schedule (Kr off above M0.4), bigger fin | SAS |
-| R10 | Flutter, GVT not run | 2 | 5 | 10 | Minimum model ratio {{flutter.min}} against criterion 1.15 (ASSUMED); DLM at Rev E | DLM rerun at F.2, GVT, flight envelope expansion | Aeroelastics |
+| R10 | Flutter, GVT not run | 2 | 5 | 10 | Minimum model ratio {{f2.flutter.min}} against criterion 1.15 (ASSUMED); DLM at Rev E | DLM rerun at F.2, GVT, flight envelope expansion | Aeroelastics |
 | R11 | Hot section heats avionics | 3 | 3 | 9 | DJI unit rated 40 °C, skin 52 °C in the dash | Heat path or thermal bench test BT-09 | Avionics, thermal |
 | R12 | Structure proof-test failure | 2 | 4 | 8 | Cost model P {{j:cost:cost/out/results.json#events.p_proof.p|pct|0}} | Coupons, FEA rerun at F.2 gauges | Structures |
 | R13 | No airspace route for supersonic flight at 4 to 5 km | 4 | 5 | 20 | Cost hand-off: route unknown; lead 12 to 60 weeks modelled; the {{j:cost:cost/out/results.json#airframe_trade.6.p_success_modal|pct|0}} P(attempt flown) assumes it is granted | Early agreement with a hosting range; Boom 30-day notice | Project owner |
@@ -70,7 +71,7 @@ The scores are assessed. The evidence column quotes a model value where one exis
 
 ## 21.3 Reading the register
 
-**Rule and fuel are coupled.** R01 and R02 pull in opposite directions: the six-DOF mission needs 5.0 to 5.4 kg of fuel, and each extra 0.5 kg of fuel adds 0.5 kg to a vehicle that already misses the rule by {{mass.margin}} after the growth allowance (the figure is the margin, so a negative value is a shortfall). The fuel-case table in section 11 shows MTOW rising with the tank. Neither can be closed alone.
+**Rule and fuel are coupled.** R01 and R02 pull in opposite directions: the six-DOF mission needs 5.0 to 5.4 kg of fuel, and each extra 0.5 kg of fuel adds 0.5 kg to a vehicle that already misses the rule by {{f2.mass.margin}} after the growth allowance (the figure is the margin, so a negative value is a shortfall). The fuel-case table in section 11 shows MTOW rising with the tank. Neither can be closed alone.
 
 **Rig and range first.** R03 and R13 both drive the whole programme and neither has a design fix: the rig narrows thrust uncertainty before airframe money is spent, and the airspace agreement decides whether a Boom attempt is possible at all. Both are early tasks in the plan (T21 and T08).
 

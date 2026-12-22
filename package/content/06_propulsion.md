@@ -4,17 +4,18 @@ num: 6
 title: Propulsion, inlet and nozzle, thrust rig and reheat option
 group: Propulsion
 status: draft
+basis: F2
 blurb: JetCat P1000-PRO cycle theory, installed thrust and EGT limit, inlet recovery, nozzle, thrust uncertainty, rig thresholds, dash-only reheat option.
 chapters: [propulsion, inlet_nozzle]
 links: [performance, mass, fuel_thermal]
 reqs: [R3, R5, R6]
 ---
-::key Net thrust M1.1, 4 km | {{T.h4.m1p1}}
-::key CFD drag M1.1, 4 km | {{D.h4.m1p1}}
-::key T/D M1.1, 4 km (F.2 CFD drag, deck thrust) | {{td.h4.m1p1}}
+::key Net thrust M1.1, 4 km | {{f2.T.h4.m1p1}}
+::key CFD drag M1.1, 4 km | {{f2.D.h4.m1p1}}
+::key T/D M1.1, 4 km (F.2 CFD drag, deck thrust) | {{f2.td.h4.m1p1}}
 ::key P(T/D ≥ 1) at M1.1, 4 km, pre-rig prior | {{j:prop:propulsion/weight/out/weight.json#mc.4000_1.1.P_TD_ge_1|pct|0}}
-::key Engine and installation group in bill | {{mass.engine}}
-::status Thrust is the largest uncertainty after drag. The cycle model carries a turbine-exit total temperature {{j:prop:propulsion/deck/p1000_summary.json#calib.d_egt_K|x|0}} K above the probe reading the engine controller limits, and no one has measured that offset. At M1.1 the engine is outside the vendor envelope (M0.9). The deck says T/D {{td.h4.m1p1}} at 4 km; the pre-rig Monte-Carlo says that thrust is a coin toss around the T/D = 1 line. The thrust rig has not been run, so every thrust number here is a prediction. The aircraft is also overweight against the 55 lb rule ({{mass.total}} bill), so reheat (+2.7 kg) is a margin option, not a way to close mass.
+::key Engine and installation group in bill | {{f2.mass.engine}}
+::status Thrust is the largest uncertainty after drag. The cycle model carries a turbine-exit total temperature {{j:prop:propulsion/deck/p1000_summary.json#calib.d_egt_K|x|0}} K above the probe reading the engine controller limits, and no one has measured that offset. At M1.1 the engine is outside the vendor envelope (M0.9). The deck says T/D {{f2.td.h4.m1p1}} at 4 km; the pre-rig Monte-Carlo says that thrust is a coin toss around the T/D = 1 line. The thrust rig has not been run, so every thrust number here is a prediction. The aircraft is also overweight against the 55 lb rule ({{f2.mass.total}} bill), so reheat (+2.7 kg) is a margin option, not a way to close mass.
 
 ## 6.1 Theory: the single-spool turbojet as a Brayton cycle
 
@@ -81,10 +82,10 @@ The controller trims fuel when the probe EGT reaches its limit, so a thrust deck
 
 | Altitude | Net thrust M1.1 | CFD drag M1.1 | T/D M1.02 | T/D M1.1 | T/D M1.2 |
 |---|---|---|---|---|---|
-| 9.8 kft (3 km) | {{T.h3.m1p1}} | {{D.h3.m1p1}} | {{td.h3.m1p02}} | {{td.h3.m1p1}} | {{td.h3.m1p2}} |
-| 13.1 kft (4 km) | {{T.h4.m1p1}} | {{D.h4.m1p1}} | {{td.h4.m1p02}} | {{td.h4.m1p1}} | {{td.h4.m1p2}} |
-| 16.4 kft (5 km) | {{T.h5.m1p1}} | {{D.h5.m1p1}} | {{td.h5.m1p02}} | {{td.h5.m1p1}} | {{td.h5.m1p2}} |
-| 19.7 kft (6 km) | {{T.h6.m1p1}} | {{D.h6.m1p1}} | {{td.h6.m1p02}} | {{td.h6.m1p1}} | {{td.h6.m1p2}} |
+| 9.8 kft (3 km) | {{f2.T.h3.m1p1}} | {{f2.D.h3.m1p1}} | {{f2.td.h3.m1p02}} | {{f2.td.h3.m1p1}} | {{f2.td.h3.m1p2}} |
+| 13.1 kft (4 km) | {{f2.T.h4.m1p1}} | {{f2.D.h4.m1p1}} | {{f2.td.h4.m1p02}} | {{f2.td.h4.m1p1}} | {{f2.td.h4.m1p2}} |
+| 16.4 kft (5 km) | {{f2.T.h5.m1p1}} | {{f2.D.h5.m1p1}} | {{f2.td.h5.m1p02}} | {{f2.td.h5.m1p1}} | {{f2.td.h5.m1p2}} |
+| 19.7 kft (6 km) | {{f2.T.h6.m1p1}} | {{f2.D.h6.m1p1}} | {{f2.td.h6.m1p02}} | {{f2.td.h6.m1p1}} | {{f2.td.h6.m1p2}} |
 
 Net thrust falls with altitude much more slowly than density, while drag falls with dynamic pressure and so with density: T/D therefore rises with altitude (this is why the best test altitude is 4 to 5 km in section 12). The F.2 thrust is installed and EGT-capped; the propulsion thread's bare deck thrust at M1.1 and 4 km is {{j:prop:propulsion/deck/rig_predictions.json#lim.4000_1.10.0|N|0}}, so the two lines differ by the installation and cap treatment.
 
@@ -108,8 +109,8 @@ The compressor flow exponent dominates the one-at-a-time sensitivity (T/D falls 
 
 ::fig prop:propulsion/weight/figs/fig_w3_mc_td.png | The propulsion thread's own Monte-Carlo T/D distribution figure. | propulsion/weight (PR #82)
 
-::open Two different probabilities appear. The F.2 table gives P(T/D ≥ 1) = {{pr.h4.m1p1}} at M1.1 and 4 km (analysis/revF2_perf.json: model-nominal thrust with CFD drag scatter only); the propulsion Monte-Carlo gives {{j:prop:propulsion/weight/out/weight.json#mc.4000_1.1.P_TD_ge_1|pct|0}} (wide thrust prior, Rev E drag). They measure different things; the rig is what separates them.
-::open The rig and propulsion Monte-Carlo use the Rev E CFD drag ({{j:prop:propulsion/rig/out/rig.json#thresholds.1.D_cfd_N|N|0}} at M1.1, 4 km); the F.2 table uses {{D.h4.m1p1}}. The numbers happen to match at that point, but the rig thresholds must be regenerated with the F.2 drag table when the CFD updates.
+::open Two different probabilities appear. The F.2 table gives P(T/D ≥ 1) = {{f2.pr.h4.m1p1}} at M1.1 and 4 km (analysis/revF2_perf.json: model-nominal thrust with CFD drag scatter only); the propulsion Monte-Carlo gives {{j:prop:propulsion/weight/out/weight.json#mc.4000_1.1.P_TD_ge_1|pct|0}} (wide thrust prior, Rev E drag). They measure different things; the rig is what separates them.
+::open The rig and propulsion Monte-Carlo use the Rev E CFD drag ({{j:prop:propulsion/rig/out/rig.json#thresholds.1.D_cfd_N|N|0}} at M1.1, 4 km); the F.2 table uses {{f2.D.h4.m1p1}}. The numbers happen to match at that point, but the rig thresholds must be regenerated with the F.2 drag table when the CFD updates.
 
 ## 6.7 Thrust rig: prediction thresholds and go/no-go
 
@@ -151,7 +152,7 @@ The total-pressure ratio is the Rayleigh-flow loss plus a 6 % cold (friction and
 
 ::gen prop.reheat | Left: wet T/D and thrust ratio against reheat temperature at M1.1 and 13.1 kft for three burner efficiencies. Right: module hardware mass stack plus 20 s of fuel. | propulsion/reheat/out/reheat.json, mass.json (PR #82)
 
-Mass and cost, against the baseline: the module weighs {{j:prop:propulsion/reheat/out/mass.json#gross|kg|2}} gross and {{j:prop:propulsion/reheat/out/mass.json#net_vs_dry_shroud|kg|2}} net of the 0.50 kg dry shroud it replaces, plus {{j:prop:propulsion/reheat/out/mass.json#fuel_20s_kg|kg|2}} of fuel for 20 s, {{j:prop:propulsion/reheat/out/mass.json#total_with_fuel|kg|2}} in all; the parts list totals about $1,100 (source: propulsion/reheat markdown section 5). The F.2 Monte-Carlo puts P(T/D ≥ 1) at {{j:base:analysis/revF2_mc_sens.json#dash_dry_vs_reheat.reheat_P_TD_ge_1|pct|0}} with reheat against {{j:base:analysis/revF2_mc_sens.json#dash_dry_vs_reheat.dry_P_TD_ge_1|pct|0}} dry, for a {{j:base:analysis/revF2_mc_sens.json#dash_dry_vs_reheat.reheat_penalty_kg|kg|1}} mass penalty. Mass is already over the rule ({{mass.total}} bill against 55 lb), so reheat buys dash margin and does not help the mass problem. Three numbers need the rig: burner efficiency, flameholder stability at a duct Mach number of 0.35 and liner life (reheat plan R0 to R6). The reheat thread treats a bare liner as non-viable (it reaches about 1,500 K in 10 s whatever its thickness); the ceramic hot face is what keeps the shell below its limit for 20 s.
+Mass and cost, against the baseline: the module weighs {{j:prop:propulsion/reheat/out/mass.json#gross|kg|2}} gross and {{j:prop:propulsion/reheat/out/mass.json#net_vs_dry_shroud|kg|2}} net of the 0.50 kg dry shroud it replaces, plus {{j:prop:propulsion/reheat/out/mass.json#fuel_20s_kg|kg|2}} of fuel for 20 s, {{j:prop:propulsion/reheat/out/mass.json#total_with_fuel|kg|2}} in all; the parts list totals about $1,100 (source: propulsion/reheat markdown section 5). The F.2 Monte-Carlo puts P(T/D ≥ 1) at {{j:base:analysis/revF2_mc_sens.json#dash_dry_vs_reheat.reheat_P_TD_ge_1|pct|0}} with reheat against {{j:base:analysis/revF2_mc_sens.json#dash_dry_vs_reheat.dry_P_TD_ge_1|pct|0}} dry, for a {{j:base:analysis/revF2_mc_sens.json#dash_dry_vs_reheat.reheat_penalty_kg|kg|1}} mass penalty. Mass is already over the rule ({{f2.mass.total}} bill against 55 lb), so reheat buys dash margin and does not help the mass problem. Three numbers need the rig: burner efficiency, flameholder stability at a duct Mach number of 0.35 and liner life (reheat plan R0 to R6). The reheat thread treats a bare liner as non-viable (it reaches about 1,500 K in 10 s whatever its thickness); the ceramic hot face is what keeps the shell below its limit for 20 s.
 
 ::fig prop:propulsion/reheat/figs/fig_r1_ratio.png | Reheat thrust ratio against reheat temperature and efficiency. | propulsion/reheat (PR #82)
 ::fig prop:propulsion/reheat/figs/fig_r2_thermal.png | Liner wall transient for ceramic and bare shells. | propulsion/reheat (PR #82)
@@ -159,7 +160,7 @@ Mass and cost, against the baseline: the module weighs {{j:prop:propulsion/rehea
 
 ## 6.9 Propulsion mass
 
-The engine group is {{mass.engine}} in the F.2 bill for an 11 kg engine that already includes ECU, pumps, solenoids, filter and starter (JetCat data sheet), so no accessory is double counted. The propulsion thread's bottom-up hot-section design is 1.19 kg against 1.80 kg of bill rows; the F.2 bill already carries the engine group at {{j:prop:propulsion/weight/out/weight.json#engine_group.new_group_kg|kg|2}} per that study. A weigh-on-receipt risk of 0.35 to 0.6 kg stays if the unit weighs 11.35 to 11.6 kg (2024 table). The fuel and tank are in section 15.
+The engine group is {{f2.mass.engine}} in the F.2 bill for an 11 kg engine that already includes ECU, pumps, solenoids, filter and starter (JetCat data sheet), so no accessory is double counted. The propulsion thread's bottom-up hot-section design is 1.19 kg against 1.80 kg of bill rows; the F.2 bill already carries the engine group at {{j:prop:propulsion/weight/out/weight.json#engine_group.new_group_kg|kg|2}} per that study. A weigh-on-receipt risk of 0.35 to 0.6 kg stays if the unit weighs 11.35 to 11.6 kg (2024 table). The fuel and tank are in section 15.
 
 ::fig prop:propulsion/weight/figs/fig_w1_tornado_td.png | Propulsion thread tornado of T/D. | propulsion/weight (PR #82)
 ::fig prop:propulsion/weight/figs/fig_w4_tank.png | Tank volume options against the mission need (see section 15). | propulsion/weight (PR #82)

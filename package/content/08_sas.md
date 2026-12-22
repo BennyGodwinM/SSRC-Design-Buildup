@@ -4,6 +4,7 @@ num: 8
 title: Flight control and stability augmentation
 group: Flight
 status: draft
+basis: F2
 blurb: Short-period and Dutch-roll theory, rate feedback, loop shaping, gain and phase margins, servo lag and rate limits, backlash, alpha limiter and the six-DOF failures that do not close.
 chapters: [sas]
 links: [sc, avionics, sixdof]

@@ -4,6 +4,7 @@ num: 5
 title: CFD: OpenFOAM, VLM and DUST
 group: Aerodynamics
 status: draft
+basis: F2
 blurb: Finite-volume Euler method, scheme and mesh choices, verification status, uncertainty bands; low-speed VLM and DUST.
 chapters: [cfd, lowspeed]
 links: [aero, performance]
@@ -11,7 +12,7 @@ links: [aero, performance]
 ::key Full-aircraft mesh (Rev E) | 252 to 256 thousand cells, 12.5 mm surface cells (source quote)
 ::key Converged lift slope M1.1 (56 ms, Rev E) | {{j:base:analysis/aerofast/converged_m110.json#CLa|x|2}} per rad
 ::key Neutral point M1.1 (Rev E geometry) | {{j:base:analysis/aerofast/converged_m110.json#NP|m|2}}
-::status The latest converged CFD is Rev E (inviscid Euler, rhoCentralFoam, 252 to 256 thousand cells). The converged Rev F.2 geometry CFD (canard {{geom.canard}}, tip fins, pod, fairing, gear blisters) is in progress in another thread, so every CFD number on this page is a Rev E number, flagged as such. Mesh independence, a second-order scheme at M1.2 and a verification against the Sears-Haack and cone-cylinder benchmarks are not done; the drag uncertainty of about 12 % reflects that.
+::status The latest converged CFD is Rev E (inviscid Euler, rhoCentralFoam, 252 to 256 thousand cells). The converged Rev F.2 geometry CFD (canard {{f2.geom.canard}}, tip fins, pod, fairing, gear blisters) is in progress in another thread, so every CFD number on this page is a Rev E number, flagged as such. Mesh independence, a second-order scheme at M1.2 and a verification against the Sears-Haack and cone-cylinder benchmarks are not done; the drag uncertainty of about 12 % reflects that.
 
 ## 5.1 What the CFD is for
 
@@ -94,7 +95,7 @@ The Rev E sweep covers pitch and sideslip at M1.1, controls (canard and elevon d
 - Drag (M1.1, 3 km, α 0, Euler pressure): tip-fin winner 534 N (120 lbf) (body 377, wing 99, up fins 42, down fins 13 N).
 - Low-speed RANS at 40 m/s: CL<sub>α</sub> 1.85 per rad; the pitching moment turns nose-up at α of 9 to 10°.
 
-(Source: cfd/revE_sweep/REPORT.md, Rev E.5 geometry; the canard-delta moment reference was the Rev E CG at 2.0066 m, which differs from the Rev F.2 CG of {{geom.xcg}}; the static margin is therefore not directly comparable with Section 7, see the conflicts there.)
+(Source: cfd/revE_sweep/REPORT.md, Rev E.5 geometry; the canard-delta moment reference was the Rev E CG at 2.0066 m, which differs from the Rev F.2 CG of {{f2.geom.xcg}}; the static margin is therefore not directly comparable with Section 7, see the conflicts there.)
 
 ::fig base:cfd/revE_sweep/figs/contours_centre_a4.png | [Rev E] Centre-plane Mach contours at α = 4°, M1.1. | cfd/revE_sweep (Rev E, latest converged CFD)
 ::fig base:cfd/revE_sweep/figs/alpha_curves.png | [Rev E] Lift and moment curves from the CFD sweep. | cfd/revE_sweep (Rev E)

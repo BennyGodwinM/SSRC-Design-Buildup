@@ -4,16 +4,17 @@ num: 15
 title: Fuel system and thermal
 group: Systems
 status: draft
+basis: F2
 blurb: Fuel flow and mission fuel, tank volume closure, CG shift, aerodynamic heating and the engine bay, with the volume conflict between workstreams shown.
 chapters: [fuel_thermal, mission]
 links: [mass, propulsion, avionics]
 reqs: [R8]
 ---
-::key Tank fuel in the F.2 bill | {{fuel.tank}}
+::key Tank fuel in the F.2 bill | {{f2.fuel.tank}}
 ::key Best landed mission burn, six-DOF (source: propulsion/weight markdown) | 5.39 kg
 ::key Volume needed for the bill fuel, F.2 closure | {{j:base:analysis/revF2_closure.json#volume.required_L_with_3pct_ullage|x|2}} L
 ::key MTOW at 5.9 kg fuel (F.2 sensitivity) | {{j:base:analysis/revF2_mc_sens.json#fuel_cases.3.mtow_kg|kg|2}}
-::status The bill carries {{fuel.tank}} of fuel. The six-DOF mission and the propulsion thread both need more: the mission phases sum to about 5.6 kg and the propulsion thread recommends a 5.5 kg liquid load with a reserve. Every extra 0.5 kg of fuel is 0.5 kg of MTOW, on an aircraft that is already over the 55 lb rule ({{mass.total}} bill). The tank volume also disagrees between workstreams: the F.2 closure says the annulus holds {{j:base:analysis/revF2_closure.json#volume.annulus_L_wall_3mm|x|1}} L at a 3 mm wall, the propulsion thread says {{j:prop:propulsion/weight/out/weight.json#tank.inputs.annulus_0.3_to_1.3_wall3mm_L|x|1}} L on the F.1 fuselage. That conflict has to be resolved with CAD before the fuel number is final.
+::status The bill carries {{f2.fuel.tank}} of fuel. The six-DOF mission and the propulsion thread both need more: the mission phases sum to about 5.6 kg and the propulsion thread recommends a 5.5 kg liquid load with a reserve. Every extra 0.5 kg of fuel is 0.5 kg of MTOW, on an aircraft that is already over the 55 lb rule ({{f2.mass.total}} bill). The tank volume also disagrees between workstreams: the F.2 closure says the annulus holds {{j:base:analysis/revF2_closure.json#volume.annulus_L_wall_3mm|x|1}} L at a 3 mm wall, the propulsion thread says {{j:prop:propulsion/weight/out/weight.json#tank.inputs.annulus_0.3_to_1.3_wall3mm_L|x|1}} L on the F.1 fuselage. That conflict has to be resolved with CAD before the fuel number is final.
 
 ## 15.1 Theory: fuel flow, mission fuel and tank volume
 
@@ -54,7 +55,7 @@ The six-DOF baseline (4 km, 12 s dash, the propulsion thread's phase split from 
 
 ::gen prop.fuel_burn | Cumulative mission fuel by phase against the F.2 bill fuel (dashed). | propulsion/weight/out/weight.json (PR #82) and analysis/revF2_closure.json
 
-The phases sum to about 5.6 kg. The propulsion thread takes the best landed burn from the six-DOF study (5.39 kg, hand-typed from its markdown), subtracts the altitude-idle saving, adds a 0.10 kg reserve and 4 % oil, and gets a 5.5 kg liquid load (5.3 kg fuel plus 0.2 kg oil); a 60 s idle reserve lifts it to about 5.96 kg. Against that, the bill has {{fuel.tank}}. The mass consequence is direct (analysis/revF2_mc_sens.json, MTOW with the fuel load changed and nothing else):
+The phases sum to about 5.6 kg. The propulsion thread takes the best landed burn from the six-DOF study (5.39 kg, hand-typed from its markdown), subtracts the altitude-idle saving, adds a 0.10 kg reserve and 4 % oil, and gets a 5.5 kg liquid load (5.3 kg fuel plus 0.2 kg oil); a 60 s idle reserve lifts it to about 5.96 kg. Against that, the bill has {{f2.fuel.tank}}. The mass consequence is direct (analysis/revF2_mc_sens.json, MTOW with the fuel load changed and nothing else):
 
 | Fuel load | 4.5 kg | 5.0 kg | 5.4 kg | 5.9 kg |
 |---|---|---|---|---|
@@ -71,10 +72,10 @@ Idle time is the lever: 60 s less saves about 0.4 kg, and shutting the engine do
 
 The propulsion thread's options on the F.1 fuselage (hand-typed from its markdown section 3): the annulus over 0.3 to 1.3 m with a 3 mm wall holds 4.18 L, which is not enough for even the 4.5 kg bill load (6.0 L); a +2 mm shell bump gives 5.43 L, +4 mm 6.71 L, +6 mm 8.01 L, and +5.3 mm closes the 5.5 kg load at a cost of about 10.5 N of drag and 0.013 in T/D (drag per millimetre of bump scaled from the fuel-thermal workstream, an estimate). Other options are weaker: a diffuser half-angle change costs 1.2 % duct recovery, a wing tank adds only about 0.9 kg and a longer fuselage adds almost nothing because the duct fills the body.
 
-The F.2 closure (`analysis/revF2_closure.json`) states a different geometry. It needs {{j:base:analysis/revF2_closure.json#volume.required_L|x|2}} L for the {{fuel.tank}} fuel without ullage ({{j:base:analysis/revF2_closure.json#volume.required_L_with_3pct_ullage|x|2}} L with 3 % ullage) and finds the annulus holds {{j:base:analysis/revF2_closure.json#volume.annulus_L_wall_0mm|x|1}} L with no wall, {{j:base:analysis/revF2_closure.json#volume.annulus_L_wall_3mm|x|1}} L at 3 mm and {{j:base:analysis/revF2_closure.json#volume.annulus_L_wall_6mm|x|1}} L at 6 mm. Its note says the fuel need is not yet verified against a mission fuel calculation. Read against section 15.2, it is not: the need is 5.5 kg, not 5.2.
+The F.2 closure (`analysis/revF2_closure.json`) states a different geometry. It needs {{j:base:analysis/revF2_closure.json#volume.required_L|x|2}} L for the {{f2.fuel.tank}} fuel without ullage ({{j:base:analysis/revF2_closure.json#volume.required_L_with_3pct_ullage|x|2}} L with 3 % ullage) and finds the annulus holds {{j:base:analysis/revF2_closure.json#volume.annulus_L_wall_0mm|x|1}} L with no wall, {{j:base:analysis/revF2_closure.json#volume.annulus_L_wall_3mm|x|1}} L at 3 mm and {{j:base:analysis/revF2_closure.json#volume.annulus_L_wall_6mm|x|1}} L at 6 mm. Its note says the fuel need is not yet verified against a mission fuel calculation. Read against section 15.2, it is not: the need is 5.5 kg, not 5.2.
 
 ::open Source conflict on tank volume. The F.2 closure gives {{j:base:analysis/revF2_closure.json#volume.annulus_L_wall_3mm|x|1}} L at a 3 mm wall; PR #82 gives {{j:prop:propulsion/weight/out/weight.json#tank.inputs.annulus_0.3_to_1.3_wall3mm_L|x|1}} L at the same wall on the F.1 fuselage with the engine face at 1.45 m (in Rev E.3 the bag reached 1.6 m). The two use different annulus lengths or duct diameters. CAD must say which is current, with the avionics pod volume ({{j:avi:avionics_f/out/packaging.json#V_install|x|0}} cm³) taken out of the annulus.
-::open The F.2 bill fuel ({{fuel.tank}}) is below the six-DOF need (about 5.6 kg) and the propulsion recommendation (5.5 kg liquid). Closing it adds 0.3 to 0.7 kg to MTOW or needs the shutdown-glide or short-pattern levers.
+::open The F.2 bill fuel ({{f2.fuel.tank}}) is below the six-DOF need (about 5.6 kg) and the propulsion recommendation (5.5 kg liquid). Closing it adds 0.3 to 0.7 kg to MTOW or needs the shutdown-glide or short-pattern levers.
 ::open Fuel density and oil premix (3 to 5 %, whether the vendor flow figures include the oil) need vendor confirmation; the rig is to measure idle flow, a part-power SFC curve, start fuel and whether quoted flows include oil.
 
 ## 15.4 Centre of gravity with burn-off

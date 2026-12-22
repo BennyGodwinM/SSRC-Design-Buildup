@@ -4,15 +4,16 @@ num: 12
 title: Performance, thrust-to-drag and Monte-Carlo pass probability
 group: Flight
 status: draft
+basis: F2
 blurb: Excess thrust, T/D at M1.02 to 1.2, uncertainty and sensitivity. Dash works dry at 4 km; margins are thin.
 links: [mass, gear]
 reqs: [R3]
 ---
-::key T/D at M1.1, 4 km | {{td.h4.m1p1}}
-::key Boom pass probability, 3 km | {{mc.pboom3}}
-::key Boom pass probability, 4 km | {{mc.pboom4}}
-::key Boom pass probability, 5 km | {{mc.pboom5}}
-::status The M1.1 dash closes on thrust only with a thin margin at 3 km (T/D {{td.h3.m1p1}}) and moderate margin at 4 and 5 km ({{td.h4.m1p1}}, {{td.h5.m1p1}}). The M1.2 stretch point has nominal T/D of {{td.h3.m1p2}}, {{td.h4.m1p2}} and {{td.h5.m1p2}} at 3, 4 and 5 km, inside the drag uncertainty, so it is not assured. The drag uncertainty alone moves T/D at M1.1 and 4 km from 1.02 to 1.30.
+::key T/D at M1.1, 4 km | {{f2.td.h4.m1p1}}
+::key Boom pass probability, 3 km | {{f2.mc.pboom3}}
+::key Boom pass probability, 4 km | {{f2.mc.pboom4}}
+::key Boom pass probability, 5 km | {{f2.mc.pboom5}}
+::status The M1.1 dash closes on thrust only with a thin margin at 3 km (T/D {{f2.td.h3.m1p1}}) and moderate margin at 4 and 5 km ({{f2.td.h4.m1p1}}, {{f2.td.h5.m1p1}}). The M1.2 stretch point has nominal T/D of {{f2.td.h3.m1p2}}, {{f2.td.h4.m1p2}} and {{f2.td.h5.m1p2}} at 3, 4 and 5 km, inside the drag uncertainty, so it is not assured. The drag uncertainty alone moves T/D at M1.1 and 4 km from 1.02 to 1.30.
 
 ## 12.1 Governing relation
 
@@ -40,7 +41,7 @@ For lift-dependent drag at low aspect ratio the Jones slender-wing result gives 
 
 - Drag: body-fitted axisymmetric CFD of the aft body, 3-D CFD of the wing, canard and fins (OpenFOAM, rhoCentralFoam with a first-order scheme at M1.2 [@OpenFOAM]), plus increments for the tip fins, the avionics pod and the gear bays. Pod and bay drag from the gear and avionics workstreams are being added; see open items.
 - Thrust: JetCat P1000-PRO deck with install loss 0.935 and the EGT limit, evaluated for altitude and Mach by the propulsion workstream [@JetCatP1000; @Mattingly].
-- Mass: the dash mass {{mass.dash}} from section 11 (bill minus the fuel burned to the dash).
+- Mass: the dash mass {{f2.mass.dash}} from section 11 (bill minus the fuel burned to the dash).
 
 Each T/D row is evaluated at altitude <i>h</i> and Mach <i>M</i> with density and speed of sound from the standard atmosphere. CFD drag replaces the model drag where a CFD value exists. The Monte-Carlo samples drag (±12 % CFD sigma), thrust (±6 % deck sigma), engine install loss and EGT cap, mass, and control deflection to trim.
 
@@ -49,22 +50,22 @@ Each T/D row is evaluated at altitude <i>h</i> and Mach <i>M</i> with density an
 
 | Altitude | M1.02 | M1.1 | M1.2 |
 |---|---|---|---|
-| 9.8 kft (3 km) | {{td.h3.m1p02}} | {{td.h3.m1p1}} | {{td.h3.m1p2}} |
-| 13.1 kft (4 km) | {{td.h4.m1p02}} | {{td.h4.m1p1}} | {{td.h4.m1p2}} |
-| 16.4 kft (5 km) | {{td.h5.m1p02}} | {{td.h5.m1p1}} | {{td.h5.m1p2}} |
-| 19.7 kft (6 km) | {{td.h6.m1p02}} | {{td.h6.m1p1}} | {{td.h6.m1p2}} |
+| 9.8 kft (3 km) | {{f2.td.h3.m1p02}} | {{f2.td.h3.m1p1}} | {{f2.td.h3.m1p2}} |
+| 13.1 kft (4 km) | {{f2.td.h4.m1p02}} | {{f2.td.h4.m1p1}} | {{f2.td.h4.m1p2}} |
+| 16.4 kft (5 km) | {{f2.td.h5.m1p02}} | {{f2.td.h5.m1p1}} | {{f2.td.h5.m1p2}} |
+| 19.7 kft (6 km) | {{f2.td.h6.m1p02}} | {{f2.td.h6.m1p1}} | {{f2.td.h6.m1p2}} |
 
-At M1.1 and 4 km the net thrust is {{T.h4.m1p1}} against a CFD drag of {{D.h4.m1p1}}.
+At M1.1 and 4 km the net thrust is {{f2.T.h4.m1p1}} against a CFD drag of {{f2.D.h4.m1p1}}.
 
 ## 12.4 Results with uncertainty
 
-The Monte-Carlo pass probability asks how often the dynamic simulation reaches the boom Mach for the required time with the sampled thrust, drag and mass. With {{mc.pboom3}} at 3 km, {{mc.pboom4}} at 4 km and {{mc.pboom5}} at 5 km the best test altitude is 4 to 5 km. The runs use a small sample (n = 40 per altitude) so the standard error on each probability is about 0.05 to 0.06; treat the three values as equal within noise.
+The Monte-Carlo pass probability asks how often the dynamic simulation reaches the boom Mach for the required time with the sampled thrust, drag and mass. With {{f2.mc.pboom3}} at 3 km, {{f2.mc.pboom4}} at 4 km and {{f2.mc.pboom5}} at 5 km the best test altitude is 4 to 5 km. The runs use a small sample (n = 40 per altitude) so the standard error on each probability is about 0.05 to 0.06; treat the three values as equal within noise.
 
 | Altitude | P(T/D ≥ 1) at M1.02 |
 |---|---|
-| 3 km | {{pr.h3.m1p02}} |
-| 4 km | {{pr.h4.m1p02}} |
-| 5 km | {{pr.h5.m1p02}} |
+| 3 km | {{f2.pr.h3.m1p02}} |
+| 4 km | {{f2.pr.h4.m1p02}} |
+| 5 km | {{f2.pr.h5.m1p02}} |
 
 ## 12.5 Sensitivity
 
@@ -78,11 +79,11 @@ Approach speed follows from the stall speed <i>V<sub>s</sub></i> at the trimmed 
 
 $$ V_s = \sqrt{\frac{2W}{\rho S C_{L,max}}}, \qquad V_{app} = 1.3\,V_s $$
 
-[@Raymer]. With a trimmed <i>C<sub>L,max</sub></i> of {{land.clmax}} (limited by canard authority, not by wing stall) the stall speed is {{land.vs}} and the approach {{land.vapp}}.
+[@Raymer]. With a trimmed <i>C<sub>L,max</sub></i> of {{f2.land.clmax}} (limited by canard authority, not by wing stall) the stall speed is {{f2.land.vs}} and the approach {{f2.land.vapp}}.
 
 ::gen perf.appsens | Sensitivity of approach speed to wing area, CLmax, landing mass and other drivers. | analysis/revF_mc_sens.json
 
 ::open Pod, fairing and gear-blister drag are not yet in the CFD table. The sensitivity run shows a 25 N pod-plus-fairing increment moves T/D by about 0.03; the gear bays add 54 N at M1.1, 3 km per the gear report.
-::open Six-DOF says the mission needs 5.4 to 5.9 kg of fuel; the F.2 tank ({{fuel.tank}}) is close to but may not reach the end of the profile.
+::open Six-DOF says the mission needs 5.4 to 5.9 kg of fuel; the F.2 tank ({{f2.fuel.tank}}) is close to but may not reach the end of the profile.
 ::open Thrust rig test not yet run; EGT and thrust at the dash are deck predictions.
-::open Two different probabilities appear in the project. {{pr.h4.m1p1}} (P(T/D at or above 1) at M1.1, 4 km in analysis/revF2_perf.json) is the model-nominal thrust with CFD drag scatter. About 37 % for the dry engine is the pre-rig thrust uncertainty from the propulsion thread (PR #82, propulsion/weight/, engine uncertainty module), which puts a wide prior on the compressor model. Both are shown; the thrust rig is the stated way to narrow the second.
+::open Two different probabilities appear in the project. {{f2.pr.h4.m1p1}} (P(T/D at or above 1) at M1.1, 4 km in analysis/revF2_perf.json) is the model-nominal thrust with CFD drag scatter. About 37 % for the dry engine is the pre-rig thrust uncertainty from the propulsion thread (PR #82, propulsion/weight/, engine uncertainty module), which puts a wide prior on the compressor model. Both are shown; the thrust rig is the stated way to narrow the second.

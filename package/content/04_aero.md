@@ -4,19 +4,20 @@ num: 4
 title: Aerodynamics model, theory and drag buildup
 group: Aerodynamics
 status: draft
+basis: F2
 blurb: Supersonic linear theory, delta-wing vortex lift, area rule, the CFD-calibrated fast model and its uncertainty.
 links: [cfd, performance, sc, config]
 reqs: [R3]
 ---
-::key Wing area, span, AR | {{geom.wing_area}}, {{geom.span}}, {{geom.ar}}
-::key Canard area | {{geom.canard}}
+::key Wing area, span, AR | {{f2.geom.wing_area}}, {{f2.geom.span}}, {{f2.geom.ar}}
+::key Canard area | {{f2.geom.canard}}
 ::key Drag shift from Rev D to Rev E CFD | {{j:base:analysis/revF2_perf.json#cfd.dN|N|0}}
-::key CFD drag at M1.1, 3 km | {{D.h3.m1p1}}
-::status The fast aerodynamic model is calibrated to Euler CFD and to a vortex-lattice method (VLM), and it is trusted only inside the CFD envelope (M 0.3 to 1.3, the Rev E geometry family). Drag at M1.1 carries a one-sigma uncertainty of about 12 % from the CFD. The Rev F.2 geometry (canard {{geom.canard}}, tip fins, pod and gear blisters) has no converged CFD yet; the latest converged CFD is Rev E, and every CFD number on this page is a Rev E number unless it says otherwise.
+::key CFD drag at M1.1, 3 km | {{f2.D.h3.m1p1}}
+::status The fast aerodynamic model is calibrated to Euler CFD and to a vortex-lattice method (VLM), and it is trusted only inside the CFD envelope (M 0.3 to 1.3, the Rev E geometry family). Drag at M1.1 carries a one-sigma uncertainty of about 12 % from the CFD. The Rev F.2 geometry (canard {{f2.geom.canard}}, tip fins, pod and gear blisters) has no converged CFD yet; the latest converged CFD is Rev E, and every CFD number on this page is a Rev E number unless it says otherwise.
 
 ## 4.1 What the aerodynamic model has to deliver
 
-The flight-performance, stability and control, and loads sections need four things from this model: the lift-curve slope and its aerodynamic-centre position against Mach number (for static margin and trim), the control derivatives of the canard and elevons, the lateral-directional derivatives (for the Dutch roll and the fin sizing), and the total drag at M1.02 to M1.3 (for the thrust-to-drag margin in section 12). Rev F is a single-turbojet, canard-delta layout, wing area {{geom.wing_area}}, span {{geom.span}} and aspect ratio {{geom.ar}}, so the wing is a 64° leading-edge delta. That is the slender regime where both the supersonic leading edge and the vortex lift matter, and where the textbook formulas for high aspect ratio wings give wrong answers by tens of percent. The method below is therefore a three-layer stack: closed-form linear theory to understand the trends, VLM and DUST for the subsonic and low-speed range, and Euler CFD for the transonic and supersonic drag and pitch calibration.
+The flight-performance, stability and control, and loads sections need four things from this model: the lift-curve slope and its aerodynamic-centre position against Mach number (for static margin and trim), the control derivatives of the canard and elevons, the lateral-directional derivatives (for the Dutch roll and the fin sizing), and the total drag at M1.02 to M1.3 (for the thrust-to-drag margin in section 12). Rev F is a single-turbojet, canard-delta layout, wing area {{f2.geom.wing_area}}, span {{f2.geom.span}} and aspect ratio {{f2.geom.ar}}, so the wing is a 64° leading-edge delta. That is the slender regime where both the supersonic leading edge and the vortex lift matter, and where the textbook formulas for high aspect ratio wings give wrong answers by tens of percent. The method below is therefore a three-layer stack: closed-form linear theory to understand the trends, VLM and DUST for the subsonic and low-speed range, and Euler CFD for the transonic and supersonic drag and pitch calibration.
 
 ::gen aero.planform | Rev F.2 planform from params/ssrc1_revF2.json: delta wing, canard (amber), tip fins (plan-view edges), full-fuel CG and the model neutral points at M0.3 and M1.1. Aft body is the engine envelope and is not drawn. | params/ssrc1_revF2.json; analysis/revF2_eval.json; analysis/revF2_results.json
 
@@ -54,7 +55,7 @@ is the empirical finite-wing counterpart to Prandtl-Glauert [@Helmbold; @Raymer]
 
 $$ C_{L\alpha} \approx \frac{\pi}{2}A\!R \;\;\text{(per radian, based on wing area)} $$
 
-The wing AR of {{geom.ar}} gives a Jones limit near 2.5 per radian, below the calibrated aircraft values of 2.9 to 3.5 in the figure. The difference is the body and canard lift, which the wing-alone formula does not include, and the wing-body carry-over [@Jones; @Raymer]. For a body of revolution the same cross-flow argument gives the Munk term, that the body contributes a destabilising moment proportional to its volume and the angle of attack [@Munk]; this term is in the VLM chain as the fuselage Munk term (Section 7.2).
+The wing AR of {{f2.geom.ar}} gives a Jones limit near 2.5 per radian, below the calibrated aircraft values of 2.9 to 3.5 in the figure. The difference is the body and canard lift, which the wing-alone formula does not include, and the wing-body carry-over [@Jones; @Raymer]. For a body of revolution the same cross-flow argument gives the Munk term, that the body contributes a destabilising moment proportional to its volume and the angle of attack [@Munk]; this term is in the VLM chain as the fuselage Munk term (Section 7.2).
 
 ## 4.3 Delta wing lift: the leading-edge vortex
 
@@ -116,9 +117,9 @@ The CFD runs that built the table are summarised below. The pressure drag of the
 
 | Altitude | CFD drag at M1.02 | M1.1 | M1.2 |
 |---|---|---|---|
-| 9.8 kft (3 km) | {{D.h3.m1p02}} | {{D.h3.m1p1}} | {{D.h3.m1p2}} |
-| 13.1 kft (4 km) | {{D.h4.m1p02}} | {{D.h4.m1p1}} | {{D.h4.m1p2}} |
-| 16.4 kft (5 km) | {{D.h5.m1p02}} | {{D.h5.m1p1}} | {{D.h5.m1p2}} |
+| 9.8 kft (3 km) | {{f2.D.h3.m1p02}} | {{f2.D.h3.m1p1}} | {{f2.D.h3.m1p2}} |
+| 13.1 kft (4 km) | {{f2.D.h4.m1p02}} | {{f2.D.h4.m1p1}} | {{f2.D.h4.m1p2}} |
+| 16.4 kft (5 km) | {{f2.D.h5.m1p02}} | {{f2.D.h5.m1p1}} | {{f2.D.h5.m1p2}} |
 
 ## 4.7 The fast model, its calibration and its validation
 

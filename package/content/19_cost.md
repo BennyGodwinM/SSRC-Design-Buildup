@@ -4,6 +4,7 @@ num: 19
 title: Program cost and schedule for a team of three
 group: Program
 status: draft
+basis: F2
 blurb: Rev F.2 costed bill, hours-based labour, resource-levelled schedule, flight-test campaign Monte-Carlo with one to five airframes, tornado, shortening scenarios at 20 h per person per week.
 chapters: [cost_schedule]
 links: [manufacturing, test, risks]
@@ -15,7 +16,7 @@ reqs: [R11]
 ::key Hours per week sensitivity | Deterministic finish {{j:cost:cost/out/results.json#options.D-F.sweep_hours.3.end|x|0}} weeks at 20 h/week, {{j:cost:cost/out/results.json#options.D-F.sweep_hours.5.end|x|0}} weeks at 40 h/week
 ::key P(Boom attempt flown), two airframes | {{j:cost:cost/out/results.json#airframe_trade.6.p_success_modal|pct|0}} at modal flight rates; {{j:cost:cost/out/results.json#options.D-F.p_success|pct|0}} in the Monte-Carlo with rate uncertainty
 ::key Recommended airframe policy | Full test, two airframe sets (D-F). {{j:cost:cost/out/results.json#options.D-F.cost.p50|int|0}} at P50, {{j:cost:cost/out/results.json#airframe_trade.6.cost_per_success|int|0}} per successful attempt
-::status The estimate is re-run on the Rev F.2 bill (cost hand-off, PR #84: ER-200 retracts with custom 90 mm oleos, drag chute, larger canard with two HV70 servos; {{mass.total}} bill mass in this package). The baseline is now a campaign model: the flight-test ladder S0 to S8 of the PR #89 plan is simulated flight by flight with losses, airframe rebuilds and engine replacement, and the plan carries <b>two airframe sets</b>. The Boom attempt is flown in {{j:cost:cost/out/results.json#airframe_trade.6.p_success_modal|pct|0}} of campaigns at modal flight rates and {{j:cost:cost/out/results.json#options.D-F.p_success|pct|0}} with rate uncertainty, so the headline cost is the price of an <i>attempt</i>, not of a success. Only 13 % of the core bill by value is vendor-sourced, so the dollar figures are an order-of-magnitude plan, not a quote. The schedule is crew-limited: hours per week per person move the finish date far more than money does.
+::status The estimate is re-run on the Rev F.2 bill (cost hand-off, PR #84: ER-200 retracts with custom 90 mm oleos, drag chute, larger canard with two HV70 servos; {{f2.mass.total}} bill mass in this package). The baseline is now a campaign model: the flight-test ladder S0 to S8 of the PR #89 plan is simulated flight by flight with losses, airframe rebuilds and engine replacement, and the plan carries <b>two airframe sets</b>. The Boom attempt is flown in {{j:cost:cost/out/results.json#airframe_trade.6.p_success_modal|pct|0}} of campaigns at modal flight rates and {{j:cost:cost/out/results.json#options.D-F.p_success|pct|0}} with rate uncertainty, so the headline cost is the price of an <i>attempt</i>, not of a success. Only 13 % of the core bill by value is vendor-sourced, so the dollar figures are an order-of-magnitude plan, not a quote. The schedule is crew-limited: hours per week per person move the finish date far more than money does.
 
 ## 19.1 Governing theory
 

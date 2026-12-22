@@ -29,3 +29,15 @@ P(<=25 kg) against the mean growth added to the rows: 0 kg 89 %, 0.5 70 %, 0.77 
 | + tank 4.5 kg -1.12 | 23.7 | 86 % | 81/78/70 | 94/91/81 | 90/86/77 |
 The tank rows conflict with the six-DOF fuel need (5.4-6.0 kg for the powered return), so they are not credible levers until the close-in racetrack fuel lands; a tank shorter than the mission is a mission failure, not a mass saving.
 **Bottom line: on the corrected basis the G.1 joint is about 20 %, not 43-52 %, and about 28 % with the structure input.** The module mass (M5 vs M6, 0.6 kg, 20 % sigma row) is the biggest single mover.
+
+## rc6 tank policy (2026-12-22 18:00Z; six-DOF fuel MC revg_mc_fuel_new, 60 runs, 52 landed)
+Burn P50/P90/P99 4.26 / 4.92 / 5.24 kg; tank need (+0.15 ground +0.30 reserve) 4.71 / 5.37 / 5.69 kg. rc5 tank 4.75 kg = P50 only: about half of attempts would be fuel-short. Mass ruleset charges FUEL LOADED, not tank capacity.
+Joint at M1.05/8 km, 6% rating, k 1.0 (rc5.py, DM0 = extra fuel mass on top of 4.75), times P(fuel adequate) from the burn distribution (independent, assumed; P80 interpolated normal 5.15 kg):
+| Tank/fuel load | DM0 | P(mass<=25) pol/aud | joint ex-fuel pol/aud | P(fuel ok) | joint incl fuel pol/aud |
+|---|---|---|---|---|---|
+| 4.75 (rc5) | 0 | 55/80% | 42/62% | ~0.51 | 21/32% |
+| 5.00 | +0.25 | 45/72% | 35/55% | ~0.68 | 24/37% |
+| 5.15 (P80) | +0.40 | 40/65% | 31/51% | ~0.80 | 25/41% |
+| 5.37 (P90) | +0.62 | ~31/55% | ~25/42% | 0.90 | 23/38% |
+Optimum is flat around P80-P90 (5.0-5.4 kg). RECOMMENDED POLICY for rc6: size the tank VOLUME for P90 (5.4 kg; CAD volume 6.87 L usable is about 5.5 kg of Jet-A, so it fits, tank shell mass change about 0 but not re-checked) and book the fuel LOAD at P80 (5.15 kg) for the MTOW case; after the first flights and rig data the load is trimmed to the measured need (fuel scatter shrinks; k and Reynolds uncertainty is the big part). A fuel-short abort is a failed attempt, so count it in the joint (as above), not as a lost aircraft only if the abort rule (return-to-base on reserve) is flown; the 8 of 60 non-landings are a landing/SAS issue, not fuel. Caveats: fuel need and dash failure are correlated (low thrust -> longer burn) so independence is approximate; mass effect on drag (heavier aircraft) is not in rc5.py; P80/P90 mass figures use this DM0 shift only.
+Burn limit: reheat seconds P50/P90 10.7 / 18.8 s against the 20 s MC cut-off: P90 has only 1.2 s margin and the booked ABM-1 liner (0.5 mm IN625 heat sink) is rated 15 s in the afterburner thread, so about 25-30% of runs exceed the booked liner time. Need either liner qualification to 20 s (mass change not priced) or a hard reheat cut at 15-18 s with the dash criterion (>=5 s above M1.02) checked at that cut. OPEN.

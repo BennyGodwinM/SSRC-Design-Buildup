@@ -2,38 +2,38 @@
  "groups": [
   {
    "name": "Engine and installation",
-   "kg": 12.947142857142858,
+   "kg": 12.337142857142858,
    "rows": 10
   },
   {
    "name": "Fuel system and fuel",
-   "kg": 5.252,
+   "kg": 6.020755555555556,
    "rows": 7
   },
   {
    "name": "Fuselage structure",
-   "kg": 1.870410208380225,
-   "rows": 28
+   "kg": 1.8804102083802248,
+   "rows": 29
   },
   {
    "name": "Wing, canard, tip fins",
-   "kg": 1.831881374865774,
+   "kg": 1.969881374865774,
    "rows": 10
   },
   {
    "name": "Landing gear",
-   "kg": 1.6017983811597634,
+   "kg": 1.8420681383337278,
    "rows": 17
   },
   {
    "name": "Avionics, servos, power, harness",
-   "kg": 1.885,
-   "rows": 23
+   "kg": 2.005,
+   "rows": 24
   },
   {
    "name": "Recovery parachute",
-   "kg": 0,
-   "rows": 0
+   "kg": 0.25,
+   "rows": 2
   },
   {
    "name": "Joints and local patches",
@@ -42,7 +42,7 @@
   },
   {
    "name": "Contingency",
-   "kg": 0.6436461942893157,
+   "kg": 0.6501569536712013,
    "rows": 1
   },
   {
@@ -51,7 +51,7 @@
    "rows": 1
   }
  ],
- "total_kg": 26.598519337266506,
- "growth_kg": 0.716324443832665,
- "margin_after_growth_kg": -2.314843781099171
+ "total_kg": 27.522055409377913,
+ "growth_kg": 0.772379425804651,
+ "margin_after_growth_kg": -3.294434835182564
 }

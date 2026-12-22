@@ -107,7 +107,7 @@ def build(P, fuel_kg=None, fuel_frac=1.0):
             R(_row(fid, "Structure", "Tip fin %s %s (CFRP skins, caps, webs; rudder on up fins)" % (role, "L" if sg < 0 else "R"), kg_, "CALC", TF, cxf, ys, zs*abs(czf), "POLY_XZ", (Af, 0, 0), own=(kg_*Iyf, kg_*Izf)))
     # Landing gear: retractable tricycle in 3 external bays, bottom-up build-up from the gear thread (PR #22, gear/chapter.json; range 1.12-2.51 kg). Replaces the 0.35 kg belly skid.
     LB_ = 0.45359237; sx_ = L/2.8; xm, xn, ym = (2.08, 0.30, 0.24) if P.get("revF") else (2.12, 0.80, 0.24)   # Rev F: gear thread PR #81 stations (nose 0.30 m retracting forward, mains 2.08 m); main station scaled with fuselage length
-    if P.get("revF"): xm *= sx_
+    if P.get("revF"): xm = P["revF"]["main_x_m"] if P["revF"].get("main_x_m") else xm*sx_
     G = [("G01", "Main legs (carbon tube + lugs)", 0.11, "m", -0.15, (0.30, 0.02, 0.02)), ("G02", "Main shock units / dampers", 0.35, "m", -0.17, (0.12, 0.03, 0.03)), ("G03", "Main wheels + tires, 3.9 in", 0.49, "m", -0.27, (0.02, 0.05, 0.05)), ("G04", "Main brakes (disc + caliper)", 0.35, "m", -0.27, (0.04, 0.05, 0.05)),
          ("G05", "Main retract actuators", 0.73*2/3, "m", -0.10, (0.06, 0.03, 0.03)), ("G06", "Main bay fairings and doors", 0.44*2/3, "m", -0.10, (0.45, 0.10, 0.04))]
     for i, n, lb, k, z_, dm in G:

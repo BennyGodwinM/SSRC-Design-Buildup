@@ -90,4 +90,6 @@ Benny kept all requirements, so the design is stated at its honest weight. The c
 
 ::md base:docs/revF/CLOSURE_STUDY.md | closure study (PR #74, docs/revF/CLOSURE_STUDY.md)
 
+::note Outcome of the closure study: the F.2 route does not close, so the project moved the dash to altitude (25.2) and to a single P550 with reheat, first as Rev G.0 and then as Rev G.1 (bill {{mass.total}}; P(MTOW ≤ 25 kg) {{mass.p_le25}} on the reconciled mass basis, joint with the dash {{gj.bill.mid}}); see 11B. Section 11 itself remains the Rev F.2 reference.
+
 ::open The 55 lb (25 kg) Boom mass rule is not met: F.2 bill 60.7 lb, realistic about 58 lb after the savings list. The engine survey and the retract-gear and chute decisions are the open routes.

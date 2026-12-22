@@ -77,24 +77,44 @@ for _h in (3000, 4000, 5000, 6000):
         _T["T." + _k] = ("base:analysis/{R}_perf.json", f"rows.{_r}.T", "N", 0)
         _T["D." + _k] = ("base:analysis/{R}_perf.json", f"rows.{_r}.D_cfd", "N", 0)
         _T["pr." + _k] = ("base:analysis/{R}_perf.json", f"rows.{_r}.P_TD_ge_1", "pct", 0)
-# ---- revision switch: SSRC_PKG_FACTS=F2|G picks the active baseline ({{key}}); the F.2 set stays available as {{f2.key}} ----
-PKG_REV = os.environ.get("SSRC_PKG_FACTS", "G").upper().replace(".", "")
-if PKG_REV not in ("F2", "G"): raise SystemExit("SSRC_PKG_FACTS must be F2 or G")
-PFX = {"F2": "revF2", "G": "revG"}[PKG_REV]; PARAMS = f"base:params/ssrc1_rev{PFX[3:]}.json"
-REV_LABEL = {"F2": "Rev F.2", "G": "Rev G.0"}[PKG_REV]
+# ---- revision switch: SSRC_PKG_FACTS=F2|G0|G1 (default G1) picks the active baseline ({{key}}). Always available: {{f2.key}} (Rev F.2), {{g0.key}} (Rev G.0), {{g1.key}} (Rev G.1) ----
+_raw = os.environ.get("SSRC_PKG_FACTS", "G1").upper().replace(".", "")
+PKG_REV = {"G": "G0"}.get(_raw, _raw)
+if PKG_REV not in ("F2", "G0", "G1"): raise SystemExit("SSRC_PKG_FACTS must be F2, G0 or G1")
+IS_G = PKG_REV in ("G0", "G1")
+PFX = {"F2": "revF2", "G0": "revG", "G1": "revG1"}[PKG_REV]; PARAMS = {"F2": "base:params/ssrc1_revF2.json", "G0": "base:params/ssrc1_revG.json", "G1": "base:params/ssrc1_revG1.json"}[PKG_REV]
+REV_LABEL = {"F2": "Rev F.2", "G0": "Rev G.0", "G1": "Rev G.1"}[PKG_REV]
+def _set(prefix, R): return {prefix + k: (v[0].replace("{R}", R), *v[1:]) for k, v in _T.items() if "{R}" in v[0]}
 F = {k: (v[0].replace("{R}", PFX), *v[1:]) for k, v in _T.items()}
-F2 = {"f2." + k: (v[0].replace("{R}", "revF2"), *v[1:]) for k, v in _T.items() if "{R}" in v[0]}
-F2.update({"f2." + k: v for k, v in _T.items() if "{R}" not in v[0] and k.startswith("mc.")})
-F.update(F2)
-# Rev G dash Monte-Carlo (engine_survey/revg_mc.py): always revG, used by 11B and the requirement matrix
+for _p, _R in (("f2.", "revF2"), ("g0.", "revG"), ("g1.", "revG1")): F.update(_set(_p, _R))
+F.update({"f2." + k: v for k, v in _T.items() if "{R}" not in v[0] and k.startswith("mc.")})
+# Reconciled mass basis (docs/revG/MASS_BASIS.md, revG2/mass_basis.py): basis F = lumpy growth with mean = project policy. Active in G.1: mass.mc_* and mass.p_le25 read basis F.
+_MB = "base:revG2/out/mass_basis.json"
+for _b, _n in (("A", "A_closure_flat0.77"), ("B", "B_mc_asis"), ("C", "C_mc_fixed"), ("D", "D_policy_growth"), ("E", "E_half_policy"), ("F", "F_lumpy_policy_mean")):
+    for _q, _k, _kind in (("p50", "p50", "kg"), ("mean", "mean", "kg"), ("p10", "p10", "kg"), ("p80", "p80", "kg"), ("p90", "p90", "kg"), ("p_le25", "p_le_25", "pct"), ("p_le26", "p_le_26", "pct")):
+        F[f"mb.{_b}.{_q}"] = (_MB, f"bases.{_n}.{_k}", _kind, 0 if _kind == "pct" else 2)
+F["mb.growth"] = (_MB, "policy_growth", "kg", 2); F["mb.bill"] = (_MB, "bill", "kg", 2); F["mb.sigma"] = (_MB, "row_sigma", "kg", 2); F["mb.contingency"] = (_MB, "contingency", "kg", 2)
+F["mb.putback"] = (_MB, "expected_shortfall.asis", "kg", 2); F["mb.putback_fixed"] = (_MB, "expected_shortfall.fixed", "kg", 2)
+for _g in ("0.00", "0.50", "0.77", "1.00", "1.25", "1.50", "1.74", "2.00"): F["mb.pgrowth." + _g.replace(".", "p")] = (_MB, f"p_le_25_vs_growth_mean.{_g}", "pct", 0)
+for _i, _c in enumerate(("bill", "fins", "shell", "m5", "tank50", "tank45")):
+    F[f"gj.{_c}.shift"] = (_MB, f"joint_table.{_i}.shift_kg", "kg", 2); F[f"gj.{_c}.p50"] = (_MB, f"joint_table.{_i}.F_lumpy_policy_mean.p50", "kg", 2); F[f"gj.{_c}.pmass"] = (_MB, f"joint_table.{_i}.F_lumpy_policy_mean.p_mass", "pct", 0)
+    for _j, _r in enumerate(("none", "mid", "full")):
+        F[f"gj.{_c}.{_r}"] = (_MB, f"joint_table.{_i}.F_lumpy_policy_mean.joint.{_j}", "pct", 0)   # joint with dash at M1.05, 8 km, basis F
+        F[f"gjA.{_c}.{_r}"] = (_MB, f"joint_table.{_i}.A_closure_flat0.77.joint.{_j}", "pct", 0)   # retired basis A, kept for comparison
+        F[f"gjD.{_c}.{_r}"] = (_MB, f"joint_table.{_i}.D_policy_growth.joint.{_j}", "pct", 0)
+        F[f"gd.{_c}.{_r}"] = (_MB, f"joint_table.{_i}.dash.{_j}", "pct", 0)                       # P(dash) M1.05 at 8 km, Reynolds-index loss none/mid/full
+if PKG_REV == "G1":
+    for _p in ("", "g1."):
+        for _q, _k in (("mass.mc_p10", "p10"), ("mass.mc_p50", "p50"), ("mass.mc_p80", "p80"), ("mass.mc_p90", "p90"), ("mass.p_le25", "p_le25"), ("mass.p_le26", "p_le26")): F[_p + _q] = F["mb.F." + _k]
+# Rev G dash Monte-Carlo (engine_survey/revg_mc.py): file holds the latest Rev G run (G.1 bill); g.* keys are always that file
 _G = "base:engine_survey/out/revG_mc.json"
 for _M in ("1.02", "1.05", "1.1"):
     for _h in (8, 9, 10):
         _k = f"{_M.replace('.', 'p')}.h{_h}"
         F["g.pdash." + _k] = (_G, f"dash.{_M}_{_h}000.p_dash", "pct", 0); F["g.td50." + _k] = (_G, f"dash.{_M}_{_h}000.td_p50", "x", 2)
         F["g.joint." + _k] = (_G, f"dash.{_M}_{_h}000.joint", "pct", 0)
-F["g.mc_noshort.p_le25"] = (_G, "p_le_25", "pct", 0); F["g.mc_noshort.p50"] = (_G, "mtow_p50", "kg", 2)
-F["g.dry_p50"] = ("base:analysis/revG_mc_sens.json", "dash_dry_vs_reheat.dry_median", "x", 2)
+F["g.mc_noshort.p_le25"] = (_G, "p_le_25", "pct", 0); F["g.mc_noshort.p50"] = (_G, "mtow_p50", "kg", 2)   # basis A (retired): closure-style flat +0.77 kg
+F["g.dry_p50"] = (f"base:analysis/{PFX}_mc_sens.json", "dash_dry_vs_reheat.dry_median", "x", 2)
 def fmt(kind, v, nd):
     if v is None: return "n/a"
     if kind == "kg":  return f"{v*KG:.{nd-1 if nd>1 else 1}f} lb ({v:.{nd}f} kg)"
@@ -163,9 +183,10 @@ def checks():
     if pr and "Rev E" in pr.get("name", ""): out.append(("STALE", PARAMS.split(":")[1] + " name", f"name field still reads '{pr['name']}'"))
     ev = js(f"base:analysis/{rv}_eval.json")
     if ev and "Rev E" in str(ev.get("name", "")): out.append(("STALE", f"analysis/{rv}_eval.json name", f"name field still reads '{ev['name']}' (chain writes revE_* names; geometry in the chain still E.6/F.2 for gear stations and pitch calibration)"))
-    if PKG_REV == "G":
-        a, b = get("g.mc_noshort.p_le25"), get("mass.p_le25")
-        if a is not None and b is not None and abs(a - b) > 0.05: out.append(("CONFLICT", "P(MTOW<=25 kg), two Rev G Monte-Carlos", f"engine_survey/out/revG_mc.json {a*100:.0f} % (no lever shortfall, P50 {get('g.mc_noshort.p50'):.2f} kg) vs analysis/revG_mc_sens.json {b*100:.0f} % (lever shortfall included); the package uses the second as booked"))
-        dr = js("base:analysis/revG_mc_sens.json").get("dash_dry_vs_reheat", {})
-        if dr.get("dry_P_TD_ge_1") is not None and abs(dr["dry_P_TD_ge_1"] - 0.37) < 0.01: out.append(("STALE", "analysis/revG_mc_sens.json dash_dry_vs_reheat", "block still carries the F.2 P1000 values (dry 37 %, reheat 98 %); the Rev G dash probability is engine_survey/out/revG_mc.json"))
+    if PKG_REV == "G1":
+        chk("MTOW bill vs mass-basis bill", get("mass.total"), get("mb.bill"), 0.01, "revG2/out/mass_basis.json was run on a different bill; rerun revG2/mass_basis.py")
+        out.append(("NOTE", "Mass basis", "package uses basis F (lumpy growth, mean = policy growth, P50 25.74 kg, P(<=25) 25 %); basis A (closure-style flat +0.77 kg, 57 %) and B (reve_f_mc as written, 30 %) are retired and shown only as comparison (docs/revG/MASS_BASIS.md)"))
+    if IS_G:
+        dr = (js(f"base:analysis/{rv}_mc_sens.json") or {}).get("dash_dry_vs_reheat", {})
+        if dr.get("dry_P_TD_ge_1") is not None and abs(dr["dry_P_TD_ge_1"] - 0.37) < 0.01: out.append(("STALE", f"analysis/{rv}_mc_sens.json dash_dry_vs_reheat", "block still carries the F.2 P1000 values (dry 37 %, reheat 98 %); the Rev G dash probability is engine_survey/out/revG_mc.json"))
     return out

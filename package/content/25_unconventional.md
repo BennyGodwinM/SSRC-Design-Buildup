@@ -1,16 +1,16 @@
 ---
 id: unconventional
 num: 25
-title: Studies behind Rev G.0 and the open options (custom engine, altitude engines, high-altitude links)
+title: Studies behind Rev G.0 and Rev G.1 and the open options (custom engine, altitude engines, high-altitude links)
 group: Program
 status: draft
-blurb: The altitude and engine studies that led to Rev G.0 (now the baseline candidate, section 11B), and the custom-engine and link options that remain options.
+blurb: The altitude and engine studies that led to Rev G.0 and Rev G.1 (now the baseline candidate, section 11B), and the custom-engine and link options that remain options.
 links: [revg, mass, propulsion, performance]
 ---
 ::key Rev F.2 dry dash probability, M1.1 at 4 km | {{j:base:engine_survey/out/survey.json#cands.0.p.1.1_4000|pct|0}}
 ::key Rev G altitude concept (PR #91), P50 MTOW as claimed | {{j:inv:invention/out/rev_g.json#ladder.8.p50|kg|2}}
 ::key Custom-engine concept A nominal MTOW | {{j:ceng:customengine/out/results.json#concepts.12.mtow|kg|2}}
-::status Rev G is no longer an option under study: it was frozen as Rev G.0, the baseline candidate (single P550 with 2000 K reheat, dash at 8 to 9 km), and is described, with its bill and honest probabilities, in section 11B. This section keeps the studies behind it (the altitude insight, the engine survey, PR #91's claims) and the options that are still options: the custom engine (PR #92) and the high-altitude link note. Every claim below is the source thread's claim; the review items that could change it are listed with it and again in 25.7. The Rev F.2 P1000 (bill {{f2.mass.total}}, dry dash probability {{j:base:engine_survey/out/survey.json#cands.0.p.1.1_4000|pct|0}} at 4 km) is the reference that cannot meet 55 lb; Rev G.0 weighs {{mass.total}}.
+::status Rev G is no longer an option under study: it was frozen as Rev G.0 and then booked as Rev G.1, the baseline candidate (single P550 with 2000 K reheat, dash at 8 to 9 km), and is described, with its bill, the reconciled mass basis and honest probabilities, in section 11B. This section keeps the studies behind it (the altitude insight, the engine survey, PR #91's claims) and the options that are still options: the custom engine (PR #92) and the high-altitude link note. Every claim below is the source thread's claim; the review items that could change it are listed with it and again in 25.7. The Rev F.2 P1000 (bill {{f2.mass.total}}, dry dash probability {{j:base:engine_survey/out/survey.json#cands.0.p.1.1_4000|pct|0}} at 4 km) is the reference that cannot meet 55 lb; Rev G.0 weighed {{g0.mass.total}} and Rev G.1 weighs {{mass.total}}.
 
 ## 25.1 Why these options exist
 
@@ -44,7 +44,7 @@ where <i>D<sub>wm</sub></i> is the windmilling drag of the stopped rotor [@Ander
 
 <b>Relight envelope.</b> A windmilling relight needs combustor pressure and flow high enough to ignite and hold a flame. The only compression source with the rotor stopped is ram pressure, <i>p<sub>t</sub> = p(1+0.2M²)<sup>3.5</sup></i>, scaled by the windmilling compressor pressure ratio, and the lean ignition and blow-out limits tighten as combustor pressure falls [@LefebvreBallal]. The relight envelope is therefore a Mach-altitude window that narrows with height. The review limited it to 6,000 m (see 25.3). No JetCat in-flight restart data was retrieved by any thread.
 
-## 25.3 Rev G altitude concept (PR #91): superseded by Rev G.0 (section 11B)
+## 25.3 Rev G altitude concept (PR #91): superseded by Rev G.0 and G.1 (section 11B)
 
 <b>Claims.</b> Flying the M1.1 dash at 8 km instead of 4 km lifts the dry P1000 dash probability from {{j:inv:invention/out/dash_alt.json#P.1.1_4000|pct|0}} (4 km) to {{j:inv:invention/out/dash_alt.json#P.1.1_7000|pct|0}} (7 km) and {{j:inv:invention/out/dash_alt.json#P.1.1_8000|pct|0}} (8 km), with {{j:inv:invention/out/validate.json#V1_robust.8000_drag+10%|pct|0}} remaining at 8 km with drag +10 % and {{j:inv:invention/out/validate.json#V1_robust.8000_both: thrust-10%, drag+10%|pct|0}} with thrust -10 % and drag +10 % together. Engine-off glide home saves about {{j:inv:invention/out/rev_g.json#fuel.save_shut.mean|kg|2}} of idle fuel and shrinks the tank from {{j:inv:invention/out/rev_g.json#fuel.alt.mean|kg|2}} to {{j:inv:invention/out/rev_g.json#fuel.shut.mean|kg|2}}. With all levers, the claimed MTOW is P50 {{j:inv:invention/out/rev_g.json#ladder.8.p50|kg|2}}, P80 {{j:inv:invention/out/rev_g.json#ladder.8.p80|kg|2}}, and P(≤25.0 kg) {{j:inv:invention/out/rev_g.json#ladder.8.P25|pct|0}}. It needs {{j:inv:invention/out/rev_g.json#need_for_P50_25|kg|2}} more for a P50 and {{j:inv:invention/out/rev_g.json#need_for_P80_25|kg|2}} for a P80 at 25 kg.
 
@@ -110,7 +110,7 @@ The note adds 0.19 kg to any 8 km option. It differs from the earlier avionics f
 
 ## 25.7 Comparison with Rev F.2
 
-Rev G.0 (11B) is not a column here: it is the baseline candidate, with bill {{mass.total}}, P50 {{mass.mc_p50}}, P(≤ 25 kg) {{mass.p_le25}} and P(dash) {{g.pdash.1p05.h9}} at Mach 1.05, 9 km. The columns below are the studies and options.
+Rev G.1 (11B) is not a column here: it is the baseline candidate, with bill {{mass.total}}, P50 {{mass.mc_p50}} and P(≤ 25 kg) {{mass.p_le25}} on the reconciled basis F, P(dash) {{gd.bill.mid}} at Mach 1.05, 8 km (mid Reynolds loss) and a joint of {{gj.bill.mid}} booked. The columns below are the studies and options.
 
 | Quantity | Rev F.2 baseline | A: Rev G (claimed) | B: custom core A | B: P1000 uprate | C: 2 x P550 at 8 km |
 |---|---|---|---|---|---|
@@ -122,7 +122,7 @@ Rev G.0 (11B) is not a column here: it is the baseline candidate, with bill {{ma
 
 The MTOW rows are not directly comparable: Rev G includes all its levers on the P1000, while custom core A has its own mass model. Neither passes the rule at P50 without relying on an unproven item.
 
-::open Rev G concept review (superseded by the Rev G.0 freeze, 11B): the post-review 26.2 kg P50 (relight limited to 6,000 m, three levers removed) is the coordinator's figure and is not in PR #91's files. Rerun the Rev G model with the 6 km relight limit and publish it before quoting a mass.
+::open Rev G concept review (superseded by the Rev G.0 freeze and Rev G.1, 11B): the post-review 26.2 kg P50 (relight limited to 6,000 m, three levers removed) is the coordinator's figure and is not in PR #91's files. Rerun the Rev G model with the 6 km relight limit and publish it before quoting a mass.
 ::open JetCat altitude relight and windmilling start are unproven; the engine manual and restart procedure were not retrieved. A rig test in a cold, low-pressure chamber or a flown test at 3 to 6 km decides whether any engine-off glide credit survives.
 ::open Thrust lapse (ρ^0.7) and the chain-drag-equals-static-pressure assumption carry the Rev G dash result. Verify them with the CFD on Rev F geometry at 8 km Reynolds number, and with a pressure-altitude engine rig or the 4 km flights.
 ::open Mission-model burn 3.3 to 3.5 kg against six-DOF 5.0 to 5.4 kg (about 1.3 kg) is unreconciled; Rev G's tank saving depends on which is right.

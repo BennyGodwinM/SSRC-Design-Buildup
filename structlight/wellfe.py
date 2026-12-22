@@ -39,7 +39,7 @@ def setup_geom():
     g0 = WingGeom(); ws = g0.ws
     ws["layup"]["patch_extra"] = [0]*CFG["PATCH"]; ws["layup"]["skin_cap_extra"] = [0]*CFG["CAPN"]
     tf = ws["structure"]["tipfin"]; tf["patch"].update(xi0=CFG["PATCH_XI0"], y0=CFG["PATCH_Y0"], y1=CFG["PATCH_Y1"])
-    K0 = 28/59*CFG["KFIN"]; tf["up"]["F"] = [x*K0 for x in tf["up"]["F"]]; tf["up"]["M"] = [x*K0*0.80 for x in tf["up"]["M"]]; tf["up"]["M"][2] += 0.055*tf["up"]["F"][1]*0.80
+    K0 = 28/59*CFG["KFIN"]; tf["up"]["F"] = [x*K0 for x in tf["up"]["F"]]; tf["up"]["M"] = [x*K0*0.80 for x in tf["up"]["M"]]; tf["up"]["M"][2] += float(E("WF_SWEEP", 0.055))*tf["up"]["F"][1]*0.80
     tf["down"].update(F=[0, 0, 0], M=[0, 0, 0], mass_kg=0.0)
     return WingGeom(ws=ws)
 
@@ -354,6 +354,16 @@ def slot_nodes(M):
     for (kd, i), n in M.nodes.items():
         x, y = M.xy[i]
         if kd in ("U", "L") and any(abs(y-v) < 1e-9 for v in g.slot) and R.xi_lo-1e-6 <= R.xi(x, y) <= R.xi_hi+1e-6: out.append(n)
+    bd = float(E("WF_FINBAND", 0.0))
+    if bd > 0:   # bonded angle flange: spread the fin load over skin nodes within bd of the slot edges (outside the slot)
+        out = []
+        for (kd, i), n in M.nodes.items():
+            x, y = M.xy[i]
+            if kd in ("U", "L") and min(abs(y-v) for v in g.slot) <= bd+1e-9 and not (g.slot[0]+1e-9 < y < g.slot[1]-1e-9) and R.xi_lo-1e-6 <= R.xi(x, y) <= R.xi_hi+1e-6: out.append(n)
+    ed = float(E("WF_FINEDGE", 0.0))
+    if ed > 0:   # bolt rows: inner (1-2*ed) of the edge length only
+        a_, b_ = R.xi_lo+ed*(R.xi_hi-R.xi_lo), R.xi_hi-ed*(R.xi_hi-R.xi_lo)
+        out = [n for n in out if a_-1e-9 <= R.xi(*M.xyz[n][:2]) <= b_+1e-9]
     return sorted(set(out))
 
 # ---------------------------------------------------------------- run + post
@@ -428,6 +438,11 @@ def summarize(M, res, fin_zone=0.03):
         mx([r for r in ok if r["kind"] == "U" and r["dwell"] < 0.0], "FI_upper_plug")
         mx([r for r in ok if r["kind"] == "U" and 0.0 <= r["dwell"] < 0.025], "FI_upper_ring_25")
         mx([r for r in ok if r["dwell"] > 0.025 and r["y"] > yroot], "FI_rest")
+    for ya in np.arange(0.15, 0.23, 0.01):
+        lst = [r for r in res if r["kind"] == "U" and ya <= r["y"] < ya+0.01 and 2.10 <= r["x"] <= 2.30 and r["th"] > 0.0015]
+        out[f"prof_U_{ya:.2f}"] = float(max((r["fi"] for r in lst), default=0))
+    mx([r for r in res if r["kind"] == "U" and 2.10 <= r["x"] <= 2.26 and 0.15 <= r["y"] <= 0.23 and r["th"] > 0.0015], "FI_finnear_U")
+    mx([r for r in res if r["kind"] == "L" and 2.10 <= r["x"] <= 2.26 and 0.15 <= r["y"] <= 0.23 and r["th"] > 0.0015], "FI_finnear_L")
     mx([r for r in ok if r["y"] <= yroot and (not CFG["WELL"] or r["dwell"] > 0.025)], "FI_root_band")
     mx([r for r in ok if r["y"] > yroot and r["y"] < 0.2 and r["kind"] == "U"], "FI_upper_box")
     return out

@@ -237,6 +237,9 @@ def main(mode="bond", h=3e-3, rib_t=1.0e-3, tag=""):
         tf0 = ws["structure"]["tipfin"]; k0 = 28/59
         tf0["up"]["F"] = [x*k0 for x in tf0["up"]["F"]]; tf0["up"]["M"] = [x*k0 for x in tf0["up"]["M"]]; tf0["up"]["M"][2] += float(os.environ.get("FF_SWEEP", 0))*tf0["up"]["F"][1]
         tf0["down"].update(F=[0, 0, 0], M=[0, 0, 0], mass_kg=0.0)
+    if os.environ.get("FF_ARM"): tf0 = ws["structure"]["tipfin"]; tf0["up"]["M"] = [x*float(os.environ["FF_ARM"]) for x in tf0["up"]["M"]]
+    if os.environ.get("FF_PYA0"): ws["structure"]["tipfin"]["patch"]["y0"] = float(os.environ["FF_PYA0"])
+    if os.environ.get("FF_CAPN"): ws["layup"]["skin_cap_extra"] = [0]*int(os.environ["FF_CAPN"])
     if os.environ.get("FF_PLIES"): ws["layup"]["patch_extra"] = [0]*int(os.environ["FF_PLIES"])
     g = WingGeom(ws=ws); fem = WingFEM(g)
     orig = run_static.summarize
@@ -265,9 +268,15 @@ def main(mode="bond", h=3e-3, rib_t=1.0e-3, tag=""):
         by = {}
         for e, (v, kind, key, band) in fi.items():
             kk = kind+("_"+key if key else ""); by[kk] = max(by.get(kk, 0), v)
+        cen = {x["id"]: np.mean([sub.xyz[n] for n in x["n"]], axis=0) for x in sub.el}
+        near = {}
+        for lo_, hi_, nm_ in ((0.17, 0.19, "y.17-.19"), (0.19, 0.21, "y.19-.21")):
+            v_ = [(v[0], cen[e]) for e, v in fi.items() if v[1] == "skin" and 2.13 <= cen[e][0] <= 2.23 and lo_ <= cen[e][1] < hi_]
+            near[nm_] = max((q[0] for q in v_), default=None)
+        print("   near x2.13-2.23 skin FI:", near, flush=True)
         top = sorted(fi.items(), key=lambda kv: -kv[1][0])[:6]
         locs = [(e, round(v[0], 3), v[1], v[3], [round(float(q), 4) for q in np.mean([sub.xyz[n] for n in next(x["n"] for x in sub.el if x["id"] == e)], axis=0)]) for e, v in top]
-        out[name] = dict(FI_solid_max=max(v[0] for v in fi.values()), FI_by_kind=by, FI_global_outside=gl_out, FI_global_inside=gl_in, top=locs, bolts=bolts)
+        out[name] = dict(FI_solid_max=max(v[0] for v in fi.values()), FI_by_kind=by, FI_near=near, FI_global_outside=gl_out, FI_global_inside=gl_in, top=locs, bolts=bolts)
         print(name, {k: out[name][k] for k in ("FI_solid_max", "FI_global_outside", "FI_global_inside")}, by, flush=True)
     json.dump(out, open(os.path.join(OUT, f"finfit_{mode}{tag}_{int(h*1e3)}mm.json"), "w"), indent=1, default=float)
     return out

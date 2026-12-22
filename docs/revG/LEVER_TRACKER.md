@@ -30,3 +30,46 @@ Mass kg negative = lighter. P-effect is on joint at M1.05, 8 km, basis F (see MA
 
 ## Rejected
 Delete chute (violates requirement, X1 excluded), brake deletion, engine casing as structure, thin-ply, paint-free, lattice, 4-ply skins (wing is 6 g driven), weigh-as-built credit (unsupported by the project's growth history), wing-root frame deletion, 6->5 plies.
+
+## Added 08:30Z (structure, BUILD_STRUCTURE.md 10.7)
+| ID | Item | kg | Status |
+|---|---|---:|---|
+| ST3 | Up-fin attachment at 24-ply patch (MS +0.43; 10 % chance MS<0 at 25 % fin-load sigma, about 1 % if a SAS sideslip/fin-load limiter holds sigma to about 8 %) | +0.104 vs 8 plies | BOOK in G.2; trim to 16 plies (-0.04) if G.0 sideslip CFD is low |
+| SAS1 | Sideslip/fin-load limiter as a SAS requirement | 0 | REQUIREMENT for G.2 |
+| Q1 | 28 kPa cap adopted as operating limit | 0 | G.2 |
+Housekeeping for G.2: fix "Rev E" name fields in params/ssrc1_revG*.json and analysis/revG_eval.json.
+
+## Six-DOF fuel (08:29Z, prelim, PR #80 branch, P550 deck, full Reynolds loss, 8 km close-in racetrack)
+Burn 4.21 + 0.15 ground idle = 4.36 kg; with 0.10 unusable + 60 s idle reserve tank about 4.8 kg nominal (5.5 kg is 0.7 kg over before dispersions). Breakdown: takeoff 0.10, climb 2.12, accel 0.36 (reheat 11.7 s), dash 0.32, idle descent 0.83, landing 0.42. 28 kPa cap held in climb/descent; at M1.05 27.4 kPa only if reheat trimmed near M1.06. Reheat about 12 s supports the short-duty module.
+G.2 candidate: tank 4.8-5.0 kg (size at fuel MC P90, policy to be stated). TK row becomes credible at 5.0 kg (-0.56). Candidate on basis F: structure firm + ST3 + tank 5.0, no M5: MTOW shift -0.60, P(<=25) 45 %, joint 43/41/37 % (basis A 79/76/68, D 36/34/31).
+
+## ABM-1 replaces M5 and M6 (08:40Z, customengine/abm, PR #92 7d683b3)
+M5 (0.5 m, 2.36 kg) withdrawn: 2 % film bleed gives effectiveness < 0.05, liner peaks about 1,380 K, 6 mm gutters hold flame only at the top of the wake-factor range. ABM-1: 127 mm liner, 0.40 m burner, 0.72 m total, one 18 mm V-gutter, fuel only to r = 57 mm, 0.5 mm IN625 heat-sink liner, 15 s, no film; net 2.79 kg (gross P10-P90 2.94-3.32). Booked in G.2 as P08 = 3.09 kg (2.79 + 0.30 relight/controller as before; 2.79 already holds 0.10 relight + 0.10 controller, up to 0.20 may be double counted: resolve with the afterburner thread). Optional blanket +0.25.
+Visible factors in the joint: P(flame holds) 0.72 (ASSUMED log-uniform wake factor 0.2-3.6, ABM-1 needs k >= 0.49; the rig replaces it), P(wall < 1,400 K) 0.99 (peak 1,157 K, P90 1,228 K, two analytical methods sharing one heat-transfer coefficient).
+Basis F, joint at M1.05 8 km none/mid/full Reynolds (mass x dash, then x flame x wall):
+| G.2 case | MTOW P50 | P(<=25) | mass x dash | with flame and wall |
+|---|---:|---:|---|---|
+| structure firm, ST3, ABM-1, tank 5.0 | 24.91 | 53 % | 50/48/43 | 36/35/31 |
+| same, tank 5.5 kept | 25.47 | 34 % | 32/30/27 | 23/22/19 |
+| same, tank 4.8 | 24.77 | 58 % | 55/53/47 | 39/38/34 |
+| tank 5.0 and ABM-1 blanket +0.25 | 25.16 | 44 % | 42/40/36 | 30/29/26 |
+Both reports agree the unmeasured items (flame stability, burner efficiency, 6 % rating, Reynolds loss) now carry more of the risk than mass.
+
+## CAD fit (08:42Z, PR #77 branch): tail and swell placeholders for G.2
+GX2 ABM-1 does not fit the G.0 tail (needs 79 mm outer radius to x 2.57 m; boat-tail 72.6 mm at 2.05, 51.5 mm at 2.45, fuselage ends 2.50 m). Options: near-cylindrical 80 mm tail with blunt base, or engine and gear 0.07 m forward with fuller aft tail (lean). G.2 placeholder: tail drag +10 N (+2.5 % of about 400 N), mass +0.05 kg (fuller tail) or +0.15 kg (near-cylindrical). Sensitivity from revg_mc: each 1 % drag is about 3.3 dash points at mid Reynolds (-2.1 % drag = +7 points), so +10 N is about -8 points: joint on the G.2 candidate falls from 48 to about 44 % (mass x dash, mid Reynolds), 35 to 32 % with flame and wall. +0.15 kg mass costs about 4 mass points. CFD to price the real base drag; CG shift from moving the engine forward 0.07 m to be checked by the CAD and stability threads.
+GP1 revised: +30 mm swell gives 11.2 L usable vs 6.9 L needed (tightest avionics clearance 3.7 mm): swell can be trimmed; trimming lowers swell mass and drag (not quantified; CFD).
+
+## Afterburner round 2 and module choice (08:46Z, PR #92 48c4286)
+Corrections: module mass carries only the ECU-replacement delta +0.075 outside the 2.79 kg (not 3.09); O6 (26 mm gutter, staged fuel) +0.12 kg raises held flame 0.69 -> 0.94; insulation 4 mm fibre + 2 mm aerogel +0.04 kg (not +0.25); shell-as-structure credit -0.20 NOT established (0.4 mm Ti shell carries about 570 N m for +0.25 kg): ST1 moves to rejected/unproven. Stuck-open nozzle gives about 0.44 of dry thrust at takeoff: no full-weight go-around; reclosable nozzle +0.10-0.15 kg if six-DOF needs it.
+Option choice, basis F, tank 5.0, structure firm, ST3 (revG2/mass_basis.py), joint at M1.05 8 km none/mid/full Reynolds:
+| Option | module kg | MTOW P50 | P(<=25) | mass x dash | x flame x wall x efficiency | factors |
+|---|---:|---:|---:|---|---|---|
+| 1 ABM-1 127 mm + O6, fuller tail, engine 0.07 m forward | 3.03 (+0.05 tail) | 24.89 | 54 % | 47/45/39 | 43/41/37 | flame 0.94, wall 0.99, eff 1.0 (not limiting), tail +10 N = -8 dash points |
+| 2 ABM-1b 110->95 mm in existing tail | 2.56 | 24.37 | 70 % | 67/64/57 | 39/37/33 | flame 0.84, wall 0.99, eff P(>=0.72) 0.70 ASSUMED (P10 is 0.60) |
+Near tie. Option 2 wins on mass, option 1 on flame and efficiency; the result flips if option 2's efficiency gate probability is above about 0.80 (47/45/40 at 0.85). Both numbers are unmeasured: tail base drag (CFD) and burner efficiency (throttled-inlet bench). Recommend option 1 as the G.2 baseline because its weak factor is a CFD number and its flame and efficiency are the lower-risk bench items; keep 1b as the fallback if CFD prices the fuller tail above about +15 N.
+
+Structure correction 08:46Z: shell-as-structure credit ST1 is -0.07 kg (deletes 0.35 kg Ti aft tube, adds 0.28 kg), conditional on the afterburner thread; net structure delta -0.12 kg with the 24-ply patch (my firm -0.042 plus ST1 -0.07). Aft body ultimate bending 236 N m at x 1.85 m. Effect on the option table: -0.07 kg is about +2-3 mass points (joint +1-2 points); not booked until the module shell design confirms.
+
+CAD check 08:47Z: ABM-1b also does not fit the existing tail (-4.0 mm at x 2.41 m by the afterburner thread's profile; the reported +0.2 mm does not reproduce); 127 mm version -18.3 mm at x 2.35 m. Both need tail growth (about 4 mm for 1b, about 18 mm for 127 mm unless the engine moves forward). Option 2 as stated ("existing tail", no tail drag) is withdrawn: it needs a small tail growth, so give it about +3 N and +0.02 kg as a placeholder (about -2.5 dash points, joint about 36/34/30 %). Option 1 stays baseline; its +10 N tail placeholder is soft until CFD.
+
+Efficiency gates 08:48Z (afterburner thread, MC on assumed spray size): P(eff >= 0.72) 0.92 for 127 mm + O6, 0.69 for ABM-1b. Option 1 joint with the efficiency factor 0.92 (was 1.0): 40/38/34 % (none/mid/full); option 2 about 36/34/30 % with its small tail placeholder. Option 1 is the G.2 baseline. Tail growth: +18.4 mm aft skin radius (127 mm) or +4.4 mm (1b).

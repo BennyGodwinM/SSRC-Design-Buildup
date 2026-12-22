@@ -45,7 +45,7 @@ rv = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..
 dk = lambda name: [rv[name]["dash_1.05_8000_%s_reynolds" % c] for c in ("no", "mid", "full")] if False else [rv[name]["dash_1.05_8000_no_reynolds"], rv[name]["dash_1.05_8000_mid_reynolds"], rv[name]["dash_1.05_8000_full_reynolds"]]
 dash_bill = dk("bill"); dash_fin = dk([k for k in rv if k.startswith("bookable")][0])   # fins deleted (-2.1 % drag)
 CASES = [("G.1 bill", 0.0, dash_bill), ("+ structure firm (hatches -0.17, fins -0.15, frames +0.08, aerogel +0.09, doubler/corner +0.004), fins out", -0.146, dash_fin),
-         ("+ conditional shell-as-structure -0.20", -0.346, dash_fin), ("+ M5 0.5 m module -0.60 (burner eff >= 0.72 unproven)", -0.946, dash_fin), ("+ tank 5.0 kg (-0.56)", -1.506, dash_fin), ("+ tank 4.5 kg (-1.12)", -2.066, dash_fin)]
+         ("+ conditional shell-as-structure -0.20", -0.346, dash_fin), ("G.2 candidate: structure firm + 24-ply fin patch +0.104 + tank 5.0 kg (-0.56), no M5", -0.602, dash_fin), ("+ M5 0.5 m module -0.60 (burner eff >= 0.72 unproven)", -0.946, dash_fin), ("+ tank 5.0 kg (-0.56)", -1.506, dash_fin), ("+ tank 4.5 kg (-1.12)", -2.066, dash_fin)]
 J = []
 for nm, dm, ds in CASES:
     row = dict(case=nm, shift_kg=dm, dash=ds)
@@ -55,3 +55,28 @@ for nm, dm, ds in CASES:
 out["joint_table"] = J
 json.dump(out, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "out", "mass_basis.json"), "w"), indent=1)
 for r in J: print(r["case"][:50], {k: (round(v["p_mass"], 2), [round(x, 2) for x in v["joint"]]) for k, v in r.items() if isinstance(v, dict)})
+
+# ---- G.2 ABM-1 cases (customengine/abm, 08:40Z): module row P08 3.32 -> 3.09 (ABM-1 net 2.79 + 0.30 relight/controller as before; the 2.79 already holds 0.10 relight + 0.10 controller, so up to 0.20 may be double counted)
+# visible factors: P_flame 0.72 and P_wall 0.99 (ABM report joint 0.48 = flame x wall x dash 0.99 x mass 0.67; flame prior log-uniform k 0.2-3.6 is ASSUMED, ABM-1 needs k >= 0.49 -> 0.69), dash and mass from this file
+PF_, PW_ = 0.72, 0.99
+G2 = []
+for nm, dm in (("G.2: structure firm -0.146, ST3 +0.104, ABM-1 -0.23, tank 5.0 -0.56", -0.146+0.104-0.23-0.56), ("same, tank 5.5 kg kept", -0.146+0.104-0.23), ("same, tank 4.8 kg (-0.7)", -0.146+0.104-0.23-0.70),
+               ("tank 5.0 and ABM-1 +0.25 blanket", -0.146+0.104-0.23+0.25-0.56)):
+    pm = {bk: float(((B[bk]+dm) <= 25).mean()) for bk in ("A_closure_flat0.77", "D_policy_growth", "F_lumpy_policy_mean")}
+    G2.append(dict(case=nm, shift=dm, p_mass=pm, p50_F=float(np.percentile(B["F_lumpy_policy_mean"]+dm, 50)), p_dash=dash_fin, P_flame=PF_, P_wall=PW_,
+                   joint_F=[pm["F_lumpy_policy_mean"]*x for x in dash_fin], joint_F_full=[pm["F_lumpy_policy_mean"]*x*PF_*PW_ for x in dash_fin]))
+out["g2_abm"] = G2; json.dump(out, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "out", "mass_basis.json"), "w"), indent=1)
+for r in G2: print(r["case"], round(r["p50_F"], 2), {k: round(v, 2) for k, v in r["p_mass"].items()}, [round(x, 2) for x in r["joint_F"]], [round(x, 2) for x in r["joint_F_full"]])
+
+# ---- G.2 module choice (08:46Z, PR #92 48c4286): ABM-1 127 mm + O6 with fuller tail vs ABM-1b 110->95 mm in existing tail
+# module row vs G.1 3.32: opt1 2.79+0.075 ECU +0.12 O6 +0.04 insulation = 3.025; opt2 2.48+0.075 = 2.555. Tail: opt1 +0.05 kg, +10 N (-8 dash points, 3.3 per 1 % drag)
+# opt2 efficiency gate P(eff >= 0.72) 0.70 is ASSUMED (report gives P10 0.60 only); opt1 efficiency taken as 1.0 (not limiting in ABM report, A 0.89 P50)
+base_dm = -0.146+0.104-0.56
+OPT = [("1: ABM-1 127 mm + O6, fuller tail, engine fwd", base_dm+(3.025-3.32)+0.05, [max(0, x-0.08) for x in dash_fin], 0.94, 0.99, 1.0),
+       ("2: ABM-1b in existing tail", base_dm+(2.555-3.32), dash_fin, 0.84, 0.99, 0.70)]
+R = []
+for nm, dm, ds, pfl, pw, pe in OPT:
+    pm = float(((B["F_lumpy_policy_mean"]+dm) <= 25).mean())
+    R.append(dict(case=nm, shift=dm, p_mass=pm, p50=float(np.percentile(B["F_lumpy_policy_mean"]+dm, 50)), dash=ds, flame=pfl, wall=pw, eff=pe, joint_mass_dash=[pm*x for x in ds], joint_all=[pm*x*pfl*pw*pe for x in ds]))
+out["g2_options"] = R; json.dump(out, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "out", "mass_basis.json"), "w"), indent=1)
+for r in R: print(r["case"], round(r["p50"], 2), round(r["p_mass"], 2), [round(x, 2) for x in r["dash"]], [round(x, 2) for x in r["joint_mass_dash"]], [round(x, 2) for x in r["joint_all"]])

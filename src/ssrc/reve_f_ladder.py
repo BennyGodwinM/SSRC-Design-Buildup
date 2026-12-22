@@ -7,35 +7,6 @@ from .massprops import model as mp
 from .design import ROOT
 from .reve_f_closure import drop, setkg, add, scale_rows, kg_of
 
-def sub(ids, dk):
-    def f(r):
-        for q in r:
-            if q["id"] in ids: q["kg"] = max(q["kg"]-dk/len(ids), 0.0)
-        return r
-    return f
-TF = ["S35", "S36", "S37", "S38"]; UP = ["S35", "S36"]
-LEV = [
- ("S1", "L", "Tip-fin root patch starts at 34 % chord (FE-proven, structlight W1)", sub(["S24"], 0.124)),
- ("S2", "L", "Tip-fin wing doubler counted twice (fin mass vs wing S24)", sub(TF, 0.12)),
- ("S3", "M", "Canard bottom-up vs 6 kg/m2 rule (S25 0.27 -> 0.16)", sub(["S25"], 0.11)),
- ("S5", "M", "Tip-fin hardware 0.060 -> 0.035 kg, rudder horns deleted", sub(TF, 0.13)),
- ("S7", "M", "Mount-ring wall 0.6 mm, longeron caps 6x1.8", lambda r: sub(["T02"], 0.06)(sub(["T01"], 0.04)(r))),
- ("S8", "M", "Paint/fastener allowance 0.35 -> 0.25", lambda r: setkg(r, "S32", 0.25)),
- ("S9", "M", "Up-fin skin 1.5 -> 1.2 mm (GVT needed)", sub(UP, 0.06)),
- ("V1", "M", "Packs to 2x Samsung 35E 3S, 33 Wh (avionics PR #78; bench test BT-06)", lambda r: setkg(r, "Y06", 0.702-0.348)),
- ("V2", "M", "Lighter GNSS pair", lambda r: setkg(r, "Y12", 0.116-0.101)),
- ("V3", "M", "Y05 hardware double-count with S30/S25", lambda r: setkg(r, "Y05", 0.04)),
- ("V4", "M", "BECs and carrier", sub(["Y18"], 0.036)),
- ("V5", "H", "Servos to HV70 class, one per canard panel and inboard elevons (-0.478; avionics PR #78; fallback DA 26 +0.478)", sub(["Y01a", "Y02a", "Y04"], 0.478)),
- ("E1", "M", "Engine at data-sheet 11.00 kg (bom 11.35)", lambda r: setkg(r, "P01", 11.00)),
- ("E2", "M", "Share engine battery with avionics (P02 -> +0.20 kg on pack)", lambda r: add(drop(r, lambda q: q["id"] == "P02"), "Y90", "Avionics pack upsized for engine ECU", 0.20, 0.45)),
- ("E3", "M", "Oil premixed in fuel: delete P03 (vendor to confirm)", lambda r: drop(r, lambda q: q["id"] == "P03")),
- ("G1", "M", "Retractable gear at gear-thread planning value 1.47 kg (PR #81; range 0.98-2.06)", lambda r: scale_rows(r, lambda i: i.startswith("G"), 1.47/1.69)),
- ("H1", "M", "Hot section re-estimate: gas pipe + Ti/IN625 skin + 4 mm blanket (propulsion thread) net over bill rows (+0.75, range +0.6..+0.9)", lambda r: add(r, "H01", "Hot-section increment over bill (pipe 0.3+0.2, blanket 0.09, midpoint)", 0.75, 2.6)),
- ("X1", "H", "Delete recovery parachute (0.40 kg); Boom/FAA range requirement unresolved", lambda r: drop(r, lambda q: q["id"] in ("Y20", "Y21"))),
-]
-def harness(r): return add(r, "Y92", "Wiring harness: bottom-up 0.36 kg less engine wiring P05 0.10 and gear wiring G11 0.10 already in bill", 0.34, 1.2, "EST")
-
 def run():
     P = load_E(); rows = harness(copy.deepcopy(mp.get(P, 1.0)["rows"])); out = []
     def rec(lbl, rr):

@@ -1,3 +1,4 @@
+import os
 """Flight computer: SAS (pitch nz/q + alpha limiter, roll-rate PI, no-rudder yaw damper on differential elevon) + autopilot/mission sequencer.
 Inner-loop gains are the SAS thread's Rev E schedule (analysis/sas/gain_schedule.json, 1/q scaled); yaw gains from its no-rudder CFD design (analysis/sas/norudderCFD_*.json).
 Runs at the sim rate (400 Hz).  Uses SENSOR outputs only (gyro/accel/vane/air-data) plus nav (GNSS/AHRS) for guidance."""
@@ -27,6 +28,7 @@ class SAS:
     def gains(self, M, q):
         Ms = self.T["M"]; Mc = min(max(M, Ms[0]), Ms[-1]); qq = max(q, 1500.0)
         gp = np.array([np.interp(Mc, Ms, self.T["pitch"][:, j]) for j in range(3)])*np.interp(Mc, Ms, self.T["qp"])/qq
+        if os.environ.get('SSRC_REV') == 'F2': gp = gp*0.70     # canard 0.068 m2 (x1.5 moment): keep the pitch loop gain near the Rev E value
         gl = np.array([np.interp(Mc, Ms, self.T["lat"][:, j]) for j in range(4)])*np.interp(Mc, Ms, self.T["ql"])/qq
         Gy = np.array([np.interp(Mc, self.yaw["M"], [g[j] for g in self.yaw["G"]]) for j in range(2)])*np.interp(Mc, self.yaw["M"], self.yaw["q"])/qq
         # lateral (no rudder, differential elevon): gains designed on the sim's own linearisation (latdesign.py), interpolated in log q of the design points

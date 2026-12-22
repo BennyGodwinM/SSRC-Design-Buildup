@@ -1,3 +1,4 @@
+import os
 """Servo / hinge-moment limits from the avionics workstream (PR #21, analysis/sas/inputs/avionics_actuators_PR21.json).
 Deflection authority is torque-limited: dmax(q) = (T_peak/SF) / (k_hinge q) with k_hinge fitted to the PR #21 table (hinge moment per degree is proportional to q).
 Rate limits = servo rated no-load-to-rated speed (conservative: rated); bandwidth wa = 2 pi 24 Hz (150 rad/s) per avionics' 24 Hz requirement (linear small-signal, ASSUMED, to be confirmed by bench frequency response)."""
@@ -22,7 +23,7 @@ def dmax_deg(surface, q):
     elif q >= qs[-1]: v = dm[-1]*qs[-1]/q
     else: v = float(np.exp(np.interp(np.log(q), np.log(qs), np.log(dm))))
     v = float(min(SERVO[surface]["mech_deg"], v))
-    if surface == "canard" and CANARD_TORQUE_DEG is not None: v = min(12.0, CANARD_TORQUE_DEG*59.4e3/max(q, 1.0))     # Rev E thread 2026-12-18: DA 26 practical limit about 10 deg at 3 km dash (59 kPa), 12 deg at 5 km
+    if surface == "canard" and CANARD_TORQUE_DEG is not None: v = (min(20.0, 3.7*59.4e3/max(q, 1.0)) if os.environ.get('SSRC_REV') == 'F2' else min(12.0, CANARD_TORQUE_DEG*59.4e3/max(q, 1.0)))     # Rev E thread 2026-12-18: DA 26 practical limit about 10 deg at 3 km dash (59 kPa), 12 deg at 5 km
     if surface == "rudder": v = 5.0 if q < 35000.0 else 3.0                      # avionics/fin thread (PR #28): structural limit
     if surface == "elevon": v = min(20.0, ELEV_REF_DEG*ELEV_REF_Q/max(q/1000.0, 1e-3)) if ELEV_OPTION == "baseline" else min(20.0, 5.0 if q <= 74000.0 else 5.0*74000.0/q)   # Rev E.4: hinge-moment limit of the split elevon, DA 26 on the 38 % panel (avionics PR #39): 1.9 deg at 85.8 kPa, scales 1/q; option = balanced hinge (arm 0.10 c) +-5 deg to 74 kPa, not yet adopted
     return v

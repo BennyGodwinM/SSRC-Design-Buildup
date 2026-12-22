@@ -7,8 +7,8 @@ from .aero import DEG
 from ..atmos import G0
 
 def wrap(a): return (a+math.pi) % (2*math.pi)-math.pi
-DEFAULT = dict(h_dash=4000.0, M_dash=1.2, dash_time=12.0, M_dash_min=1.02, V_R=58.0, theta_rot_deg=11.0, rot_rate_dps=8.0, V_climb=100.0, M_climb=0.80, x_td=1800.0, V_app=72.0, gs_deg=4.5,
-               iaf_dist=4000.0, h_fl=14.0, tau_flare=1.2, phi_max_dash=15.0, phi_max_turn=60.0, phi_max_final=35.0, t_brake=2.0, speed_cap_M=0.62, V_fin=75.0, thr_roll=1.0, flare_k=0.50, flare_kg=2.0, track_ctl=1.0, y_gain=0.008, hdg_lim=0.70)
+DEFAULT = dict(h_dash=4000.0, M_dash=1.2, dash_time=6.0, M_dash_min=1.02, V_R=25.0, theta_rot_deg=11.0, rot_rate_dps=8.0, V_climb=100.0, M_climb=0.80, x_td=1800.0, V_app=72.0, gs_deg=4.5,
+               iaf_dist=2500.0, h_fl=14.0, tau_flare=1.2, phi_max_dash=15.0, phi_max_turn=60.0, phi_max_final=35.0, t_brake=2.0, speed_cap_M=0.62, V_fin=75.0, thr_roll=1.0, flare_k=0.50, flare_kg=2.0, track_ctl=1.0, y_gain=0.008, hdg_lim=0.70)
 
 class Autopilot:
     def __init__(self, sas=None, **kw):

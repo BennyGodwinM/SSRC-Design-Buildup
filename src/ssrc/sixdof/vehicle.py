@@ -62,6 +62,7 @@ def build(params_path=None, procs=4):
     # CFD control anchors (PR #34, tip-fin winner): canard +10 deg dCm +0.053 (M0.6) / +0.058 (M1.1), dCL +0.006 / +0.002; elevons +10 deg both TE down dCL +0.0706, dCm -0.0886 (M1.1);
     # M0.12 RANS: Cm_de -0.66, CL_de +0.88 /rad.  The plant's canard CLd*lever model gives the right CL but 8x too little moment at M1.1 (the canard's lift is cancelled by wing/body interference, the couple remains).
     tab["Cm_dcfd"] = [float(np.interp(M, [0.6, 1.1], [0.053/0.17453, 0.0578/0.17453])) for M in MGRID]
+    tab["Cm_dcfd"] = [v*float(P["layout"]["canard"]["area"])/0.045 for v in tab["Cm_dcfd"]]       # CFD canard anchors were taken with the 0.045 m2 canard: scale with area
     tab["CL_de"] = [float(np.interp(M, [0.3, 0.6, 1.1], [0.88, 0.404, 0.404])) for M in MGRID]; tab["Cm_de"] = [float(np.interp(M, [0.3, 0.6, 1.1], [-0.66, -0.508, -0.508])) for M in MGRID]
     # drag polar
     A = Aero(R.d); R.set_fuel(0.0, 0.6); CD = []
@@ -76,7 +77,7 @@ def build(params_path=None, procs=4):
     gear = json.load(open(os.path.join(ROOT, "params", "gear.json"))); blister_cd = 0.0; gf = os.path.join(ROOT, "gear_f", "out", "geom_f.json")
     if os.path.exists(gf):           # Rev F retractable gear (PR #81): chosen stations; blister drag option B 63 N at M1.1, 3 km
         gc = json.load(open(gf))["chosen"]; gsc = 1.0; gear.update(x_main_m=gc["xm"]*gsc, x_nose_m=gc["xn"], H_cl_m=gc["H"], half_track_m=gc["ym"], tail_scrape_deg=gc["ts_body"], source="gear_f/out/geom_f.json"); blister_cd = 63.0/(q0*S)
-        if REV == "F": gear.update(x_main_m=1.72, H_cl_m=0.31, x_nose_m=0.30, source="gear thread F.1 recommendation (coordinator 06:01Z)")
+        if REV.startswith("F"): gear.update(x_main_m=1.72, H_cl_m=0.31, x_nose_m=0.30, source="gear thread F.1 recommendation (coordinator 06:01Z)")
     db = dict(params=os.path.relpath(params_path, ROOT), hash=h, M=MGRID, f=FGRID, mass=mass, fuel_full=fuel_full, S=S, b=nodes[0]["b"], c=c, tab=tab, CLgrid=CLGRID, CD=CD, dN=dN,
               cfd_ratio=r, sigma=SIGMA, lowspeed=dict(alpha=LS_ALPHA, CL=LS_CL, Cm=LS_CM, xref=LS_XREF),
               gear=gear, blister_cd=blister_cd, engine_install=float(P["engine"]["install_loss"]), name=P.get("name", "SSRC-1"))

@@ -143,12 +143,13 @@ def job_mc_land(a):
         return S.ctrl.phase == "done" or S.fail
     r = s.run(150.0, every=0.1, stop=_st); td = ap.td_marks or {}
     ok = bool(td) and td["sink"] > -3.7 and td["sink"] < 0.5 or False
-    if td: sink = float(-td["sink"]); ok = sink < 3.7 and abs(td["y"]) < 12.0 and td["theta"] < 14.0 and td["V"] > 50.0 and not s.fail
+    if td: sink = float(-td["sink"]); ok = sink < 2.13 and abs(td["y"]) < 12.0 and td["theta"] < 14.0 and td["V"] > 50.0 and not s.fail
     return dict(i=i, turb=turb, wind=wind[0], fuel_frac=f, landed=bool(td), ok=bool(ok), V_td=td.get("V"), sink=(float(-td["sink"]) if td else None), theta_td=td.get("theta"), y_td=td.get("y"), x_td=td.get("x"), psi_td=td.get("psi"),
                 max_alpha=float(np.abs(r["alpha"]).max()), roll_out_m=(float(abs(r["xN"][-1]-td["x"])) if td else None), fail=s.fail, unc=unc)
-def mc_group(n=48):
-    with Pool(4) as p: d = p.map(job_mc_dash, [(i, 100+i) for i in range(n)]); l = p.map(job_mc_land, [(i, 500+i) for i in range(n)])
-    save("mc_dash", d); save("mc_land", l); return d, l
+def mc_group(n=96):
+    with Pool(4) as p:
+        d = p.map(job_mc_dash, [(i, 100+i) for i in range(n)]); l = p.map(job_mc_land, [(i, 500+i, 0.0) for i in range(2*n)]); lc = p.map(job_mc_land, [(i, 500+i, 0.4) for i in range(2*n)])
+    save("mc_dash", d); save("mc_land", l); save("mc_land_chute", {"0.0": l, "0.4": lc}); return d, l
 
 # ------------------------------------------------------------------ takeoff and landing field study (settles the two gear-PR touchdown models)
 def job_land(a):

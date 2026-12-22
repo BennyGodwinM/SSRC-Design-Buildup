@@ -41,3 +41,14 @@ Rows are bill rows or levers. kg = saving against the E.6 bill (negative = adds 
 | N5 | Gear: ER-200 retracts + 90 mm oleo (1.84 kg, gear+chute 2.09) | -0.24 vs 1.60 | gear | ADOPTED; ER-150 1.75 kg opportunity, vendor confirm |
 | F.2 canard | 0.045 -> 0.068 m2 | -0.14 (bom rule) | structure/SAS | ADOPTED; liftoff 125 kt |
 | F.2 fuel | 4.5 -> 5.2 kg | -0.7 | mission/sim | ADOPTED; still short of sim need |
+
+## Engine survey and avionics inputs (2026-12-22, branch claude/project-thread-j9q780)
+| ID | Change | kg | Owner | Status |
+|---|---|---:|---|---|
+| S1 | Engine survey (engine_survey/ENGINE_SURVEY.md): no alternative engine closes 25 kg with P(dash) > 80 %; P1000 stays the dry choice | 0 | propulsion | CLOSED: no saving available |
+| A1 | Avionics rows optimistic: dedicated 4S1P P42A engine pack (FPV +0.060, chute-door servo +0.030, BECs to 0.024, harness 0.356); shared 3S bus +0.08 only, high risk | +0.20 (book) | avionics PR #78 6ae69a9 | BOOKED until bench test RT-06 |
+| A2 | Canard 0.068 m2: two HV70 servos, one per panel, replace single DA 26 (12.7 N m; DA 26 fails 6 and 10 deg cases) | -0.104 | coordinator decision | ADOPTED, HV70 bench gate |
+| A3 | Further avionics savings low/medium risk (-0.194), incl. high risk (-0.324) | -0.194 | avionics | PROPOSED |
+Net booked vs F.2 bill: +0.20 - 0.104 = +0.096 kg (about 27.62 kg nominal). Benny 2026-12-22: keep all requirements; flag over-weight, cut as parts are weighed.
+| O1 | Canard back to 0.045 m2 if six-DOF liftoff MC (rotation from ~50 kt, 113-116 kt liftoff, PR #80) and low-speed CFD confirm; also removes the added dash drag | -0.14 (bom rule) | structure/SAS/sixdof | OPPORTUNITY for Rev F.3; F.2 unchanged until both threads report |
+F.3 collect list: CFD drag totals, ER-150 confirmation, avionics A1-A3, structure deltas, O1, then re-run Monte-Carlo and sensitivity.

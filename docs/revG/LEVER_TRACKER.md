@@ -143,3 +143,6 @@ G.0 equivalent body alone, axisymmetric Euler, M1.05, 9 km: 117 N (chain table 1
 - Shorter fin (same area): arm x0.86 -> 1.5% / 2.2%; <1% needs arm x0.80-0.82, fin height 292.5 -> ~235 mm (root ~178, tip ~71 mm). Alternative: load limiter holding load sigma to ~8%.
 - Planned geometry for rc6 = 235 mm fin with 45 deg sweep (T7), PENDING directional-stability check (six-DOF, requested by coordinator) and drag CFD on the shorter fin; T7 drag credit stays unbooked until then.
 - Wing-load term not wired, so P values are lower bounds. Fin hard point stays an OPEN RISK; the <1% target is met only by wide patch + 235 mm fin.
+
+## rc6 drag-cut E5 (2026-12-22 17:41Z; PR #100, cfd_dragcut/)
+Single 0.07 m2 dorsal fin (45 deg LE sweep, 3%) replacing the two tip up fins: airframe pressure drag 211.0 N vs 215.7 N baseline = -4.7 N, which is 11 N WORSE than the 45 deg swept tip fins (199.8 N). The dorsal's case is structure/flutter/mass only (docs/revG/DORSAL_FIN.md -0.15 kg), not drag. Not booked. Pending: 235 mm swept tip fin and 3 deg sideslip cases (Cn-beta, fin root moment) for current fin, short swept fin and dorsal; G.2 NP and wing-aft 0.06 m variant (low-speed CFD); six-DOF landings with SAS at CG 1.52/1.55/1.58 m.

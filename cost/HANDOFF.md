@@ -65,3 +65,6 @@ Replace CLASS/ASSUMED rows with quotes (engine, Volz DA 15, hot tubes, air suppl
 - Only input change: mass P(<=25 kg) 71% policy / 91% audited, so the weigh-in delay event g_mass is 0.29 (was 0.51); bill 23.36 kg. Engine weight and aft-skin re-gauge change no cost line. rc6 results in cost/out/results_rc6.json.
 - Results G-F: cost P50 $299k / P80 $336k, over 2030-11 P50 / 2031-10 P80, P(attempt flown) 27%, flown and under 25 kg 24% policy / 26% audited (weigh-in fix rate 70% ASSUMED). Gate A 2028-02, gate B 2028-06. Airframes 1-5: 11/27/40/48/51%.
 - Mass barely moves the answer because it is modelled as a delay; the 27% is set by gate A (77% pass), the flame prior, and the campaign (loss rates, fuel-short aborts).
+
+## Update: rc7 refresh (f0333e1, 23:10Z)
+- Bill 23.13 kg, fuel 4.90 kg, P(<=25 kg) 77/94% (g_mass 0.23), fuel-short abort 0.10 (adequacy 0.90 in light air). G-F: $299k P50 / $336k P80, over 2030-11 / 2031-10, P(flown) 29%, flown and under 25 kg 27% policy / 28% audited. Airframes 1-5: 12/28/40/49/51%. Previous in cost/out/results_rc7a.json.

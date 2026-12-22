@@ -1,0 +1,11 @@
+/*--------------------------------*- C++ -*----------------------------------*/
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class volScalarField;
+    object p;
+}
+
+dimensions [1 -1 -2 0 0 0 0]; internalField uniform 70108.52557600716;
+boundaryField { inlet { type fixedValue; value uniform 70108.52557600716; } outlet { type zeroGradient; } sides { type zeroGradient; } aircraft { type zeroGradient; } }

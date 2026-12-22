@@ -28,3 +28,9 @@ fin/fea/*.cvg
 fin/fea/*.sta
 fin/fea/*.dat
 joints/fe/
+
+# canard CFD: meshes/results regenerate (src/ssrc/canard_act/cfdbody.py)
+cfd/openfoam/cb_*/constant/
+cfd/openfoam/cb_*/VTK/
+cfd/openfoam/canard_*/
+cfd/stl/

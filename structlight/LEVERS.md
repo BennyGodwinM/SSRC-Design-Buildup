@@ -28,3 +28,13 @@ Not levers: wing skin (6 plies, wing 1B must stay 1.1x the pivot-panel mode), fu
 - Levers 1, 2, 4, 7 are bookkeeping or ASSUMED-row corrections: they need the owning thread (fin, canard, wing) to confirm there is no real hardware behind the removed mass.
 - Lever 8 trades flutter margin the TN 4197 screen (knock-down 0.8) does not like; FE-coupled DLM is only valid to M0.95, so GVT is the proof.
 - Contingency C01 is 3 % of dry (0.695 kg) and is applied to every row, including bottom-up CALC rows; Rev F may justify a lower factor.
+
+## Amateur-workshop effect (see DFM.md)
+Levers 5 and 6 assume an outsourced welded Ti/Inconel blank and machined Ti rings; built in-house they lose 0.11 kg and 0.03 kg. The shell lever set assumes 120 g/m2 face cloth that has not been quoted: at 150 g/m2 add 0.14 kg. Recommended amateur-proof path costs about +0.3 kg against the totals above (worst case +0.8 kg).
+
+## Running list: further weight ideas as the design matures (not proven)
+- Rev F compact airframe (2.5 m, 0.20 m2 wing): shell area -11 % and wing mass about x0.8 should come from scaling, about -0.35 kg; rerun `wing_trials.py` and `fus_trials.py` on the new params.
+- Fuselage core Rohacell 51 -> 31 in Z2/Z3 (core 1.0-1.2 mm, MS crush and wrinkling +5): about -0.03 kg, check wrinkling.
+- Hatch frame and longeron caps merged into the hatch local plies (J01-J03 + T01): about -0.05 kg, needs hatch FE.
+- Bolt count at the x=1.0 and 1.75 m joints (bearing MS +0.6 at x=1.0, so no reduction there; x=0.35 has +1.4, 24 -> 16 bolts is about -0.01 kg).
+- Down-fin deletion (-0.27 kg) and side-hatch deletion (-0.15 kg): decisions, see table rows 9 and 10.

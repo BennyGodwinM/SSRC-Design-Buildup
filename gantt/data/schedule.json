@@ -2,7 +2,7 @@
  "meta": {
   "title": "SSRC-1 Program Gantt",
   "subtitle": "RESTARTED 2026-12-21 20:00 PT (pause lifted early). Goal: full build-ready detailed design package, MTOW under 55 lb (25 kg) with plenty of margin. Supersonic RC plane for the Boom Supersonic prize (M>=1.0 for 5 s, two flights same day)",
-  "updated": "2026-12-22T04:55Z",
+  "updated": "2026-12-22T06:08Z",
   "status_date": "2026-12-22",
   "repo": "https://github.com/BennyGodwinM/SSRC-Design-Buildup",
   "chief_engineer": "Benny",
@@ -1463,7 +1463,7 @@
    "name": "Close mass under 55 lb as Rev F integration",
    "start": "2026-12-21",
    "end": "2026-12-26",
-   "percent": 25,
+   "percent": 40,
    "status": "in-progress",
    "owner": "Claude (Rev F integration)",
    "deps": [],
@@ -1471,11 +1471,16 @@
     74
    ],
    "deliverables": [],
-   "notes": "Wave 1, launched 2026-12-21 20:00 PT. Owner of the Rev F baseline. Target: MTOW under 25 kg with plenty of margin (Benny 2026-12-21: \"find a way under 55 with plenty of margin\"). Starting point: Rev E.6 28.46 kg baseline, 25.72 kg best case. Percent is a launch estimate, not measured. Dates are planning estimates. | 2026-12-21 20:50 PT: Rev F mass PR #74: best case 24.56 kg with retractable gear, zero margin after growth, three high-risk levers. Packaging-driven layout study under way.",
+   "notes": "Wave 1, launched 2026-12-21 20:00 PT. Owner of the Rev F baseline. Target: MTOW under 25 kg with plenty of margin (Benny 2026-12-21: \"find a way under 55 with plenty of margin\"). Starting point: Rev E.6 28.46 kg baseline, 25.72 kg best case. Percent is a launch estimate, not measured. Dates are planning estimates. | 2026-12-21 20:50 PT: Rev F mass PR #74: best case 24.56 kg with retractable gear, zero margin after growth, three high-risk levers. Packaging-driven layout study under way. | 2026-12-21 22:03 PT: Rev F.1 is the baseline, frozen at a7795f5 (branch claude/project-thread-ayqwgu, PR #74): bill 26.60 kg (58.6 lb), MC P50 26.8 kg, 3.6 lb over the 55 lb rule. Weight cutting continues as the design matures; no Boom waiver contact. Living docs in docs/revF/.",
    "risks": [
     "R10",
     "R01",
-    "R19"
+    "R19",
+    "R20",
+    "R21",
+    "R22",
+    "R23",
+    "R24"
    ]
   },
   {
@@ -1492,7 +1497,7 @@
     75
    ],
    "deliverables": [],
-   "notes": "Wave 1, launched 2026-12-21 20:00 PT. Fold the stacked Rev E workstream PRs into a single baseline branch so wave 2 reruns on one frozen source. Percent is a launch estimate, not measured. Dates are planning estimates. | 2026-12-21 20:50 PT: Complete. PR #75, branch claude/project-thread-u3c10t is the integrated baseline.",
+   "notes": "Wave 1, launched 2026-12-21 20:00 PT. Fold the stacked Rev E workstream PRs into a single baseline branch so wave 2 reruns on one frozen source. Percent is a launch estimate, not measured. Dates are planning estimates. | 2026-12-21 20:50 PT: Complete. PR #75, branch claude/project-thread-u3c10t is the integrated baseline. | 2026-12-21 22:03 PT: Baseline now Rev F.1 (PR #74).",
    "risks": []
   },
   {
@@ -1501,7 +1506,7 @@
    "name": "Lighten wing, fuselage and joints",
    "start": "2026-12-21",
    "end": "2026-12-26",
-   "percent": 40,
+   "percent": 55,
    "status": "in-progress",
    "owner": "Claude (structures)",
    "deps": [
@@ -1511,7 +1516,7 @@
     76
    ],
    "deliverables": [],
-   "notes": "Wave 1, launched 2026-12-21 20:00 PT. Mass reduction in primary structure with FEA margin kept. Percent is a launch estimate, not measured. Dates are planning estimates. | 2026-12-21 20:50 PT: First pass complete, PR #76: 0.93 kg saving proven.",
+   "notes": "Wave 1, launched 2026-12-21 20:00 PT. Mass reduction in primary structure with FEA margin kept. Percent is a launch estimate, not measured. Dates are planning estimates. | 2026-12-21 20:50 PT: First pass complete, PR #76: 0.93 kg saving proven. | 2026-12-21 22:03 PT: DFM review done (PR #76); FEA rerun on F.1 in progress.",
    "risks": [
     "R10"
    ]
@@ -1522,7 +1527,7 @@
    "name": "Lighten avionics, servos and power",
    "start": "2026-12-21",
    "end": "2026-12-26",
-   "percent": 80,
+   "percent": 70,
    "status": "in-progress",
    "owner": "Claude (systems)",
    "deps": [
@@ -1532,7 +1537,7 @@
     78
    ],
    "deliverables": [],
-   "notes": "Wave 1, launched 2026-12-21 20:00 PT. Servo, battery and wiring mass cuts without losing SAS bandwidth (supersonic short period ~50 rad/s needs servo >= 100-150 rad/s). Percent is a launch estimate, not measured. Dates are planning estimates. | 2026-12-21 20:50 PT: Package complete, PR #78: about 0.75 kg net saving. Belly pod proposed because avionics do not fit the 12 mm annulus.",
+   "notes": "Wave 1, launched 2026-12-21 20:00 PT. Servo, battery and wiring mass cuts without losing SAS bandwidth (supersonic short period ~50 rad/s needs servo >= 100-150 rad/s). Percent is a launch estimate, not measured. Dates are planning estimates. | 2026-12-21 20:50 PT: Package complete, PR #78: about 0.75 kg net saving. Belly pod proposed because avionics do not fit the 12 mm annulus. | 2026-12-21 22:03 PT: First pass done (PR #78), now includes FPV with instruments view and belly pod.",
    "risks": [
     "R10"
    ]
@@ -1543,15 +1548,17 @@
    "name": "Design lightest retractable landing gear",
    "start": "2026-12-21",
    "end": "2026-12-26",
-   "percent": 5,
+   "percent": 60,
    "status": "in-progress",
    "owner": "Claude (gear)",
    "deps": [
     "F01"
    ],
-   "pr": [],
+   "pr": [
+    81
+   ],
    "deliverables": [],
-   "notes": "Wave 1, launched 2026-12-21 20:00 PT. Rail vs dolly vs gear; compliance with Boom rules and approach/landing speeds (touchdown ~105-110 kt). Percent is a launch estimate, not measured. Dates are planning estimates. | 2026-12-21 20:50 PT: Benny requires retractable gear. Rail, dolly and skid options dropped. Waiting on a session slot.",
+   "notes": "Wave 1, launched 2026-12-21 20:00 PT. Rail vs dolly vs gear; compliance with Boom rules and approach/landing speeds (touchdown ~105-110 kt). Percent is a launch estimate, not measured. Dates are planning estimates. | 2026-12-21 20:50 PT: Benny requires retractable gear. Rail, dolly and skid options dropped. Waiting on a session slot. | 2026-12-21 22:03 PT: COTS JP Hobby ER-150 retracts, 1.6 kg, PR #81; stations nose 0.30 m / mains 1.72 m on F.1. Retracts rated 20 kg vs 22.9 kg landing mass.",
    "risks": [
     "R10"
    ]
@@ -1562,13 +1569,13 @@
    "name": "Converge transonic and low-speed CFD",
    "start": "2026-12-21",
    "end": "2026-12-30",
-   "percent": 20,
+   "percent": 30,
    "status": "in-progress",
    "owner": "Claude (CFD)",
    "deps": [],
    "pr": [],
    "deliverables": [],
-   "notes": "Wave 1, launched 2026-12-21 20:00 PT. Second-order converged runs; low-speed RANS showed pitch-up above alpha ~9 deg. Percent is a launch estimate, not measured. Dates are planning estimates. | 2026-12-21 20:50 PT: In progress.",
+   "notes": "Wave 1, launched 2026-12-21 20:00 PT. Second-order converged runs; low-speed RANS showed pitch-up above alpha ~9 deg. Percent is a launch estimate, not measured. Dates are planning estimates. | 2026-12-21 20:50 PT: In progress. | 2026-12-21 22:03 PT: About 3 h per run; moving to F.1 with pod, fairing and gear blisters.",
    "risks": [
     "R01"
    ]
@@ -1579,15 +1586,17 @@
    "name": "Build six-DOF flight simulation",
    "start": "2026-12-21",
    "end": "2026-12-31",
-   "percent": 15,
+   "percent": 35,
    "status": "in-progress",
    "owner": "Claude (flight dynamics)",
    "deps": [
     "F06"
    ],
-   "pr": [],
+   "pr": [
+    80
+   ],
    "deliverables": [],
-   "notes": "Wave 1, launched 2026-12-21 20:00 PT. Full six-DOF with SAS and Monte-Carlo on the Rev F baseline. Percent is a launch estimate, not measured. Dates are planning estimates. | 2026-12-21 20:50 PT: In progress.",
+   "notes": "Wave 1, launched 2026-12-21 20:00 PT. Full six-DOF with SAS and Monte-Carlo on the Rev F baseline. Percent is a launch estimate, not measured. Dates are planning estimates. | 2026-12-21 20:50 PT: In progress. | 2026-12-21 22:03 PT: First pass done (PR #80); now on takeoff study.",
    "risks": [
     "R01"
    ]
@@ -1598,7 +1607,7 @@
    "name": "Build CAD assembly and drawing set",
    "start": "2026-12-21",
    "end": "2027-01-02",
-   "percent": 45,
+   "percent": 55,
    "status": "in-progress",
    "owner": "Claude (CAD)",
    "deps": [
@@ -1608,7 +1617,7 @@
     77
    ],
    "deliverables": [],
-   "notes": "Wave 1, launched 2026-12-21 20:00 PT. Parametric assembly and per-component drawings from the master model. Percent is a launch estimate, not measured. Dates are planning estimates. | 2026-12-21 20:50 PT: First assembly: 129 parts, 96 sheets, PR #77. Paused for a session slot. Open findings: aft tube about 1.4 kg vs 0.35 kg in the bill; stale gear positions.",
+   "notes": "Wave 1, launched 2026-12-21 20:00 PT. Parametric assembly and per-component drawings from the master model. Percent is a launch estimate, not measured. Dates are planning estimates. | 2026-12-21 20:50 PT: First assembly: 129 parts, 96 sheets, PR #77. Paused for a session slot. Open findings: aft tube about 1.4 kg vs 0.35 kg in the bill; stale gear positions. | 2026-12-21 22:03 PT: Regenerating on F.1.",
    "risks": []
   },
   {
@@ -1617,13 +1626,15 @@
    "name": "Design thrust rig and engine tests",
    "start": "2026-12-21",
    "end": "2026-12-28",
-   "percent": 5,
+   "percent": 55,
    "status": "in-progress",
    "owner": "Claude (propulsion)",
    "deps": [],
-   "pr": [],
+   "pr": [
+    82
+   ],
    "deliverables": [],
-   "notes": "Wave 1, launched 2026-12-21 20:00 PT. Rig design and test plan; model EGT vs datasheet limit is the open propulsion risk. Percent is a launch estimate, not measured. Dates are planning estimates. | 2026-12-21 20:50 PT: Parked for a session slot.",
+   "notes": "Wave 1, launched 2026-12-21 20:00 PT. Rig design and test plan; model EGT vs datasheet limit is the open propulsion risk. Percent is a launch estimate, not measured. Dates are planning estimates. | 2026-12-21 20:50 PT: Parked for a session slot. | 2026-12-21 22:03 PT: First pass done (PR #82), includes afterburner/reheat option: dry P1000 baseline, reheat as option B.",
    "risks": [
     "R01"
    ]
@@ -1697,7 +1708,8 @@
    "status": "planned",
    "owner": "Claude (documentation)",
    "deps": [
-    "F10"
+    "F10",
+    "F16"
    ],
    "pr": [],
    "deliverables": [],
@@ -1738,6 +1750,23 @@
    "pr": [],
    "deliverables": [],
    "notes": "Wave 2, planned. Excel workbook and HTML review site with figures and animations. Dates are planning estimates.",
+   "risks": []
+  },
+  {
+   "id": "F16",
+   "group": "g-revf",
+   "name": "Estimate program cost and schedule (team of 3)",
+   "start": "2026-12-21",
+   "end": "2027-01-09",
+   "percent": 10,
+   "status": "in-progress",
+   "owner": "Claude (program)",
+   "deps": [
+    "F01"
+   ],
+   "pr": [],
+   "deliverables": [],
+   "notes": "Required in the final deliverable (Benny 2026-12-21): cost and program time for a team of 3, with Monte-Carlo and sensitivity analysis. Percent is an estimate.",
    "risks": []
   }
  ],
@@ -1789,9 +1818,18 @@
    ]
   },
   {
+   "id": "M13",
+   "date": "2026-12-21",
+   "name": "Rev F.1 baseline frozen (a7795f5, 26.60 kg bill)",
+   "status": "done",
+   "tasks": [
+    "F01"
+   ]
+  },
+  {
    "id": "M11",
    "date": "2026-12-30",
-   "name": "Rev F baseline frozen: MTOW under 55 lb with margin (estimate)",
+   "name": "Rev F mass closed under 55 lb with margin (estimate)",
    "status": "planned",
    "tasks": [
     "F01",
@@ -2037,6 +2075,74 @@
     "F05",
     "F01"
    ]
+  },
+  {
+   "id": "D20",
+   "date": "2026-12-21",
+   "text": "Design must be manufacturable in amateur workshops.",
+   "by": "Benny",
+   "tasks": [
+    "F03",
+    "F11"
+   ]
+  },
+  {
+   "id": "D21",
+   "date": "2026-12-21",
+   "text": "Always prioritise COTS parts.",
+   "by": "Benny",
+   "tasks": [
+    "F04",
+    "F05",
+    "F11"
+   ]
+  },
+  {
+   "id": "D22",
+   "date": "2026-12-21",
+   "text": "Include an afterburner (reheat) option; dry P1000 is baseline, reheat is option B.",
+   "by": "Benny",
+   "tasks": [
+    "F09"
+   ]
+  },
+  {
+   "id": "D23",
+   "date": "2026-12-21",
+   "text": "FPV with an instruments view.",
+   "by": "Benny",
+   "tasks": [
+    "F04"
+   ]
+  },
+  {
+   "id": "D24",
+   "date": "2026-12-21",
+   "text": "Final deliverable needs cost and program-time estimates for a team of 3, with Monte-Carlo and sensitivity analysis where appropriate.",
+   "by": "Benny",
+   "tasks": [
+    "F16",
+    "F13"
+   ]
+  },
+  {
+   "id": "D25",
+   "date": "2026-12-21",
+   "text": "Keep cutting weight as the design matures; do not contact Boom for a waiver.",
+   "by": "Benny",
+   "tasks": [
+    "F01"
+   ]
+  },
+  {
+   "id": "D26",
+   "date": "2026-12-21",
+   "text": "Rev F.1 is the frozen baseline (a7795f5, PR #74): fuselage 2.5 m, wing 0.25 m2, COTS retractable gear 1.6 kg, belly-pod avionics plus FPV, bill 26.60 kg.",
+   "by": "Coordinator",
+   "tasks": [
+    "F01",
+    "F02"
+   ]
   }
  ],
  "risks": [
@@ -2191,6 +2297,46 @@
    "impact": "medium",
    "detail": "Account limit of about six concurrent environments leaves gear and thrust rig waiting for slots and CAD paused.",
    "mitigation": "Sequence by critical path (mass closure first), free slots as threads finish."
+  },
+  {
+   "id": "R20",
+   "name": "Mission fuel 5.5 kg needed vs 4.5 kg tank",
+   "likelihood": "high",
+   "impact": "high",
+   "detail": "Rev F.1 tank holds 4.5 kg; mission needs 5.5 kg.",
+   "mitigation": "Repackage tank in layout study; trim mission profile."
+  },
+  {
+   "id": "R21",
+   "name": "Liftoff about 160 kt",
+   "likelihood": "high",
+   "impact": "high",
+   "detail": "Pitch authority and lift under the scrape angle limit takeoff speed.",
+   "mitigation": "Takeoff study in six-DOF (F07); rotation and flap options."
+  },
+  {
+   "id": "R22",
+   "name": "Landing roll 1,500-2,400 ft without chute",
+   "likelihood": "medium",
+   "impact": "high",
+   "detail": "Approach 126 kt, no parachute.",
+   "mitigation": "Brake and runway length study; chute option."
+  },
+  {
+   "id": "R23",
+   "name": "MTOW 3.6 lb over the 55 lb rule",
+   "likelihood": "high",
+   "impact": "high",
+   "detail": "Rev F.1 bill 26.60 kg (58.6 lb), MC P50 26.8 kg vs 25 kg rule.",
+   "mitigation": "Continue weight cuts (F01, F03, F04); no Boom waiver contact."
+  },
+  {
+   "id": "R24",
+   "name": "ER-150 retracts rated 20 kg vs 22.9 kg landing mass",
+   "likelihood": "medium",
+   "impact": "medium",
+   "detail": "COTS retracts below landing mass.",
+   "mitigation": "Gear loads review in F05; stronger COTS or reduced landing mass."
   }
  ]
 }

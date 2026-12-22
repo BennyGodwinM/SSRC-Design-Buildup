@@ -16,12 +16,12 @@
    "taper": 0.1
   },
   "fin_area": 0.11,
-  "fuel_kg": 5.15,
+  "fuel_kg": 4.9,
   "fuel_bulge_m": 0.0,
   "engine_tail_gap_m": 0.72,
   "fuel_x_fwd_frac": 0.4222
  },
- "note": "Rev G.2 rc7: rc6.1 + G23 verified accounting recoveries (docs/revG/REV_G2_RC7.md)",
+ "note": "Rev G.2 rc7: rc6.1 + G23 verified accounting recoveries + fuel load 4.90 kg (six-DOF burn MC, light air P90 4.31 + 0.45 reserve + 3 % unusable) (docs/revG/REV_G2_RC7.md)",
  "levers_exclude": [
   "X1"
  ],

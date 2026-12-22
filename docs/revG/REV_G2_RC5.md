@@ -17,7 +17,7 @@ Reynolds full gives the same at k <= 1.1 (dash >= 96%). The joint is capped by m
 
 ## Ranked movers (joint, policy basis)
 1. Rig priors: flame 0.85 -> 1.0 would be +7 points (to 0.92); efficiency gate certain +3.
-2. Tank 4.75 -> P90 5.05 kg: -9 points; tank -0.2 kg would be +8.
+2. Tank 4.75 -> P90 5.05 kg: -9 points; tank -0.2 kg would be about +6.
 3. Growth audit (1.67 -> 1.10 kg): +20 points (audited basis), the largest single item.
 4. Weight levers still open: dorsal fin (-0.15 kg, about +5 points), liner 0.6 mm and DA15 servos (-0.6 kg conditional).
 5. Drag: the dash no longer limits at k <= 1.1; drag matters through fuel (about 1.5 kg per unit k) and the k 1.24+ downside.

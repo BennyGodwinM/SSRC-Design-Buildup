@@ -35,6 +35,17 @@ class Veh:
         Mc = min(max(M, self.Mg[0]), self.Mg[-1]); j = int(np.searchsorted(self.Mg, Mc)); j = min(max(j, 1), len(self.Mg)-1); w = (Mc-self.Mg[j-1])/(self.Mg[j]-self.Mg[j-1])
         row = self.CD[j-1]*(1-w)+self.CD[j]*w; return float(np.interp(CL, self.CLg, row))
 
+import os as _os
+_CFD = _os.environ.get("SSRC_CFDLS") == "1"
+# G.0 interim low-speed CFD (coordinator 13:06Z, 126 kt, S 0.25, CG 1.4625 m, canard 0): CL(S.25), Cm_cg(S.25 ref), canard slope per deg (from trim angles 6/12.8/21.6 deg)
+_CA = [0.0, 8.0, 12.0, 14.0, 16.0, 30.0]
+_CL25 = [0.0, 0.259, 0.410, 0.495, 0.576, 0.576]
+_CM25 = [0.0, -0.047, -0.068, -0.088, -0.098, -0.098]
+_SL25 = [0.0125]*6   # 13:36Z CFD: negative canard linear 0.0125-0.013/deg; positive saturates near +4.3 deg (gain about 0.054 at alpha 12)
+_HAGL = [1e9]
+_GCL = [0.0, 0.010, 0.027, 0.036, 0.057, 0.057]   # ground minus free (S.25), 13:06Z CFD
+_GCM = [0.0, 0.007, -0.026, -0.031, -0.089, -0.089]  # about x 1.50 m
+_RC = 0.25*0.4835/(0.20*0.4324); _XC0 = 1.4625
 def w_ls(M): return 1.0 if M <= 0.3 else (0.0 if M >= 0.9 else (0.9-M)/0.6)
 def canard_fade(a):
     a = abs(a)/DEG; return 1.0 if a <= 12 else (0.3 if a >= 25 else 1.0-0.7*(a-12.0)/13.0)
@@ -51,10 +62,24 @@ def forces(veh, row, xcg, M, Vt, al, be, p, q, r, dc, dsym, da, gear_down=0.0, k
     dCL = sgn*float(np.interp(aa, veh.ls_a, veh.ls_dCL))*w; dCM = sgn*float(np.interp(aa, veh.ls_a, veh.ls_dCM))*w
     xr = veh.xref
     CLwb = CLa*a_s+dCL
+    if _CFD and w > 0.0:
+        ad = aa/DEG; clc = float(np.interp(ad, _CA, _CL25))*1.25*sgn
+        CLwb = (1-w)*CLwb + w*clc
     cf = canard_fade(al); lever = (xcg-x_can)/c; wl = 1.0 if M <= 0.4 else (0.0 if M >= 0.6 else (0.6-M)/0.2)
     Cmd = (wl*CLd*lever+(1-wl)*g("Cm_dcfd")*veh.k_md)
     CL = CLwb+CLd*dc*cf+g("CL_de")*dsym
-    Cm = (xcg-x_np)/c*CLa*a_s + dCM - dCL*(xr-xcg)/c + Cmd*dc*cf + g("Cm_de")*dsym + g("Cm_q")*veh.k_mq*q*c/(2*Vt) + veh.cm0
+    Cm_old = (xcg-x_np)/c*CLa*a_s + dCM - dCL*(xr-xcg)/c + Cmd*dc*cf
+    if _CFD and w > 0.0:
+        cmc = float(np.interp(ad, _CA, _CM25))*_RC*sgn + clc*(xcg-_XC0)/c
+        slc = float(np.interp(ad, _CA, _SL25))*_RC*57.2958*float(_os.environ.get('CANK','1.0'))
+        dce = max(-25*DEG, min(max(0.0, 16.3*DEG-al), dc))   # canard stalls at local incidence about 16.3 deg (alpha 12 -> +4.3 deg, as CFD)
+        Cm_old = (1-w)*Cm_old + w*(cmc + slc*dce)
+    if _CFD and w > 0.0:
+        gw = max(0.0, 1.0-_HAGL[0]/1.5)*w
+        if gw > 0.0:
+            dcl = float(np.interp(ad, _CA, _GCL))*1.25*sgn; dcm = float(np.interp(ad, _CA, _GCM))*_RC*sgn + dcl*(xcg-1.50)/c
+            CLwb += gw*dcl; Cm_old += gw*dcm; CL += gw*dcl
+    Cm = Cm_old + g("Cm_de")*dsym + g("Cm_q")*veh.k_mq*q*c/(2*Vt) + veh.cm0
     CD = veh.cd_table(M, CL)*veh.k_cd + 0.02*gear_down + veh.db.get('blister_cd', 0.0)*(1.0-gear_down)*min(max((M-0.5)/0.5, 0.0), 1.0) + kd_extra
     bs = 0.3*math.tanh(be/0.3); kl = veh.k_lat
     CY = g("Cy_b")*bs

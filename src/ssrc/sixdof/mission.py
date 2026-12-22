@@ -1,7 +1,7 @@
 """Mission autopilot: takeoff roll, rotation, climb, level acceleration, M1.1 dash, deceleration, return turn, descent, ILS-like approach, flare, rollout.
 Runway heading north (x = North = along track, y = East = cross track).  Takeoff from x = 0 heading 000; landing heading 180 with aim point x_td.
 Guidance laws are deliberately simple (energy-style speed/FPA split); they exist to exercise the SAS and airframe, not to be a flight-qualified autopilot."""
-import math, numpy as np
+import math, os, numpy as np
 from .ctrl import SAS, KT
 from .aero import DEG
 from ..atmos import G0
@@ -9,7 +9,7 @@ from ..atmos import G0
 def wrap(a): return (a+math.pi) % (2*math.pi)-math.pi
 DEFAULT = dict(h_dash=4000.0, M_dash=1.2, dash_time=6.0, M_dash_min=1.02, V_R=25.0, theta_rot_deg=11.0, rot_rate_dps=8.0, V_climb=100.0, M_climb=0.80, x_td=1800.0, V_app=72.0, gs_deg=4.5,
                iaf_dist=2500.0, h_fl=14.0, tau_flare=1.2, phi_max_dash=15.0, phi_max_turn=60.0, phi_max_final=35.0, t_brake=2.0, speed_cap_M=0.62, V_fin=75.0, thr_roll=1.0, shutdown=0.0, reheat=0.0, V_glide=85.0, flare_k=0.50, flare_kg=2.0, track_ctl=1.0, y_gain=0.005, hdg_lim=0.50,
-               pattern=0.0, cN=0.0, cE=0.0, R_c=4000.0, psi_d=math.pi, R_d=3500.0, gamma_desc=0.25, xt_gate=400.0, dN_gate=0.0, bank_orbit=55.0, M_orbit=0.65, gate_dV=12.0, V_desc_hi=0.60, line_off=0.0, M_rh=0.75, q_cap=26000.0, M_cut=9.0, a_lim_deg=12.0, accel_dh=0.0, h_gear=20.0, thr_gear=1.0, thr_k=1.0, ga_force=0.0, ga_h=0.0, ga_sink=7.5, ga_y=35.0, ga_max=2, sched=0.0, M_c0=0.25, M_c6=0.75)
+               pattern=0.0, cN=0.0, cE=0.0, R_c=4000.0, psi_d=math.pi, R_d=3500.0, gamma_desc=0.25, xt_gate=400.0, dN_gate=0.0, bank_orbit=55.0, M_orbit=0.65, gate_dV=12.0, V_desc_hi=0.60, line_off=0.0, M_rh=0.75, q_cap=26000.0, M_cut=9.0, h_decrab=4.0, a_lim_deg=12.0, accel_dh=0.0, h_gear=20.0, thr_gear=1.0, thr_k=1.0, ga_force=0.0, ga_h=0.0, ga_sink=7.5, ga_y=35.0, ga_max=2, sched=0.0, M_c0=0.25, M_c6=0.75)
 
 class Autopilot:
     def __init__(self, sas=None, **kw):
@@ -41,7 +41,7 @@ class Autopilot:
             if ph == "rotate":
                 self.theta_c = min(self.theta_c+math.radians(P["rot_rate_dps"])*dt, math.radians(P["theta_rot_deg"])); th = nav["theta"]
                 nom = self.sas.nom; mp = nom.mass_props(nav["fuel"]); b = self.sas.trim_bias(max(M, 0.15), max(s["qbar"], 800.0), mp["x_cg"], mp["m"])
-                o["dc"] = b+1.2*(self.theta_c-th)-0.35*s["q"]; o["dsym"] = -min(max(1.5*(self.theta_c-th)-0.3*s["q"], 0.0), 0.35); o["steer"] = 0.0
+                o["dc"] = b+1.2*(self.theta_c-th)-0.35*s["q"]; o["dsym"] = -min(max(1.5*(self.theta_c-th)-0.3*s["q"], 0.0), float(os.environ.get("ELUP", "0.35"))); o["steer"] = 0.0
                 if not wow and h > 1.5: self.set("climb", t, nav); self.sas.xi = 0.0; self.sas.reset()
             if ph == "rotate" and not wow: thr = min(thr, P["thr_gear"])
             o["thr"] = thr; o["gear"] = 1.0; return o
@@ -67,7 +67,7 @@ class Autopilot:
             hdg_c = math.pi+max(min(P["y_gain"]*y, P["hdg_lim"]), -P["hdg_lim"]); phi_max = P["phi_max_final"]
         self.dbg = (ph, hdg_c, psi, y)
         psi_e = psi
-        if (ph in ("final", "goaround") or (P["pattern"] > 0 and ph in ("return", "descent") and h < 1500.0)) and P["track_ctl"] > 0 and nav["Vg"] > 20.0: psi_e = math.atan2(nav["vE"], nav["vN"])     # fly the ground track on final: wind-drift correction (crab), decrab happens in the flare
+        if (ph in ("final", "goaround") or (ph == "flare" and h > P["h_decrab"]) or (P["pattern"] > 0 and ph in ("return", "descent") and h < 1500.0)) and P["track_ctl"] > 0 and nav["Vg"] > 20.0: psi_e = math.atan2(nav["vE"], nav["vN"])     # fly the ground track on final: wind-drift correction (crab), decrab happens in the flare
         phi_c = max(min(1.2*wrap(hdg_c-psi_e), math.radians(phi_max)), -math.radians(phi_max)); pmax = math.radians(30.0 if M < 0.5 else 60.0)
         # ------------------------------------------------------------ vertical and speed
         if ph == "climb":
@@ -138,7 +138,7 @@ class Autopilot:
             thr = 1.0; o["gear"] = 1.0; gamma_c = max(min(0.02*(V-(P["V_app"]+4.0)), 0.15), -0.05)
             if h > 230.0 or t-self.t_phase > 90.0: self.ithr = 0.0; self.set("return", t, nav)
         elif ph == "flare":
-            Vt = P["V_app"]; hd_c = -(P["flare_k"]*h+0.25); gamma_c = max(min(hd_c/V, 0.0), -0.12); thr = 0.0 if h < 3.0 else min(max(P["thr_k"]*(0.25+0.05*(Vt-V)), 0.0), 1.0); o["gear"] = 1.0
+            Vt = P["V_app"]; hd_c = -(P["flare_k"]*h+0.25); gamma_c = max(min(hd_c/V, 0.0), -0.12); thr = 0.0 if h < float(os.environ.get("HCUT", "3.0")) else min(max(P["thr_k"]*(0.25+0.05*(Vt-V)), 0.0), 1.0); o["gear"] = 1.0
             if wow: self.set("rollout", t, nav); self.td_marks = dict(t=t, V=V, sink=-nav["vD"], theta=math.degrees(nav["theta"]), phi=math.degrees(nav["phi"]), x=x, y=y, psi=math.degrees(psi))
         elif ph == "rollout":
             thr = 0.0; o["gear"] = 1.0

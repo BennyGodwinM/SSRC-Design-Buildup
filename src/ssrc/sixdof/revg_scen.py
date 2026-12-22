@@ -1,3 +1,4 @@
+import os
 """Rev G (OPT-C) scenarios: close-in racetrack profile, return and landing, Monte-Carlo.  `python3 -m ssrc.sixdof.revg_scen <group> ...` -> analysis/sixdof/revg_<group>.json"""
 import json, os, sys, math, time, numpy as np
 from multiprocessing import Pool
@@ -51,6 +52,8 @@ def mc_fuel_group(n=100):
 # ------------------------------------------------------------------ landing Monte-Carlo from the return/approach entry (go-around rule on)
 def job_land_g(a):
     i, seed, kw, chute, oneshot = a; rng = np.random.default_rng(seed+7); unc = draw_unc(rng); turb = str(rng.choice(["none", "light", "moderate"])); wind = (float(rng.uniform(0, 10)), float(rng.uniform(0, 360)))
+    if "DXCG" in os.environ: unc["x_cg_m"] = float(os.environ["DXCG"])+float(rng.normal(0, 0.01))
+    if "FTURB" in os.environ: turb = os.environ["FTURB"]; wind = (float(rng.uniform(0, float(os.environ.get("WMAX", "10")))), wind[1])
     ap_kw = dict(BEST, ga_h=1.0, **kw); fuel_kg = float(rng.uniform(0.5, 1.5)); s, ap = make(ap_kw=ap_kw, seed=seed, unc=unc, turb=turb, wind=wind, noise=True, eng_kw=dict(oneshot=oneshot)); ap.phase = "return"
     if oneshot: s.eng.nozzle_open = True
     h0 = float(rng.uniform(500, 900)); x0 = 1800.0+2500.0+float(rng.uniform(3000, 6000)); y0 = float(rng.normal(0, 1500)); V0 = float(rng.uniform(78, 95)); psi0 = 180.0+float(rng.normal(0, 25))
@@ -58,7 +61,10 @@ def job_land_g(a):
     def _st(S):
         if ap.td_marks and chute > 0: S.chute_CdA = chute
         return S.ctrl.phase == "done" or S.fail or S.t > 600.0
-    r = s.run(600.0, every=0.2, stop=_st); td = ap.td_marks or {}; sink = float(-td["sink"]) if td else None
+    r = s.run(600.0, every=0.2, stop=_st); td = ap.td_marks or {}
+    if os.environ.get("TRACE") == str(i):
+        import json as _j; t_end = r["t"][-1]; k = r["t"] > t_end-45.0; _j.dump({kk: [float(x) for x in r[kk][k]] for kk in ("t","h","V","alpha","theta","q","d_can","d_elL","d_elR","qbar","nz","thr")}|dict(turb=turb, wind=wind[0], td=td.get("t") if td else None, ga=ap.events), open("/tmp/trace_%s.json" % i, "w"), default=str)
+    sink = float(-td["sink"]) if td else None
     ok = bool(td) and sink < 2.13 and abs(td["y"]) < 12.0 and td["theta"] < 16.7 and not s.fail
     return dict(i=i, turb=turb, wind=wind[0], landed=bool(td), ok=bool(ok), sink=sink, V_td=td.get("V"), y_td=td.get("y"), x_td=td.get("x"), theta_td=td.get("theta"), n_ga=ap.n_ga, ga_events=[e for e in ap.events if "go-around" in e[1]], fail=s.fail,
                 roll_out_m=(float(abs(r["xN"][-1]-td["x"])) if td else None), t_end=float(r["t"][-1]), fuel_end=float(s.fuel), unc_k_cd=unc["k_cd"], unc_k_thrust=unc["k_thrust"], dm=unc["dm_kg"])
@@ -83,7 +89,7 @@ def ga_group():
 
 # ------------------------------------------------------------------ G.2 takeoff Monte-Carlo (wing 0.20, canard 0.068 saturating at 10 deg, mains x 1.67, CG 11 mm forward, dry P550)
 def job_toff_g(a):
-    i, seed, prof = a; rng = np.random.default_rng(seed); unc = draw_unc(rng); unc["k_md"] = float(np.exp(rng.normal(0, 0.30))); unc["x_cg_m"] = -0.011+float(rng.normal(0, 0.02)); unc["dm_kg"] = float(rng.normal(0, 0.4))
+    i, seed, prof = a; rng = np.random.default_rng(seed); unc = draw_unc(rng); unc["k_md"] = float(np.exp(rng.normal(0, 0.30))); unc["x_cg_m"] = (float(os.environ["DXCG"])+float(rng.normal(0, 0.01)) if "DXCG" in os.environ else -0.011+float(rng.normal(0, 0.02))); unc["dm_kg"] = float(rng.normal(0, 0.4))
     wind = (float(rng.uniform(0, 8)), 0.0); VR = float(rng.uniform(22.0, 28.0)); th = float(rng.uniform(9.0, 12.0))
     kw = dict(BEST, V_R=VR, theta_rot_deg=th, rot_rate_dps=8.0, thr_roll=1.0)
     if prof == "slow": kw.update(M_c0=0.21)
@@ -93,7 +99,13 @@ def job_toff_g(a):
     if prof == "cut15": kw.update(M_c0=0.21, h_gear=2.0, thr_gear=0.15)
     if prof == "tr0.6": kw.update(M_c0=0.21, h_gear=3.0, thr_gear=0.35, thr_roll=0.6)
     if prof == "tr0.45": kw.update(M_c0=0.21, h_gear=3.0, thr_gear=0.30, thr_roll=0.45)
-    s, ap = make(ap_kw=kw, seed=seed, unc=unc, turb=str(rng.choice(["none", "light"])), wind=wind, noise=True); s.gp["xm"] = 1.67; s.servos["canard"].lim_override = math.radians(10.0); s.init_ground(1.0, 0.0)
+    s, ap = make(ap_kw=kw, seed=seed, unc=unc, turb=str(rng.choice(["none", "light"])), wind=wind, noise=True); s.gp["xm"] = float(os.environ.get("XM", "1.67")); s.servos["canard"].lim_override = math.radians(float(os.environ.get("CANLIM", "10.0")))
+    dn = float(os.environ.get("NOSEDN", "0.0"))
+    if dn > 0.0:
+        s.gp["Hn"] = s.gp["H"]+dn; ths = math.atan(dn/(s.gp["xm"]-s.gp["xn"]))
+        from .sim import q_from_euler
+        s.init_ground(1.0, 0.0); xc = s.veh.mass_props(5.0)["x_cg"]; s.x[2] = math.sin(ths)*(xc-s.gp["xm"])-math.cos(ths)*s.gp["H"]+0.0075; s.x[6:10] = q_from_euler(0, ths, 0.0)
+    else: s.init_ground(1.0, 0.0)
     s.fuel = 5.0; tail = [0]
     def _st(S):
         if S.contact[3] > 0: tail[0] = 1
@@ -129,8 +141,8 @@ if __name__ == "__main__":
         elif g == "ga": ga_group()
         elif g.startswith("tds"):
             out = {}
-            for nm, (V_, al_) in {"V72 a12": (72.0, 12.0), "V66 a12": (66.0, 12.0), "V66 a14": (66.0, 14.0), "V62 a14": (62.0, 14.0), "V58 a14": (58.0, 14.0)}.items():
-                kw = dict(V_app=V_, V_fin=V_-4.0, a_lim_deg=al_, flare_k=max((V_*math.sin(4.5*DEG)-0.25)/14.0, 0.2)); d = landing_group(n=int(g[3:] or 40), tag="_tds", kw=kw); L = [r for r in d if r["landed"]]
+            for nm, (V_, al_) in {"V62 a14": (62.0, 14.0), "V66 a14": (66.0, 14.0)}.items():
+                kw = dict(V_app=V_, V_fin=V_-4.0, a_lim_deg=al_, flare_k=max((V_*math.sin(4.5*DEG)-0.25)/14.0, 0.2)); d = landing_group(n=int(g[3:] or 40), tag="_tds"+os.environ.get("TAGX",""), kw=kw); L = [r for r in d if r["landed"]]
                 kt = 1.0/0.514444; out[nm] = dict(n=len(d), landed=len(L), ok=sum(r["ok"] for r in d), ga=sum(r["n_ga"] > 0 for r in d), V_td_kt=[round(float(np.percentile([r["V_td"] for r in L], q))*kt) for q in (1, 50, 99)] if L else None,
                     sink=[round(float(np.percentile([r["sink"] for r in L], q)), 2) for q in (50, 90, 99)] if L else None, sink_gt=sum(1 for r in L if r["sink"] > 2.13), theta=[round(float(np.percentile([r["theta_td"] for r in L], q)), 1) for q in (50, 99)] if L else None,
                     roll_ft=[round(float(np.percentile([r["roll_out_m"] for r in L], q))*3.2808) for q in (50, 90, 100)] if L else None); print(nm, out[nm], flush=True)

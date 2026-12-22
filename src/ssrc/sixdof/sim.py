@@ -129,7 +129,7 @@ class Sim:
     # ---------------------------------------------------------------- ground
     def ground_forces(self, x, C, mp, vb, om, steer, brake):
         """sum of gear/skid forces and moments in body axes"""
-        xc = mp["xcg"]; gp = self.gp; pts = ((xc-gp["xn"], 0.0, gp["H"], 0), (xc-gp["xm"], gp["yh"], gp["H"], 1), (xc-gp["xm"], -gp["yh"], gp["H"], 1), (xc-2.8, 0.0, gp["zt"], 2))
+        xc = mp["xcg"]; gp = self.gp; pts = ((xc-gp["xn"], 0.0, gp.get("Hn", gp["H"]), 0), (xc-gp["xm"], gp["yh"], gp["H"], 1), (xc-gp["xm"], -gp["yh"], gp["H"], 1), (xc-2.8, 0.0, gp["zt"], 2))
         Fb = [0.0, 0.0, 0.0]; Mb = [0.0, 0.0, 0.0]; gdn = self.gear_down; pn = [0.0]*4
         for idx, (px, py, pz, kind) in enumerate(pts):
             if kind < 2 and gdn < 0.95: continue
@@ -159,6 +159,7 @@ class Sim:
         # air-relative velocity in body axes
         ua = u-(C[0][0]*wn[0]+C[1][0]*wn[1]+C[2][0]*wn[2])-cx["gust"][0]; va = v-(C[0][1]*wn[0]+C[1][1]*wn[1]+C[2][1]*wn[2])-cx["gust"][1]; wa = w-(C[0][2]*wn[0]+C[1][2]*wn[1]+C[2][2]*wn[2])-cx["gust"][2]
         Vt = math.sqrt(ua*ua+va*va+wa*wa); Vt = max(Vt, 1.0); al = math.atan2(wa, ua); be = math.asin(max(-0.95, min(0.95, va/Vt))); M = Vt/cx["a"]; qd = 0.5*cx["rho"]*Vt*Vt
+        from . import aero as _ae; _ae._HAGL[0] = -zD
         CL, CD, CY, Cm, Cl, Cn = forces(veh, cx["row"], xcg, M, Vt, al, be, p, q, r, cx["dc"], cx["dsym"], cx["da"], self.gear_down)
         S, b, c = veh.S, veh.b, veh.c; Lf, Df, Yf = qd*S*CL, qd*S*CD, qd*S*CY
         ca, sa, cb, sb = math.cos(al), math.sin(al), math.cos(be), math.sin(be)

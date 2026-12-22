@@ -1,0 +1,122 @@
+[
+ {
+  "tag": "w6",
+  "patch_extra": 8,
+  "xi0": 0.34,
+  "xi1": 0.62,
+  "y0": 0.1,
+  "y1": 0.25,
+  "MS_fin_min": 0.11,
+  "MS_nonfin_min": 1.35,
+  "patch_kg_half": 0.05907548337034434,
+  "skin_kg_half": 0.036834650911632925,
+  "governing": {
+   "FIN+LC2 +6g M1.1 SL, panel at servo-limited deflection": "patch_u",
+   "FIN+LC3 -3g M0.50 SL": "patch_l",
+   "FIN+LC8 roll: panel +5 deg, n=3, M1.1 4 km (52 kPa)": "patch_u"
+  },
+  "ms": {
+   "LC1 +6g M0.29 SL (corner)": 4.26,
+   "LC2 +6g M1.1 SL, panel at servo-limited deflection": 1.47,
+   "LC3 -3g M0.50 SL": 5.06,
+   "LC4 dive M1.3 SL gust, panel servo-limited": 1.83,
+   "LC5 servo stall hinge moment, 1g": 1.35,
+   "LC8 roll: panel +5 deg, n=3, M1.1 4 km (52 kPa)": 1.38,
+   "LC6 landing inertia 3g": 199.0,
+   "LC7 tip strike (0.5W up, 0.25W*0.5 aft)": 3.72,
+   "FIN+LC2 +6g M1.1 SL, panel at servo-limited deflection": 0.11,
+   "FIN+LC3 -3g M0.50 SL": 0.31,
+   "FIN+LC8 roll: panel +5 deg, n=3, M1.1 4 km (52 kPa)": 0.12
+  }
+ },
+ {
+  "tag": "w7",
+  "patch_extra": 8,
+  "xi0": 0.34,
+  "xi1": 0.62,
+  "y0": 0.12,
+  "y1": 0.25,
+  "MS_fin_min": 0.11,
+  "MS_nonfin_min": 1.35,
+  "patch_kg_half": 0.05907548337034434,
+  "skin_kg_half": 0.036834650911632925,
+  "governing": {
+   "FIN+LC2 +6g M1.1 SL, panel at servo-limited deflection": "patch_u",
+   "FIN+LC3 -3g M0.50 SL": "patch_l",
+   "FIN+LC8 roll: panel +5 deg, n=3, M1.1 4 km (52 kPa)": "patch_u"
+  },
+  "ms": {
+   "LC1 +6g M0.29 SL (corner)": 4.26,
+   "LC2 +6g M1.1 SL, panel at servo-limited deflection": 1.47,
+   "LC3 -3g M0.50 SL": 5.06,
+   "LC4 dive M1.3 SL gust, panel servo-limited": 1.83,
+   "LC5 servo stall hinge moment, 1g": 1.35,
+   "LC8 roll: panel +5 deg, n=3, M1.1 4 km (52 kPa)": 1.38,
+   "LC6 landing inertia 3g": 199.0,
+   "LC7 tip strike (0.5W up, 0.25W*0.5 aft)": 3.72,
+   "FIN+LC2 +6g M1.1 SL, panel at servo-limited deflection": 0.11,
+   "FIN+LC3 -3g M0.50 SL": 0.31,
+   "FIN+LC8 roll: panel +5 deg, n=3, M1.1 4 km (52 kPa)": 0.12
+  }
+ },
+ {
+  "tag": "w8",
+  "patch_extra": 8,
+  "xi0": 0.3,
+  "xi1": 0.62,
+  "y0": 0.12,
+  "y1": 0.25,
+  "MS_fin_min": 0.1,
+  "MS_nonfin_min": 1.33,
+  "patch_kg_half": 0.07719426731511804,
+  "skin_kg_half": 0.036834650911632925,
+  "governing": {
+   "FIN+LC2 +6g M1.1 SL, panel at servo-limited deflection": "patch_u",
+   "FIN+LC3 -3g M0.50 SL": "patch_l",
+   "FIN+LC8 roll: panel +5 deg, n=3, M1.1 4 km (52 kPa)": "patch_u"
+  },
+  "ms": {
+   "LC1 +6g M0.29 SL (corner)": 4.29,
+   "LC2 +6g M1.1 SL, panel at servo-limited deflection": 1.46,
+   "LC3 -3g M0.50 SL": 5.1,
+   "LC4 dive M1.3 SL gust, panel servo-limited": 1.82,
+   "LC5 servo stall hinge moment, 1g": 1.33,
+   "LC8 roll: panel +5 deg, n=3, M1.1 4 km (52 kPa)": 1.36,
+   "LC6 landing inertia 3g": 199.0,
+   "LC7 tip strike (0.5W up, 0.25W*0.5 aft)": 3.76,
+   "FIN+LC2 +6g M1.1 SL, panel at servo-limited deflection": 0.1,
+   "FIN+LC3 -3g M0.50 SL": 0.32,
+   "FIN+LC8 roll: panel +5 deg, n=3, M1.1 4 km (52 kPa)": 0.11
+  }
+ },
+ {
+  "tag": "w9",
+  "patch_extra": 9,
+  "xi0": 0.34,
+  "xi1": 0.62,
+  "y0": 0.1,
+  "y1": 0.25,
+  "MS_fin_min": 0.14,
+  "MS_nonfin_min": 1.37,
+  "patch_kg_half": 0.06329516075394036,
+  "skin_kg_half": 0.036834650911632925,
+  "governing": {
+   "FIN+LC2 +6g M1.1 SL, panel at servo-limited deflection": "patch_u",
+   "FIN+LC3 -3g M0.50 SL": "patch_l",
+   "FIN+LC8 roll: panel +5 deg, n=3, M1.1 4 km (52 kPa)": "patch_u"
+  },
+  "ms": {
+   "LC1 +6g M0.29 SL (corner)": 4.29,
+   "LC2 +6g M1.1 SL, panel at servo-limited deflection": 1.49,
+   "LC3 -3g M0.50 SL": 5.1,
+   "LC4 dive M1.3 SL gust, panel servo-limited": 1.86,
+   "LC5 servo stall hinge moment, 1g": 1.37,
+   "LC8 roll: panel +5 deg, n=3, M1.1 4 km (52 kPa)": 1.4,
+   "LC6 landing inertia 3g": 199.0,
+   "LC7 tip strike (0.5W up, 0.25W*0.5 aft)": 3.65,
+   "FIN+LC2 +6g M1.1 SL, panel at servo-limited deflection": 0.14,
+   "FIN+LC3 -3g M0.50 SL": 0.35,
+   "FIN+LC8 roll: panel +5 deg, n=3, M1.1 4 km (52 kPa)": 0.15
+  }
+ }
+]

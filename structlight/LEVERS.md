@@ -4,23 +4,25 @@ Basis: merged Rev E.6 bill (`src/ssrc/massprops/bom.py`, 28.36 kg incl. 4.5 kg f
 
 Context: structure is already lean. Fuselage skin is single 0.14 mm faces (MS +5 to +14, min gauge). Wing skin is 6 plies (MS +0.17, flutter/frequency-separation limited). So most of the gain is double counts and over-allocations.
 
-| # | Lever | kg saved | Risk | Backing | Status |
+| # | Lever | kg saved | Risk | Proof | Status |
 |---|---|---|---|---|---|
-| 1 | Tip-fin local wing doubler counted twice (fin `wing_local_doubler` 0.04 x4 and wing S24 `2 x wing_doubler_kg` 0.06 for the same attachment) | 0.12 (0.26 lb) | low | bookkeeping: `fin/tipfin_struct.py`, `wingstruct/analysis.py:71` | to verify |
-| 2 | Canard S25 6 kg/m2 rule vs bottom-up (panels 0.041 + shaft 0.034 + bearings 0.010 + housings 0.060 at 0.035 m2, panels scaled to 0.045 m2 = 0.16 kg); Y05 also lists canard bearings | 0.11 | low-med | `canard/REPORT.md` 3.6 | to verify |
-| 3 | Gear mount ring G10 (0.222): FE Mises 63 MPa vs 400 allowable (MS +5.3, 4 mm ring, `analysis/gear/fea.json`) -> 2 mm ring (126 MPa, MS +2.2). Retractable gear only. Stronger variant: delete G10 and hang the lugs on the wing-root frame (flange load 4.9 kN vs gear 1.1 kN) = 0.20 but moves axle 0.1-0.2 m | 0.11 (0.20) | low (0.20: med) | gear FE; ring buckling at 2 mm not yet checked | hand check partial |
-| 4 | Tip-fin hardware 0.060 kg per fin ASSUMED -> 0.035 (8 M3 Ti bolts, nut plates, fitting); rudder horn 0.015 per up fin deleted (no rudder) | 0.13 | low | `fin/results/final_b_chosen.json` | to verify |
-| 5 | Aft tube: Ti Z5 0.4 -> 0.3 mm, Inconel Z6 0.4 -> 0.25 mm (MS strength +126 / +650, buckling +14 / +340 at 0.3 mm; thermal compressive stress 23 / 7 MPa vs knocked-down critical 70 / 106 MPa) | 0.11 | med | `structlight/handchecks.py`; thermal stress from `fuselage/data/fea_results_lean2.json` (not rerun at the new gauge; thermal stress does not scale with t) | hand check done |
-| 6 | Engine mount ring wall 0.9 -> 0.6 mm (MS cold +1.39, hot +1.03, b/t 20): 0.067; longeron caps 8x2 -> 6x1.8 mm (MS +20 -> +24; hatch stiffness recovery to recheck): 0.03 | 0.10 | low-med | `structlight/handchecks.py` | hand check done |
-| 7 | Paint and fastener allowance S32 0.35 (ASSUMED) -> clear coat outside hot zone | 0.10 | low | estimate 80 g/m2 x about 1.7 m2 | ASSUMED |
-| 8 | Up-fin skin 1.5 -> 1.2 mm (to 1.0 mm: 0.10) | 0.06 | med | FE-coupled DLM margin 2.56 (need 1.53), TN 4197 screen 1.02, MS +0.43 | from `fin/results/final_b_skin.json` |
-| - | Total 1-8 | about 0.84 (0.93 with the G10 merge) | | | |
-| 9 | Delete the two down tip fins (0.272 kg, about 37 N drag) | 0.27 | high (aero) | Cl_beta and Cn_beta loss: stability thread decision | out of structures scope |
+| W1 | Tip-fin root patch (8 extra 0-deg plies) starts at 34 % chord (fin attach 34-62 %) instead of 10 %: patch 0.121 -> 0.059 kg per half. FE min MS (FIN+LC2) +0.11 vs +0.12 baseline, non-fin cases +1.35; wing modes 165.6/185.7/222.5 Hz vs 166.3/185.7/222.7 | 0.124 | low | CalculiX, `structlight/wing_trials.py` (trial w6), `out/wing_trials*.json`, `out/wing_modal_patch.json`; `params_ws.json` patch xi0 = 0.34 | PROVEN (FE) |
+| 1 | Tip-fin local wing doubler counted twice: `fin/tipfin_struct.py:20` puts a constant 0.04 kg `wing_local_doubler` in every fin `mass_kg` (x4 = 0.16), while `wingstruct/analysis.py:71` already adds `2 x wing_doubler_kg` (0.12) for the same attachment doublers, and the wing FE (patch + 1.625 mm doubler) carries the fin loads without the fin-side doubler | 0.12 | low | code reading | confirmed in code |
+| 2 | Canard S25 6 kg/m2 rule (0.27) vs canard thread bottom-up (panels 0.041 + shaft 0.034 + bearings 0.010 + housings 0.060 at 0.035 m2; panels scaled to 0.045 m2 = 0.157); Y05 also lists canard bearings | 0.11 | low-med | `canard/REPORT.md` 3.6 | bookkeeping |
+| 3 | Gear mount ring G10 4 -> 2.5 mm (FE sweep Mises 63 -> about 125 MPa vs 400 allowable, lug deflection 0.25 -> about 1 mm; t=2 mm gives 179 MPa, 1.7 mm). Retractable gear only. Merging into the wing-root frame is NOT possible: the frame is at MS +0.47 by hand (7075 band, 90 N.m per frame) | 0.083 | low | `analysis/gear/fea.json` ring_sweep (gear thread FE, interpolated) | PROVEN (FE, interpolated) |
+| 4 | Tip-fin hardware 0.060 -> 0.035 kg per fin (constant in `tipfin_struct.py:20`; 8 M3 bolts, nut plates, 2 Al angles) and rudder horn 0.015 per up fin deleted (no rudder) | 0.13 | low | bottom-up estimate | ASSUMED |
+| 5 | Aft tube: Ti Z5 0.4 -> 0.3 mm, Inconel Z6 0.4 -> 0.25 mm. FE rerun: thermal von Mises 146.9 vs 148.8 MPa (Z5), compressive -24 MPa vs knocked-down critical 70 MPa (Ti 0.3 mm), LC1 buckling factor 14.6 (was 17.4) | 0.11 | med | CalculiX, `structlight/fus_trials.py`, `out/fus_fea_Z5_0.3_Z6_0.25.json` | PROVEN (FE) |
+| 6 | Engine mount ring wall 0.9 -> 0.6 mm (MS cold +1.39, hot +1.03, b/t 20); longeron caps 8x2 -> 6x1.8 mm (MS +20 -> +24, hatch stiffness to recheck) | 0.10 | low-med | hand checks `structlight/handchecks.py` | hand check |
+| 7 | Paint and fastener allowance S32 0.35 (ASSUMED) -> clear coat outside the hot zone | 0.10 | low | 80 g/m2 x about 1.7 m2 | ASSUMED |
+| 8 | Up-fin skin 1.5 -> 1.2 mm | 0.06 | med | FE-coupled DLM margin 2.56 (need 1.53), TN 4197 screen 1.02, MS +0.43 (`fin/results/final_b_skin.json`); only valid to M0.95, GVT is the proof | from fin thread |
+| - | Total | about 0.93 (0.85 on skid, no lever 3) | | | |
+| 9 | Delete the two down tip fins (0.272 kg, about 37 N drag) | 0.27 | high (aero) | Cl_beta and Cn_beta loss: Rev F SAS/stability decision | out of structures scope |
 
+Checked and rejected: wing-root frames (7075 band MS +0.47 by hand, no spare capacity), ring frames and frame pitch (0.118 kg total, MS not governing but too small to matter), 6 -> 5 skin plies (flutter screen 0.95, MS +0.13 with fin).
 Not levers: wing skin (6 plies, wing 1B must stay 1.1x the pivot-panel mode), fuselage skin (min gauge), fuselage frames.
 
 ## Basis and limits
-- No FEA was rerun in this first pass: margins come from the existing FE results (wing, fin, gear, fuselage thermal) and the fuselage thread's analytic functions, rerun at the new gauges by `structlight/handchecks.py` (`FUS_VARIANT=lean2 PYTHONPATH=src python3 -m structlight.handchecks`, output `structlight/out/handchecks.json`).
+- FEA reruns done for W1 (wing static + modal) and 5 (fuselage buckle + thermal); lever 3 uses the gear thread's thickness sweep; others are hand checks from the fuselage thread's analytic functions at the new gauges, ` `structlight/handchecks.py` (`FUS_VARIANT=lean2 PYTHONPATH=src python3 -m structlight.handchecks`, output `structlight/out/handchecks.json`).
 - Levers 1, 2, 4, 7 are bookkeeping or ASSUMED-row corrections: they need the owning thread (fin, canard, wing) to confirm there is no real hardware behind the removed mass.
 - Lever 8 trades flutter margin the TN 4197 screen (knock-down 0.8) does not like; FE-coupled DLM is only valid to M0.95, so GVT is the proof.
 - Contingency C01 is 3 % of dry (0.695 kg) and is applied to every row, including bottom-up CALC rows; Rev F may justify a lower factor.

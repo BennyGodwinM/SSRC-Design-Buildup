@@ -1,0 +1,527 @@
+{
+ "leg": {
+  "tube": {
+   "OD": 0.016999999999999998,
+   "t": 0.001,
+   "sigma": 549580619.4494419,
+   "area": 5.026548245743668e-05,
+   "I": 1.6147786239451529e-09,
+   "kg_per_m": 0.07791149780902686
+  },
+  "governing": "one_wheel",
+  "leg_len": 0.23
+ },
+ "landing_nochute": {
+  "V_td": 62.54685524786136,
+  "roll": 450.42276738843026,
+  "E_brake_J": 32032.114539916656,
+  "peak_decel_g": 0.5662997917700384,
+  "t_stop": 14.505000000000868
+ },
+ "concepts": {
+  "A": {
+   "items": [
+    [
+     "JP Hobby ER-200 full set JPH-EROLEB-200-SKY-PC21-2.28: 3 struts, 3 retracts, 115/75 mm wheels, magnetic brakes, sequencers (rated 30 kg)",
+     2.37,
+     2.445,
+     2.55,
+     "datasheet 2,445 g, fanjetsusa.com; +/-3 % unit scatter"
+    ],
+    [
+     "Bay fairings + leg-mounted doors (CFRP 0.6 mm) [custom, hand layup]",
+     0.18003300039047992,
+     0.2571900005578285,
+     0.3857850008367427,
+     "wetted area x 0.55 kg/m2"
+    ],
+    [
+     "Mount hardpoints to wing-root + fuselage side frames [custom, hobby mill/3D print]",
+     0.09,
+     0.14,
+     0.22,
+     "analytic check in report sec. 6; FEA open"
+    ],
+    [
+     "Gear wiring (retract/brake leads, 3-way Y)",
+     0.03,
+     0.05,
+     0.08,
+     "harness thread books the rest"
+    ]
+   ],
+   "lo": 2.6700330003904797,
+   "nom": 2.8921900005578283,
+   "hi": 3.2357850008367426,
+   "mc": {
+    "mean": 2.9324043748960107,
+    "p10": 2.851918825549663,
+    "p50": 2.930831011891787,
+    "p90": 3.0150051247004352
+   }
+  },
+  "H": {
+   "items": [
+    [
+     "3x JP Hobby ER-150 retract units JPH-ER-150-15mmL(O)85deg (rated 20 kg)",
+     0.432,
+     0.432,
+     0.45,
+     "datasheet 144 g each, turbines-rc.com; landing mass 22.9 kg exceeds the 20 kg rating: vendor confirmation needed"
+    ],
+    [
+     "JP Hobby ER-200 V1-D controller / brake module (SKU ER-150JP)",
+     0.05,
+     0.05,
+     0.055,
+     "datasheet 50 g, gator-rc.com"
+    ],
+    [
+     "Main brake wheels x2, 82.5 mm (JP F-16 1/7 class) with magnetic brakes",
+     0.22,
+     0.28,
+     0.36,
+     "set JPH-EROLEB-150-FT-F-16-1/7 is 1,090 g total for 12 kg class; wheel/brake split ASSUMED"
+    ],
+    [
+     "Nose wheel 50 mm + custom fork and steering servo",
+     0.1,
+     0.15,
+     0.24,
+     "COTS 50 mm wheel; fork custom (lathe)"
+    ],
+    [
+     "Main legs x2 [custom CFRP tube 15 mm OD x 2 mm to fit the ER-150 15 mm socket, + 15 % fittings]",
+     0.05110682610280927,
+     0.06388353262851158,
+     0.08624276904849064,
+     "ssrc.gear.loads.size_main, wall thickened 1->2 mm for the 15 mm OD (stress 424 MPa at ultimate); no COTS strut rated for 4 g at 25 kg found"
+    ],
+    [
+     "Main damping x2 (elastomer sleeve; COTS 15 mm oleo if a rated part is found)",
+     0.06,
+     0.1,
+     0.18,
+     "assumed"
+    ],
+    [
+     "Added rotor heat sink if COTS magnetic brake cannot take 32 kJ [custom steel disc]",
+     0.08,
+     0.15375414979159993,
+     0.20756810221865993,
+     "rotor = E/(c dT) x1.2, c 500, dT 500 K; COTS brake energy rating not published"
+    ],
+    [
+     "Bay fairings + leg-mounted doors (CFRP 0.6 mm) [custom, hand layup]",
+     0.09264625624171814,
+     0.13235179463102592,
+     0.19852769194653888,
+     "wetted area x 0.55 kg/m2"
+    ],
+    [
+     "Mount hardpoints to wing-root + fuselage side frames [custom, hobby mill/3D print]",
+     0.09,
+     0.14,
+     0.22,
+     "analytic check in report sec. 6; FEA open"
+    ],
+    [
+     "Gear wiring (retract/brake leads, 3-way Y)",
+     0.03,
+     0.05,
+     0.08,
+     "harness thread books the rest"
+    ]
+   ],
+   "lo": 1.2057530823445275,
+   "nom": 1.5519894770511378,
+   "hi": 2.077338563213689,
+   "mc": {
+    "mean": 1.611624555302035,
+    "p10": 1.5285895743758002,
+    "p50": 1.611013693052521,
+    "p90": 1.6966493868537378
+   }
+  },
+  "B": {
+   "items": [
+    [
+     "Main legs x2 (CFRP tube, 18 mm OD x 1 mm, + 15 % fittings)",
+     0.03297214587278017,
+     0.04121518234097521,
+     0.055640496160316535,
+     "ssrc.gear.loads.size_main, ultimate 1.5 x limit 4 g"
+    ],
+    [
+     "Main damping x2 (elastomer in leg + tire; no oleo)",
+     0.06,
+     0.09,
+     0.15,
+     "rubber dampers as on Multiplex GP-14; stroke covered by loads.energy_stroke + tire"
+    ],
+    [
+     "Main wheels + tires x2",
+     0.12000000000000001,
+     0.16,
+     0.22,
+     "ASSUMED foam/solid tire + alloy hub; tire speed 12011 rpm"
+    ],
+    [
+     "Brake rotors, pads, calipers x2 (heat sink sized to no-chute stop)",
+     0.21375414979159993,
+     0.25375414979159994,
+     0.36756810221865993,
+     "rotor mass = E_brake/(c dT), c 500 J/kg K, dT 500 K, x1.2; pads/caliper ASSUMED"
+    ],
+    [
+     "Brake actuation (1 servo, cable/lever to both)",
+     0.02,
+     0.03,
+     0.05,
+     "Turnigy retract kit needs a 12-16 g brake servo (hobbyking)"
+    ],
+    [
+     "Nose leg + wheel + steering servo",
+     0.12,
+     0.17,
+     0.26,
+     "ASSUMED; forward-retract, short leg"
+    ],
+    [
+     "Retract mechanisms x3 (servo/gearbox, locks)",
+     0.18,
+     0.28,
+     0.42,
+     "JP Hobby 8 kg set 0.622 kg complete; scaled for 25 kg loads"
+    ],
+    [
+     "Bay fairings + leg-mounted doors (CFRP 0.6 mm)",
+     0.11051158282928839,
+     0.15787368975612628,
+     0.23681053463418944,
+     "wetted area x 0.55 kg/m2"
+    ],
+    [
+     "Mount hardpoints to wing-root frames + fuselage side frames",
+     0.09,
+     0.14,
+     0.22,
+     "replaces E.3 ring (0.22 kg) that ran through the engine casing; needs FEA"
+    ],
+    [
+     "Gear wiring/connectors (actuators only)",
+     0.03,
+     0.05,
+     0.08,
+     "harness thread books the rest"
+    ]
+   ],
+   "lo": 0.9772378784936685,
+   "nom": 1.3728430218887018,
+   "hi": 2.060019133013166,
+   "mc": {
+    "mean": 1.4704143674344838,
+    "p10": 1.3665886262967528,
+    "p50": 1.469030221757781,
+    "p90": 1.576539972872797
+   }
+  },
+  "C": {
+   "items": [
+    [
+     "Main legs x2 (CFRP tube, 18 mm OD x 1 mm, + 15 % fittings)",
+     0.03297214587278017,
+     0.04121518234097521,
+     0.055640496160316535,
+     "ssrc.gear.loads.size_main, ultimate 1.5 x limit 4 g"
+    ],
+    [
+     "Main damping x2 (elastomer in leg + tire; no oleo)",
+     0.06,
+     0.09,
+     0.15,
+     "rubber dampers as on Multiplex GP-14; stroke covered by loads.energy_stroke + tire"
+    ],
+    [
+     "Main wheels + tires x2",
+     0.0977777777777778,
+     0.12888888888888891,
+     0.17555555555555558,
+     "ASSUMED foam/solid tire + alloy hub; tire speed 15443 rpm"
+    ],
+    [
+     "Brake rotors, pads, calipers x2 (heat sink sized to no-chute stop)",
+     0.21375414979159993,
+     0.25375414979159994,
+     0.36756810221865993,
+     "rotor mass = E_brake/(c dT), c 500 J/kg K, dT 500 K, x1.2; pads/caliper ASSUMED"
+    ],
+    [
+     "Brake actuation (1 servo, cable/lever to both)",
+     0.02,
+     0.03,
+     0.05,
+     "Turnigy retract kit needs a 12-16 g brake servo (hobbyking)"
+    ],
+    [
+     "Nose leg + wheel + steering servo",
+     0.12,
+     0.15,
+     0.26,
+     "ASSUMED; forward-retract, short leg"
+    ],
+    [
+     "Retract mechanisms x3 (servo/gearbox, locks)",
+     0.18,
+     0.28,
+     0.42,
+     "JP Hobby 8 kg set 0.622 kg complete; scaled for 25 kg loads"
+    ],
+    [
+     "Bay fairings + leg-mounted doors (CFRP 0.6 mm)",
+     0.07639690451305499,
+     0.10913843501864999,
+     0.16370765252797498,
+     "wetted area x 0.55 kg/m2"
+    ],
+    [
+     "Mount hardpoints to wing-root frames + fuselage side frames",
+     0.09,
+     0.14,
+     0.22,
+     "replaces E.3 ring (0.22 kg) that ran through the engine casing; needs FEA"
+    ],
+    [
+     "Gear wiring/connectors (actuators only)",
+     0.03,
+     0.05,
+     0.08,
+     "harness thread books the rest"
+    ]
+   ],
+   "lo": 0.9209009779552129,
+   "nom": 1.272996656040114,
+   "hi": 1.942471806462507,
+   "mc": {
+    "mean": 1.3791642554079062,
+    "p10": 1.2789076700978492,
+    "p50": 1.3777512057571468,
+    "p90": 1.4821784966868194
+   }
+  }
+ },
+ "drag": {
+  "E.3 baseline (100 mm / 80 mm wheels)": {
+   "D3": 73.00587363501022,
+   "D4": 64.18759399713679,
+   "D5": 56.25234605990505,
+   "rows": [
+    {
+     "name": "main",
+     "n": 2,
+     "Sw": 0.0362186928262399,
+     "each": 25.460851238320785,
+     "Dwave": 18.214087323660248,
+     "Dfric": 7.246763914660537
+    },
+    {
+     "name": "nose",
+     "n": 1,
+     "Sw": 0.022564686746213352,
+     "each": 22.084171158368644,
+     "Dwave": 17.341684389957667,
+     "Dfric": 4.742486768410976
+    }
+   ]
+  },
+  "B 90 mm mains, 60 mm nose": {
+   "D3": 62.99145418907395,
+   "D4": 55.38280258094954,
+   "D5": 48.53605475054798,
+   "rows": [
+    {
+     "name": "main",
+     "n": 2,
+     "Sw": 0.028630799469623505,
+     "each": 22.51461752732844,
+     "Dwave": 16.654953688115334,
+     "Dfric": 5.859663839213105
+    },
+    {
+     "name": "nose",
+     "n": 1,
+     "Sw": 0.01449916913171947,
+     "each": 17.96221913441707,
+     "Dwave": 14.776346462449139,
+     "Dfric": 3.1858726719679282
+    }
+   ]
+  },
+  "A JP ER-200 set (115 mm / 75 mm wheels)": {
+   "D3": 88.5635384796427,
+   "D4": 77.8660697809251,
+   "D5": 68.23980820712333,
+   "rows": [
+    {
+     "name": "main",
+     "n": 2,
+     "Sw": 0.04431510591289785,
+     "each": 33.32585889768908,
+     "Dwave": 24.577217105949067,
+     "Dfric": 8.748641791740013
+    },
+    {
+     "name": "nose",
+     "n": 1,
+     "Sw": 0.028274333882308145,
+     "each": 21.911820684264537,
+     "Dwave": 16.125112143213183,
+     "Dfric": 5.786708541051353
+    }
+   ]
+  },
+  "H COTS hybrid (82.5 mm / 50 mm wheels)": {
+   "D3": 54.432116611641575,
+   "D4": 47.8573356842532,
+   "D5": 41.94093033827907,
+   "rows": [
+    {
+     "name": "main",
+     "n": 2,
+     "Sw": 0.024722144311871468,
+     "each": 20.015095601608827,
+     "Dwave": 14.890669800115706,
+     "Dfric": 5.124425801493123
+    },
+    {
+     "name": "nose",
+     "n": 1,
+     "Sw": 0.010715618026723389,
+     "each": 14.401925408423919,
+     "Dwave": 11.980357439916775,
+     "Dfric": 2.4215679685071447
+    }
+   ]
+  },
+  "C 70 mm mains, 50 mm nose": {
+   "D3": 45.39401895172264,
+   "D4": 39.910937480709975,
+   "D5": 34.97691262333776,
+   "rows": [
+    {
+     "name": "main",
+     "n": 2,
+     "Sw": 0.01944638076360421,
+     "each": 15.496046771649361,
+     "Dwave": 11.388827291320888,
+     "Dfric": 4.107219480328473
+    },
+    {
+     "name": "nose",
+     "n": 1,
+     "Sw": 0.010715618026723389,
+     "each": 14.401925408423919,
+     "Dwave": 11.980357439916775,
+     "Dfric": 2.4215679685071447
+    }
+   ]
+  }
+ },
+ "fixed_nose_only_N": 409.49772833920724,
+ "TD": {
+  "E.3 baseline (100 mm / 80 mm wheels)": {
+   "3000": 1.0089994132942892,
+   "4000": 1.0543819739806297,
+   "5000": 1.1018839626795758
+  },
+  "B 90 mm mains, 60 mm nose": {
+   "3000": 1.019791105824532,
+   "4000": 1.0655790931926765,
+   "5000": 1.1134981735287115
+  },
+  "A JP ER-200 set (115 mm / 75 mm wheels)": {
+   "3000": 0.9926799368590912,
+   "4000": 1.037446208440024,
+   "5000": 1.0843138782926836
+  },
+  "H COTS hybrid (82.5 mm / 50 mm wheels)": {
+   "3000": 1.0291994363621528,
+   "4000": 1.0753395087740594,
+   "5000": 1.1236206772288617
+  },
+  "C 70 mm mains, 50 mm nose": {
+   "3000": 1.0393243028280288,
+   "4000": 1.0858418486460855,
+   "5000": 1.1345110827714564
+  }
+ },
+ "TD_nogear": {
+  "3000": 1.093346100194141,
+  "4000": 1.1418526973378318,
+  "5000": 1.1925645032463892
+ },
+ "takeoff": {
+  "28.0": {
+   "V_nose_lift": 50.840131741453455,
+   "V_lof": 64.12347461354385,
+   "x_lof": 58.47089329596816,
+   "dist50": 229.70440496819393,
+   "theta_lof_deg": 6.3836432492470125,
+   "mass": 26.69306736685786
+  },
+  "30.0": {
+   "V_nose_lift": 50.840131741453455,
+   "V_lof": 64.12347461354385,
+   "x_lof": 58.47089329596816,
+   "dist50": 229.70440496819393,
+   "theta_lof_deg": 6.3836432492470125,
+   "mass": 26.69306736685786
+  },
+  "32.0": {
+   "V_nose_lift": 50.840131741453455,
+   "V_lof": 64.12347461354385,
+   "x_lof": 58.47089329596816,
+   "dist50": 229.70440496819393,
+   "theta_lof_deg": 6.3836432492470125,
+   "mass": 26.69306736685786
+  }
+ },
+ "landing": {
+  "a9_chute0": {
+   "V_td": 72.59909122694134,
+   "roll": 563.8557444844249,
+   "E_brake_J": 40967.30861253746,
+   "peak_decel_g": 0.6241735783891736,
+   "mass": 22.86806736685786
+  },
+  "a9_chute1": {
+   "V_td": 72.59909122694134,
+   "roll": 220.93679542940512,
+   "E_brake_J": 10427.67741909143,
+   "peak_decel_g": 3.053091059686548,
+   "mass": 22.86806736685786
+  },
+  "a12_chute0": {
+   "V_td": 62.64671098696111,
+   "roll": 451.78589354261806,
+   "E_brake_J": 32242.92940430296,
+   "peak_decel_g": 0.5663604937236157,
+   "mass": 22.86806736685786
+  },
+  "a12_chute1": {
+   "V_td": 62.64671098696111,
+   "roll": 194.90827768589907,
+   "E_brake_J": 9368.950540948012,
+   "peak_decel_g": 2.4902714808660638,
+   "mass": 22.86806736685786
+  }
+ },
+ "wb": {
+  "rpm_td": 11945.569425060468,
+  "tire_dia": 0.1,
+  "Fz_static_main": 94.928372,
+  "E_brake_J": 32032.114539916656,
+  "disc_dT_K": 640.6422907983331,
+  "brake_torque_Nm": 1.9417167
+ }
+}

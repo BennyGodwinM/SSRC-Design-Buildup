@@ -1,0 +1,13 @@
+{
+ "_doc": "G0 package B-prime, avionics_f/G0_package_dims.json nose_gear_sharing text; smoothstep ramps",
+ "x_start": 0.15,
+ "plateau_start": 0.45,
+ "plateau_end": 0.8,
+ "x_end": 1.15,
+ "dr_peak": 0.03,
+ "door": {
+  "x0": 0.425,
+  "x1": 0.705,
+  "w": 0.055
+ }
+}

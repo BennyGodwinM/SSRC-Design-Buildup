@@ -1,0 +1,36 @@
+# CAD assembly and drawing set (threads "Build CAD assembly and drawing set", then "Model Rev G in CAD")
+Branch claude/project-thread-u0tt57, draft PR #77 (base claude/project-thread-u3c10t). Everything in `cadasm/`; one small edit in `src/ssrc/master/interface.py` (reads `params/ssrc1_rev$SSRC_REV.json`).
+
+## Run (repo root)
+`SSRC_REV=G python3 -m cadasm.build` (default SSRC_REV is F2 in cadasm/ctx.py; E, F, F2, G all load). Flags `--no-step --no-drawings --no-interf`. Needs `pip install cadquery matplotlib pypdf`. About 3 min for parts, up to 10-15 min for the interference check, 2 min drawings.
+It regenerates `geom/ssrc_master.json` first, so a params change flows to every part and sheet.
+Outputs in `cadasm/out/`: `model.json` (inventory, mass vs bill, interferences), `step/` (STEP per part + assembly), `drawings/D-xxx.pdf`, `SSRC1_RevE_Drawing_Set.pdf` (bookmarked), `cots_register.csv`, `drawing_index.json`.
+
+## Parametric inputs not in the params file
+- `cadasm/stations.json`: main-gear x override and canard pivot fraction. Edit when the rotation fix moves the gear.
+- `cadasm/inputs/gear_cad_input.json`: copy of the gear thread's `gear_f/cad_input.json` (F.1/F.2 gear: ER-200 retracts, oleo struts, blisters, chute canister, hardpoint, pod keep-out). Replace with the G.0 gear input (ER-150) when published. Positions there are absolute x values: main x from the file overrides; for G.0 set `xm_override` or update the file.
+- Avionics layout: `avionics_f/out/packaging.json` (pod x, width, proud heights) plus item sizes in `p_sys.avionics` (ASSUMED sizes, COTS dims not in sources).
+- Engine: `master.engine` (face, exit, casing radius from the master). G.0 uses a P550 with an afterburner module, casing radius 0.0875 m: the engine solid is the master envelope; the reheat duct and two-position nozzle are NOT modelled (no geometry in the repo yet, see /mnt/project-files/customengine/p550/).
+
+## Layout
+ctx.py, geo.py (Part with sourcing/pn/process/alt fields), cots.py (rule table: COTS with vendor PN, STOCK-cut, CUSTOM + process + COTS alternative; references structlight/DFM.md), p_fuselage.py, p_aero.py (wing per wingstruct rework: box 0-62 %, 2 pivoting 38 % panels per side split by the tip-fin slot, 8 ribs, 4 pins per side; canard; tip fins), p_sys.py (gear, root frames, avionics pod/servos, doors), checks.py, hlr.py, sheet.py, drawings.py.
+Sheets: D-000 index, D-001 GA, D-002 three-view, D-003 inboard, D-004/5 station cuts, D-006 mass (vs bom.py and vs Rev F budget), D-007 gaps/fit/interference, D-008 COTS register, D-110..190 assemblies, D-2xx one per part (L hand = mirror).
+
+## Pitfalls found
+- OCC boolean on coincident faces (skin vs its foam core) took 209 s: those pairs are exempt (`_laminate_pair`). A worker pool with killed workers deadlocks the queue: the check now forks one child per pair with a 25 s kill.
+- `Shape.cut(*tools)` and cutting with a Compound of overlapping tools silently does nothing: fuse the tools, then one cut.
+- HLR: use `HLRBRep_PolyAlgo` (the exact algo gave no silhouettes on revolved shells).
+- Wing structure thread changed after E.6 (pivot 75 %, rear spar 62 %, slot 0.214-0.228 m): Ctx reads wingstruct/params_ws.json, not the old keys.
+
+## Known fit problems / gaps (F.2 build; check model.json and D-007 for the current list)
+- Avionics: pod and annulus too shallow for 21700 packs and FC stack; packs hit the fuel bladders; engine pack (4S1P) has no space.
+- Wing servos (HV70 20 mm min dimension) thicker than the wing at their stations.
+- Wing root frames cannot be 3 mm in the engine bay: 2-3 mm left between blanket and skin (flange-only doubler modelled).
+- Nose gear bay overlaps the first fuel compartment (x 0.30-0.34); pod x 0.40-0.92 sits under the fuel bay.
+- No geometry: dorsal FPV fairing size, hardpoints other than doublers, wing-root bolts/lugs, joints PR #41 hardware, longerons, fuel hopper/feed line, 8 V buck, retract controller, reheat duct and nozzle (G.0).
+- Amateur workshop (structlight/DFM.md): aft tubes 0.25-0.4 mm (outsource laser-welded blank), Ti mount rings (job-shop machined), fuel bladders (bought), 120 g/m2 prepreg not available (use 150 g/m2): flagged per part in the COTS register process column.
+- Sheet layout not yet reviewed visually after the F.2 changes (fonts are DejaVu, IBM Plex not installed).
+- OpenVSP model not regenerated (no binary): `python3 -m ssrc.master.build_all` where OpenVSP exists; it reads the same master.
+
+## F.2 final build result (2026-12-22)
+`SSRC_REV=F2 python3 -m cadasm.build`: 133 parts, 104 sheets, 543 pairs tested, 1226 s. Interference check now runs serially in-process (forked OCC workers deadlocked). 128 pairs report overlap; 30 are >= 1 cm3, 2 are undecided (volume -1). Largest: FUS-102 vs FUL-102 (1.5 L, fuselage Z2 shell vs fuel bladder 2: check whether the shell is modelled solid there), INL-102 vs AVN-PKE 86 cm3, FUL-102/103 vs the battery packs ~40 cm3. These are the real F.2 fit conflicts. Not run on G.0 (successor "Model Rev G in CAD" does that). OpenVSP not regenerated (no binary). Sheet layouts not visually reviewed since the F.2 changes.

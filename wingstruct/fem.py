@@ -46,7 +46,7 @@ class WingFEM:
             for i in range(nx-1):
                 e = 1 if (ev and i >= self.i_s) else 0
                 cap = i in (self.i_f-1, self.i_f, self.i_h-1) and e == 0 and False
-                pp_ = self.ws["structure"]["tipfin"].get("patch", dict(y0=0.19, y1=0.25)); fp = g.slot and pp_["y0"] <= 0.5*(ys[j]+ys[j+1]) <= pp_["y1"] and 0.10 <= xis[i] and xis[i+1] <= 0.62+1e-9 and e == 0      # tip-fin root patch: skin + 4 extra 0-deg plies
+                pp_ = self.ws["structure"]["tipfin"].get("patch", dict(y0=0.19, y1=0.25)); fp = g.slot and pp_["y0"] <= 0.5*(ys[j]+ys[j+1]) <= pp_["y1"] and pp_.get("xi0", 0.10) <= xis[i] and xis[i+1] <= pp_.get("xi1", 0.62)+1e-9 and e == 0      # tip-fin root patch: skin + 4 extra 0-deg plies
                 capc = ((i in (self.i_f-1, self.i_f) or i in (self.i_s-1, self.i_s)) and e == 0)
                 cu = [N("U", i, j, e), N("U", i+1, j, e), N("U", i+1, j+1, e), N("U", i, j+1, e)]; cl = [N("L", i, j, e), N("L", i, j+1, e), N("L", i+1, j+1, e), N("L", i+1, j, e)]
                 kk = ("elev" if e else ("patch" if fp else ("cap" if capc else "skin")))

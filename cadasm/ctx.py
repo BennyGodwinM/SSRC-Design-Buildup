@@ -27,8 +27,12 @@ class Ctx:
         w = self.surf["wing"]
         self.w = dict(semi=w["semi_m"], cr=w["root_chord_m"], ct=w["tip_chord_m"], x0=w["x_le_root_m"], tc=w["tc"], area=w["area_m2"])
         self.w["tanL"] = (self.w["cr"]-self.w["ct"])/self.w["semi"]
-        s = self.ws["structure"]; e = s["elevon"]
-        self.w.update(y_b=s["y_body"], xi_f=s["spar_front_xi"], xi_r=s["spar_rear_xi"], y_e1=e["eta_in"]*self.w["semi"], y_e2=e["eta_out"]*self.w["semi"], ev_cf=e["chord_frac"], pin_d=e["hinge_pin_d_mm"]*1e-3)
+        s = self.ws["structure"]; e = s["elevon"]; semi = self.w["semi"]
+        y_e1 = s["y_body"]+e.get("y_in_gap_m", 0.0); y_e2 = e["eta_out"]*semi; slot = tuple(e.get("slot_m", ())) or None
+        panels = [(y_e1, y_e2)] if not slot else [(y_e1, slot[0]), (slot[1], y_e2)]
+        hinges = [float(v) for a, b in panels for v in np.linspace(a+0.012, b-0.012, e["n_hinges"])]
+        self.w.update(y_b=s["y_body"], xi_f=s["spar_front_xi"], xi_r=s["spar_rear_xi"], xi_piv=s["pivot_xi"], y_e1=y_e1, y_e2=y_e2, slot=slot, panels=panels, y_hinge=hinges,
+                      ev_cf=e["chord_frac"], pin_d=e["hinge_pin_d_mm"]*1e-3, ribs=sorted(set([s["y_body"]]+hinges+list(slot or ())+[semi])))
         self.tipfins = self.P.get("tipfins", {}).get("fins", [])
         self.cn = self.surf["canard"]
     # ----- radius profiles (outer mold line, duct/envelope)

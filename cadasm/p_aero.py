@@ -11,65 +11,55 @@ def _loft(c, ya, yb, xi0, xi1, inset):
     return loft_y(_sec(c, ya, xi0, xi1, inset), _sec(c, yb, xi0, xi1, inset), ya, yb)
 
 def wing(c):
+    """Rev E.3+ wing (wingstruct rework): torsion box xi 0..0.62 (front spar 0.30, rear spar 0.62), two pivoting 38 % panels per side split by the tip-fin slot,
+    pivot line at 75 % chord, 4 pins per side, 8 ribs per side."""
     w = c.w; ws = c.ws["layup"]; P = []; A = P.append
-    ts = len(ws["skin"])*TP; te = len(ws["elevon_skin"])*TP; tw = len(ws["web"])*TP; tr = len(ws["rib"])*TP
-    yb, ys, ye1, ye2 = w["y_b"], w["semi"], w["y_e1"], w["y_e2"]; xf, xr = w["xi_f"], w["xi_r"]
-    ym = 0.5*(ye1+ye2); g = 0.0007           # elevon-to-wing gap, split of the two panels
+    ts = len(ws["skin"])*TP; te = len(ws["elevon_skin"])*TP; twf = len(ws["web"])*TP; twr = len(ws["web_rear"])*TP; tr = len(ws["rib"])*TP
+    yb, ys = w["y_b"], w["semi"]; xf, xr, xp = w["xi_f"], w["xi_r"], w["xi_piv"]; g = 0.0007
     lay_s = "skin %d plies %s x%.3f mm = %.2f mm per face over Rohacell 71" % (len(ws["skin"]), ws["skin"], TP*1e3, ts*1e3)
-    for side, sg in (("R", 1), ("L", -1)):
-        tf = (lambda s: s) if sg > 0 else mirror_y
-        def sk(pid, nm, ya, yb_, x0, x1, ins, ply, lay, tol, bom="S22"):
-            outer = _loft(c, ya, yb_, x0, x1, 0.0); core = _loft(c, ya, yb_, x0, x1, ins)
-            skin = outer.cut(core)
-            return tf(skin), tf(core)
-        # fixed torsion box + fixed TE strips
-        segs = [("Box", yb, ys, 0.0, xr), ("TE-in", yb, ye1-g, xr, 1.0), ("TE-out", ye2+g, ys, xr, 1.0)]
-        for k, (nm, ya, yb_, x0, x1) in enumerate(segs):
-            skin, core = sk("", nm, ya, yb_, x0, x1, ts, 0, "", "")
-            if nm == "Box":
-                # cut spar webs, ribs out of the foam
-                webs = []
-                for xi in (xf, xr):
-                    p0 = (c.wing_xle(ya)+xi*c.wing_c(ya), ya); p1 = (c.wing_xle(yb_)+xi*c.wing_c(yb_), yb_)
-                    h0 = 0.5*4*w["tc"]*c.wing_c(ya)*xi*(1-xi); h1 = 0.5*4*w["tc"]*c.wing_c(yb_)*xi*(1-xi)
-                    webs.append(web_plate(p0, p1, h0-ts, h1-ts, tw))
-                ribs = []
-                for yr in [yb]+[float(v) for v in c.m["components"]["wing_struct"]["hinge_y"]]+[ys]:
-                    t = 0.003 if yr == yb else tr
-                    pts = section_pts(c.wing_c(yr), c.wing_xle(yr), yr, w["tc"], xf, xr, ts)
-                    ribs.append(cq.Workplane("XZ", origin=(0, yr, 0)).polyline(pts).close().extrude(t/2, both=True))
-                A(Part("WNG-%d11" % (1 if sg > 0 else 2), "Wing panel %s skins, torsion box (upper+lower)" % side, "WNG", skin, "CFRP", status="DEFINED",
-                       source="wingstruct thread (wingstruct/params_ws.json layups, geometry.py planform), re-driven by the Rev E.6 master wing", layup=lay_s, tol="OML +/-0.25 mm, TE thickness >= 0.4 mm, twist +/-0.2 deg", bom="S22"))
-                for i, wb in enumerate(webs):
-                    nmw = "front" if i == 0 else "rear (hinge)"
-                    A(Part("WNG-%d2%d" % (1 if sg > 0 else 2, i+1), "Wing %s %s spar web" % (side, nmw), "WNG", tf(wb), "CFRP", status="DEFINED", source="wingstruct thread spar at xi=%.2f" % (xf if i == 0 else xr),
-                           layup="web %d plies %s x %.3f mm = %.2f mm" % (len(ws["web"]), ws["web"], TP*1e3, tw*1e3), tol="+/-0.3 mm location, bonded on 5 mm flanges", bom="S22"))
-                for i, rb in enumerate(ribs):
-                    A(Part("WNG-%d3%d" % (1 if sg > 0 else 2, i+1), "Wing %s rib %d (y=%.3f m)" % (side, i+1, [yb]+list(map(float, c.m["components"]["wing_struct"]["hinge_y"]))+[ys] and ([yb]+[float(v) for v in c.m["components"]["wing_struct"]["hinge_y"]]+[ys])[i]), "WNG", tf(rb), "CFRP", status="DEFINED",
-                           source="wingstruct thread rib stations (root rib 3 mm, others %d plies)" % len(ws["rib"]), layup="root rib 3.0 mm laminate; others %s" % ws["rib"], tol="+/-0.3 mm", bom="S22"))
-                for q in ribs+webs: core = core.cut(tf(q) if False else q.mirror("XZ") if sg < 0 else q)
-                # foam ahead of the front spar is part of the box foam here (single block, cut by webs/ribs)
-                A(Part("WNG-%d41" % (1 if sg > 0 else 2), "Wing %s foam core, torsion box + LE" % side, "WNG", core, "ROHACELL71", status="DEFINED", source="wingstruct thread: Rohacell 71 IG-F (75 kg/m3)", layup="Rohacell 71, hot-wire cut, bonded", tol="+/-0.3 mm", bom="S22"))
-            else:
-                A(Part("WNG-%d5%d" % (1 if sg > 0 else 2, k), "Wing %s fixed trailing-edge strip (%s)" % (side, nm), "WNG", skin, "CFRP", status="DERIVED", source="wingstruct elevon span eta 0.4-0.9, TE strips inboard/outboard of the panels",
-                       layup=lay_s, tol="gap to elevon 0.7 mm", bom="S22"))
-                A(Part("WNG-%d6%d" % (1 if sg > 0 else 2, k), "Wing %s TE strip foam (%s)" % (side, nm), "WNG", core, "ROHACELL71", status="DERIVED", source="as skins", layup="Rohacell 71", tol="-", bom="S22"))
-        # pivoting elevon panels: 2 per side (4 servos in the bill of mass: PR #43 geometry not in this base)
-        for k, (ya, yb_) in enumerate(((ye1+g, ym-g/2), (ym+g/2, ye2-g))):
-            skin, core = sk("", "", ya, yb_, xr, 1.0, te, 0, "", "")
-            A(Part("WNG-%d7%d" % (1 if sg > 0 else 2, k), "Elevon panel %s %s skins" % (side, "inboard" if k == 0 else "outboard"), "WNG", skin, "CFRP", status="DERIVED",
-                   source="wingstruct elevon (25 % chord, eta 0.4-0.9); split into 2 pivoting panels per side per BOM (4 servos, PR #43 geometry NOT in this base)", layup="skin %s x %.3f mm = %.2f mm per face" % (ws["elevon_skin"], TP*1e3, te*1e3), tol="+/-0.25 mm, free rotation +/-10 deg", bom="S22"))
-            A(Part("WNG-%d8%d" % (1 if sg > 0 else 2, k), "Elevon panel %s %s foam" % (side, "inboard" if k == 0 else "outboard"), "WNG", core, "ROHACELL71", status="DERIVED", source="as skins", layup="Rohacell 71", tol="-", bom="S22"))
-        # hinge pins (steel d 2 mm x 20 mm) at the 3 hinge stations
-        for i, yh in enumerate(c.m["components"]["wing_struct"]["hinge_y"]):
-            xh = c.wing_xle(yh)+xr*c.wing_c(yh)
-            pin = cq.Workplane("XZ", origin=(xh, yh, 0)).circle(w["pin_d"]/2).extrude(0.01, both=True)
-            A(Part("WNG-%d9%d" % (1 if sg > 0 else 2, i), "Elevon hinge pin %s %d (steel d%.0f x 20 mm)" % (side, i+1, w["pin_d"]*1e3), "WNG", tf(pin), "STEEL", status="DERIVED", source="wingstruct hinge pin d 2 mm; length 20 mm chosen here", layup="17-4PH, h-6 fit", tol="d +0/-0.01 mm", bom="S30"))
-    # root frames in the fuselage (wing carry-through frames)
-    for i, xi in enumerate((xf, xr)):
-        xx = c.wing_xle(0.0)+xi*c.wing_c(0.0)
-        ri = c.r_oml(xx)-0.0015
-        pass
+    for side, sg in (("R", 1),):
+        tf = (lambda s_: s_); h = 1
+        def skcore(ya, yb_, x0, x1, ins):
+            return _loft(c, ya, yb_, x0, x1, 0.0).cut(_loft(c, ya, yb_, x0, x1, ins)), _loft(c, ya, yb_, x0, x1, ins)
+        skin, core = skcore(yb, ys, 0.0, xr, ts)
+        webs = []
+        for xi, tw in ((xf, twf), (xr, twr)):
+            p0 = (c.wing_xle(yb)+xi*c.wing_c(yb), yb); p1 = (c.wing_xle(ys)+xi*c.wing_c(ys), ys)
+            h0 = 0.5*4*w["tc"]*c.wing_c(yb)*xi*(1-xi); h1 = 0.5*4*w["tc"]*c.wing_c(ys)*xi*(1-xi)
+            webs.append(web_plate(p0, p1, h0-ts, h1-ts, tw))
+        ribs = []
+        for yr in w["ribs"]:
+            t = 0.003 if yr == yb else tr
+            pts = section_pts(c.wing_c(yr), c.wing_xle(yr), yr, w["tc"], xf, xr, ts)
+            ribs.append((yr, cq.Workplane("XZ", origin=(0, yr, 0)).polyline(pts).close().extrude(t/2, both=True)))
+        tool = cq.Compound.makeCompound([q.val() for q in webs]+[r.val() for _, r in ribs]); core = core.cut(cq.Workplane("XY").add(tool))
+        A(Part("WNG-%d11" % h, "Wing panel %s skins, torsion box (upper+lower)" % side, "WNG", tf(skin), "CFRP", status="DEFINED", source="wingstruct thread rework (wingstruct/params_ws.json layups; box 0-62 % chord), driven by the Rev E.6 master wing",
+               layup=lay_s, tol="OML +/-0.25 mm, TE thickness >= 0.4 mm, twist +/-0.2 deg", bom="S22"))
+        for i, (wb, tw, pl) in enumerate(zip(webs, (twf, twr), (ws["web"], ws["web_rear"]))):
+            A(Part("WNG-%d2%d" % (h, i+1), "Wing %s %s spar web" % (side, "front (30 %c)" if i == 0 else "rear / panel-nose (62 %c)"), "WNG", tf(wb), "CFRP", status="DEFINED", source="wingstruct thread spar at xi=%.2f" % (xf if i == 0 else xr),
+                   layup="web %d plies %s x %.3f mm = %.2f mm" % (len(pl), pl, TP*1e3, tw*1e3), tol="+/-0.3 mm location, 5 mm bond flanges", bom="S22"))
+        for i, (yr, rb) in enumerate(ribs):
+            A(Part("WNG-%d3%d" % (h, i+1), "Wing %s rib %d (y=%.3f m)" % (side, i+1, yr), "WNG", tf(rb), "CFRP", status="DEFINED", source="wingstruct thread rib stations (root rib 3 mm)",
+                   layup="root rib 3.0 mm laminate; others %s = %.2f mm" % (ws["rib"], tr*1e3), tol="+/-0.3 mm", bom="S22"))
+        A(Part("WNG-%d41" % h, "Wing %s foam core, torsion box + LE" % side, "WNG", tf(core), "ROHACELL71", status="DEFINED", source="wingstruct thread: Rohacell 71 IG-F (75 kg/m3)", layup="Rohacell 71, hot-wire cut, bonded", tol="+/-0.3 mm", bom="S22"))
+        # fixed tip cap aft of the box outboard of the last panel
+        if w["y_e2"]+g < ys-0.002:
+            sk2, co2 = skcore(w["y_e2"]+g, ys, xr, 1.0, ts)
+            A(Part("WNG-%d51" % h, "Wing %s tip trailing-edge cap" % side, "WNG", tf(sk2), "CFRP", status="DERIVED", source="wingstruct: panel ends at eta 0.97", layup=lay_s, tol="gap to panel 0.7 mm", bom="S22"))
+            A(Part("WNG-%d52" % h, "Wing %s tip cap foam" % side, "WNG", tf(co2), "ROHACELL71", status="DERIVED", source="as skins", layup="Rohacell 71", tol="-", bom="S22"))
+        for k, (ya, yb_) in enumerate(w["panels"]):
+            sk2, co2 = skcore(ya+g/2, yb_-g/2, xr+g/c.wing_c(ya), 1.0, te)
+            nm = "inboard" if k == 0 else "outboard"
+            A(Part("WNG-%d7%d" % (h, k), "Pivoting elevon panel %s %s skins (38 %% chord)" % (side, nm), "WNG", tf(sk2), "CFRP", status="DEFINED", source="wingstruct rework: balanced pivoting panel, pivot at 75 %% chord, +/-5 deg; panels split by tip-fin slot %.3f-%.3f m" % tuple(w["slot"]),
+                   layup="skin %s x %.3f mm = %.2f mm per face over Rohacell 71 + bonded pivot-line spar" % (ws["elevon_skin"], TP*1e3, te*1e3), tol="OML +/-0.25 mm, free rotation +/-10 deg, play < 0.1 deg", bom="S22"))
+            A(Part("WNG-%d8%d" % (h, k), "Pivoting elevon panel %s %s foam" % (side, nm), "WNG", tf(co2), "ROHACELL71", status="DEFINED", source="as skins", layup="Rohacell 71", tol="-", bom="S22"))
+        for i, yh in enumerate(w["y_hinge"]):
+            xh = c.wing_xle(yh)+xp*c.wing_c(yh)
+            pin = cq.Workplane("XZ", origin=(xh, yh-0.006, 0)).circle(w["pin_d"]/2).extrude(-0.012)
+            A(Part("WNG-%d9%d" % (h, i), "Panel pivot pin %s %d (steel d%.0f x 12 mm)" % (side, i+1, w["pin_d"]*1e3), "WNG", tf(pin), "STEEL", status="DEFINED", source="wingstruct rework hinge pins (n=2 per panel, d 2 mm, 12 mm)", layup="17-4PH, h6 fit", tol="d +0/-0.01 mm", bom="S30"))
+    import copy
+    for q in list(P):
+        m = copy.copy(q); m.pid = q.pid.replace("WNG-1", "WNG-2", 1); m.name = q.name.replace(" R ", " L ", 1).replace("panel R", "panel L"); m.shape = mirror_y(q.shape); P.append(m)
     return P
 
 def canard(c):

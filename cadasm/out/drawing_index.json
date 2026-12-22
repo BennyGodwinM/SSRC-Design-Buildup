@@ -1,0 +1,386 @@
+[
+ {
+  "no": "D-000",
+  "title": "Drawing index"
+ },
+ {
+  "no": "D-001",
+  "title": "General arrangement"
+ },
+ {
+  "no": "D-002",
+  "title": "Three-view"
+ },
+ {
+  "no": "D-003",
+  "title": "Inboard profile"
+ },
+ {
+  "no": "D-004",
+  "title": "Station cuts 1/2"
+ },
+ {
+  "no": "D-005",
+  "title": "Station cuts 2/2"
+ },
+ {
+  "no": "D-006",
+  "title": "Mass reconciliation"
+ },
+ {
+  "no": "D-007",
+  "title": "Gaps and interference"
+ },
+ {
+  "no": "D-110",
+  "title": "Assembly: Fuselage structure"
+ },
+ {
+  "no": "D-120",
+  "title": "Assembly: Inlet and duct"
+ },
+ {
+  "no": "D-130",
+  "title": "Assembly: Propulsion installation and hot section"
+ },
+ {
+  "no": "D-140",
+  "title": "Assembly: Fuel system"
+ },
+ {
+  "no": "D-150",
+  "title": "Assembly: Wing"
+ },
+ {
+  "no": "D-160",
+  "title": "Assembly: Canard"
+ },
+ {
+  "no": "D-170",
+  "title": "Assembly: Tip fins"
+ },
+ {
+  "no": "D-180",
+  "title": "Assembly: Landing gear"
+ },
+ {
+  "no": "D-190",
+  "title": "Assembly: Avionics, servos and power"
+ },
+ {
+  "no": "D-200",
+  "title": "FUS-101 Fuselage shell Z1 x 0.00-0.35 m"
+ },
+ {
+  "no": "D-201",
+  "title": "FUS-102 Fuselage shell Z2 x 0.35-1.00 m"
+ },
+ {
+  "no": "D-202",
+  "title": "FUS-103 Fuselage shell Z3 x 1.00-1.55 m"
+ },
+ {
+  "no": "D-203",
+  "title": "FUS-104 Fuselage shell Z4 x 1.55-2.30 m"
+ },
+ {
+  "no": "D-204",
+  "title": "FUS-105 Fuselage shell Z5 x 2.30-2.45 m"
+ },
+ {
+  "no": "D-205",
+  "title": "FUS-106 Fuselage shell Z6 x 2.45-2.80 m"
+ },
+ {
+  "no": "D-206",
+  "title": "FUS-201 Hatch panel belly (250 x 90 mm)"
+ },
+ {
+  "no": "D-207",
+  "title": "FUS-202 Hatch panel +y (280 x 70 mm)"
+ },
+ {
+  "no": "D-208",
+  "title": "FUS-203 Hatch panel -y (280 x 70 mm)"
+ },
+ {
+  "no": "D-209",
+  "title": "FUS-301 Ring frame Z2 x=0.90 m"
+ },
+ {
+  "no": "D-210",
+  "title": "FUS-302 Ring frame Z4 x=1.90 m"
+ },
+ {
+  "no": "D-211",
+  "title": "FUS-303 Ring frame Z4 x=2.25 m"
+ },
+ {
+  "no": "D-212",
+  "title": "FUS-304 Ring frame Z6 x=2.60 m"
+ },
+ {
+  "no": "D-213",
+  "title": "FUS-305 Ring frame Z6 x=2.75 m"
+ },
+ {
+  "no": "D-214",
+  "title": "INL-101 Inlet lip ring, Al 7075 (CNC knife edge, 50 mm)"
+ },
+ {
+  "no": "D-215",
+  "title": "INL-102 Inlet duct liner (throat + diffuser, integrated shell)"
+ },
+ {
+  "no": "D-216",
+  "title": "PRP-101 JetCat P1000-PRO turbojet (envelope; mass per vendor)"
+ },
+ {
+  "no": "D-217",
+  "title": "PRP-102 Engine mount ring 1 (Ti-6Al-4V, 2 mm web)"
+ },
+ {
+  "no": "D-218",
+  "title": "PRP-103 Engine mount ring 2 (Ti-6Al-4V, 2 mm web)"
+ },
+ {
+  "no": "D-219",
+  "title": "PRP-111 Casing blanket 4 mm + Ti foil 0.1 mm"
+ },
+ {
+  "no": "D-220",
+  "title": "PRP-112 Tail pipe, Ti 0.8 mm (nozzle exit to aft end)"
+ },
+ {
+  "no": "D-221",
+  "title": "PRP-113 Tail pipe blanket sleeve 4 mm (option A)"
+ },
+ {
+  "no": "D-222",
+  "title": "PRP-121 Firewall / heat shield (Ti + ceramic)"
+ },
+ {
+  "no": "D-223",
+  "title": "FUL-101 Fuel bladder compartment 1 (0.20 mm TPU film)"
+ },
+ {
+  "no": "D-224",
+  "title": "FUL-102 Fuel bladder compartment 2 (0.20 mm TPU film)"
+ },
+ {
+  "no": "D-225",
+  "title": "FUL-103 Fuel bladder compartment 3 (0.20 mm TPU film)"
+ },
+ {
+  "no": "D-226",
+  "title": "FUL-104 Fuel bladder compartment 4 (0.20 mm TPU film)"
+ },
+ {
+  "no": "D-227",
+  "title": "FUL-110 Compartment bulkhead / frame 0 (CFRP 0.4 mm)"
+ },
+ {
+  "no": "D-228",
+  "title": "FUL-111 Compartment bulkhead / frame 1 (CFRP 0.4 mm)"
+ },
+ {
+  "no": "D-229",
+  "title": "FUL-112 Compartment bulkhead / frame 2 (CFRP 0.4 mm)"
+ },
+ {
+  "no": "D-230",
+  "title": "FUL-113 Compartment bulkhead / frame 3 (CFRP 0.4 mm)"
+ },
+ {
+  "no": "D-231",
+  "title": "FUL-114 Compartment bulkhead / frame 4 (CFRP 0.4 mm)"
+ },
+ {
+  "no": "D-232",
+  "title": "WNG-111 Wing panel R skins, torsion box (upper+lower)"
+ },
+ {
+  "no": "D-233",
+  "title": "WNG-121 Wing R front (30 %c) spar web"
+ },
+ {
+  "no": "D-234",
+  "title": "WNG-122 Wing R rear / panel-nose (62 %c) spar web"
+ },
+ {
+  "no": "D-235",
+  "title": "WNG-131 Wing R rib 1 (y=0.120 m)"
+ },
+ {
+  "no": "D-236",
+  "title": "WNG-132 Wing R rib 2 (y=0.132 m)"
+ },
+ {
+  "no": "D-237",
+  "title": "WNG-133 Wing R rib 3 (y=0.202 m)"
+ },
+ {
+  "no": "D-238",
+  "title": "WNG-134 Wing R rib 4 (y=0.214 m)"
+ },
+ {
+  "no": "D-239",
+  "title": "WNG-135 Wing R rib 5 (y=0.228 m)"
+ },
+ {
+  "no": "D-240",
+  "title": "WNG-136 Wing R rib 6 (y=0.240 m)"
+ },
+ {
+  "no": "D-241",
+  "title": "WNG-137 Wing R rib 7 (y=0.295 m)"
+ },
+ {
+  "no": "D-242",
+  "title": "WNG-138 Wing R rib 8 (y=0.316 m)"
+ },
+ {
+  "no": "D-243",
+  "title": "WNG-141 Wing R foam core, torsion box + LE"
+ },
+ {
+  "no": "D-244",
+  "title": "WNG-151 Wing R tip trailing-edge cap"
+ },
+ {
+  "no": "D-245",
+  "title": "WNG-152 Wing R tip cap foam"
+ },
+ {
+  "no": "D-246",
+  "title": "WNG-170 Pivoting elevon panel R inboard skins (38 % chord)"
+ },
+ {
+  "no": "D-247",
+  "title": "WNG-180 Pivoting elevon panel R inboard foam"
+ },
+ {
+  "no": "D-248",
+  "title": "WNG-171 Pivoting elevon panel R outboard skins (38 % chord)"
+ },
+ {
+  "no": "D-249",
+  "title": "WNG-181 Pivoting elevon panel R outboard foam"
+ },
+ {
+  "no": "D-250",
+  "title": "WNG-190 Panel pivot pin R 1 (steel d2 x 12 mm)"
+ },
+ {
+  "no": "D-251",
+  "title": "WNG-191 Panel pivot pin R 2 (steel d2 x 12 mm)"
+ },
+ {
+  "no": "D-252",
+  "title": "WNG-192 Panel pivot pin R 3 (steel d2 x 12 mm)"
+ },
+ {
+  "no": "D-253",
+  "title": "WNG-193 Panel pivot pin R 4 (steel d2 x 12 mm)"
+ },
+ {
+  "no": "D-254",
+  "title": "CAN-101 Canard panel R skins"
+ },
+ {
+  "no": "D-255",
+  "title": "CAN-102 Canard panel R foam"
+ },
+ {
+  "no": "D-256",
+  "title": "CAN-103 Canard shaft stub R (Al 7075, d 8 mm)"
+ },
+ {
+  "no": "D-257",
+  "title": "FIN-101 Tip fin up L skins"
+ },
+ {
+  "no": "D-258",
+  "title": "FIN-102 Tip fin up L foam"
+ },
+ {
+  "no": "D-259",
+  "title": "FIN-201 Tip fin up R skins"
+ },
+ {
+  "no": "D-260",
+  "title": "FIN-202 Tip fin up R foam"
+ },
+ {
+  "no": "D-261",
+  "title": "FIN-301 Tip fin down L skins"
+ },
+ {
+  "no": "D-262",
+  "title": "FIN-302 Tip fin down L foam"
+ },
+ {
+  "no": "D-263",
+  "title": "FIN-401 Tip fin down R skins"
+ },
+ {
+  "no": "D-264",
+  "title": "FIN-402 Tip fin down R foam"
+ },
+ {
+  "no": "D-265",
+  "title": "GER-101 Main leg R (CFRP tube d 12 mm)"
+ },
+ {
+  "no": "D-266",
+  "title": "GER-102 Main wheel R (3.9 in, 100 x 30 mm)"
+ },
+ {
+  "no": "D-267",
+  "title": "GER-301 Nose leg (CFRP tube d 10 mm)"
+ },
+ {
+  "no": "D-268",
+  "title": "GER-302 Nose wheel (r 40 mm, w 28 mm)"
+ },
+ {
+  "no": "D-269",
+  "title": "GER-401 Main gear mount ring / bulkhead (Al 7075)"
+ },
+ {
+  "no": "D-270",
+  "title": "GER-501 Main gear bay fairing R (CFRP, 0.45 x 0.10 x 0.04 m)"
+ },
+ {
+  "no": "D-271",
+  "title": "GER-502 Main gear bay fairing L (CFRP, 0.45 x 0.10 x 0.04 m)"
+ },
+ {
+  "no": "D-272",
+  "title": "GER-503 Nose gear bay fairing (CFRP, 0.30 x 0.08 x 0.04 m)"
+ },
+ {
+  "no": "D-273",
+  "title": "WNG-301 Wing root frame 1 at x=2.053 m (CFRP, 3 mm)"
+ },
+ {
+  "no": "D-274",
+  "title": "WNG-302 Wing root frame 2 at x=2.283 m (CFRP, 3 mm)"
+ },
+ {
+  "no": "D-275",
+  "title": "INL-201 Blow-in door 1 at 45 deg (spring flap)"
+ },
+ {
+  "no": "D-276",
+  "title": "INL-202 Blow-in door 2 at 135 deg (spring flap)"
+ },
+ {
+  "no": "D-277",
+  "title": "INL-203 Blow-in door 3 at 225 deg (spring flap)"
+ },
+ {
+  "no": "D-278",
+  "title": "INL-204 Blow-in door 4 at 315 deg (spring flap)"
+ }
+]

@@ -28,7 +28,7 @@ LEV = [
  ("S7", "M", "Mount-ring wall 0.6 mm, longeron caps 6x1.8", lambda r: sub(["T02"], 0.06)(sub(["T01"], 0.04)(r))),
  ("S8", "M", "Paint/fastener allowance 0.35 -> 0.25", lambda r: setkg(r, "S32", 0.25)),
  ("S9", "M", "Up-fin skin 1.5 -> 1.2 mm (GVT needed)", sub(UP, 0.06)),
- ("V1", "M", "Packs to 2x Samsung 35E 3S, 33 Wh (avionics PR #78; bench test BT-06)", lambda r: setkg(r, "Y06", 0.702-0.348)),
+ ("V1", "M", "Packs to larger 21700 cells for FPV load (avionics PR #78 update: net avionics saving 0.54 kg; bench test BT-06)", lambda r: setkg(r, "Y06", 0.702-0.198)),
  ("V2", "M", "Lighter GNSS pair", lambda r: setkg(r, "Y12", 0.116-0.101)),
  ("V3", "M", "Y05 hardware double-count with S30/S25", lambda r: setkg(r, "Y05", 0.04)),
  ("V4", "M", "BECs and carrier", sub(["Y18"], 0.036)),

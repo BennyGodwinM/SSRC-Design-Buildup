@@ -23,7 +23,8 @@ Rows are bill rows or levers. kg = saving against the E.6 bill (negative = adds 
 | G1 | COTS retractable gear 1.60 kg (was 1.69): 3x JP ER-150, COTS brake wheels | 0.09 | M | gear | ADOPTED | PR #81 range 1.21-2.08; ER-150 rating 20 kg vs 22.9 kg landing mass, vendor confirm |
 | H1 | Hot section re-estimate | -0.75 | M | propulsion | ADOPTED | PR #82 says about 1.5 kg total, shroud 0.50 kg: may recover about 0.2 |
 | X1 | Delete recovery parachute | 0.40 | H | gear/range safety | ADOPTED | no-chute touchdown 122 kt, 1,482 ft (PR #81) |
-| C1 | Compact airframe: fuselage 2.5 m, wing 0.20 m2, canard 0.036 m2, fins x0.8 | about 1.1 | M | Rev F | ADOPTED | CFD/FEA rerun on new geometry |
+| C1 | Fuselage 2.5 m only (F.1; compact wing 0.20 m2 rejected: approach 149 kt) | about 0.4 | M | Rev F | ADOPTED | CFD/FEA rerun on new geometry |
+| V6 | FPV unit + dorsal fairing (avionics PR #78 update) and larger 21700 packs | -0.21 | M | avionics | ADOPTED | DJI 40 C rating vs 52 C skin |
 | P1 | Verify engine length (0.55 m modelled, 0.444 m vendor table) | open (about 0.1 m fuselage) | M | propulsion | PROPOSED | datasheet drawing has no length dimension |
 | T1 | Delete down tip fins | 0.15 (-37 N drag) | H | SAS/stability | PROPOSED | SAS chain; sets tail-scrape angle |
 | T2 | Delete engine-bay side hatches | 0.17 | M | structure | PROPOSED | engine access by splitting joints |

@@ -17,7 +17,7 @@
   },
   {
    "name": "Wing, canard, tip fins",
-   "kg": 1.5017168198028485,
+   "kg": 1.831881374865774,
    "rows": 10
   },
   {
@@ -27,7 +27,7 @@
   },
   {
    "name": "Avionics, servos, power, harness",
-   "kg": 1.735,
+   "kg": 1.885,
    "rows": 23
   },
   {
@@ -42,7 +42,7 @@
   },
   {
    "name": "Contingency",
-   "kg": 0.6292412576374279,
+   "kg": 0.6436461942893157,
    "rows": 1
   },
   {
@@ -51,7 +51,7 @@
    "rows": 1
   }
  ],
- "total_kg": 26.103949845551693,
- "growth_kg": 0.6992211527314041,
- "margin_after_growth_kg": -1.8031709982830968
+ "total_kg": 26.598519337266506,
+ "growth_kg": 0.716324443832665,
+ "margin_after_growth_kg": -2.314843781099171
 }

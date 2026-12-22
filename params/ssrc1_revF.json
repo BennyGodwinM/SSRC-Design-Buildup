@@ -50,7 +50,7 @@
   "shell_bump_dr_m": 0.004
  },
  "wing": {
-  "area": 0.2,
+  "area": 0.25,
   "aspect_ratio": 1.6,
   "taper": 0.1,
   "tc": 0.04,
@@ -65,11 +65,11 @@
   "x_le_root_frac": 0.9684791633538488
  },
  "vtail": {
-  "area": 0.088,
+  "area": 0.11,
   "aspect_ratio": 2.4,
   "taper": 0.3,
   "tc": 0.045,
-  "x_le_root_frac": 0.8781628175069123,
+  "x_le_root_frac": 0.8642540248342039,
   "count": 1,
   "_doc": "Rev D fin: area trimmed 0.109 -> 0.09 m2 (same AR 2.4, t/c 4.5 %) because the forward engine raised Cn_beta(M0.3) from 0.10 to 0.69 (0.35 after the trim, floor 0.10); flutter-screen ratio held at 1.30 by re-solving skin thickness (fin_structure.ts_mm). Fin drag in params.cfd_wing_tail.fin_table scaled with area (drag ~ area x (t/c)^2, Rev C fin CFD)."
  },
@@ -166,7 +166,7 @@
  ],
  "fin_structure": {
   "_doc": "Fin sandwich layup: CFRP skin thickness per face, extra CFRP spar-cap strip (thickness per face, over chord fraction x0..x1). Used by flutter.py and mass.py.",
-  "ts_mm": 1.108457124233246,
+  "ts_mm": 1.239292739331722,
   "spar_cap_mm": 0.6,
   "spar_x0": 0.25,
   "spar_x1": 0.45
@@ -211,11 +211,11 @@
  "cfd_wing_tail": {
   "_doc": "Rev C 3-D second-order Euler CFD at M1.1, 3 km (255k cells, 12.5 mm). other_DoQ = horizontal surfaces (74.1 N) + body-junction interference (63.3 N, Rev B run minus axisymmetric body), scaled 1/beta. fin_table = fin-on-cylinder CFD at M1.02/1.1/1.2 scaled by 1.057 (full aircraft / cylinder at M1.1). Mesh-refinement correction not yet applied. Rev D (2026-12-13): rescaled with the same-pipeline 3-D run revD_L3 (fin 88.1 -> 108.3 N, horizontal surfaces 74.1 -> 84.4 N; body-junction interference term held at 63.3 N). The 3-D body drag fell 273 N (axisymmetric: 182 N); the larger 3-D body drop is NOT credited.",
   "M": 1.1,
-  "other_DoQ": 0.002274237363001221,
+  "other_DoQ": 0.0025713568816327207,
   "fin_table": {
-   "1.02": 0.0016091477752762184,
-   "1.1": 0.0014722412444574033,
-   "1.2": 0.001286722974434806
+   "1.02": 0.0020114347190952732,
+   "1.1": 0.0018403015555717545,
+   "1.2": 0.0016084037180435077
   }
  },
  "tipfins": {
@@ -437,7 +437,7 @@
  "layout": {
   "kind": "canard",
   "canard": {
-   "area": 0.036,
+   "area": 0.045,
    "ar": 1.8,
    "taper": 0.4,
    "x_le": 0.554,
@@ -452,7 +452,7 @@
  },
  "revF": {
   "sL": 0.8928571428571429,
-  "sS": 0.8,
+  "sS": 1.0,
   "fuel_kg": 4.5,
   "levers": null
  },
@@ -468,36 +468,36 @@
    1.05
   ],
   "canard_ref_m2": 0.035,
-  "dx_np_m": 0.10894066425264404,
-  "CLa_scale": 0.6526513841505898,
-  "dx_np_nc_m": -0.007417669469880206,
-  "CLa_scale_nc": 0.6550259141231398,
-  "np_model_m": 2.0220593357473557,
+  "dx_np_m": 0.012869821615132171,
+  "CLa_scale": 0.6862055053848594,
+  "dx_np_nc_m": -0.08077509054586152,
+  "CLa_scale_nc": 0.6937395562588743,
+  "np_model_m": 2.1181301783848676,
   "np_cfd_m": 2.131,
-  "np_model_nc_m": 2.1748917374290038,
+  "np_model_nc_m": 2.248249158504985,
   "np_cfd_nc_m": 2.1674740679591236,
-  "CLa_model": 4.167615462181262,
+  "CLa_model": 3.963827131457484,
   "CLa_cfd": 2.72,
   "source": "analysis/revE_cfd_alpha.json:revE_tip2_sweep,revE_tip2_nocanard_derived (3-D Euler, M1.1, 3 km, alpha 3 deg); applied at M>=0.9 with smoothstep, held constant above M1.1 (ASSUMED); canard-area dependence linear between the two CFD points (ASSUMED)",
   "m09": {
-   "dx_np_m": 0.4383529238329098,
-   "CLa_scale": 1.3224407861123522,
-   "np_model_m": 1.7356470761670901,
+   "dx_np_m": 0.2975065272411834,
+   "CLa_scale": 1.3340635313758435,
+   "np_model_m": 1.8764934727588165,
    "np_cfd_m": 2.174,
-   "CLa_model": 2.4046445280536237,
+   "CLa_model": 2.3836945731665486,
    "CLa_cfd": 3.18
   },
   "m06": {
-   "dx_np_m": 0.3632212686401659,
-   "CLa_scale": 1.165294120358876,
-   "np_model_m": 1.6997787313598343,
+   "dx_np_m": 0.2270069846781666,
+   "CLa_scale": 1.2027019132763839,
+   "np_model_m": 1.8359930153218336,
    "np_cfd_m": 2.063,
    "flag": "ON by default (m06_on); disable with env SSRC_M06=0"
   },
   "m012": {
-   "dx_np_m": 0.3326332007383306,
-   "CLa_scale": 0.8515636192191446,
-   "np_model_m": 1.6933667992616692,
+   "dx_np_m": 0.20048890048878798,
+   "CLa_scale": 0.8840813975669979,
+   "np_model_m": 1.8255110995112118,
    "np_cfd_m": 2.026
   },
   "m06_on": true

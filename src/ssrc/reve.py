@@ -47,7 +47,7 @@ def build(base=None, write=True):
     if REVE.get("wing_x_le_m") is not None:   # Rev E.6: A1 adopted by Benny (wing 0.10 m forward, canard 0.045 m2, tip fins move with the wing); overrides the landing-SM placement above
         x_old = P["wing"]["x_le_root_frac"]*P["fuselage"]["length"]; P["wing"]["x_le_root_frac"] = float(REVE["wing_x_le_m"]/P["fuselage"]["length"])
         for f in P.get("tipfins", {}).get("fins", []): f["x_le_root_m"] += REVE["wing_x_le_m"]-1.9372   # overlay positions are for the E.5 wing LE 1.9372 m
-    if REV == "F": P["revF"] = dict(sL=_F["length_m"]/2.8, sS=0.8, fuel_kg=REVE["fuel_kg"], levers=None)
+    if REV == "F": P["revF"] = dict(sL=_F["length_m"]/2.8, sS=_F.get("sS", 0.8), fuel_kg=REVE["fuel_kg"], levers=None)
     if write: json.dump(P, open(PARAMS_E, "w"), indent=1)
     return P
 

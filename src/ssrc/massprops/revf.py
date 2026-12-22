@@ -59,6 +59,7 @@ LEV = [
  ("G12", "M", "Rev G.2 rc1: structure net vs G.0 +0.115 kg (structure 09:52Z BUILD_STRUCTURE 10.8: tank skin 3-ply +0.07, tail +0.015, chute hardpoint +0.01, servo cut-out doublers +0.02, hatches/down fins/frames net) + 0.015 gear/chute blisters; tail length also in sL scaling (about 0.05 kg, possible 0.04 kg double count)", lambda r: add(r, "S40", "Rev G.2 rc1 structure net delta vs G.0 (BUILD_STRUCTURE 10.8)", 0.115+0.015, 1.0, "EST")),
  ("G14", "M", "Rev G.2 final: gear O1 (65 mm wheel flat, trough) + chute 1.85 kg nominal vs 1.95 booked (gear thread 10:09Z)", lambda r: add(r, "S42", "Gear O1 correction vs G7 1.95 kg", -0.10, 1.7, "EST")),
  ("G15", "M", "Rev G.2 final: avionics firm set vs G.0 set: X10 elevon and chute-door servos -0.106, harness -0.010, controller +0.060 (8 % rating, staged valves, accelerometer) = -0.056 kg (avionics_f/G2_AVIONICS_FIRM.md)", lambda r: add(r, "Y97", "Avionics firm set delta vs G.0 set (G2_AVIONICS_FIRM)", -0.056, 0.4, "EST")),
+ ("G16", "M", "Rev G.2 final: R-lite module 2.96 kg unconditional (incl. relight and 0.05 kg controller allowance); 2.80 with rig-gated items (PR #92 R3.2)", lambda r: setkg(r, "P08", 2.96)),
  ("G13", "M", "Rev G.2 rc1: avionics layout L (boards x 0.20-0.50, dorsal cells, servo buried): +0.066 kg (avionics thread 09:24Z)", lambda r: add(r, "Y96", "Avionics layout L increment", 0.066, 0.4, "EST")),
 ]
 def harness(r): return add(r, "Y92", "Wiring harness (avionics PR #78: 0.361 kg excludes engine power and gear wiring; ~0.015 overlap)", 0.34, 1.2, "EST")
@@ -66,7 +67,7 @@ def harness(r): return add(r, "Y92", "Wiring harness (avionics PR #78: 0.361 kg 
 def apply(rows, rf):
     """rf = P["revF"]: dict(levers=[ids] or None for all, sL, sS, fuel_kg)."""
     rows = harness(rows); want = rf.get("levers")
-    NEW = ("N1", "N2", "N3", "N4", "N5", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9", "G10", "G11", "G12", "G13", "G14", "G15")   # F.2 levers: only when listed explicitly (keeps F.1 reproducible)
+    NEW = ("N1", "N2", "N3", "N4", "N5", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9", "G10", "G11", "G12", "G13", "G14", "G15", "G16")   # F.2 levers: only when listed explicitly (keeps F.1 reproducible)
     for lid, risk, nm, fn in LEV:
         if (want is None and lid not in NEW) or (want is not None and lid in want): rows = fn(rows)
     sL, sS = rf.get("sL", 1.0), rf.get("sS", 1.0); m0 = sum(r["kg"] for r in rows)

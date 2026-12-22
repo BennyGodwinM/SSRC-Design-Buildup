@@ -5,18 +5,78 @@ title: Six-DOF flight simulation on the P550 vehicle
 group: Flight
 status: draft
 basis: mixed
-blurb: Rigid-body equations and linear modes; Rev G.2 rc2c six-DOF results (20 s burn fuel, 8 km racetrack, landing, go-around at 25 m, G.2 takeoff, down-fin deletion); the Rev G.0 racetrack and OPT-C runs as history; linear modes, margins and failure cases still on Rev F vehicle files.
+blurb: Rigid-body equations and linear modes; Rev G.2 rc6 and rc7 six-DOF results (CG curve, 140 kt minimal-flare landing 22 of 24, takeoff at CG 1.40 m with canard +15 deg and nose leg +60 mm, 60-run burn Monte Carlo and the fuel load of 4.90 kg); the rc2c results (135 kt, 119 kt liftoff, 20 s burn matrix), the Rev G.0 racetrack and OPT-C runs are labelled history; linear modes, margins and failure cases still on Rev F vehicle files.
 links: [performance, gear, sas, propulsion]
 reqs: [R8, R9]
 ---
-::key Fuel, 8 km racetrack, 20 s burn limit, k 1.22 (6 % rating / R-lite) | {{j:sixdof:analysis/sixdof/revg_dash_matrix.json#k1.22 6% (x1.04) 20s.fuel_total|kg|2}} / {{j:sixdof:analysis/sixdof/revg_dash_matrix.json#k1.22 R-lite (x1.11) 20s.fuel_total|kg|2}}
-::key Tank booked, Rev G.2 rc2c | {{fuel.tank}}
-::key Takeoff, Rev G.2 | liftoff 119 / 127 kt (P50 / P90), roll 318 / 359 ft
-::key Landing, 12 deg limiter | touchdown P1/P50/P99 129 / 140 / 150 kt
-::key Go-around decision height | 25 m (82 ft) or more
-::status On Rev G.2 rc2c the six-DOF sets three booked items: the tank ({{fuel.tank}}, from the 20 s-burn fuel at k 1.22 plus 0.15 kg ground idle and 0.30 kg reserve, extrapolated to k 1.24), the touchdown speed of the gear design (135 kt, with the six-DOF landing at 140 kt P50 and a practical floor near 120 kt P50 with a 14 deg limiter) and the go-around decision height of 25 m. Dash criterion: at least 5 s above Mach 1.02 within a 20 s burn limit; at k 1.10 to 1.22 the six-DOF gives 9.5 to 10 s. The 5.5 kg-tank racetrack of Rev G.0 that did not close is history (16.3). Linear modes, margins and failure cases (16.2, 16.5) are still Rev F.1 and F.2 vehicle files; the G.2 report does not rerun them.
+::key Burn P50 / P90 / P99, 60-run Monte Carlo, rc6 set used at rc7 | 3.98 / 4.70 / 5.15 kg (excluding moderate turbulence 3.95 / 4.31 / 4.55 kg); 59 of 60 hold Mach 1.02 for 5 s
+::key Fuel load, Rev G.2 rc7 | {{g2c.tank}} = (light-air P90 4.31 + 0.45 reserve) x 1.03
+::key Landing, 140 kt minimal-flare concept, light turbulence, wind up to 10 m/s | 22 of 24 inside limits at CG 1.573 / 1.581 / 1.594 m; moderate turbulence 5 of 11
+::key Takeoff at CG 1.40 m, canard +15 deg, nose leg +60 mm | liftoff 121 / 126 / 130 kt (P50 / P90 / P99), roll 331 / 370 ft
+::key Go-around decision height | 25 m (82 ft) or more (rc2c result, not re-flown)
+::key History, rc2c | tank 4.43 + 0.15 + 0.30 kg then; takeoff 119 / 127 kt; touchdown 140 kt P50 (12 deg limiter); fuel at k 1.22: {{j:sixdof:analysis/sixdof/revg_dash_matrix.json#k1.22 6% (x1.04) 20s.fuel_total|kg|2}} (6 % rating)
+::status On Rev G.2 rc7 the six-DOF sets four booked items. (1) The fuel load: the 60-run Monte Carlo burn is P50 / P90 / P99 3.98 / 4.70 / 5.15 kg and the load is light-air P90 4.31 kg plus 0.45 kg reserve plus 3 % unusable = {{g2c.tank}}. (2) The landing concept: 140 kt touchdown with minimal flare and the chute at touchdown, flown only in light turbulence with wind up to 10 m/s; 22 of 24 runs are inside limits at CG 1.573, 1.581 and 1.594 m alike, so the CG window stays at the baseline. (3) The takeoff: it works at the full-tank CG of 1.40 m only with the canard limit at +15 deg and the nose leg lengthened by 60 mm (liftoff 121 / 126 / 130 kt). (4) The go-around decision height stays at 25 m from rc2c. The landing CG sits 0.03 to 0.05 m aft of the neutral point (1.544 to 1.556 m), so the pitch SAS is flight-critical. The 135 kt design, the 20 s-burn matrix at k 1.22 and the 119 kt liftoff of rc2c are history (16.0a). Linear modes, margins and failure cases (16.2, 16.5) are still Rev F.1 and F.2 vehicle files.
 
-## 16.0 Rev G.2 rc2c six-DOF results
+## 16.0 Rev G.2 rc6 and rc7 six-DOF results
+
+Source: the six-DOF thread's branch claude/project-thread-l8rgy8 (PR #80 successor), files analysis/sixdof/rc6_mc_fuel.json, rc6_toff_*.json, revg_landing_rc6_*.json, sixdof/rc6/rc6_cg_curve.csv and src/ssrc/sixdof/rc6_land.py, rc6_toff.py; the headline numbers as booked are in docs/revG/REV_G2_RC6.md, LEVER_TRACKER.md and REV_G2_RC7.md (update 23:15Z). The run lists are plain arrays of per-run records, so the counts and percentiles below were computed from them for this section (labelled "computed from the JSON"); the figures that REV_G2_RC7.md also quotes agree with them. Mass basis of the runs: rc6 vehicle on the G2E CG curve, landing mass 19.3 to 19.6 kg; the rc7 bill is {{rc5.bill_c01}} with the fuel load {{g2c.tank}} (rc7 headline: MTOW P50 {{g2c.pol.p50}} on policy growth and {{g2c.aud.p50}} audited; P(MTOW <= 25 kg) {{g2c.pol.p_le25}} and {{g2c.aud.p_le25}}). The six-DOF runs are not re-flown on the rc7 mass.
+
+### 16.0.1 Centre of gravity and neutral point (the setting of every run)
+
+With the real tank shape (annulus volume concentrated forward, burn aft first, 0.45 kg of reserve and unusable fuel in a nose cell at x 0.30 m), revG2/out/rc6_cg_curve.csv gives the CG against the burn:
+
+| Burn fraction | Fuel (kg) | Mass (kg) | CG gear down (m) | CG gear up (m) |
+|---|---|---|---|---|
+| 0 | 5.15 | 23.998 | 1.3995 | 1.4078 |
+| 0.5 | 2.80 | 21.648 | 1.4440 | 1.4532 |
+| 0.9 | 0.92 | 19.768 | 1.5391 | 1.5492 |
+| 1.0 | 0.45 | 19.298 | 1.5731 | 1.5833 |
+
+(The table is the rc6 tank of 5.15 kg, hand-typed from the CSV; at the rc7 load of {{g2c.tank}} the full-tank CG moves slightly aft but the landing end, 0.45 kg left, is the same 1.573 m.) The CG travel from full to landing is 0.173 m. The neutral point is the low-speed CFD value, core 1.544 m and with the d3 gear 1.556 m (range 1.49 to 1.57 m across alpha, fine mesh; section 5.12 and 13.0.5), so the landing CG sits **0.03 to 0.05 m aft of the neutral point**: the airframe is statically unstable at landing and the pitch SAS is flight-critical there. The static margin of a tail-first layout is $h_n - h = (x_{np}-x_{cg})/\bar c$ with $\bar c = 0.4835$ m, so 1.544 - 1.573 = -0.029 m is a margin of -6 % of the mean chord; the SAS bandwidth gate is bench test BT-03. The CG window decision of REV_G2_RC7.md (update 23:15Z) is the baseline with no W1 or W2: the wing leading edge stays at x 1.6745 m, because moving the wing aft by 0.06 m buys nothing measured in the landing runs below.
+
+### 16.0.2 Landing: 140 kt minimal-flare concept
+
+**Concept (rc6_land.py).** Approach 72 m/s (140 kt) with final 68 m/s, alpha limiter 12 deg, flare gain 0.38, lateral gain 0.012, chute out at touchdown; forced light turbulence, wind up to 10 m/s. The earlier approach near 120 kt failed on lift margin: a rough lift balance in free air at CL = 0.397 (the CFD value at alpha 12 deg, S_ref 0.25 m², canard 0, no ground effect; section 5.12) and a landing mass of 19.3 kg gives a stall speed $V_s=\sqrt{2W/(\rho S C_L)}$ of about 56 m/s (108 kt), so an approach at 62 m/s (120 kt) has only 1.1 V_s before gusts and the limiter, and 72 m/s has 1.29 V_s (derived here, an illustration, not a source value).
+
+| Run set (24 runs each, computed from the JSON) | CG (m) | Landed | Inside limits | Touchdown P50 / P90 (kt) | Sink P50 / P90 (m/s) | Roll-out P50 / P90 (ft) |
+|---|---|---|---|---|---|---|
+| 0.45 kg left (f1_cg0.011) | 1.573 | 24 | **22** | 140 / 146 | 0.76 / 1.79 | 465 / 583 |
+| 0.45 kg left (f1_cg0.019) | 1.581 | 24 | **22** | 140 / 144 | 0.81 / 1.52 | 462 / 584 |
+| 0.45 kg left (f1_cg0.032) | 1.594 | 23 | **22** | 138 / 143 | 0.79 / 1.45 | 463 / 591 |
+| no fuel left (cg0) | base | 17 | 10 | 116 / 142 | 0.92 / 2.93 | 364 / 554 |
+| no fuel left, 12 deg limiter (a12_cg0) | base | 16 | 8 | 128 / 144 | 1.64 / 4.26 | 385 / 558 |
+
+The pass rate does not depend on the CG over 1.573 to 1.594 m (22 of 24 at each), which is the basis for keeping the baseline window; the 0.45 kg reserve must still be on board at touchdown (8 to 10 of 24 pass without it). The earlier six-DOF notes quote 23 of 24 in light turbulence for wind 0 to 10 m/s at CG 1.55 m, 7 of 7 in calm air, and **5 of 11 in moderate turbulence**, where the failures are lateral offset (there is no rudder), not sink; sink P99 is 1.8 m/s against the 2.13 m/s gear (18 % margin) and touchdown ranges 133 to 153 kt (LEVER_TRACKER.md 18:46Z). Moderate turbulence is excluded from the operating limit. The strip, the roll with the chute and the brake energy are in 13.0.6 (about 2,900 ft with a failed chute at 156 kt, 613 to 835 ft with the chute working).
+
+### 16.0.3 Takeoff at the forward CG
+
+The full-tank CG is 1.40 m, below the 1.48 m canard-saturation floor of earlier notes; the six-DOF result drops that floor. 32 runs per case (computed from the JSON; liftoff speed in kt, roll in ft, no tail strike and no failure in any case):
+
+| Case | Liftoff P50 / P90 / P99 (kt) | Ground roll P50 / P90 (ft) |
+|---|---|---|
+| canard limit +10 deg (A_can10) | 148 / 155 / 159 | 484 / 553 |
+| canard limit +15 deg (A_can15) | 127 / 133 / 138 | 354 / 409 |
+| **canard +15 deg and nose leg +60 mm (A_can15_nose6, baseline)** | **121 / 126 / 130** | **331 / 370** |
+| the same with CG 0.04, 0.06, 0.08 m further aft (D_cg+0.04 / +0.06 / +0.08, nose +60 mm) | 116 / 120 / 122; 114 / 118 / 119; 111 / 116 / 116 | 303 / 339; 294 / 320; 281 / 310 |
+| canard area 0.09 m² (CANK, +32 %) with nose +60 mm, CG 1.40 m (E_can0.09_nose6) | 114 / 118 / 120 | 293 / 320 |
+
+Rotation needs the pitching moment of the canard to beat the weight moment about the mains (13.5), so every centimetre of forward CG adds about 2.5 kt to liftoff speed; a +10 deg canard limit is not enough (148 to 159 kt), and +15 deg with the nose leg lengthened by 60 mm (more incidence at rotation) brings it back to 121 / 126 / 130 kt. The slide-only window W1 (equipment moved forward by 0.56 kg·m) would raise liftoff to 127 / 132 / 136 kt, which approaches the 135 to 140 kt tyre acceptance and is the reason it was not taken. The rc2c takeoff (119 / 127 kt at an earlier CG) is history (16.0a).
+
+### 16.0.4 Fuel burn and the fuel load of {{g2c.tank}}
+
+The Monte Carlo (rc6_mc_fuel.json, 60 runs; light, moderate and no turbulence 18, 20 and 22; full and no Reynolds loss 28 and 32; thrust and drag factors varied; computed from the JSON): the burn is **P50 / P90 / P99 3.98 / 4.70 / 5.15 kg** (8.8 / 10.4 / 11.4 lb) with all air, and 3.95 / 4.31 / 4.55 kg excluding moderate turbulence (a flight limit already in the landing concept). 59 of 60 hold Mach 1.02 for at least 5 s (the worst case holds 5.3 s); 56 of 60 landed with fuel remaining; reheat time P50 7.3 s and P90 10.4 s; range about 11 km (P50) to 12 km (P90). The fuel load follows (REV_G2_RC7.md update 23:15Z):
+
+$$ m_\mathrm{load} = \left(P_{90,\,\mathrm{light\,air}} + m_\mathrm{reserve}\right)(1+f_\mathrm{unusable}) = (4.31 + 0.45)(1.03) = 4.90\ \mathrm{kg}\ (10.8\ \mathrm{lb}). $$
+
+The tank volume stays sized for 5.4 kg. The per-attempt fuel adequacy prior is 0.90 (it is P90 by construction in light air; 0.80 at the earlier 5.15 kg basis is history), which gives the per-attempt probability including fuel of {{rc7.attempt.pol}} policy and {{rc7.attempt.aud}} audited (joint ex-fuel {{rc5.joint.k10.a.mid.pol}} and {{rc5.joint.k10.a.mid.aud}}; keys named rc5 hold the rc7 values). Three burn Monte Carlos disagree on the basis, listed in 16.7: P50 / P90 / P99 4.71 / 5.37 / 5.69 kg (earlier drag factor 0.95 to 1.15), 4.26 / 4.92 / 5.24 kg (REV_G2_RC6.md, 21:45Z) and 3.98 / 4.70 / 5.15 kg (this set, used at rc7).
+
+### 16.0.5 What the six-DOF does not yet cover at rc7
+
+The dash matrix, the yaw damper with the CFD Cn-beta (+0.58 baseline fin, +0.42 swept 235 mm, +0.17 dorsal per rad at the dash CG of about 1.55 m; cfd_dragcut/RESULTS.md) and the go-around from 25 m were not re-flown at the rc6 CG and rc7 mass; they carry the rc2c to rc5 values of 16.0a. The CFD yaw stability is 30 to 50 % below the chain's +0.8 to +1.2 per rad, and the open-loop approach Dutch-roll damping is poor for every fin (0.026 to 0.040, FIN235_CHECK.md): a yaw damper through rudders on the up fins is needed in all cases.
+
+::fig sixdof:sixdof/figs/mc.png | [Rev F.1 reference] Landing Monte-Carlo outcomes in the format used by the six-DOF thread; the rc6 numbers are in the table of 16.0.2. | sixdof/figs (PR #80, history)
+
+## 16.0a Rev G.2 rc2c six-DOF results (history; superseded by 16.0 at rc6 and rc7)
 
 Source: sixdof_g/REPORT_REVG_SIXDOF.md (interim report, 2026-12-22, PR #80 successor thread, G.0 vehicle database with the G.2 takeoff case; numbers below are quoted from that report unless a JSON lookup is shown) and the PR #80 branch files analysis/sixdof/revg_*.json (commit 5a0c5b5, 11:09Z). Assumptions of the report: autopilot is a harness; servo, spool and noise models as Rev F; canard moment re-referenced x1.40 to S x cbar of G.0 (the low-speed CFD says another x1.59 at M < 0.3, not yet applied; see 5.12). Placeholders are labelled.
 
@@ -31,7 +91,7 @@ Source: sixdof_g/REPORT_REVG_SIXDOF.md (interim report, 2026-12-22, PR #80 succe
 | k 1.22, 6 % rating | {{j:sixdof:analysis/sixdof/revg_dash_matrix.json#k1.22 6% (x1.04) 20s.t_M102|x|1}} s | {{j:sixdof:analysis/sixdof/revg_dash_matrix.json#k1.22 6% (x1.04) 20s.reheat_s|x|1}} s | {{j:sixdof:analysis/sixdof/revg_dash_matrix.json#k1.22 6% (x1.04) 20s.fuel_dash_end|kg|2}} | {{j:sixdof:analysis/sixdof/revg_dash_matrix.json#k1.22 6% (x1.04) 20s.fuel_total|kg|2}} |
 | k 1.22, R-lite | {{j:sixdof:analysis/sixdof/revg_dash_matrix.json#k1.22 R-lite (x1.11) 20s.t_M102|x|1}} s | {{j:sixdof:analysis/sixdof/revg_dash_matrix.json#k1.22 R-lite (x1.11) 20s.reheat_s|x|1}} s | {{j:sixdof:analysis/sixdof/revg_dash_matrix.json#k1.22 R-lite (x1.11) 20s.fuel_dash_end|kg|2}} | {{j:sixdof:analysis/sixdof/revg_dash_matrix.json#k1.22 R-lite (x1.11) 20s.fuel_total|kg|2}} |
 
-At the 15 s burn limit and k 1.22 the time above M1.02 is only 7 s and the total fuel 5.22 kg (this is why rc2b moved to a 20 s burn); lighting at M0.95 instead of M0.90 costs +0.06 kg; unloaded acceleration by a descent of 60 or 120 m gains no fuel (rejected). Break-even for the Option R reheat (446 N at 9 km, 15 s) is k about 1.25 at 8 km, and k 1.34 needs x1.10 to 1.15 reheat thrust; the rc2c chain k is {{g2c.k}}, just outside the tested range. The booked tank is {{g2c.tank}} = 4.43 kg (k 1.24, extrapolated, from REV_G2_RC2.md rc2b) + 0.15 + 0.30; the report's own P90 of 5.0 kg at k = 1 and the 20 s result at k 1.22 differ in basis and are not combined further.
+At the 15 s burn limit and k 1.22 the time above M1.02 is only 7 s and the total fuel 5.22 kg (this is why rc2b moved to a 20 s burn); lighting at M0.95 instead of M0.90 costs +0.06 kg; unloaded acceleration by a descent of 60 or 120 m gains no fuel (rejected). Break-even for the Option R reheat (446 N at 9 km, 15 s) is k about 1.25 at 8 km, and k 1.34 needs x1.10 to 1.15 reheat thrust; the rc2c chain k was {{g2c.k}}, just outside the tested range (history; the rc7 drag basis is CFD, 409 N booked plus a 10 N tail term). The rc2c tank was 4.9 kg (hand-typed history: 4.43 kg at k 1.24, extrapolated, from REV_G2_RC2.md rc2b, + 0.15 + 0.30; the rc7 load is {{g2c.tank}}, 16.0.4); the report's own P90 of 5.0 kg at k = 1 and the 20 s result at k 1.22 differ in basis and are not combined further.
 
 <b>Landing and go-around.</b> With the 12 deg alpha limiter, approach 72 m/s (140 kt), corrected flare gain 0.38 and the go-around rule: 96 runs, 90 landed, 67 inside limits. Failures: 7 with sink above 2.13 m/s (all in moderate turbulence), 17 with offset above 12 m and 6 not landed after one go-around. Touchdown P1 / P50 / P99 129 / 140 / 150 kt; sink P50 0.75 m/s, P90 1.7 m/s; pitch P99 9.7 deg; roll with brakes and the 0.31 m² chute P50 470 ft, P90 560 ft and maximum 750 ft. Lowest safe touchdown speed (36 runs each): approach 66 m/s with a 12 deg limiter gives 118 / 131 / 138 kt (sink P90 4.6 m/s); 66 m/s with 14 deg gives 121 / 129 / 137 kt (sink P90 2.4); 62 m/s with 14 deg gives 100 / 120 / 133 kt, sink P50 0.97, P90 1.9, P99 4.7 m/s, pitch P99 12.9 deg and roll 406 to 572 ft; 58 m/s with 14 deg gives 114 kt P50 with 3 of 36 go-arounds. The practical floor is about 62 m/s approach with touchdown P50 120 kt and P99 133 kt, **not** the 117 kt of the Rev G.0 gear design. Stuck-open nozzle (dry thrust x0.44 to 0.73): with throttle gains x2.2 the landing is as good (34 of 48 inside limits). Forced go-around at 14 m, 12 runs each: normal nozzle minimum altitude P50 7.8 m and climb 19 m/s; open nozzle minimum altitude P50 5.6 m (worst 1.2 m), climb 14 m/s and 50 m in 7.3 s. **Decision height 25 m or more**; a reclosable nozzle is then not required.
 
@@ -42,7 +102,7 @@ At the 15 s burn limit and k 1.22 the time above M1.02 is only 7 s and the total
 ::fig sixdof:sixdof/figs/fuel.png | Fuel-use figure from the PR #80 report (Rev F.1 vehicle; shown as the format reference, the Rev G.2 numbers are in the table above). | sixdof/figs (PR #80, history)
 ::fig sixdof:sixdof/figs/mission.png | Mission profile figure from the PR #80 report (Rev F.1 vehicle, history). | sixdof/figs (PR #80, history)
 
-<b>Conflicts against earlier text.</b> Touchdown: 117 kt (gear thread, G.0) against 140 kt P50 with the 12 deg limiter and 120 kt with a 14 deg limiter and 62 m/s approach; rc2c designs the gear for 135 kt (section 13). Liftoff: 119 kt (G.2 six-DOF) against 141 kt (gear thread). Tank: 4.7 / 5.0 / 5.1 kg (six-DOF P50/P90/P99, 15 s era, k=1) against the booked {{g2c.tank}}.
+<b>Conflicts against earlier text.</b> Touchdown: 117 kt (gear thread, G.0) against 140 kt P50 with the 12 deg limiter and 120 kt with a 14 deg limiter and 62 m/s approach; rc2c designed the gear for 135 kt (section 13; superseded by the 140 kt concept, 16.0.2). Liftoff: 119 kt (G.2 six-DOF) against 141 kt (gear thread). Tank: 4.7 / 5.0 / 5.1 kg (six-DOF P50/P90/P99, 15 s era, k=1) against the rc2c booking (history); at rc7 the load is {{g2c.tank}} (16.0.4).
 
 ## 16.1 Governing equations
 
@@ -63,7 +123,7 @@ Aerodynamic force and moment come from coefficients interpolated in Mach <i>M</i
 
 $$ \mathbf{F}_{aero} = \bar q S\,[C_X,\,C_Y,\,C_Z]^T, \qquad [L,\,M,\,N] = \bar q S\,[\,b\,C_l,\;\bar c\,C_m,\;b\,C_n\,], \qquad \bar q = \tfrac{1}{2}\rho V^2 $$
 
-The vehicle file for Rev G (<code>vehicle_db_G.json</code>, PR #80) holds a coefficient grid from Mach {{j:sixdof:sixdof/vehicle_db_G.json#M.0|x|2}} to {{j:sixdof:sixdof/vehicle_db_G.json#M.12|x|1}}, a wing reference area of {{j:sixdof:sixdof/vehicle_db_G.json#S|m2|2}}, a reference span of {{j:sixdof:sixdof/vehicle_db_G.json#b|m|2}} and a mass table against fuel fraction from {{j:sixdof:sixdof/vehicle_db_G.json#mass.0.m|kg|2}} (no fuel) to {{j:sixdof:sixdof/vehicle_db_G.json#mass.6.m|kg|2}} (full), with pitch inertia {{j:sixdof:sixdof/vehicle_db_G.json#mass.6.Iyy|x|2}} kg m² at full fuel (the G.0 bill; the Rev G.2 rc2c bill is {{mass.total}} ex-C01). Engine thrust and fuel flow come from the deck with spool lag, the gear is a spring-damper with brake friction, turbulence is a Dryden-type gust filter and wind is a steady vector.
+The vehicle file for Rev G (<code>vehicle_db_G.json</code>, PR #80) holds a coefficient grid from Mach {{j:sixdof:sixdof/vehicle_db_G.json#M.0|x|2}} to {{j:sixdof:sixdof/vehicle_db_G.json#M.12|x|1}}, a wing reference area of {{j:sixdof:sixdof/vehicle_db_G.json#S|m2|2}}, a reference span of {{j:sixdof:sixdof/vehicle_db_G.json#b|m|2}} and a mass table against fuel fraction from {{j:sixdof:sixdof/vehicle_db_G.json#mass.0.m|kg|2}} (no fuel) to {{j:sixdof:sixdof/vehicle_db_G.json#mass.6.m|kg|2}} (full), with pitch inertia {{j:sixdof:sixdof/vehicle_db_G.json#mass.6.Iyy|x|2}} kg m² at full fuel (the G.0 bill; the Rev G.2 rc2c bill is {{g2c.bill}} ex-C01). Engine thrust and fuel flow come from the deck with spool lag, the gear is a spring-damper with brake friction, turbulence is a Dryden-type gust filter and wind is a steady vector.
 
 ::gen prog.eom | Structure of the six-DOF simulation: guidance, SAS, servos, aero, engine and gear feed the rigid-body integrator; states feed the sensor model. | PR #80 sixdof/ (src/ssrc/sixdof)
 
@@ -164,12 +224,12 @@ For context, the F.2 airframe with the P1000, flown at 7, 8 and 9 km with a 4.1 
 
 ## 16.7 Open items
 
-::open Awaiting rerun on Rev G.2: SAS margins, step responses, linear modes and the injected failure cases (16.2, 16.5) use the Rev F.1 and F.2 vehicle files. The G.2 report covers fuel, landing, go-around, takeoff and fin load only, on the G.0 vehicle database with G.2 takeoff inputs; the rc2c bill ({{mass.total}}, 135 kt gear, R-lite) is not itself in a six-DOF run. The 64 pending G.2 takeoff runs and the 100-run fuel Monte Carlo had not finished.
+::open Awaiting rerun at rc7: SAS margins, step responses, linear modes and the injected failure cases (16.2, 16.5) use the Rev F.1 and F.2 vehicle files. The rc6 runs (16.0) fly the rc6 vehicle on the G2E CG curve; the rc7 bill ({{rc5.bill_c01}} incl. C01, fuel {{g2c.tank}}) is not itself in a six-DOF run. Not yet re-flown at the rc6 CG: the dash matrix (trim drag), the fin Dutch roll at CG 1.55 and 1.582 m, the go-around from 25 m, and the lateral retune (moderate turbulence 5 of 11).
 ::open Rev G.0 history: the first racetrack runs (16.3) exhausted the 5.5 kg tank; the later G.2 report (16.0) closes the mission at 4.2 to 4.4 kg burned with the 20 s burn limit and corrected guidance, but 3 of 24 earlier-guidance runs did not land and there was no go-around logic then (REV_G2F_PREP.md risk 6). A glide or engine-off return policy (relight limit of the P550 not published) is open.
-::open Conflict, mission fuel (history list): 3.13 kg (invention point-mass, 8 km), 4.5 kg tank (invention), 5.0 to 5.5 kg (six-DOF, G.0), 5.5 kg booked in G.0/G.1. Rev G.2 rc2c books {{fuel.tank}} from the 20 s-burn six-DOF; its volume (6.44 L for 5.0 kg against 4.74 L at 3 mm wall; REV_G2_SOURCE_CONFLICTS.md) is closed only by a 2 mm tank wall and 1.6 to 2.1 mm of shell bump, section 15.
-::open Conflict, liftoff speed (G.0 history): {{j:sixdof:analysis/sixdof/revg_profile.json#racetrack_8km.V_lof|ms|0}} (Rev G.0 racetrack) against 128 kt (OPT-C) and 105 to 111 kt (invention model); the G.2 six-DOF settles it at 119 / 127 kt P50 / P90.
+::open Conflict, mission fuel: three burn Monte Carlos on different drag and CG bases: P50 / P90 / P99 4.71 / 5.37 / 5.69 kg (earlier, drag factor 0.95 to 1.15, sixdof/HANDOFF.md), 4.26 / 4.92 / 5.24 kg (REV_G2_RC6.md 21:45Z) and 3.98 / 4.70 / 5.15 kg (rc6_mc_fuel.json, 60 runs, used at rc7). The fuel load of {{g2c.tank}} rests on the last; its CG basis (the sim default table, DXCG shift) is flagged in the six-DOF HANDOFF. History list: 3.13 kg (invention point-mass, 8 km), 4.5 kg tank (invention), 5.0 to 5.5 kg (six-DOF, G.0), 5.5 kg booked in G.0 and G.1, 4.43 + 0.15 + 0.30 kg at rc2c; the tank volume closure (6.44 L for 5.0 kg against 4.74 L at 3 mm wall; REV_G2_SOURCE_CONFLICTS.md) is section 15.
+::open Conflict, liftoff speed (history): {{j:sixdof:analysis/sixdof/revg_profile.json#racetrack_8km.V_lof|ms|0}} (Rev G.0 racetrack) against 128 kt (OPT-C) and 105 to 111 kt (invention model); the rc2c six-DOF gave 119 / 127 kt (P50 / P90) at the old CG; at rc6 (CG 1.40 m, canard +15 deg, nose leg +60 mm) it is 121 / 126 / 130 kt.
 ::open Reheat duration in the six-DOF is {{j:sixdof:analysis/sixdof/revg_profile.json#racetrack_8km.reheat_s|x|0}} to {{j:sixdof:analysis/sixdof/revg_profile.json#racetrack_9km.reheat_s|x|0}} s (full Reynolds loss), against the 30 s budget of the customengine study and the 18 s of the lighter module.
-::open Dash criterion: at k 1.24 the margin is thin (break-even k about 1.25 at 8 km, REV_G2_RC2.md); the 8 km result with the 20 s burn is tested only to k 1.22. Go-around: decision height 25 m or more; a stuck-open nozzle gives 0.44 of dry thrust at takeoff so there is no full-weight go-around without a reclosable nozzle (+0.10 to 0.15 kg).
+::open Dash criterion: the rc2c tests ran to k 1.22 (break-even k about 1.25 at 8 km, REV_G2_RC2.md, history); at rc7 the drag is the CFD 409 N plus a 10 N tail term (k about 1.025) and the dash probability is {{rc5.dash.a.mid}} (section 12). Go-around: decision height 25 m or more; a stuck-open nozzle gives 0.44 of dry thrust at takeoff so there is no full-weight go-around without a reclosable nozzle (+0.10 to 0.15 kg).
 ::open SAS canard authority: the plant canard moment C<sub>mδ</sub> was 8 times below the CFD value in the original hand-off (the sim itself uses the CFD value); the SAS gains and margins must be re-derived once reconciled. Yaw (Kr) feedback destabilises the nonlinear loop above Mach 0.4 and is switched off there. No FDI or redundancy is modelled.
 ::open Assumed inputs: servo bandwidth 100 rad/s, spool lags, sensor noise, C<sub>l</sub> and C<sub>n</sub> above Mach 1.1, the alpha-table fade between Mach 0.3 and 0.9, and the Reynolds loss and reheat deck (customengine, not validated) are assumed. The autopilot is a test harness, not flight software.
 ::open CFD for Rev G and CAD on Rev G (inertia, CG and the engine bay) are still running; the six-DOF mass table scales the F.2 inertia (OPT-C) or uses the G.0 bill (racetrack) and must be regenerated when they finish.

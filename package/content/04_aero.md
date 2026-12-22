@@ -5,18 +5,44 @@ title: Aerodynamics model, theory and drag buildup
 group: Aerodynamics
 status: draft
 basis: mixed
-blurb: Supersonic linear theory, delta-wing vortex lift, area rule, the fast model recalibrated to 3-D Euler CFD (x1.87 on the transonic increment, Rev G.2 rc2c) and its uncertainty; F.2 and Rev E numbers kept as history.
+blurb: Supersonic linear theory, delta-wing vortex lift, area rule, the Rev G.2 rc7 drag basis (409 N booked at 8 km from jet-on CFD plus friction and externals, drag decomposed into coefficients), low-speed neutral point and CFD yaw stability, and the fast model with its uncertainty; the rc2c chain recalibration x1.87, F.2 and Rev E numbers kept as history.
 links: [cfd, performance, sc, config]
 reqs: [R3]
 ---
-::key Wing area, G.2 rc2c | {{g2.geom.wing_area}} (history: F.2 {{f2.geom.wing_area}})
-::key Chain transonic increment calibration | {{g2c.drag_scale}}
-::key Chain drag, M1.05, 8 km / 9 km, Rev G.2 rc2c | {{g2c.D8}} / {{g2c.D9}}
-::key 3-D Euler CFD, clean, M1.05, 9 km: G.0 / F.2 | {{g2c.drag_g0}} / {{g2c.drag_f2}} (old chain {{g2c.drag_oldchain}})
-::key Dash P(T/D >= 1), 8 km, mid Reynolds: 6 % rating / R-lite | {{g2c.dash.a.h8.mid}} / {{g2c.dash.b.h8.mid}}
-::status The fast aerodynamic model is calibrated to Euler CFD and to a vortex-lattice method (VLM). On Rev G.2 rc2c its transonic increment is multiplied by {{g2c.drag_scale}} so that it reproduces the clean 3-D Euler drag at Mach 1.05, 9 km ({{g2c.drag_g0}} for G.0, {{g2c.drag_f2}} for F.2) that the old chain under-predicted ({{g2c.drag_oldchain}} for G.0, about 83 N low). At 8 km, Mach 1.05 the chain now gives {{g2c.D8}}. The theory in 4.2 to 4.5 is unchanged and valid; the F.2 drag tables and the Rev E CFD numbers in 4.6 to 4.8 are history, marked as such. Drag at M1.1 carries a one-sigma uncertainty of about 12 % from the CFD; the 1.87 factor is fitted at one point (9 km, Mach 1.05) and assumed elsewhere.
+::key Wing area, G.2 rc7 | {{g2.geom.wing_area}} (history: F.2 {{f2.geom.wing_area}})
+::key Dash drag booked, M1.05, 8 km, Rev G.2 rc7 | {{rc5.drag8}} (CFD basis, +10 N tail term carried); expected {{rc5.drag8exp}}, band top {{rc5.drag8top}}
+::key Drag coefficient at the dash point (derived here) | C_D = 409 / (27,470 Pa x 0.25 m²) = 0.060 (pressure 0.031, friction 0.024, externals 0.004)
+::key Dash P(T/D >= 1), 8 km, mid Reynolds, rc7 (6 % rating / R-lite) | {{rc5.dash.a.mid}} / {{rc5.dash.b.mid}}; joint with mass {{rc5.joint.k10.a.mid.pol}} policy / {{rc5.joint.k10.a.mid.aud}} audited
+::key Neutral point, low speed (PR #95) / CFD Cn-beta at dash CG 1.55 m | core 1.544 m, d3 1.556 m / +0.58 per rad (baseline fin), +0.42 (235 mm swept), +0.17 (dorsal)
+::key History, rc2c: chain transonic increment calibration / chain drag at 8 km and 9 km | {{g2c.drag_scale}} / {{g2c.D8}} and {{g2c.D9}}; clean 3-D Euler G.0 / F.2 {{g2c.drag_g0}} / {{g2c.drag_f2}} (old chain {{g2c.drag_oldchain}}); rc2c P(T/D >= 1) {{g2c.dash.a.h8.mid}} / {{g2c.dash.b.h8.mid}}
+::status The fast aerodynamic model is calibrated to Euler CFD and to a vortex-lattice method (VLM). On Rev G.2 rc7 the dash drag at Mach 1.05, 8 km is no longer the recalibrated chain total but a CFD-based booking of {{rc5.drag8}}: 213 N of Euler airframe pressure drag (cone-plume case, airframe-only force), 166 N of friction from the chain and 30 N of externals, plus 10 N for the ABM-1 tail growth that the CAD skin lacks. The probability that thrust covers drag at that point is {{rc5.dash.a.mid}} with the 6 % rating and {{rc5.dash.b.mid}} with R-lite (mid Reynolds), and the joint with mass is {{rc5.joint.k10.a.mid.pol}} policy and {{rc5.joint.k10.a.mid.aud}} audited; per attempt including fuel {{rc7.attempt.pol}} and {{rc7.attempt.aud}}. The rc2c chain, with its transonic increment multiplied by {{g2c.drag_scale}} to match the clean 3-D Euler drag at 9 km, gave {{g2c.D8}} at 8 km and a dash probability of {{g2c.dash.a.h8.mid}}; that basis is history because part of the Euler result carried closed-base (end-cap) suction. The theory in 4.2 to 4.5 is unchanged and valid; the F.2 drag tables and the Rev E CFD numbers in 4.6 to 4.8 are history, marked as such. Drag at M1.1 carries a one-sigma uncertainty of about 12 % from the CFD; the booked 409 N has a band of 396 to 459 N (k 0.96 to 1.12) and no gear drag from CFD.
 
-## 4.0 Rev G.2 rc2c: the drag basis
+## 4.0 Rev G.2 rc7: the drag basis and the aerodynamic inputs
+
+Baseline: one JetCat P550 plus a 127 mm dash afterburner, wing {{g2.geom.wing_area}}, fuselage 2.57 m, dash at Mach 1.05 and 8 km (docs/revG/REV_G2_RC5.md and REV_G2_RC7.md, 2026-12-22; Rev F.2, P1000, Mach 1.1 is the reference design). The keys named rc5.* in the fact register hold the rc7 values.
+
+**Drag decomposition.** The total drag at the dash point is the sum of three kinds of term, $D = D_p + D_f + D_x$: the Euler airframe pressure drag $D_p$ (wave drag, vortex-induced and base terms), the skin friction $D_f$ that the Euler runs do not have, and the externals $D_x$. With $q = 	frac12
+ho V^2 = 27.47$ kPa at Mach 1.05, 8 km and $S_{ref}=0.25$ m² the coefficient is $C_D = D/(qS)$. REV_G2_RC5.md books:
+
+| Term | Force | Coefficient (derived here) | Source |
+|---|---|---|---|
+| Airframe pressure drag, CFD, cone plume | 213 N (expected 200 N, band of 30 to 50 N for nose and inlet) | 0.031 | PR #100 drag-cut CFD (5.13) |
+| Skin friction (from the chain) | 166 N | 0.024 | REV_G2_RC5.md |
+| Externals: spine 15, fairing 15, chute 0.5 | 30 N | 0.004 | REV_G2_RC5.md |
+| **Booked** | **409 N (92 lbf)**, k = 1.00 | **0.060** | REV_G2_RC5.md |
+| Expected / band top | 396 N (k 0.96) / 459 N (k 1.12) | 0.058 / 0.067 | REV_G2_RC5.md |
+| Dry acceleration check | 227 + 166 + 30 = 424 N (k 1.03) | 0.062 | REV_G2_RC5.md |
+| rc7 tail term (ABM-1 growth +18.4 mm radius) | +10 N, headline k 1.025 | | REV_G2_RC7.md update 23:15Z |
+
+The pressure term is body dominated: of the 215.7 N airframe-only baseline the body carries 148.0 N (69 %), the wing 46.8 N, the fins 15.9 N, the canard 6.8 N and the annulus -1.8 N. The slender-body theory of 4.5 says why: for a given length and volume the Ward-Sears-Haack minimum wave drag is $D_w/q = \tfrac{9\pi}{2}(S_{max}/l)^2$, and any departure of the area curve from that shape adds drag; the fuselage here is not a Sears-Haack body because it carries the inlet, the tank annulus and the engine bay (section 5.11). The drag-cut experiments (5.13) show where the remaining levers are: thickness x0.75 -25.8 N, a 45 deg fin sweep -10 to -16 N, and none of them is booked.
+
+**The rc2c basis is history.** The chain had been recalibrated by x1.87 on its transonic increment to the clean 3-D Euler CFD (4.0a). The rc5 and rc7 bookings replace it: the Euler force is taken airframe-only (no plume cap), friction and externals are added, and the result at 8 km (409 N) is 101 N below the rc2c chain total of 510 N. That 101 N difference is what moves the dash probability from the rc2c value to {{rc5.dash.a.mid}} (section 12 holds the joint calculation); the base-suction question behind the x1.87 is the coordinator's drag-basis hold.
+
+**Stability inputs from the CFD.** The pitch stability margin used by the six-DOF is $(x_{np}-x_{cg})/\bar c$ with $\bar c=0.4835$ m: the low-speed RANS gives $x_{np}$ = 1.544 m for the core and 1.556 m with the d3 gear (5.12.1), so the landing CG of 1.573 m is 0.029 m, or 6 % of a chord, aft of the neutral point; the chain's NP is about 0.29 m further aft and is not used for the absolute window. The yaw stability from the Euler sideslip runs is $C_{n\beta}$ = +0.58 per rad at the dash CG of 1.55 m for the 292.5 mm fins, +0.42 for the 235 mm swept fin and +0.17 for the dorsal fin (5.13), 30 to 50 % below the chain's +0.8 to +1.2; for the booked straight 235 mm fin the value is +0.41 at that CG (computed in the CFD thread, 5.13). Low-speed yaw damping on approach is poor for every fin (0.026 to 0.040, FIN235_CHECK.md, assumed aero ratios), so the yaw damper is needed whichever fin is flown.
+
+::fig pf:cadasm/g2/figs/fig3_area.png | Rev G.2 net cross-section area with the original external main-gear blisters (red). The area curve is the input to the area-rule argument above; the d3 wing-root gear replaces the blisters (13.0.1) and its CFD OML is gear_d3b. | cadasm/g2/figs (CAD thread, Rev G.2)
+
+## 4.0a Rev G.2 rc2c: the drag basis (history, superseded by 4.0)
 
 Baseline: one JetCat P550 plus a 127 mm dash afterburner, wing {{g2.geom.wing_area}}, fuselage 2.57 m, dash at Mach 1.05 and 8 km (docs/revG/REV_G2_RC2.md, 2026-12-22; Rev F.2, P1000, Mach 1.1 is the reference design). What changed in the aerodynamic basis:
 
@@ -28,9 +54,9 @@ Baseline: one JetCat P550 plus a 127 mm dash afterburner, wing {{g2.geom.wing_ar
 | Body wave drag | stale Rev D table, 103 N | 215 N in the G.0 CFD body (REV_G2_SOURCE_CONFLICTS.md) |
 | Externals | tail friction + tolerance, layout L 15, main fairings 15, growth 10, chute 0.5: about +45 N | same placeholders; CFD pending |
 
-**Source conflict (REV_G2_SOURCE_CONFLICTS.md, G.2 provisional).** The chance of the dash was carried as 0.83 if the chain stands and about 0.10 at 9 km (0.05 at 8 km) once the clean-G.0 CFD is believed. rc2c books the CFD-consistent chain: P(T/D >= 1) at Mach 1.05, 8 km, mid Reynolds is {{g2c.dash.a.h8.mid}} with the 6 % rating and {{g2c.dash.b.h8.mid}} with R-lite (none / full Reynolds loss, 6 % rating: {{g2c.dash.a.h8.none}} / {{g2c.dash.a.h8.full}}; R-lite: {{g2c.dash.b.h8.none}} / {{g2c.dash.b.h8.full}}). Median thrust over drag at the mid case is {{g2c.td.a.h8.mid}} (6 %) and {{g2c.td.b.h8.mid}} (R-lite). The joint probability with the mass (flame 0.85, wall 0.99, efficiency 0.92) is {{g2c.joint.a.h8.mid.pol}} / {{g2c.joint.b.h8.mid.pol}} on policy growth and {{g2c.joint.a.h8.mid.aud}} / {{g2c.joint.b.h8.mid.aud}} on audited growth (6 % / R-lite); P(MTOW <= 25 kg) is {{mass.p_le25}} on policy growth and {{g2c.aud.p_le25}} on audited growth (P50 {{mass.mc_p50}} and {{g2c.aud.p50}}).
+**Source conflict (REV_G2_SOURCE_CONFLICTS.md, G.2 provisional).** The chance of the dash was carried as 0.83 if the chain stands and about 0.10 at 9 km (0.05 at 8 km) once the clean-G.0 CFD is believed. rc2c booked the CFD-consistent chain (history): P(T/D >= 1) at Mach 1.05, 8 km, mid Reynolds is {{g2c.dash.a.h8.mid}} with the 6 % rating and {{g2c.dash.b.h8.mid}} with R-lite (none / full Reynolds loss, 6 % rating: {{g2c.dash.a.h8.none}} / {{g2c.dash.a.h8.full}}; R-lite: {{g2c.dash.b.h8.none}} / {{g2c.dash.b.h8.full}}). Median thrust over drag at the mid case is {{g2c.td.a.h8.mid}} (6 %) and {{g2c.td.b.h8.mid}} (R-lite). The joint probability with the mass (flame 0.85, wall 0.99, efficiency 0.92) is {{g2c.joint.a.h8.mid.pol}} / {{g2c.joint.b.h8.mid.pol}} on policy growth and {{g2c.joint.a.h8.mid.aud}} / {{g2c.joint.b.h8.mid.aud}} on audited growth (6 % / R-lite); P(MTOW <= 25 kg) is {{g2c.pol.p_le25}} on policy growth and {{g2c.aud.p_le25}} on audited growth (P50 {{g2c.pol.p50}} and {{g2c.aud.p50}}).
 
-**Why earlier dash figures for every revision were optimistic.** The chain's wing/fin/canard/junction increment came from Rev C/D tables and the fuselage table from a stale Rev D CFD, so the chain total at Mach 1.05 was about 83 N too low for G.0 (357 against 440 N); the Rev E CFD number quoted in 4.6 (534 N, M1.1, 3 km) was an Euler pressure drag with a different geometry and altitude and is not comparable. The F.2 reference design shifts the same way: the corrected chain gives 55 % at 9 km Mach 1.05 and 29 % at 8 km, with P(T/D >= 1) of 13 % at Mach 1.10, 8 km (REV_G2F_PREP.md, refcompare.py, Rev F.2 on corrected drag; the earlier 98 to 100 % figure used the low drag). Euler CFD detail and the component split are in 5.11; the drag-reduction experiments are pending (5.13).
+**Why earlier dash figures for every revision were optimistic.** The chain's wing/fin/canard/junction increment came from Rev C/D tables and the fuselage table from a stale Rev D CFD, so the chain total at Mach 1.05 was about 83 N too low for G.0 (357 against 440 N); the Rev E CFD number quoted in 4.6 (534 N, M1.1, 3 km) was an Euler pressure drag with a different geometry and altitude and is not comparable. The F.2 reference design shifts the same way: the rc2c-era corrected chain gave P(T/D >= 1) for the F.2 design of 55 % at 9 km Mach 1.05, 29 % at 8 km and 13 % at Mach 1.10, 8 km (history: REV_G2F_PREP.md, refcompare.py, Rev F.2 on the corrected chain drag, which is itself superseded by the rc7 CFD basis; the earlier 98 to 100 % figure used the low drag). Euler CFD detail and the component split are in 5.11; the drag-reduction experiments are in 5.13.
 
 ::fig base:package/assets/cfd/area_g0_clean.png | Cross-section area distribution of the clean G.0 CFD body against Sears-Haack: the area-rule illustration of why the body wave drag (215 N) is the largest term. | cfd/converge/results/area_g0_clean.png (PR #86, Rev G.0)
 
@@ -158,8 +184,8 @@ The independent check, an AeroSandbox cross-check (analysis/asb_crosscheck.json)
 | Gear blisters and bays | Increment only | Estimated increment (gear workstream) |
 | Inlet and jet, viscous skin friction | Partial | Estimated outside the Euler CFD |
 
-::open Pod, fairing and gear-blister drag are not in the aero database: on rc2c they are placeholders (fairing 15 N, layout 15 N, growth 10 N, chute 0.5 N, tail 4.5 N) with no CFD. Section 12 shows the dash margin is thin.
-::open Calibration x1.87 is a one-point fit (9 km, Mach 1.05); at 8 km and Mach 1.10 it is assumed. The fitted-skin CFD (solid 0.375 mm skin) and interference recovery (about 98 N) are not demonstrated.
+::open Pod, fairing and gear drag are not in the aero database: at rc7 the externals are 30 N of placeholders (spine 15 N, fairing 15 N, chute 0.5 N) plus the 10 N tail term, none from CFD; the d3 gear case (gear_d3b) is queued. The rc2c list (fairing 15, layout 15, growth 10, chute 0.5, tail 4.5 N) is history.
+::open History: the rc2c calibration x1.87 was a one-point fit (9 km, Mach 1.05) and is not used at rc7; the rc7 drag is a jet-on CFD booking that must be rerun on the CAD skin with the tail growth and the gear. The fitted-skin CFD (solid 0.375 mm skin) and interference recovery (about 98 N) are not demonstrated.
 ::open Mesh independence and a second-order scheme at M1.2 are not demonstrated (see Section 5).
 ::open The AeroSandbox cross-check and the in-house pitch slope disagree for M above 0.8; the arbiter is the Rev F.2 CFD.
 ::open Polhamus constants K_p and K_v come from the low-speed chain; a stall and vortex-breakdown measurement (the canard and wing at α above 9°) is not available.

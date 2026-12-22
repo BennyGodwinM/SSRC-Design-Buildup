@@ -9,7 +9,7 @@ blurb: Amateur-workshop layup, tooling, joints, gear and avionics installation, 
 links: [manufacturing, structures, cad]
 reqs: [R4]
 ---
-::status Rev G.2 rc2c adds the ABM-1 R-lite build pack, the structure G.2 delta and the avionics firm set (23.0); layup schedules, moulds and part cards (23.1a) are still the Rev F.2 set for the 0.25 m² wing, and no G.2 drawing set, part cards or engine-installation procedure exist. This section collects the structure build instructions (layups, tooling, bonding, cure, inspection; Rev F.2), the structure DFM review and avionics installation. The whole-aircraft assembly sequence is section 23A, the test ladder is 24A.
+::status Rev G.2 rc7 adds the wing-root gear d3 build (wheel-well doubler, rim, joggled belt band, 3-coupon proof test), the 16-ply aft-only fin patch, the re-gauged aft skin and the avionics firm set booked in rc6.1 (23.0b); it still has **no Rev G.2 layup schedule for the 0.20 m² wing, no G.2 part cards and no engine-installation procedure**, and the CAD part set it would build from is being revised (17.0a). Bill {{rc5.bill_c01}} incl. C01. The ABM-1 R-lite build pack and the structure G.2 delta of 23.0 (rc2c) are DRAFT. Layup schedules, moulds and part cards (23.1a) are the Rev F.2 set for the 0.25 m² wing. Whole-aircraft assembly is section 23A, the test ladder 24A. Earlier text: Rev G.2 rc2c adds the ABM-1 R-lite build pack, the structure G.2 delta and the avionics firm set (23.0); layup schedules, moulds and part cards (23.1a) are still the Rev F.2 set for the 0.25 m² wing, and no G.2 drawing set, part cards or engine-installation procedure exist. This section collects the structure build instructions (layups, tooling, bonding, cure, inspection; Rev F.2), the structure DFM review and avionics installation. The whole-aircraft assembly sequence is section 23A, the test ladder is 24A.
 
 ## 23.0 Rev G.2 rc2c: build status
 
@@ -21,6 +21,30 @@ Rev G.2 rc2c adds four documents the build must follow, all DRAFT (2026-12-22): 
 
 ::fig pf:customengine/abm/figG3_ga.png | General arrangement of the module and engine in the G.2 tail (afterburner thread FIG G.3). | Source: customengine/abm/figG3_ga.png (PR #92)
 ::fig pf:customengine/abm/figs/figD3_nozzle.png | One-shot petal nozzle of the ABM-1 (dry throat 72.5 mm, wet throat 91.5 mm in the Round 1 drawing; the R-lite nozzle is Ø90 mm wet, Cv 0.99 target). | Source: customengine/abm/figs/figD3_nozzle.png (PR #92, Round 1)
+
+## 23.0b Rev G.2 rc7: build additions since rc2c
+
+Sources: <code>structure_wellfe/WELL_FE_REPORT.md</code>, <code>cadasm/g2/REPORT_GEAR_D3.md</code>, <code>REPORT_PIVOT.md</code>, <code>REPORT_RIB_WELL.md</code>, <code>REV_G2_RC6.md</code>, <code>REV_G2_RC7.md</code>, <code>avionics_f/G2_RC6_AVIONICS.md</code>. Hand-typed. Bill {{rc5.bill_c01}} incl. C01; gear and chute {{g2c.gear_chute}}; fuel load {{g2c.tank}}.
+
+**Order of work that rc7 changes.**
+1. *Weigh the engine on receipt.* The bill books 5.00 kg for the P550 (datasheet 4.9 kg incl. ECU, pump, two solenoids, filter, spark, EGT probe, plus 0.10 kg tolerance); the GL variant is 5.305 kg (+0.305 kg, about −10 points of P(≤ 25 kg)). Check the variant on the order before anything is built around it.
+2. *Wheel-well coupons before root panels are cut.* Three root-panel coupons, 0.37 × 0.30 m, four-point bending to 125 N·m plus 600 N shear, with the 56 mm **round** hole, the 12-ply doubler and the 24 mm 6-ply rim; record strain at 2 mm from the well corner, pass below 0.55 × 7,600 microstrain. A fail means 18 plies (+0.039 kg both sides) or belly stowage (variant c). The CAD doubler MG-117 is drawn square 110 × 120 mm with a square hole: build to the round-hole drawing once CAD issues it.
+3. *Fuselage tool with the belt-band joggle* at x 1.74 m: 20 mm wide, 0.8 mm deep groove with 4 mm ramps (11°), the 0.4 mm laminate following the step; the band (7075 or Ti, bonded with 0.2 mm DP460) is flush. Saddle hat and doubler footprint at least 100 × 80 mm; pivot standoff 8 mm.
+4. *Gear d3 assembly* follows the gear sheets D-G2-GEAR-01 to 03: down-lock hard stop MG-113 and the over-centre toggle, PTFE-bronze bushings spaced at least 0.12 m (breakout test), clearances at least 3 mm vertical each side, 3 mm fore-aft, 4 mm to the spars, brake stop before retract; toe criterion of at least 32 N/mm at the axle by FE or pull test is **not yet demonstrated** (estimate about 60 N/mm, MS about +0.9, ASSUMED); servo torque 4.1 against 4 N·m is a bench item.
+5. *Fin and rudder*: 235 mm straight fin with an aft-only 16-ply patch from y 0.15 m; rudders split off at the aft 32 %.
+6. *Aft skin*: Ti-6Al-4V 0.30 mm over x 1.85 to 2.45 m, IN625 0.25 mm over the last 0.12 m, rings at x 2.15, 2.30 and 2.45 m, fixed at x 2.00 m and free at the tail.
+7. *Avionics* (rc6.1 firm set, 14.0a): FPV blister at x 0.99 m, engine-controller boards ahead of the engine face (x 1.30 to 1.43 m), air-data nodes at the nose (x 0.10 to 0.20 m), three separate 8 V rails, gear controller J33 on its own rail.
+8. *Weighing plan for the mass recovery*: the 0.707 kg booked in G23 is each checked against a source, not against a weighed part; weigh every sub-assembly against the bill row (aft skin, engine group, rim caps absent, tailpipe sleeve) and report P01 and P08 first, because replacing ASSUMED rows by weighed parts is the largest lever on P(≤ 25 kg) after the fuel row.
+
+::fig pf:cadasm/g2/oml3d/gear_d3/D-G2-GEAR-03_assembly.pdf | Gear d3 assembly sequence sheet D-G2-GEAR-03 (gear CAD thread). | Source: cadasm/g2/oml3d/gear_d3/D-G2-GEAR-03_assembly.pdf (REPORT_GEAR_D3.md, PR #96)
+::fig pf:cadasm/g2/oml3d/gear_d3/gear_d3_fig1.png | Gear d3 pivot, leg and stowed wheel in the wing root. | Source: cadasm/g2/oml3d/gear_d3/gear_d3_fig1.png (REPORT_GEAR_D3.md)
+
+**Not available yet.** A Rev G.2 layup schedule, part cards for the 170-part set, a hatch part for the chute pack (it pierces shells Z3 and Z4), the fixed elevon servo bay (the outboard servo does not fit the outboard panel), an engine-installation and hot-section procedure, and the gear-pivot relief in the full assembly. The CAD thread is revising these (17.0a).
+
+::md pf:cadasm/g2/REPORT_GEAR_D3.md | gear d3 parts, sheets and checks (CAD thread, PR #96)
+::md pf:cadasm/g2/REPORT_PIVOT.md | gear pivot against the engine casing (CAD thread, round 2)
+::md pf:cadasm/g2/REPORT_RIB_WELL.md | rib 1 and the wheel pocket (CAD thread, round 2)
+::md pf:structure_wellfe/WELL_FE_REPORT.md | wheel-well converged sub-model and pivot checks (structure thread 4)
 
 ## 23.0a ABM-1 R-lite module build (afterburner build pack, DRAFT)
 

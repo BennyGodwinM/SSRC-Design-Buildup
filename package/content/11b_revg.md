@@ -1,27 +1,29 @@
 ---
 id: revg
 num: 11B
-title: Rev G.2 rc5 baseline candidate and history
+title: Rev G.2 rc7 baseline candidate and history
 group: Vehicle
 status: draft
 blurb: One JetCat P550 with the 127 mm ABM-1 afterburner and a 6 % rating, wing 0.20 m², Mach 1.05 dash at 8 km. G.0 to G.1 to G.2 progression, reconciled mass basis, probabilities, movers, ABM-1, placeholders, gates and risks. G.1, G.0 and F.2 kept for comparison.
 links: [mass, performance, unconventional, overview]
 reqs: [R1, R3, R6, R13]
 ---
-::key MTOW bill, Rev G.2 rc5 (incl. C01 {{g2c.c01}}) | {{rc5.bill_c01}}
+::key MTOW bill, Rev G.2 rc7 (incl. C01 {{g2c.c01}}) | {{rc5.bill_c01}}
 ::key P50 MTOW, policy growth / audited growth | {{mass.mc_p50}} / {{g2c.aud.p50}}
 ::key P(MTOW ≤ 25 kg), policy / audited | {{mass.p_le25}} / {{g2c.aud.p_le25}}
-::key Tank, reheat module, gear plus chute | {{g2c.tank}} / {{g2c.module}} / {{g2c.gear_chute}}
-::key P(dash) / joint (policy), M1.05 at 8 km, 6 % rating | {{rc5.dash.a.mid}} / {{rc5.joint.a.mid}}
-::status Rev G.2 rc5 is the baseline candidate. The bill is {{rc5.bill_c01}} including the 0.55 kg contingency against the {{fuel.cap_rule}} rule; MTOW P50 is {{mass.mc_p50}} and P(MTOW ≤ 25 kg) is {{mass.p_le25}} on the project growth policy, and {{g2c.aud.p50}} and {{g2c.aud.p_le25}} on the audited growth basis. Drag at Mach 1.05, 8 km is {{rc5.drag8}} booked from CAD jet-on 3-D Euler CFD, giving a dash probability of {{rc5.dash.a.mid}} (6 % rating, k 1.0) and a joint probability of {{rc5.joint.a.mid}} policy / {{rc5.joint.k10.a.mid.aud}} audited with the rig priors. The older chain-based dash numbers (rc2c to rc4) are history. Rev F.2 (P1000, Mach 1.1) is the reference design. Gates: ABM-1 afterburner bench test and the engine rating test.
+::key Fuel load, reheat module, gear plus chute | {{g2c.tank}} / {{g2c.module}} / {{g2c.gear_chute}}
+::key P(dash) / joint ex-fuel (policy) / per attempt, 8 km, 6 % rating | {{rc5.dash.a.mid}} / {{rc5.joint.a.mid}} / {{rc7.attempt.pol}}
+::status Rev G.2 rc7 is the baseline candidate. The bill is {{rc5.bill_c01}} including the contingency against the {{fuel.cap_rule}} rule; MTOW P50 is {{mass.mc_p50}} and P(MTOW ≤ 25 kg) is {{mass.p_le25}} on the project growth policy, and {{g2c.aud.p50}} and {{g2c.aud.p_le25}} on the audited basis. Drag at Mach 1.05, 8 km is {{rc5.drag8}} booked from CAD jet-on 3-D Euler CFD, giving a dash probability of {{rc5.dash.a.mid}} and a joint of {{rc5.joint.a.mid}} policy / {{rc5.joint.k10.a.mid.aud}} audited ex-fuel ({{rc7.attempt.pol}} / {{rc7.attempt.aud}} per attempt with fuel adequacy 0.90). Chain-based dash numbers (rc2c to rc4) are history. Rev F.2 (P1000, Mach 1.1) is the reference. Gates: ABM-1 afterburner bench and the engine rating test.
 
-## 11B.0 Rev G.2 rc5: what is booked, and the route from rc2c
+## 11B.0 Rev G.2 rc7: what is booked, and the route from rc2c
 
-Sources: <code>docs/revG/REV_G2_RC5.md</code>, <code>revG2/out/rc5_k10.json</code>, <code>rc5_k11.json</code>, <code>rc5_k124.json</code> (rc5 = G18 plus G19 plus tank 4.75 kg; SSRC_REV=G2D). Earlier rc2c and rc4 files are history.
+Sources: <code>docs/revG/REV_G2_RC7.md</code> (with the 23:15Z update), <code>REV_G2_RC6.md</code>, <code>MASS_RECON_RC61.md</code>, <code>CG_TRAVEL.md</code>; <code>revG2/out/rc7_headline.json</code> (mass, dash and joint at k 1.0), <code>rc5_k11.json</code> and <code>rc5_k124.json</code> (dash sweep; joint recomputed on the rc7 mass), <code>rc6_*.json</code> (history).
 
-**Mass.** Bill {{rc5.bill_c01}} including the 0.55 kg C01 contingency ({{mass.total}} ex-C01, which is the Monte-Carlo base). Reheat module {{g2c.module}} (R-lite, net at x 2.16 m), gear plus chute {{g2c.gear_chute}}, tank {{g2c.tank}} (six-DOF burn 4.19 kg at k 1.0 and 4.27 kg at k 1.1 for the 6 % rating, plus ground idle and reserve; the fuel P90 case, tank +0.3 kg, costs about 9 joint points). Layout B': engine, module, firewall and chute 0.07 m aft, fuselage mass +0.065 kg, nose sump +0.02 kg, tank annulus extended aft, nose leg +60 mm. CG 1.507 m full and 1.582 m at landing with the reserve in the nose sump (1.600 m if it stays in the tank): travel 0.075 m, a little aft of the 1.55 to 1.58 m landing target; the 8 % chord unstable limit is carried by the SAS. Two mass bases are always shown: <b>policy growth</b> (mean {{g2c.pol.growth}}, MTOW P50 {{g2c.pol.p50}}, P80 {{g2c.pol.p80}}, P(≤ 25 kg) {{g2c.pol.p_le25}}) and <b>audited growth</b> (module 10 %, fuel a load, COTS gear 3 %, avionics 5 %; mean {{g2c.aud.growth}}, P50 {{g2c.aud.p50}}, P80 {{g2c.aud.p80}}, P(≤ 25 kg) {{g2c.aud.p_le25}}). Margin after growth against 25 kg: {{g2c.margin_pol}} (policy), {{g2c.margin_aud}} (audited).
+**rc7 changes since rc5.** Gear d2/d3 wing-root stowage (gear plus chute {{g2c.gear_chute}} booked); aft-only 16-ply fin patch with the 235 mm fin; avionics firm set G22; verified mass recovery G23 (engine group 5.40 to 5.00 kg against the JetCat P550 PRO datasheet 4.9 kg, tailpipe sleeve -0.081 kg, hot-section increment -0.106 kg, pod rim caps -0.12 kg, S41 restored +0.05 kg); fuel load 4.90 kg (light-air P90 4.31 kg + 0.45 kg reserve + 3 % unusable; per-attempt fuel adequacy prior 0.90); CG baseline without a wing move (landing 22 of 24 inside limits at CG 1.573, 1.581 and 1.594 m). The engine weighing gate (GL variant +0.305 kg) lowers P(≤ 25 kg) by about 10 points; the full 0.5 kg engine cushion coming back lowers it by about 20.
 
-**Drag and dash (rc5 basis).** Dash drag at Mach 1.05, 8 km, jet on: CFD airframe pressure 213 N booked (200 N expected, band ±30 to 50 N for nose and inlet) plus 166 N friction plus 30 N externals (spine 15, fairing 15, chute 0.5) gives {{rc5.drag8}} booked (k 1.00), {{rc5.drag8exp}} expected (k 0.96) and {{rc5.drag8top}} at the top of the band (k 1.12) (docs/revG/REV_G2_RC5.md). The x1.87 chain scale is not used. Six-DOF (8 km, 20 s burn, light-off at Mach 0.9, cut at Mach 1.06): 9.5 s above Mach 1.02 at k 1.0 for the 6 % rating (R-lite 9.0 s) and 10.0 s at k 1.1, all runs landed.
+**Mass.** Bill {{rc5.bill_c01}} including the C01 contingency (3 % of dry mass) ({{mass.total}} ex-C01, which is the Monte-Carlo base). Reheat module {{g2c.module}} (R-lite), gear plus chute {{g2c.gear_chute}}, fuel load {{g2c.tank}} (tank volume sized for 5.4 kg). Layout B' (engine, module, firewall and chute 0.07 m aft, nose leg +60 mm) is carried from rc5. CG at landing sits 0.03 to 0.05 m aft of the neutral point (1.544 m core, 1.556 m with gear D3): the SAS is flight-critical there and the 0.45 kg reserve must remain after approach. Two mass bases are always shown: <b>policy growth</b> (mean {{g2c.pol.growth}}, MTOW P50 {{g2c.pol.p50}}, P80 {{g2c.pol.p80}}, P(≤ 25 kg) {{g2c.pol.p_le25}}) and <b>audited growth</b> (module 10 %, fuel a load, COTS gear 3 %, avionics 5 %; mean {{g2c.aud.growth}}, P50 {{g2c.aud.p50}}, P80 {{g2c.aud.p80}}, P(≤ 25 kg) {{g2c.aud.p_le25}}). Margin after growth against 25 kg: {{g2c.margin_pol}} (policy), {{g2c.margin_aud}} (audited).
+
+**Drag and dash (rc5 CFD basis, carried into rc7; a rerun on the CAD skin with the ABM-1 tail growth is pending and +10 N is carried).** Dash drag at Mach 1.05, 8 km, jet on: CFD airframe pressure 213 N booked (200 N expected, band ±30 to 50 N for nose and inlet) plus 166 N friction plus 30 N externals (spine 15, fairing 15, chute 0.5) gives {{rc5.drag8}} booked (k 1.00), {{rc5.drag8exp}} expected (k 0.96) and {{rc5.drag8top}} at the top of the band (k 1.12) (docs/revG/REV_G2_RC5.md). The x1.87 chain scale is not used. Six-DOF (8 km, 20 s burn, light-off at Mach 0.9, cut at Mach 1.06): 9.5 s above Mach 1.02 at k 1.0 for the 6 % rating (R-lite 9.0 s) and 10.0 s at k 1.1, all runs landed.
 
 | Case (8 km, mid Reynolds, flame 0.85, wall 0.99, efficiency 0.92) | Dash | Joint policy / audited |
 |---|---|---|
@@ -31,7 +33,7 @@ Sources: <code>docs/revG/REV_G2_RC5.md</code>, <code>revG2/out/rc5_k10.json</cod
 | R-lite (k<sub>BE</sub> 1.40 assumed), k 1.00 | {{rc5.dash.k10.b.mid}} | {{rc5.joint.k10.b.mid.pol}} / {{rc5.joint.k10.b.mid.aud}} |
 | R-lite, k 1.24 | {{rc5.dash.k124.b.mid}} | {{rc5.joint.k124.b.mid.pol}} / {{rc5.joint.k124.b.mid.aud}} |
 
-Reynolds none and full give the same at k ≤ 1.1 (dash ≥ 96 %). The joint is capped by mass (55 to 57 % policy, 80 to 82 % audited) and by the burner rig priors (0.77 = flame 0.85 × wall 0.99 × efficiency 0.92). Ranked movers (rc5, policy basis): rig priors (flame 0.85 to 1.0 would add about 7 points, certain efficiency about 3), tank at the fuel P90 (−9 points; −0.2 kg would add about 6), the growth audit (+20 points, the audited basis), the dorsal fin (−0.15 kg, about +5 points) and the liner and servo levers (−0.6 kg conditional). Drag matters through fuel (about 1.5 kg per unit k) and the k ≥ 1.24 downside, no longer through the dash.
+Reynolds none and full give the same at k ≤ 1.1 (dash ≥ 96 %). The joint is capped by mass ({{mass.p_le25}} policy, {{g2c.aud.p_le25}} audited) and by the burner rig priors (0.77 = flame 0.85 × wall 0.99 × efficiency 0.92). Ranked movers (rc5 analysis, policy basis; magnitudes shift with the rc7 mass): rig priors (flame 0.85 to 1.0 would add about 7 points, certain efficiency about 3), tank at the fuel P90 (−9 points; −0.2 kg would add about 6), the growth audit (+20 points, the audited basis), the dorsal fin (−0.15 kg, about +5 points) and the liner and servo levers (−0.6 kg conditional). Drag matters through fuel (about 1.5 kg per unit k) and the k ≥ 1.24 downside, no longer through the dash.
 
 **The route (history).**
 
@@ -41,11 +43,13 @@ Reynolds none and full give the same at k ≤ 1.1 (dash ≥ 96 %). The joint is 
 | rc1 (47aba85) | 2.57 m tail, bill 24.07 kg | REV_G2_RC1.md |
 | rc2 / rc2b / rc2c | chain recalibrated x1.87 to CFD, R-lite booked, tank 4.9 kg, gear plus chute 1.94 kg; P50 24.80 kg, dash 31 to 63 % | REV_G2_RC2.md |
 | rc4 | six-DOF dash criterion, tank 4.95 kg; drag basis then found to contain closed-base suction | REV_G2_RC4.md |
-| rc5 | CAD jet-on CFD drag basis, layout B', gear plus chute {{g2c.gear_chute}}, tank {{g2c.tank}} | REV_G2_RC5.md |
+| rc5 | CAD jet-on CFD drag basis, layout B', bill 23.84 kg, P50 24.88 kg, 55 % / 80 % | REV_G2_RC5.md |
+| rc6 / rc6.1 | gear d2/d3 stowage, 16-ply fin patch, avionics G22; bill 24.14 kg, P(≤ 25 kg) 43 / 70 % | REV_G2_RC6.md, MASS_RECON_RC61.md |
+| rc7 | verified recovery G23, fuel load 4.90 kg, CG baseline; bill {{rc5.bill_c01}}, P(≤ 25 kg) {{mass.p_le25}} / {{g2c.aud.p_le25}} | REV_G2_RC7.md |
 
 **Why the drag basis changed.** The first clean 3-D Euler runs gave 440 N (G.0) and 491 N (F.2) at Mach 1.05, 9 km against 357 N in the old chain, so every earlier dash figure was thought optimistic and the chain was scaled by x1.87. A second CFD thread then found 163.7 N of a 383.6 N CAD G.2 case was suction on the flat end cap of a plume stand-in solid, and a smaller part of the G.0 and F.2 totals was closed-base artefact; with the jet exhaust modelled the G.2 dash drag is about 400 N at 8 km, not 510 N. The rc2c to rc4 dash probabilities (31 to 63 % at 8 km, mid Reynolds loss; joint 14 to 40 %) therefore understated the dash and are history only.
 
-Placeholders still open (REV_G2_RC5.md): fuel Monte-Carlo and flare retune (landing, 13 of 24 runs inside limits, touchdown about 120 kt P50); takeoff liftoff 118 kt with the +60 mm nose leg; flow-through inlet case (nose band ±30 to 50 N); Mach sweep for dry acceleration through Mach 1.0; fitted-skin CFD; fairing 15 N (Euler +4 N); rig priors; R-lite break-even k<sub>BE</sub> 1.40 assumed; B' engine move not in the chain drag; swept fins not booked. Everything below 11B.1 is history or comparison from earlier revisions and says so in its heading.
+Placeholders still open (REV_G2_RC5.md and RC7.md): landing at CG 0.03 to 0.05 m aft of the neutral point (22 of 24 runs inside limits at the 140 kt minimal-flare concept, SAS critical); takeoff liftoff 121 to 130 kt at CG 1.40 m with canard +15° and nose leg +60 mm; engine group weight gate (GL +0.305 kg); aft metal skin re-gauge; jet-on rerun on the CAD skin with tail growth and gear D3; flow-through inlet case (nose band ±30 to 50 N); Mach sweep for dry acceleration through Mach 1.0; fitted-skin CFD; fairing 15 N (Euler +4 N); rig priors; R-lite break-even k<sub>BE</sub> 1.40 assumed; B' engine move not in the chain drag; swept fins not booked. Everything below 11B.1 is history or comparison from earlier revisions and says so in its heading.
 
 ## 11B.1 Definition, route and progression G.0 → G.1 → G.2
 

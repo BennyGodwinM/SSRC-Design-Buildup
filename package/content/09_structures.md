@@ -14,9 +14,63 @@ reqs: [R4, R7]
 ::key Wing, canard, tip fins (bill) | {{j:base:analysis/revF2_budget.json#groups.3.kg|kg|2}}
 ::key Governing wing margin (tip-fin root, FE) | {{j:struct:structlight/out/wing_trials_F1.json#1.MS_fin_min|x|2}}
 ::key P(governing MS < 0), design basis | {{j:struct:structlight/out/mc_sens.json#S1_xi034.mc.P_MS_lt_0|pct|0}}
-::status Rev G.2 rc2c structure basis is in 9.0: 28 kPa cap, up-fin-only case with a 24-ply patch (+0.104 kg) and a SAS sideslip limiter, 2.57 m fuselage, G.2 geometry checks (+0.115 kg over G.0), and the fin attachment re-checked on 16 to 18 % load scatter. Results in 9.7 to 9.12 below are Rev F.1/F.2 finite-element and hand checks, kept as the reference design and not rerun on G.2; 9.13 is the Rev G.0 detail. The Rev F.1 wing passes every finite-element load case at ultimate. The governing margin is the tip-fin root patch under fin side load (FIN+LC2) at MS {{j:struct:structlight/out/wing_trials_F1.json#1.MS_fin_min|x|2}} against a knocked-down allowable; with the CFD-derived fin load carrying 20 % scatter the Monte-Carlo gives P(MS<0) = {{j:struct:structlight/out/mc_sens.json#S1_xi034.mc.P_MS_lt_0|pct|0}}, which is a statement about the design basis (knock-down 0.55 and ultimate factor 1.5 already inside the allowable), not a failure probability. The structure mass is real but unproven: finite-element reruns exist for the wing patch and the fuselage hot tube, everything else is a hand check, and the amateur-workshop review adds back about 0.3 kg (0.8 kg worst case). The fuselage finite-element model does not yet mesh the 8.2 ft (2.5 m) Rev F fuselage.
+::status Rev G.2 rc7 structure basis is in 9.0a: 235 mm straight up fins with an aft-only 16-ply patch (the rc2c 24-ply patch and plug are history), the wing-root gear d3 wheel well converged by shell FE (12-ply doubler plus rim, MS +0.18 on the servo-stall case, **conditional on a 3-coupon test**), the pivot saddle footprint of at least 100 × 80 mm, and the aft metal skin re-gauged to Ti-6Al-4V 0.30 mm plus IN625 0.25 mm over the last 0.12 m (0.484 kg against 1.024 kg drawn). Bill {{rc5.bill_c01}} incl. C01. Sections 9.1 to 9.12 are Rev F.1/F.2 theory and results (not rerun on G.2); 9.0 is the rc2c basis kept as history; 9.13 is the Rev G.0 detail. Earlier F.1 text: Rev G.2 rc2c structure basis is in 9.0: 28 kPa cap, up-fin-only case with a 24-ply patch (+0.104 kg) and a SAS sideslip limiter, 2.57 m fuselage, G.2 geometry checks (+0.115 kg over G.0), and the fin attachment re-checked on 16 to 18 % load scatter. Results in 9.7 to 9.12 below are Rev F.1/F.2 finite-element and hand checks, kept as the reference design and not rerun on G.2; 9.13 is the Rev G.0 detail. The Rev F.1 wing passes every finite-element load case at ultimate. The governing margin is the tip-fin root patch under fin side load (FIN+LC2) at MS {{j:struct:structlight/out/wing_trials_F1.json#1.MS_fin_min|x|2}} against a knocked-down allowable; with the CFD-derived fin load carrying 20 % scatter the Monte-Carlo gives P(MS<0) = {{j:struct:structlight/out/mc_sens.json#S1_xi034.mc.P_MS_lt_0|pct|0}}, which is a statement about the design basis (knock-down 0.55 and ultimate factor 1.5 already inside the allowable), not a failure probability. The structure mass is real but unproven: finite-element reruns exist for the wing patch and the fuselage hot tube, everything else is a hand check, and the amateur-workshop review adds back about 0.3 kg (0.8 kg worst case). The fuselage finite-element model does not yet mesh the 8.2 ft (2.5 m) Rev F fuselage.
 
-## 9.0 Rev G.2 rc2c: structure basis
+## 9.0a Rev G.2 rc7: structure delta (rc6 fin and gear changes, wheel-well FE, aft skin)
+
+Sources: <code>structure_wellfe/WELL_FE_REPORT.md</code> (structure thread 4, 2026-12-22; converged shell sub-model, CalculiX), <code>docs/revG/REV_G2_RC6.md</code> and <code>REV_G2_RC7.md</code>, <code>MASS_RECON_RC61.md</code>, <code>BUILD_STRUCTURE.md</code> 10.14 to 10.17. All values in 9.0a are hand-typed from those files (no JSON), except the bill. Bill {{rc5.bill_c01}} incl. C01 ({{g2c.bill}} ex-C01); MTOW P50 {{g2c.pol.p50}} policy / {{g2c.aud.p50}} audited; P(≤ 25 kg) {{g2c.pol.p_le25}} / {{g2c.aud.p_le25}}.
+
+**What the rc6 and rc7 books changed in structure.**
+
+| Item | rc7 | History |
+|---|---|---|
+| Tip fin | 235 mm straight up fin (same 0.0327 m²), down fins deleted, aft-only 16-ply patch under the fin root from y 0.15 m; failure probability 0.9 % (BUILD_STRUCTURE.md 10.14) | 24-ply patch +0.104 kg plus 40-ply solid plug +0.12 kg (G10, G17): +0.224 kg over an 8-ply patch, both removed in rc6 (G21); 3.1 % at 24 plies in 9.0 |
+| Wheel well and gear root | d3 wing-root gear: 56 mm round well, 12-ply lower-skin doubler plus 6-ply 24 mm rim, booked 0.075 kg (RC7 item 5) against the FE result of 0.049 kg both sides | 0.056 kg (BUILD_STRUCTURE.md 10.17); belly stowage variant c as fallback |
+| Pivot at x 1.74 m | Ti hat, 8 mm standoff, 360° belt band 0.8 × 20 mm (0.045 kg per airframe); saddle footprint at least 100 × 80 mm | saddle 60 × 50 mm rejected (peel, skin shear) |
+| Aft metal skin | Ti-6Al-4V 0.30 mm over x 1.85 to 2.45 m plus IN625 0.25 mm over the last 0.12 m: 0.395 + 0.089 = **0.484 kg** | CAD drew Ti 0.40 mm (x 1.85 to 2.00 m) and IN625 0.40 mm (x 2.00 to 2.57 m): 1.024 kg; the bill carried 0.354 kg of metal |
+| Fuselage shells (CAD against bill) | CAD 1.804 against bill 1.196 kg (+0.608) before the re-gauge; 1.11 kg after re-gauge and deleting FUS-401 to FUS-403 against bill shell rows 1.26 kg | |
+
+*TBL 9.0a Rev G.2 rc7 structure changes.*
+
+**Wheel-well sub-model (WELL_FE_REPORT.md).** The exposed wing box plan form (flank y 0.076 m to tip 0.283 m, leading edge to rear spar) is meshed in gmsh with every feature a conforming boundary: the rounded-rectangle well (56 × 56 mm, R 8 mm, lower skin only), the 12-ply doubler over x 2.03 to 2.14 m and y 0.06 to 0.18 m, the 24 mm rim, cap strips, the aft-only 16-ply fin patch, the fin slot, spar webs, hinge and slot ribs and the tip rib. CalculiX S4/S3 shells are used (quadratic S6/S8 broke equilibrium at knots, linear S3 gave mesh-noise stresses). Loads are rebuilt from the run_static cases: skin pressure (also on the 0.076 to 0.12 m strip, +17 % root load), elevon hinge force applied as spar forces (rear 1.406 F, front −0.406 F), tip-fin ultimate loads at 28 kPa (0.8 arm, swept-fin yaw moment, up fin only) and stowed-gear inertia 0.30 kg × ultimate n on the rim. The clamp is at the body flank y 0.076 m (the global model clamps at 0.12 m, inside the well, a 44 mm shorter arm). The failure index is the ply FI of the laminate with the 0.55 knock-down, judged at 2 mm or more from the well edge (point-stress criterion; the edge value is singular).
+
+| Mesh h near well | 2.5 mm | 1.6 mm | 1.0 mm | 0.7 mm |
+|---|---:|---:|---:|---:|
+| LC5 ring FI (2 to 10 mm from edge) | 0.705 | 0.801 | 0.852 | 0.842 |
+| LC2 ring FI | 0.503 | 0.566 | 0.602 | 0.596 |
+| FIN + LC3 ring FI | 0.341 | 0.329 | 0.344 | 0.330 |
+| LC5 edge FI (0 to 10 mm) | 0.927 | 1.007 | 1.238 | 1.361 (not converging) |
+
+*TBL 9.0b Mesh convergence of the well ring (WELL_FE_REPORT.md).* The ring converges to 1 to 2 % between 1.0 and 0.7 mm; the baseline without well also converges (LC5 0.89, 0.95, 0.93 at 10, 5, 3.5 mm).
+
+Results for the booked doubler (12 plies plus 6-ply rim), converged: **LC5 (servo stall) FI 0.85, MS +0.18**; LC2 0.60 (+0.67); LC4 0.54; LC8 0.50; LC1 0.17; FIN+LC3 0.33; FIN+LC2 0.25; FIN+LC8 0.17; LC3 0.10; upper skin over the well (plug) 0.26. LC5 is governing and is set by the DA 26 peak torque, not by q, so the 28 kPa cap does not relax it. Failure probability P(FI × scatter > 1), lognormal: LC5 22 % with σ 0.21 (the old MC total), 17 % with 17 % load sigma, 0.1 % if the stall load is deterministic (5 %); LC2 0.8 %; every other case below 0.1 %.
+
+| Doubler variant (LC5 ring FI, h 1.6 mm, × 1.06 for converged) | FI |
+|---|---:|
+| bare well | 1.28 (1.36 converged: FAILS) |
+| 6 plies | 0.94 |
+| **12 plies (booked)** | 0.78 |
+| 12 plies + rim | 0.80 (rim only lowers the edge FI from 1.18 to 1.01) |
+| 18 plies + rim | 0.68 |
+| clamp at y 0.060 m (softer root) | 0.87 (+9 %) |
+| rib 1 moved to y 0.15 m | 0.79 (no change) |
+| rib 1 deleted | 0.815, but FIN+LC3 near the root rises from 0.50 to 0.92 |
+
+*TBL 9.0c Sensitivity of the well (WELL_FE_REPORT.md).* Mass at 0.194 kg/m² per ply (doubler 8.3 × 10³ mm² after clipping at the flank): 6 plies 0.0097 kg per side, 12 plies 0.019, 18 plies 0.029, rim 0.005 per side; 12 plus rim = **0.049 kg both sides**. Going to 18 plies adds 0.039 kg both sides for about +0.2 on the LC5 margin. 6 plies leaves MS near 0 on LC5.
+
+::fig pf:cadasm/g2/oml3d/gear_d3/gear_d3_fig1.png | Gear d3 wing-root main gear and stowed wheel: the geometry the wheel-well sub-model carries (gear CAD sheet). | Source: cadasm/g2/oml3d/gear_d3/gear_d3_fig1.png (REPORT_GEAR_D3.md; WELL_FE_REPORT.md is text only, no figure supplied)
+
+**Verdict (structure thread): accept d3 for design, conditional.** 12-ply doubler plus rim, rib 1 notched or moved to y 0.15 m. The edge FI (0 to 2 mm) exceeds 1 (1.36 and rising) as a notch value; the 2 mm point-stress length is an assumed characteristic length for T700 laminates, so the **3-coupon bending test (125 N·m plus 600 N shear, MG-117 sheet notes) stays mandatory before release** and must report the strain at 2 mm from the well corner (pass below 0.55 × 7,600 microstrain); a failed coupon falls back to variant c (belly stowage) or 18 plies. Not modelled: foam, the bulge shell and door as structure (conservative), bond-line peel at the doubler drop-off, buckling. The root band y < 0.096 m shows FI 1.15 on LC5, which is clamp-adjacent and not a well result (global shell 0.58 at y 0.12 m); **the flank joint where the skin enters the fuselage ring needs its own check.** Rib 1: the FE says move it to y 0.15 m or notch it with 6-ply flanges and never delete it; the CAD thread's position that the root rib is the wing end closure and the hinge rib at 0.132 m notches by default is in 17.0a (not agreed).
+
+**Fin-zone disagreement (not resolved).** FIN+LC2/LC8: the upper skin at x 2.18 m, y 0.19 m (forward of the aft patch, 8-ply cap strip) gives FI 1.3 to 1.4 in the well sub-model (1.0 mm mesh, noisy, not converged) against 0.62 in the global shell. Rerun finfit_g with the new load set before trusting either; the sub-model uses the ultimate 57.7 N·m (old CFD × 28/59 × 0.8) against the CFD note's 17.1 / 15.9 N·m flight root bending at 3° sideslip, and the design sideslip is not stated.
+
+**Pivot at x 1.74 m (WELL_FE_REPORT.md job 2, hand `pivot_hand.py`).** Saddle 60 × 50 mm: bond shear MS +1.2 but peel MS −0.12 (roll 77 N·m plus 578 N × 8 mm) and skin shear at the saddle edge 59 MPa against 49.5 MPa allowable (MS −0.16, one more 0.45 mm ply needed). Saddle 100 × 80 mm: peel +2.7, skin shear +1.25, bond +8; 120 × 100 mm: +5.9, +2.35, so the footprint must be at least 100 × 80 mm (or a 60 × 50 mm hat on a 100 × 80 mm doubler); the CAD pivot report adopts 100 × 80 mm for MG-110 and MG-114. The shell FE (0.4 mm shell R 96.6 mm, 0.8 × 20 mm 7075 band, rigid saddle) is singular at a small rigid patch edge (FI 28 to 135, mesh dependent; band stress 3.1 GPa is a point-load artefact), so it rejects the 60 × 50 mm rigid hat on a bare shell and offers no margin for the 100 × 80 mm one: **needs a deformable hat model and a rerun**. Hat pedestal bending (8 mm, Ti 1 mm wall) and the band as ovalisation stiffener are not yet checked.
+
+**Aft skin design (REV_G2_RC7.md; hand checks, not FE).** Skin temperature in flight about 300 K (shield outer face 705 K, 5 mm gap with air 8 W/m²K plus radiation about 8, external h about 430 W/m²K at Mach 1.05, 8 km); bare petals at 1,500 K, 3 mm from the skin, give about 590 K quasi-steady, so Ti-6Al-4V (good to about 750 K) suffices and IN625 is needed only for the post-burn ground soak at the nozzle. External pressure on the cylinder (r 65 mm, t 0.30 mm Ti, rings at 2.15, 2.30, 2.45 m, spacing 0.15 m): p<sub>cr</sub> about 52 kPa against 28 kPa × 1.5 = 42 kPa, and the real differential is far smaller because the cavity is vented. Thermal buckling needs a free end: the skin is fixed at x 2.00 m and free at the tail (ABM sliding rear mount). The sizing thread's FE-proven gauges were Ti 0.30 mm and IN625 0.25 mm (structlight LEVERS.md), not the 0.40 mm the CAD drew; the 1.07 lb (0.484 kg) design saves 1.19 lb (0.54 kg) against the drawing, and **if CAD keeps 0.40 mm IN625 the bill is 0.54 kg low**.
+
+**Open (structure).** (1) 3-coupon test of the doubler (and the round hole with 24 mm rim, not the square hole drawn); (2) flank joint check; (3) deformable pivot hat model at 100 × 80 mm; (4) fin-zone FE disagreement; (5) rib 1 position agreement with CAD; (6) wheel-well doubler booked 0.075 kg against 0.049 kg FE, 0.026 kg slack unbooked; (7) outboard elevon servo bay (17.0a) and the heat soak of the X10 servos behind the 62 % spar; (8) aft skin re-gauge in CAD.
+
+## 9.0 Rev G.2 rc2c: structure basis (history for the fin patch and fuselage rows; rc7 values are in 9.0a)
 
 Source: structure thread, branch of PR #76, <code>structbuild/BUILD_STRUCTURE.md</code> sections 10.1 to 10.9 (Rev G.0 delta, G.2 geometry checks 2026-12-22), <code>docs/revG/REV_G2_SOURCE_CONFLICTS.md</code>, <code>docs/revG/LEVER_TRACKER.md</code>. The sections 9.1 to 9.12 are the load-case, laminate, shell and joint theory with Rev F.1/F.2 results kept as the reference design (labelled where they appear); 9.13 holds the Rev G.0 delta in detail. What changed for Rev G.2 rc2c:
 
@@ -24,7 +78,7 @@ Source: structure thread, branch of PR #76, <code>structbuild/BUILD_STRUCTURE.md
 |---|---|---|
 | Dynamic-pressure cap | 28 kPa (587 psf), held by SAS and flight plan; dash q is 24 to 27 kPa at Mach 1.05, 8 to 9 km | 59 kPa fin-load point at Mach 1.1, 3 km (F.2) |
 | Fin case | up fin only (down fins deleted), scaled by 28/59 = 0.475 | both fins, 8-ply patch, MS −0.55 (F.2 q) |
-| Up-fin root patch | **24 plies, +0.104 kg total** (MS +0.43), SAS sideslip or fin-load limiter required | 8 plies (G.0/G.1 bill); 16 plies (−0.04 kg) is the fallback if the G.0 sideslip CFD load is low |
+| Up-fin root patch (rc2c; replaced in rc6 by the aft-only 16-ply patch, 9.0a) | **24 plies, +0.104 kg total** (MS +0.43), SAS sideslip or fin-load limiter required | 8 plies (G.0/G.1 bill); 16 plies (−0.04 kg) is the fallback if the G.0 sideslip CFD load is low |
 | Fin-load scatter | 16 to 18 % six-DOF scatter (σ(ln FI) 0.19 at 17 %) now replaces the 25 % CFD-scaled assumption | 25 % (BUILD_STRUCTURE.md 10.6, 10.7) |
 | Fuselage | 2.57 m; body radius ≤ 98.6 mm; tail 75.6 mm over x 2.1 to 2.3 m | 2.5 m (G.0/F.2) |
 | Aft module shell | module shell as structural aft body conditional (−0.07 kg net: deletes the 0.35 kg Ti tube, adds 0.28 kg) | Ti Z5 tube kept (F.2, G.0) |

@@ -12,16 +12,52 @@ reqs: [R5]
 ---
 ::key Avionics group in bill, Rev G.1 (history) | {{j:base:analysis/revG1_budget.json#groups.5.kg|kg|2}}
 ::key Avionics group, Rev G.0 and F.2 (comparison) | {{j:base:analysis/revG_budget.json#groups.5.kg|kg|2}} and {{j:base:analysis/revF2_budget.json#groups.5.kg|kg|2}}
-::key Net avionics change booked in Rev G.2 (G15) vs the G.0 set | -0.056 kg (hand-typed, avionics_f/G2_AVIONICS_FIRM.md, REV_G2F_PREP.md)
+::key Net avionics change booked in Rev G.2 rc6.1 (G22, Y97) vs the G.0 set | +0.079 kg (hand-typed, avionics_f/G2_RC6_AVIONICS.md, REV_G2_RC6.md rc6.1)
+::key Avionics change vs the rc5/rc6 booking (G15 -0.056 kg) | +0.135 kg (rudder servos +0.080, three separate 8 V rails +0.055)
+::key Credible after bench, not booked | -0.106 kg (-0.202 kg with all gates; G2_RC6_AVIONICS.md)
+::key Net avionics change booked in rc2c (G15, history, superseded by G22) | -0.056 kg (hand-typed, avionics_f/G2_AVIONICS_FIRM.md, REV_G2F_PREP.md)
 ::key Gated avionics savings, not booked | -0.26 kg after bench tests, -0.36 kg with all gates (REV_G2F_PREP.md)
 ::key Net avionics and engine-control change vs the G.0 bill, Rev G.0 (history) | -0.151 kg (hand-typed, avionics_f/G0_AVIONICS.md)
 ::key Net avionics change vs Rev E.6 rows (with harness) | {{j:avi:avionics_f/out/levers.json#net_with_harness|kg|2}}
 ::key Average electrical load | {{j:avi:avionics_f/out/levers.json#energy.P_avg|x|0}} W
 ::key Pack energy margin (usable / need) | {{j:avi:avionics_f/out/levers.json#packs.(3, 1).Wh_use|x|1}} Wh / {{j:avi:avionics_f/out/levers.json#E_need|x|1}} Wh
-::status Rev G.2 rc2c books the firm avionics set of 14.0: five KST X10 servos for the elevons and chute door, harness 0.346 kg, controller for the 8 % rating and staged valves, net −0.056 kg (G15, REV_G2F_PREP.md); further −0.26 kg is gated on bench tests BT-01 to BT-06 and the range tests (−0.36 kg with every gate). Servo margins at the 28 kPa cap are 1.17 to 4.7 (14.0). Sections 14.1 to 14.7 (architecture, hinge-moment and power theory, F.2 COTS audit) are Rev F.2/E.6 reference; 14.8 to 14.13 are Rev G.0 material (own engine controller, packaging options A/B, 15 km links) that the G.2 set refines. Rev G adds an engine controller, a reheat pump and igniters, a nozzle actuator and a second look at links and packaging. The net avionics and engine-control change against the G.0 bill is −0.151 kg (hand-typed from G0_AVIONICS.md; all masses ASSUMED COTS-class). The avionics group is {{j:base:analysis/revG1_budget.json#groups.5.kg|kg|2}} in G.1 ({{j:base:analysis/revG_budget.json#groups.5.kg|kg|2}} in G.0, {{j:base:analysis/revF2_budget.json#groups.5.kg|kg|2}} in F.2). Three consequences of the altitude and the 28 kPa cap: the links run at a 15 km racetrack with ELRS 900 MHz at +32 dB and the DJI O4 needing a tracking patch; the hinge torque falls with q so the outboard servo margin recovers (14.10); and nothing fits inside the body, so avionics need an external pod or swell that must also host the nose gear (14.9). The detailed servo, power, link and harness blocks of 14.1 to 14.7 are still the F.2 model outputs and are labelled as such.
+::status Rev G.2 rc7 books the **rc6.1 firm avionics set (G22)**: net +0.079 kg against the G.0 set, +0.135 kg against the rc5/rc6 booking of −0.056 kg (two rudder X10 servos +0.080 kg, three separate 8 V rails +0.055 kg); credible after bench −0.106 kg, all gates −0.202 kg, none booked; dual canard servos (+0.060 kg) not booked although +15° canard uses 56 of 60° of X10 travel. Bill {{rc5.bill_c01}} incl. C01. The average load is 45.5 W against a 29.7 Wh need and 37.2 Wh usable (14.0a). 14.0 (rc2c) and 14.1 to 14.13 are history where they differ. Earlier text: Rev G.2 rc2c books the firm avionics set of 14.0: five KST X10 servos for the elevons and chute door, harness 0.346 kg, controller for the 8 % rating and staged valves, net −0.056 kg (G15, REV_G2F_PREP.md); further −0.26 kg is gated on bench tests BT-01 to BT-06 and the range tests (−0.36 kg with every gate). Servo margins at the 28 kPa cap are 1.17 to 4.7 (14.0). Sections 14.1 to 14.7 (architecture, hinge-moment and power theory, F.2 COTS audit) are Rev F.2/E.6 reference; 14.8 to 14.13 are Rev G.0 material (own engine controller, packaging options A/B, 15 km links) that the G.2 set refines. Rev G adds an engine controller, a reheat pump and igniters, a nozzle actuator and a second look at links and packaging. The net avionics and engine-control change against the G.0 bill is −0.151 kg (hand-typed from G0_AVIONICS.md; all masses ASSUMED COTS-class). The avionics group is {{j:base:analysis/revG1_budget.json#groups.5.kg|kg|2}} in G.1 ({{j:base:analysis/revG_budget.json#groups.5.kg|kg|2}} in G.0, {{j:base:analysis/revF2_budget.json#groups.5.kg|kg|2}} in F.2). Three consequences of the altitude and the 28 kPa cap: the links run at a 15 km racetrack with ELRS 900 MHz at +32 dB and the DJI O4 needing a tracking patch; the hinge torque falls with q so the outboard servo margin recovers (14.10); and nothing fits inside the body, so avionics need an external pod or swell that must also host the nose gear (14.9). The detailed servo, power, link and harness blocks of 14.1 to 14.7 are still the F.2 model outputs and are labelled as such.
 
 
-## 14.0 Rev G.2 rc2c: the firm avionics set
+## 14.0a Rev G.2 rc7: the rc6.1 firm set (G22) and what moved since 14.0
+
+Source: <code>avionics_f/G2_RC6_AVIONICS.md</code> (DRAFT REV A, rc6 check on G2E, 2026-12-22), <code>docs/revG/REV_G2_RC6.md</code> (rc6.1, 22:45Z), <code>MASS_RECON_RC61.md</code>, <code>REV_G2_RC7.md</code>; cadasm/g2/REPORT_G2_PART_SET.md for the CAD stations. Hand-typed; prices ASSUMED except where sourced.
+
+| # | Check | Result |
+|---|---|---|
+| 1 | FPV blister at x 0.99 m | **confirmed**: canard trailing edge x 0.832 m, tip y 0.214 m; camera dz about 0.095 m over the canard plane; down angle 31°, side angle 54°; 155° ultra-wide gives half FOV 67.5° H and 38° V, so the canard is in view with 5 to 12° margin at 6° boresight tilt; harness runs H22/H23 shorten from 0.75 to 0.65 m; GNSS at x 0.35 m is 0.64 m away (needs 0.35 m); no 1.3 GHz VTX carried |
+| 2 | Elevon X10 at x 2.20 m behind the 62 % spar | torque **confirmed**: inboard need 1.99 N·m, X10 at 3:1 gives 3.39 (margin 1.70); **fit and heat flagged**: at x/c 0.67 the section is only 9 to 10 mm thick (interior 7 to 8 mm), so a 10 mm X10 does not bury there; move ahead of the spar (x ≤ 2.14 m) or accept a 2 to 3 mm bulge; X10 limit 65 °C, blanket 48 mm away, post-shutdown ground heat soak unestimated (BT-05) |
+| 3 | Canard +15° | torque **confirmed** (2.2 N·m per panel at 140 kt against 3.16 N·m; flutter case 2.71 N·m needs a lever ≥ 2.8:1); **travel is the limit**: −5 to +15° is 20° × 2.8 = 56° of the rated 60°; X10 PWM travel (120° typical, unpublished) is a new gate BT-01b; fallback two X10 per panel at 1.4:1 (+0.060 kg, also fail-operational landing) |
+| 4 | Gear sequencing | two main X10 Pro (8.4 V, worm drive), nose ER-150, six knuckle and down-lock switches; sequence: weight off wheels and airspeed above 130 kt, 0.5 s brake tap, check knuckle unlocked, retract, uplock within 8 s else abort with a "gear stuck" flag; 2 × 3 A + 3 A = 9 A peak on its own 8 V rail (ASSUMED), 0.22 Wh per cycle; separate from the flight-servo rail so a stall cannot brown out the landing SAS; new connector J33 |
+| 5 | Rudders, yaw damper, pitch SAS | rudders: two X10 at 3:1 (3.39 N·m vs 2.8 needed, hinge coefficient 0.01/deg ASSUMED, 0.016 m² rudder); the fin root is 4.8 mm thick, so a 6 mm blister (about 4 cm² in total, screening +20 to 26 N) or yaw by elevon differential is **open (CAD/CFD decision)**; pitch SAS: landing CG is 0.03 m aft of the neutral point, time to double about 0.3 s (ASSUMED), IMU 1 kHz, loop 400 Hz, sensor-to-servo ≤ 8 ms, servo lag 15 to 30 ms, total delay ≤ 40 ms (22° of phase at 2.5 Hz crossover); BT-03 ≥ 10 Hz at 3° load; six pitch-rate sources (two flat FCs, four IMUs, two CAN gyros, 2oo3 median) |
+| 6 | Layout L in the CAD | confirmed with two corrections: the two engine-controller boards belong ahead of the engine face (x 1.30 to 1.43 m, 5 mm boards in the 8 to 10 mm gap); the two air-data nodes belong at the nose (x 0.10 to 0.20 m) |
+| 7 | Power | P<sub>avg</sub> 45.5 W (43.7 + rudder X10 0.5 + second FC 1.0 + gear logic 0.3); 25 min × 1.5 = 28.4 Wh + gear 1.0 + 0.3 = **29.7 Wh against pack A 3S P42A 37.2 Wh usable (1.25)**; pack B 3S P28A return loads 15 min at 34 W: 13.4 Wh against 26.0 Wh (1.9); engine pack 21.1 Wh against 3S P28A 26.0 Wh; peaks about 10 A flight rail, 9 A gear rail |
+
+*TBL 14.0c The rc6 avionics check (G2_RC6_AVIONICS.md).*
+
+| Ledger vs the G.0 set | kg |
+|---|---:|
+| G15 ledger carried at rc2c to rc6 (X10 set −0.106, harness −0.010, controller +0.060) | −0.056 |
+| Rudders R1: two X10 plus levers | +0.080 |
+| Three separate 8 V rails R2 (the one-buck lever S7 reversed) | +0.055 |
+| **Booked in G22 (Y97)** | **+0.079** |
+| R3 dual canard servo, optional, not booked | +0.060 |
+| Credible after bench (canard X10, pack B, no S4/S5) | −0.106 |
+| All gates | −0.202 |
+
+*TBL 14.0d Avionics mass ledger at rc6.1.* The recovery candidate R6 (battery −15 %, 0.075 kg) was checked in rc7 and **rejected**: pack A is a P42A at 3S (37.2 Wh usable against 29.7 Wh needed), and the next smaller choice (P28A, 26.0 Wh) fails. R7 harness 0.34 to 0.29 kg stays a bench item (BT-06 weigh), R2 elevon lead balance is not verified (10.0a). The harness is also affected by the CAD move of the FPV blister (x 1.10 to 0.99 m) and VTX (x 0.955 m) and by the chute pack at x 1.04 to 1.26 m (14.0 harness stations); ECU and engine pack sit with the engine group, whose booked mass is 5.00 kg (P01).
+
+::fig pf:avionics_f/figs/fig8_g0_package.png | Avionics packaging, layout L (avionics thread; the rc6 stations are in the table above). | Source: avionics_f/figs/fig8_g0_package.png
+::fig pf:avionics_f/figs/fig2_servos.png | Servo selection and torque margins. | Source: avionics_f/figs/fig2_servos.png (avionics thread)
+::fig pf:avionics_f/figs/fig4_power_tree.png | Power tree: packs, rails and loads (F.2 figure; rc6 adds the three 8 V rails and the gear rail). | Source: avionics_f/figs/fig4_power_tree.png
+::fig pf:cadasm/g2/part_set/drawings/D-190.pdf | Rev G.2 CAD sheet D-190, avionics, servos and power assembly (part set rc6, being revised). | Source: cadasm/g2/part_set/drawings/D-190.pdf (PR #96)
+
+## 14.0 Rev G.2 rc2c: the firm avionics set (history where 14.0a differs)
 
 Source: <code>avionics_f/G2_AVIONICS_FIRM.md</code> (DRAFT REV A, Rev G.2 layout L, 2.57 m body, 2026-12-22) and the booking in <code>docs/revG/REV_G2F_PREP.md</code> (11:05Z, item G15). All numbers in this subsection are hand-typed from those files unless a fact is cited; masses outside the vendor datasheet items are COTS-class estimates.
 
@@ -55,7 +91,7 @@ Source: <code>avionics_f/G2_AVIONICS_FIRM.md</code> (DRAFT REV A, Rev G.2 layout
 | S7 | One 8 V buck | −0.020 | gated |
 | | **Gated total** | −0.26 kg after bench tests; −0.36 kg with all gates (REV_G2F_PREP.md) | not booked |
 
-*TBL 14.0b G.2 avionics ledger.* These replace the 0.19 to 0.32 kg range quoted for the avionics item in <code>MASS_LIST_G2.md</code>. The booked −0.056 kg is already in the bill of {{g2c.bill}}; the gated values are mass levers with bench evidence required.
+*TBL 14.0b G.2 avionics ledger.* These replace the 0.19 to 0.32 kg range quoted for the avionics item in <code>MASS_LIST_G2.md</code>. The −0.056 kg of rc2c was in that bill; at rc7 the booking is +0.079 kg (14.0a, bill {{g2c.bill}} ex-C01); the gated values are mass levers with bench evidence required.
 
 **Links at the 8 km dash (HIGH_ALT_LINKS.md, preliminary).** The ranges in 14.12 are for the Rev G.0 15 km racetrack; the 20 km slant-range study gives ELRS 900 MHz +30 dB, DJI O4 stock ground antenna −3.7 dB (does not close), O4 with a 14 dBi patch on the tracker +7 dB before a 5 to 10 dB derate, 1.3 GHz analog 2 W with a 10 dBi ground antenna about +11 dB. Plan: control and MAVLink on ELRS 900; video on the O4 with the antenna tracker; optional 1.3 GHz fallback (+0.19 kg, US amateur licence). Cold at −43 °C ISA at 9 km is a descent and glide case only; the engine pack stays isolated for the relight and JetCat altitude relight is unproven.
 

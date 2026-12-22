@@ -11,16 +11,53 @@ links: [performance, mass, fuel_thermal, revg]
 reqs: [R3, R5, R6]
 ---
 ::key Reheat module booked, Rev G.2 rc2c (R-lite, G16) | {{g2c.module}}
-::key P(dash) M1.05, 8 km, mid Reynolds, rc2c: 6 % rating / R-lite | {{g2c.dash.a.h8.mid}} / {{g2c.dash.b.h8.mid}}
+::key P(dash) M1.05, 8 km, mid Reynolds, rc7 drag basis (409 N booked, +10 N tail carried), 6 % rating | {{rc5.dash.a.mid}}
+::key Dash drag at 8 km booked, rc7 (CFD basis, tail growth not in the CFD) | {{rc5.drag8}} N (+10 N carried)
+::key Joint P(dash) × P(≤ 25 kg) × rig priors, rc7, policy / audited | {{rc5.joint.k10.a.mid.pol}} / {{rc5.joint.k10.a.mid.aud}}
+::key Per attempt including fuel (adequacy {{rc7.adeq}}), rc7, policy / audited | {{rc7.attempt.pol}} / {{rc7.attempt.aud}}
+::key P(dash) M1.05, 8 km, mid Reynolds, rc2c (history, older drag basis): 6 % rating / R-lite | {{g2c.dash.a.h8.mid}} / {{g2c.dash.b.h8.mid}}
 ::key Engine and installation group, Rev G.1 bill (history) | {{mass.engine}}
 ::key Reheat module M6 net of relight and controller, Rev G.1 (history; hand-typed from REV_G1.md) | 3.32 kg
 ::key Wet/dry thrust ratio, M1.1, 9 km, 2000 K (deck) | {{j:ceng:customengine/out/p550.json#geo.9000.ratio|x|2}}
 ::key Reheat fuel flow, 9 km (model) | {{j:ceng:customengine/out/p550.json#fuel.mf_ab_g_s|x|1}} g/s
 ::key ABM-1 module, Rev G.2 provisional (history, superseded by rc2c G16) | {{g2.module}}
 ::key P(dash) M1.05, 8 km, Rev G.1 (history), none / mid / full Reynolds loss | {{gd.bill.none}} / {{gd.bill.mid}} / {{gd.bill.full}}
-::status Rev G.2 rc2c propulsion is one JetCat P550 with the ABM-1 R-lite afterburner module ({{g2c.module}} booked; 6 % rating from light-off, 8 % for the dash seconds, 20 s burn lit at Mach 0.9) for a Mach 1.05 dash at 8 km; booking, gates and layout are in 6.0. Dash P(T/D ≥ 1) at 8 km, mid Reynolds weight, is {{g2c.dash.a.h8.mid}} with the 6 % rating alone and {{g2c.dash.b.h8.mid}} with R-lite. Nothing has run on hardware: three gates (A burner stand, B rating, cold-flow nozzle Cv) decide whether the numbers are real. Sections 6.1 to 6.7 are theory valid for any revision; the dash and joint tables in 6.8 and 6.9, the M5/M6 module of 6.10 and the Round 1 and 2 ABM-1 text of 6.12 are Rev G.0/G.1/G.2-provisional history and carry their revision in the heading or caption. The P1000 of Rev F.2 is kept in 6.11 as the reference design.
+::status Rev G.2 rc7 propulsion is one JetCat P550 booked at **5.00 kg** (datasheet 4.9 kg including ECU and pump, +0.10 kg tolerance; the GL variant at 5.305 kg would be +0.305 kg) with the ABM-1 R-lite module ({{g2c.module}}; 6 % rating, 8 % for the dash seconds, 20 s burn lit at Mach 0.9) for a Mach 1.05 dash at 8 km. At the rc7 drag basis (booked {{rc5.drag8}} N at 8 km plus 10 N for the ABM-1 tail growth the CFD skin lacks) P(dash) is {{rc5.dash.a.mid}} at the 6 % rating, the joint with mass and rig priors {{rc5.joint.k10.a.mid.pol}} policy / {{rc5.joint.k10.a.mid.aud}} audited, and the per-attempt figure including fuel {{rc7.attempt.pol}} / {{rc7.attempt.aud}}. Nothing has run on hardware: three gates (A burner stand, B rating, cold-flow nozzle Cv) decide whether the numbers are real. The dash and joint numbers of 6.0 (rc2c) are on the superseded chain basis (x1.87). Earlier text: Rev G.2 rc2c propulsion is one JetCat P550 with the ABM-1 R-lite afterburner module ({{g2c.module}} booked; 6 % rating from light-off, 8 % for the dash seconds, 20 s burn lit at Mach 0.9) for a Mach 1.05 dash at 8 km; booking, gates and layout are in 6.0. Dash P(T/D ≥ 1) at 8 km, mid Reynolds weight, is {{g2c.dash.a.h8.mid}} with the 6 % rating alone and {{g2c.dash.b.h8.mid}} with R-lite. Nothing has run on hardware: three gates (A burner stand, B rating, cold-flow nozzle Cv) decide whether the numbers are real. Sections 6.1 to 6.7 are theory valid for any revision; the dash and joint tables in 6.8 and 6.9, the M5/M6 module of 6.10 and the Round 1 and 2 ABM-1 text of 6.12 are Rev G.0/G.1/G.2-provisional history and carry their revision in the heading or caption. The P1000 of Rev F.2 is kept in 6.11 as the reference design.
 
-## 6.0 Rev G.2 rc2c: what the propulsion section now books
+## 6.0a Rev G.2 rc7: engine group, drag basis and headline
+
+Sources: <code>docs/revG/REV_G2_RC7.md</code> (G23, 2026-12-22), <code>MASS_RECON_RC61.md</code>, JetCat P550 PRO datasheet and the PRO Engines 2024 table (jetcat.de, as quoted in RC7), <code>customengine/abm/</code> (CG_ITEMS.md, REPORT_ABM_R2.md, ABM material files). Hand-typed except the facts cited. Bill {{rc5.bill_c01}} incl. C01 ({{g2c.bill}} ex-C01).
+
+| Row | Change | Evidence |
+|---|---|---|
+| P01 engine group | 5.40 → **5.00 kg** (−0.40 kg) | datasheet weight 4,900 g including ECU, fuel pump, two solenoids, post filter, spark and EGT probe; PRO table P550-PRO-GH 4.9 kg, GL 5.305 kg; the earlier booking was 4.90 + 0.5 "ASSUMED"; +0.10 kg (2 %) kept for weighing tolerance; the P04/P05 externals are separate rows; **gate: weigh on receipt** |
+| T91 tailpipe sleeve | −0.081 kg | ABM-1 removes the stock 0.5 m tail pipe (credit −0.354 kg inside P08) and carries its own 4 mm fibre, 2 mm aerogel and 0.2 mm shield |
+| H01 hot-section increment | −0.106 kg | the row was the P1000-era "gas pipe + Ti/IN625 skin + 4 mm blanket" re-estimate; liner, shield and insulation are in P08 and the aft metal skin is sized separately (9.0a) |
+| Y94 pod rim caps | −0.12 kg | no belly pod in layout L (CAD FUS-401 to FUS-403 are derived from the bill row) |
+| S41 fuller aft body | +0.05 kg (restored) | the part-set skin lacks the ABM-1 tail growth of +18.4 mm radius for the 127 mm module, about 0.035 m² of 0.30 mm Ti = 0.046 kg |
+| Net G23 | −0.707 kg (−0.757 kg before S41 was restored) | each checked against a source |
+
+*TBL 6.0a Propulsion-side mass rows of the rc7 recovery (G23).* Not double counts (checked): Y90 with A1 (engine pack against the F.2 row correction) and the down fins (already netted in S40).
+
+**Headline (rc7, k 1.025 = 409 N + 10 N, 6 % rating, Mach 1.05, 8 km, flame 0.85, wall 0.99, efficiency 0.92).** MTOW P50 {{g2c.pol.p50}} policy / {{g2c.aud.p50}} audited; P(≤ 25 kg) {{g2c.pol.p_le25}} / {{g2c.aud.p_le25}}; P(dash) {{rc5.dash.a.mid}}; joint ex-fuel {{rc5.joint.k10.a.mid.pol}} / {{rc5.joint.k10.a.mid.aud}}; per attempt including fuel (adequacy {{rc7.adeq}}) {{rc7.attempt.pol}} / {{rc7.attempt.aud}}. If the engine group is 0.305 kg heavier (GL) P(≤ 25 kg) falls by about 10 points; the rc7 table before the fuel and S41 corrections gave P(≤ 25) 71 / 91 % at the 5.15 kg fuel load.
+
+| Case (RC7 table before the 23:15Z update; policy / audited) | P(≤ 25 kg) | Joint ex-fuel | Per attempt incl. fuel (×0.80) |
+|---|---|---|---|
+| rc6.1 (history) | 43 / 70 % | 33 / 54 % | 27 / 43 % |
+| rc7, first pass (fuel 5.15 kg, S41 deleted) | 71 / 91 % | 55 / 71 % | 44 / 57 % |
+| rc7 first pass with engine at 5.305 kg | 61 / 86 % | 47 / 66 % | 38 / 53 % |
+| rc7 first pass if the whole 0.5 kg P01 cushion comes back | 54 / 81 % | 42 / 63 % | 34 / 50 % |
+
+*TBL 6.0b rc7 sensitivities (REV_G2_RC7.md first table; the headline above is the 23:15Z update, which supersedes these rows).*
+
+**Drag basis.** The booked dash drag is 409 N at 8 km on the CFD basis (rc4 205 to 213 N pressure on the study2 long skin; rc5 jet-on 409 N), with the earlier chain x1.87 of 6.0 as history. rc4 listed "tail +3 to +10 N" as outside the CFD, and the ABM-1 tail growth is not in <code>skin_G2_long.json</code>, so rc7 carries **+10 N** (LEVER_TRACKER GX2, about −8 dash points at the old margin) until the drag-cut CFD runs the grown tail; the d3 gear dash drag (gear_d3 and the gear_d3b leg cover 17.7 mm) is also open. Straight 235 mm fin +2 N (CFD +2.3 N) is noted, not applied. Each 1 % of drag is about 3.3 dash points at mid Reynolds at the older margin (revg_mc sensitivity).
+
+**ABM-1 module in the G.2 tail.** The module is booked at x 2.16 m (G18, centroid; it ends at 2.57 m and the P08 row had been at 2.60 m beyond the tail). The CG-item list is in <code>customengine/abm/CG_ITEMS.md</code> (module net 2.956 kg); the aft metal skin over the module is the Ti-6Al-4V 0.30 mm / IN625 0.25 mm design of 9.0a.
+
+::fig pf:customengine/abm/figG1_g2_tail.png | ABM-1 127 mm module in the G.2 tail skin (afterburner thread; the rc7 CAD skin lacks the +18.4 mm tail growth for the module). | Source: customengine/abm/figG1_g2_tail.png
+::fig pf:customengine/abm/figs/figA2_thermal.png | Module thermal screen (afterburner thread, Round 2): liner and skin temperatures. | Source: customengine/abm/figs/figA2_thermal.png
+
+## 6.0 Rev G.2 rc2c: what the propulsion section now books (history where 6.0a differs)
 
 **Baseline (this subsection supersedes the Rev G.0/G.1 figures further down).** One JetCat P550 with the ABM-1 R-lite afterburner module, run at a 6 % rpm rating from light-off and an 8 % rating for the dash seconds only (about 8 to 10 s, Gate B), nozzle discharge coefficient 0.99 assumed (cold-flow test pending), 2000 K reheat, **20 s burn limit, lit at Mach 0.9** (burn_time study R3.5 in <code>customengine/abm</code>, afterburner thread, 2026-12-22). Dash Mach 1.05 at 8 km. Booked module mass **{{g2c.module}}** (G16, unconditional; includes 0.10 kg relight and a 0.05 kg engine-controller allowance; 2.80 kg if the rig-gated items clear). Fuel for the 20 s burn is in the {{g2c.tank}} tank of section 15.
 
@@ -29,11 +66,11 @@ reqs: [R3, R5, R6]
 | Engine | one P550, 6 % rating, 8 % for the dash seconds (R-lite) | 6 % only (G.0, G.1); P1000, no reheat (F.2) |
 | Module mass booked | {{g2c.module}} | 3.32 kg (G.1 M6 plus controller); 3.025 kg (G.2 provisional, ABM-1 with O6) |
 | Burn limit and light-off | 20 s, lit at Mach 0.9 | 18 s (G.0 follow-up); 15 s (six-DOF G.0); 13 to 15 s flown |
-| Chain drag at Mach 1.05 | {{g2c.D9}} at 9 km, {{g2c.D8}} at 8 km (chain increment x1.87, CFD-calibrated, k = {{g2c.k}}) | 357 N at 9 km (G.0 chain, before CFD); {{g2c.drag_f2}} at 9 km for F.2 |
-| Bill, ex-C01 | {{g2c.bill}} (+0.55 kg C01 held) | see section 11B for the G.0 and G.1 bills |
-| P(MTOW ≤ 25 kg) | {{g2c.pol.p_le25}} policy growth (P50 {{g2c.pol.p50}}); {{g2c.aud.p_le25}} audited growth (P50 {{g2c.aud.p50}}) | 52 to 57 % (G.2 provisional) |
+| Chain drag at Mach 1.05 (rc2c chain basis, superseded by the CFD-basis 409 N of 6.0a) | {{g2c.D9}} at 9 km, {{g2c.D8}} at 8 km (chain increment x1.87, CFD-calibrated, k = {{g2c.k}}) | 357 N at 9 km (G.0 chain, before CFD); {{g2c.drag_f2}} at 9 km for F.2 |
+| Bill | rc7: {{rc5.bill_c01}} incl. C01 ({{g2c.bill}} ex-C01; 0.53 kg C01) | rc2c bill was earlier; see section 11B for the G.0 and G.1 bills |
+| P(MTOW ≤ 25 kg) | rc7: {{g2c.pol.p_le25}} policy growth (P50 {{g2c.pol.p50}}); {{g2c.aud.p_le25}} audited growth (P50 {{g2c.aud.p50}}) | 52 to 57 % (G.2 provisional); rc6.1 43 / 70 % |
 
-**Dash and joint probability (Mach 1.05, 8 km, mid Reynolds weight)** from the rc2c chain (<code>revG2/out/rc2.json</code>, <code>docs/revG/REV_G2_RC2.md</code>): P(T/D ≥ 1) is {{g2c.dash.a.h8.mid}} with the 6 % rating and {{g2c.dash.b.h8.mid}} for R-lite (no Reynolds loss {{g2c.dash.b.h8.none}}, full {{g2c.dash.b.h8.full}} for R-lite). Median T/D {{g2c.td.a.h8.mid}} and {{g2c.td.b.h8.mid}}. The joint with the mass cap and the rig priors (flame 0.85, wall 0.99, efficiency 0.92) is {{g2c.joint.a.h8.mid.pol}} (6 %, policy growth) and {{g2c.joint.a.h8.mid.aud}} (6 %, audited growth); {{g2c.joint.b.h8.mid.pol}} and {{g2c.joint.b.h8.mid.aud}} for R-lite. The headline for the propulsion choice is therefore the R-lite joint, and it depends on three unproven things (below).
+**Dash and joint probability (rc2c chain basis, history; rc7 values are in 6.0a) (Mach 1.05, 8 km, mid Reynolds weight)** from the rc2c chain (<code>revG2/out/rc2.json</code>, <code>docs/revG/REV_G2_RC2.md</code>): P(T/D ≥ 1) is {{g2c.dash.a.h8.mid}} with the 6 % rating and {{g2c.dash.b.h8.mid}} for R-lite (no Reynolds loss {{g2c.dash.b.h8.none}}, full {{g2c.dash.b.h8.full}} for R-lite). Median T/D {{g2c.td.a.h8.mid}} and {{g2c.td.b.h8.mid}}. The joint with the mass cap and the rig priors (flame 0.85, wall 0.99, efficiency 0.92) is {{g2c.joint.a.h8.mid.pol}} (6 %, policy growth) and {{g2c.joint.a.h8.mid.aud}} (6 %, audited growth); {{g2c.joint.b.h8.mid.pol}} and {{g2c.joint.b.h8.mid.aud}} for R-lite. The headline for the propulsion choice is therefore the R-lite joint, and it depends on three unproven things (below).
 
 **What R-lite is worth.** From REPORT_ABM_R3.md (R3.1, 2026-12-22): R-lite = 8 % rating for the dash seconds plus nozzle Cv 0.99 at fixed 2000 K gives +24 N at P50 (P10 +18, P90 +32). The two parts are not equally proven: the 8 % rating contributes about +17 N and can be shown at Gate B; the Cv contribution of about +8 N cannot be shown on the static stand (nozzle pressure ratio about 1.15 against 3.3 to 3.9 in flight) and waits for the cold-flow nozzle test (about $2.2 to 2.8 k, 2 to 3 weeks; buildpack/70). Without Cv the gain is about +17 N, without the 8 % rating about +8 N, without both nothing (REV_G2F_PREP.md, 11:25Z). If Gate B only clears 6 %, the R-lite column collapses toward the 6 % column.
 

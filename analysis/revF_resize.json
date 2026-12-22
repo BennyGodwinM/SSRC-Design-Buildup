@@ -1,0 +1,96 @@
+{
+ "rule_kg": 25.0,
+ "drag_ref_N": 936.1764705882352,
+ "configs": [
+  {
+   "name": "R0 Rev F all levers (airframe fixed)",
+   "notes": "retractable gear 1.47, no chute, HV70 servos",
+   "mass_kg": 26.365950932866728,
+   "mass_lb": 58.12690274561664,
+   "after_growth_margin_kg": -1.9818068673095048,
+   "TD_M11": {
+    "3": 1.003,
+    "4": 1.052,
+    "5": 1.091
+   },
+   "approach_kt": 124.9193654052853,
+   "x_cg": 1.7201542557084826,
+   "growth": 0.6158559344427772
+  },
+  {
+   "name": "R1 shorter fuselage 2.5 m",
+   "notes": "fuel annulus 5.15 L -> fuel 4.0 kg: mission ends 0.5 kg short (sim: 4.5 kg already tight)",
+   "mass_kg": 25.553453077753876,
+   "mass_lb": 56.33565372427774,
+   "after_growth_margin_kg": -1.1237459416898794,
+   "TD_M11": {
+    "3": 1.038,
+    "4": 1.089,
+    "5": 1.13
+   },
+   "approach_kt": 122.97953518159525,
+   "x_cg": 1.7377321016772271,
+   "growth": 0.5702928639360039
+  },
+  {
+   "name": "R2 wing, canard, fins x0.8 (S 0.20 m2)",
+   "notes": "approach speed up; elevon/servo hinge loads same; flutter easier",
+   "mass_kg": 26.062969051599804,
+   "mass_lb": 57.45894283053796,
+   "after_growth_margin_kg": -1.6620741593588377,
+   "TD_M11": {
+    "3": 1.06,
+    "4": 1.112,
+    "5": 1.153
+   },
+   "approach_kt": 138.85930915218438,
+   "x_cg": 1.715233163025847,
+   "growth": 0.5991051077590335
+  },
+  {
+   "name": "R3 engine 0.2 m aft (tail gap 0.3 m)",
+   "notes": "boat-tail drag +90 N (ASSUMED from aft_study); hot section -0.64 kg",
+   "mass_kg": 25.690228441744747,
+   "mass_lb": 56.6371914272393,
+   "after_growth_margin_kg": -1.2367260025192266,
+   "TD_M11": {
+    "3": 0.916,
+    "4": 0.961,
+    "5": 0.997
+   },
+   "approach_kt": 123.30822114360754,
+   "x_cg": 1.6982166430222012,
+   "growth": 0.5464975607744798
+  },
+  {
+   "name": "R4 R1+R2 (compact)",
+   "notes": "fuel 4.0 kg; approach speed up",
+   "mass_kg": 25.250471196486952,
+   "mass_lb": 55.66769380919906,
+   "after_growth_margin_kg": -0.8040132337392123,
+   "TD_M11": {
+    "3": 1.099,
+    "4": 1.153,
+    "5": 1.196
+   },
+   "approach_kt": 136.67774329970283,
+   "x_cg": 1.7328635779775803,
+   "growth": 0.5535420372522601
+  },
+  {
+   "name": "R5 R4 + engine 0.2 m aft + minimum gauge -5 %",
+   "notes": "all of the above; fuselage skin at min gauge already (5 % is a bookkeeping hope)",
+   "mass_kg": 24.526087991079255,
+   "mass_lb": 54.07070410689314,
+   "after_growth_margin_kg": -0.007838618948930787,
+   "TD_M11": {
+    "3": 0.996,
+    "4": 1.045,
+    "5": 1.084
+   },
+   "approach_kt": 134.7029779759795,
+   "x_cg": 1.7107578975635043,
+   "growth": 0.48175062786967615
+  }
+ ]
+}

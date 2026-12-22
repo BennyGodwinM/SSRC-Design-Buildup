@@ -70,9 +70,9 @@ def margins_group():
 # ------------------------------------------------------------------ time responses at conditions
 def job_resp(args):
     name, M, h, f, cmd_kind, kw = args; t0 = time.time()
-    if cmd_kind == "nz_step": cmd = Cmd(nz=lambda t: 1.0+(kw.get("dnz", 1.0) if t > 1.0 else 0.0))
+    if cmd_kind == "nz_step": cmd = Cmd(nz=lambda t: 1.0+(kw.get("dnz", 1.0) if t > 1.0 else 0.0), phi=lambda t: 0.0)
     elif cmd_kind == "bank": cmd = Cmd(phi=lambda t: math.radians(kw.get("phi", 30.0)) if t > 1.0 else 0.0)
-    else: cmd = Cmd()
+    else: cmd = Cmd(phi=lambda t: 0.0)
     env = Env(turb=kw.get("turb", "none"), seed=kw.get("seed", 1), wind_speed=kw.get("wind", 0.0)); ctrl = Hold(cmd=cmd, M_target=M if kw.get("hold_M", True) else None)
     s = Sim(ctrl=ctrl, env=env, noise=kw.get("noise", False), seed=kw.get("seed", 1)); tr = s.init_flight(M, h, f); ctrl.thr = tr["thr"]; ctrl.Mt = None
     if kw.get("gust"): s.env.gust_body = (lambda hh, V, g=kw["gust"], orig=s.env.gust_body: (0.0, 0.0, (g[1]*0.5*(1-math.cos(2*math.pi*(s.t-g[0])/g[2])) if g[0] <= s.t <= g[0]+g[2] else 0.0)))
@@ -87,6 +87,88 @@ def response_group():
          ("approach light turbulence + 6 m/s wind", 0.19, 300.0, 0.15, "turb", dict(turb="light", wind=6.0, T=20.0, noise=True)), ("climb M0.6 bank 60 deg", 0.6, 3000.0, 0.9, "bank", dict(phi=60.0))]
     with Pool(4) as p: res = p.map(job_resp, [(f"{j[0]}", *j[1:]) for j in J])
     save("response", {n: s for n, s, t in res}); save("response_traces", {n: t for n, s, t in res}); return res
+# ------------------------------------------------------------------ fuel-profile study (reconcile with mission/ thread: 4.5 kg load)
+FUEL_VARIANTS = {"baseline 4 km, 12 s dash": dict(), "5 km, 12 s dash": dict(h_dash=5000.0), "4 km, 7 s dash": dict(dash_time=7.0), "5 km, 7 s dash": dict(h_dash=5000.0, dash_time=7.0),
+                 "5 km, 7 s dash, return M0.8": dict(h_dash=5000.0, dash_time=7.0, speed_cap_M=0.8), "5 km, 7 s dash, short final": dict(h_dash=5000.0, dash_time=7.0, iaf_dist=2500.0)}
+def job_fuel(a):
+    n, kw = a; s, ap, r = run_mission(fuel=1.6, noise=False, ap_kw=kw); S = summarize_mission(s, ap, r); full = s.veh.fuel_full*1.6
+    ph = {k: v for k, v in ap.mark.items()}; S["fuel_burn_kg"] = float(full-s.fuel)
+    S["burn_to_dash_kg"] = float(full-ph.get("dash", {}).get("fuel", full)); S["burn_dash_to_final_kg"] = float(ph.get("dash", {}).get("fuel", 0)-ph.get("final", {}).get("fuel", 0)); S["burn_final_kg"] = float(ph.get("final", {}).get("fuel", 0)-s.fuel)
+    S["idle_s"] = float(sum(1 for th in r["thr"] if th < 0.06))*float(r["t"][1]-r["t"][0]); return n, S
+def fuel_group():
+    with Pool(4) as p: res = p.map(job_fuel, list(FUEL_VARIANTS.items()))
+    save("fuel_study", {n: S for n, S in res}); return res
+
+
+# ------------------------------------------------------------------ failure cases
+def job_fail(a):
+    name, M, h, f, faults, dnz, T = a; cmd = Cmd(nz=lambda t: 1.0+(dnz if t > 3.0 else 0.0), phi=lambda t: 0.0); ctrl = Hold(cmd=cmd, M_target=None); s = Sim(ctrl=ctrl, noise=True, seed=2, faults=faults, env=Env(turb="light", seed=2))
+    tr = s.init_flight(M, h, f); ctrl.thr = tr["thr"]; r = s.run(T, every=0.02)
+    div = bool(s.fail or np.abs(r["alpha"]).max() > 16 or np.abs(r["beta"]).max() > 15 or r["nz"].max() > 7 or r["nz"].min() < -3 or np.abs(r["phi"]).max() > 60)
+    return name, dict(M=M, h=h, fuel=f, fault=str(faults), max_alpha=float(np.abs(r["alpha"]).max()), max_beta=float(np.abs(r["beta"]).max()), max_nz=float(r["nz"].max()), min_nz=float(r["nz"].min()), max_phi=float(np.abs(r["phi"]).max()),
+                      max_q=float(np.abs(r["q"]).max()), end_alpha=float(r["alpha"][-1]), end_nz=float(r["nz"][-1]), departed=div), _dec(r, 400, ["t", "M", "h", "alpha", "beta", "nz", "p", "q", "phi", "d_can", "d_elL", "d_elR"])
+def job_fail_mission(a):
+    name, kw = a; s, ap, r = run_mission(**kw); S = summarize_mission(s, ap, r); return name, S, _dec(r, 600)
+def failures_group():
+    D = (1.1, 3000.0, 0.6); L = (0.19, 300.0, 0.15); J = []
+    for tag, (M, h, f), dnz in (("dash", D, 1.0), ("approach", L, 0.3)):
+        J += [(f"{tag}: pitch gyro dead at 2 s", M, h, f, {"gyro": {"gyro_q": (0.0, 0.0)}}, dnz, 12.0), (f"{tag}: pitch gyro bias +3 deg/s", M, h, f, {"gyro": {"gyro_q": (1.0, np.radians(3.0))}}, dnz, 12.0),
+              (f"{tag}: roll gyro dead", M, h, f, {"gyro": {"gyro_p": (0.0, 0.0)}}, dnz, 12.0), (f"{tag}: canard jammed at trim at 2 s", M, h, f, {"servo_canard": ("jam", 2.0, 0.0)}, dnz, 12.0),
+              (f"{tag}: canard hardover +5 deg at 2 s", M, h, f, {"servo_canard": ("hardover", 2.0, 5.0)}, dnz, 12.0), (f"{tag}: left elevon jammed at 2 s", M, h, f, {"servo_elev_L": ("jam", 2.0, 0.0)}, dnz, 12.0),
+              (f"{tag}: right elevon hardover +5 deg", M, h, f, {"servo_elev_R": ("hardover", 2.0, 5.0)}, dnz, 12.0), (f"{tag}: canard servo slow (0.2x rate)", M, h, f, {"servo_canard": ("slow", 2.0, 0.0)}, dnz, 12.0),
+              (f"{tag}: alpha vane frozen", M, h, f, {"vane": "freeze"}, dnz, 12.0), (f"{tag}: engine flameout at 2 s", M, h, f, {"flameout": 2.0}, dnz, 20.0)]
+    with Pool(4) as p:
+        res = p.map(job_fail, J); mj = [("flameout at dash start, then glide and land", dict(fuel=1.35, noise=False, faults={"flameout": 60.0})), ("flameout on final approach", dict(fuel=1.35, noise=False, faults={"flameout": 230.0})),
+                                      ("pitch gyro lost at dash start (mission continues)", dict(fuel=1.35, noise=False, faults={"gyro": {"gyro_q": (0.0, 0.0)}})), ("canard jam at 100 s (decel), mission continues", dict(fuel=1.35, noise=False, faults={"servo_canard": ("jam", 100.0, 0.0)}))]
+        mres = p.map(job_fail_mission, mj)
+    save("failures", {n: S for n, S, t in res}); save("failure_traces", {n: t for n, S, t in res}); save("failures_mission", {n: S for n, S, t in mres}); save("failures_mission_traces", {n: t for n, S, t in mres}); return res, mres
+
+# ------------------------------------------------------------------ Monte-Carlo
+def draw_unc(rng):
+    sg = V.SIGMA; return dict(dSM=rng.normal(0, sg["dSM"]), k_cla=rng.normal(1, sg["k_cla"]), k_md=rng.normal(1, sg["k_md"]), k_mq=max(rng.normal(1, sg["k_mq"]), 0.3), k_lat=rng.normal(1, sg["k_lat"]), k_da=rng.normal(1, sg["k_da"]),
+                                k_cd=rng.normal(1, sg["k_cd"]), k_thrust=rng.normal(1, sg["k_thrust"]), cm0=rng.normal(0, sg["cm0"]), x_cg_m=rng.normal(0, sg["x_cg_m"]), dm_kg=rng.normal(0.3, 0.3))
+def job_mc_dash(a):
+    i, seed = a; rng = np.random.default_rng(seed); unc = draw_unc(rng); h_d = float(rng.choice([3000.0, 4000.0, 5000.0])); turb = str(rng.choice(["light", "moderate"])); wind = (float(rng.uniform(0, 10)), float(rng.uniform(0, 360)))
+    ap = Autopilot(h_dash=h_d, dash_time=12.0); ap.phase = "accel"; s = Sim(ctrl=ap, env=Env(wind_speed=wind[0], wind_from_deg=wind[1], turb=turb, seed=seed), noise=True, seed=seed, unc=unc)
+    s.init_flight(0.95, h_d, 0.55, 0.0); r = s.run(130.0, every=0.1, stop=lambda S: S.ctrl.phase in ("return", "done") or S.fail or S.fuel <= 0.0); M = r["M"]; dt = float((r["t"][-1]-r["t"][0])/(len(r["t"])-1))
+    t_above = float(np.sum(M >= 1.02)*dt)
+    return dict(i=i, h_dash=h_d, turb=turb, wind=wind[0], unc=unc, t_M102=t_above, max_M=float(M.max()), dash_ok=bool(ap.dash_done), max_alpha=float(np.abs(r["alpha"]).max()), max_beta=float(np.abs(r["beta"]).max()), max_nz=float(r["nz"].max()), min_nz=float(r["nz"].min()),
+                max_phi=float(np.abs(r["phi"]).max()), fuel_end=float(s.fuel), fail=s.fail, departed=bool(s.fail or np.abs(r["alpha"]).max() > 16), fuel_out=bool(s.fuel <= 0.0), boom=bool(t_above >= 5.0), T_end=float(r["t"][-1]), canard_max=float(np.abs(r["d_can"]).max()), elevon_max=float(max(np.abs(r["d_elL"]).max(), np.abs(r["d_elR"]).max())))
+def job_mc_land(a):
+    i, seed = a; rng = np.random.default_rng(seed+7); unc = draw_unc(rng); turb = str(rng.choice(["none", "light", "moderate"])); wind = (float(rng.uniform(0, 10)), float(rng.uniform(150, 210)))
+    ap = Autopilot(); ap.phase = "final"; s = Sim(ctrl=ap, env=Env(wind_speed=wind[0], wind_from_deg=wind[1], turb=turb, seed=seed), noise=True, seed=seed, unc=unc)
+    f = float(rng.uniform(0.2, 0.4)); tr = s.init_flight(64.0/340.0, 250.0, f, 180.0, -4.5); s.x[0] = 1800.0+250.0/math.tan(4.5*DEG); s.x[1] = float(rng.normal(0, 15.0)); s.gear_down = 1.0; s.gear_cmd = 1.0
+    r = s.run(150.0, every=0.1, stop=lambda S: S.ctrl.phase == "done" or S.fail); td = ap.td_marks or {}
+    ok = bool(td) and td["sink"] > -3.7 and td["sink"] < 0.5 or False
+    if td: sink = float(-td["sink"]); ok = sink < 3.7 and abs(td["y"]) < 12.0 and td["theta"] < 14.0 and td["V"] > 50.0 and not s.fail
+    return dict(i=i, turb=turb, wind=wind[0], fuel_frac=f, landed=bool(td), ok=bool(ok), V_td=td.get("V"), sink=(float(-td["sink"]) if td else None), theta_td=td.get("theta"), y_td=td.get("y"), x_td=td.get("x"), psi_td=td.get("psi"),
+                max_alpha=float(np.abs(r["alpha"]).max()), roll_out_m=(float(abs(r["xN"][-1]-td["x"])) if td else None), fail=s.fail, unc=unc)
+def mc_group(n=48):
+    with Pool(4) as p: d = p.map(job_mc_dash, [(i, 100+i) for i in range(n)]); l = p.map(job_mc_land, [(i, 500+i) for i in range(n)])
+    save("mc_dash", d); save("mc_land", l); return d, l
+
+# ------------------------------------------------------------------ takeoff and landing field study (settles the two gear-PR touchdown models)
+def job_land(a):
+    V_app, fuel_frac, brake_mu_on = a
+    ap = Autopilot(V_app=V_app, **({} if brake_mu_on else dict(t_brake=1e9))); env = Env(turb="none", seed=1, dt=0.0025); s = Sim(ctrl=ap, env=env, dt=0.0025, noise=False, seed=1)
+    d_td = ap.P["x_td"]; h0 = 220.0; x0 = d_td+h0/math.tan(ap.P["gs_deg"]*DEG); M0 = V_app/340.0
+    s.init_flight(M0, h0, fuel_frac, heading_deg=180.0, gamma_deg=-ap.P["gs_deg"]); s.x[0] = x0; s.gear_down = s.gear_cmd = 1.0; ap.set("final", 0.0); ap.gear = 1.0
+    r = s.run(120.0, every=0.1, stop=lambda S: S.ctrl.phase == "done" or S.fail); td = ap.td_marks or {}
+    return dict(V_app=V_app, fuel=fuel_frac, landed=bool(td), V_td=td.get("V"), sink=(float(-td["sink"]) if td else None), theta=td.get("theta"), y=td.get("y"), x_td=td.get("x"),
+                roll_m=(float(abs(r["xN"][-1]-td["x"])) if td else None), brakes=bool(brake_mu_on), m=float(r["m"][0]), alpha_max=float(np.abs(r["alpha"][:len(r["alpha"])//2]).max()))
+def job_toff(a):
+    V_R, th, rate, thr = a
+    ap = Autopilot(V_R=V_R, theta_rot_deg=th, rot_rate_dps=rate, thr_roll=thr); s = Sim(ctrl=ap, env=Env(turb="none", seed=1, dt=0.0025), dt=0.0025, noise=False, seed=1); s.init_ground(1.0, 0.0)
+    r = s.run(25.0, every=0.05, stop=lambda S: S.ctrl.phase == "accel" or S.fail or S.t > 24.0)
+    ro = ap.mark.get("rotate", {}); j = np.where((r["h"] > r["h"][0]+0.04) & (r["t"] > ro.get("t", 0.0)))[0]; j = int(j[0]) if len(j) else None
+    return dict(V_R=V_R, theta_rot=th, rate=rate, thr_roll=thr, V_rot=ro.get("V"), x_rot=ro.get("x"), V_lof=(float(r["V"][j]) if j is not None else None), x_lof=(float(r["xN"][j]) if j is not None else None), t_lof=(float(r["t"][j]) if j is not None else None), max_theta=float(r["theta"].max()), fail=s.fail, m=float(r["m"][0]))
+def field_group():
+    with Pool(4) as p:
+        L = p.map(job_land, [(v, f, True) for v in (54.0, 57.0, 60.0, 64.0, 68.0) for f in (0.15,)]+[(60.0, 0.15, False), (64.0, 0.15, False)])
+        T = p.map(job_toff, [(v, th, rt, tr) for v in (50.0, 55.0) for (th, rt, tr) in ((11.0, 8.0, 1.0), (11.0, 8.0, 0.6), (11.0, 8.0, 0.45), (13.0, 14.0, 0.6))])
+    save("field", dict(landing=L, takeoff=T)); return L, T
+
 if __name__ == "__main__":
     g = sys.argv[1:] or ["mission", "margins", "response"]
-    for x in g: t0 = time.time(); {"mission": mission_group, "margins": margins_group, "response": response_group}[x](); print(x, "done", round(time.time()-t0, 1), flush=True)
+    for x in g: t0 = time.time(); {"mission": mission_group, "margins": margins_group, "response": response_group, "fuel": fuel_group, "failures": failures_group, "mc": mc_group, "field": field_group}[x](); print(x, "done", round(time.time()-t0, 1), flush=True)
+

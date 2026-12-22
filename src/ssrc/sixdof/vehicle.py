@@ -72,9 +72,12 @@ def build(params_path=None, procs=4):
             q = 0.5*float(rho3)*(M*float(a3))**2; W = abs(CL)*q*S
             Dn = A.drag(M, max(W, 1.0), 3000.0)[0]; row.append(float(Dn/(q*S)) + dN/(q0*S))   # CFD correction as a constant drag area (mission thread convention)
         CD.append(row)
+    gear = json.load(open(os.path.join(ROOT, "params", "gear.json"))); blister_cd = 0.0; gf = os.path.join(ROOT, "gear_f", "out", "geom_f.json")
+    if os.path.exists(gf):           # Rev F retractable gear (PR #81): chosen stations; blister drag option B 63 N at M1.1, 3 km
+        gc = json.load(open(gf))["chosen"]; gear.update(x_main_m=gc["xm"], x_nose_m=gc["xn"], H_cl_m=gc["H"], half_track_m=gc["ym"], tail_scrape_deg=gc["ts_body"], source="gear_f/out/geom_f.json"); blister_cd = 63.0/(q0*S)
     db = dict(params=os.path.relpath(params_path, ROOT), hash=h, M=MGRID, f=FGRID, mass=mass, fuel_full=fuel_full, S=S, b=nodes[0]["b"], c=c, tab=tab, CLgrid=CLGRID, CD=CD, dN=dN,
               cfd_ratio=r, sigma=SIGMA, lowspeed=dict(alpha=LS_ALPHA, CL=LS_CL, Cm=LS_CM, xref=LS_XREF),
-              gear=json.load(open(os.path.join(ROOT, "params", "gear.json"))), engine_install=float(P["engine"]["install_loss"]), name=P.get("name", "SSRC-1"))
+              gear=gear, blister_cd=blister_cd, engine_install=float(P["engine"]["install_loss"]), name=P.get("name", "SSRC-1"))
     os.makedirs(os.path.dirname(DB_PATH), exist_ok=True); json.dump(db, open(DB_PATH, "w"), indent=1)
     return db
 

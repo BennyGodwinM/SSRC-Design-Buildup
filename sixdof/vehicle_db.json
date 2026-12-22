@@ -689,11 +689,11 @@
   "xref": 2.0066
  },
  "gear": {
-  "x_main_m": 2.12,
-  "x_nose_m": 0.8,
-  "H_cl_m": 0.3,
+  "x_main_m": 2.08,
+  "x_nose_m": 0.3,
+  "H_cl_m": 0.26,
   "half_track_m": 0.24,
-  "tail_scrape_deg": 19.27803521800458,
+  "tail_scrape_deg": 15.364413369739967,
   "tipback_deg": 19.938116986254705,
   "turnover_deg": 57.70324904512206,
   "nose_load_frac": [
@@ -715,8 +715,9 @@
   "landing_roll_nochute_m": 430.92859352706137,
   "chute_CdA_m2": 0.4,
   "aero_model": "DUST potential-flow CL (PR #20 lowspeed/), no vortex lift",
-  "source": "src/ssrc/gear/analyze.py; analysis/gear/summary.json"
+  "source": "gear_f/out/geom_f.json"
  },
+ "blister_cd": 0.004243715849286717,
  "engine_install": 0.935,
  "name": "SSRC-1 Rev E (canard-delta)"
 }

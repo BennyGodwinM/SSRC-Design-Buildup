@@ -24,7 +24,7 @@ class Env:
         else:
             f = (hf-1000.0)/1000.0; sw0 = 0.1*self.w20; su0 = sw0/(0.177+0.000823*1000.0)**0.4; Lu0 = 1000.0/(0.177+0.823)**1.2*FT
             su = su0*(1-f)+self.sig_hi*f; sw = sw0*(1-f)+self.sig_hi*f; sv = su; Lu = Lu0*(1-f)+1750.0*FT*f; Lv = Lu; Lw = 1000.0*FT*(1-f)+1750.0*FT*f
-        n = self.rng.standard_normal(3)/math.sqrt(dt)
+        n = self.rng.standard_normal(3)*math.sqrt(math.pi/dt)      # scaled so the filtered output has the stated sigma (checked numerically)
         tu = Lu/Vt; self.xu += dt*(-self.xu+su*math.sqrt(2*tu/math.pi)*n[0])/tu
         out = [self.xu]
         for st, nn, L, sg in ((self.xv, n[1], Lv, sv), (self.xw, n[2], Lw, sw)):

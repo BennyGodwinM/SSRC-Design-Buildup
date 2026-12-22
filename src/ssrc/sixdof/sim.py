@@ -96,7 +96,8 @@ def dcm(q):
 class Sim:
     def __init__(self, veh=None, ctrl=None, env=None, dt=0.0025, noise=True, seed=1, unc=None, servo_kw=None, faults=None, engine_kw=None):
         self.veh = veh or Veh(unc=unc); self.ctrl = ctrl; self.dt = dt; self.env = env or Env(dt=dt, seed=seed); self.env.dt = dt; self.rng = np.random.default_rng(seed+1000)
-        sk = servo_kw or {}; self.servos = {n: Servo(n, **sk) for n in ("canard", "elev_L", "elev_R")}
+        sk = dict(wa=100.0); sk.update(servo_kw or {})        # Rev F servo set (avionics PR #78, 9imod BLS-HV70KG: no-load 667 deg/s, derated to 300 deg/s; bandwidth 100 rad/s ASSUMED, bench test BT-03 passes at 60)
+        self.servos = {"canard": Servo("canard", rate_scale=300.0/200.0, **sk), "elev_L": Servo("elev_L", rate_scale=300.0/242.0, **sk), "elev_R": Servo("elev_R", rate_scale=300.0/242.0, **sk)}
         self.eng = Engine(k_thrust=self.veh.k_thrust, **(engine_kw or {})); self.sens = Sensors(self.rng, noise=noise)
         self.faults = faults or {}; self.t = 0.0; self.fuel = 0.0; self.x = np.zeros(13); self.gear_down = 1.0; self.gear_cmd = 1.0; self.brake = 0.0; self.steer = 0.0; self.thr_cmd = 0.0
         self.events = []; self.rec = []; self.contact = [0.0, 0.0, 0.0, 0.0]; self.max_load = {}; self.fail = None

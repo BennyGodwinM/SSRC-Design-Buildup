@@ -55,7 +55,7 @@ def forces(veh, row, xcg, M, Vt, al, be, p, q, r, dc, dsym, da, gear_down=0.0, k
     Cmd = (wl*CLd*lever+(1-wl)*g("Cm_dcfd")*veh.k_md)
     CL = CLwb+CLd*dc*cf+g("CL_de")*dsym
     Cm = (xcg-x_np)/c*CLa*a_s + dCM - dCL*(xr-xcg)/c + Cmd*dc*cf + g("Cm_de")*dsym + g("Cm_q")*veh.k_mq*q*c/(2*Vt) + veh.cm0
-    CD = veh.cd_table(M, CL)*veh.k_cd + 0.02*gear_down + kd_extra
+    CD = veh.cd_table(M, CL)*veh.k_cd + 0.02*gear_down + veh.db.get('blister_cd', 0.0)*(1.0-gear_down)*min(max((M-0.5)/0.5, 0.0), 1.0) + kd_extra
     bs = 0.3*math.tanh(be/0.3); kl = veh.k_lat
     CY = g("Cy_b")*bs
     # lateral derivatives are stability-axis quantities (ssrc.stability): rates and moments are rotated through the instantaneous alpha

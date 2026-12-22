@@ -26,17 +26,21 @@ def score(g, Al, Bl, ret=False):
     z = min([-e.real/abs(e) for e in ev if e.imag > 1e-6] or [1.0]); slow = max(e.real for e in ev if abs(e.imag) < 1e-6 or True)
     if ret: return z, ev
     return -min(z, 0.6)*10 + 0.02*np.log10(1+abs(g[0])+abs(g[1])) + 0.2*max(0.0, slow+0.05)
-def design(M, h, fuels=(0.15, 1.0)):
+def design(M, h, fuels=(0.15, 1.0), kr_max=5.0):
     mods = [lat_model(M, h, f) for f in fuels]
     def f(x):
         g = [10**x[0], 10**x[1], x[2]]
         return max(score(g, A, B) for A, B, V, q in mods)
-    r = differential_evolution(f, [(-2.5, 0.5), (-2.5, 0.5), (-5, 5)], seed=3, maxiter=40, popsize=14, tol=1e-6, polish=False)
+    r = differential_evolution(f, [(-2.5, 0.5), (-2.5, 0.5), (-kr_max, kr_max)], seed=3, maxiter=40, popsize=14, tol=1e-6, polish=False)
     g = [10**r.x[0], 10**r.x[1], r.x[2]]
     return g, [dict(zeta=score(g, A, B, True)[0], eig=[complex(e) for e in score(g, A, B, True)[1] if abs(e) < 40], V=V, q=q, open_eig=[complex(e) for e in np.linalg.eigvals(A)]) for A, B, V, q in mods]
+def _job(M):
+    g, info = design(M, 500.0 if M < 0.6 else 3000.0, fuels=(0.15, 1.0, 1.35), kr_max=(5.0 if M < 0.4 else 1e-3))      # yaw (Kr) term only where the open-loop DR needs it: above M 0.4 it only adds a poorly damped slow mode and departed in the nonlinear sim      # 1.35 = what-if extended tank used by the mission study
+    return M, dict(g=g, q=info[0]["q"], zeta=[i["zeta"] for i in info], open=[[(e.real, e.imag) for e in i["open_eig"]] for i in info])
 if __name__ == "__main__":
+    from multiprocessing import Pool
+    Ms = [float(a) for a in sys.argv[1:]] or [0.19, 0.25, 0.4, 0.6]
+    with Pool(4) as p: res = p.map(_job, Ms)
     out = {}
-    for M in [float(a) for a in sys.argv[1:]] or [0.19, 0.25, 0.4, 0.6]:
-        g, info = design(M, 500.0 if M < 0.6 else 3000.0); out[str(M)] = dict(g=g, q=info[0]["q"], zeta=[i["zeta"] for i in info], open=[[(e.real, e.imag) for e in i["open_eig"]] for i in info])
-        print(M, np.round(g, 4), [round(i["zeta"], 2) for i in info], "q", round(info[0]["q"]), flush=True)
+    for M, d in res: out[str(M)] = d; print(M, np.round(d["g"], 4), [round(z, 2) for z in d["zeta"]], "q", round(d["q"]), flush=True)
     json.dump(out, open(os.path.join(ROOT, "sixdof", "lat_design.json"), "w"), indent=1)

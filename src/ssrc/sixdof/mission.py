@@ -7,8 +7,8 @@ from .aero import DEG
 from ..atmos import G0
 
 def wrap(a): return (a+math.pi) % (2*math.pi)-math.pi
-DEFAULT = dict(h_dash=4000.0, M_dash=1.2, dash_time=12.0, M_dash_min=1.02, V_R=58.0, theta_rot_deg=9.0, V_climb=100.0, M_climb=0.80, x_td=1800.0, V_app=64.0, gs_deg=4.5,
-               iaf_dist=4000.0, h_fl=9.0, tau_flare=1.2, phi_max_dash=15.0, phi_max_turn=60.0, phi_max_final=25.0, t_brake=2.0, speed_cap_M=0.62, V_fin=75.0)
+DEFAULT = dict(h_dash=4000.0, M_dash=1.2, dash_time=12.0, M_dash_min=1.02, V_R=58.0, theta_rot_deg=11.0, rot_rate_dps=8.0, V_climb=100.0, M_climb=0.80, x_td=1800.0, V_app=64.0, gs_deg=4.5,
+               iaf_dist=4000.0, h_fl=9.0, tau_flare=1.2, phi_max_dash=15.0, phi_max_turn=60.0, phi_max_final=25.0, t_brake=2.0, speed_cap_M=0.62, V_fin=75.0, thr_roll=1.0)
 
 class Autopilot:
     def __init__(self, sas=None, **kw):
@@ -25,11 +25,11 @@ class Autopilot:
         a_snd = self.atmos_a(h)
         # ------------------------------------------------------------ ground roll and rotation
         if ph in ("roll", "rotate"):
-            thr = 1.0 if t > 1.5 else 0.0
+            thr = P["thr_roll"] if t > 1.5 else 0.0
             o["steer"] = float(min(max(0.9*wrap(0.0-psi)-0.004*y-0.25*s["r"], -0.30), 0.30)*(20.0/max(V, 20.0))**2) if V < 45 else 0.0
             if ph == "roll" and nav["Vg"] >= P["V_R"]: self.set("rotate", t, nav)
             if ph == "rotate":
-                self.theta_c = min(self.theta_c+math.radians(4.0)*dt, math.radians(P["theta_rot_deg"])); th = nav["theta"]
+                self.theta_c = min(self.theta_c+math.radians(P["rot_rate_dps"])*dt, math.radians(P["theta_rot_deg"])); th = nav["theta"]
                 nom = self.sas.nom; mp = nom.mass_props(nav["fuel"]); b = self.sas.trim_bias(max(M, 0.15), max(s["qbar"], 800.0), mp["x_cg"], mp["m"])
                 o["dc"] = b+1.2*(self.theta_c-th)-0.35*s["q"]; o["dsym"] = -min(max(1.5*(self.theta_c-th)-0.3*s["q"], 0.0), 0.35); o["steer"] = 0.0
                 if not wow and h > 1.5: self.set("climb", t, nav); self.sas.xi = 0.0; self.sas.reset()

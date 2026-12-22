@@ -1,0 +1,41 @@
+{
+ "length_m": 2.5,
+ "sS": 0.8,
+ "REVE": {
+  "wing_x_le_m": 1.6745,
+  "canard": {
+   "area": 0.068,
+   "ar": 1.8,
+   "taper": 0.4,
+   "x_le": 0.554,
+   "tc": 0.04
+  },
+  "wing": {
+   "area": 0.2,
+   "aspect_ratio": 1.6,
+   "taper": 0.1
+  },
+  "fin_area": 0.11,
+  "fuel_kg": 5.5,
+  "fuel_bulge_m": 0.0,
+  "engine_tail_gap_m": 0.65
+ },
+ "note": "Rev G.1 (OPT-C): single JetCat P550-GH + 2000 K dash reheat module (0.65 m tail liner), 6 % rating x1.12, wing 0.20 m2, ER-150 gear, 0.31 m2 chute, tank 5.5 kg (six-DOF 07:45Z), M1.05 dash target at 9 km. Defined from invention/p550/REPORT_P550_VEHICLE.md Sec. 3. G.1: M6 reheat module 3.32 kg, gear 1.73 + chute 0.22 (gear PR #81 G.0), avionics net -0.151 (G0_AVIONICS), mains x 1.67.",
+ "levers_exclude": [
+  "X1"
+ ],
+ "main_x_m": 1.67,
+ "levers_add": [
+  "N1",
+  "N2",
+  "N3",
+  "G2",
+  "G3",
+  "G4",
+  "G5",
+  "G6",
+  "G7",
+  "G8"
+ ],
+ "engine_model": "P550RG"
+}

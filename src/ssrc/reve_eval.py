@@ -7,7 +7,7 @@ from .design import ROOT
 
 def run():
     P = load_E(); L = RevE(P, 1.0); s = spec_C(); s["canard"] = dict(P["layout"]["canard"])
-    r = evaluate(P, s, L=L); r["name"] = "Rev E canard-delta"; r["mass_rows"] = [[x[0], float(x[1]), float(x[2])] for x in L.ms["rows"]]
+    r = evaluate(P, s, L=L); r["name"] = ("Rev %s canard-delta" % __import__("os").environ.get("SSRC_REV","E")); r["mass_rows"] = [[x[0], float(x[1]), float(x[2])] for x in L.ms["rows"]]
     # landing trim at the landing CG (15 % fuel, forward tank), not the full-fuel CG that evaluate() sees
     from .atmos import isa, G0
     L2 = RevE(P, 1.0); L2.set_fuel(0.0, 0.15); S = L2.d.wing["area"]; m_land = L2.ms["mass"]+(r["mass"]-L.ms["mass"])

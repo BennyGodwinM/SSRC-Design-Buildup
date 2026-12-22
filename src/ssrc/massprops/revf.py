@@ -49,14 +49,22 @@ LEV = [
  ("G3", "M", "Rev G: ER-150 retracts (landing mass about 18 kg): gear 1.60 -> 1.50 kg (gear thread must confirm loads)", lambda r: scale_rows(r, lambda i: i.startswith("G"), 1.50/1.60)),
  ("G4", "M", "Rev G: 0.31 m2 drag chute (stop energy scales with mass)", lambda r: scale_rows(r, lambda i: i in ("Y20", "Y21"), 0.31/0.40)),
  ("G5", "M", "Rev G: booked deltas from tracker: avionics A1 +0.20 (dedicated engine pack) and A2 -0.104 (2x HV70 canard), structure S2 +0.097, high-altitude links +0.19", lambda r: add(r, "Y95", "Booked deltas A1+A2+S2+links (WEIGHT_TRACKER)", 0.096+0.097+0.19, 1.2, "EST")),
+ ("G6", "M", "Rev G.1: reheat module booked as M6 (0.7 m duct, 0.5 mm film-cooled liner, one-shot nozzle) gross 3.02 kg + 0.30 kg relight/controller (avionics G0: controller package 0.395, possible 0.2 kg pump overlap) = 3.32 kg; M5 0.5 m duct (2.61 + 0.10) stays an opportunity -0.6 kg pending burner efficiency >= 0.72 (customengine PR #92 REPORT_P550_G0)", lambda r: setkg(r, "P08", 3.02+0.30)),
+ ("G7", "M", "Rev G.1: gear PR #81 G.0 1.95 kg incl. chute: gear 1.73 kg (mains ER-200, nose ER-150) + chute 0.22 kg", lambda r: scale_rows(scale_rows(r, lambda i: i.startswith("G"), 1.73/1.50), lambda i: i in ("Y20", "Y21"), 0.22/(0.25*0.31/0.40))),
+ ("G8", "M", "Rev G.1: avionics G0 net -0.151 kg against the G.0 bill (engine controller +0.095 vs 0.30 in P08, 15 km links -0.150, 4S1P P28A pack -0.096): booked deltas row 0.383 -> 0.232", lambda r: setkg(r, "Y95", 0.383-0.151)),
  ("X1", "H", "Delete recovery parachute (0.40 kg); Boom/FAA range requirement unresolved", lambda r: drop(r, lambda q: q["id"] in ("Y20", "Y21"))),
+ ("G9", "M", "Rev G.2 PROVISIONAL: ABM-1 127 mm + O6 reheat module: 2.79 net (0.10 relight + 0.10 controller inside) + 0.075 ECU replacement + 0.12 O6 gutter/staged fuel + 0.04 fibre/aerogel = 3.025 kg (customengine abm 48c4286)", lambda r: setkg(r, "P08", 3.025)),
+ ("G10", "M", "Rev G.2 PROVISIONAL: structure net on G.0 at 28 kPa: hatches -0.17, down fins -0.15, Ti root frames +0.08, aerogel (in G9, not here), corner doubler +0.01, slip doubler -0.006, 24-ply up-fin patch +0.104, shell-as-structure -0.07 = -0.12 net per structure thread 08:46Z (aerogel +0.09 already counted in G9)", lambda r: add(r, "S40", "Rev G.2 structure net delta (BUILD_STRUCTURE 10.7)", -0.12+0.09, 1.0, "EST")),
+ ("G11", "M", "Rev G.2 PLACEHOLDER: fuller tail / engine forward 0.07 m for ABM-1 (CAD fit 08:42Z), +0.05 kg, +10 N drag not in chain", lambda r: add(r, "S41", "Fuller aft body for ABM-1 (placeholder)", 0.05, 2.3, "ASSUMED")),
+ ("G12", "M", "Rev G.2 rc1: structure net vs G.0 +0.115 kg (structure 09:52Z BUILD_STRUCTURE 10.8: tank skin 3-ply +0.07, tail +0.015, chute hardpoint +0.01, servo cut-out doublers +0.02, hatches/down fins/frames net) + 0.015 gear/chute blisters; tail length also in sL scaling (about 0.05 kg, possible 0.04 kg double count)", lambda r: add(r, "S40", "Rev G.2 rc1 structure net delta vs G.0 (BUILD_STRUCTURE 10.8)", 0.115+0.015, 1.0, "EST")),
+ ("G13", "M", "Rev G.2 rc1: avionics layout L (boards x 0.20-0.50, dorsal cells, servo buried): +0.066 kg (avionics thread 09:24Z)", lambda r: add(r, "Y96", "Avionics layout L increment", 0.066, 0.4, "EST")),
 ]
 def harness(r): return add(r, "Y92", "Wiring harness (avionics PR #78: 0.361 kg excludes engine power and gear wiring; ~0.015 overlap)", 0.34, 1.2, "EST")
 
 def apply(rows, rf):
     """rf = P["revF"]: dict(levers=[ids] or None for all, sL, sS, fuel_kg)."""
     rows = harness(rows); want = rf.get("levers")
-    NEW = ("N1", "N2", "N3", "N4", "N5", "G2", "G3", "G4", "G5")   # F.2 levers: only when listed explicitly (keeps F.1 reproducible)
+    NEW = ("N1", "N2", "N3", "N4", "N5", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9", "G10", "G11", "G12", "G13")   # F.2 levers: only when listed explicitly (keeps F.1 reproducible)
     for lid, risk, nm, fn in LEV:
         if (want is None and lid not in NEW) or (want is not None and lid in want): rows = fn(rows)
     sL, sS = rf.get("sL", 1.0), rf.get("sS", 1.0); m0 = sum(r["kg"] for r in rows)

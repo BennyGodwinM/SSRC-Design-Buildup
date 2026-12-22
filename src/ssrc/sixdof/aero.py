@@ -14,6 +14,7 @@ class Veh:
         self.S, self.b, self.c = d["S"], d["b"], d["c"]; self.Mg = np.array(d["M"]); self.keys = list(d["tab"].keys()); self.T = np.array([d["tab"][k] for k in self.keys]).T   # [nM, nk]
         self.k = {k: i for i, k in enumerate(self.keys)}
         ms = d["mass"]; self.fg = np.array([r["f"] for r in ms]); self.mt = {k: np.array([r[k] for r in ms]) for k in ("m", "x_cg", "Ixx", "Iyy", "Izz")}
+        if _os.environ.get("SSRC_RC6") == "1": self._rc6_mass()
         self.fuel_full = d["fuel_full"]; self.CLg = np.array(d["CLgrid"]); self.CD = np.array(d["CD"])
         ls = d["lowspeed"]; a = np.array(ls["alpha"]); self.ls_a = a*DEG; cl = np.array(ls["CL"]); cm = np.array(ls["Cm"]); s_cl = cl[1]/self.ls_a[1]; s_cm = cm[1]/self.ls_a[1]
         self.ls_dCL = cl-s_cl*self.ls_a; self.ls_dCM = cm-s_cm*self.ls_a; self.xref = ls["xref"]
@@ -23,6 +24,17 @@ class Veh:
         self.k_da = u.get("k_da", 1.0); self.k_cd = u.get("k_cd", 1.0); self.k_thrust = u.get("k_thrust", 1.0); self.cm0 = u.get("cm0", 0.0); self.dx_cg = u.get("x_cg_m", 0.0)
         self.dm = u.get("dm_kg", 0.0)                       # mass error (kg), dry-mass tolerance
     # ---- mass properties by fuel mass
+    def _rc6_mass(self):
+        """Rev G.2 rc6 owner CG curve (sixdof/rc6/rc6_cg_curve.csv, burn aft-first, real tank shape): mass = 18.848 kg dry + fuel; x_cg gear down (RC6G=down) or up. Iyy/Izz scaled with mass from the G.0 table; table runs to the 5.5 kg db tank by linear extrapolation."""
+        import csv; rows = list(csv.DictReader(open(_os.path.join(_os.path.dirname(__file__), "..", "..", "..", "sixdof", "rc6", "rc6_cg_curve.csv"))))
+        col = "cg_gear_down_m" if _os.environ.get("RC6G", "up") == "down" else "cg_gear_up_m"
+        fk = np.array([float(r["fuel_kg"]) for r in rows])[::-1]; xc = np.array([float(r[col]) for r in rows])[::-1]
+        ff = float(self.db["fuel_full"]); fgrid = np.array([0.0, 0.45, 5.15, ff]); fk_ext = np.concatenate([[0.0], fk, [ff]])
+        sl0 = (xc[1]-xc[0])/(fk[1]-fk[0]); sl1 = (xc[-1]-xc[-2])/(fk[-1]-fk[-2]); xc_ext = np.concatenate([[xc[0]-sl0*fk[0]], xc, [xc[-1]+sl1*(ff-fk[-1])]])
+        fg = fk_ext/ff; m_old = np.interp(fg, self.fg, self.mt["m"]); m_new = 18.848+fk_ext
+        out = {"m": m_new, "x_cg": xc_ext}
+        for k in ("Ixx", "Iyy", "Izz"): out[k] = np.interp(fg, self.fg, self.mt[k])*m_new/m_old
+        self.fg = fg; self.mt = out
     def mass_props(self, fuel_kg):
         f0 = max(fuel_kg/self.fuel_full, 0.0); f = min(f0, 1.0); o = {k: float(np.interp(f, self.fg, v)) for k, v in self.mt.items()}
         if f0 > 1.0:                                   # what-if: more fuel than the tank holds (linear extrapolation of the last table segment)

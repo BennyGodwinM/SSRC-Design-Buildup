@@ -40,7 +40,7 @@ BEST = dict(BASE, h_dash=8000.0, sched=1.0, M_rh=0.975, dash_time=8.0, M_c6=0.65
 def job_mc_fuel(a):
     i, seed, h = a; rng = np.random.default_rng(seed); unc = draw_unc(rng); re = "full" if rng.random() < 0.5 else "none"; kf = float(np.exp(rng.normal(0, 0.08)))
     turb = str(rng.choice(["none", "light", "moderate"])); wind = (float(rng.uniform(0, 10)), float(rng.uniform(0, 360)))
-    s, ap = make(ap_kw=dict(BEST, h_dash=h), seed=seed, unc=unc, turb=turb, wind=wind, noise=True, re=re, eng_kw=dict(k_fuel=kf)); s.init_ground(1.0, 0.0)
+    s, ap = make(ap_kw=dict(BEST, h_dash=h), seed=seed, unc=unc, turb=turb, wind=wind, noise=True, re=re, eng_kw=dict(k_fuel=kf)); s.init_ground(float(os.environ.get("FUEL0F", "1.0")), 0.0)
     r = s.run(1000.0, every=1.0, stop=lambda S: S.ctrl.phase == "done" or S.fail); m = metrics(s, ap, r); mk = m["marks"]
     return dict(i=i, h=h, re=re, kf=kf, turb=turb, wind=wind[0], k_thrust=unc["k_thrust"], k_cd=unc["k_cd"], burn=m["burn"], landed=m["landed"], sink=(-m["touchdown"]["sink"] if m["touchdown"] else None), t_M102=m["t_M102"], max_M=m["max_M"], reheat_s=m["reheat_s"],
                 climb=5.5-0.1-mk.get("accel", {}).get("fuel", 5.4) if "accel" in mk else None, fuel_end=m["fuel_end"], t_end=m["t_end"], range_km=m["max_range_m"]/1e3, dash_dh=m["dash_dh_m"], q_climb=m["q_climb_Pa"], q_desc=m["q_descent_Pa"], fail=m["fail"], boom=bool(m["t_M102"] >= 5.0))
@@ -54,7 +54,7 @@ def job_land_g(a):
     i, seed, kw, chute, oneshot = a; rng = np.random.default_rng(seed+7); unc = draw_unc(rng); turb = str(rng.choice(["none", "light", "moderate"])); wind = (float(rng.uniform(0, 10)), float(rng.uniform(0, 360)))
     if "DXCG" in os.environ: unc["x_cg_m"] = float(os.environ["DXCG"])+float(rng.normal(0, 0.01))
     if "FTURB" in os.environ: turb = os.environ["FTURB"]; wind = (float(rng.uniform(0, float(os.environ.get("WMAX", "10")))), wind[1])
-    ap_kw = dict(BEST, ga_h=1.0, **kw); fuel_kg = float(rng.uniform(0.5, 1.5)); s, ap = make(ap_kw=ap_kw, seed=seed, unc=unc, turb=turb, wind=wind, noise=True, eng_kw=dict(oneshot=oneshot)); ap.phase = "return"
+    ap_kw = dict(BEST, ga_h=1.0, **kw); fuel_kg = float(rng.uniform(0.5, 1.5)); fuel_kg = float(os.environ.get("LANDFUEL", fuel_kg)); s, ap = make(ap_kw=ap_kw, seed=seed, unc=unc, turb=turb, wind=wind, noise=True, eng_kw=dict(oneshot=oneshot)); ap.phase = "return"
     if oneshot: s.eng.nozzle_open = True
     h0 = float(rng.uniform(500, 900)); x0 = 1800.0+2500.0+float(rng.uniform(3000, 6000)); y0 = float(rng.normal(0, 1500)); V0 = float(rng.uniform(78, 95)); psi0 = 180.0+float(rng.normal(0, 25))
     tr = s.init_flight(V0/335.0, h0, fuel_kg/s.veh.fuel_full, psi0, -3.0); s.x[0] = x0; s.x[1] = y0; s.gear_down = 1.0; s.gear_cmd = 1.0; s.fuel = fuel_kg
@@ -106,16 +106,16 @@ def job_toff_g(a):
         from .sim import q_from_euler
         s.init_ground(1.0, 0.0); xc = s.veh.mass_props(5.0)["x_cg"]; s.x[2] = math.sin(ths)*(xc-s.gp["xm"])-math.cos(ths)*s.gp["H"]+0.0075; s.x[6:10] = q_from_euler(0, ths, 0.0)
     else: s.init_ground(1.0, 0.0)
-    s.fuel = 5.0; tail = [0]
+    s.fuel = float(os.environ.get("FUEL0", "5.0")); tail = [0]; tinfo = {}
     def _st(S):
-        if S.contact[3] > 0: tail[0] = 1
+        if S.contact[3] > 0 and not tail[0]: tail[0] = 1; tinfo.update(t=float(S.t), V=float(math.sqrt(S.x[3]**2+S.x[4]**2+S.x[5]**2)), theta=float(math.degrees(S.euler()[1])) if hasattr(S, "euler") else None)
         return (S.x[2] < -80.0 and S.gear_down < 0.02) or S.fail or S.t > 45.0
     r = s.run(45.0, every=0.05, stop=_st); t = r["t"]; ro = ap.mark.get("rotate", {}); j = np.where((r["h"] > r["h"][0]+0.04) & (t > ro.get("t", 0.0)))[0]; j = int(j[0]) if len(j) else None
     g = r["gear"]; k0 = np.where(g < 0.999)[0]; k1 = np.where(g < 0.02)[0]
     kt = np.where(r["h"] > 20.0)[0]
     return dict(i=i, prof=prof, V_R=VR, V_rot=ro.get("V"), x_rot=ro.get("x"), V_lof=(float(r["V"][j]) if j is not None else None), x_lof=(float(r["xN"][j]) if j is not None else None), t_lof=(float(t[j]) if j is not None else None),
                 Vg_lof=(float(r["V"][j]) - wind[0] if j is not None else None), V_gear_start=(float(r["V"][k0[0]]) if len(k0) else None), V_gear_up=(float(r["V"][k1[0]]) if len(k1) else None), h_gear_up=(float(r["h"][k1[0]]) if len(k1) else None), t_gear=(float(t[k1[0]]-t[k0[0]]) if len(k1) and len(k0) else None),
-                V_max_gear=(float(r["V"][:k1[0]+1].max()) if len(k1) else None), max_theta=float(r["theta"].max()), tail=bool(tail[0]), fail=s.fail, k_md=unc["k_md"], dx_cg=unc["x_cg_m"], wind=wind[0])
+                V_max_gear=(float(r["V"][:k1[0]+1].max()) if len(k1) else None), max_theta=float(r["theta"].max()), tail=bool(tail[0]), tail_info=tinfo, theta_lof=(float(r['theta'][j]) if j is not None else None), can_lof=(float(r['d_can'][j]) if j is not None and 'd_can' in r else None), fail=s.fail, k_md=unc["k_md"], dx_cg=unc["x_cg_m"], wind=wind[0])
 def toff_group(n=64):
     out = {}
     for prof in ("base", "cut0", "cut15"):

@@ -82,7 +82,9 @@ class Aero:
             elif wt:   # CFD wing/tail/interference increment, scaled by 1/beta from the CFD Mach number
                 inc = wt["DoQ"]*np.sqrt(wt["M"]**2-1)/np.sqrt(max(M*M-1, 1e-3))
             else: inc = (v-vf)*1.10
-            return inc + float(np.interp(M, Ms, Ds))
+            sc = float(d.p.get("cfd_inc_scale", 1.0))   # Rev G.2: increment (wing, fins, canard, junction) recalibrated to the converged 3-D Euler splits of F.2 and G.0 at M1.05, 9 km (cfd/converge, PR #86): x1.87 ASSUMED to hold for M >= 1.0, blended in over M 0.95-1.0
+            if sc != 1.0: t = float(np.clip((M-0.95)/0.05, 0, 1)); sc = 1.0+(sc-1.0)*t*t*(3-2*t)
+            return inc*sc + float(np.interp(M, Ms, Ds))
         return v*1.10   # E factor: 10 % for non-ideal pressure recovery/ shock-boundary-layer effects (ASSUMED, +/-)
 
     def _Mcrit(self):

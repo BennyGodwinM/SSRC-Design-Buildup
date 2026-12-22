@@ -218,6 +218,7 @@
    "1.2": 0.0016084037180435077
   }
  },
+ "cfd_inc_scale": 1.87,
  "tipfins": {
   "_doc": "Rev E.5 tip-fin pairs: variant b (root on the aft 60 % of local wing chord), t/c 3.0 %, equal E.4 Cn_b; CFD winner (534 N total at M1.1 3 km). Source fin/final_b.py, fin/write_final.py. E.4 overlay kept in params/tipfins_e4.json.",
   "centre_fin": {

@@ -44,5 +44,6 @@
   "G16"
  ],
  "engine_model": "P550RG",
- "mass_length_m": 2.5
+ "mass_length_m": 2.5,
+ "cfd_inc_scale": 1.87
 }

@@ -1,0 +1,566 @@
+[
+ {
+  "no": "D-000",
+  "title": "Drawing index"
+ },
+ {
+  "no": "D-001",
+  "title": "General arrangement"
+ },
+ {
+  "no": "D-002",
+  "title": "Three-view"
+ },
+ {
+  "no": "D-003",
+  "title": "Inboard profile"
+ },
+ {
+  "no": "D-004",
+  "title": "Station cuts 1/2"
+ },
+ {
+  "no": "D-005",
+  "title": "Station cuts 2/2"
+ },
+ {
+  "no": "D-006",
+  "title": "Mass reconciliation"
+ },
+ {
+  "no": "D-007",
+  "title": "Gaps and interference"
+ },
+ {
+  "no": "D-008",
+  "title": "COTS register"
+ },
+ {
+  "no": "D-110",
+  "title": "Assembly: Fuselage structure"
+ },
+ {
+  "no": "D-120",
+  "title": "Assembly: Inlet and duct"
+ },
+ {
+  "no": "D-130",
+  "title": "Assembly: Propulsion installation and hot section"
+ },
+ {
+  "no": "D-140",
+  "title": "Assembly: Fuel system"
+ },
+ {
+  "no": "D-150",
+  "title": "Assembly: Wing"
+ },
+ {
+  "no": "D-160",
+  "title": "Assembly: Canard"
+ },
+ {
+  "no": "D-170",
+  "title": "Assembly: Tip fins"
+ },
+ {
+  "no": "D-180",
+  "title": "Assembly: Landing gear"
+ },
+ {
+  "no": "D-190",
+  "title": "Assembly: Avionics, servos and power"
+ },
+ {
+  "no": "D-200",
+  "title": "FUS-101 Fuselage shell Z1 x 0.00-0.35 m"
+ },
+ {
+  "no": "D-201",
+  "title": "FUS-102 Fuselage shell Z2 x 0.35-1.00 m"
+ },
+ {
+  "no": "D-202",
+  "title": "FUS-103 Fuselage shell Z3 x 1.00-1.23 m"
+ },
+ {
+  "no": "D-203",
+  "title": "FUS-104 Fuselage shell Z4 x 1.23-1.85 m"
+ },
+ {
+  "no": "D-204",
+  "title": "FUS-105 Fuselage shell Z5 x 1.85-2.00 m"
+ },
+ {
+  "no": "D-205",
+  "title": "FUS-106 Fuselage shell Z6 x 2.00-2.57 m"
+ },
+ {
+  "no": "D-206",
+  "title": "FUS-202 Hatch panel +y (280 x 70 mm)"
+ },
+ {
+  "no": "D-207",
+  "title": "FUS-203 Hatch panel -y (280 x 70 mm)"
+ },
+ {
+  "no": "D-208",
+  "title": "FUS-401 Belly-pod cut-out rim cap (CFRP 16 x 4 mm, bonded inside the skin)"
+ },
+ {
+  "no": "D-209",
+  "title": "FUS-402 Pod end frame 1 x=0.42 m (CFRP L-section)"
+ },
+ {
+  "no": "D-210",
+  "title": "FUS-403 Pod end frame 2 x=0.79 m (CFRP L-section)"
+ },
+ {
+  "no": "D-211",
+  "title": "FUS-301 Ring frame Z4 x=1.58 m"
+ },
+ {
+  "no": "D-212",
+  "title": "FUS-302 Ring frame Z6 x=2.15 m"
+ },
+ {
+  "no": "D-213",
+  "title": "FUS-303 Ring frame Z6 x=2.30 m"
+ },
+ {
+  "no": "D-214",
+  "title": "FUS-304 Ring frame Z6 x=2.45 m"
+ },
+ {
+  "no": "D-215",
+  "title": "INL-101 Inlet lip ring, Al 7075 (CNC knife edge, 50 mm)"
+ },
+ {
+  "no": "D-216",
+  "title": "INL-102 Inlet duct liner (throat + diffuser, integrated shell)"
+ },
+ {
+  "no": "D-217",
+  "title": "PRP-101 JetCat P550-PRO-GH turbojet (envelope; mass per vendor)"
+ },
+ {
+  "no": "D-218",
+  "title": "PRP-102 Engine mount ring 1 (Ti-6Al-4V, 2 mm web)"
+ },
+ {
+  "no": "D-219",
+  "title": "PRP-103 Engine mount ring 2 (Ti-6Al-4V, 2 mm web)"
+ },
+ {
+  "no": "D-220",
+  "title": "PRP-111 Casing blanket 4 mm + Ti foil 0.1 mm"
+ },
+ {
+  "no": "D-221",
+  "title": "PRP-121 Firewall / heat shield (Ti + ceramic)"
+ },
+ {
+  "no": "D-222",
+  "title": "FUL-101 Fuel bladder compartment 1 (0.20 mm TPU film)"
+ },
+ {
+  "no": "D-223",
+  "title": "FUL-102 Fuel bladder compartment 2 (0.20 mm TPU film)"
+ },
+ {
+  "no": "D-224",
+  "title": "FUL-103 Fuel bladder compartment 3 (0.20 mm TPU film)"
+ },
+ {
+  "no": "D-225",
+  "title": "FUL-104 Fuel bladder compartment 4 (0.20 mm TPU film)"
+ },
+ {
+  "no": "D-226",
+  "title": "FUL-110 Compartment bulkhead / frame 0 (CFRP 0.4 mm)"
+ },
+ {
+  "no": "D-227",
+  "title": "FUL-111 Compartment bulkhead / frame 1 (CFRP 0.4 mm)"
+ },
+ {
+  "no": "D-228",
+  "title": "FUL-112 Compartment bulkhead / frame 2 (CFRP 0.4 mm)"
+ },
+ {
+  "no": "D-229",
+  "title": "FUL-113 Compartment bulkhead / frame 3 (CFRP 0.4 mm)"
+ },
+ {
+  "no": "D-230",
+  "title": "FUL-114 Compartment bulkhead / frame 4 (CFRP 0.4 mm)"
+ },
+ {
+  "no": "D-231",
+  "title": "WNG-111 Wing panel R skins, torsion box (upper+lower)"
+ },
+ {
+  "no": "D-232",
+  "title": "WNG-121 Wing R front (30 %c) spar web"
+ },
+ {
+  "no": "D-233",
+  "title": "WNG-122 Wing R rear / panel-nose (62 %c) spar web"
+ },
+ {
+  "no": "D-234",
+  "title": "WNG-131 Wing R rib 1 (y=0.120 m)"
+ },
+ {
+  "no": "D-235",
+  "title": "WNG-132 Wing R rib 2 (y=0.132 m)"
+ },
+ {
+  "no": "D-236",
+  "title": "WNG-133 Wing R rib 3 (y=0.202 m)"
+ },
+ {
+  "no": "D-237",
+  "title": "WNG-134 Wing R rib 4 (y=0.214 m)"
+ },
+ {
+  "no": "D-238",
+  "title": "WNG-135 Wing R rib 5 (y=0.228 m)"
+ },
+ {
+  "no": "D-239",
+  "title": "WNG-136 Wing R rib 6 (y=0.240 m)"
+ },
+ {
+  "no": "D-240",
+  "title": "WNG-137 Wing R rib 7 (y=0.262 m)"
+ },
+ {
+  "no": "D-241",
+  "title": "WNG-138 Wing R rib 8 (y=0.283 m)"
+ },
+ {
+  "no": "D-242",
+  "title": "WNG-141 Wing R foam core, torsion box + LE"
+ },
+ {
+  "no": "D-243",
+  "title": "WNG-151 Wing R tip trailing-edge cap"
+ },
+ {
+  "no": "D-244",
+  "title": "WNG-152 Wing R tip cap foam"
+ },
+ {
+  "no": "D-245",
+  "title": "WNG-170 Pivoting elevon panel R inboard skins (38 % chord)"
+ },
+ {
+  "no": "D-246",
+  "title": "WNG-180 Pivoting elevon panel R inboard foam"
+ },
+ {
+  "no": "D-247",
+  "title": "WNG-171 Pivoting elevon panel R outboard skins (38 % chord)"
+ },
+ {
+  "no": "D-248",
+  "title": "WNG-181 Pivoting elevon panel R outboard foam"
+ },
+ {
+  "no": "D-249",
+  "title": "WNG-190 Panel pivot pin R 1 (steel d2 x 12 mm)"
+ },
+ {
+  "no": "D-250",
+  "title": "WNG-191 Panel pivot pin R 2 (steel d2 x 12 mm)"
+ },
+ {
+  "no": "D-251",
+  "title": "WNG-192 Panel pivot pin R 3 (steel d2 x 12 mm)"
+ },
+ {
+  "no": "D-252",
+  "title": "WNG-193 Panel pivot pin R 4 (steel d2 x 12 mm)"
+ },
+ {
+  "no": "D-253",
+  "title": "CAN-101 Canard panel R skins"
+ },
+ {
+  "no": "D-254",
+  "title": "CAN-102 Canard panel R foam"
+ },
+ {
+  "no": "D-255",
+  "title": "CAN-103 Canard shaft stub R (Al 7075, d 8 mm)"
+ },
+ {
+  "no": "D-256",
+  "title": "FIN-101 Tip fin up L skins"
+ },
+ {
+  "no": "D-257",
+  "title": "FIN-102 Tip fin up L foam"
+ },
+ {
+  "no": "D-258",
+  "title": "FIN-201 Tip fin up R skins"
+ },
+ {
+  "no": "D-259",
+  "title": "FIN-202 Tip fin up R foam"
+ },
+ {
+  "no": "D-260",
+  "title": "FIN-103 Rudder up L skins"
+ },
+ {
+  "no": "D-261",
+  "title": "FIN-104 Rudder up L foam"
+ },
+ {
+  "no": "D-262",
+  "title": "WNG-511 Fin-root patch 16 plies (CFRP, aft of 40 % fin chord, y 0.15-0.25 m) L"
+ },
+ {
+  "no": "D-263",
+  "title": "FIN-203 Rudder up R skins"
+ },
+ {
+  "no": "D-264",
+  "title": "FIN-204 Rudder up R foam"
+ },
+ {
+  "no": "D-265",
+  "title": "WNG-521 Fin-root patch 16 plies (CFRP, aft of 40 % fin chord, y 0.15-0.25 m) R"
+ },
+ {
+  "no": "D-266",
+  "title": "GER-101R gear_d3 MG-101 oleo outer tube 18x1.5 (7075-T6, custom) (R)"
+ },
+ {
+  "no": "D-267",
+  "title": "GER-101L gear_d3 MG-101 oleo outer tube 18x1.5 (7075-T6, custom) (L)"
+ },
+ {
+  "no": "D-268",
+  "title": "GER-102R gear_d3 MG-102 oleo rod 12 mm (Ti 6Al4V or 17-4) (R)"
+ },
+ {
+  "no": "D-269",
+  "title": "GER-102L gear_d3 MG-102 oleo rod 12 mm (Ti 6Al4V or 17-4) (L)"
+ },
+ {
+  "no": "D-270",
+  "title": "GER-103R gear_d3 MG-103 knuckle block + 5 mm pin axis x (R)"
+ },
+ {
+  "no": "D-271",
+  "title": "GER-103L gear_d3 MG-103 knuckle block + 5 mm pin axis x (L)"
+ },
+ {
+  "no": "D-272",
+  "title": "GER-104R gear_d3 MG-104 hub/axle stub + 50 x 20 mm wheel (R)"
+ },
+ {
+  "no": "D-273",
+  "title": "GER-104L gear_d3 MG-104 hub/axle stub + 50 x 20 mm wheel (L)"
+ },
+ {
+  "no": "D-274",
+  "title": "GER-105R gear_d3 MG-105 retract drive: KST X10 Pro servo (30x10x33.5) + crank + toggle l (R)"
+ },
+ {
+  "no": "D-275",
+  "title": "GER-105L gear_d3 MG-105 retract drive: KST X10 Pro servo (30x10x33.5) + crank + toggle l (L)"
+ },
+ {
+  "no": "D-276",
+  "title": "GER-112R gear_d3 MG-112 clip-on 3:1 lenticular leg fairing 54 x 18 (R)"
+ },
+ {
+  "no": "D-277",
+  "title": "GER-112L gear_d3 MG-112 clip-on 3:1 lenticular leg fairing 54 x 18 (L)"
+ },
+ {
+  "no": "D-278",
+  "title": "GER-111R gear_d3 MG-111 oleo internals: gland, piston, seals, gas valve, torque link, fo (R)"
+ },
+ {
+  "no": "D-279",
+  "title": "GER-111L gear_d3 MG-111 oleo internals: gland, piston, seals, gas valve, torque link, fo (L)"
+ },
+ {
+  "no": "D-280",
+  "title": "GER-106R gear_d3 MG-106 down-lock strut + 7075 clevis (R)"
+ },
+ {
+  "no": "D-281",
+  "title": "GER-106L gear_d3 MG-106 down-lock strut + 7075 clevis (L)"
+ },
+ {
+  "no": "D-282",
+  "title": "GER-107R gear_d3 MG-107 over-centre latch pawl + limit switch (R)"
+ },
+ {
+  "no": "D-283",
+  "title": "GER-107L gear_d3 MG-107 over-centre latch pawl + limit switch (L)"
+ },
+ {
+  "no": "D-284",
+  "title": "GER-108R gear_d3 MG-108 well door 64 x 64 x 1.6 CFRP sandwich (R)"
+ },
+ {
+  "no": "D-285",
+  "title": "GER-108L gear_d3 MG-108 well door 64 x 64 x 1.6 CFRP sandwich (L)"
+ },
+ {
+  "no": "D-286",
+  "title": "GER-109R gear_d3 MG-109 slot door 25 x 40 x 1.6 CFRP sandwich (R)"
+ },
+ {
+  "no": "D-287",
+  "title": "GER-109L gear_d3 MG-109 slot door 25 x 40 x 1.6 CFRP sandwich (L)"
+ },
+ {
+  "no": "D-288",
+  "title": "GER-113R gear_d3 MG-113 down-lock hard stop (steel block on the knuckle, vertical-impact (R)"
+ },
+ {
+  "no": "D-289",
+  "title": "GER-113L gear_d3 MG-113 down-lock hard stop (steel block on the knuckle, vertical-impact (L)"
+ },
+ {
+  "no": "D-290",
+  "title": "GER-114R gear_d3 MG-114 pivot bond doubler (x 1.74 ring, 58 N.m + 578 N) (R)"
+ },
+ {
+  "no": "D-291",
+  "title": "GER-114L gear_d3 MG-114 pivot bond doubler (x 1.74 ring, 58 N.m + 578 N) (L)"
+ },
+ {
+  "no": "D-292",
+  "title": "GER-115 gear_d3 MG-115 external belt band 360 deg, x 1.74, 0.8 x 20 mm (7075 or Ti; one"
+ },
+ {
+  "no": "D-293",
+  "title": "GER-116R gear_d3 MG-116 oleo guide bushings x2, PTFE-lined bronze, spacing >= 0.12 m (R)"
+ },
+ {
+  "no": "D-294",
+  "title": "GER-116L gear_d3 MG-116 oleo guide bushings x2, PTFE-lined bronze, spacing >= 0.12 m (L)"
+ },
+ {
+  "no": "D-295",
+  "title": "GER-117R gear_d3 MG-117 well lower-skin doubler 12-ply UD-heavy x 2.03-2.14, y 0.06-0.18 (R)"
+ },
+ {
+  "no": "D-296",
+  "title": "GER-117L gear_d3 MG-117 well lower-skin doubler 12-ply UD-heavy x 2.03-2.14, y 0.06-0.18 (L)"
+ },
+ {
+  "no": "D-297",
+  "title": "GER-110R gear_d3 MG-110 Ti saddle (bonded, bolts secondary) (R)"
+ },
+ {
+  "no": "D-298",
+  "title": "GER-110L gear_d3 MG-110 Ti saddle (bonded, bolts secondary) (L)"
+ },
+ {
+  "no": "D-299",
+  "title": "GER-511 Wheel-well bulge + leg cover R (CFRP 0.6 mm shell loft, 12.3 mm bulge)"
+ },
+ {
+  "no": "D-300",
+  "title": "GER-512 Wheel-well bulge + leg cover L (CFRP 0.6 mm shell loft, 12.3 mm bulge)"
+ },
+ {
+  "no": "D-301",
+  "title": "GER-301 Nose strut (CFRP tube 10 mm OD, pivot x 0.45 m)"
+ },
+ {
+  "no": "D-302",
+  "title": "GER-302 Nose wheel (50 x 25 mm)"
+ },
+ {
+  "no": "D-303",
+  "title": "GER-403 Nose retract unit (JP Hobby ER-150, envelope)"
+ },
+ {
+  "no": "D-304",
+  "title": "GER-504 Nose gear belly door (CFRP 1.5 mm, 320 x 56 mm, leg-driven)"
+ },
+ {
+  "no": "D-305",
+  "title": "GER-701 Drag-chute flat pack 70 x 18 x 220 mm (dorsal, option A)"
+ },
+ {
+  "no": "D-306",
+  "title": "GER-703 Chute blister fairing (CFRP 0.6 mm, 9.8 mm proud, 5:1 ramps)"
+ },
+ {
+  "no": "D-307",
+  "title": "GER-702 Chute tail hardpoint (Ti lug, 3.0 kN)"
+ },
+ {
+  "no": "D-308",
+  "title": "WNG-301 Wing root frame 1 at x=1.867 m (CFRP, 3 mm)"
+ },
+ {
+  "no": "D-309",
+  "title": "WNG-302 Wing root frame 2 at x=2.073 m (CFRP, 3 mm)"
+ },
+ {
+  "no": "D-310",
+  "title": "INL-201 Blow-in door 1 at 45 deg (spring flap)"
+ },
+ {
+  "no": "D-311",
+  "title": "INL-202 Blow-in door 2 at 135 deg (spring flap)"
+ },
+ {
+  "no": "D-312",
+  "title": "INL-203 Blow-in door 3 at 225 deg (spring flap)"
+ },
+ {
+  "no": "D-313",
+  "title": "INL-204 Blow-in door 4 at 315 deg (spring flap)"
+ },
+ {
+  "no": "D-314",
+  "title": "RHT-101 ABM-1 diffuser (IN625 0.5 mm, 72.5 to 127 mm over 200 mm)"
+ },
+ {
+  "no": "D-315",
+  "title": "RHT-102 ABM-1 burner liner (IN625 0.5 mm, ID 127 mm, 400 mm)"
+ },
+ {
+  "no": "D-316",
+  "title": "RHT-131 ABM-1 dash nozzle petal ring (8 petals, IN625 0.5 mm, dry throat 72.5 mm; wet 91.5 mm)"
+ },
+ {
+  "no": "D-317",
+  "title": "RHT-132 Nozzle latch servo (9 g class, envelope)"
+ },
+ {
+  "no": "D-318",
+  "title": "RHT-111 ABM-1 V-gutter ring (310 SS 1.0 mm sheet, width 18, depth 14, centreline dia 67.2)"
+ },
+ {
+  "no": "D-319",
+  "title": "RHT-112 ABM-1 gutter support struts x3 (310 SS 4 mm wide)"
+ },
+ {
+  "no": "D-320",
+  "title": "RHT-121 ABM-1 spray bars x6 (316 SS tube 3.2 x 0.5 mm, 5 x 0.20 mm orifices each)"
+ },
+ {
+  "no": "D-321",
+  "title": "RHT-141 ABM-1 blanket 6 mm (12 mm planned) around the burner"
+ },
+ {
+  "no": "D-322",
+  "title": "RHT-142 V-band clamps x2 (COTS stainless exhaust class, envelope)"
+ }
+]

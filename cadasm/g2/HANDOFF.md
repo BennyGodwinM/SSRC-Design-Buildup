@@ -17,3 +17,6 @@ Known caveats: servo KST X10 Pro crank+toggle gives 4.1 N.m vs 4 N.m needed (ben
 
 ## 2026-12-22 22:50Z successor CAD thread ("Build Rev G.2 CAD part set")
 Job (c) done: fuelcg.py, REPORT_FUEL_CG.md, out/fuelcg.json (rc6 full CG 1.400 confirmed; dry nose 0.5-0.7 m + 9-13 mm aft swell gives 1.463-1.483). Next: (a) d3 parts/sheets incl. gear thread changes (hard stop, bushings >=0.12 m, pivot doubler, mandatory leg fairing, clearances) and structure changes (external belt band 0.8x20 mm at x 1.74, well doubler, servo aft of x 2.17), (b) full part set on rc6.
+
+## 2026-12-22 23:05Z job (b) done (successor thread "Build Rev G.2 CAD part set")
+Builder: SSRC_REV=G2E SSRC_SKIN=cadasm/g2/skin_G2_long.json python3 -m cadasm.build (14 min) -> cadasm/out_g2 (170 parts, 141 sheets); drawings only: python3 -m cadasm.redraw. New: cadasm/p_g2.py (gear_d3 stowed, layout L avionics, X10 servos, fins+rudders+patch, chute A), ctx G2 branch, cots G2_RULES, assemble OUT redirect. Report REPORT_G2_PART_SET.md lists real open conflicts (gear pivot vs engine envelope, wheel/rib 1 vs wing core, FPV vs chute, chute hatch, elevon servo bay). Fuel: REPORT_FUEL_CG.md; gear: REPORT_GEAR_D3.md.

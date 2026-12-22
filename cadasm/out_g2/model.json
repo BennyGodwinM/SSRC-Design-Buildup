@@ -1,0 +1,5216 @@
+{
+ "params_hash": "34d56362c41f17fd",
+ "parts": [
+  {
+   "pid": "FUS-101",
+   "name": "Fuselage shell Z1 x 0.00-0.35 m",
+   "group": "FUS",
+   "material": "CFRP_QI",
+   "mass_kg": 0.0580085774483367,
+   "volume_m3": 3.7424888676346256e-05,
+   "status": "DEFINED",
+   "source": "fuselage thread (fuselage/data/sizing_lean2.json zone Z1); zone limits re-derived from the Rev E.6 engine position",
+   "layup": "monocoque: 2 x QI ply (0.14 mm) = 0.28 mm",
+   "tol": "OML +/-0.5 mm; wall +/-10 % (mold-controlled outer surface); skin cut-outs per hatch drawing",
+   "bom": "S01-S14",
+   "bbox": [
+    0.0,
+    -0.07347284998663126,
+    -0.07347284998663126,
+    0.35,
+    0.07347284998663126,
+    0.07347284998663126
+   ]
+  },
+  {
+   "pid": "FUS-102",
+   "name": "Fuselage shell Z2 x 0.35-1.00 m",
+   "group": "FUS",
+   "material": "CFRP_QI",
+   "mass_kg": 0.16096516985744447,
+   "volume_m3": 0.00040478471005408437,
+   "status": "DEFINED",
+   "source": "fuselage thread (fuselage/data/sizing_lean2.json zone Z2); zone limits re-derived from the Rev E.6 engine position",
+   "layup": "sandwich: 1 x QI ply (0.14 mm) / Rohacell 71 core 1.0 mm / 1 x QI ply; t = 1.28 mm",
+   "tol": "OML +/-0.5 mm; wall +/-10 % (mold-controlled outer surface); skin cut-outs per hatch drawing",
+   "bom": "S01-S14",
+   "bbox": [
+    0.35,
+    -0.09303883548246486,
+    -0.09303883548246486,
+    1.0,
+    0.09303883548246486,
+    0.09303883548246486
+   ]
+  },
+  {
+   "pid": "FUS-103",
+   "name": "Fuselage shell Z3 x 1.00-1.23 m",
+   "group": "FUS",
+   "material": "CFRP_QI",
+   "mass_kg": 0.0725781987102528,
+   "volume_m3": 0.00020499185895262242,
+   "status": "DEFINED",
+   "source": "fuselage thread (fuselage/data/sizing_lean2.json zone Z3); zone limits re-derived from the Rev E.6 engine position",
+   "layup": "sandwich: 1 x QI ply (0.14 mm) / Rohacell 71 core 1.2 mm / 1 x QI ply; t = 1.48 mm",
+   "tol": "OML +/-0.5 mm; wall +/-10 % (mold-controlled outer surface); skin cut-outs per hatch drawing",
+   "bom": "S01-S14",
+   "bbox": [
+    1.0,
+    -0.09752865589540055,
+    -0.09752865589540055,
+    1.234,
+    0.09752865589540055,
+    0.09752865589540055
+   ]
+  },
+  {
+   "pid": "FUS-104",
+   "name": "Fuselage shell Z4 x 1.23-1.85 m",
+   "group": "FUS",
+   "material": "CFRP_QI",
+   "mass_kg": 0.16979168483230409,
+   "volume_m3": 0.00047956430067139325,
+   "status": "DEFINED",
+   "source": "fuselage thread (fuselage/data/sizing_lean2.json zone Z4); zone limits re-derived from the Rev E.6 engine position",
+   "layup": "sandwich: 1 x QI ply (0.14 mm) / Rohacell 71 core 1.2 mm / 1 x QI ply; t = 1.48 mm",
+   "tol": "OML +/-0.5 mm; wall +/-10 % (mold-controlled outer surface); skin cut-outs per hatch drawing",
+   "bom": "S01-S14",
+   "bbox": [
+    1.234,
+    -0.09856230735842542,
+    -0.09856230735842542,
+    1.8499999999999999,
+    0.09856230735842542,
+    0.09856230735842542
+   ]
+  },
+  {
+   "pid": "FUS-105",
+   "name": "Fuselage shell Z5 x 1.85-2.00 m",
+   "group": "FUS",
+   "material": "TI64",
+   "mass_kg": 0.13230282034351523,
+   "volume_m3": 2.9865196465804792e-05,
+   "status": "DEFINED",
+   "source": "fuselage thread (fuselage/data/sizing_lean2.json zone Z5); zone limits re-derived from the Rev E.6 engine position",
+   "layup": "TI64 sheet 0.40 mm (metal hot zone)",
+   "tol": "OML +/-0.5 mm; wall +/-10 % (mold-controlled outer surface); skin cut-outs per hatch drawing",
+   "bom": "S01-S14",
+   "bbox": [
+    1.8499999999999999,
+    -0.08410211129848233,
+    -0.08410211129848233,
+    1.9979999999999998,
+    0.08410211129848233,
+    0.08410211129848233
+   ]
+  },
+  {
+   "pid": "FUS-106",
+   "name": "Fuselage shell Z6 x 2.00-2.57 m",
+   "group": "FUS",
+   "material": "IN625",
+   "mass_kg": 0.8922725601966028,
+   "volume_m3": 0.00010571949765362593,
+   "status": "DEFINED",
+   "source": "fuselage thread (fuselage/data/sizing_lean2.json zone Z6); zone limits re-derived from the Rev E.6 engine position",
+   "layup": "IN625 sheet 0.40 mm (metal hot zone)",
+   "tol": "OML +/-0.5 mm; wall +/-10 % (mold-controlled outer surface); skin cut-outs per hatch drawing",
+   "bom": "S01-S14",
+   "bbox": [
+    1.9979999999999998,
+    -0.07696779142068685,
+    -0.07696779142068685,
+    2.57,
+    0.07696779142068685,
+    0.07696779142068685
+   ]
+  },
+  {
+   "pid": "FUS-202",
+   "name": "Hatch panel +y (280 x 70 mm)",
+   "group": "FUS",
+   "material": "CFRP_QI",
+   "mass_kg": 0.04607428567054428,
+   "volume_m3": 2.9725345593899534e-05,
+   "status": "ENVELOPE",
+   "source": "belly hatch 0.25 x 0.09 m: fuselage thread notes; side hatches: size ASSUMED, local 2-3 ply face patches from joints PR #41 (not in this base)",
+   "layup": "skin laminate + 1.5 mm local doubler (2-3 plies)",
+   "tol": "gap to shell 0.5 mm, flush +/-0.3 mm",
+   "bom": "T04,J01-J03",
+   "bbox": [
+    1.5019998999999997,
+    0.07850104119657031,
+    -0.03500010000000006,
+    1.7820001000000005,
+    0.09846935067811342,
+    0.03500010000000001
+   ]
+  },
+  {
+   "pid": "FUS-203",
+   "name": "Hatch panel -y (280 x 70 mm)",
+   "group": "FUS",
+   "material": "CFRP_QI",
+   "mass_kg": 0.04607428567050333,
+   "volume_m3": 2.9725345593873117e-05,
+   "status": "ENVELOPE",
+   "source": "belly hatch 0.25 x 0.09 m: fuselage thread notes; side hatches: size ASSUMED, local 2-3 ply face patches from joints PR #41 (not in this base)",
+   "layup": "skin laminate + 1.5 mm local doubler (2-3 plies)",
+   "tol": "gap to shell 0.5 mm, flush +/-0.3 mm",
+   "bom": "T04,J01-J03",
+   "bbox": [
+    1.5019998999999997,
+    -0.09846935067811342,
+    -0.03500010000000108,
+    1.7820001000000005,
+    -0.07850104119657138,
+    0.0350001000000011
+   ]
+  },
+  {
+   "pid": "FUS-401",
+   "name": "Belly-pod cut-out rim cap (CFRP 16 x 4 mm, bonded inside the skin)",
+   "group": "FUS",
+   "material": "CFRP_QI",
+   "mass_kg": 0.09079628120554802,
+   "volume_m3": 5.857824593906324e-05,
+   "status": "DERIVED",
+   "source": "structure thread PR #76 (structlight): rim caps 16 x 4 mm around the pod cut-out x 0.45-0.77 m; modelled as a rectangular frame inside the skin",
+   "layup": "UD CFRP strip 16 x 4 mm (about 32 plies), co-bonded",
+   "tol": "+/-0.3 mm",
+   "bom": "J01-J03",
+   "bbox": [
+    0.4289998999999994,
+    -0.044000100000000084,
+    -0.08370933135248987,
+    0.7810001000000005,
+    0.04400010000000002,
+    -0.0560166596740751
+   ]
+  },
+  {
+   "pid": "FUS-402",
+   "name": "Pod end frame 1 x=0.42 m (CFRP L-section)",
+   "group": "FUS",
+   "material": "CFRP_QI",
+   "mass_kg": 0.029179481058359567,
+   "volume_m3": 1.882547165055456e-05,
+   "status": "DERIVED",
+   "source": "structure thread PR #76: end frames at the pod cut-out; section chosen here (16 mm flange, 6.5 mm web, 2 mm)",
+   "layup": "12 plies QI",
+   "tol": "+/-0.3 mm",
+   "bom": "J01-J03",
+   "bbox": [
+    0.417,
+    -0.07479065534688026,
+    -0.07479065534688026,
+    0.433,
+    0.07479065534688026,
+    0.07479065534688026
+   ]
+  },
+  {
+   "pid": "FUS-403",
+   "name": "Pod end frame 2 x=0.79 m (CFRP L-section)",
+   "group": "FUS",
+   "material": "CFRP_QI",
+   "mass_kg": 0.03267361504298577,
+   "volume_m3": 2.1079751640635982e-05,
+   "status": "DERIVED",
+   "source": "structure thread PR #76: end frames at the pod cut-out; section chosen here (16 mm flange, 6.5 mm web, 2 mm)",
+   "layup": "12 plies QI",
+   "tol": "+/-0.3 mm",
+   "bom": "J01-J03",
+   "bbox": [
+    0.777,
+    -0.08354138226235848,
+    -0.08354138226235848,
+    0.793,
+    0.08354138226235848,
+    0.08354138226235848
+   ]
+  },
+  {
+   "pid": "FUS-301",
+   "name": "Ring frame Z4 x=1.58 m",
+   "group": "FUS",
+   "material": "CFRP_QI",
+   "mass_kg": 0.007136236930539908,
+   "volume_m3": 4.604023826154779e-06,
+   "status": "DERIVED",
+   "source": "fuselage thread frame section 6 x 8 x 1.0 mm at pitch 0.35 m; depth clipped to the free annulus (2.6 mm)",
+   "layup": "L-section: web 1.0 mm + inward flange 6 mm; 2 plies QI",
+   "tol": "+/-0.3 mm on radius, bonded to skin",
+   "bom": "S15-S20",
+   "bbox": [
+    1.5810000000000002,
+    -0.09664401753222303,
+    -0.09664401753222303,
+    1.587,
+    0.09664401753222303,
+    0.09664401753222303
+   ]
+  },
+  {
+   "pid": "FUS-302",
+   "name": "Ring frame Z6 x=2.15 m",
+   "group": "FUS",
+   "material": "IN625",
+   "mass_kg": 0.022325950401176454,
+   "volume_m3": 2.645254786869248e-06,
+   "status": "DERIVED",
+   "source": "fuselage thread frame section 6 x 6 x 0.5 mm at pitch 0.15 m; depth clipped to the free annulus (6.0 mm)",
+   "layup": "L-section: web 0.5 mm + inward flange 6 mm; 2 plies QI",
+   "tol": "+/-0.3 mm on radius, bonded to skin",
+   "bom": "S15-S20",
+   "bbox": [
+    2.1449999999999996,
+    -0.07490310870745012,
+    -0.07490310870745012,
+    2.151,
+    0.07490310870745012,
+    0.07490310870745012
+   ]
+  },
+  {
+   "pid": "FUS-303",
+   "name": "Ring frame Z6 x=2.30 m",
+   "group": "FUS",
+   "material": "IN625",
+   "mass_kg": 0.022327622648525922,
+   "volume_m3": 2.64545292044146e-06,
+   "status": "DERIVED",
+   "source": "fuselage thread frame section 6 x 6 x 0.5 mm at pitch 0.15 m; depth clipped to the free annulus (6.0 mm)",
+   "layup": "L-section: web 0.5 mm + inward flange 6 mm; 2 plies QI",
+   "tol": "+/-0.3 mm on radius, bonded to skin",
+   "bom": "S15-S20",
+   "bbox": [
+    2.2949999999999995,
+    -0.0749085928704791,
+    -0.0749085928704791,
+    2.3009999999999997,
+    0.0749085928704791,
+    0.0749085928704791
+   ]
+  },
+  {
+   "pid": "FUS-304",
+   "name": "Ring frame Z6 x=2.45 m",
+   "group": "FUS",
+   "material": "IN625",
+   "mass_kg": 0.02196154186144233,
+   "volume_m3": 2.6020784196021716e-06,
+   "status": "DERIVED",
+   "source": "fuselage thread frame section 6 x 6 x 0.5 mm at pitch 0.15 m; depth clipped to the free annulus (6.0 mm)",
+   "layup": "L-section: web 0.5 mm + inward flange 6 mm; 2 plies QI",
+   "tol": "+/-0.3 mm on radius, bonded to skin",
+   "bom": "S15-S20",
+   "bbox": [
+    2.4449999999999994,
+    -0.07370802483348368,
+    -0.07370802483348368,
+    2.4509999999999996,
+    0.07370802483348368,
+    0.07370802483348368
+   ]
+  },
+  {
+   "pid": "INL-101",
+   "name": "Inlet lip ring, Al 7075 (CNC knife edge, 50 mm)",
+   "group": "INL",
+   "material": "AL7075",
+   "mass_kg": 0.1683840496075483,
+   "volume_m3": 5.992314932652964e-05,
+   "status": "DERIVED",
+   "source": "fuselage thread zone 1 note (Al7075 knife-edge lip ring x<0.15 m, sharp-lip 1 mm bevel per Design.r_min)",
+   "layup": "CNC from 7075-T6 bar; wall = OML - gas path",
+   "tol": "lip edge radius 0.05 mm max, +/-0.05 mm on gas-path radius",
+   "bom": "T08",
+   "bbox": [
+    0.0,
+    -0.04304168175866434,
+    -0.04304168175866434,
+    0.05,
+    0.04304168175866434,
+    0.04304168175866434
+   ]
+  },
+  {
+   "pid": "INL-102",
+   "name": "Inlet duct liner (throat + diffuser, integrated shell)",
+   "group": "INL",
+   "material": "CFRP",
+   "mass_kg": 0.2396958923040279,
+   "volume_m3": 0.00015464251116388897,
+   "status": "DERIVED",
+   "source": "master inlet.duct stations (inlet thread PR #27, throat 0.05 m + 2.4 deg diffuser); wall 0.3 mm from BOM S21 (fuel thread assumed 0.6 mm: DISAGREEMENT)",
+   "layup": "[0/90 weave] x 2 = 0.28 mm; stiffener rings at 0.2 m pitch (T10)",
+   "tol": "gas-path radius +/-0.1 mm (CMM on mandrel)",
+   "bom": "S21,T10",
+   "bbox": [
+    0.1499999999999999,
+    -0.0896,
+    -0.0896,
+    1.384,
+    0.0896,
+    0.0896
+   ]
+  },
+  {
+   "pid": "PRP-101",
+   "name": "JetCat P550-PRO-GH turbojet (envelope; mass per vendor)",
+   "group": "PRP",
+   "material": "VENDOR",
+   "mass_kg": 5.4,
+   "volume_m3": 0.00973082837402791,
+   "status": "ENVELOPE",
+   "source": "JetCat P1000-PRO data sheet V1.2 (dia 234 mm, 11 kg). Casing taper to the tail cone follows the master envelope: NO VENDOR DRAWING (needed for the tail-cone profile)",
+   "layup": "vendor part",
+   "tol": "mount holes per vendor drawing (not available)",
+   "bom": "P01",
+   "bbox": [
+    1.434,
+    -0.0893,
+    -0.0893,
+    1.8499999999999999,
+    0.0893,
+    0.0893
+   ]
+  },
+  {
+   "pid": "PRP-102",
+   "name": "Engine mount ring 1 (Ti-6Al-4V, 2 mm web)",
+   "group": "PRP",
+   "material": "TI64",
+   "mass_kg": 0.013146579083687538,
+   "volume_m3": 2.9676250753245006e-06,
+   "status": "DERIVED",
+   "source": "fuselage thread MR1/MR2 (Ti mount rings), web thickness chosen here to fit the 8 mm engine-bay annulus; mount flexure tabs not defined",
+   "layup": "Ti-6Al-4V sheet 2.0 mm, chem-milled lightening",
+   "tol": "+/-0.1 mm bore",
+   "bom": "T02,T03",
+   "bbox": [
+    1.493,
+    -0.09628474541681775,
+    -0.09628474541681775,
+    1.4949999999999999,
+    0.09628474541681775,
+    0.09628474541681775
+   ]
+  },
+  {
+   "pid": "PRP-103",
+   "name": "Engine mount ring 2 (Ti-6Al-4V, 2 mm web)",
+   "group": "PRP",
+   "material": "TI64",
+   "mass_kg": 0.00010393570307760652,
+   "volume_m3": 2.3461783990430367e-08,
+   "status": "DERIVED",
+   "source": "fuselage thread MR1/MR2 (Ti mount rings), web thickness chosen here to fit the 8 mm engine-bay annulus; mount flexure tabs not defined",
+   "layup": "Ti-6Al-4V sheet 2.0 mm, chem-milled lightening",
+   "tol": "+/-0.1 mm bore",
+   "bom": "T02,T03",
+   "bbox": [
+    1.733,
+    -0.08830050913481427,
+    -0.08830050913481427,
+    1.7349999999999999,
+    0.08830050913481427,
+    0.08830050913481427
+   ]
+  },
+  {
+   "pid": "PRP-111",
+   "name": "Casing blanket 4 mm + Ti foil 0.1 mm",
+   "group": "PRP",
+   "material": "BLANKET",
+   "mass_kg": 0.17971222897384484,
+   "volume_m3": 0.0009458538367044466,
+   "status": "DERIVED",
+   "source": "inlet thread cad_dims.json (blanket 4 mm, foil 0.1 mm, 190 kg/m3); foil lumped into the blanket density",
+   "layup": "aerogel/ceramic blanket 4 mm, Ti foil 0.1 mm wrap",
+   "tol": "-",
+   "bom": "T09",
+   "bbox": [
+    1.434,
+    -0.09340000000000001,
+    -0.09340000000000001,
+    1.8499999999999999,
+    0.09340000000000001,
+    0.09340000000000001
+   ]
+  },
+  {
+   "pid": "PRP-121",
+   "name": "Firewall / heat shield (Ti + ceramic)",
+   "group": "PRP",
+   "material": "TI64",
+   "mass_kg": 0.0019383197632639453,
+   "volume_m3": 4.3754396461940075e-07,
+   "status": "ENVELOPE",
+   "source": "bill of mass P06 0.30 kg: geometry not defined by any thread; 2 mm Ti ring placeholder",
+   "layup": "Ti 2 mm + ceramic felt (not modelled)",
+   "tol": "-",
+   "bom": "P06",
+   "bbox": [
+    1.839,
+    -0.08311152951096125,
+    -0.08311152951096125,
+    1.8409999999999997,
+    0.08311152951096125,
+    0.08311152951096125
+   ]
+  },
+  {
+   "pid": "FUL-101",
+   "name": "Fuel bladder compartment 1 (0.20 mm TPU film)",
+   "group": "FUL",
+   "material": "TPU",
+   "mass_kg": 0.1105,
+   "volume_m3": 0.002240734979310576,
+   "status": "DERIVED",
+   "source": "fuel thread PR #25 (ft_cad.py): annulus between duct and skin, 4 compartments, 3 mm bulkheads; bag film mass from bottom-up F01 (0.442 kg / 4); fuel not included",
+   "layup": "TPU film 0.20 mm welded seams; zero-ullage",
+   "tol": "bag-to-shell clearance 0.5 mm",
+   "bom": "F01",
+   "bbox": [
+    0.083,
+    -0.07333850245127438,
+    -0.07333850245127438,
+    0.39700010000000086,
+    0.07333850245127438,
+    0.07278937012458496
+   ]
+  },
+  {
+   "pid": "FUL-102",
+   "name": "Fuel bladder compartment 2 (0.20 mm TPU film)",
+   "group": "FUL",
+   "material": "TPU",
+   "mass_kg": 0.1105,
+   "volume_m3": 0.00208627800972861,
+   "status": "DERIVED",
+   "source": "fuel thread PR #25 (ft_cad.py): annulus between duct and skin, 4 compartments, 3 mm bulkheads; bag film mass from bottom-up F01 (0.442 kg / 4); fuel not included",
+   "layup": "TPU film 0.20 mm welded seams; zero-ullage",
+   "tol": "bag-to-shell clearance 0.5 mm",
+   "bom": "F01",
+   "bbox": [
+    0.39999989999999996,
+    -0.08096659874417488,
+    -0.07408445469795172,
+    0.7155001000000013,
+    0.08096659874417486,
+    0.08080266808916303
+   ]
+  },
+  {
+   "pid": "FUL-103",
+   "name": "Fuel bladder compartment 3 (0.20 mm TPU film)",
+   "group": "FUL",
+   "material": "TPU",
+   "mass_kg": 0.1105,
+   "volume_m3": 0.002118623480567723,
+   "status": "DERIVED",
+   "source": "fuel thread PR #25 (ft_cad.py): annulus between duct and skin, 4 compartments, 3 mm bulkheads; bag film mass from bottom-up F01 (0.442 kg / 4); fuel not included",
+   "layup": "TPU film 0.20 mm welded seams; zero-ullage",
+   "tol": "bag-to-shell clearance 0.5 mm",
+   "bom": "F01",
+   "bbox": [
+    0.7184998999999989,
+    -0.09167942385100995,
+    -0.09167942385100995,
+    1.0339999999999998,
+    0.09167942385100995,
+    0.09167942385100995
+   ]
+  },
+  {
+   "pid": "FUL-104",
+   "name": "Fuel bladder compartment 4 (0.20 mm TPU film)",
+   "group": "FUL",
+   "material": "TPU",
+   "mass_kg": 0.1105,
+   "volume_m3": 0.0014464468531731004,
+   "status": "DERIVED",
+   "source": "fuel thread PR #25 (ft_cad.py): annulus between duct and skin, 4 compartments, 3 mm bulkheads; bag film mass from bottom-up F01 (0.442 kg / 4); fuel not included",
+   "layup": "TPU film 0.20 mm welded seams; zero-ullage",
+   "tol": "bag-to-shell clearance 0.5 mm",
+   "bom": "F01",
+   "bbox": [
+    1.037,
+    -0.09655161411922943,
+    -0.09655161411922943,
+    1.351,
+    0.09655161411922943,
+    0.09655161411922943
+   ]
+  },
+  {
+   "pid": "FUL-110",
+   "name": "Compartment bulkhead / frame 0 (CFRP 0.4 mm)",
+   "group": "FUL",
+   "material": "CFRP",
+   "mass_kg": 0.0067300090162209945,
+   "volume_m3": 1.4370126013283263e-05,
+   "status": "DERIVED",
+   "source": "fuel thread bulkheads (3 mm slot, CFRP 0.4 mm skins over foam); modelled as solid slot ring with equivalent density",
+   "layup": "0.4 mm CFRP both faces over 2.2 mm foam",
+   "tol": "+/-0.3 mm",
+   "bom": "F06",
+   "bbox": [
+    0.08,
+    -0.05416980061192986,
+    -0.05416980061192986,
+    0.083,
+    0.05416980061192986,
+    0.05416980061192986
+   ]
+  },
+  {
+   "pid": "FUL-111",
+   "name": "Compartment bulkhead / frame 1 (CFRP 0.4 mm)",
+   "group": "FUL",
+   "material": "CFRP",
+   "mass_kg": 0.012734526273217294,
+   "volume_m3": 2.7191159302243334e-05,
+   "status": "DERIVED",
+   "source": "fuel thread bulkheads (3 mm slot, CFRP 0.4 mm skins over foam); modelled as solid slot ring with equivalent density",
+   "layup": "0.4 mm CFRP both faces over 2.2 mm foam",
+   "tol": "+/-0.3 mm",
+   "bom": "F06",
+   "bbox": [
+    0.39699989999999996,
+    -0.07417417801197927,
+    -0.07417417801197927,
+    0.40000009999999997,
+    0.07417417801197927,
+    0.0735704534270578
+   ]
+  },
+  {
+   "pid": "FUL-112",
+   "name": "Compartment bulkhead / frame 2 (CFRP 0.4 mm)",
+   "group": "FUL",
+   "material": "CFRP",
+   "mass_kg": 0.009406914519387483,
+   "volume_m3": 2.0085938475560462e-05,
+   "status": "DERIVED",
+   "source": "fuel thread bulkheads (3 mm slot, CFRP 0.4 mm skins over foam); modelled as solid slot ring with equivalent density",
+   "layup": "0.4 mm CFRP both faces over 2.2 mm foam",
+   "tol": "+/-0.3 mm",
+   "bom": "F06",
+   "bbox": [
+    0.7154998999999996,
+    -0.08177577295144389,
+    -0.07607414739240262,
+    0.718500100000001,
+    0.0817757729514439,
+    0.08129106925692732
+   ]
+  },
+  {
+   "pid": "FUL-113",
+   "name": "Compartment bulkhead / frame 3 (CFRP 0.4 mm)",
+   "group": "FUL",
+   "material": "CFRP",
+   "mass_kg": 0.010189061483028759,
+   "volume_m3": 2.175600316660945e-05,
+   "status": "DERIVED",
+   "source": "fuel thread bulkheads (3 mm slot, CFRP 0.4 mm skins over foam); modelled as solid slot ring with equivalent density",
+   "layup": "0.4 mm CFRP both faces over 2.2 mm foam",
+   "tol": "+/-0.3 mm",
+   "bom": "F06",
+   "bbox": [
+    1.0339999999999998,
+    -0.09224255416491818,
+    -0.09224255416491818,
+    1.037,
+    0.09224255416491818,
+    0.09224255416491818
+   ]
+  },
+  {
+   "pid": "FUL-114",
+   "name": "Compartment bulkhead / frame 4 (CFRP 0.4 mm)",
+   "group": "FUL",
+   "material": "CFRP",
+   "mass_kg": 0.005062443525160755,
+   "volume_m3": 1.0809487954079904e-05,
+   "status": "DERIVED",
+   "source": "fuel thread bulkheads (3 mm slot, CFRP 0.4 mm skins over foam); modelled as solid slot ring with equivalent density",
+   "layup": "0.4 mm CFRP both faces over 2.2 mm foam",
+   "tol": "+/-0.3 mm",
+   "bom": "F06",
+   "bbox": [
+    1.3509999999999998,
+    -0.09584456339944115,
+    -0.09584456339944115,
+    1.3539999999999999,
+    0.09584456339944115,
+    0.09584456339944115
+   ]
+  },
+  {
+   "pid": "WNG-111",
+   "name": "Wing panel R skins, torsion box (upper+lower)",
+   "group": "WNG",
+   "material": "CFRP",
+   "mass_kg": 0.04935974169932797,
+   "volume_m3": 3.184499464472772e-05,
+   "status": "DEFINED",
+   "source": "wingstruct thread rework (wingstruct/params_ws.json layups; box 0-62 % chord), driven by the Rev E.6 master wing",
+   "layup": "skin 6 plies [45, -45, 0, 0, -45, 45] x0.125 mm = 0.75 mm per face over Rohacell 71",
+   "tol": "OML +/-0.25 mm, TE thickness >= 0.4 mm, twist +/-0.2 deg",
+   "bom": "S22",
+   "bbox": [
+    1.9199544454545456,
+    0.11999989999999999,
+    -0.00793056665726728,
+    2.2928971213649625,
+    0.28284281247461907,
+    0.00793056665726728
+   ]
+  },
+  {
+   "pid": "WNG-121",
+   "name": "Wing R front (30 %c) spar web",
+   "group": "WNG",
+   "material": "CFRP",
+   "mass_kg": 0.002068228285442913,
+   "volume_m3": 1.3343408293180084e-06,
+   "status": "DEFINED",
+   "source": "wingstruct thread spar at xi=0.30",
+   "layup": "web 6 plies [45, -45, 0, 0, -45, 45] x 0.125 mm = 0.75 mm",
+   "tol": "+/-0.3 mm location, 5 mm bond flanges",
+   "bom": "S22",
+   "bbox": [
+    2.038950765039127,
+    0.11969255894185438,
+    -0.0059258126581218165,
+    2.272541363014922,
+    0.2831501535327647,
+    0.0059258126581218165
+   ]
+  },
+  {
+   "pid": "WNG-122",
+   "name": "Wing R rear / panel-nose (62 %c) spar web",
+   "group": "WNG",
+   "material": "CFRP",
+   "mass_kg": 0.0028776573366068583,
+   "volume_m3": 1.8565531203915214e-06,
+   "status": "DEFINED",
+   "source": "wingstruct thread spar at xi=0.62",
+   "layup": "web 10 plies [45, -45, 0, 0, 0, 0, 0, 0, -45, 45] x 0.125 mm = 1.25 mm",
+   "tol": "+/-0.3 mm location, 5 mm bond flanges",
+   "bom": "S22",
+   "bbox": [
+    2.1658303562335415,
+    0.11961644242203022,
+    -0.006739626010730953,
+    2.293390487254748,
+    0.2832262700525888,
+    0.006739626010730953
+   ]
+  },
+  {
+   "pid": "WNG-131",
+   "name": "Wing R rib 1 (y=0.120 m)",
+   "group": "WNG",
+   "material": "CFRP",
+   "mass_kg": 0.008126699031645352,
+   "volume_m3": 5.2430316333195825e-06,
+   "status": "DEFINED",
+   "source": "wingstruct thread rib stations (root rib 3 mm)",
+   "layup": "root rib 3.0 mm laminate; others [45, -45, 0, 0, 0, 0, -45, 45] = 1.00 mm",
+   "tol": "+/-0.3 mm",
+   "bom": "S22",
+   "bbox": [
+    2.0391654857781494,
+    0.1185,
+    -0.007197095055097036,
+    2.166323822123327,
+    0.1215,
+    0.007197095055097036
+   ]
+  },
+  {
+   "pid": "WNG-132",
+   "name": "Wing R rib 2 (y=0.132 m)",
+   "group": "WNG",
+   "material": "CFRP",
+   "mass_kg": 0.0023674453163056624,
+   "volume_m3": 1.5273840750359111e-06,
+   "status": "DEFINED",
+   "source": "wingstruct thread rib stations (root rib 3 mm)",
+   "layup": "root rib 3.0 mm laminate; others [45, -45, 0, 0, 0, 0, -45, 45] = 1.00 mm",
+   "tol": "+/-0.3 mm",
+   "bom": "S22",
+   "bbox": [
+    2.056347303959968,
+    0.1315,
+    -0.006706204554828074,
+    2.1756510948505996,
+    0.1325,
+    0.006706204554828074
+   ]
+  },
+  {
+   "pid": "WNG-133",
+   "name": "Wing R rib 3 (y=0.202 m)",
+   "group": "WNG",
+   "material": "CFRP",
+   "mass_kg": 0.0008325903689983307,
+   "volume_m3": 5.371550767731166e-07,
+   "status": "DEFINED",
+   "source": "wingstruct thread rib stations (root rib 3 mm)",
+   "layup": "root rib 3.0 mm laminate; others [45, -45, 0, 0, 0, 0, -45, 45] = 1.00 mm",
+   "tol": "+/-0.3 mm",
+   "bom": "S22",
+   "bbox": [
+    2.15657457668724,
+    0.20149999999999998,
+    -0.0038426766365924642,
+    2.2300601857596907,
+    0.20249999999999999,
+    0.0038426766365924642
+   ]
+  },
+  {
+   "pid": "WNG-134",
+   "name": "Wing R rib 4 (y=0.214 m)",
+   "group": "WNG",
+   "material": "CFRP",
+   "mass_kg": 0.0006478087479738234,
+   "volume_m3": 4.1794112772504735e-07,
+   "status": "DEFINED",
+   "source": "wingstruct thread rib stations (root rib 3 mm)",
+   "layup": "root rib 3.0 mm laminate; others [45, -45, 0, 0, 0, 0, -45, 45] = 1.00 mm",
+   "tol": "+/-0.3 mm",
+   "bom": "S22",
+   "bbox": [
+    2.173756394869059,
+    0.2135,
+    -0.003351786136323501,
+    2.2393874584869633,
+    0.2145,
+    0.003351786136323501
+   ]
+  },
+  {
+   "pid": "WNG-135",
+   "name": "Wing R rib 5 (y=0.228 m)",
+   "group": "WNG",
+   "material": "CFRP",
+   "mass_kg": 0.00046120827818005826,
+   "volume_m3": 2.975537278581021e-07,
+   "status": "DEFINED",
+   "source": "wingstruct thread rib stations (root rib 3 mm)",
+   "layup": "root rib 3.0 mm laminate; others [45, -45, 0, 0, 0, 0, -45, 45] = 1.00 mm",
+   "tol": "+/-0.3 mm",
+   "bom": "S22",
+   "bbox": [
+    2.193801849414513,
+    0.2275,
+    -0.0027790805526763792,
+    2.2502692766687815,
+    0.2285,
+    0.0027790805526763792
+   ]
+  },
+  {
+   "pid": "WNG-136",
+   "name": "Wing R rib 6 (y=0.240 m)",
+   "group": "WNG",
+   "material": "CFRP",
+   "mass_kg": 0.00032610337955809866,
+   "volume_m3": 2.103892771342572e-07,
+   "status": "DEFINED",
+   "source": "wingstruct thread rib stations (root rib 3 mm)",
+   "layup": "root rib 3.0 mm laminate; others [45, -45, 0, 0, 0, 0, -45, 45] = 1.00 mm",
+   "tol": "+/-0.3 mm",
+   "bom": "S22",
+   "bbox": [
+    2.2109836675963317,
+    0.23950000000000002,
+    -0.002288190052407417,
+    2.2595965493960546,
+    0.24050000000000002,
+    0.002288190052407417
+   ]
+  },
+  {
+   "pid": "WNG-137",
+   "name": "Wing R rib 7 (y=0.262 m)",
+   "group": "WNG",
+   "material": "CFRP",
+   "mass_kg": 0.00013553887824215607,
+   "volume_m3": 8.744443757558456e-08,
+   "status": "DEFINED",
+   "source": "wingstruct thread rib stations (root rib 3 mm)",
+   "layup": "root rib 3.0 mm laminate; others [45, -45, 0, 0, 0, 0, -45, 45] = 1.00 mm",
+   "tol": "+/-0.3 mm",
+   "bom": "S22",
+   "bbox": [
+    2.2429954439446034,
+    0.26185743110038046,
+    -0.0013736025076078677,
+    2.276974370842259,
+    0.26285743110038046,
+    0.0013736025076078677
+   ]
+  },
+  {
+   "pid": "WNG-138",
+   "name": "Wing R rib 8 (y=0.283 m)",
+   "group": "WNG",
+   "material": "CFRP",
+   "mass_kg": 3.080115953679922e-05,
+   "volume_m3": 1.9871715830193048e-08,
+   "status": "DEFINED",
+   "source": "wingstruct thread rib stations (root rib 3 mm)",
+   "layup": "root rib 3.0 mm laminate; others [45, -45, 0, 0, 0, 0, -45, 45] = 1.00 mm",
+   "tol": "+/-0.3 mm",
+   "bom": "S22",
+   "bbox": [
+    2.2723266422758996,
+    0.28234271247461906,
+    -0.0005356000057786653,
+    2.2928970213649627,
+    0.28334271247461906,
+    0.0005356000057786653
+   ]
+  },
+  {
+   "pid": "WNG-141",
+   "name": "Wing R foam core, torsion box + LE",
+   "group": "WNG",
+   "material": "ROHACELL71",
+   "mass_kg": 0.010783688366693097,
+   "volume_m3": 0.00014378251155590797,
+   "status": "DEFINED",
+   "source": "wingstruct thread: Rohacell 71 IG-F (75 kg/m3)",
+   "layup": "Rohacell 71, hot-wire cut, bonded",
+   "tol": "+/-0.3 mm",
+   "bom": "S22",
+   "bbox": [
+    1.9199544454545456,
+    0.11999989999999999,
+    -0.007180566657267282,
+    2.2920604273299485,
+    0.28284281247461923,
+    0.007180566657267282
+   ]
+  },
+  {
+   "pid": "WNG-151",
+   "name": "Wing R tip trailing-edge cap",
+   "group": "WNG",
+   "material": "CFRP",
+   "mass_kg": 0.0003740502144166761,
+   "volume_m3": 2.413227189785007e-07,
+   "status": "DERIVED",
+   "source": "wingstruct: panel ends at eta 0.97",
+   "layup": "skin 6 plies [45, -45, 0, 0, -45, 45] x0.125 mm = 0.75 mm per face over Rohacell 71",
+   "tol": "gap to panel 0.7 mm",
+   "bom": "S22",
+   "bbox": [
+    2.286845634478623,
+    0.27505733110038044,
+    -0.001511839157908287,
+    2.3173244465332252,
+    0.28284281247461907,
+    0.001511839157908287
+   ]
+  },
+  {
+   "pid": "WNG-152",
+   "name": "Wing R tip cap foam",
+   "group": "WNG",
+   "material": "ROHACELL71",
+   "mass_kg": 8.390363309732731e-06,
+   "volume_m3": 1.1187151079643642e-07,
+   "status": "DERIVED",
+   "source": "as skins",
+   "layup": "Rohacell 71",
+   "tol": "-",
+   "bom": "S22",
+   "bbox": [
+    2.286845634478623,
+    0.27505733110038044,
+    -0.0007618391579082869,
+    2.3173244465332252,
+    0.28284281247461907,
+    0.0007618391579082869
+   ]
+  },
+  {
+   "pid": "WNG-170",
+   "name": "Pivoting elevon panel R inboard skins (38 % chord)",
+   "group": "WNG",
+   "material": "CFRP",
+   "mass_kg": 0.023328794334324297,
+   "volume_m3": 1.5050835054402772e-05,
+   "status": "DEFINED",
+   "source": "wingstruct rework: balanced pivoting panel, pivot at 75 % chord, +/-5 deg; panels split by tip-fin slot 0.214-0.228 m",
+   "layup": "skin [45, -45, 0, 0, -45, 45] x 0.125 mm = 0.75 mm per face over Rohacell 71 + bonded pivot-line spar",
+   "tol": "OML +/-0.25 mm, free rotation +/-10 deg, play < 0.1 deg",
+   "bom": "S22",
+   "bbox": [
+    2.167294506444384,
+    0.1203499,
+    -0.0074627182990117955,
+    2.3173244465332252,
+    0.2136501,
+    0.0074627182990117955
+   ]
+  },
+  {
+   "pid": "WNG-180",
+   "name": "Pivoting elevon panel R inboard foam",
+   "group": "WNG",
+   "material": "ROHACELL71",
+   "mass_kg": 0.003743822675543848,
+   "volume_m3": 4.991763567391797e-05,
+   "status": "DEFINED",
+   "source": "as skins",
+   "layup": "Rohacell 71",
+   "tol": "-",
+   "bom": "S22",
+   "bbox": [
+    2.167294506444384,
+    0.1203499,
+    -0.006712718299011796,
+    2.3173244465332252,
+    0.2136501,
+    0.006712718299011796
+   ]
+  },
+  {
+   "pid": "WNG-171",
+   "name": "Pivoting elevon panel R outboard skins (38 % chord)",
+   "group": "WNG",
+   "material": "CFRP",
+   "mass_kg": 0.004400016482990638,
+   "volume_m3": 2.8387203116068632e-06,
+   "status": "DEFINED",
+   "source": "wingstruct rework: balanced pivoting panel, pivot at 75 % chord, +/-5 deg; panels split by tip-fin slot 0.214-0.228 m",
+   "layup": "skin [45, -45, 0, 0, -45, 45] x 0.125 mm = 0.75 mm per face over Rohacell 71 + bonded pivot-line spar",
+   "tol": "OML +/-0.25 mm, free rotation +/-10 deg, play < 0.1 deg",
+   "bom": "S22",
+   "bbox": [
+    2.251238382191633,
+    0.22834989999999997,
+    -0.003298931292906827,
+    2.3173244465332252,
+    0.27400753110038045,
+    0.003298931292906827
+   ]
+  },
+  {
+   "pid": "WNG-181",
+   "name": "Pivoting elevon panel R outboard foam",
+   "group": "WNG",
+   "material": "ROHACELL71",
+   "mass_kg": 0.0002923533605831963,
+   "volume_m3": 3.898044807775951e-06,
+   "status": "DEFINED",
+   "source": "as skins",
+   "layup": "Rohacell 71",
+   "tol": "-",
+   "bom": "S22",
+   "bbox": [
+    2.251238382191633,
+    0.2283499,
+    -0.0025489312929068268,
+    2.3173244465332252,
+    0.27400753110038045,
+    0.0025489312929068268
+   ]
+  },
+  {
+   "pid": "WNG-190",
+   "name": "Panel pivot pin R 1 (steel d2 x 12 mm)",
+   "group": "WNG",
+   "material": "STEEL",
+   "mass_kg": 0.00029593802796814764,
+   "volume_m3": 3.769911184307613e-08,
+   "status": "DEFINED",
+   "source": "wingstruct rework hinge pins (n=2 per panel, d 2 mm, 12 mm)",
+   "layup": "17-4PH, h6 fit",
+   "tol": "d +0/-0.01 mm",
+   "bom": "S30",
+   "bbox": [
+    2.2231182598999193,
+    0.126,
+    -0.001,
+    2.225118259899919,
+    0.138,
+    0.001
+   ]
+  },
+  {
+   "pid": "WNG-191",
+   "name": "Panel pivot pin R 2 (steel d2 x 12 mm)",
+   "group": "WNG",
+   "material": "STEEL",
+   "mass_kg": 0.00029593802796814764,
+   "volume_m3": 3.769911184307613e-08,
+   "status": "DEFINED",
+   "source": "wingstruct rework hinge pins (n=2 per panel, d 2 mm, 12 mm)",
+   "layup": "17-4PH, h6 fit",
+   "tol": "d +0/-0.01 mm",
+   "bom": "S30",
+   "bbox": [
+    2.2589137144453733,
+    0.19599999999999998,
+    -0.001,
+    2.260913714445373,
+    0.208,
+    0.001
+   ]
+  },
+  {
+   "pid": "WNG-192",
+   "name": "Panel pivot pin R 3 (steel d2 x 12 mm)",
+   "group": "WNG",
+   "material": "STEEL",
+   "mass_kg": 0.00029593802796814764,
+   "volume_m3": 3.769911184307613e-08,
+   "status": "DEFINED",
+   "source": "wingstruct rework hinge pins (n=2 per panel, d 2 mm, 12 mm)",
+   "layup": "17-4PH, h6 fit",
+   "tol": "d +0/-0.01 mm",
+   "bom": "S30",
+   "bbox": [
+    2.278345532627192,
+    0.234,
+    -0.001,
+    2.2803455326271918,
+    0.24600000000000002,
+    0.001
+   ]
+  },
+  {
+   "pid": "WNG-193",
+   "name": "Panel pivot pin R 4 (steel d2 x 12 mm)",
+   "group": "WNG",
+   "material": "STEEL",
+   "mass_kg": 0.00029593802796814764,
+   "volume_m3": 3.769911184307613e-08,
+   "status": "DEFINED",
+   "source": "wingstruct rework hinge pins (n=2 per panel, d 2 mm, 12 mm)",
+   "layup": "17-4PH, h6 fit",
+   "tol": "d +0/-0.01 mm",
+   "bom": "S30",
+   "bbox": [
+    2.289778309894432,
+    0.25635743110038045,
+    -0.001,
+    2.2917783098944318,
+    0.26835743110038046,
+    0.001
+   ]
+  },
+  {
+   "pid": "WNG-211",
+   "name": "Wing panel L skins, torsion box (upper+lower)",
+   "group": "WNG",
+   "material": "CFRP",
+   "mass_kg": 0.04935974169932797,
+   "volume_m3": 3.184499464472772e-05,
+   "status": "DEFINED",
+   "source": "wingstruct thread rework (wingstruct/params_ws.json layups; box 0-62 % chord), driven by the Rev E.6 master wing",
+   "layup": "skin 6 plies [45, -45, 0, 0, -45, 45] x0.125 mm = 0.75 mm per face over Rohacell 71",
+   "tol": "OML +/-0.25 mm, TE thickness >= 0.4 mm, twist +/-0.2 deg",
+   "bom": "S22",
+   "bbox": [
+    1.9199544454545456,
+    -0.28284281247461907,
+    -0.00793056665726728,
+    2.2928971213649625,
+    -0.11999989999999999,
+    0.00793056665726728
+   ]
+  },
+  {
+   "pid": "WNG-221",
+   "name": "Wing L front (30 %c) spar web",
+   "group": "WNG",
+   "material": "CFRP",
+   "mass_kg": 0.002068228285442913,
+   "volume_m3": 1.3343408293180084e-06,
+   "status": "DEFINED",
+   "source": "wingstruct thread spar at xi=0.30",
+   "layup": "web 6 plies [45, -45, 0, 0, -45, 45] x 0.125 mm = 0.75 mm",
+   "tol": "+/-0.3 mm location, 5 mm bond flanges",
+   "bom": "S22",
+   "bbox": [
+    2.038950765039127,
+    -0.2831501535327647,
+    -0.0059258126581218165,
+    2.272541363014922,
+    -0.11969255894185438,
+    0.0059258126581218165
+   ]
+  },
+  {
+   "pid": "WNG-222",
+   "name": "Wing L rear / panel-nose (62 %c) spar web",
+   "group": "WNG",
+   "material": "CFRP",
+   "mass_kg": 0.0028776573366068583,
+   "volume_m3": 1.8565531203915214e-06,
+   "status": "DEFINED",
+   "source": "wingstruct thread spar at xi=0.62",
+   "layup": "web 10 plies [45, -45, 0, 0, 0, 0, 0, 0, -45, 45] x 0.125 mm = 1.25 mm",
+   "tol": "+/-0.3 mm location, 5 mm bond flanges",
+   "bom": "S22",
+   "bbox": [
+    2.1658303562335415,
+    -0.2832262700525888,
+    -0.006739626010730953,
+    2.293390487254748,
+    -0.11961644242203022,
+    0.006739626010730953
+   ]
+  },
+  {
+   "pid": "WNG-231",
+   "name": "Wing L rib 1 (y=0.120 m)",
+   "group": "WNG",
+   "material": "CFRP",
+   "mass_kg": 0.008126699031645352,
+   "volume_m3": 5.2430316333195825e-06,
+   "status": "DEFINED",
+   "source": "wingstruct thread rib stations (root rib 3 mm)",
+   "layup": "root rib 3.0 mm laminate; others [45, -45, 0, 0, 0, 0, -45, 45] = 1.00 mm",
+   "tol": "+/-0.3 mm",
+   "bom": "S22",
+   "bbox": [
+    2.0391654857781494,
+    -0.1215,
+    -0.007197095055097036,
+    2.166323822123327,
+    -0.1185,
+    0.007197095055097036
+   ]
+  },
+  {
+   "pid": "WNG-232",
+   "name": "Wing L rib 2 (y=0.132 m)",
+   "group": "WNG",
+   "material": "CFRP",
+   "mass_kg": 0.0023674453163056624,
+   "volume_m3": 1.5273840750359111e-06,
+   "status": "DEFINED",
+   "source": "wingstruct thread rib stations (root rib 3 mm)",
+   "layup": "root rib 3.0 mm laminate; others [45, -45, 0, 0, 0, 0, -45, 45] = 1.00 mm",
+   "tol": "+/-0.3 mm",
+   "bom": "S22",
+   "bbox": [
+    2.056347303959968,
+    -0.1325,
+    -0.006706204554828074,
+    2.1756510948505996,
+    -0.1315,
+    0.006706204554828074
+   ]
+  },
+  {
+   "pid": "WNG-233",
+   "name": "Wing L rib 3 (y=0.202 m)",
+   "group": "WNG",
+   "material": "CFRP",
+   "mass_kg": 0.0008325903689983307,
+   "volume_m3": 5.371550767731166e-07,
+   "status": "DEFINED",
+   "source": "wingstruct thread rib stations (root rib 3 mm)",
+   "layup": "root rib 3.0 mm laminate; others [45, -45, 0, 0, 0, 0, -45, 45] = 1.00 mm",
+   "tol": "+/-0.3 mm",
+   "bom": "S22",
+   "bbox": [
+    2.15657457668724,
+    -0.20249999999999999,
+    -0.0038426766365924642,
+    2.2300601857596907,
+    -0.20149999999999998,
+    0.0038426766365924642
+   ]
+  },
+  {
+   "pid": "WNG-234",
+   "name": "Wing L rib 4 (y=0.214 m)",
+   "group": "WNG",
+   "material": "CFRP",
+   "mass_kg": 0.0006478087479738234,
+   "volume_m3": 4.1794112772504735e-07,
+   "status": "DEFINED",
+   "source": "wingstruct thread rib stations (root rib 3 mm)",
+   "layup": "root rib 3.0 mm laminate; others [45, -45, 0, 0, 0, 0, -45, 45] = 1.00 mm",
+   "tol": "+/-0.3 mm",
+   "bom": "S22",
+   "bbox": [
+    2.173756394869059,
+    -0.2145,
+    -0.003351786136323501,
+    2.2393874584869633,
+    -0.2135,
+    0.003351786136323501
+   ]
+  },
+  {
+   "pid": "WNG-235",
+   "name": "Wing L rib 5 (y=0.228 m)",
+   "group": "WNG",
+   "material": "CFRP",
+   "mass_kg": 0.00046120827818005826,
+   "volume_m3": 2.975537278581021e-07,
+   "status": "DEFINED",
+   "source": "wingstruct thread rib stations (root rib 3 mm)",
+   "layup": "root rib 3.0 mm laminate; others [45, -45, 0, 0, 0, 0, -45, 45] = 1.00 mm",
+   "tol": "+/-0.3 mm",
+   "bom": "S22",
+   "bbox": [
+    2.193801849414513,
+    -0.2285,
+    -0.0027790805526763792,
+    2.2502692766687815,
+    -0.2275,
+    0.0027790805526763792
+   ]
+  },
+  {
+   "pid": "WNG-236",
+   "name": "Wing L rib 6 (y=0.240 m)",
+   "group": "WNG",
+   "material": "CFRP",
+   "mass_kg": 0.00032610337955809866,
+   "volume_m3": 2.103892771342572e-07,
+   "status": "DEFINED",
+   "source": "wingstruct thread rib stations (root rib 3 mm)",
+   "layup": "root rib 3.0 mm laminate; others [45, -45, 0, 0, 0, 0, -45, 45] = 1.00 mm",
+   "tol": "+/-0.3 mm",
+   "bom": "S22",
+   "bbox": [
+    2.2109836675963317,
+    -0.24050000000000002,
+    -0.002288190052407417,
+    2.2595965493960546,
+    -0.23950000000000002,
+    0.002288190052407417
+   ]
+  },
+  {
+   "pid": "WNG-237",
+   "name": "Wing L rib 7 (y=0.262 m)",
+   "group": "WNG",
+   "material": "CFRP",
+   "mass_kg": 0.00013553887824215607,
+   "volume_m3": 8.744443757558456e-08,
+   "status": "DEFINED",
+   "source": "wingstruct thread rib stations (root rib 3 mm)",
+   "layup": "root rib 3.0 mm laminate; others [45, -45, 0, 0, 0, 0, -45, 45] = 1.00 mm",
+   "tol": "+/-0.3 mm",
+   "bom": "S22",
+   "bbox": [
+    2.2429954439446034,
+    -0.26285743110038046,
+    -0.0013736025076078677,
+    2.276974370842259,
+    -0.26185743110038046,
+    0.0013736025076078677
+   ]
+  },
+  {
+   "pid": "WNG-238",
+   "name": "Wing L rib 8 (y=0.283 m)",
+   "group": "WNG",
+   "material": "CFRP",
+   "mass_kg": 3.080115953679922e-05,
+   "volume_m3": 1.9871715830193048e-08,
+   "status": "DEFINED",
+   "source": "wingstruct thread rib stations (root rib 3 mm)",
+   "layup": "root rib 3.0 mm laminate; others [45, -45, 0, 0, 0, 0, -45, 45] = 1.00 mm",
+   "tol": "+/-0.3 mm",
+   "bom": "S22",
+   "bbox": [
+    2.2723266422758996,
+    -0.28334271247461906,
+    -0.0005356000057786653,
+    2.2928970213649627,
+    -0.28234271247461906,
+    0.0005356000057786653
+   ]
+  },
+  {
+   "pid": "WNG-241",
+   "name": "Wing L foam core, torsion box + LE",
+   "group": "WNG",
+   "material": "ROHACELL71",
+   "mass_kg": 0.010783688366693103,
+   "volume_m3": 0.00014378251155590803,
+   "status": "DEFINED",
+   "source": "wingstruct thread: Rohacell 71 IG-F (75 kg/m3)",
+   "layup": "Rohacell 71, hot-wire cut, bonded",
+   "tol": "+/-0.3 mm",
+   "bom": "S22",
+   "bbox": [
+    1.9199544454545456,
+    -0.28284281247461923,
+    -0.007180566657267282,
+    2.2920604273299485,
+    -0.11999989999999999,
+    0.007180566657267282
+   ]
+  },
+  {
+   "pid": "WNG-251",
+   "name": "Wing L tip trailing-edge cap",
+   "group": "WNG",
+   "material": "CFRP",
+   "mass_kg": 0.0003740502144166761,
+   "volume_m3": 2.413227189785007e-07,
+   "status": "DERIVED",
+   "source": "wingstruct: panel ends at eta 0.97",
+   "layup": "skin 6 plies [45, -45, 0, 0, -45, 45] x0.125 mm = 0.75 mm per face over Rohacell 71",
+   "tol": "gap to panel 0.7 mm",
+   "bom": "S22",
+   "bbox": [
+    2.286845634478623,
+    -0.28284281247461907,
+    -0.001511839157908287,
+    2.3173244465332252,
+    -0.27505733110038044,
+    0.001511839157908287
+   ]
+  },
+  {
+   "pid": "WNG-252",
+   "name": "Wing L tip cap foam",
+   "group": "WNG",
+   "material": "ROHACELL71",
+   "mass_kg": 8.390363309732731e-06,
+   "volume_m3": 1.1187151079643642e-07,
+   "status": "DERIVED",
+   "source": "as skins",
+   "layup": "Rohacell 71",
+   "tol": "-",
+   "bom": "S22",
+   "bbox": [
+    2.286845634478623,
+    -0.28284281247461907,
+    -0.0007618391579082869,
+    2.3173244465332252,
+    -0.27505733110038044,
+    0.0007618391579082869
+   ]
+  },
+  {
+   "pid": "WNG-270",
+   "name": "Pivoting elevon panel L inboard skins (38 % chord)",
+   "group": "WNG",
+   "material": "CFRP",
+   "mass_kg": 0.023328794334324297,
+   "volume_m3": 1.5050835054402772e-05,
+   "status": "DEFINED",
+   "source": "wingstruct rework: balanced pivoting panel, pivot at 75 % chord, +/-5 deg; panels split by tip-fin slot 0.214-0.228 m",
+   "layup": "skin [45, -45, 0, 0, -45, 45] x 0.125 mm = 0.75 mm per face over Rohacell 71 + bonded pivot-line spar",
+   "tol": "OML +/-0.25 mm, free rotation +/-10 deg, play < 0.1 deg",
+   "bom": "S22",
+   "bbox": [
+    2.167294506444384,
+    -0.2136501,
+    -0.0074627182990117955,
+    2.3173244465332252,
+    -0.1203499,
+    0.0074627182990117955
+   ]
+  },
+  {
+   "pid": "WNG-280",
+   "name": "Pivoting elevon panel L inboard foam",
+   "group": "WNG",
+   "material": "ROHACELL71",
+   "mass_kg": 0.003743822675543848,
+   "volume_m3": 4.991763567391797e-05,
+   "status": "DEFINED",
+   "source": "as skins",
+   "layup": "Rohacell 71",
+   "tol": "-",
+   "bom": "S22",
+   "bbox": [
+    2.167294506444384,
+    -0.2136501,
+    -0.006712718299011796,
+    2.3173244465332252,
+    -0.1203499,
+    0.006712718299011796
+   ]
+  },
+  {
+   "pid": "WNG-271",
+   "name": "Pivoting elevon panel L outboard skins (38 % chord)",
+   "group": "WNG",
+   "material": "CFRP",
+   "mass_kg": 0.004400016482990638,
+   "volume_m3": 2.8387203116068632e-06,
+   "status": "DEFINED",
+   "source": "wingstruct rework: balanced pivoting panel, pivot at 75 % chord, +/-5 deg; panels split by tip-fin slot 0.214-0.228 m",
+   "layup": "skin [45, -45, 0, 0, -45, 45] x 0.125 mm = 0.75 mm per face over Rohacell 71 + bonded pivot-line spar",
+   "tol": "OML +/-0.25 mm, free rotation +/-10 deg, play < 0.1 deg",
+   "bom": "S22",
+   "bbox": [
+    2.251238382191633,
+    -0.27400753110038045,
+    -0.003298931292906827,
+    2.3173244465332252,
+    -0.22834989999999997,
+    0.003298931292906827
+   ]
+  },
+  {
+   "pid": "WNG-281",
+   "name": "Pivoting elevon panel L outboard foam",
+   "group": "WNG",
+   "material": "ROHACELL71",
+   "mass_kg": 0.0002923533605831963,
+   "volume_m3": 3.898044807775951e-06,
+   "status": "DEFINED",
+   "source": "as skins",
+   "layup": "Rohacell 71",
+   "tol": "-",
+   "bom": "S22",
+   "bbox": [
+    2.251238382191633,
+    -0.27400753110038045,
+    -0.0025489312929068268,
+    2.3173244465332252,
+    -0.2283499,
+    0.0025489312929068268
+   ]
+  },
+  {
+   "pid": "WNG-290",
+   "name": "Panel pivot pin L 1 (steel d2 x 12 mm)",
+   "group": "WNG",
+   "material": "STEEL",
+   "mass_kg": 0.00029593802796814764,
+   "volume_m3": 3.769911184307613e-08,
+   "status": "DEFINED",
+   "source": "wingstruct rework hinge pins (n=2 per panel, d 2 mm, 12 mm)",
+   "layup": "17-4PH, h6 fit",
+   "tol": "d +0/-0.01 mm",
+   "bom": "S30",
+   "bbox": [
+    2.2231182598999193,
+    -0.138,
+    -0.001,
+    2.225118259899919,
+    -0.126,
+    0.001
+   ]
+  },
+  {
+   "pid": "WNG-291",
+   "name": "Panel pivot pin L 2 (steel d2 x 12 mm)",
+   "group": "WNG",
+   "material": "STEEL",
+   "mass_kg": 0.00029593802796814764,
+   "volume_m3": 3.769911184307613e-08,
+   "status": "DEFINED",
+   "source": "wingstruct rework hinge pins (n=2 per panel, d 2 mm, 12 mm)",
+   "layup": "17-4PH, h6 fit",
+   "tol": "d +0/-0.01 mm",
+   "bom": "S30",
+   "bbox": [
+    2.2589137144453733,
+    -0.208,
+    -0.001,
+    2.260913714445373,
+    -0.19599999999999998,
+    0.001
+   ]
+  },
+  {
+   "pid": "WNG-292",
+   "name": "Panel pivot pin L 3 (steel d2 x 12 mm)",
+   "group": "WNG",
+   "material": "STEEL",
+   "mass_kg": 0.00029593802796814764,
+   "volume_m3": 3.769911184307613e-08,
+   "status": "DEFINED",
+   "source": "wingstruct rework hinge pins (n=2 per panel, d 2 mm, 12 mm)",
+   "layup": "17-4PH, h6 fit",
+   "tol": "d +0/-0.01 mm",
+   "bom": "S30",
+   "bbox": [
+    2.278345532627192,
+    -0.24600000000000002,
+    -0.001,
+    2.2803455326271918,
+    -0.234,
+    0.001
+   ]
+  },
+  {
+   "pid": "WNG-293",
+   "name": "Panel pivot pin L 4 (steel d2 x 12 mm)",
+   "group": "WNG",
+   "material": "STEEL",
+   "mass_kg": 0.00029593802796814764,
+   "volume_m3": 3.769911184307613e-08,
+   "status": "DEFINED",
+   "source": "wingstruct rework hinge pins (n=2 per panel, d 2 mm, 12 mm)",
+   "layup": "17-4PH, h6 fit",
+   "tol": "d +0/-0.01 mm",
+   "bom": "S30",
+   "bbox": [
+    2.289778309894432,
+    -0.26835743110038046,
+    -0.001,
+    2.2917783098944318,
+    -0.25635743110038045,
+    0.001
+   ]
+  },
+  {
+   "pid": "CAN-101",
+   "name": "Canard panel R skins",
+   "group": "CAN",
+   "material": "CFRP",
+   "mass_kg": 0.01990615546473935,
+   "volume_m3": 1.284268094499313e-05,
+   "status": "DERIVED",
+   "source": "master canard surface (A1: 0.045 m2, AR 1.8, taper 0.4, 4 % biconvex); skin 4 plies chosen here (mass target 6 kg/m2 in bill S25)",
+   "layup": "skin [45,-45,0,0] ... 4 plies x 0.125 mm = 0.5 mm per face over foam",
+   "tol": "OML +/-0.2 mm, incidence +/-0.1 deg",
+   "bom": "S25",
+   "bbox": [
+    0.6345948183647401,
+    0.08462456428297697,
+    -0.0039181673223060475,
+    0.8316644759450144,
+    0.17492865684535902,
+    0.0039181673223060475
+   ]
+  },
+  {
+   "pid": "CAN-102",
+   "name": "Canard panel R foam",
+   "group": "CAN",
+   "material": "ROHACELL71",
+   "mass_kg": 0.0032705418248158004,
+   "volume_m3": 4.360722433087734e-05,
+   "status": "DERIVED",
+   "source": "as skins",
+   "layup": "Rohacell 71",
+   "tol": "-",
+   "bom": "S25",
+   "bbox": [
+    0.6345948183647401,
+    0.08462456428297697,
+    -0.003418167322306047,
+    0.8316644759450144,
+    0.17492865684535902,
+    0.003418167322306047
+   ]
+  },
+  {
+   "pid": "CAN-103",
+   "name": "Canard shaft stub R (Al 7075, d 8 mm)",
+   "group": "CAN",
+   "material": "AL7075",
+   "mass_kg": 0.009347990542916235,
+   "volume_m3": 3.326687025948838e-06,
+   "status": "DERIVED",
+   "source": "canard drive thread PR #35: pivot x=0.757 m; shaft size chosen here. NOTE the shaft cannot cross the inlet duct: stub shafts bearing in the 12 mm annulus (no geometry defined)",
+   "layup": "7075-T6 bar, anodise",
+   "tol": "d h6, bearing seats +/-0.01 mm",
+   "bom": "S25,Y05",
+   "bbox": [
+    0.7182646118226788,
+    0.07262466428297698,
+    -0.004,
+    0.7262646118226788,
+    0.1388069998204062,
+    0.004
+   ]
+  },
+  {
+   "pid": "CAN-201",
+   "name": "Canard panel L skins",
+   "group": "CAN",
+   "material": "CFRP",
+   "mass_kg": 0.01990615546473935,
+   "volume_m3": 1.284268094499313e-05,
+   "status": "DERIVED",
+   "source": "master canard surface (A1: 0.045 m2, AR 1.8, taper 0.4, 4 % biconvex); skin 4 plies chosen here (mass target 6 kg/m2 in bill S25)",
+   "layup": "skin [45,-45,0,0] ... 4 plies x 0.125 mm = 0.5 mm per face over foam",
+   "tol": "OML +/-0.2 mm, incidence +/-0.1 deg",
+   "bom": "S25",
+   "bbox": [
+    0.6345948183647401,
+    -0.17492865684535902,
+    -0.0039181673223060475,
+    0.8316644759450144,
+    -0.08462456428297697,
+    0.0039181673223060475
+   ]
+  },
+  {
+   "pid": "CAN-202",
+   "name": "Canard panel L foam",
+   "group": "CAN",
+   "material": "ROHACELL71",
+   "mass_kg": 0.0032705418248158004,
+   "volume_m3": 4.360722433087734e-05,
+   "status": "DERIVED",
+   "source": "as skins",
+   "layup": "Rohacell 71",
+   "tol": "-",
+   "bom": "S25",
+   "bbox": [
+    0.6345948183647401,
+    -0.17492865684535902,
+    -0.003418167322306047,
+    0.8316644759450144,
+    -0.08462456428297697,
+    0.003418167322306047
+   ]
+  },
+  {
+   "pid": "CAN-203",
+   "name": "Canard shaft stub L (Al 7075, d 8 mm)",
+   "group": "CAN",
+   "material": "AL7075",
+   "mass_kg": 0.009347990542916235,
+   "volume_m3": 3.326687025948838e-06,
+   "status": "DERIVED",
+   "source": "canard drive thread PR #35: pivot x=0.757 m; shaft size chosen here. NOTE the shaft cannot cross the inlet duct: stub shafts bearing in the 12 mm annulus (no geometry defined)",
+   "layup": "7075-T6 bar, anodise",
+   "tol": "d h6, bearing seats +/-0.01 mm",
+   "bom": "S25,Y05",
+   "bbox": [
+    0.7182646118226788,
+    -0.1388069998204062,
+    -0.004,
+    0.7262646118226788,
+    -0.07262466428297698,
+    0.004
+   ]
+  },
+  {
+   "pid": "FIN-101",
+   "name": "Tip fin up L skins",
+   "group": "FIN",
+   "material": "CFRP",
+   "mass_kg": 0.0739227833025225,
+   "volume_m3": 4.769211825969194e-05,
+   "status": "DEFINED",
+   "source": "params/ssrc1_revE.json tipfins (variant b, t/c 3.0 %, area 0.0327 m2, skin 1.5 mm); no rudder (SAS yaw by elevon)",
+   "layup": "skin 1.5 mm per face (12 plies x 0.125) over Rohacell; root fitting through the wing (variant-b patch)",
+   "tol": "OML +/-0.2 mm; toe/cant +/-0.1 deg; root face flatness 0.1 mm",
+   "bom": "S35-S38",
+   "bbox": [
+    2.2266634028766226,
+    -0.22429800938035147,
+    0.005299899999999895,
+    2.361701710700702,
+    -0.21842086304322164,
+    0.23500010000000024
+   ]
+  },
+  {
+   "pid": "FIN-102",
+   "name": "Tip fin up L foam",
+   "group": "FIN",
+   "material": "ROHACELL71",
+   "mass_kg": 0.0017398161489764405,
+   "volume_m3": 2.3197548653019208e-05,
+   "status": "DEFINED",
+   "source": "as skins",
+   "layup": "Rohacell 71",
+   "tol": "-",
+   "bom": "S35-S38",
+   "bbox": [
+    2.2266634028766226,
+    -0.22279800938035146,
+    0.005299899999999895,
+    2.361701710700702,
+    -0.21992086304322164,
+    0.23500010000000024
+   ]
+  },
+  {
+   "pid": "FIN-201",
+   "name": "Tip fin up R skins",
+   "group": "FIN",
+   "material": "CFRP",
+   "mass_kg": 0.0739227833025225,
+   "volume_m3": 4.769211825969193e-05,
+   "status": "DEFINED",
+   "source": "params/ssrc1_revE.json tipfins (variant b, t/c 3.0 %, area 0.0327 m2, skin 1.5 mm); no rudder (SAS yaw by elevon)",
+   "layup": "skin 1.5 mm per face (12 plies x 0.125) over Rohacell; root fitting through the wing (variant-b patch)",
+   "tol": "OML +/-0.2 mm; toe/cant +/-0.1 deg; root face flatness 0.1 mm",
+   "bom": "S35-S38",
+   "bbox": [
+    2.2266634028766226,
+    0.21842086304322164,
+    0.005299899999999895,
+    2.361701710700702,
+    0.22429800938035147,
+    0.23500010000000024
+   ]
+  },
+  {
+   "pid": "FIN-202",
+   "name": "Tip fin up R foam",
+   "group": "FIN",
+   "material": "ROHACELL71",
+   "mass_kg": 0.0017398161489764405,
+   "volume_m3": 2.3197548653019208e-05,
+   "status": "DEFINED",
+   "source": "as skins",
+   "layup": "Rohacell 71",
+   "tol": "-",
+   "bom": "S35-S38",
+   "bbox": [
+    2.2266634028766226,
+    0.21992086304322164,
+    0.005299899999999895,
+    2.361701710700702,
+    0.22279800938035146,
+    0.23500010000000024
+   ]
+  },
+  {
+   "pid": "FIN-103",
+   "name": "Rudder up L skins",
+   "group": "FIN",
+   "material": "CFRP",
+   "mass_kg": 0.02578200690025579,
+   "volume_m3": 1.6633552838874703e-05,
+   "status": "DERIVED",
+   "source": "rc6: rudders on the 235 mm straight up fins (rudder_cf 0.32, hinge line straight at 68% of local chord); split from the fin solid here; hinge hardware not modelled",
+   "layup": "skin 1.5 mm per face (12 plies x 0.125) over Rohacell; root fitting through the wing (variant-b patch)",
+   "tol": "hinge line +/-0.2 mm",
+   "bom": "S35-S38",
+   "bbox": [
+    2.2813780233450065,
+    -0.2238605298533144,
+    0.005299899999999895,
+    2.4225618141142826,
+    -0.2188583425702587,
+    0.23500010000000024
+   ]
+  },
+  {
+   "pid": "FIN-104",
+   "name": "Rudder up L foam",
+   "group": "FIN",
+   "material": "ROHACELL71",
+   "mass_kg": 0.00034659266507496315,
+   "volume_m3": 4.621235534332842e-06,
+   "status": "DERIVED",
+   "source": "rc6: rudders on the 235 mm straight up fins (rudder_cf 0.32, hinge line straight at 68% of local chord); split from the fin solid here; hinge hardware not modelled",
+   "layup": "Rohacell 71",
+   "tol": "hinge line +/-0.2 mm",
+   "bom": "S35-S38",
+   "bbox": [
+    2.2813780233450065,
+    -0.2223605298533144,
+    0.005299899999999895,
+    2.4225618141142826,
+    -0.22035834257025871,
+    0.23500010000000024
+   ]
+  },
+  {
+   "pid": "WNG-511",
+   "name": "Fin-root patch 16 plies (CFRP, aft of 40 % fin chord, y 0.15-0.25 m) L",
+   "group": "WNG",
+   "material": "CFRP_QI",
+   "mass_kg": 0.03743902771418911,
+   "volume_m3": 2.4154211428509103e-05,
+   "status": "DERIVED",
+   "source": "docs/revG/REV_G2_RC6.md: aft-only 16-ply patch from y 0.15 m (+0.044 kg both); extents chosen here",
+   "layup": "16 plies x 0.125 mm co-bonded inside the upper skin",
+   "tol": "-",
+   "bom": "S35",
+   "bbox": [
+    2.3060976839496106,
+    -0.2513594362117866,
+    0.002046862099059775,
+    2.4252489555590926,
+    -0.15,
+    0.004046862099059775
+   ]
+  },
+  {
+   "pid": "FIN-203",
+   "name": "Rudder up R skins",
+   "group": "FIN",
+   "material": "CFRP",
+   "mass_kg": 0.02578200690025579,
+   "volume_m3": 1.6633552838874703e-05,
+   "status": "DERIVED",
+   "source": "rc6: rudders on the 235 mm straight up fins (rudder_cf 0.32, hinge line straight at 68% of local chord); split from the fin solid here; hinge hardware not modelled",
+   "layup": "skin 1.5 mm per face (12 plies x 0.125) over Rohacell; root fitting through the wing (variant-b patch)",
+   "tol": "hinge line +/-0.2 mm",
+   "bom": "S35-S38",
+   "bbox": [
+    2.2813780233450065,
+    0.2188583425702587,
+    0.005299899999999895,
+    2.4225618141142826,
+    0.2238605298533144,
+    0.23500010000000024
+   ]
+  },
+  {
+   "pid": "FIN-204",
+   "name": "Rudder up R foam",
+   "group": "FIN",
+   "material": "ROHACELL71",
+   "mass_kg": 0.0003465926650749631,
+   "volume_m3": 4.621235534332841e-06,
+   "status": "DERIVED",
+   "source": "rc6: rudders on the 235 mm straight up fins (rudder_cf 0.32, hinge line straight at 68% of local chord); split from the fin solid here; hinge hardware not modelled",
+   "layup": "Rohacell 71",
+   "tol": "hinge line +/-0.2 mm",
+   "bom": "S35-S38",
+   "bbox": [
+    2.2813780233450065,
+    0.22035834257025871,
+    0.005299899999999895,
+    2.4225618141142826,
+    0.2223605298533144,
+    0.23500010000000024
+   ]
+  },
+  {
+   "pid": "WNG-521",
+   "name": "Fin-root patch 16 plies (CFRP, aft of 40 % fin chord, y 0.15-0.25 m) R",
+   "group": "WNG",
+   "material": "CFRP_QI",
+   "mass_kg": 0.03743902771418911,
+   "volume_m3": 2.4154211428509103e-05,
+   "status": "DERIVED",
+   "source": "docs/revG/REV_G2_RC6.md: aft-only 16-ply patch from y 0.15 m (+0.044 kg both); extents chosen here",
+   "layup": "16 plies x 0.125 mm co-bonded inside the upper skin",
+   "tol": "-",
+   "bom": "S35",
+   "bbox": [
+    2.3060976839496106,
+    0.15000000000000002,
+    0.002046862099059775,
+    2.4252489555590926,
+    0.2513594362117866,
+    0.004046862099059775
+   ]
+  },
+  {
+   "pid": "GER-101R",
+   "name": "gear_d3 MG-101 oleo outer tube 18x1.5 (7075-T6, custom) (R)",
+   "group": "GER",
+   "material": "AL7075",
+   "mass_kg": 0.0415,
+   "volume_m3": 4.5804420889313335e-05,
+   "status": "DEFINED",
+   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-101; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
+   "layup": "lathe/tube stock, 7075-T6 (gear review: keep 18 x 1.5, strut load 625 N, bending about 100 N.m); two guide bushings spac",
+   "tol": "see sheet",
+   "bom": "G-d3",
+   "bbox": [
+    1.7487669968296702,
+    0.07398925887958163,
+    -0.0439380058093581,
+    1.9295909837465315,
+    0.10898411317495592,
+    -0.010569300412027327
+   ]
+  },
+  {
+   "pid": "GER-101L",
+   "name": "gear_d3 MG-101 oleo outer tube 18x1.5 (7075-T6, custom) (L)",
+   "group": "GER",
+   "material": "AL7075",
+   "mass_kg": 0.0415,
+   "volume_m3": 4.580442088930959e-05,
+   "status": "DEFINED",
+   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-101; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
+   "layup": "lathe/tube stock, 7075-T6 (gear review: keep 18 x 1.5, strut load 625 N, bending about 100 N.m); two guide bushings spac",
+   "tol": "see sheet",
+   "bom": "G-d3",
+   "bbox": [
+    1.6812606784916961,
+    0.0669046976139887,
+    -0.33441734072617774,
+    1.8162099576920807,
+    0.09548041474801627,
+    -0.1899902529882441
+   ]
+  },
+  {
+   "pid": "GER-102R",
+   "name": "gear_d3 MG-102 oleo rod 12 mm (Ti 6Al4V or 17-4) (R)",
+   "group": "GER",
+   "material": "AL7075",
+   "mass_kg": 0.038,
+   "volume_m3": 1.785308519094846e-05,
+   "status": "DEFINED",
+   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-102; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
+   "layup": "turned in workshop",
+   "tol": "see sheet",
+   "bom": "G-d3",
+   "bbox": [
+    1.9078370153570146,
+    0.0921544264314796,
+    -0.02722905122284602,
+    2.065931470075086,
+    0.119075602610186,
+    -0.0017371004697955819
+   ]
+  },
+  {
+   "pid": "GER-102L",
+   "name": "gear_d3 MG-102 oleo rod 12 mm (Ti 6Al4V or 17-4) (L)",
+   "group": "GER",
+   "material": "AL7075",
+   "mass_kg": 0.038,
+   "volume_m3": 1.785308519094787e-05,
+   "status": "DEFINED",
+   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-102; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
+   "layup": "turned in workshop",
+   "tol": "see sheet",
+   "bom": "G-d3",
+   "bbox": [
+    1.79163624064511,
+    0.07932792582049662,
+    -0.4336385695580014,
+    1.9071942054653592,
+    0.10060916909179535,
+    -0.30954816043960054
+   ]
+  },
+  {
+   "pid": "GER-103R",
+   "name": "gear_d3 MG-103 knuckle block + 5 mm pin axis x (R)",
+   "group": "GER",
+   "material": "AL7075",
+   "mass_kg": 0.025,
+   "volume_m3": 1.5000000000000043e-05,
+   "status": "DEFINED",
+   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-103; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
+   "layup": "7075 machined; pin 5 mm hardened steel double shear",
+   "tol": "see sheet",
+   "bom": "G-d3",
+   "bbox": [
+    2.0482599708279965,
+    0.09610850877268853,
+    -0.0227388661086039,
+    2.08206843305668,
+    0.13009681681702068,
+    0.00730886497414528
+   ]
+  },
+  {
+   "pid": "GER-103L",
+   "name": "gear_d3 MG-103 knuckle block + 5 mm pin axis x (L)",
+   "group": "GER",
+   "material": "AL7075",
+   "mass_kg": 0.025,
+   "volume_m3": 1.5000000000000007e-05,
+   "status": "DEFINED",
+   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-103; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
+   "layup": "7075 machined; pin 5 mm hardened steel double shear",
+   "tol": "see sheet",
+   "bom": "G-d3",
+   "bbox": [
+    1.885868734647326,
+    0.07762544157133766,
+    -0.44459086921005736,
+    1.9196771968760087,
+    0.11161374961567003,
+    -0.4145431381273081
+   ]
+  },
+  {
+   "pid": "GER-104R",
+   "name": "gear_d3 MG-104 hub/axle stub + 50 x 20 mm wheel (R)",
+   "group": "GER",
+   "material": "VENDOR",
+   "mass_kg": 0.065,
+   "volume_m3": 3.9269908169872685e-05,
+   "status": "ENVELOPE",
+   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-104; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
+   "layup": "JP Hobby JP50MMWBS 50 mm wheel with brake, test 36,800 rpm (rating unpublished)",
+   "tol": "see sheet",
+   "bom": "G-d3",
+   "bbox": [
+    2.0580765803177017,
+    0.08961232286614242,
+    -0.024356306762471944,
+    2.111923419682272,
+    0.1403876771338619,
+    0.01235630676248209
+   ]
+  },
+  {
+   "pid": "GER-104L",
+   "name": "gear_d3 MG-104 hub/axle stub + 50 x 20 mm wheel (L)",
+   "group": "GER",
+   "material": "VENDOR",
+   "mass_kg": 0.065,
+   "volume_m3": 3.926990816987239e-05,
+   "status": "ENVELOPE",
+   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-104; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
+   "layup": "JP Hobby JP50MMWBS 50 mm wheel with brake, test 36,800 rpm (rating unpublished)",
+   "tol": "see sheet",
+   "bom": "G-d3",
+   "bbox": [
+    1.8893701638670877,
+    0.07041047364143102,
+    -0.46261357599453323,
+    1.9432170032316578,
+    0.12118582790915051,
+    -0.4259009624695792
+   ]
+  },
+  {
+   "pid": "GER-105R",
+   "name": "gear_d3 MG-105 retract drive: KST X10 Pro servo (30x10x33.5) + crank + toggle l (R)",
+   "group": "GER",
+   "material": "VENDOR",
+   "mass_kg": 0.045,
+   "volume_m3": 1.7280000000000018e-05,
+   "status": "ENVELOPE",
+   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-105; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
+   "layup": "KST X10 Pro 25 g, 10.5 kg.cm at 7.4 V (gear thread); crank + toggle about 4:1 deployed end, 1.7:1 mid-travel; toggle 0.0",
+   "tol": "see sheet",
+   "bom": "G-d3",
+   "bbox": [
+    1.68,
+    0.064,
+    -0.052328655946830005,
+    1.72,
+    0.1,
+    -0.040328655946829994
+   ]
+  },
+  {
+   "pid": "GER-105L",
+   "name": "gear_d3 MG-105 retract drive: KST X10 Pro servo (30x10x33.5) + crank + toggle l (L)",
+   "group": "GER",
+   "material": "VENDOR",
+   "mass_kg": 0.045,
+   "volume_m3": 1.7280000000000018e-05,
+   "status": "ENVELOPE",
+   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-105; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
+   "layup": "KST X10 Pro 25 g, 10.5 kg.cm at 7.4 V (gear thread); crank + toggle about 4:1 deployed end, 1.7:1 mid-travel; toggle 0.0",
+   "tol": "see sheet",
+   "bom": "G-d3",
+   "bbox": [
+    1.68,
+    -0.1,
+    -0.052328655946830005,
+    1.72,
+    -0.064,
+    -0.040328655946829994
+   ]
+  },
+  {
+   "pid": "GER-112R",
+   "name": "gear_d3 MG-112 clip-on 3:1 lenticular leg fairing 54 x 18 (R)",
+   "group": "GER",
+   "material": "AL7075",
+   "mass_kg": 0.02,
+   "volume_m3": 1.4074335088078996e-05,
+   "status": "DEFINED",
+   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-112; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
+   "layup": "foam core + 1 ply glass, snaps on the oleo tube; cuts 150 kt extension air torque 3.6 -> 1.5 N.m",
+   "tol": "see sheet",
+   "bom": "G-d3",
+   "bbox": [
+    1.7593242859690796,
+    0.07991537732827035,
+    -0.038098922111199696,
+    2.0380484829528305,
+    0.11444201795919229,
+    -0.006118380706820859
+   ]
+  },
+  {
+   "pid": "GER-112L",
+   "name": "gear_d3 MG-112 clip-on 3:1 lenticular leg fairing 54 x 18 (L)",
+   "group": "GER",
+   "material": "AL7075",
+   "mass_kg": 0.02,
+   "volume_m3": 1.4074335088077106e-05,
+   "status": "DEFINED",
+   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-112; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
+   "layup": "foam core + 1 ply glass, snaps on the oleo tube; cuts 150 kt extension air torque 3.6 -> 1.5 N.m",
+   "tol": "see sheet",
+   "bom": "G-d3",
+   "bbox": [
+    1.691705353805262,
+    0.07248528645346461,
+    -0.41182082975014933,
+    1.8868889891046505,
+    0.09697115700131052,
+    -0.20072835734433045
+   ]
+  },
+  {
+   "pid": "GER-111R",
+   "name": "gear_d3 MG-111 oleo internals: gland, piston, seals, gas valve, torque link, fo (R)",
+   "group": "GER",
+   "material": "AL7075",
+   "mass_kg": 0.055,
+   "volume_m3": 1.990984344212392e-05,
+   "status": "DEFINED",
+   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-111; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
+   "layup": "O-rings/PTFE seals COTS, Schrader-type 1.0 mm valve, torque link 2 mm 7075 plate; 0.055 each side (0.11 pair per gear th",
+   "tol": "see sheet",
+   "bom": "G-d3",
+   "bbox": [
+    1.7590045909137684,
+    0.07742665240521555,
+    -0.04058971381846375,
+    1.9094354906335713,
+    0.10459805104675357,
+    -0.01477509268652575
+   ]
+  },
+  {
+   "pid": "GER-111L",
+   "name": "gear_d3 MG-111 oleo internals: gland, piston, seals, gas valve, torque link, fo (L)",
+   "group": "GER",
+   "material": "AL7075",
+   "mass_kg": 0.055,
+   "volume_m3": 1.9909843442122902e-05,
+   "status": "DEFINED",
+   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-111; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
+   "layup": "O-rings/PTFE seals COTS, Schrader-type 1.0 mm valve, torque link 2 mm 7075 plate; 0.055 each side (0.11 pair per gear th",
+   "tol": "see sheet",
+   "bom": "G-d3",
+   "bbox": [
+    1.6898631705953904,
+    0.06998963082917649,
+    -0.31803058937568124,
+    1.800847156694468,
+    0.09180620394193725,
+    -0.1990318715571143
+   ]
+  },
+  {
+   "pid": "GER-106R",
+   "name": "gear_d3 MG-106 down-lock strut + 7075 clevis (R)",
+   "group": "GER",
+   "material": "AL7075",
+   "mass_kg": 0.04,
+   "volume_m3": 8.042477193189653e-06,
+   "status": "DEFINED",
+   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-106; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
+   "layup": "booked by structure thread",
+   "tol": "see sheet",
+   "bom": "G-d3",
+   "bbox": [
+    1.7371711262122311,
+    0.058230779990587074,
+    -0.038054897038359084,
+    1.8968805348502624,
+    0.08137339738858439,
+    -0.016364359037345313
+   ]
+  },
+  {
+   "pid": "GER-106L",
+   "name": "gear_d3 MG-106 down-lock strut + 7075 clevis (L)",
+   "group": "GER",
+   "material": "AL7075",
+   "mass_kg": 0.04,
+   "volume_m3": 8.042477193187881e-06,
+   "status": "DEFINED",
+   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-106; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
+   "layup": "booked by structure thread",
+   "tol": "see sheet",
+   "bom": "G-d3",
+   "bbox": [
+    1.6758673743183374,
+    0.05151947113914004,
+    -0.3072299451667167,
+    1.78992730289157,
+    0.06893401059421513,
+    -0.1842790661409313
+   ]
+  },
+  {
+   "pid": "GER-107R",
+   "name": "gear_d3 MG-107 over-centre latch pawl + limit switch (R)",
+   "group": "GER",
+   "material": "AL7075",
+   "mass_kg": 0.012,
+   "volume_m3": 1.439999999999982e-06,
+   "status": "DEFINED",
+   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-107; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
+   "layup": "COTS micro limit switch; pawl machined",
+   "tol": "see sheet",
+   "bom": "G-d3",
+   "bbox": [
+    2.033642197082063,
+    0.10250718788754562,
+    -0.01751475108080941,
+    2.047096711658561,
+    0.11895479468827666,
+    -0.0022027514717172583
+   ]
+  },
+  {
+   "pid": "GER-107L",
+   "name": "gear_d3 MG-107 over-centre latch pawl + limit switch (L)",
+   "group": "GER",
+   "material": "AL7075",
+   "mass_kg": 0.012,
+   "volume_m3": 1.4399999999999828e-06,
+   "status": "DEFINED",
+   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-107; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
+   "layup": "COTS micro limit switch; pawl machined",
+   "tol": "see sheet",
+   "bom": "G-d3",
+   "bbox": [
+    1.8791449362388208,
+    0.08492259821539597,
+    -0.4188601715190029,
+    1.8925994508153192,
+    0.10137020501612688,
+    -0.4035481719099107
+   ]
+  },
+  {
+   "pid": "GER-108R",
+   "name": "gear_d3 MG-108 well door 64 x 64 x 1.6 CFRP sandwich (R)",
+   "group": "GER",
+   "material": "AL7075",
+   "mass_kg": 0.0075,
+   "volume_m3": 6.553599999999999e-06,
+   "status": "DEFINED",
+   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-108; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
+   "layup": "sandwich 1.6 mm (2 plies + 1 mm Rohacell each face as sheet MG-108); 3 mm under the wheel",
+   "tol": "see sheet",
+   "bom": "G-d3",
+   "bbox": [
+    2.053,
+    0.08299999999999999,
+    -0.02109223045416,
+    2.117,
+    0.14700000000000002,
+    -0.01949223045416
+   ]
+  },
+  {
+   "pid": "GER-108L",
+   "name": "gear_d3 MG-108 well door 64 x 64 x 1.6 CFRP sandwich (L)",
+   "group": "GER",
+   "material": "AL7075",
+   "mass_kg": 0.0075,
+   "volume_m3": 6.553599999999999e-06,
+   "status": "DEFINED",
+   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-108; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
+   "layup": "sandwich 1.6 mm (2 plies + 1 mm Rohacell each face as sheet MG-108); 3 mm under the wheel",
+   "tol": "see sheet",
+   "bom": "G-d3",
+   "bbox": [
+    2.053,
+    -0.14700000000000002,
+    -0.02109223045416,
+    2.117,
+    -0.08299999999999999,
+    -0.01949223045416
+   ]
+  },
+  {
+   "pid": "GER-109R",
+   "name": "gear_d3 MG-109 slot door 25 x 40 x 1.6 CFRP sandwich (R)",
+   "group": "GER",
+   "material": "AL7075",
+   "mass_kg": 0.003,
+   "volume_m3": 1.600000000000001e-06,
+   "status": "DEFINED",
+   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-109; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
+   "layup": "sandwich 1.6 mm",
+   "tol": "see sheet",
+   "bom": "G-d3",
+   "bbox": [
+    1.732,
+    0.0695,
+    -0.03762865594683001,
+    1.772,
+    0.0945,
+    -0.036028655946829996
+   ]
+  },
+  {
+   "pid": "GER-109L",
+   "name": "gear_d3 MG-109 slot door 25 x 40 x 1.6 CFRP sandwich (L)",
+   "group": "GER",
+   "material": "AL7075",
+   "mass_kg": 0.003,
+   "volume_m3": 1.6000000000000014e-06,
+   "status": "DEFINED",
+   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-109; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
+   "layup": "sandwich 1.6 mm",
+   "tol": "see sheet",
+   "bom": "G-d3",
+   "bbox": [
+    1.732,
+    -0.0945,
+    -0.03762865594683001,
+    1.772,
+    -0.0695,
+    -0.036028655946829996
+   ]
+  },
+  {
+   "pid": "GER-113R",
+   "name": "gear_d3 MG-113 down-lock hard stop (steel block on the knuckle, vertical-impact (R)",
+   "group": "GER",
+   "material": "AL7075",
+   "mass_kg": 0.005,
+   "volume_m3": 1.9200000000000066e-06,
+   "status": "DEFINED",
+   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-113; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
+   "layup": "gear review: over-centre toggle alone is not enough; 4340 block + 2 x M2, adds +0.005 kg",
+   "tol": "see sheet",
+   "bom": "G-d3",
+   "bbox": [
+    2.01778127756698,
+    0.10044989076472233,
+    -0.019195375032154016,
+    2.033203934087248,
+    0.11816608600236214,
+    -0.0030946283711875983
+   ]
+  },
+  {
+   "pid": "GER-113L",
+   "name": "gear_d3 MG-113 down-lock hard stop (steel block on the knuckle, vertical-impact (L)",
+   "group": "GER",
+   "material": "AL7075",
+   "mass_kg": 0.005,
+   "volume_m3": 1.9199999999999846e-06,
+   "status": "DEFINED",
+   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-113; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
+   "layup": "gear review: over-centre toggle alone is not enough; 4340 block + 2 x M2, adds +0.005 kg",
+   "tol": "see sheet",
+   "bom": "G-d3",
+   "bbox": [
+    1.868020401926156,
+    0.08340438761008863,
+    -0.40823684587249415,
+    1.883443058446424,
+    0.10112058284772865,
+    -0.39213609921152764
+   ]
+  },
+  {
+   "pid": "GER-114R",
+   "name": "gear_d3 MG-114 pivot bond doubler (x 1.74 ring, 58 N.m + 578 N) (R)",
+   "group": "GER",
+   "material": "AL7075",
+   "mass_kg": 0.01,
+   "volume_m3": 5.040000000000012e-06,
+   "status": "DEFINED",
+   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-114; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
+   "layup": "gear review +0.010 kg: 3 plies CFRP bonded under the saddle",
+   "tol": "see sheet",
+   "bom": "G-d3",
+   "bbox": [
+    1.705,
+    0.052000000000000005,
+    -0.03572865594683,
+    1.7750000000000001,
+    0.112,
+    -0.03452865594683
+   ]
+  },
+  {
+   "pid": "GER-114L",
+   "name": "gear_d3 MG-114 pivot bond doubler (x 1.74 ring, 58 N.m + 578 N) (L)",
+   "group": "GER",
+   "material": "AL7075",
+   "mass_kg": 0.01,
+   "volume_m3": 5.040000000000012e-06,
+   "status": "DEFINED",
+   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-114; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
+   "layup": "gear review +0.010 kg: 3 plies CFRP bonded under the saddle",
+   "tol": "see sheet",
+   "bom": "G-d3",
+   "bbox": [
+    1.705,
+    -0.112,
+    -0.03572865594683,
+    1.7750000000000001,
+    -0.052000000000000005,
+    -0.03452865594683
+   ]
+  },
+  {
+   "pid": "GER-115",
+   "name": "gear_d3 MG-115 external belt band 360 deg, x 1.74, 0.8 x 20 mm (7075 or Ti; one",
+   "group": "GER",
+   "material": "AL7075",
+   "mass_kg": 0.045,
+   "volume_m3": 9.036297322802635e-06,
+   "status": "DEFINED",
+   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-115; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
+   "layup": "structure 10.16: carries the 578 N point load on a 0.4 mm shell with no room for an internal ring; flush in a joggle (se",
+   "tol": "see sheet",
+   "bom": "G-d3",
+   "bbox": [
+    1.73,
+    -0.09028571163575001,
+    -0.09028571163575001,
+    1.75,
+    0.09028571163575001,
+    0.09028571163575001
+   ]
+  },
+  {
+   "pid": "GER-116R",
+   "name": "gear_d3 MG-116 oleo guide bushings x2, PTFE-lined bronze, spacing >= 0.12 m (R)",
+   "group": "GER",
+   "material": "VENDOR",
+   "mass_kg": 0.006,
+   "volume_m3": 2.385646921319209e-05,
+   "status": "ENVELOPE",
+   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-116; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
+   "layup": "gear review: leg axis tilt 27 deg, side load 258 N ultimate; breakout test < 5 N; spacing 0.135 m in the 0.18 m tube",
+   "tol": "see sheet",
+   "bom": "G-d3",
+   "bbox": [
+    1.7539177633773086,
+    0.0759568281351985,
+    -0.042014780643228014,
+    1.88972757059814,
+    0.10369620381081361,
+    -0.015493776570889548
+   ]
+  },
+  {
+   "pid": "GER-116L",
+   "name": "gear_d3 MG-116 oleo guide bushings x2, PTFE-lined bronze, spacing >= 0.12 m (L)",
+   "group": "GER",
+   "material": "VENDOR",
+   "mass_kg": 0.006,
+   "volume_m3": 2.3856469213186347e-05,
+   "status": "ENVELOPE",
+   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-116; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
+   "layup": "gear review: leg axis tilt 27 deg, side load 258 N ultimate; breakout test < 5 N; spacing 0.135 m in the 0.18 m tube",
+   "tol": "see sheet",
+   "bom": "G-d3",
+   "bbox": [
+    1.6857461428645886,
+    0.06869672978450594,
+    -0.30401891812722914,
+    1.7880634121908037,
+    0.09162591100985137,
+    -0.19468071085144475
+   ]
+  },
+  {
+   "pid": "GER-117R",
+   "name": "gear_d3 MG-117 well lower-skin doubler 12-ply UD-heavy x 2.03-2.14, y 0.06-0.18 (R)",
+   "group": "GER",
+   "material": "AL7075",
+   "mass_kg": 0.028,
+   "volume_m3": 2.1119999999999994e-05,
+   "status": "DEFINED",
+   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-117; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
+   "layup": "structure 10.17: +0.056 kg both sides incl. the 6-ply rim; 12 plies UD-heavy 150 g/m2 about 1.7 mm on the INSIDE of the ",
+   "tol": "see sheet",
+   "bom": "G-d3",
+   "bbox": [
+    2.0300000000000002,
+    0.055,
+    -0.018692230454160002,
+    2.14,
+    0.17500000000000002,
+    -0.01709223045416
+   ]
+  },
+  {
+   "pid": "GER-117L",
+   "name": "gear_d3 MG-117 well lower-skin doubler 12-ply UD-heavy x 2.03-2.14, y 0.06-0.18 (L)",
+   "group": "GER",
+   "material": "AL7075",
+   "mass_kg": 0.028,
+   "volume_m3": 2.1119999999999994e-05,
+   "status": "DEFINED",
+   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-117; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
+   "layup": "structure 10.17: +0.056 kg both sides incl. the 6-ply rim; 12 plies UD-heavy 150 g/m2 about 1.7 mm on the INSIDE of the ",
+   "tol": "see sheet",
+   "bom": "G-d3",
+   "bbox": [
+    2.0300000000000002,
+    -0.17500000000000002,
+    -0.018692230454160002,
+    2.14,
+    -0.055,
+    -0.01709223045416
+   ]
+  },
+  {
+   "pid": "GER-110R",
+   "name": "gear_d3 MG-110 Ti saddle (bonded, bolts secondary) (R)",
+   "group": "GER",
+   "material": "AL7075",
+   "mass_kg": 0.02,
+   "volume_m3": 3.6000000000000015e-06,
+   "status": "DEFINED",
+   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-110; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
+   "layup": "per structure BUILD_STRUCTURE 10.13; mass booked there",
+   "tol": "see sheet",
+   "bom": "G-d3",
+   "bbox": [
+    1.72,
+    0.067,
+    -0.035328655946830004,
+    1.76,
+    0.097,
+    -0.032328655946829994
+   ]
+  },
+  {
+   "pid": "GER-110L",
+   "name": "gear_d3 MG-110 Ti saddle (bonded, bolts secondary) (L)",
+   "group": "GER",
+   "material": "AL7075",
+   "mass_kg": 0.02,
+   "volume_m3": 3.6000000000000015e-06,
+   "status": "DEFINED",
+   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-110; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
+   "layup": "per structure BUILD_STRUCTURE 10.13; mass booked there",
+   "tol": "see sheet",
+   "bom": "G-d3",
+   "bbox": [
+    1.72,
+    -0.097,
+    -0.035328655946830004,
+    1.76,
+    -0.067,
+    -0.032328655946829994
+   ]
+  },
+  {
+   "pid": "GER-511",
+   "name": "Wheel-well bulge + leg cover R (CFRP 0.6 mm shell loft, 12.3 mm bulge)",
+   "group": "GER",
+   "material": "CFRP",
+   "mass_kg": 0.038,
+   "volume_m3": 0.00034594751118203804,
+   "status": "DEFINED",
+   "source": "cadasm/g2/geard3.py (b_bulge 0.0123, 30 mm blends); modelled as the solid loft outside the body, shell 0.6 mm in the mass",
+   "layup": "CFRP 0.6 mm in a printed mould; 6-ply rim + 12-ply doubler inside (MG-117)",
+   "tol": "+/-0.5 mm",
+   "bom": "G-d3",
+   "bbox": [
+    1.6599999,
+    0.0691975616166307,
+    -0.055191745351600006,
+    2.3000007021723645,
+    0.17500010000000055,
+    -0.0013268978038263872
+   ]
+  },
+  {
+   "pid": "GER-512",
+   "name": "Wheel-well bulge + leg cover L (CFRP 0.6 mm shell loft, 12.3 mm bulge)",
+   "group": "GER",
+   "material": "CFRP",
+   "mass_kg": 0.038,
+   "volume_m3": 0.0003459426789743322,
+   "status": "DEFINED",
+   "source": "cadasm/g2/geard3.py (b_bulge 0.0123, 30 mm blends); modelled as the solid loft outside the body, shell 0.6 mm in the mass",
+   "layup": "CFRP 0.6 mm in a printed mould; 6-ply rim + 12-ply doubler inside (MG-117)",
+   "tol": "+/-0.5 mm",
+   "bom": "G-d3",
+   "bbox": [
+    1.6599999,
+    -0.17500010000000002,
+    -0.055191745351600006,
+    2.300000702172364,
+    -0.06919756161663036,
+    -0.0013268978038264057
+   ]
+  },
+  {
+   "pid": "GER-301",
+   "name": "Nose strut (CFRP tube 10 mm OD, pivot x 0.45 m)",
+   "group": "GER",
+   "material": "CFRP",
+   "mass_kg": 0.03530364744471532,
+   "volume_m3": 2.2776546738526015e-05,
+   "status": "DERIVED",
+   "source": "gear_f/gear_fairings_G0.json nose option N2",
+   "layup": "CFRP tube + custom fork",
+   "tol": "-",
+   "bom": "G07",
+   "bbox": [
+    0.445,
+    -0.005,
+    -0.365,
+    0.455,
+    0.005,
+    -0.075
+   ]
+  },
+  {
+   "pid": "GER-302",
+   "name": "Nose wheel (50 x 25 mm)",
+   "group": "GER",
+   "material": "VENDOR",
+   "mass_kg": 0.05,
+   "volume_m3": 4.908738521234055e-05,
+   "status": "ENVELOPE",
+   "source": "gear_f/gear_fairings_G0.json nose option N2",
+   "layup": "vendor",
+   "tol": "-",
+   "bom": "G07",
+   "bbox": [
+    0.425,
+    -0.0125,
+    -0.39,
+    0.47500000000000003,
+    0.0125,
+    -0.33999999999999997
+   ]
+  },
+  {
+   "pid": "GER-403",
+   "name": "Nose retract unit (JP Hobby ER-150, envelope)",
+   "group": "GER",
+   "material": "VENDOR",
+   "mass_kg": 0.15,
+   "volume_m3": 6.300000000000005e-05,
+   "status": "ENVELOPE",
+   "source": "ER-150 size ASSUMED (no drawing in sources)",
+   "layup": "vendor",
+   "tol": "-",
+   "bom": "G08",
+   "bbox": [
+    0.505,
+    -0.015,
+    -0.08499999999999999,
+    0.5750000000000001,
+    0.015,
+    -0.05499999999999999
+   ]
+  },
+  {
+   "pid": "GER-504",
+   "name": "Nose gear belly door (CFRP 1.5 mm, 320 x 56 mm, leg-driven)",
+   "group": "GER",
+   "material": "CFRP",
+   "mass_kg": 0.03992490000000005,
+   "volume_m3": 2.575800000000003e-05,
+   "status": "DERIVED",
+   "source": "gear_f/gear_fairings_G0.json nose option N2; flat plate in the CAD, to be moulded to the swell curve",
+   "layup": "12 plies QI",
+   "tol": "gap 1 mm, flush +/-0.3",
+   "bom": "G09",
+   "bbox": [
+    0.44599999999999995,
+    -0.027,
+    -0.07940925559615271,
+    0.764,
+    0.027,
+    -0.07790925559615271
+   ]
+  },
+  {
+   "pid": "GER-701",
+   "name": "Drag-chute flat pack 70 x 18 x 220 mm (dorsal, option A)",
+   "group": "GER",
+   "material": "CFRP",
+   "mass_kg": 0.15,
+   "volume_m3": 0.0002771999999999996,
+   "status": "DEFINED",
+   "source": "REPORT_G2_PACKAGING.md chute option A (area 5.4 cm2, +0.19 N); canopy 0.22 m2 class, pack volume ASSUMED 0.28 L",
+   "layup": "PA12/CFRP flat housing 1 mm + door; chute door servo AVN-SVD",
+   "tol": "-",
+   "bom": "Y20,Y21",
+   "bbox": [
+    1.04,
+    -0.035,
+    0.08551738392754578,
+    1.26,
+    0.035,
+    0.10351738392754578
+   ]
+  },
+  {
+   "pid": "GER-703",
+   "name": "Chute blister fairing (CFRP 0.6 mm, 9.8 mm proud, 5:1 ramps)",
+   "group": "GER",
+   "material": "CFRP",
+   "mass_kg": 0.03,
+   "volume_m3": 2.0599866664363976e-05,
+   "status": "DEFINED",
+   "source": "REPORT_G2_PACKAGING.md option A",
+   "layup": "CFRP 0.6 mm",
+   "tol": "+/-0.5 mm",
+   "bom": "Y20",
+   "bbox": [
+    1.0299998999735487,
+    -0.040000100000000004,
+    0.09224728392754575,
+    1.2700001000001857,
+    0.040000100000000004,
+    0.10501738392754577
+   ]
+  },
+  {
+   "pid": "GER-702",
+   "name": "Chute tail hardpoint (Ti lug, 3.0 kN)",
+   "group": "GER",
+   "material": "TI64",
+   "mass_kg": 0.03189600000000017,
+   "volume_m3": 7.200000000000038e-06,
+   "status": "DERIVED",
+   "source": "gear thread chute.hardpoint (G.0 position kept; verify against the 2.57 m tail)",
+   "layup": "machined Ti-6Al-4V lug",
+   "tol": "-",
+   "bom": "Y21",
+   "bbox": [
+    2.3449999999999998,
+    -0.01,
+    0.044000000000000004,
+    2.375,
+    0.01,
+    0.05600000000000001
+   ]
+  },
+  {
+   "pid": "WNG-301",
+   "name": "Wing root frame 1 at x=1.867 m (CFRP, 3 mm)",
+   "group": "WNG",
+   "material": "CFRP",
+   "mass_kg": 0.007910266980094324,
+   "volume_m3": 5.103398051673757e-06,
+   "status": "DERIVED",
+   "source": "wing thread: root frames 0.22 kg in the bill (S33); FLANGE-ONLY doubler: the engine-bay annulus leaves only 2-3 mm between the 4 mm blanket and the skin, so a 3 mm frame does not fit; structural adequacy not checked. Wing carry-through bolts/lugs: joints PR #41 geometry not in base",
+   "layup": "12-ply QI flange + web",
+   "tol": "+/-0.2 mm",
+   "bom": "S33",
+   "bbox": [
+    1.8573473039599677,
+    -0.08147310264894074,
+    -0.08147310264894074,
+    1.8773473039599677,
+    0.08147310264894074,
+    0.08147310264894074
+   ]
+  },
+  {
+   "pid": "WNG-302",
+   "name": "Wing root frame 2 at x=2.073 m (CFRP, 3 mm)",
+   "group": "WNG",
+   "material": "CFRP",
+   "mass_kg": 0.03317261051925888,
+   "volume_m3": 2.1401684205973468e-05,
+   "status": "DERIVED",
+   "source": "wing thread: root frames 0.22 kg in the bill (S33); FLANGE-ONLY doubler: the engine-bay annulus leaves only 2-3 mm between the 4 mm blanket and the skin, so a 3 mm frame does not fit; structural adequacy not checked. Wing carry-through bolts/lugs: joints PR #41 geometry not in base",
+   "layup": "12-ply QI flange + web",
+   "tol": "+/-0.2 mm",
+   "bom": "S33",
+   "bbox": [
+    2.0630510948506,
+    -0.07382958195988826,
+    -0.07382958195988826,
+    2.0830510948505996,
+    0.07382958195988826,
+    0.07382958195988826
+   ]
+  },
+  {
+   "pid": "AVN-SVD",
+   "name": "Chute-door actuator Volz DA 15-N-12-BLDC-250 (envelope)",
+   "group": "AVN",
+   "material": "VENDOR",
+   "mass_kg": 0.03,
+   "volume_m3": 9.477000000000028e-06,
+   "status": "ENVELOPE",
+   "source": "avionics PARTS_F2: third DA 15 drives the chute door; position chosen here",
+   "layup": "COTS",
+   "tol": "-",
+   "bom": "SV-2",
+   "bbox": [
+    2.2864999999999998,
+    -0.0065,
+    0.026500000000000003,
+    2.3135,
+    0.0065,
+    0.053500000000000006
+   ]
+  },
+  {
+   "pid": "AVN-SVCR",
+   "name": "Canard servo R side pod: 9imod BLS-HV70KG-180 (envelope 40 x 20 x 40 mm)",
+   "group": "AVN",
+   "material": "VENDOR",
+   "mass_kg": 0.113,
+   "volume_m3": 0.00021599999746795952,
+   "status": "ENVELOPE",
+   "source": "avionics_f PACKAGING: one HV70 per canard panel in side pods x 0.70-0.82 m; pod and servo size chosen here (ASSUMED 120 x 40 x 45 mm pod)",
+   "layup": "COTS servo + custom CFRP pod",
+   "tol": "-",
+   "bom": "SV-C",
+   "bbox": [
+    0.6622646118226787,
+    0.08316902721726477,
+    -0.0625,
+    0.7822646118226788,
+    0.1231690272172648,
+    -0.017499999999999984
+   ]
+  },
+  {
+   "pid": "AVN-SVCL",
+   "name": "Canard servo L side pod: 9imod BLS-HV70KG-180 (envelope 40 x 20 x 40 mm)",
+   "group": "AVN",
+   "material": "VENDOR",
+   "mass_kg": 0.113,
+   "volume_m3": 0.0002159999974679595,
+   "status": "ENVELOPE",
+   "source": "avionics_f PACKAGING: one HV70 per canard panel in side pods x 0.70-0.82 m; pod and servo size chosen here (ASSUMED 120 x 40 x 45 mm pod)",
+   "layup": "COTS servo + custom CFRP pod",
+   "tol": "-",
+   "bom": "SV-C",
+   "bbox": [
+    0.6622646118226787,
+    -0.1231690272172648,
+    -0.0625,
+    0.7822646118226788,
+    -0.08316902721726477,
+    -0.017499999999999984
+   ]
+  },
+  {
+   "pid": "INL-201",
+   "name": "Blow-in door 1 at 45 deg (spring flap)",
+   "group": "INL",
+   "material": "AL7075",
+   "mass_kg": 0.01,
+   "volume_m3": 2.879999999999975e-07,
+   "status": "DERIVED",
+   "source": "inlet thread PR #27 params_doors.json: 30 x 12 mm, hinge x=0.08 m, r=0.052 m, forward hinge, spring-closed",
+   "layup": "0.8 mm Al flap + spring",
+   "tol": "seat gap 0.1 mm",
+   "bom": "Y91",
+   "bbox": [
+    0.08,
+    -0.047976289053488955,
+    0.02619740019294329,
+    0.09200000000000001,
+    -0.026197400192943286,
+    0.047976289053488955
+   ]
+  },
+  {
+   "pid": "INL-202",
+   "name": "Blow-in door 2 at 135 deg (spring flap)",
+   "group": "INL",
+   "material": "AL7075",
+   "mass_kg": 0.01,
+   "volume_m3": 2.879999999999975e-07,
+   "status": "DERIVED",
+   "source": "inlet thread PR #27 params_doors.json: 30 x 12 mm, hinge x=0.08 m, r=0.052 m, forward hinge, spring-closed",
+   "layup": "0.8 mm Al flap + spring",
+   "tol": "seat gap 0.1 mm",
+   "bom": "Y91",
+   "bbox": [
+    0.08,
+    -0.047976289053488955,
+    -0.047976289053488955,
+    0.09200000000000001,
+    -0.02619740019294329,
+    -0.026197400192943286
+   ]
+  },
+  {
+   "pid": "INL-203",
+   "name": "Blow-in door 3 at 225 deg (spring flap)",
+   "group": "INL",
+   "material": "AL7075",
+   "mass_kg": 0.01,
+   "volume_m3": 2.8799999999999856e-07,
+   "status": "DERIVED",
+   "source": "inlet thread PR #27 params_doors.json: 30 x 12 mm, hinge x=0.08 m, r=0.052 m, forward hinge, spring-closed",
+   "layup": "0.8 mm Al flap + spring",
+   "tol": "seat gap 0.1 mm",
+   "bom": "Y91",
+   "bbox": [
+    0.08,
+    0.026197400192943282,
+    -0.047976289053488955,
+    0.09200000000000001,
+    0.047976289053488955,
+    -0.026197400192943296
+   ]
+  },
+  {
+   "pid": "INL-204",
+   "name": "Blow-in door 4 at 315 deg (spring flap)",
+   "group": "INL",
+   "material": "AL7075",
+   "mass_kg": 0.01,
+   "volume_m3": 2.8799999999999887e-07,
+   "status": "DERIVED",
+   "source": "inlet thread PR #27 params_doors.json: 30 x 12 mm, hinge x=0.08 m, r=0.052 m, forward hinge, spring-closed",
+   "layup": "0.8 mm Al flap + spring",
+   "tol": "seat gap 0.1 mm",
+   "bom": "Y91",
+   "bbox": [
+    0.08,
+    0.026197400192943296,
+    0.026197400192943275,
+    0.09200000000000001,
+    0.047976289053488955,
+    0.04797628905348895
+   ]
+  },
+  {
+   "pid": "AVN-SVIR",
+   "name": "Elevon inboard actuator KST X10 Pro 30 x 10 x 33.5 mm (lever 3:1) R",
+   "group": "AVN",
+   "material": "VENDOR",
+   "mass_kg": 0.025,
+   "volume_m3": 1.0050000000000022e-05,
+   "status": "ENVELOPE",
+   "source": "avionics_f/G2_AVIONICS_FIRM.md (X10 Pro 25 g, 1.13 N.m at 8.4 V); position behind the 62 % spar at x 2.21 m (structure/CFD note: x >= 2.17 m, bulge blend ends 2.145 m)",
+   "layup": "COTS",
+   "tol": "-",
+   "bom": "SV-E",
+   "bbox": [
+    2.1938692766687815,
+    0.125,
+    -0.005,
+    2.2273692766687816,
+    0.15500000000000003,
+    0.005
+   ]
+  },
+  {
+   "pid": "AVN-SVOR",
+   "name": "Elevon outboard actuator KST X10 Pro 30 x 10 x 33.5 mm (lever 1.5:1) R",
+   "group": "AVN",
+   "material": "VENDOR",
+   "mass_kg": 0.025,
+   "volume_m3": 1.0050000000000022e-05,
+   "status": "ENVELOPE",
+   "source": "avionics_f/G2_AVIONICS_FIRM.md (X10 Pro 25 g, 1.13 N.m at 8.4 V); position behind the 62 % spar at x 2.30 m (structure/CFD note: x >= 2.17 m, bulge blend ends 2.145 m)",
+   "layup": "COTS",
+   "tol": "-",
+   "bom": "SV-E",
+   "bbox": [
+    2.287142003941509,
+    0.245,
+    -0.005,
+    2.320642003941509,
+    0.275,
+    0.005
+   ]
+  },
+  {
+   "pid": "AVN-HSHR",
+   "name": "Servo foil heat shield R (0.1 mm Al foil over 1 mm aerogel, 60 x 30 mm)",
+   "group": "AVN",
+   "material": "BLANKET",
+   "mass_kg": 0.005,
+   "volume_m3": 2.1599999999999946e-06,
+   "status": "DERIVED",
+   "source": "docs/revG/REV_G2_RC6.md: +0.01 kg heat shield for the servos behind the spar; hot liner x 1.85-2.5 m",
+   "layup": "Al foil + aerogel strip",
+   "tol": "-",
+   "bom": "SV-E",
+   "bbox": [
+    2.1700000000000004,
+    0.11740000000000002,
+    -0.015,
+    2.2300000000000004,
+    0.11860000000000002,
+    0.015
+   ]
+  },
+  {
+   "pid": "AVN-SVIL",
+   "name": "Elevon inboard actuator KST X10 Pro 30 x 10 x 33.5 mm (lever 3:1) L",
+   "group": "AVN",
+   "material": "VENDOR",
+   "mass_kg": 0.025,
+   "volume_m3": 1.0050000000000022e-05,
+   "status": "ENVELOPE",
+   "source": "avionics_f/G2_AVIONICS_FIRM.md (X10 Pro 25 g, 1.13 N.m at 8.4 V); position behind the 62 % spar at x 2.21 m (structure/CFD note: x >= 2.17 m, bulge blend ends 2.145 m)",
+   "layup": "COTS",
+   "tol": "-",
+   "bom": "SV-E",
+   "bbox": [
+    2.1938692766687815,
+    -0.15500000000000003,
+    -0.005,
+    2.2273692766687816,
+    -0.125,
+    0.005
+   ]
+  },
+  {
+   "pid": "AVN-SVOL",
+   "name": "Elevon outboard actuator KST X10 Pro 30 x 10 x 33.5 mm (lever 1.5:1) L",
+   "group": "AVN",
+   "material": "VENDOR",
+   "mass_kg": 0.025,
+   "volume_m3": 1.0050000000000022e-05,
+   "status": "ENVELOPE",
+   "source": "avionics_f/G2_AVIONICS_FIRM.md (X10 Pro 25 g, 1.13 N.m at 8.4 V); position behind the 62 % spar at x 2.30 m (structure/CFD note: x >= 2.17 m, bulge blend ends 2.145 m)",
+   "layup": "COTS",
+   "tol": "-",
+   "bom": "SV-E",
+   "bbox": [
+    2.287142003941509,
+    -0.275,
+    -0.005,
+    2.320642003941509,
+    -0.245,
+    0.005
+   ]
+  },
+  {
+   "pid": "AVN-HSHL",
+   "name": "Servo foil heat shield L (0.1 mm Al foil over 1 mm aerogel, 60 x 30 mm)",
+   "group": "AVN",
+   "material": "BLANKET",
+   "mass_kg": 0.005,
+   "volume_m3": 2.1599999999999946e-06,
+   "status": "DERIVED",
+   "source": "docs/revG/REV_G2_RC6.md: +0.01 kg heat shield for the servos behind the spar; hot liner x 1.85-2.5 m",
+   "layup": "Al foil + aerogel strip",
+   "tol": "-",
+   "bom": "SV-E",
+   "bbox": [
+    2.1700000000000004,
+    -0.11860000000000002,
+    -0.015,
+    2.2300000000000004,
+    -0.11740000000000002,
+    0.015
+   ]
+  },
+  {
+   "pid": "AVN-FC",
+   "name": "Flight controller flat 36 x 36 x 5 mm (Matek H743-SLIM class)",
+   "group": "AVN",
+   "material": "VENDOR",
+   "mass_kg": 0.014,
+   "volume_m3": 6.480000000000009e-06,
+   "status": "ENVELOPE",
+   "source": "avionics_f/G0_package_dims.json layout L + G2_AVIONICS_FIRM.md; box sizes ASSUMED",
+   "layup": "COTS item in swell annulus",
+   "tol": "-",
+   "bom": "AVN-FC",
+   "bbox": [
+    0.33199999999999996,
+    -0.018,
+    0.049194726637680285,
+    0.368,
+    0.018,
+    0.05419472663768029
+   ]
+  },
+  {
+   "pid": "AVN-PDB",
+   "name": "Power distribution board",
+   "group": "AVN",
+   "material": "VENDOR",
+   "mass_kg": 0.035,
+   "volume_m3": 9.000000000000005e-06,
+   "status": "ENVELOPE",
+   "source": "avionics_f/G0_package_dims.json layout L + G2_AVIONICS_FIRM.md; box sizes ASSUMED",
+   "layup": "COTS item in swell annulus",
+   "tol": "-",
+   "bom": "AVN-PDB",
+   "bbox": [
+    0.23500000000000001,
+    0.025024075479560155,
+    0.017597468551866183,
+    0.28500000000000003,
+    0.04890397042887021,
+    0.04443552750355476
+   ]
+  },
+  {
+   "pid": "AVN-ADN",
+   "name": "Air-data node (2x MS5803-14BA)",
+   "group": "AVN",
+   "material": "VENDOR",
+   "mass_kg": 0.012,
+   "volume_m3": 4.500000000000009e-06,
+   "status": "ENVELOPE",
+   "source": "avionics_f/G0_package_dims.json layout L + G2_AVIONICS_FIRM.md; box sizes ASSUMED",
+   "layup": "COTS item in swell annulus",
+   "tol": "-",
+   "bom": "AVN-ADN",
+   "bbox": [
+    0.415,
+    0.03233446393642054,
+    0.024298316802044563,
+    0.445,
+    0.05300042083729789,
+    0.04730615353813826
+   ]
+  },
+  {
+   "pid": "AVN-FTS",
+   "name": "Flight-termination board",
+   "group": "AVN",
+   "material": "VENDOR",
+   "mass_kg": 0.025,
+   "volume_m3": 4.500000000000009e-06,
+   "status": "ENVELOPE",
+   "source": "avionics_f/G0_package_dims.json layout L + G2_AVIONICS_FIRM.md; box sizes ASSUMED",
+   "layup": "COTS item in swell annulus",
+   "tol": "-",
+   "bom": "AVN-FTS",
+   "bbox": [
+    0.415,
+    -0.05300042083729789,
+    0.024298316802044567,
+    0.445,
+    -0.03233446393642053,
+    0.04730615353813826
+   ]
+  },
+  {
+   "pid": "AVN-GNA",
+   "name": "GNSS Matek SAM-M10Q flat",
+   "group": "AVN",
+   "material": "VENDOR",
+   "mass_kg": 0.0075,
+   "volume_m3": 3.750000000000006e-06,
+   "status": "ENVELOPE",
+   "source": "avionics_f/G0_package_dims.json layout L + G2_AVIONICS_FIRM.md; box sizes ASSUMED",
+   "layup": "COTS item in swell annulus",
+   "tol": "-",
+   "bom": "AVN-GNA",
+   "bbox": [
+    0.2875,
+    0.04573662208291131,
+    -0.017072118366001962,
+    0.3125,
+    0.05389268384015324,
+    0.008355683542777626
+   ]
+  },
+  {
+   "pid": "AVN-RX",
+   "name": "ELRS receivers (3) flat",
+   "group": "AVN",
+   "material": "VENDOR",
+   "mass_kg": 0.012,
+   "volume_m3": 2.7000000000000042e-06,
+   "status": "ENVELOPE",
+   "source": "avionics_f/G0_package_dims.json layout L + G2_AVIONICS_FIRM.md; box sizes ASSUMED",
+   "layup": "COTS item in swell annulus",
+   "tol": "-",
+   "bom": "AVN-RX",
+   "bbox": [
+    0.285,
+    -0.053456905126414954,
+    -0.012091144875543235,
+    0.315,
+    -0.0461724007966496,
+    0.003374710052318897
+   ]
+  },
+  {
+   "pid": "AVN-PKA",
+   "name": "Avionics pack A: 3 x Molicel INR21700-P42A (3S1P), spine",
+   "group": "AVN",
+   "material": "VENDOR",
+   "mass_kg": 0.243,
+   "volume_m3": 7.655608122058045e-05,
+   "status": "ENVELOPE",
+   "source": "avionics_f/G0_package_dims.json layout L + G2_AVIONICS_FIRM.md; box sizes ASSUMED; spine cells x 0.22-0.92 m",
+   "layup": "COTS cells in printed holders with fire barrier",
+   "tol": "-",
+   "bom": "AVN-PKA",
+   "bbox": [
+    0.22,
+    -0.01085,
+    0.06287024089102498,
+    0.429,
+    0.01085,
+    0.08976128541080443
+   ]
+  },
+  {
+   "pid": "AVN-PKB",
+   "name": "Avionics pack B: 3 x Molicel INR21700-P28A (3S1P), spine",
+   "group": "AVN",
+   "material": "VENDOR",
+   "mass_kg": 0.16399999999999998,
+   "volume_m3": 7.655608122058045e-05,
+   "status": "ENVELOPE",
+   "source": "avionics_f/G0_package_dims.json layout L + G2_AVIONICS_FIRM.md; box sizes ASSUMED; spine cells x 0.22-0.92 m",
+   "layup": "COTS cells in printed holders with fire barrier",
+   "tol": "-",
+   "bom": "AVN-PKB",
+   "bbox": [
+    0.43000000000000005,
+    -0.01085,
+    0.07031871503543156,
+    0.639,
+    0.01085,
+    0.0939592555961527
+   ]
+  },
+  {
+   "pid": "AVN-PKE",
+   "name": "Engine pack 4 x Molicel INR21700-P28A (4S1P), spine",
+   "group": "AVN",
+   "material": "VENDOR",
+   "mass_kg": 0.32,
+   "volume_m3": 0.00010207477496077394,
+   "status": "ENVELOPE",
+   "source": "avionics_f/G0_package_dims.json layout L + G2_AVIONICS_FIRM.md; box sizes ASSUMED; spine cells x 0.22-0.92 m",
+   "layup": "COTS cells in printed holders with fire barrier",
+   "tol": "-",
+   "bom": "AVN-PKE",
+   "bbox": [
+    0.64,
+    -0.01085,
+    0.07454683621870084,
+    0.919,
+    0.01085,
+    0.10331551792408229
+   ]
+  },
+  {
+   "pid": "AVN-SPN",
+   "name": "Dorsal spine fairing (28 mm wide, 16.5 mm proud, 5:1 ramps, glass 1 mm)",
+   "group": "AVN",
+   "material": "CFRP",
+   "mass_kg": 0.02,
+   "volume_m3": 3.468270785954434e-05,
+   "status": "DERIVED",
+   "source": "G0_package_dims.json dorsal_spine (spine skin glass +0.02 kg)",
+   "layup": "glass 0.6-1 mm",
+   "tol": "+/-0.5 mm",
+   "bom": "Y-spn",
+   "bbox": [
+    0.14999989999999996,
+    -0.014000100000000007,
+    0.07604234863640565,
+    1.0300001,
+    0.01400010000000001,
+    0.09554254863640566
+   ]
+  },
+  {
+   "pid": "AVN-FPVF",
+   "name": "Dorsal FPV blister (9 mm proud, 5:1 ramps, 26 mm window)",
+   "group": "AVN",
+   "material": "CFRP",
+   "mass_kg": 0.02,
+   "volume_m3": 1.6646338640854358e-05,
+   "status": "DERIVED",
+   "source": "G0_package_dims.json fpv_camera",
+   "layup": "CFRP/PA12 shell",
+   "tol": "+/-0.5 mm",
+   "bom": "FPV",
+   "bbox": [
+    0.9449999484452433,
+    -0.020261819281034783,
+    0.09179630416437559,
+    1.033388778006088,
+    0.0202618192810348,
+    0.1017965041643756
+   ]
+  },
+  {
+   "pid": "AVN-FPV",
+   "name": "FPV camera module (O4 class, 25 x 25 x 15 mm)",
+   "group": "AVN",
+   "material": "VENDOR",
+   "mass_kg": 0.02,
+   "volume_m3": 9.374999999999987e-06,
+   "status": "ENVELOPE",
+   "source": "G0_package_dims.json fpv_camera",
+   "layup": "COTS",
+   "tol": "-",
+   "bom": "FPV",
+   "bbox": [
+    0.9775,
+    -0.0125,
+    0.08729640416437559,
+    1.0025,
+    0.0125,
+    0.1022964041643756
+   ]
+  },
+  {
+   "pid": "AVN-VTX",
+   "name": "Video transmitter unit (O4 class)",
+   "group": "AVN",
+   "material": "VENDOR",
+   "mass_kg": 0.032,
+   "volume_m3": 1.5360000000000022e-05,
+   "status": "ENVELOPE",
+   "source": "placed under the spine end, x 0.955 m (ASSUMED; x 0.88 collided with the engine pack)",
+   "layup": "COTS",
+   "tol": "-",
+   "bom": "FPV",
+   "bbox": [
+    0.9349999999999999,
+    -0.016,
+    0.0901665548915322,
+    0.975,
+    0.016,
+    0.10216655489153222
+   ]
+  },
+  {
+   "pid": "RHT-101",
+   "name": "ABM-1 diffuser (IN625 0.5 mm, 72.5 to 127 mm over 200 mm)",
+   "group": "PRP",
+   "material": "IN625",
+   "mass_kg": 0.2631617918132603,
+   "volume_m3": 3.118030708687918e-05,
+   "status": "DEFINED",
+   "source": "customengine/abm out/geometry.json + REPORT_ABM.md sec 1.2-1.4 (ABM-1); axial placement from the engine exit plane ASSUMED (flange geometry not available)",
+   "layup": "IN625 0.5 mm rolled cone, TIG with argon purge, one seam",
+   "tol": "+/-0.3 mm",
+   "bom": "P08",
+   "bbox": [
+    1.8499999999999999,
+    -0.0635,
+    -0.0635,
+    2.05,
+    0.0635,
+    0.0635
+   ]
+  },
+  {
+   "pid": "RHT-102",
+   "name": "ABM-1 burner liner (IN625 0.5 mm, ID 127 mm, 400 mm)",
+   "group": "PRP",
+   "material": "IN625",
+   "mass_kg": 0.6761335709055866,
+   "volume_m3": 8.01106126665387e-05,
+   "status": "DEFINED",
+   "source": "customengine/abm out/geometry.json + REPORT_ABM.md sec 1.2-1.4 (ABM-1); axial placement from the engine exit plane ASSUMED (flange geometry not available)",
+   "layup": "IN625 0.5 mm rolled, one longitudinal TIG seam",
+   "tol": "ID +/-0.3 mm, roundness 0.5 mm",
+   "bom": "P08",
+   "bbox": [
+    2.05,
+    -0.064,
+    -0.064,
+    2.4499999999999997,
+    0.064,
+    0.064
+   ]
+  },
+  {
+   "pid": "RHT-131",
+   "name": "ABM-1 dash nozzle petal ring (8 petals, IN625 0.5 mm, dry throat 72.5 mm; wet 91.5 mm)",
+   "group": "PRP",
+   "material": "IN625",
+   "mass_kg": 0.15789707508795367,
+   "volume_m3": 1.870818425212721e-05,
+   "status": "DEFINED",
+   "source": "customengine/abm out/geometry.json + REPORT_ABM.md sec 1.2-1.4 (ABM-1); axial placement from the engine exit plane ASSUMED (flange geometry not available); one-shot latch",
+   "layup": "8 laser-cut IN625 petals, folded and welded to a ring (OUTSOURCE cutting)",
+   "tol": "-",
+   "bom": "P08",
+   "bbox": [
+    2.4499999999999997,
+    -0.0635,
+    -0.0635,
+    2.57,
+    0.0635,
+    0.0635
+   ]
+  },
+  {
+   "pid": "RHT-132",
+   "name": "Nozzle latch servo (9 g class, envelope)",
+   "group": "PRP",
+   "material": "VENDOR",
+   "mass_kg": 0.03,
+   "volume_m3": 6.623999999999939e-06,
+   "status": "ENVELOPE",
+   "source": "REPORT_ABM sec 1.3: 9 g servo (COTS)",
+   "layup": "COTS",
+   "tol": "-",
+   "bom": "P08",
+   "bbox": [
+    2.4484999999999997,
+    -0.006,
+    0.07150000000000001,
+    2.4715,
+    0.006,
+    0.0955
+   ]
+  },
+  {
+   "pid": "RHT-111",
+   "name": "ABM-1 V-gutter ring (310 SS 1.0 mm sheet, width 18, depth 14, centreline dia 67.2)",
+   "group": "PRP",
+   "material": "STEEL",
+   "mass_kg": 0.03712246622834212,
+   "volume_m3": 4.728976589597723e-06,
+   "status": "DEFINED",
+   "source": "customengine/abm out/geometry.json + REPORT_ABM.md sec 1.2-1.4 (ABM-1); axial placement from the engine exit plane ASSUMED (flange geometry not available); V cross-section drawn as two 1 mm walls",
+   "layup": "310 SS 1.0 mm, OUTSOURCE laser flat pattern, fold and weld",
+   "tol": "-",
+   "bom": "P08",
+   "bbox": [
+    2.096,
+    -0.043100000000000006,
+    -0.043100000000000006,
+    2.11,
+    0.043100000000000006,
+    0.043100000000000006
+   ]
+  },
+  {
+   "pid": "RHT-112",
+   "name": "ABM-1 gutter support struts x3 (310 SS 4 mm wide)",
+   "group": "PRP",
+   "material": "STEEL",
+   "mass_kg": 0.028222320000000318,
+   "volume_m3": 3.5952000000000406e-06,
+   "status": "DEFINED",
+   "source": "customengine/abm out/geometry.json + REPORT_ABM.md sec 1.2-1.4 (ABM-1); axial placement from the engine exit plane ASSUMED (flange geometry not available)",
+   "layup": "310 SS strip, spot- or TIG-welded to the liner",
+   "tol": "-",
+   "bom": "P08",
+   "bbox": [
+    2.0959999999999996,
+    -0.05620911949125797,
+    -0.03360705080756891,
+    2.11,
+    0.056209119491257946,
+    0.06375
+   ]
+  },
+  {
+   "pid": "RHT-121",
+   "name": "ABM-1 spray bars x6 (316 SS tube 3.2 x 0.5 mm, 5 x 0.20 mm orifices each)",
+   "group": "PRP",
+   "material": "STEEL",
+   "mass_kg": 0.14,
+   "volume_m3": 2.701006785940862e-06,
+   "status": "DEFINED",
+   "source": "customengine/abm out/geometry.json + REPORT_ABM.md sec 1.2-1.4 (ABM-1); axial placement from the engine exit plane ASSUMED (flange geometry not available); mass 0.14 kg with manifold and fittings (REPORT_ABM 1.4)",
+   "layup": "316 SS tube, brazed, orifices laser-drilled or jewel orifices brazed in",
+   "tol": "orifice 0.20 mm",
+   "bom": "P08",
+   "bbox": [
+    2.0824000000000003,
+    -0.050293351826280676,
+    -0.05715,
+    2.0856,
+    0.05029335182628067,
+    0.05715
+   ]
+  },
+  {
+   "pid": "RHT-141",
+   "name": "ABM-1 blanket 6 mm (12 mm planned) around the burner",
+   "group": "PRP",
+   "material": "BLANKET",
+   "mass_kg": 0.19196387750495067,
+   "volume_m3": 0.0010103361973944772,
+   "status": "DEFINED",
+   "source": "customengine/abm out/geometry.json + REPORT_ABM.md sec 1.2-1.4 (ABM-1); axial placement from the engine exit plane ASSUMED (flange geometry not available); thermal isolation sec 1.5 plans 12 mm",
+   "layup": "ceramic fibre blanket + 0.2 mm Ti foil",
+   "tol": "-",
+   "bom": "T91",
+   "bbox": [
+    2.05,
+    -0.07,
+    -0.07,
+    2.4499999999999997,
+    0.07,
+    0.07
+   ]
+  },
+  {
+   "pid": "RHT-142",
+   "name": "V-band clamps x2 (COTS stainless exhaust class, envelope)",
+   "group": "PRP",
+   "material": "STEEL",
+   "mass_kg": 0.12,
+   "volume_m3": 4.6063602283260756e-05,
+   "status": "ENVELOPE",
+   "source": "REPORT_ABM: V-band at engine flange; flange geometry NOT available, envelope only",
+   "layup": "COTS",
+   "tol": "-",
+   "bom": "P08",
+   "bbox": [
+    1.8549999999999998,
+    -0.04825,
+    -0.04825,
+    1.8699999999999999,
+    0.04825,
+    0.04825
+   ]
+  }
+ ],
+ "mass": {
+  "rows": [
+   {
+    "group": "Fuselage shells, hatches, frames",
+    "cad_kg": 1.8044683118780818,
+    "bom_kg": 1.1964285714285716,
+    "delta_kg": 0.6080397404495101,
+    "cad_x": 1.7494308187103536,
+    "bom_x": 1.3107956876524114,
+    "n": 15
+   },
+   {
+    "group": "Inlet lip ring + duct liner + stiffeners",
+    "cad_kg": 0.4080799419115762,
+    "bom_kg": 0.17222757724411636,
+    "delta_kg": 0.23585236466745985,
+    "cad_x": 0.5093315174913973,
+    "bom_x": 0.4998624840939271,
+    "n": 2
+   },
+   {
+    "group": "Blow-in doors",
+    "cad_kg": 0.04,
+    "bom_kg": 0.04,
+    "delta_kg": 0.0,
+    "cad_x": 0.08600000000000002,
+    "bom_x": 0.086,
+    "n": 4
+   },
+   {
+    "group": "JetCat engine (P1000 F, P550 G)",
+    "cad_kg": 5.4,
+    "bom_kg": 5.4,
+    "delta_kg": 0.0,
+    "cad_x": 1.6327407803403844,
+    "bom_x": 1.642,
+    "n": 1
+   },
+   {
+    "group": "Mount rings, tabs",
+    "cad_kg": 0.013250514786765144,
+    "bom_kg": 0.15200000000000002,
+    "delta_kg": -0.13874948521323488,
+    "cad_x": 1.4958825358214438,
+    "bom_x": 1.684,
+    "n": 2
+   },
+   {
+    "group": "Blanket, foil, tail pipe, firewall, nozzle",
+    "cad_kg": 1.8261516502772024,
+    "bom_kg": 3.4028285714285715,
+    "delta_kg": -1.5766769211513691,
+    "cad_x": 2.129397012637975,
+    "bom_x": 2.5232948723331012,
+    "n": 11
+   },
+   {
+    "group": "Fuel bladders and bulkheads",
+    "cad_kg": 0.4861229548170153,
+    "bom_kg": 0.5858444444444445,
+    "delta_kg": -0.09972148962742922,
+    "cad_x": 0.7112426360868853,
+    "bom_x": 1.0850540000000002,
+    "n": 9
+   },
+   {
+    "group": "Wing panels, elevons, hinge pins, ribs, spars",
+    "cad_kg": 0.2226973807831042,
+    "bom_kg": 0.5088578260659894,
+    "delta_kg": -0.2861604452828852,
+    "cad_x": 2.171997243647903,
+    "bom_x": 2.134752153522687,
+    "n": 44
+   },
+   {
+    "group": "Wing root frames",
+    "cad_kg": 0.0410828774993532,
+    "bom_kg": 0.1967739820199815,
+    "delta_kg": -0.1556911045206283,
+    "cad_x": 2.0334440370249136,
+    "bom_x": 1.9637709559399514,
+    "n": 2
+   },
+   {
+    "group": "Canard",
+    "cad_kg": 0.06504937566494277,
+    "bom_kg": 0.23840000000000006,
+    "delta_kg": -0.17335062433505727,
+    "cad_x": 0.743791731343872,
+    "bom_x": 0.7285318934511522,
+    "n": 6
+   },
+   {
+    "group": "Tip fins",
+    "cad_kg": 0.20358239803365938,
+    "bom_kg": 0.45784906714705154,
+    "delta_kg": -0.25426666911339213,
+    "cad_x": 2.3021931228654955,
+    "bom_x": 2.298461579751809,
+    "n": 8
+   },
+   {
+    "group": "Landing gear (legs, wheels, ring, bays)",
+    "cad_kg": 1.4501245474447155,
+    "bom_kg": 1.1608207102071006,
+    "delta_kg": 0.2893038372376149,
+    "cad_x": 1.536651484355927,
+    "bom_x": 1.249866666666667,
+    "n": 42
+   },
+   {
+    "group": "Avionics + servos + power (envelopes)",
+    "cad_kg": 1.2905,
+    "bom_kg": 1.5110000000000001,
+    "delta_kg": -0.22050000000000014,
+    "cad_x": 0.7841587560443154,
+    "bom_x": 1.1655982237974942,
+    "n": 22
+   }
+  ],
+  "cad_modelled_kg": 13.251109953096416,
+  "bom_modelled_kg": 15.023030749985828,
+  "unmodelled": [
+   [
+    "F02",
+    "Collector/hopper 0.25 L (PA12, vane, level pins)",
+    0.06
+   ],
+   [
+    "F03",
+    "Feed line, filter, shutoff, fittings",
+    0.1
+   ],
+   [
+    "F04",
+    "Vent, relief, ground fill and drain fittings",
+    0.04
+   ],
+   [
+    "F05",
+    "Fuel-level sensor + wiring",
+    0.03
+   ],
+   [
+    "T01",
+    "Longerons",
+    0.09271428571428571
+   ],
+   [
+    "T05",
+    "Circumferential joints (24 of 96 flange bolts deleted per joints PR #41)",
+    0.09500000000000003
+   ],
+   [
+    "T06",
+    "Canard shaft bulkhead (Al 7075)",
+    0.06
+   ],
+   [
+    "S23",
+    "Wing root bolts",
+    0.06439875775199394
+   ],
+   [
+    "S24",
+    "Wing root doublers, tip-fin fitting and patch (variant-b fins: 8 extra 0-deg plies, wing total 1.249 kg per PR #43)",
+    0.1890371868178322
+   ],
+   [
+    "G02L",
+    "Main shock units / dampers L",
+    0.08125744971449703
+   ],
+   [
+    "G02R",
+    "Main shock units / dampers R",
+    0.08125744971449703
+   ],
+   [
+    "G05L",
+    "Main retract actuators L",
+    0.11298654912682446
+   ],
+   [
+    "G05R",
+    "Main retract actuators R",
+    0.11298654912682446
+   ],
+   [
+    "G08",
+    "Nose retract actuator",
+    0.11298654912682446
+   ],
+   [
+    "G11",
+    "Gear wiring, sequence valve, battery share",
+    0.06964924261242604
+   ],
+   [
+    "S32",
+    "Fasteners, paint, sealant, potting",
+    0.25
+   ],
+   [
+    "Y05",
+    "Horns, pushrods, hinges, canard shaft bearings",
+    0.04
+   ],
+   [
+    "Y07L",
+    "Elevon lead mass balance L (balanced-elevon option)",
+    0.044
+   ],
+   [
+    "Y07R",
+    "Elevon lead mass balance R (balanced-elevon option)",
+    0.044
+   ],
+   [
+    "J01",
+    "Belly hatch local face-ply patch (2-ply faces)",
+    0.01922142857142857
+   ],
+   [
+    "J02",
+    "Side hatch local face-ply patches x2 (3-ply faces)",
+    0.10695267857142858
+   ],
+   [
+    "J03",
+    "Hatch hoop bands (2.5 mm CFRP)",
+    0.007473214285714287
+   ],
+   [
+    "J04",
+    "Aft-tube lap collar (Ti 0.4 mm x 20 mm)",
+    0.018905
+   ],
+   [
+    "J05",
+    "BMI 4-ply lap doubler (70 mm)",
+    0.016729
+   ],
+   [
+    "J06",
+    "48 x M3 Ti bolts at the hot joint",
+    0.0528
+   ],
+   [
+    "J07",
+    "Wing aft root stand-offs x4 (Ti post + polyimide break)",
+    0.044559
+   ],
+   [
+    "Y92",
+    "Wiring harness (avionics PR #78: 0.361 kg excludes engine power and gear wiring; ~0.015 overlap)",
+    0.34
+   ],
+   [
+    "Y94",
+    "Avionics pod cut-out rim caps/end frames",
+    0.12
+   ],
+   [
+    "Y90",
+    "Avionics pack upsized for engine ECU",
+    0.2
+   ],
+   [
+    "AM01",
+    "Amateur-build allowance (DFM review, +0.3 kg net of structure levers)",
+    0.3
+   ],
+   [
+    "H01",
+    "Hot-section increment over bill (pipe 0.3+0.2, blanket 0.09, midpoint)",
+    0.10640000000000001
+   ],
+   [
+    "Y95",
+    "Booked deltas A1+A2+S2+links (WEIGHT_TRACKER)",
+    0.232
+   ],
+   [
+    "S40",
+    "Rev G.2 structure net delta (BUILD_STRUCTURE 10.7)",
+    -0.03
+   ],
+   [
+    "S41",
+    "Fuller aft body for ABM-1 (placeholder)",
+    0.05
+   ]
+  ],
+  "unmodelled_kg": 3.2653143411345766,
+  "cad_plus_unmod_kg": 16.516424294230994,
+  "cad_plus_unmod_x": 1.5309677011228249,
+  "bom_dry_kg": 18.288345091120405,
+  "bom_dry_x": 1.664221999635223,
+  "bom_total_kg": 23.986995443854017
+ },
+ "interferences": [
+  [
+   "FUS-101",
+   "INL-101",
+   8.439322181767337e-07
+  ],
+  [
+   "FUS-101",
+   "AVN-PKA",
+   2.2289678606824307e-07
+  ],
+  [
+   "FUS-102",
+   "CAN-101",
+   4.7767748652096525e-09
+  ],
+  [
+   "FUS-102",
+   "CAN-102",
+   1.2601516227866678e-07
+  ],
+  [
+   "FUS-102",
+   "CAN-103",
+   6.435872855581984e-08
+  ],
+  [
+   "FUS-102",
+   "CAN-201",
+   1.4061242176242288e-08
+  ],
+  [
+   "FUS-102",
+   "CAN-202",
+   1.1603941321460771e-07
+  ],
+  [
+   "FUS-102",
+   "CAN-203",
+   6.435872868329448e-08
+  ],
+  [
+   "FUS-102",
+   "AVN-PKA",
+   1.9347710198184215e-06
+  ],
+  [
+   "FUS-102",
+   "AVN-PKB",
+   5.132931206678985e-06
+  ],
+  [
+   "FUS-102",
+   "AVN-PKE",
+   6.845436255024274e-06
+  ],
+  [
+   "FUS-102",
+   "AVN-FPV",
+   7.22229172604826e-07
+  ],
+  [
+   "FUS-102",
+   "AVN-VTX",
+   1.1512119691116476e-06
+  ],
+  [
+   "FUS-103",
+   "GER-701",
+   2.059040060015556e-05
+  ],
+  [
+   "FUS-103",
+   "AVN-FPV",
+   9.27849787583916e-08
+  ],
+  [
+   "FUS-104",
+   "GER-101R",
+   7.644716048600229e-07
+  ],
+  [
+   "FUS-104",
+   "GER-105R",
+   8.267371895443811e-07
+  ],
+  [
+   "FUS-104",
+   "GER-105L",
+   8.267371895444041e-07
+  ],
+  [
+   "FUS-104",
+   "GER-112R",
+   2.3433311440770034e-09
+  ],
+  [
+   "FUS-104",
+   "GER-111R",
+   1.4936340622302825e-07
+  ],
+  [
+   "FUS-104",
+   "GER-109R",
+   1.0425828657970327e-07
+  ],
+  [
+   "FUS-104",
+   "GER-109L",
+   1.0425828657970074e-07
+  ],
+  [
+   "FUS-104",
+   "GER-114R",
+   8.230421843791629e-08
+  ],
+  [
+   "FUS-104",
+   "GER-114L",
+   8.230421843792318e-08
+  ],
+  [
+   "FUS-104",
+   "GER-115",
+   7.682067999444929e-07
+  ],
+  [
+   "FUS-104",
+   "GER-116R",
+   3.5719404348530524e-07
+  ],
+  [
+   "FUS-104",
+   "GER-110R",
+   1.2904047132405134e-08
+  ],
+  [
+   "FUS-104",
+   "GER-110L",
+   1.6321312045517444e-08
+  ],
+  [
+   "FUS-104",
+   "GER-701",
+   2.7556136941094623e-06
+  ],
+  [
+   "FUS-105",
+   "GER-106R",
+   1.1273947067201938e-07
+  ],
+  [
+   "FUS-106",
+   "GER-117R",
+   3.501965084634013e-08
+  ],
+  [
+   "FUS-202",
+   "GER-101R",
+   5.278988214615024e-07
+  ],
+  [
+   "FUS-202",
+   "GER-111R",
+   2.740365000348405e-07
+  ],
+  [
+   "FUS-202",
+   "GER-114R",
+   5.307210716435243e-08
+  ],
+  [
+   "FUS-202",
+   "GER-115",
+   1.8003444550093114e-07
+  ],
+  [
+   "FUS-202",
+   "GER-116R",
+   3.855530651485387e-07
+  ],
+  [
+   "FUS-202",
+   "GER-110R",
+   1.7093008224370018e-07
+  ],
+  [
+   "FUS-203",
+   "GER-114L",
+   5.421485761876452e-08
+  ],
+  [
+   "FUS-203",
+   "GER-115",
+   1.8003444550109565e-07
+  ],
+  [
+   "FUS-203",
+   "GER-110L",
+   1.7172943754868736e-07
+  ],
+  [
+   "FUS-401",
+   "FUS-402",
+   7.542863605467893e-07
+  ],
+  [
+   "FUS-401",
+   "FUS-403",
+   7.804663081300642e-07
+  ],
+  [
+   "FUS-401",
+   "FUL-112",
+   3.805317096662034e-07
+  ],
+  [
+   "FUS-402",
+   "AVN-PKA",
+   5.548910862013512e-07
+  ],
+  [
+   "FUS-402",
+   "AVN-PKB",
+   9.063336525103517e-08
+  ],
+  [
+   "FUS-403",
+   "AVN-PKE",
+   5.229821929605409e-07
+  ],
+  [
+   "FUS-302",
+   "RHT-141",
+   2.3932905803820133e-07
+  ],
+  [
+   "FUS-303",
+   "RHT-141",
+   2.381418787020287e-07
+  ],
+  [
+   "FUS-304",
+   "RHT-132",
+   1.5016729237386556e-08
+  ],
+  [
+   "FUS-304",
+   "RHT-141",
+   4.957800351917827e-07
+  ],
+  [
+   "INL-102",
+   "GER-701",
+   5.34352854539139e-07
+  ],
+  [
+   "PRP-101",
+   "GER-101R",
+   1.0796105279804464e-07
+  ],
+  [
+   "PRP-101",
+   "GER-105R",
+   3.683151898264523e-06
+  ],
+  [
+   "PRP-101",
+   "GER-105L",
+   3.6831518982645288e-06
+  ],
+  [
+   "PRP-101",
+   "GER-106R",
+   5.525293039536002e-06
+  ],
+  [
+   "PRP-101",
+   "GER-109R",
+   3.0502973310288026e-07
+  ],
+  [
+   "PRP-101",
+   "GER-109L",
+   3.0502973310288307e-07
+  ],
+  [
+   "PRP-101",
+   "GER-114R",
+   1.9935708386411685e-06
+  ],
+  [
+   "PRP-101",
+   "GER-114L",
+   1.993570838641158e-06
+  ],
+  [
+   "PRP-101",
+   "GER-110R",
+   1.1182297373349839e-06
+  ],
+  [
+   "PRP-101",
+   "GER-110L",
+   1.1182297373349851e-06
+  ],
+  [
+   "PRP-111",
+   "GER-101R",
+   1.6246667774537242e-06
+  ],
+  [
+   "PRP-111",
+   "GER-105R",
+   2.3259000932856257e-06
+  ],
+  [
+   "PRP-111",
+   "GER-105L",
+   2.325900093285623e-06
+  ],
+  [
+   "PRP-111",
+   "GER-111R",
+   1.7211354634928496e-07
+  ],
+  [
+   "PRP-111",
+   "GER-106R",
+   1.711443227109117e-07
+  ],
+  [
+   "PRP-111",
+   "GER-109R",
+   2.912275047038925e-07
+  ],
+  [
+   "PRP-111",
+   "GER-109L",
+   2.9122750470389893e-07
+  ],
+  [
+   "PRP-111",
+   "GER-114R",
+   3.777758071271438e-07
+  ],
+  [
+   "PRP-111",
+   "GER-114L",
+   3.777758071271484e-07
+  ],
+  [
+   "PRP-111",
+   "GER-116R",
+   5.883874169091235e-07
+  ],
+  [
+   "PRP-111",
+   "GER-110R",
+   5.35766049270167e-07
+  ],
+  [
+   "PRP-111",
+   "GER-110L",
+   5.357660492701667e-07
+  ],
+  [
+   "FUL-101",
+   "INL-201",
+   1.5664751335225172e-07
+  ],
+  [
+   "FUL-101",
+   "INL-202",
+   1.5664751335225305e-07
+  ],
+  [
+   "FUL-101",
+   "INL-203",
+   1.5664751335225087e-07
+  ],
+  [
+   "FUL-101",
+   "INL-204",
+   1.5664751335225199e-07
+  ],
+  [
+   "FUL-103",
+   "CAN-103",
+   4.2528014483928434e-07
+  ],
+  [
+   "FUL-103",
+   "CAN-203",
+   4.2528014356614406e-07
+  ],
+  [
+   "FUL-103",
+   "AVN-FPV",
+   1.9905506132051983e-06
+  ],
+  [
+   "FUL-104",
+   "GER-701",
+   8.503260210406328e-05
+  ],
+  [
+   "WNG-111",
+   "GER-103R",
+   1.6226500756134425e-07
+  ],
+  [
+   "WNG-111",
+   "GER-104R",
+   7.182587202490283e-07
+  ],
+  [
+   "WNG-121",
+   "WNG-131",
+   1.9020206850346597e-08
+  ],
+  [
+   "WNG-121",
+   "WNG-132",
+   7.413838683030326e-09
+  ],
+  [
+   "WNG-121",
+   "WNG-133",
+   4.1830203317184184e-09
+  ],
+  [
+   "WNG-121",
+   "WNG-134",
+   3.6291657572052267e-09
+  ],
+  [
+   "WNG-121",
+   "WNG-135",
+   2.9830020869442494e-09
+  ],
+  [
+   "WNG-121",
+   "WNG-136",
+   2.4291475124322513e-09
+  ],
+  [
+   "WNG-122",
+   "WNG-131",
+   3.3804041184669586e-09
+  ],
+  [
+   "WNG-122",
+   "WNG-132",
+   8.408946237141302e-09
+  ],
+  [
+   "WNG-122",
+   "WNG-133",
+   4.797475755760345e-09
+  ],
+  [
+   "WNG-122",
+   "WNG-134",
+   4.178366530380166e-09
+  ],
+  [
+   "WNG-122",
+   "WNG-135",
+   3.4560724341042927e-09
+  ],
+  [
+   "WNG-122",
+   "WNG-136",
+   2.8369632087255576e-09
+  ],
+  [
+   "WNG-122",
+   "WNG-152",
+   7.307193249335098e-09
+  ],
+  [
+   "WNG-131",
+   "GER-103R",
+   6.211326532552122e-07
+  ],
+  [
+   "WNG-131",
+   "GER-104R",
+   1.362991327695895e-06
+  ],
+  [
+   "WNG-138",
+   "WNG-141",
+   -1.0
+  ],
+  [
+   "WNG-141",
+   "GER-103R",
+   1.3148914750750202e-06
+  ],
+  [
+   "WNG-141",
+   "GER-104R",
+   5.882134005670645e-06
+  ],
+  [
+   "WNG-170",
+   "AVN-SVIR",
+   1.5449965023847727e-07
+  ],
+  [
+   "WNG-180",
+   "WNG-191",
+   3.769911184307613e-08
+  ],
+  [
+   "WNG-171",
+   "AVN-SVOR",
+   9.58907988826929e-07
+  ],
+  [
+   "WNG-181",
+   "WNG-192",
+   3.769911184307613e-08
+  ],
+  [
+   "WNG-181",
+   "WNG-193",
+   3.659553778024763e-08
+  ],
+  [
+   "WNG-181",
+   "AVN-SVOR",
+   7.229210021643307e-07
+  ],
+  [
+   "WNG-190",
+   "AVN-SVIR",
+   3.769911184307613e-08
+  ],
+  [
+   "WNG-193",
+   "AVN-SVOR",
+   3.769911184307613e-08
+  ],
+  [
+   "WNG-221",
+   "WNG-231",
+   2.3237872230006303e-08
+  ],
+  [
+   "WNG-221",
+   "WNG-232",
+   7.413838683030327e-09
+  ],
+  [
+   "WNG-221",
+   "WNG-233",
+   4.183020331718421e-09
+  ],
+  [
+   "WNG-221",
+   "WNG-234",
+   3.6291657572052267e-09
+  ],
+  [
+   "WNG-221",
+   "WNG-235",
+   2.9830020869442494e-09
+  ],
+  [
+   "WNG-221",
+   "WNG-236",
+   2.4291475124322513e-09
+  ],
+  [
+   "WNG-222",
+   "WNG-231",
+   3.380404118466959e-09
+  ],
+  [
+   "WNG-222",
+   "WNG-232",
+   8.408946237141302e-09
+  ],
+  [
+   "WNG-222",
+   "WNG-233",
+   4.797475755760345e-09
+  ],
+  [
+   "WNG-222",
+   "WNG-234",
+   4.178366530380166e-09
+  ],
+  [
+   "WNG-222",
+   "WNG-235",
+   3.4560724341042927e-09
+  ],
+  [
+   "WNG-222",
+   "WNG-236",
+   2.8369632087255386e-09
+  ],
+  [
+   "WNG-222",
+   "WNG-252",
+   7.307193249335099e-09
+  ],
+  [
+   "WNG-234",
+   "WNG-241",
+   -1.0
+  ],
+  [
+   "WNG-235",
+   "WNG-241",
+   -1.0
+  ],
+  [
+   "WNG-236",
+   "WNG-241",
+   -1.0
+  ],
+  [
+   "WNG-237",
+   "WNG-241",
+   -1.0
+  ],
+  [
+   "WNG-238",
+   "WNG-241",
+   -1.0
+  ],
+  [
+   "WNG-270",
+   "AVN-SVIL",
+   1.5449965023847727e-07
+  ],
+  [
+   "WNG-280",
+   "WNG-291",
+   3.769911184307613e-08
+  ],
+  [
+   "WNG-271",
+   "AVN-SVOL",
+   9.589079888269435e-07
+  ],
+  [
+   "WNG-281",
+   "WNG-292",
+   3.769911184307613e-08
+  ],
+  [
+   "WNG-281",
+   "WNG-293",
+   3.6595537780247636e-08
+  ],
+  [
+   "WNG-281",
+   "AVN-SVOL",
+   7.229210021643305e-07
+  ],
+  [
+   "WNG-290",
+   "AVN-SVIL",
+   3.769911184307613e-08
+  ],
+  [
+   "WNG-293",
+   "AVN-SVOL",
+   3.769911184307613e-08
+  ],
+  [
+   "CAN-101",
+   "CAN-103",
+   2.9124245703092107e-07
+  ],
+  [
+   "CAN-201",
+   "CAN-203",
+   2.9124245703091916e-07
+  ],
+  [
+   "WNG-511",
+   "AVN-SVOL",
+   1.8498735046458364e-07
+  ],
+  [
+   "WNG-521",
+   "AVN-SVOR",
+   1.8498735046458416e-07
+  ],
+  [
+   "GER-101R",
+   "GER-102R",
+   2.2619467105805273e-06
+  ],
+  [
+   "GER-101R",
+   "GER-112R",
+   8.54513201776362e-06
+  ],
+  [
+   "GER-101R",
+   "GER-111R",
+   1.990984344212392e-05
+  ],
+  [
+   "GER-101R",
+   "GER-109R",
+   6.00223171361938e-07
+  ],
+  [
+   "GER-101R",
+   "GER-114R",
+   5.36886128665973e-07
+  ],
+  [
+   "GER-101R",
+   "GER-116R",
+   2.385646921319209e-05
+  ],
+  [
+   "GER-101R",
+   "GER-110R",
+   5.485113552942573e-07
+  ],
+  [
+   "GER-101R",
+   "GER-511",
+   2.0588748672211764e-05
+  ],
+  [
+   "GER-101L",
+   "GER-102L",
+   2.261946710577864e-06
+  ],
+  [
+   "GER-101L",
+   "GER-112L",
+   8.545132017761623e-06
+  ],
+  [
+   "GER-101L",
+   "GER-111L",
+   1.9909843442122902e-05
+  ],
+  [
+   "GER-101L",
+   "GER-116L",
+   2.3856469213186347e-05
+  ],
+  [
+   "GER-102R",
+   "GER-103R",
+   1.5623536994424052e-06
+  ],
+  [
+   "GER-102R",
+   "GER-104R",
+   3.2679249794455093e-07
+  ],
+  [
+   "GER-102R",
+   "GER-112R",
+   6.534512719463453e-06
+  ],
+  [
+   "GER-102R",
+   "GER-107R",
+   9.504506419975541e-07
+  ],
+  [
+   "GER-102R",
+   "GER-113R",
+   1.1663288730952279e-06
+  ],
+  [
+   "GER-102R",
+   "GER-511",
+   6.5371426347060315e-06
+  ],
+  [
+   "GER-102L",
+   "GER-103L",
+   1.5630170292606578e-06
+  ],
+  [
+   "GER-102L",
+   "GER-104L",
+   3.2809921927375216e-07
+  ],
+  [
+   "GER-102L",
+   "GER-112L",
+   6.534512719462343e-06
+  ],
+  [
+   "GER-102L",
+   "GER-107L",
+   9.507568484503334e-07
+  ],
+  [
+   "GER-102L",
+   "GER-113L",
+   1.1665429765317264e-06
+  ],
+  [
+   "GER-103R",
+   "GER-104R",
+   6.046315307378195e-06
+  ],
+  [
+   "GER-103R",
+   "GER-108R",
+   1.7128036971574316e-07
+  ],
+  [
+   "GER-103R",
+   "GER-117R",
+   5.182019795481409e-07
+  ],
+  [
+   "GER-103R",
+   "GER-511",
+   7.4275534828569325e-06
+  ],
+  [
+   "GER-103L",
+   "GER-104L",
+   6.046315307354988e-06
+  ],
+  [
+   "GER-104R",
+   "GER-108R",
+   5.693099996704714e-07
+  ],
+  [
+   "GER-104R",
+   "GER-117R",
+   1.0839585687111542e-06
+  ],
+  [
+   "GER-104R",
+   "GER-511",
+   1.5032591491628008e-05
+  ],
+  [
+   "GER-105R",
+   "GER-511",
+   8.828437279357297e-06
+  ],
+  [
+   "GER-105L",
+   "GER-512",
+   8.805850227820167e-06
+  ],
+  [
+   "GER-112R",
+   "GER-111R",
+   7.539822368615547e-06
+  ],
+  [
+   "GER-112R",
+   "GER-107R",
+   8.861064668383884e-08
+  ],
+  [
+   "GER-112R",
+   "GER-109R",
+   8.101073140039143e-08
+  ],
+  [
+   "GER-112R",
+   "GER-113R",
+   5.682176756074546e-07
+  ],
+  [
+   "GER-112R",
+   "GER-114R",
+   1.3033289117077246e-07
+  ],
+  [
+   "GER-112R",
+   "GER-116R",
+   6.534512719471887e-06
+  ],
+  [
+   "GER-112R",
+   "GER-110R",
+   3.2300155751242287e-09
+  ],
+  [
+   "GER-112R",
+   "GER-511",
+   6.282492104327403e-06
+  ],
+  [
+   "GER-112L",
+   "GER-111L",
+   7.5398223686148985e-06
+  ],
+  [
+   "GER-112L",
+   "GER-107L",
+   8.862472580589617e-08
+  ],
+  [
+   "GER-112L",
+   "GER-113L",
+   5.691141275576249e-07
+  ],
+  [
+   "GER-112L",
+   "GER-116L",
+   6.534512719470356e-06
+  ],
+  [
+   "GER-111R",
+   "GER-109R",
+   2.147780605133803e-07
+  ],
+  [
+   "GER-111R",
+   "GER-114R",
+   2.2738963300859097e-07
+  ],
+  [
+   "GER-111R",
+   "GER-116R",
+   1.7255197649855013e-05
+  ],
+  [
+   "GER-111R",
+   "GER-110R",
+   9.57850006295007e-09
+  ],
+  [
+   "GER-111R",
+   "GER-511",
+   1.0194100179880172e-05
+  ],
+  [
+   "GER-111L",
+   "GER-116L",
+   1.7255197649851008e-05
+  ],
+  [
+   "GER-106R",
+   "GER-114R",
+   2.3300640486661166e-07
+  ],
+  [
+   "GER-106R",
+   "GER-110R",
+   1.8643940009995e-08
+  ],
+  [
+   "GER-106R",
+   "WNG-301",
+   4.2377228075312045e-08
+  ],
+  [
+   "GER-107R",
+   "GER-511",
+   1.0722274585701548e-06
+  ],
+  [
+   "GER-109R",
+   "GER-116R",
+   3.715995954730413e-07
+  ],
+  [
+   "GER-109R",
+   "GER-511",
+   8.564714443008123e-07
+  ],
+  [
+   "GER-109L",
+   "GER-512",
+   8.393537570280468e-07
+  ],
+  [
+   "GER-113R",
+   "GER-511",
+   1.5820829456777906e-06
+  ],
+  [
+   "GER-114R",
+   "GER-115",
+   2.0859248720336655e-08
+  ],
+  [
+   "GER-114R",
+   "GER-116R",
+   3.5460555209931036e-07
+  ],
+  [
+   "GER-114R",
+   "GER-110R",
+   9.599999999999967e-07
+  ],
+  [
+   "GER-114R",
+   "GER-511",
+   9.281605750199401e-07
+  ],
+  [
+   "GER-114L",
+   "GER-115",
+   2.0859248720356928e-08
+  ],
+  [
+   "GER-114L",
+   "GER-110L",
+   9.599999999999965e-07
+  ],
+  [
+   "GER-115",
+   "GER-110R",
+   5.181346463295261e-08
+  ],
+  [
+   "GER-115",
+   "GER-110L",
+   5.1813464633003846e-08
+  ],
+  [
+   "GER-115",
+   "GER-511",
+   1.849769850956988e-07
+  ],
+  [
+   "GER-115",
+   "GER-512",
+   1.7434626666836927e-07
+  ],
+  [
+   "GER-116R",
+   "GER-110R",
+   2.3221218505292614e-07
+  ],
+  [
+   "GER-116R",
+   "GER-511",
+   1.2933328815328511e-05
+  ],
+  [
+   "GER-117R",
+   "WNG-302",
+   7.739383742383659e-08
+  ],
+  [
+   "GER-117R",
+   "RHT-102",
+   3.333947874799176e-08
+  ],
+  [
+   "GER-117R",
+   "RHT-141",
+   8.966630550330598e-07
+  ],
+  [
+   "GER-117L",
+   "WNG-302",
+   7.739383742383655e-08
+  ],
+  [
+   "GER-117L",
+   "RHT-102",
+   5.8347221686683635e-08
+  ],
+  [
+   "GER-117L",
+   "RHT-141",
+   8.966630550330686e-07
+  ],
+  [
+   "GER-110L",
+   "GER-512",
+   2.5396401337538015e-07
+  ],
+  [
+   "GER-301",
+   "GER-302",
+   1.9536159513902676e-06
+  ],
+  [
+   "GER-301",
+   "GER-504",
+   1.1167843292988253e-07
+  ],
+  [
+   "GER-403",
+   "GER-504",
+   3.1500000000000054e-06
+  ],
+  [
+   "GER-701",
+   "GER-703",
+   3.09387195648097e-06
+  ],
+  [
+   "GER-703",
+   "AVN-FPVF",
+   1.0731655074228093e-08
+  ],
+  [
+   "AVN-PKA",
+   "AVN-SPN",
+   1.7701135101377558e-06
+  ],
+  [
+   "AVN-PKE",
+   "AVN-SPN",
+   2.6508810068262885e-06
+  ],
+  [
+   "AVN-SPN",
+   "AVN-FPVF",
+   1.4417038455019422e-06
+  ],
+  [
+   "AVN-SPN",
+   "AVN-FPV",
+   3.749999999999926e-07
+  ],
+  [
+   "AVN-SPN",
+   "AVN-VTX",
+   8.782211551674133e-07
+  ],
+  [
+   "RHT-101",
+   "RHT-142",
+   1.6626902270409875e-06
+  ]
+ ],
+ "pairs_tested": 761,
+ "timing": {
+  "fuselage": 1.3,
+  "wing": 7.2,
+  "canard": 0.7,
+  "fins": 1.0,
+  "gear": 4.0,
+  "wing root frames": 0.0,
+  "avionics": 1.0
+ },
+ "g0": {
+  "fit": {
+   "module": "ABM-1",
+   "x_start": 1.8499999999999999,
+   "x_diffuser_end": 2.05,
+   "x_burner_end": 2.4499999999999997,
+   "x_nozzle_end": 2.57,
+   "fuselage_end": 2.57,
+   "overrun_m": 0.0,
+   "rows": [
+    {
+     "x": 1.85,
+     "r_oml_mm": 84.10211129848233,
+     "r_needed_mm": 52.14999999999999,
+     "margin_mm": 31.952111298482336
+    },
+    {
+     "x": 1.89,
+     "r_oml_mm": 82.14443844856667,
+     "r_needed_mm": 57.6,
+     "margin_mm": 24.544438448566673
+    },
+    {
+     "x": 1.93,
+     "r_oml_mm": 80.18676559865098,
+     "r_needed_mm": 63.05000000000001,
+     "margin_mm": 17.136765598650975
+    },
+    {
+     "x": 1.97,
+     "r_oml_mm": 78.23422565254936,
+     "r_needed_mm": 68.50000000000001,
+     "margin_mm": 9.734225652549334
+    },
+    {
+     "x": 2.01,
+     "r_oml_mm": 76.51840226474394,
+     "r_needed_mm": 73.94999999999999,
+     "margin_mm": 2.5684022647439466
+    },
+    {
+     "x": 2.05,
+     "r_oml_mm": 75.70485515102392,
+     "r_needed_mm": 79.39999999999999,
+     "margin_mm": -3.6951448489760814
+    },
+    {
+     "x": 2.09,
+     "r_oml_mm": 75.60364269871714,
+     "r_needed_mm": 79.39999999999999,
+     "margin_mm": -3.79635730128286
+    },
+    {
+     "x": 2.13,
+     "r_oml_mm": 75.60442678387022,
+     "r_needed_mm": 79.39999999999999,
+     "margin_mm": -3.7955732161297773
+    },
+    {
+     "x": 2.17,
+     "r_oml_mm": 75.60124429342864,
+     "r_needed_mm": 79.39999999999999,
+     "margin_mm": -3.7987557065713577
+    },
+    {
+     "x": 2.21,
+     "r_oml_mm": 75.60002015601523,
+     "r_needed_mm": 79.39999999999999,
+     "margin_mm": -3.799979843984766
+    },
+    {
+     "x": 2.25,
+     "r_oml_mm": 75.60000007594871,
+     "r_needed_mm": 79.39999999999999,
+     "margin_mm": -3.7999999240512783
+    },
+    {
+     "x": 2.29,
+     "r_oml_mm": 75.60442914260706,
+     "r_needed_mm": 79.39999999999999,
+     "margin_mm": -3.7955708573929323
+    },
+    {
+     "x": 2.33,
+     "r_oml_mm": 75.80182563701185,
+     "r_needed_mm": 79.39999999999999,
+     "margin_mm": -3.598174362988149
+    },
+    {
+     "x": 2.37,
+     "r_oml_mm": 76.51274073360672,
+     "r_needed_mm": 79.39999999999999,
+     "margin_mm": -2.8872592663932855
+    },
+    {
+     "x": 2.41,
+     "r_oml_mm": 76.483858005155,
+     "r_needed_mm": 79.39999999999999,
+     "margin_mm": -2.9161419948449954
+    },
+    {
+     "x": 2.45,
+     "r_oml_mm": 74.18432700957464,
+     "r_needed_mm": 79.3999999999999,
+     "margin_mm": -5.215672990425261
+    },
+    {
+     "x": 2.49,
+     "r_oml_mm": 69.02800868603975,
+     "r_needed_mm": 70.31666666666656,
+     "margin_mm": -1.2886579806268146
+    },
+    {
+     "x": 2.53,
+     "r_oml_mm": 62.969035832315,
+     "r_needed_mm": 61.23333333333322,
+     "margin_mm": 1.7357024989817782
+    },
+    {
+     "x": 2.57,
+     "r_oml_mm": 59.81019020423082,
+     "r_needed_mm": 52.14999999999989,
+     "margin_mm": 7.660190204230928
+    }
+   ],
+   "liner_pierces_oml_from_x": 2.53,
+   "tail_radius_needed_mm": 79.39999999999999,
+   "env_r_at_nozzle_end_mm": 42.864
+  },
+  "avionics_fit": [
+   {
+    "pid": "AVN-FC",
+    "x": 0.35,
+    "az": 0,
+    "corner_r_mm": 57.10576499209946,
+    "oml_limit_mm": 72.40467553253208,
+    "margin_mm": 15.298910540432614
+   },
+   {
+    "pid": "AVN-PDB",
+    "x": 0.26,
+    "az": 50,
+    "corner_r_mm": 53.40300340718285,
+    "oml_limit_mm": 68.17667908430572,
+    "margin_mm": 14.773675677122865
+   },
+   {
+    "pid": "AVN-ADN",
+    "x": 0.43,
+    "az": 50,
+    "corner_r_mm": 60.01459009994409,
+    "oml_limit_mm": 75.5194075872648,
+    "margin_mm": 15.504817487320702
+   },
+   {
+    "pid": "AVN-FTS",
+    "x": 0.43,
+    "az": -50,
+    "corner_r_mm": 60.01459009994409,
+    "oml_limit_mm": 75.5194075872648,
+    "margin_mm": 15.504817487320702
+   },
+   {
+    "pid": "AVN-GNA",
+    "x": 0.3,
+    "az": 95,
+    "corner_r_mm": 54.45891414399957,
+    "oml_limit_mm": 71.044471925858,
+    "margin_mm": 16.585557781858427
+   },
+   {
+    "pid": "AVN-RX",
+    "x": 0.3,
+    "az": -95,
+    "corner_r_mm": 53.532918188190685,
+    "oml_limit_mm": 70.94564757209018,
+    "margin_mm": 17.412729383899496
+   }
+  ],
+  "fuel": {
+   "centroid_x_m_full_bag": 0.6692340588163079,
+   "bag_annulus_L_before_cuts": 8.385116596881765,
+   "bag_annulus_L_after_cuts": 7.8920833227800085,
+   "usable_L": 7.655320823096608,
+   "kg_jetA": 6.124256658477287,
+   "kg_needed": 5.5
+  }
+ }
+}

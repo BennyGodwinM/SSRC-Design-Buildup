@@ -42,8 +42,12 @@ def fin_sweep_fix():
 
 def wing_item(tc0, tc1): return _surf(dict(WING), tc0, tc1)
 def canard_item(tc0, tc1): return _surf(dict(CANARD), tc0, tc1)
-def fin_item(tc0, tc1, sweep=None):
+def fin_item(tc0, tc1, sweep=None, h=None, cr=None, ct=None):
+    """Optional h (height), cr (root chord, TE kept at 2.3174 m) and ct (tip chord) for the shorter-fin variants."""
     S = dict(FIN); S["xt"] = 2.2701
+    if h is not None: S["semi"] = h
+    if cr is not None: S["x0"] = 2.3155 - cr; S["cr"] = cr
+    if ct is not None: S["ct"] = ct
     return _fin_pair(S, tc0, tc1, sweep)
 
 

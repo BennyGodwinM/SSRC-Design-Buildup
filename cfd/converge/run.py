@@ -28,6 +28,7 @@ CFG = {"clean": (), "g2c_ctl": ("cad_wing", "cad_canard", "cad_fin", "plume"),
        "dc_nosepoint": ("cad_wing", "cad_canard", "cad_fin", "plumeC"),
        "dc_plumeX": ("cad_wing", "cad_canard", "cad_fin", "plumeX"),
        "dc_plumeD": ("cad_wing", "cad_canard", "cad_fin", "plumeD"),
+       "dc_fin235": ("cad_wing", "cad_canard", "dc_fin:0.03:0.03:45:0.235:0.178:0.071", "plume"),
        "dc_ref": ("dc_wing:0.04:0.04", "dc_canard:0.04:0.04", "dc_fin:0.03:0.03", "plume"),
        "dc_t75": ("dc_wing:0.03:0.03", "dc_canard:0.03:0.03", "dc_fin:0.0225:0.0225", "plume"),
        "dc_t75o": ("dc_wing:0.04:0.025", "dc_canard:0.04:0.025", "dc_fin:0.03:0.01875", "plume"),
@@ -85,6 +86,9 @@ def arest(cfg, M, M_from, alpha=0.0, dt=0.044, beta=0.0):   # restart on the sam
     if done(nm): return
     src = os.path.join(S.CASES, f"cv_{tag}_{cfg}_M{int(round(M_from*100)):03d}_h{(a.src_alt or a.alt)/1000:g}_a0_base"); mc = os.path.join(S.CASES, f"cv_{tag}_{cfg}_mesh")
     if not os.path.exists(src): src = src[:-5]      # chained restart: the source is itself a restart case (no _base suffix)
+    if not os.path.exists(os.path.join(mc, "constant", "polyMesh", "points")): mc = S.make_mesh(f"cv_{tag}_{cfg}_mesh", cfg_stl(cfg))     # drag-cut: variant meshes are deleted after their mapped run
+    t_s = S.latest(src); pf = os.path.join(src, f"{t_s:g}", "p")
+    if os.path.exists(pf) and b"format      ascii" not in open(pf, "rb").read(400) and os.path.exists(os.path.join(src, f"{t_s:g}", ".ascii")): os.remove(os.path.join(src, f"{t_s:g}", ".ascii"))     # a later reconstructPar (split/beta scripts) rewrote the fields in binary
     case, t = S.run_restart(src, mc, nm, M, alpha, beta, dt=dt)
     r = S.post(case, nm, M, alpha, beta, wall_s=t, extra=dict(cfg=cfg, tag=tag, alt_m=a.alt, restart_from_M=M_from, cells=S.cells(mc)), ntimes=5); print(nm, "CD %.5f CL %.4f Cm %.4f" % (r["CD"], r["CL"], r["Cm"]), flush=True)
     S.shutil.rmtree(os.path.join(case, "VTK"), ignore_errors=True)

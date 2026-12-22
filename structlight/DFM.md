@@ -40,3 +40,18 @@ Basis: Rev E.6 structure as merged (mfg plan PARTS table, `fuselage/data/sizing_
 - Wing and fin molds: tooling-board mold tolerance (about 0.2 mm) versus the 0.1 mm thickness tolerance needed at 3 % t/c; a thickness survey on the first fin is the check.
 - Cure oven uniformity for a 0.7 m wing half with a 6.7 mm-thick root next to a 3 mm tip (thermal lag), needs a witness-coupon thermocouple on the first cure.
 - Compact airframe: every area and thickness above scales with the Rev F params; rerun after PR #74 freezes.
+
+## COTS-first review (Benny 2026-12-22: always prioritise COTS)
+| Part | COTS route | Mass effect vs plan | Status |
+|---|---|---|---|
+| Tip fin skins (1.5 mm solid, 3 % t/c, camber radius about 1.3 m) | Two COTS 1.5 mm CFRP plates (twill, cut by waterjet) bonded over a CNC foam wedge, no mold; tip fin down 0.5 mm plate | about 0 to +0.02 kg (plate Vf about 50 % vs 60 %) | idea, needs a coupon bend test |
+| Wing skins (6 plies, +-45/0) | COTS 0.5 mm twill plate rotated 45 deg plus 0.25 mm UD tape for the 0 deg plies, bonded to hot-wired Rohacell | +0.04 to +0.08 kg (plate resin), loses spanwise-0 stiffness: flutter screen to be rechecked | not recommended for the wing (flutter 1B separation); fine for ribs, patch and doublers |
+| Frames, doublers, hatch doors | COTS CFRP plate 1-3 mm, waterjet | 0 (already planned) | adopted |
+| Gear legs | COTS CFRP tube (planned) | 0 | adopted |
+| Aft hot tubes Z5/Z6 | COTS thin-wall stainless (321/304) exhaust tube, ID about 150 mm, 0.5 mm | about +0.28 kg over Ti 0.3 / IN625 0.25 mm | fall-back if no welding shop is available; check the engine maker for an extension tube first (unverified) |
+| Engine mount rings and tabs T02/T03 (0.26 kg) | Engine-maker mounting clamps or COTS machined mount kit (unverified availability and mass) | unknown | ask vendor |
+| Fuel bladders | COTS RC fuel bladders (cylindrical, 1-2 L) in place of 4 annular bags | +0.10 to +0.20 kg and a different tank layout (fuel thread must repackage) | decision for the fuel/Rev F thread |
+| Fasteners, bearings, hinges, pins, nut plates | COTS M3 A286/Ti, flanged miniature bearings, piano or pin hinges | 0 | adopted |
+| Hatch latches | COTS quarter-turn fasteners | +0.03 kg over bolts | optional |
+| Canard shaft | COTS ground steel or 7075 rod cut and drilled | 0 | adopted |
+| Duct liner | No COTS equivalent (diffuser taper); a straight COTS CFRP tube for the constant-area section is worth checking | unknown | open |

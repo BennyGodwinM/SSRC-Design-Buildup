@@ -1,4 +1,4 @@
-# Structural mass levers, first pass (2026-12-22)
+# Structural mass levers (running list; FE reruns on Rev F.1 2026-12-22)
 
 Basis: merged Rev E.6 bill (`src/ssrc/massprops/bom.py`, 28.36 kg incl. 4.5 kg fuel) and the workstream data in `wingstruct/`, `fuselage/data/sizing_lean2.json`, `fin/results/final_b*.json`, `canard/REPORT.md`, `aeroelastics/dlm/REPORT_DLM.md`. First pass is bookkeeping plus hand checks; FEA proof follows. Units: kg (lb).
 
@@ -38,3 +38,8 @@ Levers 5 and 6 assume an outsourced welded Ti/Inconel blank and machined Ti ring
 - Hatch frame and longeron caps merged into the hatch local plies (J01-J03 + T01): about -0.05 kg, needs hatch FE.
 - Bolt count at the x=1.0 and 1.75 m joints (bearing MS +0.6 at x=1.0, so no reduction there; x=0.35 has +1.4, 24 -> 16 bolts is about -0.01 kg).
 - Down-fin deletion (-0.27 kg) and side-hatch deletion (-0.15 kg): decisions, see table rows 9 and 10.
+
+## Rev F.1 rerun status (2026-12-22)
+- Wing FE rerun on F.1 geometry/mass (SSRC_REV=F): S1 patch trim holds (FIN MS +0.11 vs +0.12 with the old patch, non-fin +1.36). A stale fin-load reference point was found and fixed in `wingstruct/fem.py` (fin loads were applied at the E.6 absolute x; now follow the wing LE; without the fix F.1 showed a false -0.31). See MC_SENSITIVITY.md for gauge/load sensitivities and the Monte-Carlo: P(MS<0) 33 %, driven by fin side-load uncertainty.
+- Fuselage: hand checks shifted to the 2.5 m zones pass with larger margins than E.6; `fus_fea` fails on the 2.5 m mesh (degenerate tail shell), so no new FE for the hot section. Gap flagged.
+- COTS-first options are in DFM.md; none beats the current plan on mass except gear tubes and plates already planned.

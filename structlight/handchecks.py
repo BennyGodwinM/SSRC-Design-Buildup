@@ -7,6 +7,8 @@ import numpy as np
 from ssrc import fus_size as fs
 from ssrc.fus_core import FusGeom, MAT
 
+if os.environ.get("SSRC_REV") == "F":
+    from structlight import fusF; fusF.apply(fs.DESIGN)
 G = FusGeom(); zl = fs.zone_loads(G); out = {}
 # Lever 5: aft tube gauge
 res = {}
@@ -17,7 +19,7 @@ for z in ("Z5 aft structural tube", "Z6 hot tail tube (Inconel)"):
         res[f"{z}|{t}"] = dict(t_mm=t, MS_strength=c["MS_strength"], MS_buckling=c["MS_buckling"], mass_kg=c["skin_mass_kg"])
 out["aft_tube"] = res
 # classical thermal-buckling screen of the free hot tube: sigma_cr = 0.605 E(T) t/r * knockdown 0.3; applied thermal membrane stress is the radial-gradient value (ASSUMED 120 MPa from fus_fea thermal step, check fuselage/data/fea_results_lean2.json)
-r = float(G.rad(2.7)); sc = {}
+r = float(G.rad(2.4 if os.environ.get("SSRC_REV") == "F" else 2.7)); sc = {}
 for mat, E_hot in (("TI64", 90e9), ("IN625", 170e9)):
     for t in (0.4e-3, 0.3e-3, 0.2e-3):
         sc[f"{mat}|{t*1e3:.1f}"] = dict(sigma_cr_MPa=0.3*0.605*E_hot*t/r/1e6, r_m=r)

@@ -208,7 +208,7 @@ class WingFEM:
         tf = self.ws["structure"]["tipfin"]; g = self.g
         F = np.array(tf["up"]["F"])+np.array(tf["down"]["F"]); M = np.array(tf["up"]["M"])+np.array(tf["down"]["M"]); F, M = sign*F, sign*M
         fn = self.fin_nodes(); allnodes = [nn for ns in fn.values() for nn in ns]; n = len(allnodes)
-        ref = np.array([tf["x_ref_m"], tf["y_m"], 0.0]); A = np.zeros((6, 3*n))
+        ref = np.array([tf["x_ref_m"]+(g.x0-tf.get("x_wing_ref_m", g.x0)), tf["y_m"], 0.0]); A = np.zeros((6, 3*n))   # fin load reference moves with the wing LE (tip fins move with the wing, Rev E.6/F)
         for k, nn in enumerate(allnodes):
             r = np.array(self.xyz[nn])-ref
             for d in range(3): A[d, 3*k+d] = 1.0

@@ -3,6 +3,8 @@ FUS_VARIANT=lean2 PYTHONPATH=src python3 -m structlight.fus_trials   (run from r
 import os, json, sys, shutil, subprocess
 os.environ["FUS_VARIANT"] = "lean2"
 from ssrc import fus_size as fs, fus_fea
+if os.environ.get("SSRC_REV") == "F":
+    from structlight import fusF; fusF.apply(fs.DESIGN)
 tz5, tz6 = float(sys.argv[1]) if len(sys.argv) > 1 else 0.3, float(sys.argv[2]) if len(sys.argv) > 2 else 0.25
 fs.DESIGN["Z5 aft structural tube"]["t_metal"] = tz5*1e-3; fs.DESIGN["Z6 hot tail tube (Inconel)"]["t_metal"] = tz6*1e-3
 fus_fea.main(("buckle", "thermal_flight", "thermal_soak"))

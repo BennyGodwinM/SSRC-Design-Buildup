@@ -61,7 +61,7 @@ def campaign(rng, p, A):
                     return dict(flights=flights, losses=losses, weeks=weeks, ok=False, pre_weeks=weeks if t_s8 is None else t_s8, pre_flights=flights if f_s8 is None else f_s8, eng=eng)
                 weeks += p["rebuild_wk"]; cur = [max(1, int(math.ceil(n*RETEST_FRAC))) for n in need]; stage = 0 if stage == 0 else 1; broke = True; break
             if stage >= 7:
-                ok = capable and rng.random() < P_DASH
+                ok = capable and rng.random() < P_DASH and rng.random() >= P_FUEL_SHORT   # fuel-short flight is a reflown abort (adequacy 0.80 at the P80 load)
                 if not capable:
                     fails7 += 1
                     if fails7 >= 3: return dict(flights=flights, losses=losses, weeks=weeks, ok=False, pre_weeks=weeks, pre_flights=flights, eng=eng)

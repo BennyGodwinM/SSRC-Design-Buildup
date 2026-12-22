@@ -102,7 +102,7 @@ BOM = [
  R("AV02", "Avionics", "Matek SAM-M10Q-5883 GNSS + compass (sold out at read time)", "Race Day Quads", "MATE-SAM-M10Q", 2, 3, 40.99, None, "SOURCED", "sam", "2026-12-21", (2, 4, 8), "COTS"),
  R("AV03", "Avionics", "ELRS 900 MHz receiver Happymodel ES900RX (sold out at read time)", "Race Day Quads", "ES900RX", 2, 3, 19.49, None, "SOURCED", "es900", D1, (1, 2, 4), "COTS"),
  R("AV04", "Avionics", "ELRS 2.4 GHz receiver Happymodel EP1", "Happymodel dealers", "EP1", 1, 2, 15, None, "CLASS", "av", D1, (1, 2, 4), "COTS"),
- R("AV05", "Avionics", "Servo 9imod BLS-HV70KG-180 (canard x2, inboard elevon x2; spares in full)", "HobbyKing", "SKU 1039750011", 4, 6, 57.99, None, "SOURCED", "hv70", D1, (1, 2, 4), "COTS", note="Backlash unpublished; bench BT-01 decides. Price shows promo code; list may differ."),
+ R("AV05", "Avionics", "Servo 9imod BLS-HV70KG-180 (canard x2, inboard elevon x2, rudder yaw damper x1; spares in full)", "HobbyKing", "SKU 1039750011", 5, 8, 57.99, None, "SOURCED", "hv70", D1, (1, 2, 4), "COTS", note="Backlash unpublished; bench BT-01 decides. Price shows promo code; list may differ."),
  R("AV06", "Avionics", "Servo Volz DA 15-N-12-BLDC-250 (outboard elevons and chute door, Rev F.2)", "Volz via UST / dealers", "DA 15-N-12-BLDC-250", 2, 3, 900, None, "ASSUMED", "volz", D1, (4, 8, 14), "COTS", note="No public price; quote needed. Fallback Volz DA 26."),
  R("AV07", "Avionics", "Li-ion cell Molicel INR21700-P42A (avionics 2 x 3S + dedicated engine 4S, Rev F.2)", "18650 Battery Store", "INR-21700-P42A", 10, 16, 6.99, None, "SOURCED", "p42", "2026-12-21", (1, 3, 8), "COTS", note="Sold out at read time. HAZMAT shipping not in price."),
  R("AV08", "Avionics", "Pack assembly: nickel strip, BMS, wire, shrink, spot-weld hire", "assorted", "-", 1, 2, 120, None, "CLASS", "av", D1, (1, 2, 3), "COTS"),
@@ -122,7 +122,9 @@ BOM = [
  R("AV22", "Avionics", "Antenna tracker: az-el pan-tilt, brushless drives, GNSS and compass, controller, high-gain 5.8 GHz and 900 MHz antennas", "assorted", "-", 1, 1, 2200, None, "ASSUMED", "av", D1, (3, 6, 10), "Custom", note="DJI O4 FPV range is about 10-15 km; at 9 km altitude and 20 km downrange the tracker keeps the link."),
  R("AV23", "Avionics", "Recovery beacons: GNSS/cellular or satellite tracker x2 for the airframe and the chute", "assorted", "-", 1, 2, 450, None, "ASSUMED", "av", D1, (1, 2, 4), "COTS"),
  # ---- gear (concept H)
- R("G01", "Gear", "JP Hobby ER-150 retract, 15 mm leg socket, 85 deg (rated 20 kg; Rev G.0 1.50 kg gear set)", "turbines-rc.com", "JPH-ER-150-15mmL(O)85", 3, 5, 124.00, None, "SOURCED", "er150", "2026-12-20", (1, 2, 4), "COTS", note="Price read 2026-12-20; page marked last items. Landing mass about 18 kg in Rev G.0 (rating 20 kg)."),
+ R("G01", "Gear", "(not used in rc6; custom skew-axis retract replaces it) JP Hobby ER-150 retract, 15 mm leg socket, 85 deg (rated 20 kg; Rev G.0 1.50 kg gear set)", "turbines-rc.com", "JPH-ER-150-15mmL(O)85", 0, 0, 124.00, None, "SOURCED", "er150", "2026-12-20", (1, 2, 4), "COTS", note="Price read 2026-12-20; page marked last items. Landing mass about 18 kg in Rev G.0 (rating 20 kg)."),
+ R("G08", "Gear", "Custom skew-axis main-gear retract with knuckle, pair: machined 7075/Ti links, bearings, lock, wing-root stowage hardware (rc6 gear d2)", "hobby lathe/mill + job shop", "gear_f d2", 1, 2, 1600, None, "ASSUMED", "gear", D1, (2, 4, 8), "Custom", note="Bench build and test required; actuator mass 0.08 kg per side assumed."),
+ R("G09", "Gear", "KST X10 Pro servos, retract actuators (2 per airframe) plus bench spares", "KST dealers", "X10 Pro", 3, 5, 170, None, "CLASS", "gear", D1, (2, 4, 8), "COTS"),
  R("G02", "Gear", "JP Hobby ER-150 V-1B tricycle controller and brake module (out of stock at read time)", "Gator RC", "ERBC-150-V-1B / ER-200 V1-D", 1, 2, 54.95, None, "SOURCED", "erbc", D1, (3, 6, 12), "COTS"),
  R("G03", "Gear", "Brake wheels 82.5 mm with magnetic brakes (F-16 1/7 class) x2", "JP Hobby dealers", "JPH-EROLEB-150-FT-F-16-1/7 class", 1, 2, 320, None, "CLASS", "gear", D1, (1, 3, 6), "COTS"),
  R("G04", "Gear", "Nose wheel 50 mm", "JP Hobby dealer", "RFQ", 1, 2, 40, None, "CLASS", "gear", D1, (1, 2, 4), "COTS"),
@@ -141,6 +143,8 @@ BOM = [
  R("X03", "Test articles", "Fin root and aft-tube moment test", "-", "-", 1, 1, 150, 600, "CLASS", "mfg", D1, (1, 2, 3), "Custom"),
  R("X04", "Test articles", "Hot-section thermal mock-up, thermocouples, 10-min full-power run", "-", "-", 1, 1, 200, 900, "CLASS", "mfg", D1, (1, 2, 4), "Custom"),
  R("X07", "Test articles", "Ground vibration test (L: tap + 6 accelerometers; F: rented shaker + DAQ)", "rental", "-", 1, 1, 800, 3500, "CLASS", "mfg", D1, (2, 3, 6), "COTS"),
+ R("X11", "Test articles", "Wheel spin test to 36,800 rpm, 50 x 20 mm wheel: containment pit rental, balancing, instrumentation", "local fab / rental", "-", 1, 1, 1500, None, "ASSUMED", "none", D1, (2, 4, 8), "Custom"),
+ R("X12", "Test articles", "Wheel-well root coupon with cap doubler and root-rib doubler: prepreg, foam, fixtures", "-", "-", 1, 1, 700, 1000, "CLASS", "mfg", D1, (1, 2, 4), "Custom"),
  R("X08", "Test articles", "Gear drop and retraction cycling rig, brake test", "-", "-", 1, 1, 250, 600, "CLASS", "mfg", D1, (1, 2, 3), "Custom"),
  R("X10", "Test articles", "Weight and CG, pendulum for Iyy (uses cradle T10)", "-", "-", 1, 1, 100, 300, "CLASS", "mfg", D1, (1, 1, 2), "Custom"),
  # ---- operations
@@ -188,12 +192,14 @@ TASKS = [
  T("T32", "Fuselage zones, duct liner, frames", "WP7 Airframe build", "S", 163, 277, 3, ["T11", "T12", "T05", "T25"], None, None, "all", True),
  T("T33", "Hot section: aft tube, mounts, firewall, blankets", "WP7 Airframe build", "P", 60, 80, 2, ["T32", "T05"], None, None, "all", True),
  T("T34", "Fuel system: bladders, plumbing, leak test", "WP8 Systems", "P", 60, 70, 2, ["T32", "T05"], None, None, "all", True),
- T("T35", "Retractable gear bench build, cycling, drop test", "WP8 Systems", "P", 130, 170, 2, ["T06", "T05"], None, None, "all", True),
- T("T36", "Avionics: harness, flight-control firmware, SAS gains, FPV, HIL", "WP8 Systems", "E", 320, 380, 2, ["T06"], None, None, "all", False),
- T("T37", "Structural proof tests (wing, fin, aft tube)", "WP9 Ground test", "S", 90, 130, 3, ["T30", "T31", "T32"], None, None, "all", True, rework=("p_proof", "d_proof", 0.3)),
+ T("T35", "Custom skew-axis retract with knuckle: design, bench build, cycling, drop test (KST X10 Pro)", "WP8 Systems", "P", 300, 400, 2, ["T06", "T05"], None, None, "all", True),
+ T("T36", "Avionics: harness, flight-control firmware, SAS gains, rudder yaw damper, FPV, HIL", "WP8 Systems", "E", 360, 420, 2, ["T06"], None, None, "all", False),
+ T("T38", "Wheel spin test to 36,800 rpm and wheel-well root coupon test (cap doubler, root rib)", "WP9 Ground test", "S", 70, 90, 2, ["T12"], None, None, "all", True),
+ T("T37", "Structural proof tests (wing, fin, aft tube)", "WP9 Ground test", "S", 90, 130, 3, ["T30", "T31", "T32", "T38"], None, None, "all", True, rework=("p_proof", "d_proof", 0.3)),
  T("T40", "Integration: engine, fuel, avionics, gear, thermal, rigging", "WP9 Ground test", "P", 240, 240, 3, ["T37", "T33", "T34", "T35", "T36", "T21", "T27"], None, None, "all", True),
  T("T41", "Weigh, CG, GVT, servo frequency response", "WP9 Ground test", "E", 100, 140, 3, ["T40"], None, None, "all", True, rework=("p_gvt", "d_gvt", 0.3)),
- T("T42", "Taxi, brake, retract, engine-in-airframe ground runs", "WP9 Ground test", "P", 60, 80, 3, ["T41"], None, None, "all", True),
+ T("T41b", "Weigh-in against 25 kg: weigh, CG, weight-reduction pass if over", "WP9 Ground test", "E", 20, 20, 3, ["T41"], None, None, "all", True, rework=("g_mass", "d_mass", 1.5)),
+ T("T42", "Taxi, brake, retract, engine-in-airframe ground runs", "WP9 Ground test", "P", 60, 80, 3, ["T41b"], None, None, "all", True),
  T("T43", "Flight readiness and range safety review", "WP9 Ground test", "E", 40, 50, 3, ["T42", "T08a"], None, None, "all", False),
  T("T50", "Flight test campaign S0-S7: taxi to dash build-up (campaign Monte-Carlo)", "WP10 Flight test", "P", 0, 0, 3, ["T43"], None, None, "all", False, camp="pre"),
  T("T51n", "Give Boom the 30-day notice; schedule witnesses and range", "WP10 Flight test", "E", 6, 6, 1, ["T50"], None, "boom_notice", "all", False),
@@ -213,20 +219,20 @@ DIST = {
  "lead_local": (4, 6, 10, "Local site and insurance, weeks"), "lead_out": (4, 7, 12, "Outsourced parts lead, weeks"),
  "lead_cots": (2, 5, 12, "COTS avionics and gear lead (stock-outs), weeks"), "lead_comp": (2, 3, 6, "Composite stock lead, weeks"),
  "lead_air": (4, 6, 10, "Phase B air-supply booking, weeks"), "lead_sac": (4, 8, 16, "Sacrificial engine sourcing, weeks"), "d_amber": (6, 8, 14, "Burner redesign loop after an amber gate A, weeks"), "d_ctrl": (4, 6, 12, "Controller rework if the P550 will not accept it, weeks"), "d_rate": (2, 3, 6, "Rating-test follow-up (borescope, wheel check), weeks"), "lead_rig": (2, 4, 8, "Rig hardware lead, weeks"), "boom_notice": (4.3, 5, 8, "Boom attempt notice, weeks (>= 30 days)"),
- "rate": (0.2, 0.35, 0.6, "Flyable days per week (weather, range, crew)"), "fpd": (1.2, 1.5, 2.0, "Flights per flight day"), "loss_mult": (0.5, 1.0, 2.0, "Per-flight loss probability multiplier"), "repeat_mult": (0.5, 1.0, 2.0, "Repeat (no-go) probability multiplier"), "rebuild_wk": (4, 10, 16, "Weeks to ready the next airframe after a loss"), "thrust_f": (1.0, 1.0, 1.0, "Unused in Rev G.0 (dash capability is set by the gate branches)"),
+ "rate": (0.15, 0.30, 0.5, "Flyable days per week (light turbulence, wind to 10 m/s, 5 m/s first flights; ASSUMED tighter than before)"), "d_mass": (4, 8, 16, "Weight-reduction delay if the weigh-in is over 25 kg, weeks"), "fpd": (1.2, 1.5, 2.0, "Flights per flight day"), "loss_mult": (0.5, 1.0, 2.0, "Per-flight loss probability multiplier"), "repeat_mult": (0.5, 1.0, 2.0, "Repeat (no-go) probability multiplier"), "rebuild_wk": (4, 10, 16, "Weeks to ready the next airframe after a loss"), "thrust_f": (1.0, 1.0, 1.0, "Unused in Rev G.0 (dash capability is set by the gate branches)"),
  "d_cure": (2, 3, 6, "Cure scrap delay, weeks"), "d_egt": (3, 4, 10, "EGT redesign delay, weeks"), "d_proof": (3, 4, 8, "Proof-test rebuild delay, weeks"), "d_gvt": (2, 3, 6, "GVT finding delay, weeks"), "d_ab": (2, 4, 8, "Reheat rework delay, weeks"),
  "m_S": (0.95, 1.0, 1.2, "Price multiplier, SOURCED lines"), "m_C": (0.8, 1.0, 1.5, "Price multiplier, CLASS lines"), "m_A": (0.7, 1.0, 2.0, "Price multiplier, ASSUMED lines"),
  "engine": (0.75, 1.0, 1.65, "Engine price multiplier ($12k to $26k)"), "range": (0.0, 1.0, 6.0, "Range fee multiplier ($0 to $30k)"), "legal": (0.33, 1.0, 4.2, "Legal/airspace cost multiplier"),
  "flightday": (0.8, 1.0, 1.6, "Flight-day cost multiplier"), "tax": (0.0, 0.08, 0.20, "Shipping and tax creep fraction"), "ovh": (30, 60, 120, "Overhead, $ per programme week"),
 }
 EVENTS = {  # name: probability  (Bernoulli in MC, expectation in deterministic runs)
- "p_cure": 0.30, "p_egt": 0.35, "p_proof": 0.20, "p_gvt": 0.25, "g_eff": 0.08, "g_flame": 0.15, "g_wall": 0.01, "g_r4": 0.30, "g_r0": 0.25, "p_ctrl": 0.25, "p_engloss": 0.25, "p_abloss": 0.15,
+ "p_cure": 0.30, "p_egt": 0.35, "p_proof": 0.20, "p_gvt": 0.25, "g_eff": 0.08, "g_flame": 0.15, "g_wall": 0.01, "g_r4": 0.30, "g_r0": 0.25, "p_ctrl": 0.25, "g_mass": 0.51, "p_engloss": 0.25, "p_abloss": 0.15,
 }
 EVENT_DOC = {"p_cure": "First prepreg cure scrapped (rework: +25 % prepreg, delay)", "p_egt": "Rig EGT above limit; installation redesign", "p_proof": "Proof-test failure; rebuild", "p_gvt": "GVT frequency finding; modification",
-             "g_eff": "Gate A: burner efficiency below 0.72 (pass 0.92, afterburner thread analysis; stop)", "g_flame": "Gate A: flame holding fails (pass 0.85, rc5 rig prior; stop)", "g_wall": "Gate A: liner wall limit fails (pass 0.99, analysis; stop)", "g_r4": "Gate B: rating limited to 4 % (dash chance x0.93)", "g_r0": "Gate B: no rating, 0 % (dash chance x0.45)", "p_ctrl": "Own controller will not run the P550 sensors and pump; rework", "p_engloss": "Engine destroyed, given an airframe loss (per loss)", "p_abloss": "Reheat module lost"}
+             "g_eff": "Gate A: burner efficiency below 0.72 (pass 0.92, afterburner thread analysis; stop)", "g_flame": "Gate A: flame holding fails (pass 0.85, rc5 rig prior; stop)", "g_wall": "Gate A: liner wall limit fails (pass 0.99, analysis; stop)", "g_r4": "Gate B: rating limited to 4 % (dash chance x0.93)", "g_r0": "Gate B: no rating, 0 % (dash chance x0.45)", "g_mass": "Weigh-in over 25 kg (policy basis 51 %; audited 24 %): weight-reduction delay, not an attempt", "p_ctrl": "Own controller will not run the P550 sensors and pump; rework", "p_engloss": "Engine destroyed, given an airframe loss (per loss)", "p_abloss": "Reheat module lost"}
 STAGES = [("S0 Taxi and brake", 3, 0.015, 0.15), ("S1 First flight", 1, 0.08, 0.20), ("S2 Handling, gear cycle, SAS", 3, 0.05, 0.20), ("S3 Chute and landing data", 2, 0.06, 0.20), ("S4 Subsonic envelope to M0.8", 3, 0.04, 0.15),
           ("S5 Transonic M0.85-0.95", 3, 0.06, 0.20), ("S6 Supersonic M1.02 at 5 km", 2, 0.08, 0.25), ("S7 Dash M1.1 build-up", 2, 0.10, 0.30), ("S8 Boom attempt (M1.1, 4 km)", 1, 0.10, 0.0)]   # flighttest_f/mc.py (PR #89), all ASSUMED
-P_DASH = 0.925; PDASH_G = 0.98; AMBER_X = 0.90; R4_X = 0.93; R0_X = 0.45; STOP_FRAC = {"Propulsion": 1.0, "Afterburner": 0.3, "Thrust rig": 1.0, "Tooling": 0.5, "Avionics": 0.3, "Gear": 0.1, "Materials": 0.05, "Outsourced": 0.0, "Test articles": 0.05, "Flight ops": 0.15}   # floors; progress of the mapped tasks raises them
+P_DASH = 0.925; P_FUEL_SHORT = 0.20; PDASH_G = 0.98; AMBER_X = 0.90; R4_X = 0.93; R0_X = 0.45; STOP_FRAC = {"Propulsion": 1.0, "Afterburner": 0.3, "Thrust rig": 1.0, "Tooling": 0.5, "Avionics": 0.3, "Gear": 0.1, "Materials": 0.05, "Outsourced": 0.0, "Test articles": 0.05, "Flight ops": 0.15}   # floors; progress of the mapped tasks raises them
 GROUP_TASKS = {"Afterburner": ("T24", "T25", "T26", "T27"), "Tooling": ("T10", "T11"), "Avionics": ("T36",), "Gear": ("T35",), "Materials": ("T30", "T31", "T32", "T33", "T34"), "Outsourced": ("T30", "T31", "T32", "T33", "T34"), "Test articles": ("T12", "T37")}; REVIEW_WK = 1.0; RETEST_FRAC = 0.5; REPAIR_PER_LOSS = 1500; FLIGHT_DAY_H = 30; REBUILD_H = 60
 CRASH_OLD = {"L": dict(cost_frac=0.45, rebuild_h=450, wait=(4, 6, 10)), "F": dict(cost_frac=0.12, rebuild_h=90, wait=(1, 2, 4))}   # lean: no spare set; full: spare airframe set
 SCRAP_FRAC = 0.25

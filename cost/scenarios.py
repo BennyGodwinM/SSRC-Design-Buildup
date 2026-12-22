@@ -17,7 +17,7 @@ def build(T, A, cots, outsrc, early=False):
     if early:
         sc["pred_drop"] = {"T30": ["T25"], "T31": ["T25"], "T32": ["T25"]}; sc["early"] = True; notes.append("airframe build starts before gate A (a gate A stop strands airframe spend)")
     if cots:
-        sc["bom_drop"] |= {"G03", "G04", "G05"}
+        sc["bom_drop"] |= {"G03", "G04", "G05", "G08", "G09"}
         sc["extra"] += [("JP Hobby ER-200 full set with brakes, 115/75 mm wheels (SOURCED $899.99, special order); replaces custom oleos and brake wheels", 899.99, "S"), ("Nose servo, steel cable, 2-cell pack, door hardware", 350, "A"), ("Pre-built avionics harness, assembled packs, pre-flashed boards", 2200, "A")]
         sc["task_mult"].update({"T35": 0.45, "T36": 0.80}); notes.append("COTS gear set and pre-built harness and packs (gear about +1.3 kg)")
     if outsrc:

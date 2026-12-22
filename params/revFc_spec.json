@@ -1,0 +1,21 @@
+{
+ "length_m": 2.5,
+ "REVE": {
+  "wing_x_le_m": 1.6404,
+  "canard": {
+   "area": 0.036,
+   "ar": 1.8,
+   "taper": 0.4,
+   "x_le": 0.554,
+   "tc": 0.04
+  },
+  "wing": {
+   "area": 0.2,
+   "aspect_ratio": 1.6,
+   "taper": 0.1
+  },
+  "fin_area": 0.088,
+  "fuel_kg": 4.5
+ },
+ "note": "Rev F compact (R4): fuselage 2.5 m, wing 0.20 m2, canard 0.036 m2, fins x0.8, fuel 4.0 kg. Wing LE and canard LE scaled with length. ASSUMED scalings, see analysis/revF_resize.json Fuel kept at 4.5 kg: annulus 5.82 L at 3 mm wall holds 4.5 kg (needs 5.79 L); six-DOF sim shows less is not enough."
+}

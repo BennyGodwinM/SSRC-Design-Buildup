@@ -1,0 +1,332 @@
+{
+ "S": 0.25,
+ "b": 0.6324555320336759,
+ "options": [
+  {
+   "name": "A: baseline single dorsal fin",
+   "note": "area 0.110 m2, centroid height 0.21 m",
+   "area": 0.11,
+   "M0.3": {
+    "Cn_b_fin": 1.6084018102786692,
+    "Cl_b_fin": -0.3836882329503933,
+    "Cl_da": 0.09690582556284576,
+    "beta_hold_deg": 0.3788459636265727,
+    "de_per_deg_beta": 3.959392850965005,
+    "Cl_over_Cn": -0.23855247519518524
+   },
+   "M1.1": {
+    "Cn_b_fin": 2.2520526856797227,
+    "Cl_b_fin": -0.5372327424388623,
+    "Cl_da": 0.10190236509798567,
+    "beta_hold_deg": 0.28452016337104286,
+    "de_per_deg_beta": 5.272034087945638,
+    "Cl_over_Cn": -0.23855247519518522
+   }
+  },
+  {
+   "name": "B: dorsal fin AR 1.4 (same area, lower)",
+   "note": "lower height, lower lift slope",
+   "area": 0.11,
+   "M0.3": {
+    "Cn_b_fin": 1.0890400555993973,
+    "Cl_b_fin": -0.1995268510495883,
+    "Cl_da": 0.09690582556284576,
+    "beta_hold_deg": 0.7285171774105867,
+    "de_per_deg_beta": 2.0589768457231745,
+    "Cl_over_Cn": -0.18321350993813595
+   },
+   "M1.1": {
+    "Cn_b_fin": 1.2517950819715407,
+    "Cl_b_fin": -0.22934577069130258,
+    "Cl_da": 0.10190236509798567,
+    "beta_hold_deg": 0.6664764176214877,
+    "de_per_deg_beta": 2.2506422738154495,
+    "Cl_over_Cn": -0.18321350993813595
+   }
+  },
+  {
+   "name": "C: dorsal 70 % + ventral 30 % (0.15 m ground clearance)",
+   "note": "ventral fin limited by ground clearance: bellies skid/dolly only",
+   "area": 0.11,
+   "M0.3": {
+    "Cn_b_fin": 1.278722841514869,
+    "Cl_b_fin": -0.24374382627379976,
+    "Cl_da": 0.09690582556284576,
+    "beta_hold_deg": 0.5963586465611064,
+    "de_per_deg_beta": 2.515264947778873,
+    "Cl_over_Cn": -0.1906150561798387
+   },
+   "M1.1": {
+    "Cn_b_fin": 1.7763376163577784,
+    "Cl_b_fin": -0.3435775054675152,
+    "Cl_da": 0.10190236509798567,
+    "beta_hold_deg": 0.4448881117493026,
+    "de_per_deg_beta": 3.3716342612572667,
+    "Cl_over_Cn": -0.19341903380506584
+   }
+  },
+  {
+   "name": "D: twin wing-tip fins, up (each 0.5 A, AR 0.9), root on wing plane",
+   "note": "tip-fin flutter and loads not assessed; lift slope per area lower at low AR",
+   "area": 0.11,
+   "M0.3": {
+    "Cn_b_fin": 0.7438772930389623,
+    "Cl_b_fin": -0.09364842848204447,
+    "Cl_da": 0.09690582556284576,
+    "beta_hold_deg": 1.5521748810994598,
+    "de_per_deg_beta": 0.966385951908652,
+    "Cl_over_Cn": -0.12589230691457523
+   },
+   "M1.1": {
+    "Cn_b_fin": 0.926657373225198,
+    "Cl_b_fin": -0.11665903443472073,
+    "Cl_da": 0.10190236509798567,
+    "beta_hold_deg": 1.3102589815494425,
+    "de_per_deg_beta": 1.1448118434007453,
+    "Cl_over_Cn": -0.12589230691457523
+   }
+  },
+  {
+   "name": "E: tip fins up/down pairs (4 x 0.25 A, AR 0.9)",
+   "note": "net rolling arm about zero; ventral tip fins strike ground (needs dolly launch and belly landing)",
+   "area": 0.11,
+   "M0.3": {
+    "Cn_b_fin": 0.7438772930389623,
+    "Cl_b_fin": 0.0,
+    "Cl_da": 0.09690582556284576,
+    "beta_hold_deg": Infinity,
+    "de_per_deg_beta": 0.0,
+    "Cl_over_Cn": 0.0
+   },
+   "M1.1": {
+    "Cn_b_fin": 0.926657373225198,
+    "Cl_b_fin": 0.0,
+    "Cl_da": 0.10190236509798567,
+    "beta_hold_deg": Infinity,
+    "de_per_deg_beta": 0.0,
+    "Cl_over_Cn": 0.0
+   }
+  },
+  {
+   "name": "F: baseline fin, elevon limit 5 deg (servo torque and hinge moment permitting)",
+   "note": "needs about 3x elevon torque; check PR #21 servo",
+   "area": 0.11,
+   "M0.3": {
+    "Cn_b_fin": 1.6084018102786692,
+    "Cl_b_fin": -0.3836882329503933,
+    "Cl_da": 0.09690582556284576,
+    "beta_hold_deg": 1.262819878755242,
+    "de_per_deg_beta": 3.959392850965005,
+    "Cl_over_Cn": -0.23855247519518524
+   },
+   "M1.1": {
+    "Cn_b_fin": 2.2520526856797227,
+    "Cl_b_fin": -0.5372327424388623,
+    "Cl_da": 0.10190236509798567,
+    "beta_hold_deg": 0.9484005445701429,
+    "de_per_deg_beta": 5.272034087945638,
+    "Cl_over_Cn": -0.23855247519518522
+   }
+  },
+  {
+   "name": "G: tip fins up (D) with elevon limit 5 deg",
+   "note": "combined",
+   "area": 0.11,
+   "M0.3": {
+    "Cn_b_fin": 0.7438772930389623,
+    "Cl_b_fin": -0.09364842848204447,
+    "Cl_da": 0.09690582556284576,
+    "beta_hold_deg": 5.1739162703315325,
+    "de_per_deg_beta": 0.966385951908652,
+    "Cl_over_Cn": -0.12589230691457523
+   },
+   "M1.1": {
+    "Cn_b_fin": 0.926657373225198,
+    "Cl_b_fin": -0.11665903443472073,
+    "Cl_da": 0.10190236509798567,
+    "beta_hold_deg": 4.367529938498142,
+    "de_per_deg_beta": 1.1448118434007453,
+    "Cl_over_Cn": -0.12589230691457523
+   }
+  }
+ ],
+ "sizing_exposed": [
+  {
+   "point": "M1.1 3 km (q 59 kPa)",
+   "q_kpa": 59.38192116287808,
+   "panel": "38 % chord, exposed",
+   "area_per_side_m2": 0.020323667885527703,
+   "Cl_da": -0.04799170258852147,
+   "de_limit_deg": 2.7452799910742876,
+   "fin": "single fin",
+   "Cl_b": -0.54,
+   "beta_hold_deg": 0.2439827052849187
+  },
+  {
+   "point": "M1.1 3 km (q 59 kPa)",
+   "q_kpa": 59.38192116287808,
+   "panel": "38 % chord, exposed",
+   "area_per_side_m2": 0.020323667885527703,
+   "Cl_da": -0.04799170258852147,
+   "de_limit_deg": 2.7452799910742876,
+   "fin": "up/down tip pairs (Stab model, Rev E.4)",
+   "Cl_b": -0.20008935352376056,
+   "beta_hold_deg": 0.6584591260534546
+  },
+  {
+   "point": "M1.1 3 km (q 59 kPa)",
+   "q_kpa": 59.38192116287808,
+   "panel": "50 % chord, exposed",
+   "area_per_side_m2": 0.02674166827043119,
+   "Cl_da": -0.06314697709015982,
+   "de_limit_deg": 2.7452799910742876,
+   "fin": "single fin",
+   "Cl_b": -0.54,
+   "beta_hold_deg": 0.32102987537489286
+  },
+  {
+   "point": "M1.1 3 km (q 59 kPa)",
+   "q_kpa": 59.38192116287808,
+   "panel": "50 % chord, exposed",
+   "area_per_side_m2": 0.02674166827043119,
+   "Cl_da": -0.06314697709015982,
+   "de_limit_deg": 2.7452799910742876,
+   "fin": "up/down tip pairs (Stab model, Rev E.4)",
+   "Cl_b": -0.20008935352376056,
+   "beta_hold_deg": 0.86639358691244
+  },
+  {
+   "point": "M1.1 3 km (q 59 kPa)",
+   "q_kpa": 59.38192116287808,
+   "panel": "38 % chord + second servo (2x torque)",
+   "area_per_side_m2": 0.020323667885527703,
+   "Cl_da": -0.04799170258852147,
+   "de_limit_deg": 5.490559982148575,
+   "fin": "single fin",
+   "Cl_b": -0.54,
+   "beta_hold_deg": 0.4879654105698374
+  },
+  {
+   "point": "M1.1 3 km (q 59 kPa)",
+   "q_kpa": 59.38192116287808,
+   "panel": "38 % chord + second servo (2x torque)",
+   "area_per_side_m2": 0.020323667885527703,
+   "Cl_da": -0.04799170258852147,
+   "de_limit_deg": 5.490559982148575,
+   "fin": "up/down tip pairs (Stab model, Rev E.4)",
+   "Cl_b": -0.20008935352376056,
+   "beta_hold_deg": 1.3169182521069092
+  },
+  {
+   "point": "M1.1 5 km (q 46 kPa)",
+   "q_kpa": 45.754844269877054,
+   "panel": "38 % chord, exposed",
+   "area_per_side_m2": 0.020323667885527703,
+   "Cl_da": -0.04799170258852147,
+   "de_limit_deg": 3.562901428282755,
+   "fin": "single fin",
+   "Cl_b": -0.54,
+   "beta_hold_deg": 0.31664760314511914
+  },
+  {
+   "point": "M1.1 5 km (q 46 kPa)",
+   "q_kpa": 45.754844269877054,
+   "panel": "38 % chord, exposed",
+   "area_per_side_m2": 0.020323667885527703,
+   "Cl_da": -0.04799170258852147,
+   "de_limit_deg": 3.562901428282755,
+   "fin": "up/down tip pairs (Stab model, Rev E.4)",
+   "Cl_b": -0.20008935352376056,
+   "beta_hold_deg": 0.8545667357461845
+  },
+  {
+   "point": "M1.1 5 km (q 46 kPa)",
+   "q_kpa": 45.754844269877054,
+   "panel": "50 % chord, exposed",
+   "area_per_side_m2": 0.02674166827043119,
+   "Cl_da": -0.06314697709015982,
+   "de_limit_deg": 3.562901428282755,
+   "fin": "single fin",
+   "Cl_b": -0.54,
+   "beta_hold_deg": 0.416641583085683
+  },
+  {
+   "point": "M1.1 5 km (q 46 kPa)",
+   "q_kpa": 45.754844269877054,
+   "panel": "50 % chord, exposed",
+   "area_per_side_m2": 0.02674166827043119,
+   "Cl_da": -0.06314697709015982,
+   "de_limit_deg": 3.562901428282755,
+   "fin": "up/down tip pairs (Stab model, Rev E.4)",
+   "Cl_b": -0.20008935352376056,
+   "beta_hold_deg": 1.1244299154555055
+  },
+  {
+   "point": "M1.1 5 km (q 46 kPa)",
+   "q_kpa": 45.754844269877054,
+   "panel": "38 % chord + second servo (2x torque)",
+   "area_per_side_m2": 0.020323667885527703,
+   "Cl_da": -0.04799170258852147,
+   "de_limit_deg": 7.12580285656551,
+   "fin": "single fin",
+   "Cl_b": -0.54,
+   "beta_hold_deg": 0.6332952062902383
+  },
+  {
+   "point": "M1.1 5 km (q 46 kPa)",
+   "q_kpa": 45.754844269877054,
+   "panel": "38 % chord + second servo (2x torque)",
+   "area_per_side_m2": 0.020323667885527703,
+   "Cl_da": -0.04799170258852147,
+   "de_limit_deg": 7.12580285656551,
+   "fin": "up/down tip pairs (Stab model, Rev E.4)",
+   "Cl_b": -0.20008935352376056,
+   "beta_hold_deg": 1.709133471492369
+  },
+  {
+   "point": "M1.1 3 km (q 59 kPa)",
+   "q_kpa": 59.38192116287808,
+   "panel": "38 % chord, CFD Cl_da",
+   "Cl_da": -0.114,
+   "de_limit_deg": 2.7452799910742876,
+   "fin": "up/down tip pairs (Stab model, Rev E.4)",
+   "Cl_b": -0.20008935352376056,
+   "beta_hold_deg": 1.5641108008543025,
+   "source": "CFD thread elevon run, M1.1 3 km (applied at both altitudes)"
+  },
+  {
+   "point": "M1.1 3 km (q 59 kPa)",
+   "q_kpa": 59.38192116287808,
+   "panel": "38 % chord, CFD Cl_da + second servo (2x torque)",
+   "Cl_da": -0.114,
+   "de_limit_deg": 5.490559982148575,
+   "fin": "up/down tip pairs (Stab model, Rev E.4)",
+   "Cl_b": -0.20008935352376056,
+   "beta_hold_deg": 3.128221601708605,
+   "source": "CFD thread elevon run, M1.1 3 km (applied at both altitudes)"
+  },
+  {
+   "point": "M1.1 5 km (q 46 kPa)",
+   "q_kpa": 45.754844269877054,
+   "panel": "38 % chord, CFD Cl_da",
+   "Cl_da": -0.114,
+   "de_limit_deg": 3.562901428282755,
+   "fin": "up/down tip pairs (Stab model, Rev E.4)",
+   "Cl_b": -0.20008935352376056,
+   "beta_hold_deg": 2.0299468995785497,
+   "source": "CFD thread elevon run, M1.1 3 km (applied at both altitudes)"
+  },
+  {
+   "point": "M1.1 5 km (q 46 kPa)",
+   "q_kpa": 45.754844269877054,
+   "panel": "38 % chord, CFD Cl_da + second servo (2x torque)",
+   "Cl_da": -0.114,
+   "de_limit_deg": 7.12580285656551,
+   "fin": "up/down tip pairs (Stab model, Rev E.4)",
+   "Cl_b": -0.20008935352376056,
+   "beta_hold_deg": 4.059893799157099,
+   "source": "CFD thread elevon run, M1.1 3 km (applied at both altitudes)"
+  }
+ ],
+ "note": "CFD check: fin thread sideslip run revE_b3 (M1.1, beta 3 deg, 20 ms unconverged): fin side force -1153 N, Cy_beta_fin -1.48/rad; fin height gives about -0.58/rad rolling coefficient at z 0.25 m. Rolling moment itself was not extracted; only Fy and N. Roll inertia Ixx is 0.30 kg m2, so 1 deg of sideslip gives about 300 rad/s2 of roll acceleration at M1.1."
+}

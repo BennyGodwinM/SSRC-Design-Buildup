@@ -130,13 +130,27 @@ def build_cad(params_path, out, items, body_csv, **kw):
             u = u.union(_swfin(float(opt)), clean=False)
         elif it == "gearJ":
             u = u.union(_gearJ(), clean=False)
+        elif base_it.startswith("dc_"):
+            import dc_geom; p_ = [float(q) for q in opt.split(":")] if opt else []
+            if base_it == "dc_wing": u = u.union(dc_geom.wing_item(*p_), clean=False)
+            elif base_it == "dc_canard": u = u.union(dc_geom.canard_item(*p_), clean=False)
+            elif base_it == "dc_dorsal": u = u.union(dc_geom.dorsal_item(*p_), clean=False)
+            elif base_it == "dc_fin": u = u.union(dc_geom.fin_item(*p_), clean=False)
+            elif base_it == "dc_fillet": u = u.union(dc_geom.fillet_item(p_[0], lambda x_: float(np.sqrt(max(np.interp(x_, d.x, Sb) / np.pi, 1e-6)))), clean=False)
+        elif it == "plumeC":    # drag-cut: plume stand-in closed by a long cone (no flat end cap), x L-0.012 .. L+1.8 m
+            Lb = d.L; st = [(Lb - 0.012, 0.047), (Lb + 0.30, 0.055), (Lb + 0.90, 0.045), (Lb + 1.40, 0.025), (Lb + 1.80, 0.004)]
+            u = u.union(cq.Workplane("XY").add(cq.Solid.makeLoft([cq.Wire.makeCircle(r_, cq.Vector(x_, 0, 0), cq.Vector(1, 0, 0)) for x_, r_ in st], True)), clean=False)
+        elif it in ("plumeX", "plumeD"):   # drag-cut plume variants: X = under-expanded reheat jet (bulges to 75 mm), D = dry jet (35 mm exit, base annulus exposed)
+            Lb = d.L; st = {"plumeX": [(Lb - 0.012, 0.047), (Lb + 0.40, 0.075), (Lb + 1.00, 0.060), (Lb + 1.50, 0.030), (Lb + 1.90, 0.004)],
+                            "plumeD": [(Lb - 0.012, 0.035), (Lb + 0.20, 0.040), (Lb + 0.80, 0.030), (Lb + 1.30, 0.012), (Lb + 1.60, 0.004)]}[it]
+            u = u.union(cq.Workplane("XY").add(cq.Solid.makeLoft([cq.Wire.makeCircle(r_, cq.Vector(x_, 0, 0), cq.Vector(1, 0, 0)) for x_, r_ in st], True)), clean=False)
         elif it == "plume":
             u = u.union(cq.Workplane("XY").add(cq.Solid.makeLoft([cq.Wire.makeCircle(0.047, cq.Vector(d.L - 0.012, 0, 0), cq.Vector(1, 0, 0)), cq.Wire.makeCircle(0.055, cq.Vector(d.L + 0.60, 0, 0), cq.Vector(1, 0, 0))], True)), clean=False)
     cq.exporters.export(u, out, tolerance=0.0010, angularTolerance=0.12); return out
 
 
 def build(params_path, out, items=("pod", "fpv", "gear", "nose"), body_csv=None, **kw):
-    if any(i.startswith("cad_") or i == "gearJ" or i.startswith("swfin") for i in items): return build_cad(params_path, out, items, body_csv, **kw)
+    if any(i.startswith("cad_") or i.startswith("dc_") or i == "gearJ" or i.startswith("swfin") for i in items): return build_cad(params_path, out, items, body_csv, **kw)
     P = json.load(open(params_path)); d = Design(P); A = Aero(d)
     r_eq = lambda x: float(np.sqrt(max(np.interp(x, d.x, np.asarray(A.S_net_closed)) / np.pi, 1e-6)))
     r_oml = lambda x: float(np.interp(x, d.x, d.r))

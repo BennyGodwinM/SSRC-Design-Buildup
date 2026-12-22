@@ -6,7 +6,7 @@
 | Diffuser | 0-150 | 104 -> 127 | half-angle 4.4 deg, 0.5 mm IN625, 6 longitudinal rib strips optional |
 | Gutter plane | 150 | 127 | V-gutter ring mean Ø70, 26 mm wide, 30 % blockage, 3 struts at 120 deg |
 | Burner | 150-550 | 127 | 0.5 mm IN625, one TIG seam; spray bars 26 mm upstream of the gutter (x_rel 124) |
-| Nozzle | 550-720 | 127 -> 90 | 8 petals, half-angle 6.3 deg; wet throat Ø90 +-2 %, dry (closed) throat Ø72.5 |
+| Nozzle | 550-720 | 127 -> 90 | 8 petals, half-angle 6.2 deg; wet throat Ø90 +-2 %, dry (closed) throat Ø72.5 |
 | Insulation stack | all | OD +11.2 on radius | 4 mm ceramic fibre, 2 mm aerogel (high-temperature grade), 0.2 mm Ti shield, 5 mm gap (2 mm more with CAD tolerance); nozzle section blanketed by default, bare is a rig-gated -0.04 kg option |
 Fallback 2100 K liner (only if the 8 % rating or Cv 0.99 fails): 0.5 mm to x_rel 350, 0.6 to 400, 0.7 to 520, 0.8 mm to 550 (ring sections welded; +0.14 kg at a 1400 K hot limit, +0.04 kg at 1450 K).
 ## 2. Parts list

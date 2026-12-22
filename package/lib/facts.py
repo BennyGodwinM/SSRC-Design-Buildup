@@ -83,7 +83,7 @@ PKG_REV = {"G": "G0"}.get(_raw, _raw)
 if PKG_REV not in ("F2", "G0", "G1", "G2"): raise SystemExit("SSRC_PKG_FACTS must be F2, G0, G1 or G2")
 IS_G = PKG_REV in ("G0", "G1", "G2")
 PFX = {"F2": "revF2", "G0": "revG", "G1": "revG1", "G2": "revG2"}[PKG_REV]; PARAMS = {"F2": "base:params/ssrc1_revF2.json", "G0": "base:params/ssrc1_revG.json", "G1": "base:params/ssrc1_revG1.json", "G2": "base:params/ssrc1_revG2.json"}[PKG_REV]
-REV_LABEL = {"F2": "Rev F.2", "G0": "Rev G.0", "G1": "Rev G.1", "G2": "Rev G.2 rc4"}[PKG_REV]
+REV_LABEL = {"F2": "Rev F.2", "G0": "Rev G.0", "G1": "Rev G.1", "G2": "Rev G.2 rc5"}[PKG_REV]
 def _exists(ref):
     a, _, p = ref.partition(":"); return a != "base" or os.path.exists(os.path.join(refs.ROOT, p))
 FALLBACK = []   # keys that fall back to the Rev G.1 file because the Rev G.2 file does not exist yet (G.2 active only)
@@ -137,8 +137,9 @@ if PKG_REV == "G2":
 
 # ---- Rev G.2 rc2c (CURRENT BASELINE): revG2/out/rc2.json (revG2/rc2.py), docs/revG/REV_G2_RC2.md. g2c.* always available in G2 mode; active keys (mass.*, fuel.tank) point here.
 # Two mass bases: policy F (growth mean 1.67 kg) and audited (1.09 kg). Dash: M1.05 at 8/9 km, config A = 6 % rating, B = R-lite (8 % for the dash seconds + nozzle Cv), Reynolds none/mid/full. Joint includes flame 0.85, wall 0.99, eff 0.92.
-_RC = "base:revG2/out/rc2.json"   # dash and joint: rc2c run, UNDER REVIEW (drag basis)
-_RC4 = "base:revG2/out/rc4.json"   # mass side (bill, growth, P50, tank): rc4 stands
+_RC = "base:revG2/out/rc2.json"   # dash and joint: rc2c run, history (withdrawn drag basis)
+_RC4 = "base:revG2/out/rc5_k10.json"   # mass side (bill, growth, P50) from rc5 (G2D); name kept
+_R4 = "base:revG2/out/rc4.json"       # rc4 history
 if PKG_REV == "G2":
     F["g2c.bill"] = (_RC4, "bill_ex_C01", "kg", 2)
     for _b, _n in (("pol", "policy_F"), ("aud", "audited")):
@@ -151,11 +152,20 @@ if PKG_REV == "G2":
                 for _bi, _b in enumerate(("pol", "aud")): F[f"g2c.joint.{_c}.h{_h}.{_r}.{_b}"] = (_RC, f"joint.{_hi*12 + _ci*6 + _ri*2 + _bi}.joint", "pct", 0)
     for _ci, _c in enumerate(("a", "b", "b2")):
         for _ri, _r in enumerate(("none", "mid", "full")):
-            F[f"rc4.dash.{_c}.{_r}"] = (_RC4, f"dash.{_ci*3+_ri}.dash", "pct", 0)
-            for _bi, _b in enumerate(("pol", "aud")): F[f"rc4.joint.{_c}.{_r}.{_b}"] = (_RC4, f"joint.{_ci*6+_ri*2+_bi}.joint", "pct", 0)
-    F["rc4.kBE"] = (_RC4, "dash.0.kBE", "x", 2)
-    for _k in ("drag8", "drag9", "dash.a.mid", "dash.b.mid", "joint.a.mid", "joint.b.mid", "kscale"): F["rc5." + _k] = ("slot:", "rc5", "slot", 0)
-    F["g2c.c01"] = ("lit:", "0.55", "kg", 2); F["g2c.tank"] = ("lit:", "4.95", "kg", 2); F["g2c.module"] = ("lit:", "2.96", "kg", 2); F["g2c.gear_chute"] = ("lit:", "1.94", "kg", 2)
+            F[f"rc4.dash.{_c}.{_r}"] = (_R4, f"dash.{_ci*3+_ri}.dash", "pct", 0)
+            for _bi, _b in enumerate(("pol", "aud")): F[f"rc4.joint.{_c}.{_r}.{_b}"] = (_R4, f"joint.{_ci*6+_ri*2+_bi}.joint", "pct", 0)
+    F["rc4.kBE"] = (_R4, "dash.0.kBE", "x", 2)
+    for _tag, _f in (("k10", "rc5_k10"), ("k11", "rc5_k11"), ("k124", "rc5_k124")):
+        for _ci, _c in enumerate(("a", "b")):
+            for _ri, _r in enumerate(("none", "mid", "full")):
+                F[f"rc5.dash.{_tag}.{_c}.{_r}"] = (f"base:revG2/out/{_f}.json", f"dash.{_ci*3+_ri}.dash", "pct", 0)
+                for _bi, _b in enumerate(("pol", "aud")): F[f"rc5.joint.{_tag}.{_c}.{_r}.{_b}"] = (f"base:revG2/out/{_f}.json", f"joint.{_ci*6+_ri*2+_bi}.joint", "pct", 0)
+    for _c in ("a", "b"):
+        for _r in ("none", "mid", "full"):
+            F[f"rc5.dash.{_c}.{_r}"] = F[f"rc5.dash.k10.{_c}.{_r}"]; F[f"rc5.joint.{_c}.{_r}"] = F[f"rc5.joint.k10.{_c}.{_r}.pol"]
+    F["rc5.drag8"] = ("lit:", "409", "N", 0); F["rc5.drag8exp"] = ("lit:", "396", "N", 0); F["rc5.drag8top"] = ("lit:", "459", "N", 0); F["rc5.drag9"] = ("slot:", "not run (8 km only)", "slot", 0); F["rc5.kscale"] = ("slot:", "not used in rc5", "slot", 0)
+    F["rc5.bill_c01"] = ("calc+:", "g2c.bill+g2c.c01", "kg", 2)
+    F["g2c.c01"] = ("lit:", "0.55", "kg", 2); F["g2c.tank"] = ("lit:", "4.75", "kg", 2); F["g2c.module"] = ("lit:", "2.96", "kg", 2); F["g2c.gear_chute"] = ("lit:", "1.96", "kg", 2)
     F["g2c.bill_c01"] = ("calc+:", "g2c.bill+g2c.c01", "kg", 2); F["g2c.margin_pol"] = ("calc+:", "25-g2c.bill-g2c.pol.growth", "kg", 2); F["g2c.margin_aud"] = ("calc+:", "25-g2c.bill-g2c.aud.growth", "kg", 2)
     F["g2c.k"] = ("lit:", "1.24", "x", 2); F["g2c.drag_g0"] = ("lit:", "440", "N", 0); F["g2c.drag_f2"] = ("lit:", "491", "N", 0); F["g2c.drag_oldchain"] = ("lit:", "357", "N", 0); F["g2c.drag_scale"] = ("lit:", "1.87", "x", 2)
     for _k, _v in (("mass.total", "g2c.bill"), ("mass.growth", "g2c.pol.growth"), ("mass.margin", "g2c.margin_pol"), ("mass.mc_p50", "g2c.pol.p50"), ("mass.mc_p80", "g2c.pol.p80"), ("mass.p_le25", "g2c.pol.p_le25"), ("fuel.tank", "g2c.tank")): F[_k] = F[_v]
@@ -171,7 +181,7 @@ F["g.mc_noshort.p_le25"] = (_G, "p_le_25", "pct", 0); F["g.mc_noshort.p50"] = (_
 F["g.dry_p50"] = (f"base:analysis/{PFX if PKG_REV != 'G2' else 'revG1'}_mc_sens.json", "dash_dry_vs_reheat.dry_median", "x", 2)
 def fmt(kind, v, nd):
     if v is None: return "n/a"
-    if kind == "slot": return f"PENDING ({v})"
+    if kind == "slot": return f"PENDING ({v})" if v == "rc5" else str(v)
     if kind == "kg":  return f"{v*KG:.{nd-1 if nd>1 else 1}f} lb ({v:.{nd}f} kg)"
     if kind == "kpa": return f"{v:.{nd}f} kPa"
     if kind == "kt":  return f"{v:.0f} kt ({v*0.5144:.0f} m/s)"
@@ -244,9 +254,9 @@ def checks():
         if abs(a - b) > tol: out.append(("CONFLICT", name, f"{a:.3f} vs {b:.3f}: {note}"))
     rv = PFX
     if PKG_REV == "G2":
-        out.append(("NOTE", "Mass source", "bill and growth read revG2/out/rc4.json (rc4, tank 4.95 kg); analysis/revG2_*.json is the G.2 provisional chain (bill 23.82 kg) and is used only for geometry and history; docs/revG/REV_G2_RC2.md quotes a bill ex-C01 of 24.03 kg at rc2 (tank 5.6 kg), which rc2b to rc4 superseded"))
-        out.append(("NOTE", "Drag, dash and joint UNDER REVIEW", "closed-base suction found in part of the 3-D Euler CFD behind the x1.87 recalibration (REV_G2_RC4.md 13:15Z and 13:25Z); rc2c and rc4 dash and joint tables are history; slots rc5.* take the corrected numbers"))
-        out.append(("NOTE", "Hand-typed values", "tank 4.95 kg, module 2.96 kg, gear plus chute 1.94 kg, C01 0.55 kg, drag 440/491/357 N, x1.87 are typed from docs/revG/REV_G2_RC2.md and REV_G2_RC4.md (g2c.* lit rows in facts.py)"))
+        out.append(("NOTE", "Mass source", "bill and growth read revG2/out/rc5_k10.json (rc5, tank 4.75 kg); analysis/revG2_*.json is the G.2 provisional chain (bill 23.82 kg) and is used only for geometry and history; docs/revG/REV_G2_RC2.md quotes a bill ex-C01 of 24.03 kg at rc2 (tank 5.6 kg), which rc2b to rc4 superseded"))
+        out.append(("NOTE", "Drag basis", "rc5 dash drag is the CAD jet-on CFD (409 N booked); the rc2c to rc4 chain recalibration (x1.87) was withdrawn after closed-base suction was found; old dash tables are history (REV_G2_RC4.md, REV_G2_RC5.md)"))
+        out.append(("NOTE", "Hand-typed values", "tank 4.75 kg, module 2.96 kg, gear plus chute 1.96 kg, C01 0.55 kg, drag 409/396/459 N (rc5) and 440/491/357 N, x1.87 (history) are typed from docs/revG/REV_G2_RC2.md and REV_G2_RC5.md (g2c.* lit rows in facts.py)"))
         if FALLBACK: out.append(("NOTE", "Keys on a Rev G.1 file", "no revG2 file for: " + ", ".join(sorted(k for k in FALLBACK if "revG2/out" not in F[k][0])) + "; sections using them say so"))
         return out
     chk("MTOW bill vs Monte-Carlo nominal", get("mass.total"), js(f"base:analysis/{rv}_mc_sens.json")["nominal_kg"], 0.01, f"{rv}_budget.json vs {rv}_mc_sens.json")

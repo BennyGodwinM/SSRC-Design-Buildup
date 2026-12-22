@@ -5,7 +5,7 @@ title: Whole-aircraft assembly sequence, weigh-as-you-build and mass properties
 group: Program
 status: draft
 basis: mixed
-blurb: Step-by-step build order for a team of 3 in an amateur workshop, hold points, COTS versus made, and mass checkpoints; Rev G.2 rc2c assembly differences (R-lite module, aft-fold gear, 4.95 kg tank (rc4), 2.57 m fuselage) with the F.2 stage table kept as the worked example.
+blurb: Step-by-step build order for a team of 3 in an amateur workshop, hold points, COTS versus made, and mass checkpoints; Rev G.2 rc2c assembly differences (R-lite module, aft-fold gear, 4.75 kg tank (rc5), 2.57 m fuselage) with the F.2 stage table kept as the worked example.
 links: [build, manufacturing, mass, gear]
 reqs: [R4]
 ---

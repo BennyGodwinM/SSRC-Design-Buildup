@@ -2,7 +2,7 @@
 def _td(F, M): return [F(f"td.h{h}.m{M}") for h in (3, 4, 5)]
 def REQS(F, exists, rev="G1"):
     out = []
-    G = rev in ("G0", "G1", "G2"); RL = {"F2": "Rev F.2", "G0": "Rev G.0", "G1": "Rev G.1", "G2": "Rev G.2 rc4"}[rev]
+    G = rev in ("G0", "G1", "G2"); RL = {"F2": "Rev F.2", "G0": "Rev G.0", "G1": "Rev G.1", "G2": "Rev G.2 rc5"}[rev]
     m = F("mass.total"); p25 = F("mass.p_le25")
     st = ("NOT MET" if m > 25.0 else ("MET ON BILL" if (G and (F("mass.margin") < 0 or p25 < 0.5)) else "MET"))
     out.append(dict(id="R1", text="MTOW at most 25.0 kg (55.1 lb) including fuel and gear; nothing jettisoned", src="Boom rule 3.1", ev=["mass", "revg"] if G else ["mass"],
@@ -11,9 +11,9 @@ def REQS(F, exists, rev="G1"):
         status="MET" if F("gear.bill") else "OPEN", detail=f"3-unit COTS-hybrid retract set in bill, {F('gear.bill'):.2f} kg; takeoff and landing speeds do not close"))
     if G:
         if rev == "G2":
-            pd = F("g2c.dash.a.h8.mid"); pm = F("g.pdash.1p1.h9"); sg = lambda p: "UNDER REVIEW"
-            out.append(dict(id="R3", text=f"Mach 1.05 dash at 8 km with T/D above 1 (project owner choice, {RL})", src="Project owner 2026-12-22", ev=["revg", "performance"], status="UNDER REVIEW",
-                detail="drag basis under review (closed-base suction found in part of the 3-D Euler CFD behind the x1.87 recalibration); no headline probability until Rev G.2 rc5. History only: rc2c P(T/D>=1) at 8 km, mid Reynolds, " + f"{pd*100:.0f} % (6 % rating) to {F('g2c.dash.b.h8.mid')*100:.0f} % (R-lite); rc4 six-DOF criterion {F('rc4.dash.a.mid')*100:.0f} to {F('rc4.dash.b.mid')*100:.0f} %. Gates: afterburner bench and rating test."))
+            pd = F("rc5.dash.a.mid"); pm = F("g.pdash.1p1.h9"); sg = lambda p: "GATED"
+            out.append(dict(id="R3", text=f"Mach 1.05 dash at 8 km with T/D above 1 (project owner choice, {RL})", src="Project owner 2026-12-22", ev=["revg", "performance"], status="GATED",
+                detail=f"rc5: CAD jet-on CFD drag {F('rc5.drag8'):.0f} N booked (k 1.00); P(dash) {pd*100:.0f} % at k 1.0, {F('rc5.dash.k11.a.mid')*100:.0f} % at k 1.1, {F('rc5.dash.k124.a.mid')*100:.0f} % at the old chain bound k 1.24 (6 % rating, mid Reynolds); joint with the mass rule and burner priors {F('rc5.joint.k10.a.mid.pol')*100:.0f} % policy / {F('rc5.joint.k10.a.mid.aud')*100:.0f} % audited. Gated by the afterburner bench and the rating test; nose and inlet band +/-30-50 N."))
         elif rev == "G1":
             pd = F("gd.bill.mid"); pm = F("g.pdash.1p1.h9"); sg = lambda p: "MET" if p >= 0.9 else ("GATED" if p >= 0.5 else "NOT MET")
             out.append(dict(id="R3", text=f"Mach 1.05 dash at 8 to 9 km with T/D above 1 (project owner choice, {RL})", src="Project owner 2026-12-22", ev=["revg", "performance"], status=sg(pd),
@@ -34,7 +34,7 @@ def REQS(F, exists, rev="G1"):
     out.append(dict(id="R6", text="Afterburner (reheat) option that can be manufactured", src="Project owner 2026-12-22", status=("GATED" if G else ("OPTION" if exists("prop:propulsion/reheat/HANDOFF.md") else "OPEN")), ev=["revg", "propulsion"] if G else ["propulsion"],
         detail=(f"2000 K dash reheat module is in the {RL} baseline bill ({'ABM-1 127 mm module, 26 mm gutter, staged fuel, R-lite 2.96 kg (G16, rc2c)' if rev == 'G2' else ('M6 0.7 m duct, 3.32 kg incl. relight and controller' if rev == 'G1' else '3.70 kg module')}); needs the afterburner bench test (flame, wall, efficiency are assumed priors until then)" if G else "dash-only reheat designed as option, not in baseline mass (PR #82)")))
     out.append(dict(id="R7", text="Keep cutting weight as the design matures", src="Project owner 2026-12-22", ev=["mass"], status="ONGOING", detail="weight tracker with owners and gates in docs/revF/WEIGHT_TRACKER.md"))
-    out.append(dict(id="R8", text="Mission fuel fits the tank (dash, return, reserve)", src="Mission profile", ev=["mass", "performance"], status=("MET (THIN)" if G else "NOT MET"), detail=(f"rc4: tank {F('g2c.tank'):.2f} kg = six-DOF fuel 4.49 kg at k 1.24 (6 % rating, 20 s burn; extrapolated, 100-run Monte-Carlo pending) + 0.15 ground + 0.30 reserve (REV_G2_RC4.md)" if rev == "G2" else f"tank {F('fuel.tank'):.1f} kg; six-DOF 07:45Z burns 5.0 kg to Mach 1.05 at 9 km and the racetrack needs 5.4 to 6.0 kg (REV_G0.md, MASS_BASIS.md); reheat duration 13 s vs 30 s budget is disputed" if G else f"tank {F('fuel.tank'):.1f} kg; six-DOF (PR #80) needs 5.4 to 5.9 kg")))
+    out.append(dict(id="R8", text="Mission fuel fits the tank (dash, return, reserve)", src="Mission profile", ev=["mass", "performance"], status=("MET (THIN)" if G else "NOT MET"), detail=(f"rc5: tank {F('g2c.tank'):.2f} kg (six-DOF burn 4.19 kg at k 1.0, 4.27 kg at k 1.1, 6 % rating, 20 s; fuel P90 about 5.05 kg pending the flare retune and fuel Monte-Carlo; REV_G2_RC5.md)" if rev == "G2" else f"tank {F('fuel.tank'):.1f} kg; six-DOF 07:45Z burns 5.0 kg to Mach 1.05 at 9 km and the racetrack needs 5.4 to 6.0 kg (REV_G0.md, MASS_BASIS.md); reheat duration 13 s vs 30 s budget is disputed" if G else f"tank {F('fuel.tank'):.1f} kg; six-DOF (PR #80) needs 5.4 to 5.9 kg")))
     out.append(dict(id="R9", text="Takeoff and landing speeds suit an RC runway", src="Design target 110 to 125 kt", ev=["gear"], status="NOT MET", detail=f"approach {F('app.kt'):.0f} kt; six-DOF liftoff 160 to 170 kt; no-chute roll {F('gear.roll')*3.281:,.0f} ft"))
     out.append(dict(id="R10", text="Flutter speed margin (project criterion ratio 1.15, ASSUMED)", src="Aeroelastics workstream", ev=["aeroelastics"], status="MET" if F("flutter.min") >= 1.15 else "NOT MET", detail=f"minimum {RL + ' chain' if G else 'Rev F'} ratio {F('flutter.min'):.2f}; GVT pending"))
     out.append(dict(id="R11", text="Cost and program time for a team of 3, Monte-Carlo and sensitivity", src="Project owner 2026-12-22", ev=["cost"], status="DELIVERED" if exists("cost:cost/chapter.json") else "OPEN", detail="PR #84 cost and schedule estimate with Monte-Carlo and sensitivity (see section 19)"))

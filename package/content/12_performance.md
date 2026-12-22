@@ -9,32 +9,33 @@ blurb: Excess thrust and T/D for the P550 with reheat and a 6 % rating, the alti
 links: [mass, gear, propulsion, revg]
 reqs: [R3]
 ---
-::key Dash and joint, Mach 1.05 at 8 km | UNDER REVIEW (rc5)
-::key Last booked (rc2c, history), 6 % rating / R-lite, mid Reynolds | {{g2c.dash.a.h8.mid}} / {{g2c.dash.b.h8.mid}}
-::key Chain drag at 8 km / 9 km, clean airframe (rc2c, under review) | {{g2c.D8}} / {{g2c.D9}}
-::key Dash mass, Rev G.2 provisional chain file | {{g2.mass.dash}}
-::status The performance numbers are under review. The theory in 12.1 to 12.3 stands. The dash probabilities derived from the CFD-recalibrated chain (rc2c and rc4) are not headline numbers until Rev G.2 rc5, because a share of the 3-D Euler pressure drag that calibrated the chain was suction on closed blunt bases. 12.0 states the story so far and holds empty slots for the corrected values; 12.5 to 12.10 are the earlier G.1 and G.2-provisional analyses, kept as labelled history, and every dash figure in them was optimistic because the old chain under-predicted drag (357 N against 440 N in the first clean-G.0 CFD).
+::key Dash drag, 8 km, Mach 1.05, booked / expected / band top | {{rc5.drag8}} / {{rc5.drag8exp}} / {{rc5.drag8top}}
+::key P(dash), 6 % rating / R-lite, mid Reynolds, k 1.0 | {{rc5.dash.a.mid}} / {{rc5.dash.b.mid}}
+::key Joint with mass and burner priors, policy / audited | {{rc5.joint.k10.a.mid.pol}} / {{rc5.joint.k10.a.mid.aud}}
+::key Chain drag, 8 km (rc2c recalibration, withdrawn) | {{g2c.D8}}
+::status Rev G.2 rc5: with the CAD jet-on 3-D Euler drag the Mach 1.05 dash at 8 km has probability {{rc5.dash.a.mid}} at the booked drag (k 1.0) and {{rc5.dash.k11.a.mid}} at k 1.1; the joint with the mass rule and the burner priors is {{rc5.joint.k10.a.mid.pol}} (policy growth) and {{rc5.joint.k10.a.mid.aud}} (audited). The theory in 12.1 to 12.3 stands. The rc2c to rc4 dash figures (31 to 63 %) used a chain recalibrated to CFD that contained closed-base suction, and 12.5 to 12.10 are earlier G.1 and G.2-provisional analyses on the old chain, kept as labelled history.
 
-## 12.0 Rev G.2 rc2c to rc4: the drag story and what the dash probability is today
+## 12.0 Rev G.2 rc5: the drag story and the dash probability
 
-<b>What was found.</b> The first 3-D Euler runs of the clean airframe at Mach 1.05, 9 km gave {{g2c.drag_g0}} for Rev G.0 and {{g2c.drag_f2}} for Rev F.2, against {{g2c.drag_oldchain}} in the fast chain. The chain's body wave drag came from a stale Rev D table (103 N against 215 N in CFD), and wing, fin and canard interference was about 98 N above the chain. The chain was recalibrated with a x{{g2c.drag_scale}} factor on its transonic increment (rc2), which raised the chain drag to {{g2c.D9}} at 9 km and {{g2c.D8}} at 8 km, and the dash probability fell for every revision.
+<b>What was found.</b> The first 3-D Euler runs of the clean airframe at Mach 1.05, 9 km gave {{g2c.drag_g0}} for Rev G.0 and {{g2c.drag_f2}} for Rev F.2, against {{g2c.drag_oldchain}} in the fast chain (whose body wave drag came from a stale Rev D table, 103 N against 215 N in CFD). The chain was recalibrated with a x{{g2c.drag_scale}} factor (rc2), which raised the chain drag to {{g2c.D9}} at 9 km and {{g2c.D8}} at 8 km and cut the dash probability for every revision.
 
-<b>What the review found next.</b> A second CFD thread traced 163.7 N of the 383.6 N pressure drag on a CAD G.2 case to the flat end cap of the plume stand-in solid, an artefact. Re-checking the earlier cases, the G.0 aft-closure drag is mostly real boat-tail wave drag (58 N on the steep casing taper), only 9.2 N is nose-lip artefact, and the restated pressure drag is 279 N (G.0) and 303 N (F.2). A refit gives a scale of about 1.83 against 1.87, but the G.2 reheat-on run has not been done, so the calibration, every k value and every dash and joint number stays under review (source: docs/revG/REV_G2_RC4.md, 13:15Z and 13:25Z entries).
+<b>What the review found next.</b> A second CFD thread traced 163.7 N of the 383.6 N pressure drag on a CAD G.2 case to the flat end cap of the plume stand-in solid, an artefact, and part of the G.0 and F.2 totals was closed-base suction too (G.0 restated 279 N, F.2 303 N). The calibration was therefore withdrawn. Rev G.2 rc5 takes the drag from the CAD jet-on CFD instead.
 
-<b>Method of the dash probability (unchanged).</b> P(dash) is the fraction of Monte-Carlo draws in which thrust over drag at Mach 1.05 clears the break-even drag factor from the six-DOF (at least 5 s above Mach 1.02 within the 20 s burn): k<sub>BE</sub> = {{rc4.kBE}} for the 6 % rating, and 1.40 (assumed; 1.34 lower bound) for R-lite. Thrust draws combine the engine deck, cycle ratio, reheat realisation (triangular 0.75, 0.92, 1.08), the rating law, a Reynolds-index loss and the R-lite adds; drag is scaled by N(1, 0.06). The joint multiplies by P(MTOW ≤ 25 kg) and by flame 0.85, wall 0.99 and efficiency 0.92 (rig priors).
+<b>rc5 drag buildup (8 km, Mach 1.05).</b> Airframe pressure drag from CFD with the jet exhaust modelled: 213 N booked, 200 N expected (band ±30 to 50 N for nose and inlet); chain friction 166 N; externals 30 N (spine 15, main-gear fairing 15, chute 0.5). Total {{rc5.drag8}} booked (k 1.00), {{rc5.drag8exp}} expected (k 0.96), {{rc5.drag8top}} at the top of the band (k 1.12). The dry acceleration case (227 + 166 + 30 = 424 N) is k 1.03 (source: docs/revG/REV_G2_RC5.md).
 
-<b>Last booked values, history only (8 km, mid Reynolds loss).</b> rc2c, static T/D: 6 % rating {{g2c.dash.a.h8.mid}}, R-lite {{g2c.dash.b.h8.mid}}; at 9 km {{g2c.dash.a.h9.mid}} and {{g2c.dash.b.h9.mid}}. rc4, six-DOF criterion: {{rc4.dash.a.none}} / {{rc4.dash.a.mid}} / {{rc4.dash.a.full}} (6 %, none / mid / full) and {{rc4.dash.b.none}} / {{rc4.dash.b.mid}} / {{rc4.dash.b.full}} (R-lite, k<sub>BE</sub> 1.40). Joint with the mass rule and rig priors, audited growth, mid: {{rc4.joint.a.mid.aud}} and {{rc4.joint.b.mid.aud}}; policy growth {{rc4.joint.a.mid.pol}} and {{rc4.joint.b.mid.pol}}.
+<b>Method of the dash probability (unchanged).</b> P(dash) is the fraction of Monte-Carlo draws in which thrust over drag clears the break-even drag factor from the six-DOF (at least 5 s above Mach 1.02 within the 20 s burn): k<sub>BE</sub> = {{rc4.kBE}} for the 6 % rating and 1.40 (assumed) for R-lite. Thrust draws combine the engine deck, cycle ratio, reheat realisation (triangular 0.75, 0.92, 1.08), the rating law, a Reynolds-index loss and the R-lite adds; drag is scaled by N(1, 0.06). The joint multiplies by P(MTOW ≤ 25 kg) and by flame 0.85, wall 0.99 and efficiency 0.92 (rig priors).
 
-| Slot for Rev G.2 rc5 | Value |
-|---|---|
-| Clean drag, Mach 1.05, 8 km / 9 km | {{rc5.drag8}} / {{rc5.drag9}} |
-| Transonic increment scale | {{rc5.kscale}} |
-| P(dash), 6 % rating / R-lite, mid Reynolds | {{rc5.dash.a.mid}} / {{rc5.dash.b.mid}} |
-| Joint with mass, flame, wall, efficiency | {{rc5.joint.a.mid}} / {{rc5.joint.b.mid}} |
+| Case (8 km, mid Reynolds) | Dash | Joint policy / audited |
+|---|---|---|
+| 6 % rating, k 1.00 (booked) | {{rc5.dash.k10.a.mid}} | {{rc5.joint.k10.a.mid.pol}} / {{rc5.joint.k10.a.mid.aud}} |
+| 6 % rating, k 1.10 | {{rc5.dash.k11.a.mid}} | {{rc5.joint.k11.a.mid.pol}} / {{rc5.joint.k11.a.mid.aud}} |
+| 6 % rating, k 1.24 (old chain clean, bound) | {{rc5.dash.k124.a.mid}} | {{rc5.joint.k124.a.mid.pol}} / {{rc5.joint.k124.a.mid.aud}} |
+| R-lite, k 1.00 | {{rc5.dash.k10.b.mid}} | {{rc5.joint.k10.b.mid.pol}} / {{rc5.joint.k10.b.mid.aud}} |
+| R-lite, k 1.24 | {{rc5.dash.k124.b.mid}} | {{rc5.joint.k124.b.mid.pol}} / {{rc5.joint.k124.b.mid.aud}} |
 
-Indicative values from the coordinator (2026-12-22 15:11Z), NOT booked, to be replaced by rc5: with the jet exhaust modelled, dash drag at Mach 1.05, 8 km is about 396 N expected and 409 N booked, against 510 N from the earlier recalibration; dash probability 96 to 100 %; joint probability 41 to 46 % on policy growth and 61 to 65 % on audited growth at the 6 % rating.
+<b>History, superseded.</b> rc2c, static T/D on the recalibrated chain, 8 km mid Reynolds: 6 % rating {{g2c.dash.a.h8.mid}}, R-lite {{g2c.dash.b.h8.mid}}; rc4 six-DOF criterion on the same chain: {{rc4.dash.a.mid}} and {{rc4.dash.b.mid}}.
 
-Drag-reduction experiments (thread "Cut transonic drag with CFD experiments", /mnt/project-files/cfd_dragcut/): one baseline run exists (Euler pressure drag 384 N at Mach 1.05, 8 km on the CAD G.2 geometry, which includes the artefact cap); the variants are pending (see section 5).
+<b>Still open.</b> Nose and inlet band, flow-through inlet case, Mach sweep for dry acceleration through Mach 1.0, fitted-skin CFD, fairing 15 N, 9 km (not run on rc5), R-lite break-even. Drag-reduction experiments (thread "Cut transonic drag with CFD experiments", /mnt/project-files/cfd_dragcut/): one baseline run exists (Euler pressure drag 384 N on the CAD G.2 geometry including the artefact cap); variants are pending (section 5).
 
 ## 12.1 Governing relation
 

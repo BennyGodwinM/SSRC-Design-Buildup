@@ -1,0 +1,7 @@
+tbase 1.1
+tatt 1.1 0 4
+tctl 1.1 0 elev10 elevon=10
+tctl 1.1 0 ail10 aileron=10
+tctl 1.1 0 rud10 rudder=10
+tatt 1.1 4 0
+tatt 1.1 -2 0

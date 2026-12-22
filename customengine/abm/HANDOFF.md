@@ -14,3 +14,6 @@ Note: abm/ scripts import customengine modules via sys.path; `sweep.py` in custo
 
 ## Round 3.5 (12:10Z)
 HTML renders: `python3 build_html.py` -> SSRC1_ABM_Design_Report_G2.html (REPORT_ABM + R2 + R3, US units added in parentheses by regex, key-figures table) and SSRC1_ABM_Build_Pack_G2.html (buildpack/*.md + BOM). New: buildpack/70_NOZZLE_CV_TEST.md (cold-flow scale nozzle at NPR 3-4, about $2.2-2.8k, 2-3 weeks) because the stand (NPR 1.15) cannot prove Cv 0.99 or C-D. FIG G.3 general arrangement added (g2_geometry.py). Rerun g2_geometry.py then build_html.py after any dimension change. Remaining: owner/CAD to confirm 2 mm skin tolerance; Gate A/B not run.
+
+## Round 3.6 (12:30Z)
+Burn duration and lighting (R3.5, burn_time.py): 0.5 mm liner holds 25 s at 2000 K if the outer layer stays unfuelled (hot 1321 K); extra fuel +0.09 kg (20 s) / +0.17 kg (25 s); w>0.85 breaks it. Rating: 6 % from light-off, 8 % only for the dash (about 10 s); full-burn 8 % life cost unquantified. Lighting at M0.9 8 km: P(hold) 0.83-0.87 with rating on, needs about 50 % fuel at light-off (not 15 %), 9-10 km marginal. FIRST OPEN ITEM: re-run controller sequence C5 with 50 % light-off fuel and check hard-light in Gate A; late-fuelling/2100 K fallback incompatible with a 20-25 s burn.

@@ -14,3 +14,5 @@ for burn in (15., 20., 25.):
         out[f"{int(burn)}|{int(lim)}"] = dict(mass_kg=L.liner_mass(tx), segs=segs, peak_0p5=float(pk[0.5].max()), peak_0p8=float(pk[0.8].max()), peak_1p0=float(pk[1.0].max()), uniform_mass={t: L.liner_mass([t]*len(x)) for t in (0.5, 0.8, 1.0)})
     fuel = 0.0174*burn; out[f"{int(burn)}|fuel_kg"] = fuel
     print(int(burn), "s: fuel", round(fuel, 3), "kg;", {k: (round(v["mass_kg"], 2), v["segs"], round(v["peak_0p5"]), round(v["peak_1p0"])) for k, v in out.items() if k.startswith(str(int(burn))+"|1")}, flush=True)
+
+json.dump(out, open("out/burn_time.json", "w"), indent=1, default=float)

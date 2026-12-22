@@ -1,0 +1,12 @@
+{"_doc":"Review of gear d2 kinematics (CAD thread proposal B: skew-axis swing + 17 deg hub knuckle). Screening, ASSUMED loads.",
+"geometry":"rigid rotation keeps the 66 deg leg-to-axle angle; rise out of the root plane = L sin(24 - knuckle): L 0.383, no knuckle 0.156 m; knuckle 17 deg 0.047 m (fits 0.04-0.05); L 0.30 with pivot lowered: knuckle 12 deg gives 0.047",
+"knuckle_loads_ultimate":{"vertical_N":589,"side_N":235,"resultant_N":635,"pin":"5 mm steel, double shear 16 MPa","side_moment_Nm":6.0,"latch_force_N":200,"note":"vertical load passes through the knuckle axis (axis along x through the axle centre), so the hard stop and latch carry only side and spin-up moments; the leg load path is unchanged"},
+"mass_kg":{"knuckle_hinge_stop_latch_cam_link_per_leg":0.025,"pair":0.05,"half_round_cover_14mm":0.012,"already_booked_skew_unit_downlock_clevis":0.04,"gear_plus_chute_d_modified":1.99,"at_2.7_sink":2.05},
+"parts_per_leg":"about 12 (pivot housing, oleo outer, rod, knuckle block, pin, stop, latch pawl, cam link, down-lock strut, clevis, uplock hook, fasteners)",
+"failure":"unlatched knuckle folds the wheel inward on landing: loss of a leg. Needs a positive mechanical stop and an over-centre latch with a limit switch; test: 589 N plus 235 N side cycle test 50 retractions",
+"alternatives":{"A telescoping leg":"collapse 0.383 to <0.10 m = 0.28 m, but oleo gives only 0.15-0.19 m: needs a second telescoping stage, +0.08 kg, rejected",
+"C outboard stub, pivot y 0.16":"splay 13 deg, knuckle 0-6 deg; stub bending 41 N m on 0.07 m offset, +0.03 kg, +1 cm2 frontal, external",
+"D 5 deg camber + 12 deg knuckle":"tire wear and handling penalty, saves 0.01 kg",
+"E wheel on edge in deeper bulge":"54 mm deep x 39 wide at 24 deg tilt: ~15 cm2 each, rejected",
+"trailing link":"does not change the leg-to-axle angle; no help"},
+"recommendation":"B, with the pivot lowered to the body underside (z about -0.08, leg 0.30 m) so the knuckle can be 12 deg"}

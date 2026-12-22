@@ -1,0 +1,125 @@
+{
+ "nominal_kg": 27.522055409377906,
+ "base": {
+  "p50": 27.63964113692967,
+  "p80": 27.967577799131163,
+  "p_le_25": 0.0
+ },
+ "next_levers": [
+  {
+   "id": "N-a",
+   "text": "ER-150 retracts instead of ER-200 (vendor confirms rating 20 kg vs 22.9 kg landing mass)",
+   "kg": 0.34,
+   "p": 0.35,
+   "source": "gear PR #81 (1.75 vs 2.09 kg)"
+  },
+  {
+   "id": "N-b",
+   "text": "Engine shutdown for the glide (airstart needed): fuel 5.2 -> 4.45 kg",
+   "kg": 0.75,
+   "p": 0.4,
+   "source": "propulsion PR #82"
+  },
+  {
+   "id": "N-c",
+   "text": "Reserve and pattern policy: cut 60 s idle to 30 s, reserve to 0.10 kg",
+   "kg": 0.3,
+   "p": 0.5,
+   "source": "mission PR #37 ladder (L3 0.25 kg)"
+  },
+  {
+   "id": "N-d",
+   "text": "Delete the two down tip fins (-37 N drag, tail scrape set by them)",
+   "kg": 0.15,
+   "p": 0.4,
+   "source": "structlight LEVERS #9"
+  },
+  {
+   "id": "N-e",
+   "text": "Delete engine-bay side hatches",
+   "kg": 0.17,
+   "p": 0.5,
+   "source": "structlight LEVERS #10"
+  },
+  {
+   "id": "N-f",
+   "text": "Weigh-as-built: growth allowance falls as rows move from ASSUMED/EST to weighed/vendor (about 40 % of today's 0.77 kg)",
+   "kg": 0.3,
+   "p": 0.6,
+   "source": "massprops GROWTH policy"
+  },
+  {
+   "id": "N-g",
+   "text": "Engine 11.00 kg datasheet confirmed by weighing (bill already uses 11.00; 11.35 risk removed)",
+   "kg": 0.0,
+   "p": 1.0,
+   "source": "propulsion"
+  },
+  {
+   "id": "N-h",
+   "text": "Engine length 0.444 m confirmed: fuselage 0.1 m shorter",
+   "kg": 0.1,
+   "p": 0.5,
+   "source": "propulsion; datasheet silent"
+  },
+  {
+   "id": "N-i",
+   "text": "Drop FPV (DJI unit rated 40 C vs 52 C skin) and its 21700 pack growth",
+   "kg": 0.21,
+   "p": 0.5,
+   "source": "avionics PR #78 update"
+  },
+  {
+   "id": "N-j",
+   "text": "Drop the pod rim caps by carrying the cut-out in the pod structure",
+   "kg": 0.12,
+   "p": 0.6,
+   "source": "structlight CANARD_F2.md"
+  },
+  {
+   "id": "N-k",
+   "text": "Fuel shell bump instead of volume: smaller fuel load via better profile (needs sim)",
+   "kg": 0.2,
+   "p": 0.3,
+   "source": "six-DOF PR #80"
+  }
+ ],
+ "all_succeed_kg": 24.999641136929668,
+ "expected_saving_kg": 1.181,
+ "with_next_levers": {
+  "p50": 26.474910390492006,
+  "p80": 26.999657826031846,
+  "p_le_25": 0.009325,
+  "p_le_26": 0.2365
+ },
+ "spiral_factor": 1.12,
+ "engines": [
+  {
+   "engine": "Baseline JetCat P1000 (dry)",
+   "mass_F2_basis_kg": 27.63964113692967,
+   "TD_M1p1_4km": 1.090955923824853,
+   "TD_M1p02_4km": 1.170807743994204,
+   "TD_M1p02_5km": 1.223108279607892,
+   "mission_closes": true,
+   "body_area_scale": 1.0
+  },
+  {
+   "engine": "P1000 + reheat module (1450 K)",
+   "mass_F2_basis_kg": 30.345681508397874,
+   "TD_M1p1_4km": 1.333897122235177,
+   "TD_M1p02_4km": 1.4167177996079159,
+   "TD_M1p02_5km": 1.4776004885313483,
+   "mission_closes": true,
+   "body_area_scale": 1.0
+  },
+  {
+   "engine": "P550 + reheat module",
+   "mass_F2_basis_kg": 22.256376914930485,
+   "TD_M1p1_4km": 0.843015067525262,
+   "TD_M1p02_4km": 0.8937191846731724,
+   "TD_M1p02_5km": 0.9332722820700531,
+   "mission_closes": false,
+   "body_area_scale": 0.744524095261719
+  }
+ ]
+}

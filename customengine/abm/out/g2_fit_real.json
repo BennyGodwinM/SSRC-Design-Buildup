@@ -1,0 +1,66 @@
+{
+ "V1 as booked: diffuser 0.20, burner 0.40, nozzle 0.12 (exit 1.85)": {
+  "blanketed": {
+   "worst_margin_mm": -1.3615116279069923,
+   "x_worst": 2.45,
+   "x_end": 2.5700000000000003
+  },
+  "bare_nozzle": {
+   "worst_margin_mm": -1.3615116279069923,
+   "x_worst": 2.45,
+   "x_end": 2.5700000000000003
+  }
+ },
+ "V2 diffuser 0.15, burner 0.40, nozzle 0.17": {
+  "blanketed": {
+   "worst_margin_mm": -1.4210854715202004e-14,
+   "x_worst": 2.077,
+   "x_end": 2.5700000000000003
+  },
+  "bare_nozzle": {
+   "worst_margin_mm": -1.4210854715202004e-14,
+   "x_worst": 2.077,
+   "x_end": 2.5700000000000003
+  }
+ },
+ "V3 diffuser 0.12, burner 0.40, nozzle 0.20": {
+  "blanketed": {
+   "worst_margin_mm": -1.4210854715202004e-14,
+   "x_worst": 2.077,
+   "x_end": 2.5700000000000003
+  },
+  "bare_nozzle": {
+   "worst_margin_mm": -1.4210854715202004e-14,
+   "x_worst": 2.077,
+   "x_end": 2.5700000000000003
+  }
+ },
+ "V4 diffuser 0.20, burner 0.35, nozzle 0.17 (short burner)": {
+  "blanketed": {
+   "worst_margin_mm": -1.4210854715202004e-14,
+   "x_worst": 2.077,
+   "x_end": 2.5700000000000003
+  },
+  "bare_nozzle": {
+   "worst_margin_mm": -1.4210854715202004e-14,
+   "x_worst": 2.077,
+   "x_end": 2.5700000000000003
+  }
+ },
+ "V5 booked, exit plane 1.78": {
+  "blanketed": {
+   "worst_margin_mm": -1.4210854715202004e-14,
+   "x_worst": 2.077,
+   "x_end": 2.5
+  },
+  "bare_nozzle": {
+   "worst_margin_mm": -1.4210854715202004e-14,
+   "x_worst": 2.077,
+   "x_end": 2.5
+  }
+ },
+ "V1 max shortfall (blanketed), x": [
+  2.45,
+  1.361511627906978
+ ]
+}

@@ -5,8 +5,10 @@ import math
 
 START = "2026-12-28"          # Monday, week 0 of the schedule
 LEVELS = ["L", "F"]
-OPTS = [("D-L", "D", "L", "Dry engine, lean test"), ("D-F", "D", "F", "Dry engine, full test"),
-        ("A-L", "A", "L", "Afterburner, lean test"), ("A-F", "A", "F", "Afterburner, full test")]
+OPTS = [("D-L", "D", "L", "Dry engine, lean test, 1 airframe", 1), ("D-F", "D", "F", "Dry engine, full test, 2 airframes", 2),
+        ("A-L", "A", "L", "Afterburner, lean test, 1 airframe", 1), ("A-F", "A", "F", "Afterburner, full test, 2 airframes", 2)]
+AIRGROUPS = ("Materials", "Outsourced", "Avionics", "Gear")   # rows scaled by number of airframe sets: qty = qL + (A-1)*(qF-qL)
+AIRTASKS = ("T30", "T31", "T32", "T33", "T34")                 # hours scaled the same way
 EUR = 1.17   # EUR->USD, ASSUMED
 
 # geometry inputs (Rev F.1 working values; flow into prepreg and foam quantities)
@@ -31,7 +33,7 @@ U = {  # source URLs
  "labjack": "https://labjack.com (T7-Pro; per rig workbook A02)",
  "rig": "propulsion/rig/SSRC1_RevE_Rig_Workbook.xlsx (PR #82), Parts list sheet; price basis ESTIMATE in that workbook",
  "reheat": "propulsion/reheat/build_reheat.py COTS table (PR #82); all ESTIMATE", "mfg": "mfg/build_mfg.py (Rev E.3 plan, PR #33); CLASS", "av": "avionics_f/PARTS.md (PR #78)",
- "gear": "gear_f/HANDOFF.md concept H (PR #81)", "walbro": "https://zoro.com/walbro-walbro-wfpgsl392-gsl-electric-fuel-pump-inline-255-lph-10-mm-x-1-female-inlet-outlet-gas-wfpgsl392/i/G904026936", "pololu": "https://www.pololu.com/product/2858", "n3": "https://www.dji.com/media-center/announcements/dji-release-goggles-n3-us", "es900": "https://www.racedayquads.com/products/happymodel-es900rx-receiver-for-expresslrs",
+ "gear": "gear_f/HANDOFF.md concept H (PR #81)", "walbro": "https://zoro.com/walbro-walbro-wfpgsl392-gsl-electric-fuel-pump-inline-255-lph-10-mm-x-1-female-inlet-outlet-gas-wfpgsl392/i/G904026936", "er200m": "https://fanjetsusa.com/product/jp-hobby-er-200-15mm-alloy-electric-retract-85/", "chute": "https://shop.fruitychutes.com (fixed-wing recovery bundle $402.27, per gear_f/SSRC1_RevF_Gear_Workbook.xlsx)", "pololu": "https://www.pololu.com/product/2858", "n3": "https://www.dji.com/media-center/announcements/dji-release-goggles-n3-us", "es900": "https://www.racedayquads.com/products/happymodel-es900rx-receiver-for-expresslrs",
  "gsa": "https://fedpayscale.org/per-diem/2027/california/bakersfield-ridgecrest/ (GSA FY2027, Bakersfield/Ridgecrest: lodging $164, M&IE $74 per person per day)", "er200": "https://fanjetsusa.com/product/jp-hobby-er-200-full-set-with-brakes-skymaster-pc-21-2-28m-controller", "dfm": "structlight/DFM.md (PR #76)", "none": "no vendor page; judgement",
 }
 D1, D2 = "2026-12-22", "2026-12-21"
@@ -91,8 +93,8 @@ BOM = [
  R("AV03", "Avionics", "ELRS 900 MHz receiver Happymodel ES900RX (sold out at read time)", "Race Day Quads", "ES900RX", 2, 3, 19.49, None, "SOURCED", "es900", D1, (1, 2, 4), "COTS"),
  R("AV04", "Avionics", "ELRS 2.4 GHz receiver Happymodel EP1", "Happymodel dealers", "EP1", 1, 2, 15, None, "CLASS", "av", D1, (1, 2, 4), "COTS"),
  R("AV05", "Avionics", "Servo 9imod BLS-HV70KG-180 (canard x2, inboard elevon x2; spares in full)", "HobbyKing", "SKU 1039750011", 4, 6, 57.99, None, "SOURCED", "hv70", D1, (1, 2, 4), "COTS", note="Backlash unpublished; bench BT-01 decides. Price shows promo code; list may differ."),
- R("AV06", "Avionics", "Servo Volz DA 15-N-12-BLDC-250 (outboard elevons)", "Volz via UST / dealers", "DA 15-N-12-BLDC-250", 2, 3, 900, None, "ASSUMED", "volz", D1, (4, 8, 14), "COTS", note="No public price; quote needed. Fallback Volz DA 26."),
- R("AV07", "Avionics", "Li-ion cell Molicel INR21700-P42A (7S packs, 2 + spare in full)", "18650 Battery Store", "INR-21700-P42A", 12, 24, 6.99, None, "SOURCED", "p42", "2026-12-21", (1, 3, 8), "COTS", note="Sold out at read time. HAZMAT shipping not in price."),
+ R("AV06", "Avionics", "Servo Volz DA 15-N-12-BLDC-250 (outboard elevons and chute door, Rev F.2)", "Volz via UST / dealers", "DA 15-N-12-BLDC-250", 2, 3, 900, None, "ASSUMED", "volz", D1, (4, 8, 14), "COTS", note="No public price; quote needed. Fallback Volz DA 26."),
+ R("AV07", "Avionics", "Li-ion cell Molicel INR21700-P42A (avionics 2 x 3S + dedicated engine 4S, Rev F.2)", "18650 Battery Store", "INR-21700-P42A", 10, 16, 6.99, None, "SOURCED", "p42", "2026-12-21", (1, 3, 8), "COTS", note="Sold out at read time. HAZMAT shipping not in price."),
  R("AV08", "Avionics", "Pack assembly: nickel strip, BMS, wire, shrink, spot-weld hire", "assorted", "-", 1, 2, 120, None, "CLASS", "av", D1, (1, 2, 3), "COTS"),
  R("AV09", "Avionics", "Pololu D24V22F5 5.3 V regulator", "Pololu", "D24V22F5", 2, 3, 26.95, None, "SOURCED", "pololu", "2026-12-21", (1, 1, 3), "COTS"),
  R("AV10", "Avionics", "Custom PDB (LTC4359) and air-data node boards (MS5803-14BA x4): PCB fab + parts", "PCB fab + DigiKey", "LTC4359, MS580314BA01-00", 1, 2, 260, None, "CLASS", "av", D1, (2, 3, 6), "Custom"),
@@ -107,11 +109,13 @@ BOM = [
  R("AV19", "Avionics", "HIL bench: spare flight controller, servo test fixture, scope time", "assorted", "-", 1, 1, 600, None, "CLASS", "mfg", D1, (1, 2, 4), "COTS"),
  R("AV20", "Avionics", "Independent 50 Hz GNSS loggers x2 for M&V; chase camera", "assorted", "-", 1, 1, 400, None, "CLASS", "none", D1, (1, 2, 4), "COTS"),
  # ---- gear (concept H)
- R("G01", "Gear", "JP Hobby ER-150 retract, 15 mm leg socket, 85 deg (rated 20 kg; landing mass 22.9 kg: confirm)", "turbines-rc.com", "JPH-ER-150-15mmL(O)85", 3, 5, 124.00, None, "SOURCED", "er150", "2026-12-20", (1, 2, 4), "COTS", note="Page marked 'last items'."),
- R("G02", "Gear", "JP Hobby ER-150 V-1B tricycle controller and brake module (out of stock at read time)", "Gator RC", "ERBC-150-V-1B", 1, 2, 54.95, None, "SOURCED", "erbc", D1, (3, 6, 12), "COTS"),
+ R("G01", "Gear", "JP Hobby ER-200 retract, 15 mm leg socket, 85 deg (rated 30 kg), 234 g (Rev F.2)", "FanJets USA", "JPH-ER-200-15mmL(O)85", 3, 5, 179.99, None, "SOURCED", "er200m", D1, (1, 3, 8), "COTS", note="Rev F.2 replaced the ER-150 (rated 20 kg) after landing mass exceeded its rating."),
+ R("G02", "Gear", "JP Hobby ER-200 V1-D tricycle retract controller and brake module (price from the ER-150 V-1B listing, out of stock)", "Gator RC", "ERBC-150-V-1B / ER-200 V1-D", 1, 2, 54.95, None, "SOURCED", "erbc", D1, (3, 6, 12), "COTS"),
  R("G03", "Gear", "Brake wheels 82.5 mm with magnetic brakes (F-16 1/7 class) x2", "JP Hobby dealers", "JPH-EROLEB-150-FT-F-16-1/7 class", 1, 2, 320, None, "CLASS", "gear", D1, (1, 3, 6), "COTS"),
- R("G04", "Gear", "Nose wheel 50 mm and steering servo", "hobby", "-", 1, 2, 70, None, "CLASS", "gear", D1, (1, 2, 3), "COTS"),
- R("G05", "Gear", "CFRP leg tube 15 mm OD x 2 mm, steel rotor discs, elastomer dampers, brackets", "tube supplier + machine", "-", 1, 2, 160, None, "CLASS", "gear", D1, (1, 2, 4), "Custom", note="No COTS strut rated 4 g at 25 kg found (PR #81)."),
+ R("G04", "Gear", "Nose wheel 50 mm", "JP Hobby dealer", "RFQ", 1, 2, 40, None, "CLASS", "gear", D1, (1, 2, 4), "COTS"),
+ R("G05", "Gear", "Custom main oleo struts, 90 mm stroke (7075 tube, COTS seals and valve), steel rotors, nose fork, brackets", "hobby lathe/mill", "cad_input.json", 1, 2, 330, None, "CLASS", "gear", D1, (1, 3, 6), "Custom", note="No COTS strut rated 4 g at 25 kg found (PR #81); oleo custom in Rev F.2."),
+ R("G06", "Gear", "Drag chute bundle: canopy, bag, pilot chute (Rev F.2)", "Fruity Chutes", "fixed-wing recovery bundle", 1, 2, 402.27, None, "SOURCED", "chute", D1, (1, 3, 8), "COTS", note="Canopy size for CdA 0.4 m2 and 105 kt rating NOT verified (gear_f workbook)."),
+ R("G07", "Gear", "Chute riser (Spectra 1.5 m, 3 kN swivel) and 12-16 g release servo", "rigging supplier / hobby", "generic", 1, 2, 65, None, "CLASS", "gear", D1, (1, 1, 3), "COTS"),
  # ---- test rig (PR #82)
  R("R01", "Thrust rig", "Loadstar RAS1-500S S-beam load cell, 500 lbf (x2, parallel)", "Jameco / Loadstar", "RAS1-500S-S-C", 2, 2, 499, None, "SOURCED", "loadstar", D2, (1, 2, 4), "COTS"),
  R("R02", "Thrust rig", "LabJack T7-Pro DAQ", "LabJack", "T7-Pro", 1, 1, 850, None, "SOURCED", "labjack", D2, (1, 2, 3), "COTS"),
@@ -127,8 +131,8 @@ BOM = [
  R("X08", "Test articles", "Gear drop and retraction cycling rig, brake test", "-", "-", 1, 1, 250, 600, "CLASS", "mfg", D1, (1, 2, 3), "Custom"),
  R("X10", "Test articles", "Weight and CG, pendulum for Iyy (uses cradle T10)", "-", "-", 1, 1, 100, 300, "CLASS", "mfg", D1, (1, 1, 2), "Custom"),
  # ---- operations
- R("F01a", "Flight ops", "Lodging and meals for 3 people, per test day (GSA FY2027 Ridgecrest: $164 + $74 per person)", "GSA per diem", "Bakersfield/Ridgecrest CA", 8, 14, 714, None, "SOURCED", "gsa", D1, (0, 0, 0), "-", note="Site is an example (China Lake area); real range not chosen."),
- R("F01b", "Flight ops", "Flight-test day: range or field fee, vehicle, fuel to site, consumables (days)", "-", "-", 8, 14, 1486, None, "ASSUMED", "none", D1, (0, 0, 0), "-", drv="flightday", note="~2 flights per day; 14 flights lean (8 sub + 6 transonic), 25 full (flighttest ladder)."),
+ R("F01a", "Flight ops", "Lodging and meals for 3 people, per test day (GSA FY2027 Ridgecrest: $164 + $74 per person)", "GSA per diem", "Bakersfield/Ridgecrest CA", 15, 15, 714, None, "SOURCED", "gsa", D1, (0, 0, 0), "-", note="Site is an example (China Lake area); real range not chosen."),
+ R("F01b", "Flight ops", "Flight-test day: range or field fee, vehicle, fuel to site, consumables (days)", "-", "-", 15, 15, 1486, None, "ASSUMED", "none", D1, (0, 0, 0), "-", drv="flightday", note="Qty = flight days from the campaign Monte-Carlo (median 23 flights at 1.5 per day), replaced per run."),
  R("F02a", "Flight ops", "Boom attempt campaign: lodging and meals for 3, 5 days (GSA rate, same example site)", "GSA per diem", "Bakersfield/Ridgecrest CA", 5, 5, 714, None, "SOURCED", "gsa", D1, (0, 0, 0), "-"),
  R("F02b", "Flight ops", "Boom attempt campaign: remote-range travel, vehicle, witnesses, reserve days", "-", "-", 5, 5, 2086, None, "ASSUMED", "none", D1, (0, 0, 0), "-", drv="flightday"),
  R("F03", "Flight ops", "Liability insurance, 3 club/AMA memberships, FCC/Remote ID, registration", "-", "-", 1, 1, 1800, None, "ASSUMED", "none", D1, (0, 0, 0), "-"),
@@ -176,10 +180,9 @@ TASKS = [
  T("T41", "Weigh, CG, GVT, servo frequency response", "WP9 Ground test", "E", 100, 140, 3, ["T40"], None, None, "all", True, rework=("p_gvt", "d_gvt", 0.3)),
  T("T42", "Taxi, brake, retract, engine-in-airframe ground runs", "WP9 Ground test", "P", 60, 80, 3, ["T41"], None, None, "all", True),
  T("T43", "Flight readiness and range safety review", "WP9 Ground test", "E", 40, 50, 3, ["T42", "T08a"], None, None, "all", False),
- T("T50", "Flight test A: subsonic envelope (8 / 14 flights)", "WP10 Flight test", "P", 120, 210, 3, ["T43"], None, None, "all", False, days=(4, 7), crash=("p_crash50",)),
- T("T51", "Flight test B: transonic and supersonic ladder (6 / 11 flights)", "WP10 Flight test", "P", 90, 165, 3, ["T50", "T08", "T25x"], None, None, "all", False, days=(3, 6), crash=("p_crash51",)),
+ T("T50", "Flight test campaign S0-S7: taxi to dash build-up (campaign Monte-Carlo)", "WP10 Flight test", "P", 0, 0, 3, ["T43", "T25x"], None, None, "all", False, camp="pre"),
  T("T51n", "Give Boom the 30-day notice; schedule witnesses and range", "WP10 Flight test", "E", 6, 6, 1, ["T50"], None, "boom_notice", "all", False),
- T("T52", "Boom attempt: two qualifying flights in one day, reserve days", "WP10 Flight test", "P", 150, 150, 3, ["T51", "T51n"], None, None, "all", False, days=(5, 5)),
+ T("T52", "Boom attempt S8: two qualifying flights in one day, reserve days", "WP10 Flight test", "P", 0, 0, 3, ["T50", "T51n"], None, None, "all", False, camp="s8"),
 ]
 RAW_IDS = {t["id"] for t in TASKS}
 for t in TASKS: t["preds"] = [p for p in t["preds"] if p in RAW_IDS or p == "T25x"]
@@ -195,16 +198,19 @@ DIST = {
  "lead_local": (4, 6, 10, "Local site and insurance, weeks"), "lead_out": (4, 7, 12, "Outsourced parts lead, weeks"),
  "lead_cots": (2, 5, 12, "COTS avionics and gear lead (stock-outs), weeks"), "lead_comp": (2, 3, 6, "Composite stock lead, weeks"),
  "lead_air": (4, 6, 10, "Phase B air-supply booking, weeks"), "lead_rig": (2, 4, 8, "Rig hardware lead, weeks"), "boom_notice": (4.3, 5, 8, "Boom attempt notice, weeks (>= 30 days)"),
- "rate": (0.3, 0.6, 1.0, "Usable flight days per week (weather, range, crew)"),
+ "rate": (0.2, 0.35, 0.6, "Flyable days per week (weather, range, crew)"), "fpd": (1.2, 1.5, 2.0, "Flights per flight day"), "loss_mult": (0.5, 1.0, 2.0, "Per-flight loss probability multiplier"), "repeat_mult": (0.5, 1.0, 2.0, "Repeat (no-go) probability multiplier"), "rebuild_wk": (4, 10, 16, "Weeks to ready the next airframe after a loss"), "thrust_f": (0.6, 1.0, 1.0, "Engine thrust factor on dash success probability"),
  "d_cure": (2, 3, 6, "Cure scrap delay, weeks"), "d_egt": (3, 4, 10, "EGT redesign delay, weeks"), "d_proof": (3, 4, 8, "Proof-test rebuild delay, weeks"), "d_gvt": (2, 3, 6, "GVT finding delay, weeks"), "d_ab": (2, 4, 8, "Reheat rework delay, weeks"),
  "m_S": (0.95, 1.0, 1.2, "Price multiplier, SOURCED lines"), "m_C": (0.8, 1.0, 1.5, "Price multiplier, CLASS lines"), "m_A": (0.7, 1.0, 2.0, "Price multiplier, ASSUMED lines"),
  "engine": (0.75, 1.0, 1.65, "Engine price multiplier ($12k to $26k)"), "range": (0.0, 1.0, 6.0, "Range fee multiplier ($0 to $30k)"), "legal": (0.33, 1.0, 4.2, "Legal/airspace cost multiplier"),
  "flightday": (0.8, 1.0, 1.6, "Flight-day cost multiplier"), "tax": (0.0, 0.08, 0.20, "Shipping and tax creep fraction"), "ovh": (30, 60, 120, "Overhead, $ per programme week"),
 }
 EVENTS = {  # name: probability  (Bernoulli in MC, expectation in deterministic runs)
- "p_cure": 0.30, "p_egt": 0.35, "p_proof": 0.20, "p_gvt": 0.25, "p_ab": 0.50, "p_crash50": 0.15, "p_crash51": 0.12, "p_engloss": 0.06, "p_abloss": 0.15,
+ "p_cure": 0.30, "p_egt": 0.35, "p_proof": 0.20, "p_gvt": 0.25, "p_ab": 0.50, "p_engloss": 0.25, "p_abloss": 0.15,
 }
 EVENT_DOC = {"p_cure": "First prepreg cure scrapped (rework: +25 % prepreg, delay)", "p_egt": "Rig EGT above limit; installation redesign", "p_proof": "Proof-test failure; rebuild", "p_gvt": "GVT frequency finding; modification",
-             "p_ab": "Reheat light-up or liner failure; rework", "p_crash50": "Airframe lost or heavily damaged in subsonic test", "p_crash51": "Airframe lost or heavily damaged in transonic ladder", "p_engloss": "Engine lost (overtemp, FOD, flameout damage)", "p_abloss": "Reheat module lost"}
-CRASH = {"L": dict(cost_frac=0.45, rebuild_h=450, wait=(4, 6, 10)), "F": dict(cost_frac=0.12, rebuild_h=90, wait=(1, 2, 4))}   # lean: no spare set; full: spare airframe set
+             "p_ab": "Reheat light-up or liner failure; rework", "p_engloss": "Engine destroyed, given an airframe loss (per loss)", "p_abloss": "Reheat module lost"}
+STAGES = [("S0 Taxi and brake", 3, 0.015, 0.15), ("S1 First flight", 1, 0.08, 0.20), ("S2 Handling, gear cycle, SAS", 3, 0.05, 0.20), ("S3 Chute and landing data", 2, 0.06, 0.20), ("S4 Subsonic envelope to M0.8", 3, 0.04, 0.15),
+          ("S5 Transonic M0.85-0.95", 3, 0.06, 0.20), ("S6 Supersonic M1.02 at 5 km", 2, 0.08, 0.25), ("S7 Dash M1.1 build-up", 2, 0.10, 0.30), ("S8 Boom attempt (M1.1, 4 km)", 1, 0.10, 0.0)]   # flighttest_f/mc.py (PR #89), all ASSUMED
+P_DASH = 0.925; REVIEW_WK = 1.0; RETEST_FRAC = 0.5; REPAIR_PER_LOSS = 1500; FLIGHT_DAY_H = 30; REBUILD_H = 60
+CRASH_OLD = {"L": dict(cost_frac=0.45, rebuild_h=450, wait=(4, 6, 10)), "F": dict(cost_frac=0.12, rebuild_h=90, wait=(1, 2, 4))}   # lean: no spare set; full: spare airframe set
 SCRAP_FRAC = 0.25

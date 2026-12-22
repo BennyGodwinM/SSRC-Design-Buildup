@@ -18,7 +18,7 @@ OC = dict(zip(O4, (C["teal"], C["blue"], C["amber"], C["coral"])))
 # ---- fig 1 cost stack
 cat = [("Engine and afterburner", ["Propulsion", "Afterburner"], C["blue"]), ("Airframe materials and outsourced", ["Materials", "Outsourced"], C["teal"]), ("Tooling", ["Tooling"], C["amber"]),
        ("Avionics, FPV, gear", ["Avionics", "Gear"], C["violet"]), ("Thrust rig and test articles", ["Thrust rig", "Test articles"], C["coral"]), ("Flight operations", ["Flight ops"], "#8A9099"),
-       ("Events, overhead, contingency", ["Airframe loss and rebuild", "Engine loss", "Prepreg scrap (first cure)", "Reheat module loss", "Programme overhead", "CONT"], "#C9CCD2")]
+       ("Events, overhead, contingency", ["Loss repair and requalification", "Engine replacement after losses", "Prepreg scrap (first cure)", "Reheat module loss", "Programme overhead", "CONT"], "#C9CCD2")]
 fig, ax = plt.subplots(figsize=(7.4, 4.0)); bot = np.zeros(4)
 for lab, gs, col in cat:
     v = []
@@ -29,7 +29,7 @@ for i, o in enumerate(O4): ax.text(i, bot[i]/1000+3, "P80 $%dk" % round(bot[i]/1
 ax.set_ylabel("USD thousand, to P80"); ax.set_ylim(0, bot.max()/1000*1.38); ax.legend(frameon=False, fontsize=7, ncol=2, loc="upper left")
 ax.set_xticks(range(4)); ax.set_xticklabels(["Dry, lean", "Dry, full", "Reheat, lean", "Reheat, full"]); note(fig, "Source: cost/build_cost.py. No own labour, no sales tax beyond the creep allowance. TBL 3.1 gives every line."); fig.tight_layout(rect=(0, 0.03, 1, 1)); save(fig, "fig1_cost_stack")
 # ---- fig 2/3 CDFs
-for key, fn, xl, sc, ttl in (("cost", "fig2_cost_cdf", "Total programme cost, USD thousand", 1e-3, "cost"), ("end", "fig3_end_cdf", "Boom attempt complete, calendar date", 1, "end")):
+for key, fn, xl, sc, ttl in (("cost", "fig2_cost_cdf", "Total programme cost, USD thousand", 1e-3, "cost"), ("end", "fig3_end_cdf", "Program ends (attempt flown or airframes exhausted), date", 1, "end")):
     fig, ax = plt.subplots(figsize=(7.2, 3.7))
     for o in O4:
         z = np.load(os.path.join(HERE, "out/mc_%s.npz" % o))[key]; xs = np.sort(z); ys = np.arange(1, len(xs)+1)/len(xs)
@@ -89,11 +89,28 @@ for i, sc_ in enumerate(SC[::-1]):
 ax.set_yticks(range(len(SC))); ax.set_yticklabels([x["id"]+" "+x["name"][:42] for x in SC[::-1]], fontsize=7)
 xt = [datetime.date(y, m_, 1) for y in (2028, 2029, 2030) for m_ in (1, 7)]; ax.set_xticks([x.toordinal() for x in xt]); ax.set_xticklabels([x.strftime("%b %y") for x in xt], fontsize=7); ax.set_xlim(datetime.date(2028, 1, 1).toordinal(), datetime.date(2030, 9, 1).toordinal())
 ax.set_xlabel("Boom attempt complete: tick = P10, bar = P50 to P80"); note(fig, "1,500 Monte-Carlo runs per plan, 3 people at 20 h/week. Plan costs from the bill plus bought assemblies and outsourced labour."); fig.tight_layout(rect=(0, 0.03, 1, 1)); save(fig, "fig10_shorten")
+
+AT = R["airframe_trade"]
+fig, ax = plt.subplots(figsize=(7.2, 3.8)); ax2 = ax.twinx(); ax2.grid(False)
+for lev, ls in (("F", "-"), ("L", "--")):
+    rows_ = [x for x in AT if x["level"] == lev]; xs = [x["airframes"] for x in rows_]
+    ax.plot(xs, [100*x["p_success_modal"] for x in rows_], ls, color=C["blue"], marker="o", lw=2, label="P(attempt flown), modal rates" if lev == "F" else None)
+    ax.plot(xs, [100*x["p_success"] for x in rows_], ls, color=C["teal"], marker="s", lw=2, label="P(attempt flown), with uncertainty" if lev == "F" else None)
+    ax2.plot(xs, [x["cost"]["p50"]/1000 for x in rows_], ls, color=C["coral"], marker="^", lw=2, label="Cost P50 (right), %s test" % ("full" if lev == "F" else "lean (dashed)"))
+ax.set_xlabel("Airframe sets built up front"); ax.set_ylabel("Probability Boom attempt is flown, %"); ax2.set_ylabel("Program cost P50, USD thousand"); ax.set_xticks(range(1, 6)); ax.set_ylim(0, 100)
+h1, l1 = ax.get_legend_handles_labels(); h2, l2 = ax2.get_legend_handles_labels(); ax.legend(h1+h2, l1+l2, frameon=False, fontsize=7, loc="lower right")
+note(fig, "Campaign logic from flighttest_f/mc.py (PR #89). Per-flight loss and repeat rates ASSUMED. Solid = full test programme, dashed = lean."); fig.tight_layout(rect=(0, 0.03, 1, 1)); save(fig, "fig11_airframes")
+at_tbl = tbl(["Airframe sets", "P(success), modal rates", "P(success), with uncertainty", "Flights (median)", "Campaign weeks (median)", "Cost P50 / P80", "Boom attempt flown or program over, P50", "Mean cost / P(success)", "Person-h P50"],
+  [[x["airframes"], "%.0f %%" % (100*x["p_success_modal"]), "%.0f %%" % (100*x["p_success"]), "%.0f" % x["flights_modal"], "%.0f" % x["weeks_modal"], "%s / %s" % (usd(x["cost"]["p50"]), usd(x["cost"]["p80"])), x["end"]["dates"]["p50"], usd(x["cost_per_success"]), format(round(x["hours"]["p50"]), ",")] for x in AT if x["level"] == "F"])
+atl_tbl = tbl(["Airframe sets (lean test)", "P(success), with uncertainty", "Cost P50 / P80", "Program over, P50", "Mean cost / P(success)"], [[x["airframes"], "%.0f %%" % (100*x["p_success"]), "%s / %s" % (usd(x["cost"]["p50"]), usd(x["cost"]["p80"])), x["end"]["dates"]["p50"], usd(x["cost_per_success"])] for x in AT if x["level"] == "L"])
 b0 = SC[0]
-sc_tbl = tbl(["Plan", "What changes", "Cost P50 / P80", "Boom attempt complete P50 / P80", "Person-h P50", "Date vs baseline (P50)", "Cost vs baseline (P50)"], [[x["id"]+" "+E(x["name"]), E(x["notes"]), "%s / %s" % (usd(x["cost"]["p50"]), usd(x["cost"]["p80"])), "%s / %s" % (x["end"]["d50"], x["end"]["d80"]), format(round(x["hours"]["p50"]), ","),
+import model as _M
+MARG = sum((r["qF"]-r["qL"])*r["uL"] for r in BOM if r["grp"] in AIRGROUPS and r["opt"] == "core")
+stg_tbl = tbl(["Stage", "Flights for gate", "P(loss) per flight", "P(repeat)"], [[a_, b_, c_, d_] for a_, b_, c_, d_ in STAGES])
+sc_tbl = tbl(["Plan", "What changes", "Cost P50 / P80", "Program over P50 / P80", "P(attempt flown)", "Person-h P50", "Date vs baseline (P50)", "Cost vs baseline (P50)"], [[x["id"]+" "+E(x["name"]), E(x["notes"]), "%s / %s" % (usd(x["cost"]["p50"]), usd(x["cost"]["p80"])), "%s / %s" % (x["end"]["d50"], x["end"]["d80"]), "%.0f %%" % (100*x["p_success"]), format(round(x["hours"]["p50"]), ","),
    "%+.0f wk" % (x["end"]["p50"]-b0["end"]["p50"]), "%+s" % usd(x["cost"]["p50"]-b0["cost"]["p50"])] for x in SC])
 ex_tbl = tbl(["Plan", "Bought assembly or outsourced item", "USD"], [[x["id"], E(a), usd(b)] for x in SC for a, b in x["extra"]])
-sw_tbl2 = tbl(["Hours per person per week", "Baseline P0 done", "Baseline cost", "Shortened P5 done", "P5 cost"], [[a["hrs_wk"], a["date"], usd(a["cost"]), b["date"], usd(b["cost"])] for a, b in zip(SC[0]["sweep"], SC[5]["sweep"])])
+sw_tbl2 = tbl(["Hours per person per week", "Baseline P0 done", "Baseline cost", "Shortened P5 done", "P5 cost", "P7 done", "P7 cost"], [[a["hrs_wk"], a["date"], usd(a["cost"]), b["date"], usd(b["cost"]), c_["date"], usd(c_["cost"])] for a, b, c_ in zip(SC[0]["sweep"], SC[5]["sweep"], SC[7]["sweep"])])
 
 # ------------------------------------------------------------------ HTML
 def tbl(h, rows, cls=""): return "<table%s><thead><tr>%s</tr></thead><tbody>%s</tbody></table>" % (cls, "".join("<th>%s</th>" % x for x in h), "".join("<tr>%s</tr>" % "".join("<td>%s</td>" % c for c in r) for r in rows))
@@ -106,7 +123,8 @@ bom_html = tbl(["ID", "Group", "Item", "Vendor", "Part no.", "Qty L / F", "Unit 
 cnt = {s: sum(1 for r in BOM if r["st"] == s) for s in ("SOURCED", "CLASS", "ASSUMED")}; cots_n = sum(1 for r in BOM if r["cots"].startswith("COTS")); cust_n = sum(1 for r in BOM if r["cots"] == "Custom")
 def opt_row(lab, f): return [lab]+[f(OP[o]) for o in O4]
 opt_tbl = tbl(["", "Dry, lean (D-L)", "Dry, full (D-F)", "Reheat, lean (A-L)", "Reheat, full (A-F)"], [
- opt_row("Test programme", lambda o: "Rig phase A only; 14 flights; tap-test GVT; 1 airframe set" if o["level"] == "L" else "Rig phases A+B (50 kW air); 25 flights; shaker GVT; spare airframe set"),
+ opt_row("Test programme", lambda o: "Rig phase A only; tap-test GVT; 1 airframe set" if o["level"] == "L" else "Rig phases A+B (50 kW air); shaker GVT; 2 airframe sets"),
+ opt_row("Flight campaign (median)", lambda o: "%.0f flights, %.0f weeks" % (o["camp_det"]["flights"], o["camp_det"]["weeks"])), opt_row("P(Boom attempt flown)", lambda o: "%.0f %%" % (100*o["p_success"])),
  opt_row("Cost at modal inputs (expected)", lambda o: usd(o["det_cost"])), opt_row("Cost P10 / P50 / P80", lambda o: "%s / %s / %s" % (usd(o["cost"]["p10"]), usd(o["cost"]["p50"]), usd(o["cost"]["p80"]))), opt_row("Cost P95", lambda o: usd(o["cost"]["p95"])),
  opt_row("Boom attempt complete, P10 / P50 / P80", lambda o: " / ".join(o["end"]["dates"][k] for k in ("p10", "p50", "p80"))), opt_row("Weeks to completion, P50 / P80", lambda o: "%.0f / %.0f" % (o["end"]["p50"], o["end"]["p80"])),
  opt_row("Person-hours P10 / P50 / P80", lambda o: "%s / %s / %s" % tuple(format(round(o["hours"][k]), ",") for k in ("p10", "p50", "p80"))),
@@ -143,20 +161,20 @@ H = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>SSRC-1 
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:wght@500&family=Instrument+Sans:wght@700&display=swap" rel="stylesheet"><style>%(css)s</style></head><body><main>
 <div class="tag">SSRC-1 Rev F.1 · Program cost and schedule · DRAFT</div><h1>Program cost and schedule for a team of three</h1><div class="name">Benny</div><div class="rule"></div>
 <h2><span class="tag">SECTION 1</span><br>Summary</h2>
-<p><b>Recommended plan: dry P1000, full test programme (D-F).</b> Cash cost <span class="k">%(f50)s at P50, %(f80)s at P80</span> (P10 %(f10)s). The Boom attempt is complete <span class="k">%(e50)s at P50 and %(e80)s at P80</span> with three people at 20 h per week each. Own labour is not costed; the plan needs about %(h50)s person-hours (P50).</p>
-<ul><li><b>Lean test programme</b> (D-L): %(l50)s P50, %(l80)s P80, done %(le50)s P50 and %(le80)s P80. It carries one airframe set and no ram-air rig phase; one crash ends the program.</li>
+<p><b>Recommended plan: dry P1000, full test programme (D-F).</b> Cash cost <span class="k">%(f50)s at P50, %(f80)s at P80</span> (P10 %(f10)s). The program ends (attempt flown, or all airframes lost) <span class="k">%(e50)s at P50 and %(e80)s at P80</span> with three people at 20 h per week each. The campaign model gives only a <span class="k">%(psF)s chance the Boom attempt is actually flown with two airframes</span> (%(psm2)s at the campaign thread's modal loss rates); see Sec. 10 for how that changes with airframe count. Own labour is not costed; the plan needs about %(h50)s person-hours (P50).</p>
+<ul><li><b>Lean test programme</b> (D-L, one airframe): %(l50)s P50, %(l80)s P80, over %(le50)s P50 and %(le80)s P80, but only %(psL)s chance of flying the attempt. One loss ends the program.</li>
 <li><b>Afterburner option</b> adds about %(abc)s and %(abw)s weeks at the full test level (A-F: %(a50)s P50, %(ae50)s P50), plus a rig campaign of 20 s light-ups. It stays an option: the hardware adds 1.9 kg net plus 0.8 kg of fuel (PR #82) to a design already over the mass rule.</li>
 <li><b>Schedule is crew-limited, not lead-time-limited.</b> Engine on hand %(eng)s (P50). Hours per person per week is the top driver of the date (rank correlation %(rho)s); see Sec. 8. At 40 h per week each the same plan finishes %(d40)s.</li>
 <li><b>Cost is dominated by operations and unquoted items.</b> Flight operations are %(opsp)s of the modal cost. ASSUMED lines are %(asp)s of the core bill; only %(srp)s is SOURCED. Quotes for the engine, range fee, airspace counsel and Volz servos would remove the most uncertainty.</li>
-<li><b>Open blockers that this estimate does not price:</b> no known authorization route for supersonic flight at 4-5 km AGL (flighttest plan); Rev F.1 mass is 26.60 kg against the 25.0 kg rule (PR #74); Boom funding rule says personal funds only.</li></ul>
+<li><b>Airframe count is the main cost-versus-success lever:</b> each added airframe set costs about %(marg)s of bill plus about 250 person-hours and raises success by 10 to 30 points (Sec. 10). <b>Open blockers not priced:</b> no known authorization route for supersonic flight at 4-5 km AGL; Rev F.2 mass is 27.52 kg against the 25.0 kg rule (PR #74 branch); Boom funding rule says personal funds only.</li></ul>
 <div class="tag">TBL 1.1</div>%(opt)s
 <figure><img src="figs/fig1_cost_stack.png"><figcaption>FIG 1.1 Cost by category and option, modal inputs plus contingency to P80.</figcaption></figure>
 <h2><span class="tag">SECTION 2</span><br>Basis, scope and rules applied</h2>
-<ul><li><b>Configuration:</b> Rev F.1 frozen at a7795f5 (PR #74): 2.5 m fuselage, 0.25 m² (2.69 ft²) wing, retractable COTS gear, belly-pod avionics with FPV, dry JetCat P1000-PRO, reheat as option B. Quantities flow from the Inputs sheet of the workbook.</li>
+<ul><li><b>Configuration:</b> Rev F.2 frozen at b0fae18 (PR #74 branch): bill 27.52 kg, 2.5 m fuselage, 0.25 m² (2.69 ft²) wing, larger canard with two HV70 servos, JP Hobby ER-200 retracts with custom 90 mm oleos, drag chute, belly-pod avionics with FPV, dedicated engine pack, dry JetCat P1000-PRO, reheat as option B. The avionics group here carries more than the $4,063 parts list of PR #78 because it also prices the HIL bench, loggers, telemetry, spares and boards. Quantities flow from the Inputs sheet of the workbook.</li>
 <li><b>Team:</b> three people, part-time, 20 h per week each (range 12 to 30). Person A leads structures and composites, B propulsion, mechanics and test, C avionics, software and CAD. Off-skill work is 60 %% efficient. Own labour has no cash cost; a shadow rate cell exists (default $0; at $35/h the P50 labour would be %(shp)s).</li>
 <li><b>Shop:</b> the well-equipped amateur shop of structlight/DFM.md (vacuum bag, oven or hot-box to 150 °C, freezer, hobby CNC, lathe/mill, printers). No autoclave, no 5-axis, no RF welder. Hot tubes, Ti rings and bladders are bought as outsourced parts. Shop equipment the team already owns is not priced; program-specific tooling is.</li>
 <li><b>COTS first:</b> %(cots)s of %(nb)s bill lines are COTS or COTS-class, %(cust)s are custom, each with the COTS option noted where one failed (gear struts, pitot probes, mount rings).</li>
-<li><b>Airframe count:</b> lean builds one set with a rework allowance. Full builds a second wing, fin and fuselage set (prepreg x2.1, spares of servos, retracts, cells), which cuts the cost of a crash from 45 %% to 12 %% of airframe-related cost. A second engine is not bought: the expected loss (6 %% x $%(engk)sk) is cheaper than a spare.</li>
+<li><b>Airframe count:</b> A complete airframe sets are built up front (wing, fin, fuselage, hot section, fuel system, gear, avionics spares); a set costs the "marginal set" in the workbook. A loss consumes one set; after a loss the next set needs the campaign thread's 10 weeks (4 to 16) to ready. The engine and one avionics set are shared; each loss destroys the engine with probability 25 %% (ASSUMED) and then a replacement is bought. Lean = 1 set, full = 2 sets by default; Sec. 10 sweeps 1 to 5.</li>
 <li><b>Status key:</b> SOURCED = vendor page read 2026-12-20 to 22 with URL (cached copies may carry the earlier stamp); CLASS = typical catalog-class price, quote needed; ASSUMED = placeholder or judgement. Currency 2026-12 USD; length and area in US units with SI in parentheses.</li></ul>
 <h2><span class="tag">SECTION 3</span><br>Costed bill of materials</h2>
 <p>%(nb)s lines: %(ns)s SOURCED, %(nc)s CLASS, %(na)s ASSUMED. The workbook (BOM sheet) carries these with live formulas; unit price for the lean level shown first where the level changes it.</p>
@@ -168,11 +186,11 @@ H = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>SSRC-1 
 <div class="tag">TBL 4.1</div>%(wp)s
 <figure><img src="figs/fig7_loading.png"><figcaption>FIG 4.1 Crew loading by week, expected run.</figcaption></figure>
 <h2><span class="tag">SECTION 5</span><br>Program schedule</h2>
-<p>Week 0 is %(start)s. The schedule levels three people against %(nt)s tasks with predecessors, maximum crew per task, lead-time waits, cure and flight-calendar waits, and rework loops. Flight days are limited by a usable-days-per-week rate (mode 0.6). The Boom 30-day notice is given at the end of subsonic test.</p>
+<p>Week 0 is %(start)s. The schedule levels three people against %(nt)s tasks with predecessors, maximum crew per task, lead-time waits, cure and flight-calendar waits, and rework loops. The flight-test campaign (stages S0 to S8, gates, repeats, losses, rebuild weeks) is simulated with the logic of flighttest_f/mc.py (PR #89): 0.35 flyable days per week and 1.5 flights per day (modal), with the per-flight loss and repeat probabilities of that thread, all ASSUMED. Flight days, crew hours, calendar weeks, losses and airframe exhaustion all come from the same draw in each run. The Boom 30-day notice is given once the campaign reaches the dash build-up (S8).</p>
 <div class="tag">TBL 5.1</div>%(mil)s<div class="tag">TBL 5.2</div>%(milall)s
 <figure><img src="figs/fig6_gantt.png"><figcaption>FIG 5.1 Resource-levelled Gantt, option D-F, with Monte-Carlo finish whiskers.</figcaption></figure>
 <h3>Critical path and long-lead items</h3>
-<p>Expected critical path (D-F): %(crit)s. Tasks on the critical path in at least half of runs: %(crit50)s. The path is set by crew hours through rig Phase A, integration, ground test and the flight-test calendar, not by the engine (on hand %(eng)s). The longest external waits are the airspace and range agreement (12 to 60 weeks, mode 28), the engine (8 to 26), outsourced hot tubes (4 to 12) and stocked-out COTS parts. The airspace route (T08) gates the transonic ladder (T51) but is not on the critical path while crew hours are short; with 40 h per week each it moves onto it.</p>
+<p>Expected critical path (D-F): %(crit)s. Tasks on the critical path in at least half of runs: %(crit50)s. The path is set by crew hours through rig Phase A, integration, ground test and the flight-test calendar, not by the engine (on hand %(eng)s). The longest external waits are the airspace and range agreement (12 to 60 weeks, mode 28), the engine (8 to 26), outsourced hot tubes (4 to 12) and stocked-out COTS parts. The airspace route (T08) is modelled as a lead time and is not on the critical path while crew hours and the flight campaign dominate; a failed route would end the program and is not modelled.</p>
 <div class="tag">TBL 5.3</div>%(tl)s
 <figure><img src="figs/fig8_hours_sweep.png"><figcaption>FIG 5.2 Completion versus team availability.</figcaption></figure><div class="tag">TBL 5.4</div>%(sweep)s
 <h2><span class="tag">SECTION 6</span><br>Cost and completion distributions</h2>
@@ -182,7 +200,7 @@ H = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>SSRC-1 
 <h2><span class="tag">SECTION 7</span><br>Monte-Carlo inputs</h2>
 <p>3,000 runs per option, fixed seeds. Prices: each line gets its group multiplier (shared) times an independent factor 0.9 to 1.15. Tasks: each effort gets an independent factor 0.9 to 1.25. Events are Bernoulli draws.</p>
 <div class="tag">TBL 7.1</div>%(dist)s<div class="tag">TBL 7.2</div>%(ev)s
-<p class="note">Crash consequence: lean (no spare set) 45 %% of airframe-related cost, 450 person-h rebuild, 4 to 10 weeks; full (spare set) 12 %%, 90 person-h, 1 to 4 weeks. Distribution shapes are judgement; no historical data for amateur turbine programs was found.</p>
+<p class="note">Campaign stages and per-flight probabilities are in the table below (copied from flighttest_f/mc.py, ASSUMED). Each loss costs $1,500 for repair and requalification (ASSUMED) and 60 person-hours. Distribution shapes are judgement; no historical data for amateur turbine programs was found.</p>%(stg)s
 <h2><span class="tag">SECTION 8</span><br>Sensitivity analysis</h2>
 <p>Two views for option D-F. The tornado moves one input at a time from its P10 to its P90 (event probabilities from 0.5 to 1.5 x) with everything else at the mode. The Spearman rank correlation comes from the Monte-Carlo and captures interactions. Ranks agree on the leaders.</p>
 <figure><img src="figs/fig4_tornado_cost.png"><figcaption>FIG 8.1 Cost tornado, D-F.</figcaption></figure><div class="tag">TBL 8.1</div>%(tc)s
@@ -190,23 +208,27 @@ H = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>SSRC-1 
 <p><b>Reading.</b> Completion depends mostly on how many hours the three people can give and how much the work grows; lead times matter far less. Cost depends mostly on price accuracy of CLASS and ASSUMED lines and on the unquoted operations items. Workbook sheet Sensitivity holds the same tables for D-F, A-F and D-L.</p>
 <h2><span class="tag">SECTION 9</span><br>Options: dry versus afterburner, lean versus full</h2>
 <ul><li><b>Dry versus reheat:</b> %(abc)s and %(abw)s weeks at the full level. Reheat hardware is COTS family parts plus an outsourced IN625 liner (about $%(abhw)s core hardware), but development needs 220 to 260 h, 20 s rig light-ups and a 50 %% rework probability. It also needs a 0.65 m tail gap and the mass change in PR #82.</li>
-<li><b>Lean versus full:</b> full costs %(fl)s more at P50 and finishes %(flw)s weeks later, but keeps a spare airframe set, tests at flight Mach on the rig, and runs 25 flights instead of 14. Lean cannot absorb a crash.</li>
+<li><b>Lean versus full:</b> full (2 airframes) costs %(fl)s more at P50 and ends %(flw)s weeks later, but adds the ram-air rig phase and a spare airframe, and raises the chance the attempt is flown from %(psL)s to %(psF)s. Lean cannot absorb a loss.</li>
 <li><b>M1.2 add-on:</b> the 130 kW air supply for M1.2 rig points is $32,000 (ASSUMED) and is not in any option.</li></ul>
-<h2><span class="tag">SECTION 10</span><br>Shortening the schedule within the rules</h2>
-<p>All plans keep amateur-shop manufacture, COTS first, retractable gear and the 3-person, 20 h/week team. Levers: lean test programme; one airframe set instead of two; bought COTS assemblies (JP Hobby ER-200 full retract set with brakes at $899.99; pre-built harness and packs); outsourced labour-heavy packages at an assumed $90 per skilled hour (molds, fuselage shells, wing, fins, hot section). Outsourcing hours that would be saved by the shop are paid for, so it buys time with cash.</p>
-<figure><img src="figs/fig10_shorten.png"><figcaption>FIG 10.1 Completion window and cost for each plan.</figcaption></figure><div class="tag">TBL 10.1</div>%(sctbl)s
-<p><b>Best shortened plan (P5):</b> %(p5c)s P50 / %(p5c80)s P80, Boom attempt complete %(p5d)s P50 / %(p5d80)s P80, about %(p5w)s weeks earlier than baseline and %(p5s)s cheaper at P50. It gives up the ram-air rig phase and the spare airframe, so one crash ends the program, and the COTS gear set adds roughly 1.3 kg to a design already over the mass rule. <b>P6</b> keeps the full test programme and finishes %(p6d)s P50 for %(p6c)s. Outsourcing alone (P4) saves %(p4w)s weeks but costs %(p4c)s more.</p>
-<div class="tag">TBL 10.2</div>%(extbl)s
-<h3>Hours per week</h3><div class="tag">TBL 10.3</div>%(swtbl)s
+<h2><span class="tag">SECTION 10</span><br>Airframe count and programme success</h2>
+<p>The campaign Monte-Carlo (flighttest_f, PR #89) gives the chance of reaching and flying the Boom attempt before the airframes run out. Here it is joined to cost and date. Modal rates reproduce that thread (%(pm1)s, %(pm2)s, %(pm3)s for 1, 2, 3 airframes). The second column lets loss and repeat rates, rebuild time and thrust vary (rates x0.5 to x2), which lowers the mean. All per-flight probabilities are ASSUMED.</p>
+<figure><img src="figs/fig11_airframes.png"><figcaption>FIG 10.1 Success probability and cost against airframe sets built.</figcaption></figure><div class="tag">TBL 10.1</div>%(attbl)s<div class="tag">TBL 10.2</div>%(atltbl)s
+<p><b>Reading.</b> Going from 1 to 2 airframes adds about %(d12c)s at P50 and %(d12p)s points of success; 2 to 3 adds %(d23c)s and %(d23p)s points. The expected spend per successful attempt (mean cost divided by success probability) falls from %(c1)s at one airframe to %(c3)s at three and flattens near four to five airframes (%(c4)s, %(c5)s). Pre-building spares cuts the 10-week rebuild gap only if the spare is ready; the model keeps the campaign thread's 10 weeks, so it is conservative on dates. No common-cause failures (a design flaw that loses every airframe) are modelled, so real success odds are lower.</p>
+<h2><span class="tag">SECTION 11</span><br>Shortening the schedule within the rules</h2>
+<p>All plans keep amateur-shop manufacture, COTS first, retractable gear and the 3-person, 20 h/week team. Levers: lean test programme; fewer airframe sets (each costs success probability, Sec. 10); bought COTS assemblies (JP Hobby ER-200 full retract set with brakes at $899.99; pre-built harness and packs); outsourced labour-heavy packages at an assumed $90 per skilled hour (molds, fuselage shells, wing, fins, hot section). Outsourcing hours that would be saved by the shop are paid for, so it buys time with cash.</p>
+<figure><img src="figs/fig10_shorten.png"><figcaption>FIG 11.1 Completion window and cost for each plan.</figcaption></figure><div class="tag">TBL 11.1</div>%(sctbl)s
+<p><b>Best shortened plan with a fair chance of flying (P5, two airframes):</b> %(p5c)s P50 / %(p5c80)s P80, program over %(p5d)s P50 / %(p5d80)s P80, about %(p5w)s weeks earlier than baseline and %(p5s)s cheaper at P50, with %(p5p)s chance of flying the attempt. It drops the ram-air rig phase; the COTS gear set adds roughly 1.3 kg to a design already over the mass rule. <b>P6</b> adds a third airframe: %(p6c)s, %(p6d)s, %(p6p)s success. <b>P7</b> (one airframe) is the cheapest and fastest, %(p7c)s and %(p7d)s, but only %(p7p)s success. Outsourcing alone (P4) saves %(p4w)s weeks and costs %(p4c)s more.</p>
+<div class="tag">TBL 11.2</div>%(extbl)s
+<h3>Hours per week</h3><div class="tag">TBL 11.3</div>%(swtbl)s
 <p class="note">Outsourced rate, shop availability and lead time are ASSUMED; no shop quoted. Reducing crew-hours helps only until the external waits bind: airspace route (12 to 60 weeks) and the flight-test calendar.</p>
-<h2><span class="tag">SECTION 11</span><br>Open items, risks and what would change these numbers</h2>
+<h2><span class="tag">SECTION 12</span><br>Open items, risks and what would change these numbers</h2>
 <ul><li>Quotes: engine, Volz DA 15, airspace counsel, hosting range, outsourced hot tubes, Phase B air supply. Replace rows in the workbook BOM and rerun <code>python3 cost/build_cost.py; python3 cost/build_report.py</code>.</li>
-<li>Rev F.1 mass is 2.31 kg over the cap after growth; any further redesign adds schedule not priced here.</li>
+<li>Rev F.2 bill is 27.52 kg against the 25.0 kg rule; any further redesign adds schedule not priced here. Retract rating, chute canopy size and engine length (0.55 vs 0.444 m) are open items in the gear and flight-test threads.</li>
 <li>No authorization route exists today for supersonic flight at 4-5 km AGL. If the only route is a government range, cost and the transonic start date change and may exceed the P80 here. Boom funding rule: personal funds only.</li>
-<li>Crash and engine-loss probabilities, learning factor and the rate of usable flight days are judgements, not data.</li>
+<li>Per-flight loss and repeat probabilities, engine-loss share, learning factor and the rate of usable flight days are judgements, not data.</li>
 <li>No US sales tax by state, no holiday calendar, no wage cost, no tool purchases the team already owns, no price escalation beyond 8 %% creep.</li>
 <li>The price pages were fetched through a cache: several carry a retrieval stamp one to two days old; confirm at order.</li></ul>
-<h2><span class="tag">SECTION 12</span><br>Sources</h2><ul>%(src)s</ul>
+<h2><span class="tag">SECTION 13</span><br>Sources</h2><ul>%(src)s</ul>
 <footer><span class="name">Benny</span> · 2026-12-22 · TBL/FIG numbering per section · DRAFT · cost/build_cost.py</footer></main></body></html>"""
 srcs = ["<li>Rock West Composites T700S prepreg: %s (fetched 2026-12-18)</li>" % link("rw", ""), "<li>Easy Composites Rohacell 71: %s</li>" % link("ec", "")]
 for k in ("jc", "jc3", "cube", "o4", "hv70", "p42", "sam", "er150", "erbc", "volz"): srcs.append("<li>%s</li>" % link(k, ""))
@@ -218,7 +240,11 @@ page = H % dict(css=CSS, f50=usd(oF["cost"]["p50"]), f80=usd(oF["cost"]["p80"]),
   eng=oF["milestones"]["Engine on hand"]["p50_date"], rho="%+.2f" % [s for s in oF["spearman"] if s["key"] == "hrs_wk"][0]["rho_end"], d40=[x for x in oF["sweep_hours"] if x["hrs_wk"] == 40][0]["date"],
   opsp="%.0f %%" % (100*oF["det_groups"]["Flight ops"]/oF["det_cost"]), asp="%.0f %%" % (100*share["ASSUMED"]/tot_core), srp="%.0f %%" % (100*share["SOURCED"]/tot_core), shp=usd(sh(oF)), cots=cots_n, cust=cust_n, nb=len(BOM), engk=16,
   ns=cnt["SOURCED"], nc=cnt["CLASS"], na=cnt["ASSUMED"], bom=bom_html, wp=wp_tbl, start=START, nt=len(oF["tasks"]), mil=mil_tbl, milall=mil_all, crit=" > ".join(oF["crit_path"]), crit50=", ".join(t["id"] for t in crit_ids), tl=tl_tbl, sweep=sweep_tbl,
-  cont=usd(oF["cost"]["p80"]-oF["det_cost"]), dist=dist_tbl, ev=ev_tbl, tc=torn_c, te=torn_e, abhw=format(round(sum(r["qF"]*r["uF"] for r in BOM if r["opt"] == "AB")), ","), fl=usd(oF["cost"]["p50"]-oL["cost"]["p50"]), flw="%.0f" % (oF["end"]["p50"]-oL["end"]["p50"]), src="".join(srcs), opt=opt_tbl, sctbl=sc_tbl, extbl=ex_tbl, swtbl=sw_tbl2, p5c=usd(SC[5]["cost"]["p50"]), p5c80=usd(SC[5]["cost"]["p80"]), p5d=SC[5]["end"]["d50"], p5d80=SC[5]["end"]["d80"], p5w="%.0f" % (SC[0]["end"]["p50"]-SC[5]["end"]["p50"]), p5s=usd(SC[0]["cost"]["p50"]-SC[5]["cost"]["p50"]), p6d=SC[6]["end"]["d50"], p6c=usd(SC[6]["cost"]["p50"]), p4w="%.0f" % (SC[0]["end"]["p50"]-SC[4]["end"]["p50"]), p4c=usd(SC[4]["cost"]["p50"]-SC[0]["cost"]["p50"]))
+  cont=usd(oF["cost"]["p80"]-oF["det_cost"]), dist=dist_tbl, ev=ev_tbl, tc=torn_c, te=torn_e, abhw=format(round(sum(r["qF"]*r["uF"] for r in BOM if r["opt"] == "AB")), ","), fl=usd(oF["cost"]["p50"]-oL["cost"]["p50"]), flw="%.0f" % (oF["end"]["p50"]-oL["end"]["p50"]), src="".join(srcs), opt=opt_tbl, psF=("%.0f %%" % (100*oF["p_success"])), psm2=("%.0f %%" % (100*[x for x in AT if x["level"] == "F" and x["airframes"] == 2][0]["p_success_modal"])), psL="%.0f %%" % (100*oL["p_success"]), marg=usd(MARG),
+  pm1="%.0f %%" % (100*AT[5]["p_success_modal"]), pm2="%.0f %%" % (100*AT[6]["p_success_modal"]), pm3="%.0f %%" % (100*AT[7]["p_success_modal"]), attbl=at_tbl, atltbl=atl_tbl, stg=stg_tbl,
+  d12c=usd(AT[6]["cost"]["p50"]-AT[5]["cost"]["p50"]), d12p="%.0f" % (100*(AT[6]["p_success_modal"]-AT[5]["p_success_modal"])), d23c=usd(AT[7]["cost"]["p50"]-AT[6]["cost"]["p50"]), d23p="%.0f" % (100*(AT[7]["p_success_modal"]-AT[6]["p_success_modal"])),
+  c1=usd(AT[5]["cost_per_success"]), c3=usd(AT[7]["cost_per_success"]), c4=usd(AT[8]["cost_per_success"]), c5=usd(AT[9]["cost_per_success"]), p5p="%.0f %%" % (100*SC[5]["p_success"]), p7c=usd(SC[7]["cost"]["p50"]), p7d=SC[7]["end"]["d50"], p7p="%.0f %%" % (100*SC[7]["p_success"]), p6p="%.0f %%" % (100*SC[6]["p_success"]),
+  sctbl=sc_tbl, extbl=ex_tbl, swtbl=sw_tbl2, p5c=usd(SC[5]["cost"]["p50"]), p5c80=usd(SC[5]["cost"]["p80"]), p5d=SC[5]["end"]["d50"], p5d80=SC[5]["end"]["d80"], p5w="%.0f" % (SC[0]["end"]["p50"]-SC[5]["end"]["p50"]), p5s=usd(SC[0]["cost"]["p50"]-SC[5]["cost"]["p50"]), p6d=SC[6]["end"]["d50"], p6c=usd(SC[6]["cost"]["p50"]), p4w="%.0f" % (SC[0]["end"]["p50"]-SC[4]["end"]["p50"]), p4c=usd(SC[4]["cost"]["p50"]-SC[0]["cost"]["p50"]))
 open(os.path.join(HERE, "SSRC1_RevF_Cost_Schedule.html"), "w").write(page)
 # chapter.json
 tc = sorted(oF["tornado"]["rows"], key=lambda r: -abs(r["cost_hi"]-r["cost_lo"]))[:5]; te = sorted(oF["tornado"]["rows"], key=lambda r: -abs(r["end_hi"]-r["end_lo"]))[:5]

@@ -37,12 +37,12 @@ def build(R):
     wi.append(["Foam volume incl. waste", "=(%s*%s+%s*%s+%s*%s)*%s*1000" % (g("wing"), g("ft_wing"), g("canard"), g("ft_canard"), g("fin"), g("ft_fin"), g("fwaste")), "L", "formula"]); ref["foam"] = "Inputs!$B$%d" % (r+2)
     widths(wi, {"A": 56, "B": 14, "C": 10, "D": 70})
     ws = wb.create_sheet("BOM")
-    head(ws, ["ID", "Group", "Item", "Vendor", "Part number", "Qty lean", "Qty full", "Unit USD lean", "Unit USD full", "Ext USD lean", "Ext USD full", "Price status", "Source", "Price date", "Lead min wk", "Lead mode wk", "Lead max wk", "COTS / custom", "Option", "Taxed", "Note"])
+    head(ws, ["ID", "Group", "Item", "Vendor", "Part number", "Qty lean (1 set)", "Qty full (2 sets)", "Unit USD lean", "Unit USD full", "Ext USD lean", "Ext USD full", "Price status", "Source", "Price date", "Lead min wk", "Lead mode wk", "Lead max wk", "COTS / custom", "Option", "Taxed", "Note", "Airframe-set row"])
     for r_ in BOM:
         n = ws.max_row+1; qL, qF, uL, uF = r_["qL"], r_["qF"], r_["uL"], r_["uF"]
         if r_["id"] == "M01": qL = "=CEILING(%s*%s,1)" % (ref["yd"], ref["scrapL"]); qF = "=CEILING(%s*%s,1)" % (ref["yd"], ref["scrapF"]); uL = "=IF(F%d>=5,76.59,81.79)" % n; uF = "=IF(G%d>=5,76.59,81.79)" % n
         if r_["id"] == "M02": qL = "=%s*%s" % (ref["foam"], ref["fscrapL"]); qF = "=%s*%s" % (ref["foam"], ref["fscrapF"]); uF = "=H%d" % n
-        ws.append([r_["id"], r_["grp"], r_["item"], r_["vendor"], r_["pn"], qL, qF, uL, uF, "=F%d*H%d" % (n, n), "=G%d*I%d" % (n, n), r_["st"], U[r_["src"]], r_["date"], *r_["lead"], r_["cots"], r_["opt"], "yes" if r_["grp"] in TAXED else "no", r_["note"]])
+        ws.append([r_["id"], r_["grp"], r_["item"], r_["vendor"], r_["pn"], qL, qF, uL, uF, "=F%d*H%d" % (n, n), "=G%d*I%d" % (n, n), r_["st"], U[r_["src"]], r_["date"], *r_["lead"], r_["cots"], r_["opt"], "yes" if r_["grp"] in TAXED else "no", r_["note"], "yes" if r_["grp"] in AIRGROUPS else "no"])
     nb = ws.max_row; ws.append([])
     rows = {}
     def tot(label, fL, fF): ws.append(["", "", label, "", "", "", "", "", "", fL, fF]); rows[label] = ws.max_row
@@ -51,10 +51,13 @@ def build(R):
     tot("TOTAL afterburner add-on", '=SUMIFS(%s,%s,"AB")' % (rng("J"), rng("S")), '=SUMIFS(%s,%s,"AB")' % (rng("K"), rng("S")))
     tot("Taxed core", '=SUMIFS(%s,%s,"core",%s,"yes")' % (rng("J"), rng("S"), rng("T")), '=SUMIFS(%s,%s,"core",%s,"yes")' % (rng("K"), rng("S"), rng("T")))
     tot("Taxed afterburner", '=SUMIFS(%s,%s,"AB",%s,"yes")' % (rng("J"), rng("S"), rng("T")), '=SUMIFS(%s,%s,"AB",%s,"yes")' % (rng("K"), rng("S"), rng("T")))
+    tot("Airframe-set rows (per option: lean 1 set, full 2 sets)", '=SUMIFS(%s,%s,"yes",%s,"core")' % (rng("J"), rng("V"), rng("S")), '=SUMIFS(%s,%s,"yes",%s,"core")' % (rng("K"), rng("V"), rng("S")))
+    tot("Marginal cost of one more airframe set (full minus lean, modal prices)", "=K%d-J%d" % (ws.max_row, ws.max_row), "")
     tot("ASSUMED share of core", '=SUMIFS(%s,%s,"ASSUMED",%s,"core")/J%d' % (rng("J"), rng("L"), rng("S"), rows["TOTAL core"]), '=SUMIFS(%s,%s,"ASSUMED",%s,"core")/K%d' % (rng("K"), rng("L"), rng("S"), rows["TOTAL core"]))
     tot("CLASS share of core", '=SUMIFS(%s,%s,"CLASS",%s,"core")/J%d' % (rng("J"), rng("L"), rng("S"), rows["TOTAL core"]), '=SUMIFS(%s,%s,"CLASS",%s,"core")/K%d' % (rng("K"), rng("L"), rng("S"), rows["TOTAL core"]))
     tot("SOURCED share of core", '=SUMIFS(%s,%s,"SOURCED",%s,"core")/J%d' % (rng("J"), rng("L"), rng("S"), rows["TOTAL core"]), '=SUMIFS(%s,%s,"SOURCED",%s,"core")/K%d' % (rng("K"), rng("L"), rng("S"), rows["TOTAL core"]))
     widths(ws, {"A": 7, "B": 14, "C": 70, "D": 26, "E": 26, "M": 60, "U": 70})
+    MARG = "BOM!K%d" % rows["Marginal cost of one more airframe set (full minus lean, modal prices)"] if False else "BOM!J%d" % rows["Marginal cost of one more airframe set (full minus lean, modal prices)"]
     wsum = wb.create_sheet("Cost_Summary"); head(wsum, ["Group", "Lean USD", "Full USD", "Option"])
     groups = []
     for r_ in BOM:
@@ -100,6 +103,7 @@ def build(R):
     for lab, key, kk in (("Cost P10 USD", "cost", "p10"), ("Cost P50 USD", "cost", "p50"), ("Cost P80 USD", "cost", "p80"), ("Cost P95 USD", "cost", "p95"), ("Completion P10 (wk)", "end", "p10"), ("Completion P50 (wk)", "end", "p50"), ("Completion P80 (wk)", "end", "p80"), ("Completion P95 (wk)", "end", "p95")):
         wm.append([lab]+[round(R["options"][o][key][kk], 1) for o in O4])
     for lab, kk in (("Completion P10 date", "p10"), ("Completion P50 date", "p50"), ("Completion P80 date", "p80")): wm.append([lab]+[R["options"][o]["end"]["dates"][kk] for o in O4])
+    wm.append(["P(Boom attempt flown), campaign Monte-Carlo"]+[round(R["options"][o]["p_success"], 3) for o in O4])
     for q in (10, 50, 80): wm.append(["Person-hours P%d" % q]+[round(R["options"][o]["hours"]["p%d" % q]) for o in O4])
     wm.append([]); wm.append(["Milestones (D-F)", "P10", "P50", "P80"])
     for m, v in R["options"]["D-F"]["milestones"].items(): wm.append([m, v["p10_date"], v["p50_date"], v["p80_date"]])
@@ -120,4 +124,22 @@ def build(R):
     widths(wt, {"A": 72})
     wo = wb.create_sheet("Hours_per_week"); head(wo, ["Hours per person per week", "End wk D-L", "End date D-L", "End wk D-F", "End date D-F", "Cost D-F (expected)"])
     for a, b in zip(R["options"]["D-L"]["sweep_hours"], R["options"]["D-F"]["sweep_hours"]): wo.append([a["hrs_wk"], round(a["end"], 1), a["date"], round(b["end"], 1), b["date"], round(b["cost"])])
+    wa = wb.create_sheet("Airframes_Trade"); head(wa, ["Airframe sets built", "P(success) at campaign modal rates (flighttest_f MC logic)", "P(success) with uncertainty (this MC)", "Flights median (modal)", "Campaign weeks median (modal)", "Cost modal formula USD", "Cost P50 (MC)", "Cost P80 (MC)", "Boom attempt done P50", "Boom attempt done P80", "Mean cost / P(success)", "Person-h P50", "Test level"])
+    base = {"L": ("J", 1), "F": ("K", 2)}
+    for lev in LEVELS:
+        for o in [x for x in R["airframe_trade"] if x["level"] == lev]:
+            n = wa.max_row+1; col, A0 = base[lev]
+            wa.append([o["airframes"], round(o["p_success_modal"], 3), round(o["p_success"], 3), o["flights_modal"], round(o["weeks_modal"], 1), "=BOM!%s%d+(A%d-%d)*BOM!J%d" % (col, rows["TOTAL core"], n, A0, rows["Marginal cost of one more airframe set (full minus lean, modal prices)"]), round(o["cost"]["p50"]), round(o["cost"]["p80"]), o["end"]["dates"]["p50"], o["end"]["dates"]["p80"], round(o["cost_per_success"]), round(o["hours"]["p50"]), lev])
+    wa.append([]); wa.append(["Notes: modal-rate success matches flighttest_f/out/results.json (26/55/74 % for 1/2/3 airframes there; this run uses 4,000 draws). The uncertainty column samples loss rate x0.5-2, repeat rate x0.5-2, thrust factor 0.6-1, rebuild 4-16 weeks. Per-flight loss and repeat probabilities are ASSUMED."])
+    wa.append(["Cost modal formula = core bill (modal prices, no overhead or events) adjusted by the marginal set cost on the BOM sheet; MC columns include overhead, events and contingency effects."])
+    widths(wa, {"A": 18, "B": 24, "C": 20, "D": 14, "E": 16, "F": 18, "G": 14, "H": 14, "I": 18, "J": 18, "K": 18, "L": 12, "M": 10})
+    wsh = wb.create_sheet("Shortening"); head(wsh, ["Plan", "Name", "Test level", "Airframes", "What changes", "Cost P50", "Cost P80", "Done P10", "Done P50", "Done P80", "P(success)", "Mean cost / P(success)", "Person-h P50", "Bought or outsourced extras USD (modal)"])
+    for x in R["scenarios"]: wsh.append([x["id"], x["name"], x["level"], x["airframes"], x["notes"], round(x["cost"]["p50"]), round(x["cost"]["p80"]), x["end"]["d10"], x["end"]["d50"], x["end"]["d80"], round(x["p_success"], 3), round(x["cost_per_success"]), round(x["hours"]["p50"]), round(x["extra_total"])])
+    wsh.append([]); head(wsh, ["Plan", "Extra item", "USD", "", "", "", "", "", "", "", "", "", "", ""], row=wsh.max_row+1)
+    for x in R["scenarios"]:
+        for a, b in x["extra"]: wsh.append([x["id"], a, round(b)])
+    wsh.append([]); head(wsh, ["Hours per person per week", "P0 done (modal)", "P0 cost", "P5 done (modal)", "P5 cost", "P7 done (modal)", "P7 cost"], row=wsh.max_row+1)
+    S_ = {x["id"]: x for x in R["scenarios"]}
+    for i in range(len(S_["P0"]["sweep"])): wsh.append([S_["P0"]["sweep"][i]["hrs_wk"], S_["P0"]["sweep"][i]["date"], round(S_["P0"]["sweep"][i]["cost"]), S_["P5"]["sweep"][i]["date"], round(S_["P5"]["sweep"][i]["cost"]), S_["P7"]["sweep"][i]["date"], round(S_["P7"]["sweep"][i]["cost"])])
+    widths(wsh, {"A": 8, "B": 60, "E": 60, "N": 24})
     wb.save(os.path.join(HERE, "SSRC1_RevF_Cost_Schedule_Workbook.xlsx"))

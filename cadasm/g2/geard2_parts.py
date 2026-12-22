@@ -55,3 +55,37 @@ with PdfPages(os.path.join(O.OUT, "gear_d2", "D-G2-GEAR-01.pdf")) as pdf:
     fig.text(0.74, 0.34, f"Skew-axis swing {k['skew_axis_angle_deg']:.1f} deg, axis dir {np.round(k['skew_axis_dir'],2).tolist()}\nHub knuckle {k['hub_fold_deg']:.1f} deg (axis x through axle)\nPivot {np.round(k['P'],3).tolist()} m, track {k['track_m']} m\nStowed wheel {k['W_stow']} m\nMin swept clearance to body {k['swept_min_clearance_to_body_mm']:.1f} mm\nStatus: ASSUMED sizes, not for manufacture", fontsize=7, va="top")
     pdf.savefig(fig); plt.close(fig)
 print(len(rows), "parts, total kg", round(tot, 3))
+
+# ---- left-hand mirror, per-part drawings, COTS register merge
+import shutil
+L = os.path.join(OUT, "LH"); os.makedirs(L, exist_ok=True)
+def mir(s): return s.mirror("XZ")      # y -> -y
+for name, (src, s, m, note) in parts.items():
+    pn = name.split()[0]; cq.exporters.export(cq.Workplane("XY").add(mir(s)), os.path.join(L, pn+"_L.step"))
+asm_l = cq.Assembly()
+for name, (src, s, m, note) in parts.items(): asm_l.add(cq.Workplane("XY").add(mir(pose(s, True, name.split()[0] not in fixed))), name=name.split()[0]+"_L")
+asm_l.save(os.path.join(L, "GEAR_D2_LH_stowed.step"))
+with PdfPages(os.path.join(O.OUT, "gear_d2", "D-G2-GEAR-02_parts.pdf")) as pdf:
+    for name, (src, s, m, note) in parts.items():
+        pn = name.split()[0]; vs, tr = s.tessellate(0.2, 0.2); V = np.array([[v.x, v.y, v.z] for v in vs])
+        # local frame: principal axes of the vertex cloud so the views are meaningful
+        c = V.mean(0); U, S, Wt = np.linalg.svd(V-c, full_matrices=False); Q = (V-c)@Wt.T
+        ext = Q.max(0)-Q.min(0)
+        fig, axs = plt.subplots(1, 3, figsize=(11.7, 6.2))
+        for a, (i, j, t) in zip(axs, ((0, 1, "view 1 (major x minor)"), (0, 2, "view 2"), (1, 2, "end view"))):
+            T = np.array(tr)
+            for tri in T[::max(1, len(T)//800)]:
+                p = Q[tri]; a.fill(p[:, i], p[:, j], fc="0.85", ec="k", lw=.2)
+            a.set_aspect("equal"); a.set_title(t, fontsize=7); a.tick_params(labelsize=6); a.set_xlabel("mm", fontsize=6)
+        fig.suptitle(f"D-G2-GEAR-02 {name}   sourcing {src}   extents (principal axes) {ext[0]:.1f} x {ext[1]:.1f} x {ext[2]:.1f} mm   mass {m:.3f} kg (ASSUMED)", fontsize=8)
+        fig.text(0.03, 0.02, f"Process/COTS: {note}.  Pose: extended, right hand; LH is the y-mirror (LH/{pn}_L.step).  Tolerances: general +/-0.2 mm unless marked; first-article jig fit + swept envelope check; wheel spin test 36,800 rpm; 50 retraction cycles at 589 N + 235 N side.  Status: ASSUMED size, not for manufacture until gear thread signs off.", fontsize=6, wrap=True)
+        pdf.savefig(fig); plt.close(fig)
+src = "/mnt/project-files/cadasm_g0/cots_register.csv"; dst = os.path.join(os.path.dirname(O.OUT), "..", "cots_register_G2_geard2.csv"); dst = os.path.normpath(dst)
+with open(src) as fh: base = list(csv.reader(fh))
+hdr = base[0]; add = []
+for side in ("R", "L"):
+    for r in rows:
+        add.append([f"{r[0]}-{side}", r[1]+f" ({side})", r[2], "JP50MMWBS" if "wheel" in r[1] else "", r[4], "see note" if r[2] == "CUSTOM" else "none", "7075/CFRP/steel (ASSUMED)", r[3], "ASSUMED gear_d2"])
+with open(dst, "w", newline="") as fh:
+    w = csv.writer(fh); w.writerow(hdr); w.writerows(base[1:]); w.writerows(add)
+print("register rows", len(base)-1, "+", len(add), "->", dst)

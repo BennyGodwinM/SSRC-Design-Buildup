@@ -41,7 +41,7 @@ input.q{width:100%;padding:9px 12px;border:1px solid var(--bd);border-radius:8px
 #lb{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;z-index:9;cursor:zoom-out}#lb img{max-width:95vw;max-height:94vh;background:#fff;border-radius:8px}
 .cite{font-size:.8em;vertical-align:super}.btn{display:inline-block;border:1px solid var(--bl);border-radius:99px;padding:3px 12px;margin:3px 8px 3px 0;font:12px 'IBM Plex Mono',monospace}
 @media(max-width:900px){.wrap{grid-template-columns:1fr}.side{display:none}}
-</style></head><body><nav class="top"><a class="wm" href="../index.html">Benny</a><a href="../index.html" class="">Master</a><a href="../matrix.html" class="">Requirements</a><a href="../figures.html" class="">Figures</a><a href="../status.html" class="">Stale &amp; open</a><a href="../report/report.html" class="">Report</a><a href="../decks.html" class="">Decks</a><a id="mode" href="#" style="cursor:pointer">◐</a></nav><div class="wrap"><aside class="side"><div class="g">Overview</div><a href="../s/exec.html" class="on">0 Executive status</a><a href="../s/overview.html" class="">1 Overview and honest status</a><a href="../s/requirements.html" class="">2 Requirements and compliance</a><a href="../s/references.html" class="">22 References</a><div class="g">Vehicle</div><a href="../s/config.html" class="">3 Configuration and parametric source</a><a href="../s/mass.html" class="">11 Mass, center of gravity and the 55 lb rule</a><a href="../s/revg.html" class="">11B Rev G.2 rc4 baseline candidate and history</a><div class="g">Aerodynamics</div><a href="../s/aero.html" class="">4 Aerodynamics model, theory and drag buildup</a><a href="../s/cfd.html" class="">5 CFD: OpenFOAM, VLM and DUST</a><div class="g">Propulsion</div><a href="../s/propulsion.html" class="">6 Propulsion: JetCat P550, ABM-1 R-lite reheat, 6 to 8 % rating and the bench-test gates</a><div class="g">Flight</div><a href="../s/sc.html" class="">7 Stability and control</a><a href="../s/sas.html" class="">8 Flight control and stability augmentation</a><a href="../s/performance.html" class="">12 Performance: thrust-to-drag at Mach 1.05, 8 to 9 km, and the dash probability</a><a href="../s/gear.html" class="">13 Retractable landing gear, takeoff and landing</a><a href="../s/sixdof.html" class="">16 Six-DOF flight simulation on the P550 vehicle</a><div class="g">Structures</div><a href="../s/structures.html" class="">9 Structures, joints and FEA</a><a href="../s/aeroelastics.html" class="">10 Aeroelasticity and flutter</a><div class="g">Systems</div><a href="../s/avionics.html" class="">14 Avionics, servos, power and FPV</a><a href="../s/fuel_thermal.html" class="">15 Fuel system and thermal: P550 with a separate reheat fuel circuit</a><div class="g">Program</div><a href="../s/cad.html" class="">17 CAD assembly and drawing set</a><a href="../s/manufacturing.html" class="">18 Manufacturing and build procedures</a><a href="../s/cost.html" class="">19 Program cost and schedule for a team of three</a><a href="../s/test.html" class="">20 Test programme and flight operations</a><a href="../s/risks.html" class="">21 Risk register and open issues</a><a href="../s/build.html" class="">23 Build and assembly procedures</a><a href="../s/assembly.html" class="">23A Whole-aircraft assembly sequence, weigh-as-you-build and mass properties</a><a href="../s/testplan.html" class="">24 Test procedures and flight test plan</a><a href="../s/flighttest.html" class="">24A Integrated test ladder, flight test plan and campaign risk</a><a href="../s/unconventional.html" class="">25 Studies behind Rev G.0 to G.2 rc2c and the open options (custom engine, altitude engines, high-altitude links, ABM-1)</a></aside><main class="main"><div class="tag">SECTION 0 · Overview · <span class="pill warn">DRAFT</span></div><h1>Executive status</h1><div class="rule"></div><div class="keys"><div><b>Rev G.2 rc4 (F.2 is the reference)</b><span>Baseline</span></div><div><b>51.6 lb (23.40 kg), 55.1 lb (24.99 kg) / 50 %</b><span>MTOW bill ex-C01, P50 / P(≤ 25 kg), policy growth</span></div><div><b>53.8 lb (24.39 kg) / 77 %</b><span>Same, audited growth</span></div><div><b>UNDER REVIEW (rc5)</b><span>Dash and joint probability</span></div><div><b>$285k / $316k, July 2030</b><span>Cost P50 / P80, end P50 (G.0 bill; dash odds predate CFD)</span></div></div><div class="status">Rev G.2 is a candidate, not a closed design. The airframe mass has been brought to 51.6 lb (23.40 kg) ex-C01 with every requirement kept (retractable gear, chute, FPV, COTS first, buildable in an amateur workshop); on the project growth policy it has a 50 % chance of meeting 25 kg, and 77 % on the audited growth basis. Whether it can reach Mach 1.05 at 8 km is not known: the drag basis is under review (closed-base suction found in part of the 3-D Euler CFD), the corrected dash and joint probabilities are awaited as rc5, and two engine test gates stand between the design and a flying aircraft. Revisions: mass rc4; afterburner, gear, avionics, structure and six-DOF rc2c; CAD drawing set G.0 (G.2 is a fit study only); cost priced on the G.0 bill.</div><h2 id="0-1-what-is-supported-by-analysis">0.1 What is supported by analysis</h2><div class="tblwrap"><div class="tag">TBL 0.1</div><table>
+</style></head><body><nav class="top"><a class="wm" href="../index.html">Benny</a><a href="../index.html" class="">Master</a><a href="../matrix.html" class="">Requirements</a><a href="../figures.html" class="">Figures</a><a href="../status.html" class="">Stale &amp; open</a><a href="../report/report.html" class="">Report</a><a href="../decks.html" class="">Decks</a><a id="mode" href="#" style="cursor:pointer">◐</a></nav><div class="wrap"><aside class="side"><div class="g">Overview</div><a href="../s/exec.html" class="on">0 Executive status</a><a href="../s/overview.html" class="">1 Overview and honest status</a><a href="../s/requirements.html" class="">2 Requirements and compliance</a><a href="../s/references.html" class="">22 References</a><div class="g">Vehicle</div><a href="../s/config.html" class="">3 Configuration and parametric source</a><a href="../s/mass.html" class="">11 Mass, center of gravity and the 55 lb rule</a><a href="../s/revg.html" class="">11B Rev G.2 rc5 baseline candidate and history</a><div class="g">Aerodynamics</div><a href="../s/aero.html" class="">4 Aerodynamics model, theory and drag buildup</a><a href="../s/cfd.html" class="">5 CFD: OpenFOAM, VLM and DUST</a><div class="g">Propulsion</div><a href="../s/propulsion.html" class="">6 Propulsion: JetCat P550, ABM-1 R-lite reheat, 6 to 8 % rating and the bench-test gates</a><div class="g">Flight</div><a href="../s/sc.html" class="">7 Stability and control</a><a href="../s/sas.html" class="">8 Flight control and stability augmentation</a><a href="../s/performance.html" class="">12 Performance: thrust-to-drag at Mach 1.05, 8 to 9 km, and the dash probability</a><a href="../s/gear.html" class="">13 Retractable landing gear, takeoff and landing</a><a href="../s/sixdof.html" class="">16 Six-DOF flight simulation on the P550 vehicle</a><div class="g">Structures</div><a href="../s/structures.html" class="">9 Structures, joints and FEA</a><a href="../s/aeroelastics.html" class="">10 Aeroelasticity and flutter</a><div class="g">Systems</div><a href="../s/avionics.html" class="">14 Avionics, servos, power and FPV</a><a href="../s/fuel_thermal.html" class="">15 Fuel system and thermal: P550 with a separate reheat fuel circuit</a><div class="g">Program</div><a href="../s/cad.html" class="">17 CAD assembly and drawing set</a><a href="../s/manufacturing.html" class="">18 Manufacturing and build procedures</a><a href="../s/cost.html" class="">19 Program cost and schedule for a team of three</a><a href="../s/test.html" class="">20 Test programme and flight operations</a><a href="../s/risks.html" class="">21 Risk register and open issues</a><a href="../s/build.html" class="">23 Build and assembly procedures</a><a href="../s/assembly.html" class="">23A Whole-aircraft assembly sequence, weigh-as-you-build and mass properties</a><a href="../s/testplan.html" class="">24 Test procedures and flight test plan</a><a href="../s/flighttest.html" class="">24A Integrated test ladder, flight test plan and campaign risk</a><a href="../s/unconventional.html" class="">25 Studies behind Rev G.0 to G.2 rc2c and the open options (custom engine, altitude engines, high-altitude links, ABM-1)</a></aside><main class="main"><div class="tag">SECTION 0 · Overview · <span class="pill warn">DRAFT</span></div><h1>Executive status</h1><div class="rule"></div><div class="keys"><div><b>Rev G.2 rc5 (F.2 is the reference)</b><span>Baseline</span></div><div><b>52.6 lb (23.84 kg) (ex-C01 51.3 lb (23.29 kg))</b><span>MTOW bill, incl. C01 1.2 lb (0.55 kg) held</span></div><div><b>54.8 lb (24.88 kg) / 55 %</b><span>MTOW P50 / P(≤ 25 kg), policy growth</span></div><div><b>53.5 lb (24.29 kg) / 80 %</b><span>MTOW P50 / P(≤ 25 kg), audited growth</span></div><div><b>92 lbf (409 N) / 89 lbf (396 N)</b><span>Dash drag 8 km, Mach 1.05, booked / expected</span></div><div><b>100 % (k 1.1: 98 %)</b><span>P(dash), 6 % rating, mid Reynolds</span></div><div><b>42 % / 62 %</b><span>Joint, policy / audited growth</span></div></div><div class="status">Rev G.2 rc5 is a candidate, not a closed design. With every requirement kept (retractable gear, chute, FPV, COTS first, buildable in an amateur workshop) the bill is 52.6 lb (23.84 kg) including the 0.55 kg contingency, with a 55 % chance of meeting 25 kg on the project growth policy and 80 % on the audited growth basis. Dash drag at Mach 1.05, 8 km is 92 lbf (409 N) booked from CAD jet-on 3-D Euler CFD (earlier chain recalibration said 115 lbf (510 N); that basis was withdrawn after closed-base suction was found in the earlier CFD). On that basis the six-DOF dash criterion is met in 100 % of Monte-Carlo draws at k 1.0 (98 % at k 1.1) and the joint with the mass rule and the rig priors (flame 0.85, wall 0.99, efficiency 0.92) is 42 % policy / 62 % audited. The joint is capped by mass and by the unmeasured burner priors, not by drag. Two engine test gates (afterburner bench, 6 % engine rating) stand between the design and a flying aircraft, landing is an open risk (13 of 24 runs inside limits), and the drag still carries a plus or minus 30 to 50 N inlet and nose band. Revisions: rc5 for mass, drag, dash and CG; subsystem detail mostly rc2c; CAD drawing set G.0 (G.2 is a fit study); cost priced on the G.0 bill.</div><h2 id="0-1-what-is-supported-by-analysis">0.1 What is supported by analysis</h2><div class="tblwrap"><div class="tag">TBL 0.1</div><table>
 <thead>
 <tr>
 <th>Claim</th>
@@ -51,33 +51,38 @@ input.q{width:100%;padding:9px 12px;border:1px solid var(--bd);border-radius:8px
 </thead>
 <tbody>
 <tr>
-<td>Bill 51.6 lb (23.40 kg) ex-C01; P50 55.1 lb (24.99 kg) (policy) / 53.8 lb (24.39 kg) (audited)</td>
+<td>Bill 52.6 lb (23.84 kg) incl. C01; P50 54.8 lb (24.88 kg) (policy) / 53.5 lb (24.29 kg) (audited)</td>
 <td>bottom-up bill, Monte-Carlo with lumpy growth (section 11B.0)</td>
-<td>rc4</td>
+<td>rc5</td>
 </tr>
 <tr>
-<td>One P550 plus R-lite afterburner module 6.5 lb (2.96 kg) fits the 2.57 m body (tail growth a few mm)</td>
-<td>afterburner thread analysis, two-method verification, CAD fit study (sections 6, 17)</td>
-<td>rc2c</td>
+<td>Dash drag 92 lbf (409 N) booked (k 1.00), 89 lbf (396 N) expected, top of band 103 lbf (459 N)</td>
+<td>CAD jet-on 3-D Euler CFD plus chain friction plus externals; six-DOF 9.0 to 10 s above Mach 1.02 at k 1.0 to 1.1</td>
+<td>rc5</td>
 </tr>
 <tr>
-<td>Gear plus chute 4.3 lb (1.94 kg), retractable aft-fold mains, 135 kt touchdown design</td>
-<td>gear thread, six-DOF landing runs (section 13)</td>
-<td>rc2c</td>
+<td>One P550 plus R-lite module 6.5 lb (2.96 kg) fits the body (layout B', engine and module 0.07 m aft)</td>
+<td>afterburner thread analysis, CAD fit study (sections 6, 17)</td>
+<td>rc2c, B' in rc5</td>
 </tr>
 <tr>
-<td>Tank 10.9 lb (4.95 kg) covers the 20 s-burn mission (extrapolated to k 1.24)</td>
-<td>six-DOF fuel runs (sections 15, 16)</td>
-<td>rc4</td>
+<td>Gear plus chute 4.3 lb (1.96 kg), retractable aft-fold mains, nose leg +60 mm</td>
+<td>gear thread, six-DOF takeoff (liftoff 118 kt)</td>
+<td>rc5</td>
 </tr>
 <tr>
-<td>Structure carries the 28 kPa dynamic-pressure cap with a 24-ply up-fin patch, given a SAS sideslip limiter</td>
+<td>Tank 10.5 lb (4.75 kg) covers the 20 s-burn mission (burn 4.1 to 4.3 kg at k 1.0 to 1.1)</td>
+<td>six-DOF runs, all landed (sections 15, 16)</td>
+<td>rc5</td>
+</tr>
+<tr>
+<td>CG 1.507 m full, 1.582 m landing (travel 0.075 m), SAS carries 8 % chord unstable</td>
+<td>rc5 mass properties (11B.0)</td>
+<td>rc5</td>
+</tr>
+<tr>
+<td>Structure carries the 28 kPa cap with a 24-ply up-fin patch, given a SAS sideslip limiter</td>
 <td>structure thread (section 9)</td>
-<td>rc2c</td>
-</tr>
-<tr>
-<td>Avionics firm set, net −0.056 kg, FPV with instruments view</td>
-<td>avionics thread (section 14)</td>
 <td>rc2c</td>
 </tr>
 <tr>
@@ -97,14 +102,8 @@ input.q{width:100%;padding:9px 12px;border:1px solid var(--bd);border-radius:8px
 </thead>
 <tbody>
 <tr>
-<td>Drag at Mach 1.05, 8 km and the dash probability</td>
-<td>decides whether the dash is possible; corrected numbers due as rc5</td>
-<td>corrected CFD (G.0, F.2, G.2 reheat-on), drag-cut variants, then flight</td>
-<td>5, 12.0</td>
-</tr>
-<tr>
 <td>Burner efficiency, flame holding and liner wall (priors 0.92, 0.85, 0.99)</td>
-<td>the reheat gain is the dash</td>
+<td>the reheat gain and 23 points of the joint</td>
 <td>Gate A: afterburner bench with throttled inlet</td>
 <td>6, 20</td>
 </tr>
@@ -115,10 +114,10 @@ input.q{width:100%;padding:9px 12px;border:1px solid var(--bd);border-radius:8px
 <td>6, 20</td>
 </tr>
 <tr>
-<td>R-lite nozzle Cv credit (+8 N)</td>
-<td>part of the R-lite gain</td>
-<td>cold-flow nozzle Cv test</td>
-<td>20</td>
+<td>Drag band: nose and inlet plus or minus 30 to 50 N; fairing, spine and tail placeholders</td>
+<td>fuel and the k above 1.1 downside</td>
+<td>flow-through inlet CFD, fitted-skin CFD, drag-cut variants, then flight</td>
+<td>5, 12</td>
 </tr>
 <tr>
 <td>Mass at 25 kg</td>
@@ -127,22 +126,28 @@ input.q{width:100%;padding:9px 12px;border:1px solid var(--bd);border-radius:8px
 <td>11, 23A</td>
 </tr>
 <tr>
-<td>Landing with a failed chute (strip about 2,100 ft) and go-around at 25 m</td>
-<td>test-site requirement</td>
-<td>drop rig, taxi tests, flight ladder</td>
-<td>13, 24A</td>
+<td>Landing: 13 of 24 runs inside limits, flare law broken on ground-effect tables; failed-chute strip about 2,100 ft</td>
+<td>safety and test-site requirement</td>
+<td>flare retune in six-DOF, drop rig, taxi tests, flight ladder</td>
+<td>13, 16, 24A</td>
 </tr>
 <tr>
-<td>Flutter, SAS margins and stability on the G.2 geometry</td>
+<td>Fuel Monte-Carlo (P90 about 5.05 kg against the 4.75 kg tank)</td>
+<td>tank and mass</td>
+<td>six-DOF Monte-Carlo after the flare retune, flight data</td>
+<td>15, 16</td>
+</tr>
+<tr>
+<td>R-lite nozzle Cv credit (+8 N); R-lite break-even k 1.40 assumed</td>
+<td>part of the R-lite gain</td>
+<td>cold-flow nozzle Cv test</td>
+<td>20</td>
+</tr>
+<tr>
+<td>Flutter, SAS margins and stability on the G.2 geometry; up-fin sweep not booked</td>
 <td>no G.2 rerun exists</td>
 <td>DLM and GVT, SAS rerun on the G.2 plant</td>
 <td>8, 10</td>
-</tr>
-<tr>
-<td>Fuel at k 1.24 and 100-run fuel Monte-Carlo</td>
-<td>tank and mass</td>
-<td>six-DOF Monte-Carlo, flight data</td>
-<td>15, 16</td>
 </tr>
 <tr>
 <td>Airspace route for supersonic flight at altitude</td>
@@ -176,7 +181,7 @@ input.q{width:100%;padding:9px 12px;border:1px solid var(--bd);border-radius:8px
 <tr>
 <td>3</td>
 <td>R04</td>
-<td>Drag recovery undemonstrated; drag basis under review</td>
+<td>Drag above the rc5 booking (nose and inlet band ±30 to 50 N); scored at rc2c, not re-scored</td>
 <td>20</td>
 </tr>
 <tr>
@@ -222,28 +227,42 @@ input.q{width:100%;padding:9px 12px;border:1px solid var(--bd);border-radius:8px
 <td>12</td>
 </tr>
 </tbody>
-</table></div><p>The full register with mitigations, owners and evidence is section 21; the scores are judgement and await the project owner's review.</p><h2 id="0-4-slots-awaiting-rev-g-2-rc5">0.4 Slots awaiting Rev G.2 rc5</h2><div class="tblwrap"><div class="tag">TBL 0.4</div><table>
+</table></div><p>The full register with mitigations, owners and evidence is section 21; the scores are judgement and await the project owner's review.</p><h2 id="0-4-revision-notes">0.4 Revision notes</h2><p>Dash probability cases from rc5 (8 km, mid Reynolds, flame 0.85, wall 0.99, efficiency 0.92):</p><div class="tblwrap"><div class="tag">TBL 0.4</div><table>
 <thead>
 <tr>
-<th>Item</th>
-<th>Value</th>
+<th>Case</th>
+<th>Dash</th>
+<th>Joint policy / audited</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Clean drag, Mach 1.05, 8 km / 9 km</td>
-<td>PENDING (rc5) / PENDING (rc5)</td>
+<td>6 % rating, k 1.00 (booked)</td>
+<td>100 %</td>
+<td>42 % / 62 %</td>
 </tr>
 <tr>
-<td>P(dash), 6 % rating / R-lite</td>
-<td>PENDING (rc5) / PENDING (rc5)</td>
+<td>6 % rating, k 1.10</td>
+<td>98 %</td>
+<td>41 % / 61 %</td>
 </tr>
 <tr>
-<td>Joint with mass, flame, wall, efficiency</td>
-<td>PENDING (rc5) / PENDING (rc5)</td>
+<td>6 % rating, k 1.24 (old chain clean, bound)</td>
+<td>76 %</td>
+<td>32 % / 47 %</td>
+</tr>
+<tr>
+<td>R-lite, k 1.00</td>
+<td>100 %</td>
+<td>44 % / 64 %</td>
+</tr>
+<tr>
+<td>R-lite, k 1.24</td>
+<td>93 %</td>
+<td>41 % / 59 %</td>
 </tr>
 </tbody>
-</table></div><p>Indicative values from the coordinator (2026-12-22 15:11Z), NOT booked, to be replaced by rc5: with the jet exhaust modelled, dash drag at Mach 1.05, 8 km is about 396 N expected and 409 N booked, against 510 N from the earlier recalibration; dash probability 96 to 100 %; joint probability 41 to 46 % on policy growth and 61 to 65 % on audited growth at the 6 % rating.</p><h2 id="0-5-reading-guide">0.5 Reading guide</h2><p>Every section's banner names the revision its numbers come from. Sections marked "Rev F.2 reference" describe the P1000 design; "awaiting Rev G.2 rerun" sections carry Rev G.0 or G.1 results. The status page lists every one. The package is published on GitHub Pages with these under-review banners on the drag, dash and joint figures (project owner decision, 2026-12-22).</p><h2>Related sections</h2><ul><li><a href="overview.html">Overview and honest status</a></li><li><a href="revg.html">Rev G.2 rc4 baseline candidate and history</a></li><li><a href="performance.html">Performance: thrust-to-drag at Mach 1.05, 8 to 9 km, and the dash probability</a></li><li><a href="risks.html">Risk register and open issues</a></li></ul><footer><span class="wm" style="font-size:13px;color:var(--tx)">Benny</span><span>2026-12-22</span><span>SSRC-1 Rev G.2 rc4 baseline candidate · build ad69552</span><span style="margin-left:auto"> &nbsp; <a href="overview.html">Overview and honest status →</a></span></footer></main></div><div id="lb"><img alt=""></div><script>const lb=document.getElementById('lb');document.querySelectorAll('figure img:not(.anim)').forEach(i=>i.onclick=()=>{lb.firstChild.src=i.src;lb.style.display='flex'});lb.onclick=()=>lb.style.display='none';
+</table></div><p>Superseded by rc5: the rc2c to rc4 dash and joint tables (31 to 63 % dash) rested on a chain recalibrated to CFD that contained closed-base suction; they remain in sections 11B, 12 and others as labelled history.</p><h2 id="0-5-reading-guide">0.5 Reading guide</h2><p>Every section's banner names the revision its numbers come from. Sections marked "Rev F.2 reference" describe the P1000 design; "awaiting Rev G.2 rerun" sections carry Rev G.0 or G.1 results; sections that quote rc2c to rc4 dash figures say they are superseded by rc5 (section 12.0). The status page lists every one. The package is published on GitHub Pages (project owner decision, 2026-12-22).</p><h2>Related sections</h2><ul><li><a href="overview.html">Overview and honest status</a></li><li><a href="revg.html">Rev G.2 rc5 baseline candidate and history</a></li><li><a href="performance.html">Performance: thrust-to-drag at Mach 1.05, 8 to 9 km, and the dash probability</a></li><li><a href="risks.html">Risk register and open issues</a></li></ul><footer><span class="wm" style="font-size:13px;color:var(--tx)">Benny</span><span>2026-12-22</span><span>SSRC-1 Rev G.2 rc5 baseline candidate · build ba65da0</span><span style="margin-left:auto"> &nbsp; <a href="overview.html">Overview and honest status →</a></span></footer></main></div><div id="lb"><img alt=""></div><script>const lb=document.getElementById('lb');document.querySelectorAll('figure img:not(.anim)').forEach(i=>i.onclick=()=>{lb.firstChild.src=i.src;lb.style.display='flex'});lb.onclick=()=>lb.style.display='none';
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')}));document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
 const md=document.documentElement;const sm=localStorage.getItem('mode');if(sm)md.dataset.mode=sm;
 document.getElementById('mode').onclick=()=>{md.dataset.mode=md.dataset.mode=='light'?'dark':'light';localStorage.setItem('mode',md.dataset.mode)};</script></body></html>

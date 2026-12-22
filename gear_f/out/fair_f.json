@@ -1,0 +1,291 @@
+{
+ "variants": {
+  "M82 mains, ramp 1.3:1": {
+   "dims": [
+    {
+     "name": "main",
+     "n": 2,
+     "plateau": 0.095,
+     "w": 0.095,
+     "hh": 0.04,
+     "l": 0.199,
+     "ramp_ratio": 1.3,
+     "x_start": null
+    }
+   ],
+   "D3_N": 121.00925943778768,
+   "D5_N": 93.23982303641549,
+   "doors_kg": 0.06028385343696629,
+   "length_m": [
+    0.199
+   ]
+  },
+  "M82 mains, ramp 3.0:1": {
+   "dims": [
+    {
+     "name": "main",
+     "n": 2,
+     "plateau": 0.095,
+     "w": 0.095,
+     "hh": 0.04,
+     "l": 0.33499999999999996,
+     "ramp_ratio": 3.0,
+     "x_start": null
+    }
+   ],
+   "D3_N": 50.196731807785206,
+   "D5_N": 38.67748974342346,
+   "doors_kg": 0.1014828688511744,
+   "length_m": [
+    0.33499999999999996
+   ]
+  },
+  "M82 mains, ramp 4.0:1": {
+   "dims": [
+    {
+     "name": "main",
+     "n": 2,
+     "plateau": 0.095,
+     "w": 0.095,
+     "hh": 0.04,
+     "l": 0.41500000000000004,
+     "ramp_ratio": 4.0,
+     "x_start": null
+    }
+   ],
+   "D3_N": 38.00189085263331,
+   "D5_N": 29.281144224920688,
+   "doors_kg": 0.1257175838007086,
+   "length_m": [
+    0.41500000000000004
+   ]
+  },
+  "M82 mains, ramp 5.0:1": {
+   "dims": [
+    {
+     "name": "main",
+     "n": 2,
+     "plateau": 0.095,
+     "w": 0.095,
+     "hh": 0.04,
+     "l": 0.495,
+     "ramp_ratio": 5.0,
+     "x_start": null
+    }
+   ],
+   "D3_N": 32.01737730397205,
+   "D5_N": 24.669968296494496,
+   "doors_kg": 0.14995229875024277,
+   "length_m": [
+    0.495
+   ]
+  },
+  "M82 mains, ramp 6.0:1": {
+   "dims": [
+    {
+     "name": "main",
+     "n": 2,
+     "plateau": 0.095,
+     "w": 0.095,
+     "hh": 0.04,
+     "l": 0.575,
+     "ramp_ratio": 6.0,
+     "x_start": null
+    }
+   ],
+   "D3_N": 29.0254594141328,
+   "D5_N": 22.364641448911257,
+   "doors_kg": 0.17418701369977693,
+   "length_m": [
+    0.575
+   ]
+  },
+  "L82 mains, leg folded forward, ramp 1.3:1": {
+   "dims": [
+    {
+     "name": "main",
+     "n": 2,
+     "plateau": 0.351,
+     "w": 0.095,
+     "hh": 0.04,
+     "l": 0.45499999999999996,
+     "ramp_ratio": 1.3,
+     "x_start": null
+    }
+   ],
+   "D3_N": 34.50034439348785,
+   "D5_N": 26.58313934726619,
+   "doors_kg": 0.1378349412754757,
+   "length_m": [
+    0.45499999999999996
+   ]
+  },
+  "L82 mains, leg folded forward, ramp 3.0:1": {
+   "dims": [
+    {
+     "name": "main",
+     "n": 2,
+     "plateau": 0.351,
+     "w": 0.095,
+     "hh": 0.04,
+     "l": 0.591,
+     "ramp_ratio": 3.0,
+     "x_start": null
+    }
+   ],
+   "D3_N": 28.648586325892815,
+   "D5_N": 22.074253918089706,
+   "doors_kg": 0.17903395668968378,
+   "length_m": [
+    0.591
+   ]
+  },
+  "L82 mains, leg folded forward, ramp 4.0:1": {
+   "dims": [
+    {
+     "name": "main",
+     "n": 2,
+     "plateau": 0.351,
+     "w": 0.095,
+     "hh": 0.04,
+     "l": 0.671,
+     "ramp_ratio": 4.0,
+     "x_start": null
+    }
+   ],
+   "D3_N": 27.496784632768467,
+   "D5_N": 21.186769881422496,
+   "doors_kg": 0.203268671639218,
+   "length_m": [
+    0.671
+   ]
+  },
+  "L82 mains, leg folded forward, ramp 5.0:1": {
+   "dims": [
+    {
+     "name": "main",
+     "n": 2,
+     "plateau": 0.351,
+     "w": 0.095,
+     "hh": 0.04,
+     "l": 0.751,
+     "ramp_ratio": 5.0,
+     "x_start": null
+    }
+   ],
+   "D3_N": 27.195732740520107,
+   "D5_N": 20.95480395345608,
+   "doors_kg": 0.22750338658875216,
+   "length_m": [
+    0.751
+   ]
+  },
+  "L82 mains, leg folded forward, ramp 6.0:1": {
+   "dims": [
+    {
+     "name": "main",
+     "n": 2,
+     "plateau": 0.351,
+     "w": 0.095,
+     "hh": 0.04,
+     "l": 0.831,
+     "ramp_ratio": 6.0,
+     "x_start": null
+    }
+   ],
+   "D3_N": 27.426931178992895,
+   "D5_N": 21.132946531880673,
+   "doors_kg": 0.25173810153828635,
+   "length_m": [
+    0.831
+   ]
+  },
+  "L65 mains (65 mm wheels, 0.25 m strut), ramp 5:1": {
+   "dims": [
+    {
+     "name": "main",
+     "n": 2,
+     "plateau": 0.305,
+     "w": 0.078,
+     "hh": 0.034,
+     "l": 0.645,
+     "ramp_ratio": 5.0,
+     "x_start": null
+    }
+   ],
+   "D3_N": 19.35622794272855,
+   "D5_N": 14.914323717189474,
+   "doors_kg": 0.16290497070626125,
+   "length_m": [
+    0.645
+   ]
+  },
+  "M65 mains (65 mm wheels), ramp 5:1": {
+   "dims": [
+    {
+     "name": "main",
+     "n": 2,
+     "plateau": 0.078,
+     "w": 0.078,
+     "hh": 0.034,
+     "l": 0.41800000000000004,
+     "ramp_ratio": 5.0,
+     "x_start": null
+    }
+   ],
+   "D3_N": 22.414325075042022,
+   "D5_N": 17.270642868053045,
+   "doors_kg": 0.10557252365149955,
+   "length_m": [
+    0.41800000000000004
+   ]
+  },
+  "N50 nose blister, ramp 5:1 (leg 0.23 m folds fwd)": {
+   "dims": [
+    {
+     "name": "nose",
+     "n": 1,
+     "plateau": 0.28,
+     "w": 0.06,
+     "hh": 0.034,
+     "l": 0.6200000000000001,
+     "ramp_ratio": 5.0,
+     "x_start": null
+    }
+   ],
+   "D3_N": 7.653923399109433,
+   "D5_N": 5.897486412055431,
+   "doors_kg": 0.06862908961984264,
+   "length_m": [
+    0.6200000000000001
+   ]
+  },
+  "N50 nose blister, ramp 3:1": {
+   "dims": [
+    {
+     "name": "nose",
+     "n": 1,
+     "plateau": 0.28,
+     "w": 0.06,
+     "hh": 0.034,
+     "l": 0.48400000000000004,
+     "ramp_ratio": 3.0,
+     "x_start": null
+    }
+   ],
+   "D3_N": 7.627123207059378,
+   "D5_N": 5.876836379357943,
+   "doors_kg": 0.05357496673549006,
+   "length_m": [
+    0.48400000000000004
+   ]
+  }
+ },
+ "calibration": null,
+ "pod_integration": {
+  "pod_D3_N": 6.410204832593916,
+  "pod_with_nose_bulge_D3_N": 9.100275155215105,
+  "delta_N": 2.690070322621189,
+  "note": "whole pod raised to 35 mm is a conservative bound; a local bulge over x 0.55-0.75 costs less"
+ }
+}

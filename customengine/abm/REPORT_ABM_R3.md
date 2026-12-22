@@ -46,7 +46,7 @@ Net thrust baseline and R at 9 km: 420/446/479 N -> 471/502/542 N. Figure: `figs
 ## 5. Recommended maximum-thrust configuration
 1. **Reheat 2100 K** (fuel 20.4 g/s), **0.8 mm liner** (+0.40 kg), **outer layer fuelled for the last 5 s** (second manifold and valve +0.04 kg). Not 2200 K.
 2. **C-D wet nozzle**, area ratio 1.26, bare petals, Cv target 0.99, **+0.15 kg**; exit radius 50 mm fits the G.2 tail (59.8 mm).
-3. **8 % rating for the dash seconds only**, treated as a Gate B item. If the wheel cannot be cleared, drop to 6 %: R falls to about +42 N.
+3. **8 % rating for the dash seconds only**, treated as a Gate B item. If the wheel cannot be cleared, drop to 6 %: R falls to about +39 N (R minus L6a).
 4. **Shaped gutter and longer diffuser** for cold loss; pursue **inlet recovery** and **base recovery** through CFD.
 5. Module mass about **+0.6-0.8 kg** over the booked 2.79 kg net; fuel +0.05 kg.
 

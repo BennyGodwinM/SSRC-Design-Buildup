@@ -13,6 +13,8 @@ P = load_E(); R = RevE(P, 0.0); R.set_fuel(0.0, 0.4); d = R.d; L0 = d.L; XF0 = f
 env_rows = [r for r in csv.DictReader(open("/mnt/project-files/customengine/abm/envelope_required.csv"))]
 def env_req(variant):
     rr = [r for r in env_rows if r["variant"].startswith(variant)]; return np.array([float(r["x_m"]) for r in rr]), np.array([float(r["req_blanketed_nozzle_mm"]) for r in rr])*1e-3
+CAD = os.environ.get('CADFRAME', '0') == '1'; SH = -0.07 if CAD else 0.0; FINSH = -0.0516 if CAD else 0.0
+if CAD: L0 = 2.57; XF0 = 1.364
 A_E_DRY = 57.7e-4; A0 = 38.7e-4; VG = float(os.environ.get('VG', 8.9)); RLIP = 0.0353; REF = 0.0893
 def components(xg, dL):
     """wing/canard/fins area on grid xg; wing, fins shifted with the engine/aft body by dL."""
@@ -22,7 +24,7 @@ def components(xg, dL):
     Sc = A.wing_area(xg, cn["x_le"], crc, ctc, bc/2, cn["tc"]); Sf = np.zeros_like(xg)
     for f in P["tipfins"]["fins"]:
         if f["role"] == "down": continue
-        h = f["height_m"]; c0 = f["root_chord_m"]; c1 = f["tip_chord_m"]; xl = f["x_le_root_m"]+dL; tc = f["tc"]
+        h = f["height_m"]; c0 = f["root_chord_m"]; c1 = f["tip_chord_m"]; xl = f["x_le_root_m"]+dL+FINSH; tc = f["tc"]
         for hi in np.linspace(0, h, 20):
             ci = c0+(c1-c0)*hi/h; xli = xl+np.tan(np.radians(f["sweep_le_deg"]))*hi; xi = (xg-xli)/ci; Sf += np.where((xi > 0)&(xi < 1), 4*tc*ci*xi*(1-xi), 0.0)*(h/19)*0.5
     return Sw, Sc, Sf
@@ -41,8 +43,8 @@ def baseline():
     xg = np.linspace(0, L0+0.10, 1401); r_fn = lambda x: np.interp(x, d.x, d.r); return drag(r_fn, xg, L0, A_E_DRY, 0.0, False, parts=True)
 def setup(dL, variant, pod):
     L = L0+dL; xg = np.linspace(0, L+0.10, 1401); xf = XF0+dL
-    xe, re = env_req(variant); r_min_g2 = np.interp(xg-dL, d.x, d.r_min(baseline=True))
-    env_aft = np.where(xg >= xf, np.maximum(r_min_g2, np.interp(xg-dL, xe, re, left=0, right=re[-1])+0.002), 0.0)
+    xe, re = env_req(variant); r_min_g2 = np.interp(xg-dL-SH, d.x, d.r_min(baseline=True))
+    env_aft = np.where(xg >= xf, np.maximum(r_min_g2, np.interp(xg-dL-SH, xe, re, left=0, right=re[-1])+0.002), 0.0)
     kn = np.linspace(0, L, 24); return L, xg, xf, env_aft, kn
 def build_r(v, xg, xf, env_aft, kn, p, dL, avionics_internal):
     rd = RLIP + (REF-RLIP)*np.clip(xg/xf, 0, 1)**p

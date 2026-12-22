@@ -1,0 +1,34 @@
+{
+ "R0 clean + spine": {
+  "SM10": 216.8,
+  "SM25": 109.9
+ },
+ "F0 as defined by gear thread: 1.13 / 1.22-1.62 / 1.78 (28 cm2)": {
+  "SM10": 520.9,
+  "SM25": 133.3
+ },
+ "F1 tail ramp 10:1 (ends 1.79+... plateau 1.22-1.62, tail 1.79)": {
+  "SM10": 519.9,
+  "SM25": 132.9
+ },
+ "F2 tail ramp 20:1 (tail to 1.96)": {
+  "SM10": 511.7,
+  "SM25": 126.8
+ },
+ "F3 tail ramp 30:1 (tail to 2.12)": {
+  "SM10": 502.2,
+  "SM25": 119.9
+ },
+ "F4 thin wheel (17 cm2), tail 20:1": {
+  "SM10": 338.0,
+  "SM25": 117.0
+ },
+ "F5 nose ramp lengthened (1.05), tail 20:1": {
+  "SM10": 423.7,
+  "SM25": 125.4
+ },
+ "F6 wheel-bay plateau only 1.22-1.50, tail 30:1": {
+  "SM10": 506.3,
+  "SM25": 123.6
+ }
+}

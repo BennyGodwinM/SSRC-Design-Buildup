@@ -1,0 +1,590 @@
+{
+ "authority": {
+  "takeoff": {
+   "q_kPa": 4.432968749999999,
+   "Cl_b": -0.19173190961523673,
+   "Cl_da": 0.05077718008337406,
+   "Cn_b": 0.3145731006019149,
+   "elevon_lim_deg": 20.0,
+   "rudder_lim_deg": 5.0,
+   "canard_lim_deg": 20.0,
+   "beta_trim_deg_by_elevon": 5.29668537545707,
+   "p_ss_dps_at_limit": 3073.105605858394,
+   "Lda": -118.63620750475913
+  },
+  "landing_app": {
+   "q_kPa": 5.560716,
+   "Cl_b": -0.17619236878450434,
+   "Cl_da": 0.05082928534692393,
+   "Cn_b": 0.1304119404144084,
+   "elevon_lim_deg": 20.0,
+   "rudder_lim_deg": 5.0,
+   "canard_lim_deg": 20.0,
+   "beta_trim_deg_by_elevon": 5.7697487919118355,
+   "p_ss_dps_at_limit": 3441.878278561403,
+   "Lda": -151.49127170178522
+  },
+  "trans_1.0": {
+   "q_kPa": 49.07596790320502,
+   "Cl_b": -0.1836457967342901,
+   "Cl_da": 0.04953034262850263,
+   "Cn_b": 0.5067026556167942,
+   "elevon_lim_deg": 3.3217887891998883,
+   "rudder_lim_deg": 3.0,
+   "canard_lim_deg": 3.325122558624177,
+   "beta_trim_deg_by_elevon": 0.8959058132250117,
+   "p_ss_dps_at_limit": 1370.392032473535,
+   "Lda": -1289.9410898859828
+  },
+  "dash_1.1_60": {
+   "q_kPa": 59.38192116287808,
+   "Cl_b": -0.20705970584142852,
+   "Cl_da": 0.053490183247122916,
+   "Cn_b": 0.6533530846165627,
+   "elevon_lim_deg": 2.7452799910742876,
+   "rudder_lim_deg": 3.0,
+   "canard_lim_deg": 2.7480351724166714,
+   "beta_trim_deg_by_elevon": 0.7091941389102598,
+   "p_ss_dps_at_limit": 1102.2837474352887,
+   "Lda": -1687.275145275571
+  },
+  "dash_1.1_5km": {
+   "q_kPa": 45.754844269877054,
+   "Cl_b": -0.20811166848082652,
+   "Cl_da": 0.053490183247122916,
+   "Cn_b": 0.6533530846165627,
+   "elevon_lim_deg": 3.562901428282755,
+   "rudder_lim_deg": 3.0,
+   "canard_lim_deg": 3.566477179962684,
+   "beta_trim_deg_by_elevon": 0.9157595615924766,
+   "p_ss_dps_at_limit": 1395.5327814455027,
+   "Lda": -1300.0760164152327
+  },
+  "placard_SL_1.09_30": {
+   "q_kPa": 84.26896274999997,
+   "Cl_b": -0.20418825000914398,
+   "Cl_da": 0.05321196140191901,
+   "Cn_b": 0.5526574057453597,
+   "elevon_lim_deg": 1.9345200733469339,
+   "rudder_lim_deg": 3.0,
+   "canard_lim_deg": 1.9364615706185737,
+   "beta_trim_deg_by_elevon": 0.5041407008952019,
+   "p_ss_dps_at_limit": 803.182629787605,
+   "Lda": -2396.1701126373914
+  }
+ },
+ "turb": {
+  "takeoff": {
+   "sigma": 1.5,
+   "L": 50.0,
+   "nz_rms": 0.05871290931020668,
+   "nz_pk": 0.20614169066300847,
+   "canard_rms_deg": 0.6424674006962987,
+   "canard_pk_deg": 2.5165776417868058,
+   "canard_lim_deg": 20.0,
+   "alpha_gust_rms_deg": 0.5925047315181161,
+   "da_rms": 1.8961686241244078,
+   "da_pk": 5.695750646059221,
+   "dr_rms": 0.2821104185178706,
+   "dr_pk": 0.8807900740789976,
+   "p_rms_dps": 12.441860638907086,
+   "beta_rms_deg": 0.4743451879774945,
+   "beta_gust_rms_deg": 0.5641774507382009,
+   "el_lim": 20.0,
+   "ru_lim": 5.0,
+   "frac_el_sat": 0.0,
+   "frac_ru_sat": 0.0
+  },
+  "landing_app": {
+   "sigma": 1.5,
+   "L": 50.0,
+   "nz_rms": 0.07502963753981404,
+   "nz_pk": 0.25839905356138626,
+   "canard_rms_deg": 0.6593192658878172,
+   "canard_pk_deg": 2.3305298352701636,
+   "canard_lim_deg": 20.0,
+   "alpha_gust_rms_deg": 0.4804844927971469,
+   "da_rms": 1.6082259041096725,
+   "da_pk": 5.79644228477268,
+   "dr_rms": 0.1760119931378363,
+   "dr_pk": 0.7464773625064243,
+   "p_rms_dps": 9.756239232757277,
+   "beta_rms_deg": 0.4560380587166365,
+   "beta_gust_rms_deg": 0.58700989040732,
+   "el_lim": 20.0,
+   "ru_lim": 5.0,
+   "frac_el_sat": 0.0,
+   "frac_ru_sat": 0.0
+  },
+  "trans_1.0": {
+   "sigma": 3.0,
+   "L": 533.0,
+   "nz_rms": 0.1557340334300327,
+   "nz_pk": 0.6207543238577243,
+   "canard_rms_deg": 0.04729734698091263,
+   "canard_pk_deg": 0.1850299702650865,
+   "canard_lim_deg": 3.325122558624177,
+   "alpha_gust_rms_deg": 0.3051473225821489,
+   "da_rms": 0.12880800313693086,
+   "da_pk": 0.4615762795418625,
+   "dr_rms": 0.033845189229220966,
+   "dr_pk": 0.11241578720694505,
+   "p_rms_dps": 26.129164668373193,
+   "beta_rms_deg": 0.07979541525919605,
+   "beta_gust_rms_deg": 0.24975439978034272,
+   "el_lim": 3.3217887891998883,
+   "ru_lim": 3.0,
+   "frac_el_sat": 0.0,
+   "frac_ru_sat": 0.0
+  },
+  "dash_1.1_60": {
+   "sigma": 3.0,
+   "L": 533.0,
+   "nz_rms": 0.16737537015102008,
+   "nz_pk": 0.6185060141260783,
+   "canard_rms_deg": 0.04303646398527713,
+   "canard_pk_deg": 0.15078244642546462,
+   "canard_lim_deg": 2.7480351724166714,
+   "alpha_gust_rms_deg": 0.26829783626193526,
+   "da_rms": 0.20818587479216175,
+   "da_pk": 0.745609338368524,
+   "dr_rms": 0.03625876986883968,
+   "dr_pk": 0.14705060462521863,
+   "p_rms_dps": 17.66723682689328,
+   "beta_rms_deg": 0.06543347626981534,
+   "beta_gust_rms_deg": 0.29011265665802444,
+   "el_lim": 2.7452799910742876,
+   "ru_lim": 3.0,
+   "frac_el_sat": 0.0,
+   "frac_ru_sat": 0.0
+  },
+  "dash_1.1_5km": {
+   "sigma": 3.0,
+   "L": 533.0,
+   "nz_rms": 0.14212504437174817,
+   "nz_pk": 0.6537503847491064,
+   "canard_rms_deg": 0.05086289715774544,
+   "canard_pk_deg": 0.2336135577425538,
+   "canard_lim_deg": 3.566477179962684,
+   "alpha_gust_rms_deg": 0.2785614619333723,
+   "da_rms": 0.15406956819553805,
+   "da_pk": 0.5174050648826793,
+   "dr_rms": 0.03744852815924731,
+   "dr_pk": 0.1331229717204496,
+   "p_rms_dps": 17.2122098945476,
+   "beta_rms_deg": 0.07149348791644888,
+   "beta_gust_rms_deg": 0.30585444734406453,
+   "el_lim": 3.562901428282755,
+   "ru_lim": 3.0,
+   "frac_el_sat": 0.0,
+   "frac_ru_sat": 0.0
+  },
+  "placard_SL_1.09_30": {
+   "sigma": 3.0,
+   "L": 533.0,
+   "nz_rms": 0.2190677873202804,
+   "nz_pk": 0.7579843997693307,
+   "canard_rms_deg": 0.029390309703040865,
+   "canard_pk_deg": 0.11085833319172304,
+   "canard_lim_deg": 1.9364615706185737,
+   "alpha_gust_rms_deg": 0.24141486996104639,
+   "da_rms": 0.1736663250365413,
+   "da_pk": 0.6002566694512554,
+   "dr_rms": 0.02904755718057702,
+   "dr_pk": 0.10919543656523502,
+   "p_rms_dps": 22.784178212163702,
+   "beta_rms_deg": 0.0637551868279254,
+   "beta_gust_rms_deg": 0.2679118125645587,
+   "el_lim": 1.9345200733469339,
+   "ru_lim": 3.0,
+   "frac_el_sat": 0.0,
+   "frac_ru_sat": 0.0
+  }
+ },
+ "fail": {
+  "takeoff": {
+   "pitch nominal": {
+    "stable": true,
+    "maxRe": -1.8936720848902413,
+    "zeta_min": 0.49497650999455056
+   },
+   "pitch: accelerometer lost (rate damper only)": {
+    "stable": true,
+    "maxRe": 0.0,
+    "zeta_min": 1.0
+   },
+   "pitch: pitch gyro lost (nz loop only)": {
+    "stable": false,
+    "maxRe": 0.349639779408633,
+    "zeta_min": -0.037626850870613314
+   },
+   "pitch: canard frozen/free (open loop)": {
+    "stable": true,
+    "maxRe": 0.0,
+    "zeta_min": 0.17790308448108028
+   },
+   "pitch gyro bias 5 dps": {
+    "canard_pk_deg": 1.8893804998926607,
+    "nz_pk_g": 0.07602010498526582,
+    "nz_end_g": -7.527301926977788e-10,
+    "canard_end_deg": -3.6265257017514405e-09
+   },
+   "lat nominal": {
+    "maxRe": -0.0001512483559652331,
+    "zeta_min": 0.5000508090005301,
+    "stable": true
+   },
+   "lat: roll gyro lost (rudder loop only)": {
+    "maxRe": -0.01,
+    "zeta_min": 0.14700009228766123,
+    "stable": true
+   },
+   "lat: yaw gyro lost (a_y only)": {
+    "maxRe": -0.00015143616701167924,
+    "zeta_min": 0.039266565999759584,
+    "stable": true
+   },
+   "lat: lateral accel lost": {
+    "maxRe": -0.00035376668598603646,
+    "zeta_min": 0.605946504588376,
+    "stable": true
+   },
+   "lat: rudder lost/centred (elevon loop only)": {
+    "maxRe": -0.00035452626715639675,
+    "zeta_min": 0.1556089135629996,
+    "stable": true
+   },
+   "lat: all lateral SAS off": {
+    "maxRe": 0.5678105477780173,
+    "zeta_min": -0.12012480475518608,
+    "stable": false
+   },
+   "roll gyro bias 5 dps": {
+    "elevon_pk_deg": 0.7144154928338331,
+    "rudder_pk_deg": 0.035235680118898875,
+    "p_end_dps": -4.909241539449936,
+    "roll_angle_end_deg": -48.367677203614356
+   }
+  },
+  "landing_app": {
+   "pitch nominal": {
+    "stable": true,
+    "maxRe": -2.497112452683538,
+    "zeta_min": 0.5626675563999276
+   },
+   "pitch: accelerometer lost (rate damper only)": {
+    "stable": true,
+    "maxRe": 0.0,
+    "zeta_min": 0.8806602562841851
+   },
+   "pitch: pitch gyro lost (nz loop only)": {
+    "stable": false,
+    "maxRe": 0.862519660679605,
+    "zeta_min": -0.07736789301030038
+   },
+   "pitch: canard frozen/free (open loop)": {
+    "stable": true,
+    "maxRe": 0.0,
+    "zeta_min": 0.5006800691029973
+   },
+   "pitch gyro bias 5 dps": {
+    "canard_pk_deg": 1.5040038603192072,
+    "nz_pk_g": 0.09455804125605191,
+    "nz_end_g": -2.5229802428971887e-12,
+    "canard_end_deg": -1.0925061600771845e-12
+   },
+   "lat nominal": {
+    "maxRe": -0.0002775428755157547,
+    "zeta_min": 0.5207378722684806,
+    "stable": true
+   },
+   "lat: roll gyro lost (rudder loop only)": {
+    "maxRe": -0.01,
+    "zeta_min": 0.11145478466781321,
+    "stable": true
+   },
+   "lat: yaw gyro lost (a_y only)": {
+    "maxRe": -0.0002780452960448725,
+    "zeta_min": 0.059191668914219724,
+    "stable": true
+   },
+   "lat: lateral accel lost": {
+    "maxRe": -0.0007765750734399726,
+    "zeta_min": 0.6292581375075824,
+    "stable": true
+   },
+   "lat: rudder lost/centred (elevon loop only)": {
+    "maxRe": -0.0007795915464695734,
+    "zeta_min": 0.19063981370475294,
+    "stable": true
+   },
+   "lat: all lateral SAS off": {
+    "maxRe": 0.7718222204977947,
+    "zeta_min": -0.17976115234284845,
+    "stable": false
+   },
+   "roll gyro bias 5 dps": {
+    "elevon_pk_deg": 0.8030366349507256,
+    "rudder_pk_deg": 0.04002768807064338,
+    "p_end_dps": -4.836498145525155,
+    "roll_angle_end_deg": -47.36106982915212
+   }
+  },
+  "trans_1.0": {
+   "pitch nominal": {
+    "stable": true,
+    "maxRe": -12.11508844375346,
+    "zeta_min": 0.4839576723380709
+   },
+   "pitch: accelerometer lost (rate damper only)": {
+    "stable": true,
+    "maxRe": 0.0,
+    "zeta_min": 0.41076270736521
+   },
+   "pitch: pitch gyro lost (nz loop only)": {
+    "stable": false,
+    "maxRe": 0.11710539155856958,
+    "zeta_min": -0.0048658566641727645
+   },
+   "pitch: canard frozen/free (open loop)": {
+    "stable": true,
+    "maxRe": 0.0,
+    "zeta_min": 0.14092495708571634
+   },
+   "pitch gyro bias 5 dps": {
+    "canard_pk_deg": 0.21722150168082996,
+    "nz_pk_g": 0.3004071822394043,
+    "nz_end_g": -2.4900515541636734e-15,
+    "canard_end_deg": -1.5878244627357832e-15
+   },
+   "lat nominal": {
+    "maxRe": -0.0002931449723963802,
+    "zeta_min": 0.5000000329155936,
+    "stable": true
+   },
+   "lat: roll gyro lost (rudder loop only)": {
+    "maxRe": -0.01,
+    "zeta_min": 0.4999167373228817,
+    "stable": true
+   },
+   "lat: yaw gyro lost (a_y only)": {
+    "maxRe": -0.0002935844401975569,
+    "zeta_min": 0.09594076163185933,
+    "stable": true
+   },
+   "lat: lateral accel lost": {
+    "maxRe": -0.00029744160091122,
+    "zeta_min": 0.5096385765326135,
+    "stable": true
+   },
+   "lat: rudder lost/centred (elevon loop only)": {
+    "maxRe": -0.00029789173838429007,
+    "zeta_min": 0.10001013266788908,
+    "stable": true
+   },
+   "lat: all lateral SAS off": {
+    "maxRe": -0.01,
+    "zeta_min": 0.10177732362441715,
+    "stable": true
+   },
+   "roll gyro bias 5 dps": {
+    "elevon_pk_deg": 0.06730396784865823,
+    "rudder_pk_deg": 0.00357198272020844,
+    "p_end_dps": -4.826962950367764,
+    "roll_angle_end_deg": -47.108450388579136
+   }
+  },
+  "dash_1.1_60": {
+   "pitch nominal": {
+    "stable": true,
+    "maxRe": -12.449171256669626,
+    "zeta_min": 0.3160147785517019
+   },
+   "pitch: accelerometer lost (rate damper only)": {
+    "stable": true,
+    "maxRe": 0.0,
+    "zeta_min": 0.25590598593717423
+   },
+   "pitch: pitch gyro lost (nz loop only)": {
+    "stable": true,
+    "maxRe": -2.0164956592949683,
+    "zeta_min": 0.06604309400446613
+   },
+   "pitch: canard frozen/free (open loop)": {
+    "stable": true,
+    "maxRe": 0.0,
+    "zeta_min": 0.13621065535984256
+   },
+   "pitch gyro bias 5 dps": {
+    "canard_pk_deg": 0.14442927312773168,
+    "nz_pk_g": 0.2394944249383131,
+    "nz_end_g": -3.876027848833362e-15,
+    "canard_end_deg": -2.4582813888811415e-15
+   },
+   "lat nominal": {
+    "maxRe": -6.745913627723596e-05,
+    "zeta_min": 0.4536530001051634,
+    "stable": true
+   },
+   "lat: roll gyro lost (rudder loop only)": {
+    "maxRe": -0.01,
+    "zeta_min": 0.4528925575261504,
+    "stable": true
+   },
+   "lat: yaw gyro lost (a_y only)": {
+    "maxRe": -6.748614647963578e-05,
+    "zeta_min": 0.10144737040668961,
+    "stable": true
+   },
+   "lat: lateral accel lost": {
+    "maxRe": -6.746057673795706e-05,
+    "zeta_min": 0.4536737575352636,
+    "stable": true
+   },
+   "lat: rudder lost/centred (elevon loop only)": {
+    "maxRe": -6.748758789156815e-05,
+    "zeta_min": 0.1014545094239756,
+    "stable": true
+   },
+   "lat: all lateral SAS off": {
+    "maxRe": -0.01,
+    "zeta_min": 0.10219238778008935,
+    "stable": true
+   },
+   "roll gyro bias 5 dps": {
+    "elevon_pk_deg": 0.05859319962893988,
+    "rudder_pk_deg": 0.0034700667332898854,
+    "p_end_dps": -4.959356120853987,
+    "roll_angle_end_deg": -49.2556260115903
+   }
+  },
+  "dash_1.1_5km": {
+   "pitch nominal": {
+    "stable": true,
+    "maxRe": -13.061827194926993,
+    "zeta_min": 0.3714884714511694
+   },
+   "pitch: accelerometer lost (rate damper only)": {
+    "stable": true,
+    "maxRe": 0.0,
+    "zeta_min": 0.29739338311474
+   },
+   "pitch: pitch gyro lost (nz loop only)": {
+    "stable": true,
+    "maxRe": -0.7404479347898241,
+    "zeta_min": 0.027466244875637112
+   },
+   "pitch: canard frozen/free (open loop)": {
+    "stable": true,
+    "maxRe": 0.0,
+    "zeta_min": 0.12278036634322205
+   },
+   "pitch gyro bias 5 dps": {
+    "canard_pk_deg": 0.18744363565730288,
+    "nz_pk_g": 0.22878390285144806,
+    "nz_end_g": -1.487808289654495e-15,
+    "canard_end_deg": -1.2819895994275743e-15
+   },
+   "lat nominal": {
+    "maxRe": -0.00022291218091702306,
+    "zeta_min": 0.5000000416009139,
+    "stable": true
+   },
+   "lat: roll gyro lost (rudder loop only)": {
+    "maxRe": -0.01,
+    "zeta_min": 0.5000967230717499,
+    "stable": true
+   },
+   "lat: yaw gyro lost (a_y only)": {
+    "maxRe": -0.00022322489097740096,
+    "zeta_min": 0.0875562689354527,
+    "stable": true
+   },
+   "lat: lateral accel lost": {
+    "maxRe": -0.00022452519770754228,
+    "zeta_min": 0.5062719929870967,
+    "stable": true
+   },
+   "lat: rudder lost/centred (elevon loop only)": {
+    "maxRe": -0.00022484155570300784,
+    "zeta_min": 0.08971063648630907,
+    "stable": true
+   },
+   "lat: all lateral SAS off": {
+    "maxRe": -0.01,
+    "zeta_min": 0.09040036079519075,
+    "stable": true
+   },
+   "roll gyro bias 5 dps": {
+    "elevon_pk_deg": 0.05951792606600859,
+    "rudder_pk_deg": 0.003783444379022514,
+    "p_end_dps": -4.865827770249165,
+    "roll_angle_end_deg": -47.540304140007066
+   }
+  },
+  "placard_SL_1.09_30": {
+   "pitch nominal": {
+    "stable": true,
+    "maxRe": -15.476508497932976,
+    "zeta_min": 0.3220809006856106
+   },
+   "pitch: accelerometer lost (rate damper only)": {
+    "stable": true,
+    "maxRe": 0.0,
+    "zeta_min": 0.2370469680088247
+   },
+   "pitch: pitch gyro lost (nz loop only)": {
+    "stable": true,
+    "maxRe": -3.305959772155921,
+    "zeta_min": 0.09925330342029683
+   },
+   "pitch: canard frozen/free (open loop)": {
+    "stable": true,
+    "maxRe": 0.0,
+    "zeta_min": 0.17030175558090657
+   },
+   "pitch gyro bias 5 dps": {
+    "canard_pk_deg": 0.10174750675236355,
+    "nz_pk_g": 0.29951670396097163,
+    "nz_end_g": -2.1933968991126943e-15,
+    "canard_end_deg": -8.154651136976166e-16
+   },
+   "lat nominal": {
+    "maxRe": -8.125834025124501e-05,
+    "zeta_min": 0.37444223970636686,
+    "stable": true
+   },
+   "lat: roll gyro lost (rudder loop only)": {
+    "maxRe": -0.01,
+    "zeta_min": 0.3743981043370452,
+    "stable": true
+   },
+   "lat: yaw gyro lost (a_y only)": {
+    "maxRe": -8.128656611154858e-05,
+    "zeta_min": 0.1228483396946853,
+    "stable": true
+   },
+   "lat: lateral accel lost": {
+    "maxRe": -8.127328482320584e-05,
+    "zeta_min": 0.374592733710909,
+    "stable": true
+   },
+   "lat: rudder lost/centred (elevon loop only)": {
+    "maxRe": -8.130151943014945e-05,
+    "zeta_min": 0.12291890622583165,
+    "stable": true
+   },
+   "lat: all lateral SAS off": {
+    "maxRe": -0.01,
+    "zeta_min": 0.12540947458622642,
+    "stable": true
+   },
+   "roll gyro bias 5 dps": {
+    "elevon_pk_deg": 0.05124432932802917,
+    "rudder_pk_deg": 0.002249655513867698,
+    "p_end_dps": -4.9517904580425345,
+    "roll_angle_end_deg": -49.183588756630854
+   }
+  }
+ }
+}

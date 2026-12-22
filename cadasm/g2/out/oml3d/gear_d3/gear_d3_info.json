@@ -1,11 +1,11 @@
 {
- "frontal_cm2_each_max_exposed": 9.879132629930963,
- "frontal_cm2_pair": 19.758265259861926,
- "exposed_wetted_m2_each": 0.05814009205273344,
- "shell_mass_kg_pair": 0.07558211966855348,
+ "frontal_cm2_each_max_exposed": 10.596218866760172,
+ "frontal_cm2_pair": 21.192437733520343,
+ "exposed_wetted_m2_each": 0.058213169083163416,
+ "shell_mass_kg_pair": 0.07567711980811244,
  "d2_frontal_pair_cm2": 13.9,
  "d2_wetted_each": 0.0413,
- "loft_volume_cm3_each": 429.93627956327936,
+ "loft_volume_cm3_each": 445.8892795632806,
  "valid": {
   "MAINGEAR_FAIRING_R": true,
   "MAINGEAR_FAIRING_L": true,
@@ -13,10 +13,10 @@
  },
  "bbox_mm": [
   1659.882881931791,
-  2300.08394131308,
+  2300.0897807018155,
   41.606812702961626,
   177.63046767164408,
   -55.19463692343458,
-  -1.3011005816023677
+  -1.2992961112461896
  ]
 }

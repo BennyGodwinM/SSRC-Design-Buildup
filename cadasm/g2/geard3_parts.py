@@ -26,12 +26,13 @@ parts["MG-112 clip-on 3:1 lenticular leg fairing 54 x 18"] = ("CUSTOM", cyl(P+0.
 parts["MG-111 oleo internals: gland, piston, seals, gas valve, torque link, fork"] = ("CUSTOM+COTS seals", cyl(P+0.02*down, P+0.17*down, 0.0065), 0.055, "O-rings/PTFE seals COTS, Schrader-type 1.0 mm valve, torque link 2 mm 7075 plate; 0.055 each side (0.11 pair per gear thread)")
 parts["MG-106 down-lock strut + 7075 clevis"] = ("CUSTOM", cyl(P+np.array([0.02, 0.0, 0.0]), P+0.16*down+np.array([0.02, 0.0, 0.0]), 0.004), 0.040, "booked by structure thread")
 parts["MG-107 over-centre latch pawl + limit switch"] = ("CUSTOM", box(We-0.045*down, (0.015, 0.012, 0.008)), 0.012, "COTS micro limit switch; pawl machined")
-parts["MG-108 well door 62 x 62 x 0.6 CFRP"] = ("CUSTOM", box(np.array([2.085, 0.115, -(float(wing_half_t(2.085, 0.115))+0.0115)]), (0.064, 0.064, 0.0016)), 0.0075, "sandwich 1.6 mm (2 plies + 1 mm Rohacell each face as sheet MG-108); 3 mm under the wheel")
+parts["MG-108 well door 62 x 62 x 0.6 CFRP"] = ("CUSTOM", box(np.array([2.085, 0.115, -(float(wing_half_t(2.085, 0.115))+0.0123)]), (0.064, 0.064, 0.0016)), 0.0075, "sandwich 1.6 mm (2 plies + 1 mm Rohacell each face as sheet MG-108); 3 mm under the wheel")
 parts["MG-109 slot door 25 x 40 x 0.6 CFRP"] = ("CUSTOM", box(np.array([P[0]+0.012, P[1], P[2]-0.001]), (0.040, 0.025, 0.0016)), 0.003, "sandwich 1.6 mm")
 parts["MG-113 down-lock hard stop (steel block on the knuckle, vertical-impact couple reverses)"] = ("CUSTOM", box(We-0.06*down, (0.016, 0.012, 0.010)), 0.005, "gear review: over-centre toggle alone is not enough; 4340 block + 2 x M2, adds +0.005 kg")
 parts["MG-114 pivot bond doubler (x 1.74 ring, 58 N.m + 578 N)"] = ("CUSTOM", box(P+np.array([0, 0, 0.003]), (0.070, 0.060, 0.0012)), 0.010, "gear review +0.010 kg: 3 plies CFRP bonded under the saddle")
 parts["MG-115 external belt band 360 deg, x 1.74, 0.8 x 20 mm (7075 or Ti; one per airframe)"] = ("CUSTOM", cq.Workplane("YZ").workplane(offset=1.74*mm-10).circle((Rb(1.74)+0.0008)*mm).circle(Rb(1.74)*mm).extrude(20.0).val(), 0.045, "structure 10.16: carries the 578 N point load on a 0.4 mm shell with no room for an internal ring; flush in a joggle (see report); 7075 0.026 kg or Ti-6Al-4V 0.041 kg + adhesive; booked +0.045 kg")
 parts["MG-116 oleo guide bushings x2, PTFE-lined bronze, spacing >= 0.12 m"] = ("COTS", cyl(P+0.015*down, P+0.150*down, 0.0075), 0.006, "gear review: leg axis tilt 27 deg, side load 258 N ultimate; breakout test < 5 N; spacing 0.135 m in the 0.18 m tube")
+parts["MG-117 well lower-skin doubler 12-ply UD-heavy x 2.03-2.14, y 0.06-0.18, INSIDE the skin, hole 56 x 56 + 6-ply 24 mm rim (structure 10.17)"] = ("CUSTOM", box(np.array([2.085, 0.115, -(float(wing_half_t(2.085, 0.115))+0.0123)+0.0016+0.0008]), (0.110, 0.120, 0.0016)), 0.028, "structure 10.17: +0.056 kg both sides incl. the 6-ply rim; 12 plies UD-heavy 150 g/m2 about 1.7 mm on the INSIDE of the lower skin, frame around the 56 mm cut-out: outside the wheel disc (r 25) so the stack under the wheel is unchanged; outer surface and bulge height unaffected")
 parts["MG-110 Ti saddle (bonded, bolts secondary)"] = ("CUSTOM", box(P+np.array([0, 0, 0.002]), (0.040, 0.030, 0.003)), 0.020, "per structure BUILD_STRUCTURE 10.13; mass booked there")
 def pose(shape, stowed, moving=True):
     if not stowed or not moving: return shape
@@ -41,7 +42,7 @@ def pose(shape, stowed, moving=True):
     loc = shape.moved(cq.Location(cq.Vector(*(-P*mm))))
     ax = cq.Vector(*kk); loc = loc.rotate(cq.Vector(0, 0, 0), ax, float(np.degrees(Th)))
     return loc.moved(cq.Location(cq.Vector(*(P*mm))))
-rows = []; asm_e = cq.Assembly(); asm_s = cq.Assembly(); fixed = ("MG-105", "MG-108", "MG-109", "MG-110", "MG-114", "MG-115")
+rows = []; asm_e = cq.Assembly(); asm_s = cq.Assembly(); fixed = ("MG-105", "MG-108", "MG-109", "MG-110", "MG-114", "MG-115", "MG-117")
 for name, (src, s, m, note) in parts.items():
     pn = name.split()[0]; rows.append([pn, name[len(pn)+1:], src, m, note])
     f = os.path.join(OUT, pn+".step"); cq.exporters.export(cq.Workplane("XY").add(s), f)

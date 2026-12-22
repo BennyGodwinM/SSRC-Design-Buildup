@@ -13,7 +13,8 @@ from engine_uncertainty import draw
 F2_MTOW = 27.52; SPIRAL = 1.12; FUEL_F2 = 5.2; INST_P1000 = 12.34 - 11.00   # engine group minus the engine itself, kg
 SFC_REF = 0.1265                    # P1000 JetCat 2024 table: 2.32 kg/min x 60 / 1100 N
 R0 = 0.117 + 0.045                  # F.2 max fuselage radius ~ engine radius + skin/fuel annulus (ASSUMED)
-CONDS = [(M, h) for M in (1.02, 1.1, 1.2) for h in (3000, 4000, 5000)]
+ALT = bool(os.environ.get("ALT"))      # ALT=1: dash at 6-10 km, idle fuel scaled with core size (coordinator 2026-12-22)
+CONDS = [(1.1, h) for h in (6000, 7000, 8000, 9000, 10000)] if ALT else [(M, h) for M in (1.02, 1.1, 1.2) for h in (3000, 4000, 5000)]
 # id, label, n, F_each N, m_each kg (as used), acc_add kg each (ECU/pump where the datasheet mass is bare, ASSUMED), L m, D m, sfc kg/N/h, pr0, extra sigma, availability, source
 C = [
  ("P1000", "JetCat P1000-PRO (baseline)", 1, 1100, 11.00, 0.0, .444, .234, .1265, 4.0, 0.0, "hobby dealers; quote", "JetCat datasheet V1.2 / 2024 table"),
@@ -35,6 +36,12 @@ C = [
 ]
 KCL = {1: 1.0, 2: 2.0, 3: 2.155, 4: 2.414, 5: 2.70, 6: 3.0}   # cluster radius multiple of one engine diameter (circle packing)
 perf = json.load(open(os.path.join(ROOT, "analysis", "revE_perf.json"))); D = {(r["M"], r["h"]): r["D_cfd"] for r in perf["rows"]}
+if ALT:   # drag at altitude: CFD value at 4 km x main-chain Perf drag ratio (F.2 params)
+    from ssrc.design import Design, load
+    from ssrc.performance import Perf
+    from ssrc.mass import summary
+    _P = load(); _d = Design(_P); _pf = Perf(_d); _m = summary(_d)["mass"]-0.5*_P["mass_kg"]["fuel"]
+    for (M, h) in CONDS: D[(M, h)] = D[(1.1, 4000.0)]*_pf.drag(M, h, _m)/_pf.drag(1.1, 4000, _m)
 rh = json.load(open(os.path.join(ROOT, "propulsion", "reheat", "out", "reheat.json")))
 RH = {(c["M"], c["h"]): c["ratio"] for c in rh["cases"] if c["eta"] == 0.8 and c["Tt7"] == 1550.0}
 S = draw(400, 11); n = S["n"]
@@ -48,7 +55,7 @@ def evaluate(c, reheat=False):
     cid, lab, nn, Fe, me, acc, L, d, sfc, pr0, xs, av, src = c
     e = gen(Fe, me, pr0, d, L); mtot = nn*(me+acc)
     inst_g = INST_P1000*nn*(d/0.234)*0.9 if nn > 1 or d != 0.234 else INST_P1000
-    fuel = FUEL_F2*sfc/SFC_REF; dm = (mtot-11.0)+(inst_g-INST_P1000)
+    fuel = FUEL_F2*sfc/SFC_REF if not ALT else FUEL_F2*(0.43*(nn*Fe/1100)*(1.0 if cid == 'P1000' else 1.1)+0.57*sfc/SFC_REF); dm = (mtot-11.0)+(inst_g-INST_P1000)
     if reheat: dm += 1.92*(nn*Fe/1100)*(1+0.15*(nn-1)); fuel += 0.78*(nn*Fe/1100)
     mtow = F2_MTOW+SPIRAL*(dm+(fuel-FUEL_F2))
     pack = {1: 1.0, 2: 0.82, 3: 0.78, 4: 0.76, 5: 0.74}.get(nn, 0.72); rb = np.sqrt(nn*np.pi*d*d/4/pack/np.pi)+0.045; rscale = max((rb/R0)**2, 0.85); dfac = 1.0 if os.environ.get("NO_BODY_PENALTY") else 1+0.55*(rscale-1)   # equivalent-area radius (area rule), ASSUMED packing
@@ -68,7 +75,7 @@ RHC = {"P1000", "P550x2", "TJ40x3", "P400x3", "NIKE2", "P550x1"}
 for c in C:
     if c[0] in RHC: out["cands"].append(evaluate(c, reheat=True))
 # bounding case: how much thrust is needed for P(T/D>=1)=0.8 at M1.1, 4 km dry, and what would the engine weigh at the best T/W seen
-ks = np.linspace(0.8, 2.0, 61); k4 = (1.1, 4000)
+ks = np.linspace(0.5, 2.0, 91); k4 = (1.1, 8000) if ALT else (1.1, 4000)
 pk = [float(((lambda t: t[np.isfinite(t)])(F1000[k4]*k/(D[k4]*np.clip(rng.normal(1, .06, n), .5, None)))>=1).mean()) for k in ks]
 k80 = float(np.interp(0.8, pk, ks)); k50 = float(np.interp(0.5, pk, ks))
 out["bound"] = dict(thrust_mult_P50=k50, thrust_mult_P80=k80, F_P50=1100*k50, F_P80=1100*k80, curve=[[float(a), float(b)] for a, b in zip(ks, pk)])
@@ -79,7 +86,8 @@ for TW in (97, 125, 150):
         m = Fh/TW; fuel = FUEL_F2; dm = m-11.0
         hyp.append(dict(TW=TW, target=nm, F=Fh, engine_kg=m, mtow=F2_MTOW+SPIRAL*dm))
 out["hyp"] = hyp
-json.dump(out, open(os.path.join(HERE, "out", "survey_nobody.json" if os.environ.get("NO_BODY_PENALTY") else "survey.json"), "w"), indent=1)
+json.dump(out, open(os.path.join(HERE, "out", "survey_alt.json" if ALT else ("survey_nobody.json" if os.environ.get("NO_BODY_PENALTY") else "survey.json")), "w"), indent=1)
 for r in out["cands"]:
-    print(f"{r['id']:10s} F={r['F_static']:6.0f} m_eng={r['m_engines']:5.2f} fuel={r['fuel_kg']:4.2f} MTOW={r['mtow']:5.2f} ({r['margin_25']:+.2f})  TD50(1.1,4k)={r['td']['1.1_4000'][1]:.2f}  P3/4/5km=" + "/".join(f"{r['p'][f'1.1_{h}']:.2f}" for h in (3000, 4000, 5000)))
-print(out["bound"]["F_P50"], out["bound"]["F_P80"]); [print(h) for h in hyp]
+    ph = (6000, 7000, 8000, 9000, 10000) if ALT else (3000, 4000, 5000)
+    print(f"{r['id']:10s} F={r['F_static']:6.0f} m_eng={r['m_engines']:5.2f} fuel={r['fuel_kg']:4.2f} MTOW={r['mtow']:5.2f} ({r['margin_25']:+.2f})  P(dash) by alt=" + "/".join(f"{r['p'][f'1.1_{h}']:.2f}" for h in ph))
+print(out["bound"]["F_P50"], out["bound"]["F_P80"])

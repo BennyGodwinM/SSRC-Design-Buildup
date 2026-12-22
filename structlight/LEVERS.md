@@ -43,3 +43,11 @@ Levers 5 and 6 assume an outsourced welded Ti/Inconel blank and machined Ti ring
 - Wing FE rerun on F.1 geometry/mass (SSRC_REV=F): S1 patch trim holds (FIN MS +0.11 vs +0.12 with the old patch, non-fin +1.36). A stale fin-load reference point was found and fixed in `wingstruct/fem.py` (fin loads were applied at the E.6 absolute x; now follow the wing LE; without the fix F.1 showed a false -0.31). See MC_SENSITIVITY.md for gauge/load sensitivities and the Monte-Carlo: P(MS<0) 33 %, driven by fin side-load uncertainty.
 - Fuselage: hand checks shifted to the 2.5 m zones pass with larger margins than E.6; `fus_fea` fails on the 2.5 m mesh (degenerate tail shell), so no new FE for the hot section. Gap flagged.
 - COTS-first options are in DFM.md; none beats the current plan on mass except gear tubes and plates already planned.
+
+## F.1 fuselage FE (2026-12-22, `structlight/fus_f1.py`, `out/fus_f1_*.json`)
+Mesher fixed (`fus_fea.Mesh` dropped sliver stations; 2.5 m runs). New load cases: wing-root shear and flange couple at the spar frames, one-wheel gear landing at x 1.72 m (gear thread numbers), belly pod cut-out x 0.40-0.92 m (half-angle 40 deg ASSUMED, closed by the pod's own structure).
+- Pod cut-out with no rim: Z2 face stress 904 MPa at the corner (pull-up), 1142 MPa (gear), allowable 350 MPa: FAILS. With CFRP rim caps 16 x 4 mm along both edges (+0.058 kg, assumed 12 x 3 mm gives 341 MPa, MS +0.03) and end frames (about 0.06 kg): Z2 318 MPa (pull-up), 306 (engine), 157 (gear): MS +0.10 on the corner of a coarse mesh. New mass for the pod rim about +0.12 kg unless the pod structure carries it.
+- Wing-root frames: with only the zone frames the engine-bay shell reaches 853 MPa; two 7075 rings 3 x 14 mm give 323 MPa (MS +0.08), 3 x 20 mm give 287 MPa (MS +0.22) at 0.21 kg, i.e. the S33 0.22 kg line is right: no saving.
+- Pull-up, engine, gear: other zones below 125 MPa; buckling factor 8.7 (LC1 at limit); thermal von Mises Z5 127 MPa with Ti 0.3 mm / Inconel 0.25 mm.
+- Shell bump +5 mm for fuel: radius +5 % raises buckling and bending margins, mass +about 0.01 kg (not meshed).
+- Main gear into the wing-root frames is within the frame margins above (gear case 123 MPa in the engine bay zone; gear ring 2.5 mm lever 3 stands as the gear lugs now sit on the wing frames: G10 may be deleted by gear thread PR #81).

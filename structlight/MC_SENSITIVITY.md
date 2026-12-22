@@ -31,3 +31,14 @@ Reading: the margin is thin by design (+0.11) and the fin side load (CFD-derived
 ## Fuselage hot tubes (hand, `handchecks_F1.json`, shifted to the 2.5 m fuselage)
 Ti Z5 0.3 mm: strength MS +94, buckling MS +10 (0.25 mm +5.4, 0.2 mm +2.1); Inconel Z6 0.3 mm buckling MS +242. Thermal membrane stress (FE, E geometry) is gauge independent (147 vs 149 MPa). Sensitivity: buckling MS falls about 2.1x per 0.05 mm of Ti gauge below 0.3 mm, so 0.3 mm leaves a factor 3-4 against an unknown dent or weld distortion knock-down; do not go thinner.
 The fuselage FE (`fus_fea`) does not run on the 2.5 m geometry (CalculiX gen3dnor degenerate shell at the tail, node 1825); FE results quoted for the aft tube are from the 2.8 m geometry and the analytic checks on the 2.5 m zones agree in direction (buckling factor of the LC1 buckling case 14.6 on E.6; zone shift on F.1 not verified by FE).
+
+## Patch sizing for P(MS<0) < 1 % (coordinator request 2026-12-22)
+Target: with the current 20 % fin-load sigma the fin-case MS must be about +0.71 (FI 0.58 at 2.33 sigma of ln FI = 0.231). FE patch sweeps (F.1, `out/patch_size_F1*.json`):
+| Patch (extra 0-deg plies, from 34 % chord) | FE MS fin | Patch mass per half (kg) | P(MS<0), design basis | P(fail), limit load and mean allowable |
+|---|---|---|---|---|
+| 8 (S1) | +0.11 | 0.059 | 33 % | about 1e-5 |
+| 12 | +0.24 | 0.076 | 18 % | 5e-6 |
+| 24 + 8-ply spar web | +0.45 | 0.133 (+0.074 per half over S1) | 5.7 % | below 1e-6 |
+| 28 | +0.49 | 0.144 (+0.085) | 4.5 % | below 1e-6 |
+Plies alone cannot reach +0.71: beyond 20-28 plies the governing element moves to the rib, front spar web and skin beside the slot, and the FE load-introduction peaks respond erratically (16 plies: -0.71, 24 plies with a thicker rib: -0.56, which are stress-concentration artefacts of the point-load fin introduction, not physical trends). Adding plies also stiffens the patch and attracts more load. Best FE result is +0.45 for +0.074 kg per half (+0.15 kg per aircraft): P(MS<0) 5.7 %.
+Recommendation: (1) do not buy the 0.15 kg; the 33 % is against the knocked-down ultimate allowable (knock-down 0.55 and the 1.5 ultimate factor are already in the denominator). Removing both and using limit load against mean laminate strength (10 % scatter) gives P(fail) of about 1e-5 for the 8-ply S1 patch. (2) If the build-ready rule must be P(MS<0) < 1 % on the design basis, it needs a solid-element model of the fin fitting (the FE here puts the fin load on single slot-edge nodes) or fin loads from the F.1 sideslip CFD: either removes the stress-concentration pessimism. (3) If forced now: 12 plies is a cheap step (+0.017 kg per half is not +0.017; it is 0.076-0.059 = +0.017 per half, +0.034 per aircraft, MS +0.24, P 18 %).

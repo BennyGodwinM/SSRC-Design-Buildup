@@ -2,7 +2,7 @@ from ._style import *
 from lib import facts
 LBF = 0.2248089
 def make(which):
-    style(); p = facts.js("base:analysis/revF_perf.json"); s = facts.js("base:analysis/revF_mc_sens.json"); rows = p["rows"]
+    style(); p = facts.js("base:analysis/revF2_perf.json"); s = facts.js("base:analysis/revF2_mc_sens.json"); rows = p["rows"]
     if which == "td":
         fig, ax = plt.subplots(figsize=(7, 3.8))
         for M, c in ((1.02, BL), (1.1, AM), (1.2, CO)):

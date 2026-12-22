@@ -1,7 +1,7 @@
 from ._style import *
 from lib import facts
 def make(which):
-    style(); r = facts.js("base:analysis/revF_results.json"); e = facts.js("base:analysis/revF_eval.json")
+    style(); r = facts.js("base:analysis/revF2_results.json"); e = facts.js("base:analysis/revF2_eval.json")
     if which == "sm":
         fig, ax = plt.subplots(figsize=(7, 3.8)); cols = [BL, AM, TE, CO, VI, MU]
         for i, row in enumerate([x for x in r["sm_table"] if x["mode"] == "none"]):

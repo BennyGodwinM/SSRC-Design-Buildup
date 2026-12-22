@@ -2,7 +2,7 @@ from ._style import *
 from lib import facts
 KG = 2.2046226
 def make(which):
-    style(); b = facts.js("base:analysis/revF_budget.json"); s = facts.js("base:analysis/revF_mc_sens.json")
+    style(); b = facts.js("base:analysis/revF2_budget.json"); s = facts.js("base:analysis/revF2_mc_sens.json")
     if which == "groups":
         g = [x for x in b["groups"] if x["kg"] > 0][::-1]
         fig, ax = plt.subplots(figsize=(7, 3.6)); ax.barh([x["name"] for x in g], [x["kg"]*KG for x in g], color=BL)

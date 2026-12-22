@@ -22,7 +22,7 @@ def main(argv):
             c = chs[cid]
             h += f'<h2>Workstream results: {html.escape(c.get("title", cid))}</h2>' + chapters.render(c, cited, lambda p: "../" + site.copyfig(p, out, seen))
             hr += f'<h3>Workstream results: {html.escape(c.get("title", cid))}</h3>' + chapters.render(c, cited, lambda p: report.img64(p))
-            if (c["_rev"] != "?" and c["_rev"] < "F") or (c["_rev"] == "?" and c["_date"] < "2026-12-22"): stale.append(("STALE", f"chapter {cid} ({c['_ref'][0]}:{c['_ref'][1]})", f"text baseline Rev {c["_rev"]}, committed {c['_date']}; owner must rerun on Rev F.1"))
+            if (c["_rev"] != "?" and c["_rev"] < "F") or (c["_rev"] == "?" and c["_date"] < "2026-12-22"): stale.append(("STALE", f"chapter {cid} ({c['_ref'][0]}:{c['_ref'][1]})", f"text baseline Rev {c["_rev"]}, committed {c['_date']}; owner must rerun on Rev F.2"))
             for o in c.get("open_items", []): opens.append((s.id, f"[{cid}] {o}"))
         ws_site[s.id] = h; ws_rep[s.id] = hr
         for b in s.blocks:
@@ -40,8 +40,8 @@ def main(argv):
               "Pod, fairing and gear-blister drag are not yet in the CFD table; the thrust rig has not been run; many vendor masses are ASSUMED."]
     keys = [("MTOW bill", facts.s("mass.total")), ("Boom rule", facts.s("fuel.cap_rule")), ("T/D M1.1, 4 km", facts.s("td.h4.m1p1")), ("Approach speed", facts.s("app.kt")), ("Boom-speed pass, 4 km", facts.s("mc.pboom4")), ("Flutter ratio (min)", facts.s("flutter.min"))]
     date = datetime.date.today().isoformat()
-    ctx = dict(date=date, build=build, rev=os.environ.get("SSRC_PKG_REV", "Rev F.1"), keys=keys, honest=honest, matrix=matrix, stale=stale, opens=opens, workstreams=ws_site, workstreams_report=ws_rep,
-               abstract="This report documents the detailed design of SSRC-1 Rev F.1, a single-turbojet canard-delta radio-controlled aircraft for the Boom supersonic prize. Each section gives the governing theory, method, inputs, results with Monte-Carlo and sensitivity uncertainty, and the open items. The design meets its Mach 1.1 dash point on thrust with a thin margin but does not yet meet the 55 lb take-off mass rule, the mission fuel requirement, or a runway-friendly takeoff and landing speed. All numbers are regenerated from workstream outputs by one command.")
+    ctx = dict(date=date, build=build, rev=os.environ.get("SSRC_PKG_REV", "Rev F.2"), keys=keys, honest=honest, matrix=matrix, stale=stale, opens=opens, workstreams=ws_site, workstreams_report=ws_rep,
+               abstract="This report documents the detailed design of SSRC-1 Rev F.2, a single-turbojet canard-delta radio-controlled aircraft for the Boom supersonic prize. Each section gives the governing theory, method, inputs, results with Monte-Carlo and sensitivity uncertainty, and the open items. The design meets its Mach 1.1 dash point on thrust with a thin margin but does not yet meet the 55 lb take-off mass rule, the mission fuel requirement, or a runway-friendly takeoff and landing speed. All numbers are regenerated from workstream outputs by one command.")
     site.build(secs, cited, ctx, out)
     rdir = os.path.join(out, "report"); hp = report.build(secs, cited, ctx, chs, rdir)
     if "--pdf" in argv or "--all" in argv: report.to_pdf(hp, os.path.join(rdir, "SSRC1_RevF_Detailed_Design_Report.pdf"), date)

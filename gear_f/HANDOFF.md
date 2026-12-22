@@ -35,3 +35,4 @@ Weigh parts; CFD nose blister + pod; FEA hardpoints; rotor thermal/reflight; rec
 - G.2 sink 2.7 m/s at 140-156 kt (gear_sink27_G2.json): n=4 stroke 151 mm +0.059 kg (net 2.02), n=5 +0.086, tire 21.2-23.6k rpm, rotor unchanged 0.068, strip 2.2-2.9k ft chute-failure, 16x1.5 oleo needed.
 - G.2 variants c/d (gear_stow_cd_G2.json): d as drawn (axle 2.00) fails rotation/nose load; d with aft-fold from pivot 1.66 and track >=0.46 works; both need custom skew-axis 100-118 deg retract (85 deg unit leaves wheel upright); 50x20 wheel 30.7k rpm at 156 kt; mass d 1.93, c 1.99.
 - G.2 d2 knuckle review (gear_knuckle_G2.json): B sound, knuckle +0.05 kg, cover +0.012, net 1.99 (2.05 at 2.7 m/s sink); lower pivot for 12 deg knuckle.
+- G.2 d2 mass reconciliation (gear_d2_mass_G2.json): corrected 1.99 double count (ER-200 kept + custom unit): gear+chute 1.69 kg at 2.13, 1.75 at 2.7 m/s; 18x1.5 oleo accepted; actuator 4 N m vs 36x22x12 envelope is open.

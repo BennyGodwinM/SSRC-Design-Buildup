@@ -1,0 +1,50 @@
+{
+ "no bulge": {
+  "MS_fin": 0.62,
+  "MS_non": 0.88,
+  "kg_half": 0.21362318045804352,
+  "freq": [
+   170.6252,
+   254.8745,
+   484.1305,
+   666.6378
+  ],
+  "ms": {
+   "LC1 +6g M0.29 SL (corner)": 5.13,
+   "LC2 +6g M1.1 SL, panel at servo-limited deflection": 1.34,
+   "LC3 -3g M0.50 SL": 6.35,
+   "LC4 dive M1.3 SL gust, panel servo-limited": 1.68,
+   "LC5 servo stall hinge moment, 1g": 0.88,
+   "LC8 roll: panel +5 deg, n=3, M1.1 4 km (52 kPa)": 1.97,
+   "LC6 landing inertia 3g": 249.0,
+   "LC7 tip strike (0.5W up, 0.25W*0.5 aft)": 4.1,
+   "FIN+LC2 +6g M1.1 SL, panel at servo-limited deflection": 0.66,
+   "FIN+LC3 -3g M0.50 SL": 1.07,
+   "FIN+LC8 roll: panel +5 deg, n=3, M1.1 4 km (52 kPa)": 0.62
+  }
+ },
+ "bulge 23.7 mm": {
+  "MS_fin": -0.56,
+  "MS_non": 0.88,
+  "kg_half": 0.2186723700319766,
+  "freq": [
+   170.6809,
+   254.8744,
+   485.4853,
+   666.5926
+  ],
+  "ms": {
+   "LC1 +6g M0.29 SL (corner)": 5.17,
+   "LC2 +6g M1.1 SL, panel at servo-limited deflection": 1.34,
+   "LC3 -3g M0.50 SL": 6.41,
+   "LC4 dive M1.3 SL gust, panel servo-limited": 1.68,
+   "LC5 servo stall hinge moment, 1g": 0.88,
+   "LC8 roll: panel +5 deg, n=3, M1.1 4 km (52 kPa)": 1.97,
+   "LC6 landing inertia 3g": 249.0,
+   "LC7 tip strike (0.5W up, 0.25W*0.5 aft)": 4.1,
+   "FIN+LC2 +6g M1.1 SL, panel at servo-limited deflection": -0.56,
+   "FIN+LC3 -3g M0.50 SL": -0.42,
+   "FIN+LC8 roll: panel +5 deg, n=3, M1.1 4 km (52 kPa)": -0.56
+  }
+ }
+}

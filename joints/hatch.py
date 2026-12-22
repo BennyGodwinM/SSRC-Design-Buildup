@@ -104,7 +104,7 @@ def post(h, B, ee, name):
                 tau_core_max_MPa=float(tau[sec == "SK"].max()/1e6), tau_core_p99_MPa=float(np.percentile(tau[sec == "SK"], 99)/1e6), n_elem=int(win.sum())), dict(cx=cx[win], f1=f1, f2=f2, sec=sec, tau=tau)
 
 def run_hatch(key, tf_override=None, cases=("uncut", "open", "capped"), do_buckle=True):
-    h = HATCHES[key]; z = SZ["loads"][h["zone"]]; Mh, V = z["M_ult"], z["V_ult"]; res = {"hatch": h["name"], "M_ult_Nm": Mh, "V_ult_N": V, "r_m": h["r"], "cases": {}}
+    h = HATCHES[key]; z = (json.load(open(os.environ["HATCH_LOADS"])) if os.environ.get("HATCH_LOADS") else SZ["loads"])[h["zone"]]; Mh, V = z["M_ult"], z["V_ult"]; res = {"hatch": h["name"], "M_ult_Nm": Mh, "V_ult_N": V, "r_m": h["r"], "cases": {}}
     for sg in h["signs"]:
         for case in cases:
             nm = f"hatch_{key}_{case}_{'p' if sg > 0 else 'n'}" + (f"_t{int(tf_override*1e6)}" if tf_override else "")

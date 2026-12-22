@@ -34,3 +34,5 @@ cfd/openfoam/cb_*/constant/
 cfd/openfoam/cb_*/VTK/
 cfd/openfoam/canard_*/
 cfd/stl/
+structlight/fea/
+wingstruct/fea/

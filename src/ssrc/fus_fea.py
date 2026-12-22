@@ -13,7 +13,15 @@ class Mesh:
         xs = set(np.round(np.linspace(0, G.L, 71), 4))
         for d in DESIGN.values():
             xs |= set(np.round(np.arange(d["x0"], d["x1"]+1e-9, d["pitch"]), 4)); xs.add(d["x0"]); xs.add(d["x1"])
-        xs |= set(extra_x); self.xs = np.array(sorted(xs)); self.th = np.linspace(0, 2*np.pi, NT, endpoint=False)
+        xs |= set(extra_x); xb = {round(v, 4) for d in DESIGN.values() for v in (d["x0"], d["x1"])} | {round(v, 4) for v in extra_x}   # zone boundaries and requested stations are kept
+        xl = []
+        for v in sorted(xs):    # drop stations closer than 4 mm to a kept one (sliver shells crash CalculiX gen3dnor, e.g. a zone edge 1 mm from a linspace station on the 2.5 m fuselage)
+            if xl and v-xl[-1] < 0.004:
+                if v in xb and xl[-1] not in xb: xl[-1] = v
+                elif v in xb and xl[-1] in xb: xl.append(v)
+                continue
+            xl.append(v)
+        self.xs = np.array(xl); self.th = np.linspace(0, 2*np.pi, NT, endpoint=False)
         self.nid = {}; self.coord = []; self.sc = {}
         for i, x in enumerate(self.xs):
             r = float(G.rad(x)) if x < G.L-1e-9 else float(G.rad(G.L-1e-6))
@@ -35,11 +43,15 @@ def write_deck(M, name, loads, temps=None, buckle=False, bc="321", ring_T=None, 
         z = M.zone(0.5*(M.xs[i]+M.xs[i+1])); zone_of.setdefault(z, [])
         for j in range(NT):
             n = [M.nid[(i, j)], M.nid[(i, (j+1) % NT)], M.nid[(i+1, (j+1) % NT)], M.nid[(i+1, j)]]
-            shell_lines.append(f"{el}, {n[0]}, {n[1]}, {n[2]}, {n[3]}"); zone_of[z].append(el); el += 1
+            shell_lines.append(f"{el}, {n[0]}, {n[1]}, {n[2]}, {n[3]}")
+            pod = getattr(M, "pod", None)    # belly pod cut-out (x0, x1, half-angle deg about the bottom, theta 180): elements get a near-zero thickness section, closed by the pod's own structure
+            if pod and pod[0] <= 0.5*(M.xs[i]+M.xs[i+1]) <= pod[1] and abs(((np.degrees(M.th[j]+0.5*2*np.pi/NT)-180+180) % 360)-180) <= pod[2]: zone_of.setdefault("POD", []).append(el)
+            else: zone_of[z].append(el)
+            el += 1
     nshell = el-1
     out.append("*ELEMENT, TYPE=S4, ELSET=SHELL"); out += shell_lines
     for z, ids in zone_of.items():
-        tag = "Z"+z[1]; out.append(f"*ELSET, ELSET={tag}")
+        tag = "POD" if z == "POD" else "Z"+z[1]; out.append(f"*ELSET, ELSET={tag}")
         for k in range(0, len(ids), 12): out.append(", ".join(map(str, ids[k:k+12])))
     # frames (B31 rings) at zone pitch + mount rings
     frames = []
@@ -54,6 +66,14 @@ def write_deck(M, name, loads, temps=None, buckle=False, bc="321", ring_T=None, 
         i = M.ring(x)
         for j in range(NT):
             out.append(f"{el}, {M.nid[(i, j)]}, {M.nid[(i, (j+1) % NT)]}"); fr_by_mat.setdefault(((w, h, t), m), []).append(el); el += 1
+    rim = getattr(M, "rim", None)    # belly pod cut-out rim caps (w, h): beams along both long edges (theta 135 and 225 deg, +-45 deg from the bottom), CFRP
+    if rim and getattr(M, "pod", None):
+        out.append("*ELEMENT, TYPE=B31, ELSET=RIM"); rim_ids = []
+        for i in range(len(M.xs)-1):
+            if M.pod[0]-1e-6 <= M.xs[i] and M.xs[i+1] <= M.pod[1]+1e-6:
+                for j in (9, 15): out.append(f"{el}, {M.nid[(i, j)]}, {M.nid[(i+1, j)]}"); rim_ids.append(el); el += 1
+        out.append("*ELSET, ELSET=RIMS"); out += [", ".join(map(str, rim_ids[q:q+12])) for q in range(0, len(rim_ids), 12)]
+        out.append("*BEAM SECTION, ELSET=RIMS, MATERIAL=CFRP_QI, SECTION=RECT"); out.append(f"{rim[1]:.4f}, {rim[0]:.4f}"); out.append("1.0, 0.0, 0.0")
     mount_ids = []
     out.append("*ELEMENT, TYPE=B31, ELSET=MRINGS")
     for x, tag in mounts:
@@ -64,7 +84,7 @@ def write_deck(M, name, loads, temps=None, buckle=False, bc="321", ring_T=None, 
         for q in range(0, len(fr_by_mat[((w, h, t), m)]), 12): out.append(", ".join(map(str, fr_by_mat[((w, h, t), m)][q:q+12])))
     out.append("*ELSET, ELSET=MR"); out += [", ".join(map(str, mount_ids[q:q+12])) for q in range(0, len(mount_ids), 12)]
     # materials
-    mats = {"CFRP_QI", "SS321", "TI64", "IN625", "FOAM51"}
+    mats = {"CFRP_QI", "SS321", "TI64", "IN625", "FOAM51", "AL7075"}
     for m in mats:
         p = MAT[m]; out += [f"*MATERIAL, NAME={m}", "*ELASTIC", f"{p['E']:.4e}, {p['nu']}", "*DENSITY", f"{p['rho']}", "*EXPANSION", f"{p['cte']:.3e}"]
     for z, d in DESIGN.items():
@@ -74,6 +94,7 @@ def write_deck(M, name, loads, temps=None, buckle=False, bc="321", ring_T=None, 
             out += [f"*MATERIAL, NAME=EQ{z[1]}", "*ELASTIC", f"{Ee:.4e}, 0.3", "*DENSITY", f"{rho_e:.2f}", "*EXPANSION", f"{MAT[d['skin']]['cte']:.3e}"]
             out.append(f"*SHELL SECTION, ELSET=Z{z[1]}, MATERIAL=EQ{z[1]}"); out.append(f"{te:.6f}"); M.sc["Z"+z[1]] = Ef/Ee
         else: out.append(f"*SHELL SECTION, ELSET=Z{z[1]}, MATERIAL={d['skin']}"); out.append(f"{t:.5f}")
+    if "POD" in zone_of: out.append("*SHELL SECTION, ELSET=POD, MATERIAL=CFRP_QI"); out.append("0.00001")
     for k, ((w, h, t), m) in enumerate(fr_by_mat.keys()):
         out.append(f"*BEAM SECTION, ELSET=FR{k}, MATERIAL={m}, SECTION=RECT"); out.append(f"{h:.4f}, {w:.4f}"); out.append("1.0, 0.0, 0.0")   # approx. solid rect; real frames are hat sections of similar I (documented)
     out.append("*BEAM SECTION, ELSET=MR, MATERIAL=TI64, SECTION=RECT"); out.append("0.012, 0.0045"); out.append("1.0, 0.0, 0.0")

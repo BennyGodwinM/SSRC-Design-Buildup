@@ -7,7 +7,7 @@ R = 0.0849; X0, X1 = 2.30, 2.648; XJ = 2.50; X_LAP = 2.48; X_SLOT = 2.50; NPH = 
 T_TUBE0, T_TUBE1 = 369.0, 537.0      # C, Ti tube wall at x=2.5 and 2.648 (fuel_thermal PR #25: 696-999 F)
 T_AMB = 20.0; H_EFF, T_EFF = 70.0, 91.0   # film: outer 60 W/m2K to 81 C + inner 10 W/m2K to 150 C (ASSUMED), lumped
 T_BMI_FWD = 120.0                      # C, BMI shell at x = 2.30 (ASSUMED, below BMI service 232 C and CFRP 126 C)
-N_FLUX = 23.4e3                        # N/m: bending flux (329 N m pitch + 415 N m fin-yaw resultant 530 N m) / (pi r^2)
+N_FLUX = float(os.environ.get("SLIP_N_FLUX", 23.4e3))                        # N/m: bending flux (329 N m pitch + 415 N m fin-yaw resultant 530 N m) / (pi r^2)
 Q_FLUX = 15.7e3                        # N/m: fin roll torque 710 N m / (2 pi r^2)   -> ULTIMATE (project 1.5 factor already in loads)
 TREF = 0.4e-3
 

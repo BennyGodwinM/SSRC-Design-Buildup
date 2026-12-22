@@ -16,6 +16,7 @@ PARAMS = {
 CONFIGS = {"direct": dict(H=0.0, wash=0.0), "post12_break5": dict(H=12.0, wash=5.0), "post18_break5": dict(H=18.0, wash=5.0),
            "post12_break5_Tibolt": dict(H=12.0, wash=5.0, bolt="TI64"), "post18_break5_Tibolt": dict(H=18.0, wash=5.0, bolt="TI64"), "post18_break8_Tibolt": dict(H=18.0, wash=8.0, bolt="TI64")}
 MM = 1e-3
+for _k, _v in (("F_ax", float(os.environ.get("UNIT_FAX_SCALE", 1.0))), ("F_lat", float(os.environ.get("UNIT_FLAT_SCALE", 1.0)))): PARAMS["wing"][_k] *= _v     # Rev F.2 load scaling (flange couple 5.5 vs 4.89 kN)
 def geometry(P, C, lc=0.9):
     gmsh.initialize(); gmsh.option.setNumber("General.Terminal", 0); gmsh.model.add("u"); o = gmsh.model.occ
     pad_t = P["pad_t"]; H = C["H"]; wash = C["wash"]; z_post0 = pad_t; z_w0 = z_post0+H; z_l0 = z_w0+wash; z_top = z_l0+P["lug_t"]

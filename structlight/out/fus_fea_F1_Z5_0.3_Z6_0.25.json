@@ -1,0 +1,116 @@
+{
+ "buckle": {
+  "buckling_factors": [
+   7.656204,
+   8.034112,
+   9.688175,
+   9.738374,
+   10.7746,
+   11.34658
+  ],
+  "ccx_ok": true,
+  "az_g": 5.0,
+  "Lw": 1273.5082117058296,
+  "Lc": 224.73674324220522,
+  "eng_force_N": -1184.1196268726978,
+  "residual_sum_N": -4.575895218295045e-12,
+  "residual_moment_Nm": 78.68185530756415,
+  "alpha": 142.11663417674183,
+  "n_nodes": 2040,
+  "n_shell": 2016,
+  "n_beams": 288,
+  "frames": 10
+ },
+ "thermal_flight": {
+  "SHELL_vm_max_MPa": 131.02,
+  "SHELL_vm_el": 1937,
+  "SHELL_vm_x_m": 2.634,
+  "MR_vm_max_MPa": 3.5,
+  "MR_vm_el": 2283,
+  "zone_vm_MPa": {
+   "Z1 nose + inlet lip": 0.0,
+   "Z2 avionics + canard": 0.0,
+   "Z3 fuel bay": 4.8,
+   "Z4 engine bay": 113.5,
+   "Z5 aft structural tube": 131.0,
+   "Z6 hot tail tube (Inconel)": 10.7
+  },
+  "zone_s_min_max_MPa": {
+   "Z1 nose + inlet lip": [
+    -0.0,
+    0.0
+   ],
+   "Z2 avionics + canard": [
+    -0.0,
+    0.0
+   ],
+   "Z3 fuel bay": [
+    -1.5,
+    4.9
+   ],
+   "Z4 engine bay": [
+    -23.1,
+    111.0
+   ],
+   "Z5 aft structural tube": [
+    -9.2,
+    130.9
+   ],
+   "Z6 hot tail tube (Inconel)": [
+    -10.8,
+    9.3
+   ]
+  },
+  "ccx_ok": true,
+  "n_nodes": 2040,
+  "n_shell": 2016,
+  "n_beams": 288,
+  "frames": 10
+ },
+ "thermal_soak": {
+  "SHELL_vm_max_MPa": 131.04,
+  "SHELL_vm_el": 1937,
+  "SHELL_vm_x_m": 2.634,
+  "MR_vm_max_MPa": 2.21,
+  "MR_vm_el": 2283,
+  "zone_vm_MPa": {
+   "Z1 nose + inlet lip": 0.0,
+   "Z2 avionics + canard": 0.0,
+   "Z3 fuel bay": 3.0,
+   "Z4 engine bay": 115.1,
+   "Z5 aft structural tube": 131.0,
+   "Z6 hot tail tube (Inconel)": 10.7
+  },
+  "zone_s_min_max_MPa": {
+   "Z1 nose + inlet lip": [
+    -0.0,
+    0.0
+   ],
+   "Z2 avionics + canard": [
+    -0.0,
+    0.0
+   ],
+   "Z3 fuel bay": [
+    -1.0,
+    3.1
+   ],
+   "Z4 engine bay": [
+    -23.5,
+    112.6
+   ],
+   "Z5 aft structural tube": [
+    -9.3,
+    130.9
+   ],
+   "Z6 hot tail tube (Inconel)": [
+    -10.8,
+    9.3
+   ]
+  },
+  "ccx_ok": true,
+  "n_nodes": 2040,
+  "n_shell": 2016,
+  "n_beams": 288,
+  "frames": 10
+ }
+}

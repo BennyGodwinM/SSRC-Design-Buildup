@@ -25,11 +25,11 @@ class WingFEM:
             self.nid += 1; self.nodes[key] = self.nid; self.xyz[self.nid] = p; return self.nid
         for j, y in enumerate(ys):
             for i, xi in enumerate(xis):
-                x, yy = g.pt(y, xi); th = g.th(y, xi)
+                x, yy = g.pt(y, xi); th = g.th(y, xi); zo = g.zoff(y, xi) if hasattr(g, 'zoff') else 0.0
                 if i in (0, nx-1):
                     n = mk(("U", i, j, 0), (x, yy, 0.0)); self.nodes[("L", i, j, 0)] = n
                 else:
-                    mk(("U", i, j, 0), (x, yy, th/2)); mk(("L", i, j, 0), (x, yy, -th/2))
+                    mk(("U", i, j, 0), (x, yy, th/2+zo)); mk(("L", i, j, 0), (x, yy, -th/2+zo))
                 if self.in_ev[j] and i >= self.i_s:
                     if i == nx-1:
                         n = mk(("U", i, j, 1), (x, yy, 0.0)); self.nodes[("L", i, j, 1)] = n
@@ -46,7 +46,7 @@ class WingFEM:
             for i in range(nx-1):
                 e = 1 if (ev and i >= self.i_s) else 0
                 cap = i in (self.i_f-1, self.i_f, self.i_h-1) and e == 0 and False
-                pp_ = self.ws["structure"]["tipfin"].get("patch", dict(y0=0.19, y1=0.25)); fp = g.slot and pp_["y0"] <= 0.5*(ys[j]+ys[j+1]) <= pp_["y1"] and 0.10 <= xis[i] and xis[i+1] <= 0.62+1e-9 and e == 0      # tip-fin root patch: skin + 4 extra 0-deg plies
+                pp_ = self.ws["structure"]["tipfin"].get("patch", dict(y0=0.19, y1=0.25)); fp = g.slot and pp_["y0"] <= 0.5*(ys[j]+ys[j+1]) <= pp_["y1"] and pp_.get("xi0", 0.10) <= xis[i] and xis[i+1] <= pp_.get("xi1", 0.62)+1e-9 and e == 0      # tip-fin root patch: skin + 4 extra 0-deg plies
                 capc = ((i in (self.i_f-1, self.i_f) or i in (self.i_s-1, self.i_s)) and e == 0)
                 cu = [N("U", i, j, e), N("U", i+1, j, e), N("U", i+1, j+1, e), N("U", i, j+1, e)]; cl = [N("L", i, j, e), N("L", i, j+1, e), N("L", i+1, j+1, e), N("L", i+1, j, e)]
                 kk = ("elev" if e else ("patch" if fp else ("cap" if capc else "skin")))
@@ -208,7 +208,7 @@ class WingFEM:
         tf = self.ws["structure"]["tipfin"]; g = self.g
         F = np.array(tf["up"]["F"])+np.array(tf["down"]["F"]); M = np.array(tf["up"]["M"])+np.array(tf["down"]["M"]); F, M = sign*F, sign*M
         fn = self.fin_nodes(); allnodes = [nn for ns in fn.values() for nn in ns]; n = len(allnodes)
-        ref = np.array([tf["x_ref_m"], tf["y_m"], 0.0]); A = np.zeros((6, 3*n))
+        ref = np.array([tf["x_ref_m"]+(g.x0-tf.get("x_wing_ref_m", g.x0)), tf["y_m"], 0.0]); A = np.zeros((6, 3*n))   # fin load reference moves with the wing LE (tip fins move with the wing, Rev E.6/F)
         for k, nn in enumerate(allnodes):
             r = np.array(self.xyz[nn])-ref
             for d in range(3): A[d, 3*k+d] = 1.0

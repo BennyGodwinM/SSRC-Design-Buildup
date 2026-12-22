@@ -25,3 +25,6 @@ The 5.6 kg tank above used 2.6 kg per unit k, which came from a 15 s burn limit 
 | Policy F (1.67 kg) | 24.84 | 56% |
 | Audited (1.09 kg) | 24.24 | 82% |
 Joint, mid Reynolds, flame 0.85: 8 km 6% rating 14% policy / 20% audited; 8 km R-lite 26% / 39%; 9 km 6% 19% / 28%; 9 km R-lite 31% / 46%. Dash probabilities unchanged (31/63% at 8 km, 44/73% at 9 km). Tank placeholder: Monte-Carlo (100 runs) and k 1.24-1.34 runs pending; dutch-roll damping with down fins out 0.089 and fin-load scatter 16-18% are not yet in the structure booking.
+
+## rc2c (12:00Z): gear + chute 1.94 kg (135 kt touchdown design, coordinator 11:55Z)
+G14 now -0.01 vs 1.95. Policy F P50 24.80 kg, P(<=25) 57%; audited P50 24.20, 82%. Joint 8 km mid Reynolds: 6% rating 14% / 20% (policy / audited), R-lite 27% / 40%; 9 km R-lite 32% / 46%. Strip requirement with a failed chute about 2,100 ft; roll-out with chute 694-745 ft.

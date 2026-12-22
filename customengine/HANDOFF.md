@@ -20,3 +20,7 @@ Next: rig-measure reheat ratio and rpm/EGT rating on a P1000/P550 (PR #82 rig pl
 - Open: burner efficiency at this size, rating on a locked ECU, film-cooling bleed cost, six-DOF not re-run, workbook not extended with round-3 sheets.
 - Round 3b: `p550_targets.py` (target Mach 1.03/1.05/1.10 x rating 0/4/6 % x 8/9/10 km, per-case reheat budget, measurement margin -> out/p550c.json), `build_report_targets.py` -> REPORT_P550_TARGETS.md, SSRC1_P550_Dash_Targets.html. Best: 6 % + 2000 K; M1.03 joint 87-89 %, recommended M1.05 joint 83-85 % (MTOW 23.67 kg P50, 30 s reheat). Measurement sigma (ASSUMED): pitot 0.017, GNSS single 0.031, GNSS reciprocal mean 0.011. 4 % rating best joint 66 %, none 48 %.
 - Round 3c (Benny chose M1.05): `p550_derisk.py` (joint vs reheat-gain scale x realised rating, bench-state predicted wet/dry ratio 1.21, burst-margin screen, fallbacks -> out/p550d.json), `build_report_derisk.py` -> REPORT_P550_DERISK.md, SSRC1_P550_Derisk_Plan.html; `make_decks.py` writes the six-DOF engine decks (copied to customengine/decks/). Gates: A burner efficiency >= 0.72 (gain scale >= 0.9); B +6 % rpm without vibration/EGT change. Fallbacks at M1.05, 9 km: 4 % rating joint 65 %, none 37 %, twin TJ40 41 %.
+
+
+## Round 4 (module detail and rig, successor thread)
+See `customengine/abm/HANDOFF.md`: ABM-1 redesign of the reheat module (127 mm, 0.40 m, 18 mm gutter, no film), verification by two methods, throttled-inlet rig, Gates A/B, controller requirements, FMEA, cost/schedule.

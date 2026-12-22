@@ -1,0 +1,282 @@
+{
+ "geometry": {
+  "D_mm": 96.89017389071209,
+  "L_m": 0.5,
+  "G_kg_m2s": 76.34584754386427,
+  "h_gas_W_m2K": [
+   218.2206615965496,
+   228.43729856797202,
+   229.75551032526272
+  ]
+ },
+ "configs": {
+  "A  0.5 mm, 2 % bleed film (G.0 design)": {
+   "m1_nominal": {
+    "peak_K": 1373.979765530489,
+    "x_at_peak": 0.5,
+    "frac_over_limit": 0.38461538461538464
+   },
+   "m1_hot": {
+    "peak_K": 1528.2906706933027,
+    "x_at_peak": 0.5,
+    "frac_over_limit": 0.7692307692307693
+   },
+   "m1_mild": {
+    "peak_K": 1233.5156127707278,
+    "x_at_peak": 0.5,
+    "frac_over_limit": 0.0
+   },
+   "m2_nominal": {
+    "peak_K": 1375.7244222941774,
+    "x_at_peak": 0.5,
+    "frac_over_limit": 0.38461538461538464
+   },
+   "m2_hot": {
+    "peak_K": 1530.1125068054314,
+    "x_at_peak": 0.5,
+    "frac_over_limit": 0.7692307692307693
+   },
+   "m2_mild": {
+    "peak_K": 1235.1794583159979,
+    "x_at_peak": 0.5,
+    "frac_over_limit": 0.0
+   }
+  },
+  "B  0.5 mm, 4 % bleed film": {
+   "m1_nominal": {
+    "peak_K": 1368.129508510995,
+    "x_at_peak": 0.5,
+    "frac_over_limit": 0.3076923076923077
+   },
+   "m1_hot": {
+    "peak_K": 1522.1830909932069,
+    "x_at_peak": 0.5,
+    "frac_over_limit": 0.7692307692307693
+   },
+   "m1_mild": {
+    "peak_K": 1227.9383693312993,
+    "x_at_peak": 0.5,
+    "frac_over_limit": 0.0
+   },
+   "m2_nominal": {
+    "peak_K": 1369.6027201428146,
+    "x_at_peak": 0.5,
+    "frac_over_limit": 0.2692307692307692
+   },
+   "m2_hot": {
+    "peak_K": 1523.7208911843572,
+    "x_at_peak": 0.5,
+    "frac_over_limit": 0.7692307692307693
+   },
+   "m2_mild": {
+    "peak_K": 1229.3425282209016,
+    "x_at_peak": 0.5,
+    "frac_over_limit": 0.0
+   }
+  },
+  "C  0.5 mm, 15 % unfueled buffer layer": {
+   "m1_nominal": {
+    "peak_K": 1378.0225209452174,
+    "x_at_peak": 0.5,
+    "frac_over_limit": 0.5
+   },
+   "m1_hot": {
+    "peak_K": 1532.323895995675,
+    "x_at_peak": 0.5,
+    "frac_over_limit": 0.8076923076923077
+   },
+   "m1_mild": {
+    "peak_K": 1237.6618671873923,
+    "x_at_peak": 0.5,
+    "frac_over_limit": 0.0
+   },
+   "m2_nominal": {
+    "peak_K": 1378.8085501674773,
+    "x_at_peak": 0.5,
+    "frac_over_limit": 0.5
+   },
+   "m2_hot": {
+    "peak_K": 1533.1828224302324,
+    "x_at_peak": 0.5,
+    "frac_over_limit": 0.8076923076923077
+   },
+   "m2_mild": {
+    "peak_K": 1238.3534179884623,
+    "x_at_peak": 0.5,
+    "frac_over_limit": 0.0
+   }
+  },
+  "D  0.5 mm, 2 % bleed + 12 % buffer": {
+   "m1_nominal": {
+    "peak_K": 1371.2795712429004,
+    "x_at_peak": 0.5,
+    "frac_over_limit": 0.34615384615384615
+   },
+   "m1_hot": {
+    "peak_K": 1525.3352146449038,
+    "x_at_peak": 0.5,
+    "frac_over_limit": 0.7692307692307693
+   },
+   "m1_mild": {
+    "peak_K": 1231.1481404098704,
+    "x_at_peak": 0.5,
+    "frac_over_limit": 0.0
+   },
+   "m2_nominal": {
+    "peak_K": 1373.738546522058,
+    "x_at_peak": 0.5,
+    "frac_over_limit": 0.38461538461538464
+   },
+   "m2_hot": {
+    "peak_K": 1527.9397460316384,
+    "x_at_peak": 0.5,
+    "frac_over_limit": 0.7692307692307693
+   },
+   "m2_mild": {
+    "peak_K": 1233.4366269232205,
+    "x_at_peak": 0.5,
+    "frac_over_limit": 0.0
+   }
+  },
+  "E  0.8 mm, 2 % bleed + 12 % buffer": {
+   "m1_nominal": {
+    "peak_K": 1329.2029673419959,
+    "x_at_peak": 0.5,
+    "frac_over_limit": 0.0
+   },
+   "m1_hot": {
+    "peak_K": 1504.3588249135803,
+    "x_at_peak": 0.5,
+    "frac_over_limit": 0.7307692307692307
+   },
+   "m1_mild": {
+    "peak_K": 1170.386663115191,
+    "x_at_peak": 0.5,
+    "frac_over_limit": 0.0
+   },
+   "m2_nominal": {
+    "peak_K": 1331.8802814024195,
+    "x_at_peak": 0.5,
+    "frac_over_limit": 0.0
+   },
+   "m2_hot": {
+    "peak_K": 1507.1723730884128,
+    "x_at_peak": 0.5,
+    "frac_over_limit": 0.7307692307692307
+   },
+   "m2_mild": {
+    "peak_K": 1172.766117539951,
+    "x_at_peak": 0.5,
+    "frac_over_limit": 0.0
+   }
+  },
+  "F  0.5 mm, 2 % bleed + fuel jacket 12 kW": {
+   "m1_nominal": {
+    "peak_K": 1234.6053363830235,
+    "x_at_peak": 0.5,
+    "frac_over_limit": 0.0
+   },
+   "m1_hot": {
+    "peak_K": 1436.2714847989794,
+    "x_at_peak": 0.5,
+    "frac_over_limit": 0.6153846153846154
+   },
+   "m1_mild": {
+    "peak_K": 1031.5012307786562,
+    "x_at_peak": 0.5,
+    "frac_over_limit": 0.0
+   },
+   "m2_nominal": {
+    "peak_K": 1236.2398570404898,
+    "x_at_peak": 0.5,
+    "frac_over_limit": 0.0
+   },
+   "m2_hot": {
+    "peak_K": 1438.2866209523165,
+    "x_at_peak": 0.5,
+    "frac_over_limit": 0.5769230769230769
+   },
+   "m2_mild": {
+    "peak_K": 1032.5092581038593,
+    "x_at_peak": 0.5,
+    "frac_over_limit": 0.0
+   }
+  },
+  "G  1.0 mm heat sink, no film": {
+   "m1_nominal": {
+    "peak_K": 1299.004928663712,
+    "x_at_peak": 0.5,
+    "frac_over_limit": 0.0
+   },
+   "m1_hot": {
+    "peak_K": 1487.3436766738453,
+    "x_at_peak": 0.5,
+    "frac_over_limit": 0.7307692307692307
+   },
+   "m1_mild": {
+    "peak_K": 1134.4032048871813,
+    "x_at_peak": 0.5,
+    "frac_over_limit": 0.0
+   },
+   "m2_nominal": {
+    "peak_K": 1299.004928663712,
+    "x_at_peak": 0.5,
+    "frac_over_limit": 0.0
+   },
+   "m2_hot": {
+    "peak_K": 1487.3436766738453,
+    "x_at_peak": 0.5,
+    "frac_over_limit": 0.7307692307692307
+   },
+   "m2_mild": {
+    "peak_K": 1134.4032048871813,
+    "x_at_peak": 0.5,
+    "frac_over_limit": 0.0
+   }
+  },
+  "H  0.5 mm, no film, no buffer": {
+   "m1_nominal": {
+    "peak_K": 1381.9444849930665,
+    "x_at_peak": 0.5,
+    "frac_over_limit": 0.5384615384615384
+   },
+   "m1_hot": {
+    "peak_K": 1536.6094477748104,
+    "x_at_peak": 0.5,
+    "frac_over_limit": 0.8076923076923077
+   },
+   "m1_mild": {
+    "peak_K": 1241.1135537359767,
+    "x_at_peak": 0.5,
+    "frac_over_limit": 0.0
+   },
+   "m2_nominal": {
+    "peak_K": 1381.9444849930665,
+    "x_at_peak": 0.5,
+    "frac_over_limit": 0.5384615384615384
+   },
+   "m2_hot": {
+    "peak_K": 1536.6094477748104,
+    "x_at_peak": 0.5,
+    "frac_over_limit": 0.8076923076923077
+   },
+   "m2_mild": {
+    "peak_K": 1241.1135537359767,
+    "x_at_peak": 0.5,
+    "frac_over_limit": 0.0
+   }
+  }
+ },
+ "energy": {
+  "q_wall_kW_m2": 218.5311513879616,
+  "Q_wall_kW": 33.25928941819235,
+  "burn_s": 18,
+  "E_wall_kJ": 598.6672095274623,
+  "sink_0p5mm_kJ": 260.7582735186945,
+  "sink_1p0mm_kJ": 521.516547037389,
+  "bleed2pct_kW": 8.870475339941681,
+  "bleed4pct_kW": 17.740950679883362,
+  "fuel_sensible_kW": 6.678000000000001,
+  "fuel_vapourise_kW": 18.762
+ }
+}

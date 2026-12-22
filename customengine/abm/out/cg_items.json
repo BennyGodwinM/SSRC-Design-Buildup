@@ -1,0 +1,203 @@
+{
+ "module_items_kg": 3.16,
+ "module_centroid_designed": 2.1532943037974683,
+ "module_centroid_forward": 2.111522151898734,
+ "forward_penalty_kg": 0.12,
+ "net_kg_designed": 2.9560000000000004,
+ "net_kg_forward": 3.076,
+ "net_centroid_designed": 2.1590696887686063,
+ "net_centroid_forward": 2.1053185955786735,
+ "moment_designed_kgm": 6.80441,
+ "note": "net = module items - removed tail + relight + ECU; forward layout adds the line and cable penalty at the forward-moved mass centroid (penalty mass placed halfway)",
+ "items": [
+  {
+   "item": "Flange adapter + V-band",
+   "mass_kg": 0.1,
+   "x_designed_m": 1.855,
+   "x_forward_m": 1.855,
+   "moved_m": 0.0,
+   "penalty_kg": 0.0,
+   "note": "fixed at the engine flange"
+  },
+  {
+   "item": "Diffuser",
+   "mass_kg": 0.15,
+   "x_designed_m": 1.93,
+   "x_forward_m": 1.93,
+   "moved_m": 0.0,
+   "penalty_kg": 0.0,
+   "note": "fixed"
+  },
+  {
+   "item": "Spray bars (6)",
+   "mass_kg": 0.14,
+   "x_designed_m": 1.974,
+   "x_forward_m": 1.974,
+   "moved_m": 0.0,
+   "penalty_kg": 0.0,
+   "note": "fixed at x_rel 124 mm"
+  },
+  {
+   "item": "Fuel manifolds A+B",
+   "mass_kg": 0.1,
+   "x_designed_m": 1.97,
+   "x_forward_m": 1.97,
+   "moved_m": 0.0,
+   "penalty_kg": 0.0,
+   "note": "fixed at the bar plane"
+  },
+  {
+   "item": "V-gutter ring + struts",
+   "mass_kg": 0.16,
+   "x_designed_m": 2.015,
+   "x_forward_m": 2.015,
+   "moved_m": 0.0,
+   "penalty_kg": 0.0,
+   "note": "fixed"
+  },
+  {
+   "item": "Burner liner (0.5 mm IN625)",
+   "mass_kg": 0.71,
+   "x_designed_m": 2.2,
+   "x_forward_m": 2.2,
+   "moved_m": 0.0,
+   "penalty_kg": 0.0,
+   "note": "fixed"
+  },
+  {
+   "item": "Nozzle petals, seals",
+   "mass_kg": 0.3,
+   "x_designed_m": 2.49,
+   "x_forward_m": 2.49,
+   "moved_m": 0.0,
+   "penalty_kg": 0.0,
+   "note": "fixed"
+  },
+  {
+   "item": "Nozzle ring, release pin, servo",
+   "mass_kg": 0.12,
+   "x_designed_m": 2.42,
+   "x_forward_m": 2.42,
+   "moved_m": 0.0,
+   "penalty_kg": 0.0,
+   "note": "fixed (servo could sit 0.1 m forward on a rod: no gain)"
+  },
+  {
+   "item": "Heat shield (0.2 mm Ti)",
+   "mass_kg": 0.22,
+   "x_designed_m": 2.205,
+   "x_forward_m": 2.205,
+   "moved_m": 0.0,
+   "penalty_kg": 0.0,
+   "note": "fixed"
+  },
+  {
+   "item": "Insulation (4 mm fibre + 2 mm aerogel)",
+   "mass_kg": 0.25,
+   "x_designed_m": 2.205,
+   "x_forward_m": 2.205,
+   "moved_m": 0.0,
+   "penalty_kg": 0.0,
+   "note": "fixed"
+  },
+  {
+   "item": "Brackets, slide mount (2 hardpoints 1.95 and 2.25 m)",
+   "mass_kg": 0.2,
+   "x_designed_m": 2.1,
+   "x_forward_m": 2.1,
+   "moved_m": 0.0,
+   "penalty_kg": 0.0,
+   "note": "fixed"
+  },
+  {
+   "item": "Igniter plug in gutter wake",
+   "mass_kg": 0.02,
+   "x_designed_m": 2.02,
+   "x_forward_m": 2.02,
+   "moved_m": 0.0,
+   "penalty_kg": 0.0,
+   "note": "fixed"
+  },
+  {
+   "item": "Igniter exciter (CDI)",
+   "mass_kg": 0.06,
+   "x_designed_m": 2.05,
+   "x_forward_m": 1.75,
+   "moved_m": 0.3,
+   "penalty_kg": 0.006,
+   "note": "0.3 m forward; HV lead stays under 0.4 m"
+  },
+  {
+   "item": "Reheat pump",
+   "mass_kg": 0.18,
+   "x_designed_m": 2.05,
+   "x_forward_m": 1.6,
+   "moved_m": 0.45,
+   "penalty_kg": 0.056,
+   "note": "0.45 m forward into the engine bay beside the main pump; supply line + power cable"
+  },
+  {
+   "item": "Reheat valves (2 in series) + purge valve",
+   "mass_kg": 0.12,
+   "x_designed_m": 2.0,
+   "x_forward_m": 1.95,
+   "moved_m": 0.05,
+   "penalty_kg": 0.004,
+   "note": "keep within 0.1 m of the manifold (dead volume, response)"
+  },
+  {
+   "item": "Reheat controller board",
+   "mass_kg": 0.06,
+   "x_designed_m": 2.05,
+   "x_forward_m": 1.6,
+   "moved_m": 0.45,
+   "penalty_kg": 0.054,
+   "note": "0.45 m forward; sensor cable 1.2 x length"
+  },
+  {
+   "item": "Sensors (4 skin TCs, pt7 tap, position switch)",
+   "mass_kg": 0.04,
+   "x_designed_m": 2.2,
+   "x_forward_m": 2.2,
+   "moved_m": 0.0,
+   "penalty_kg": 0.0,
+   "note": "fixed"
+  },
+  {
+   "item": "Lines, fittings, harness, fasteners, hot-gas seals (not itemised above)",
+   "mass_kg": 0.23,
+   "x_designed_m": 2.15,
+   "x_forward_m": 2.15,
+   "moved_m": 0.0,
+   "penalty_kg": 0.0,
+   "note": "fixed; grows 0.085 kg/m of fuel line and 0.12 kg/m of cable per metre an item is moved forward"
+  },
+  {
+   "item": "Stock tail pipe + nozzle removed",
+   "mass_kg": -0.354,
+   "x_designed_m": 1.8,
+   "x_forward_m": 1.8,
+   "moved_m": 0.0,
+   "penalty_kg": 0.0,
+   "note": "assumed 0.054 m ahead of the exit plane (ASSUMED)"
+  },
+  {
+   "item": "Relight system (starter-side igniter, valve)",
+   "mass_kg": 0.1,
+   "x_designed_m": 1.55,
+   "x_forward_m": 1.55,
+   "moved_m": 0.0,
+   "penalty_kg": 0.0,
+   "note": "engine bay (ASSUMED)"
+  },
+  {
+   "item": "Engine controller delta (ECU replacement)",
+   "mass_kg": 0.05,
+   "x_designed_m": 1.2,
+   "x_forward_m": 1.2,
+   "moved_m": 0.0,
+   "penalty_kg": 0.0,
+   "note": "avionics bay (ASSUMED)"
+  }
+ ]
+}

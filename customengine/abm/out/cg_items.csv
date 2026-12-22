@@ -1,0 +1,22 @@
+item,mass_kg,x_designed_m,x_forward_m,moved_m,penalty_kg,note
+Flange adapter + V-band,0.1,1.855,1.855,0.0,0.0,fixed at the engine flange
+Diffuser,0.15,1.93,1.93,0.0,0.0,fixed
+Spray bars (6),0.14,1.974,1.974,0.0,0.0,fixed at x_rel 124 mm
+Fuel manifolds A+B,0.1,1.97,1.97,0.0,0.0,fixed at the bar plane
+V-gutter ring + struts,0.16,2.015,2.015,0.0,0.0,fixed
+Burner liner (0.5 mm IN625),0.71,2.2,2.2,0.0,0.0,fixed
+"Nozzle petals, seals",0.3,2.49,2.49,0.0,0.0,fixed
+"Nozzle ring, release pin, servo",0.12,2.42,2.42,0.0,0.0,fixed (servo could sit 0.1 m forward on a rod: no gain)
+Heat shield (0.2 mm Ti),0.22,2.205,2.205,0.0,0.0,fixed
+Insulation (4 mm fibre + 2 mm aerogel),0.25,2.205,2.205,0.0,0.0,fixed
+"Brackets, slide mount (2 hardpoints 1.95 and 2.25 m)",0.2,2.1,2.1,0.0,0.0,fixed
+Igniter plug in gutter wake,0.02,2.02,2.02,0.0,0.0,fixed
+Igniter exciter (CDI),0.06,2.05,1.75,0.3,0.006,0.3 m forward; HV lead stays under 0.4 m
+Reheat pump,0.18,2.05,1.6,0.45,0.056,0.45 m forward into the engine bay beside the main pump; supply line + power cable
+Reheat valves (2 in series) + purge valve,0.12,2.0,1.95,0.05,0.004,"keep within 0.1 m of the manifold (dead volume, response)"
+Reheat controller board,0.06,2.05,1.6,0.45,0.054,0.45 m forward; sensor cable 1.2 x length
+"Sensors (4 skin TCs, pt7 tap, position switch)",0.04,2.2,2.2,0.0,0.0,fixed
+"Lines, fittings, harness, fasteners, hot-gas seals (not itemised above)",0.23,2.15,2.15,0.0,0.0,fixed; grows 0.085 kg/m of fuel line and 0.12 kg/m of cable per metre an item is moved forward
+Stock tail pipe + nozzle removed,-0.354,1.8,1.8,0.0,0.0,assumed 0.054 m ahead of the exit plane (ASSUMED)
+"Relight system (starter-side igniter, valve)",0.1,1.55,1.55,0.0,0.0,engine bay (ASSUMED)
+Engine controller delta (ECU replacement),0.05,1.2,1.2,0.0,0.0,avionics bay (ASSUMED)

@@ -43,25 +43,27 @@ def ladder():
     return out
 
 def fig_lift(lad):
-    from ..reve import load_E, RevE
+    from ..reve import RevE
     from .model import FastAero, bounds
-    P = load_E(); P.pop("cfd_pitch_cal", None); R = RevE(P, 1.0); R.set_fuel(1.0, 0.6); xcg = R.ms["x_cg"]; F = FastAero(P, xcg=xcg)
+    P = data.reve_cfd_params(); P.pop("cfd_pitch_cal", None); R = RevE(P, 1.0); R.set_fuel(1.0, 0.6); xcg = 2.0066; F = FastAero(P, xcg=xcg)
     Ms = np.linspace(0.2, 1.4, 49); nom = [F.pitch(M) for M in Ms]; bs = [bounds(F, M) for M in Ms]
-    old = [R.pitch(M, 3000.0) for M in Ms]; oldn = []
-    P0 = load_E(); P0.pop("cfd_pitch_cal", None); R0 = RevE(P0, 1.0); R0.set_fuel(1.0, 0.6); old = [R0.pitch(M, 3000.0) for M in Ms]
-    rows = data.lift_rows(); full = [r for r in rows if "full" in r["tag"] or r["tag"] in ("revE_a3", "af_M120_a3", "af_M102_a3")]; full = [r for r in full if "dx" not in r["tag"] and "ref" not in r["tag"] and abs(r["alpha"]-3) < 1e-6]
+    Mo = np.array([0.2, 0.4, 0.6, 0.8, 0.9, 1.0, 1.05, 1.1, 1.15, 1.2, 1.3, 1.4]); old = [R.pitch(M, 3000.0) for M in Mo]
+    g = data.sweep_groups(1.1); sup = [r for r in data.lift_rows() if r["tag"] in ("revE_a3", "af_M120_a3", "af_full_M110_a3_dx140", "af_full_M110_a3_dx200")]
+    sw = [json.loads(l) for l in open(os.path.join(ROOT, "analysis", "aerofast", "cfd_sweep_runs.jsonl"))]; sw = sorted([r for r in sw if r["beta"] == 0], key=lambda r: r["alpha"])
     fig, ax = plt.subplots(1, 3, figsize=(11, 3.5))
-    ax[0].fill_between(Ms, [b["CLa"][1] for b in bs], [b["CLa"][2] for b in bs], color=C["blue"], alpha=0.15, lw=0, label="model band"); ax[0].plot(Ms, [n["CLa"] for n in nom], color=C["blue"], lw=1.8, label="Fast model")
-    ax[0].plot(Ms, [o["CLa"] for o in old], color=C["coral"], lw=1.4, ls="--", label="Previous (stability.py + VLM factors)")
-    ax[0].scatter([r["M"] for r in full], [r["CLa"] for r in full], color=C["amber"], s=36, zorder=4, label="3-D Euler CFD (alpha 3 deg)"); ax[0].set_xlabel("Mach"); ax[0].set_ylabel("CL_alpha  (per rad, on wing area)"); ax[0].set_title("FIG 3.1  Lift-curve slope", loc="left", fontsize=9, color=C["text"]); ax[0].legend(frameon=False, fontsize=7)
+    ax[0].fill_between(Ms, [b["CLa"][1] for b in bs], [b["CLa"][2] for b in bs], color=C["blue"], alpha=0.15, lw=0); ax[0].plot(Ms, [n["CLa"] for n in nom], color=C["blue"], lw=1.8, label="Fast model (calibrated)")
+    ax[0].plot(Mo, [o["CLa"] for o in old], color=C["coral"], lw=1.4, ls="--", label="Previous model")
+    ax[0].scatter([1.1], [g["total"]["CLa"]], color=C["amber"], s=40, zorder=4, label="3-D Euler sweep, alpha -2..4 deg")
+    ax[0].scatter([r["M"] for r in sup], [r["CLa"] for r in sup], facecolors="none", edgecolors=C["mute"], s=26, zorder=3, label="20 ms single points (unconverged)"); ax[0].set_xlabel("Mach"); ax[0].set_ylabel("CL_alpha  (per rad, on wing area)")
+    ax[0].set_title("FIG 3.1  Lift-curve slope", loc="left", fontsize=9, color=C["text"]); ax[0].legend(frameon=False, fontsize=6.5)
     ax[1].fill_between(Ms, [b["x_np"][1]*3.28084 for b in bs], [b["x_np"][2]*3.28084 for b in bs], color=C["blue"], alpha=0.15, lw=0); ax[1].plot(Ms, [n["x_np"]*3.28084 for n in nom], color=C["blue"], lw=1.8)
-    ax[1].plot(Ms, [(R0.ms["x_cg"]+o["SM"]*R0.d.wing["mac"])*3.28084 for o in old], color=C["coral"], lw=1.4, ls="--"); ax[1].scatter([r["M"] for r in full], [r["x_np"]*3.28084 for r in full], color=C["amber"], s=36, zorder=4)
-    ax[1].axhline(xcg*3.28084, color=C["mute"], lw=0.8); ax[1].text(0.22, xcg*3.28084+0.04, "dash CG", fontsize=7, color=C["mute"]); ax[1].set_xlabel("Mach"); ax[1].set_ylabel("neutral point x, ft from nose"); ax[1].set_title("FIG 3.2  Neutral point", loc="left", fontsize=9, color=C["text"])
-    if lad:
-        for kind, col in (("full", C["blue"]), ("body", C["teal"])):
-            pts = [x for x in lad if x["kind"] == kind]; ax[2].plot([p["h_mm"]/25.4 for p in pts], [p["CLa"] for p in pts], "o-", color=col, label={"full": "full aircraft", "body": "body alone"}[kind])
-        ax[2].set_xlabel("surface cell size, in"); ax[2].set_ylabel("CL_alpha"); ax[2].set_title("FIG 3.3  Mesh ladder, M1.1", loc="left", fontsize=9, color=C["text"]); ax[2].legend(frameon=False, fontsize=7)
-    foot(fig, "Source: analysis/aerofast/cfd_lift.json, analysis/revE_cfd_alpha.json, src/ssrc/aerofast. Reference S = 2.69 ft2 (0.25 m2); 3 km (9,843 ft)."); fig.tight_layout(rect=(0, 0.03, 1, 1)); fig.savefig(os.path.join(OUT, "lift_validation.png"), dpi=160); plt.close(fig)
+    ax[1].plot(Mo, [(R.ms["x_cg"]+o["SM"]*R.d.wing["mac"])*3.28084 for o in old], color=C["coral"], lw=1.4, ls="--"); ax[1].scatter([1.1], [g["total"]["xcp"]*3.28084], color=C["amber"], s=40, zorder=4)
+    ax[1].scatter([r["M"] for r in sup], [r["x_np"]*3.28084 for r in sup], facecolors="none", edgecolors=C["mute"], s=26, zorder=3)
+    ax[1].set_xlabel("Mach"); ax[1].set_ylabel("neutral point x, ft from nose"); ax[1].set_title("FIG 3.2  Neutral point", loc="left", fontsize=9, color=C["text"])
+    al = [r["alpha"] for r in sw]; fz = [r["F"][2] for r in sw]; ax[2].plot(al, fz, "o", color=C["teal"], label="sweep Fz (incl. alpha=0 offset)")
+    a0, a1 = g["alphas"]; Fa = [r for r in sw if r["alpha"] == a1][0]["F"][2]; Fb = [r for r in sw if r["alpha"] == a0][0]["F"][2]; xs = np.array([-3, 9.0]); ax[2].plot(xs, Fb+(Fa-Fb)/(a1-a0)*(xs-a0), color=C["blue"], lw=1.2, label="slope from -2 and +4 deg")
+    ax[2].set_xlabel("alpha, deg"); ax[2].set_ylabel("normal force, N"); ax[2].set_title("FIG 3.3  Sweep at M1.1: offset and nonlinearity", loc="left", fontsize=9, color=C["text"]); ax[2].legend(frameon=False, fontsize=7)
+    foot(fig, "Source: analysis/aerofast/cfd_sweep_runs.jsonl (CFD thread, PR #34), analysis/aerofast/cfd_lift.json, src/ssrc/aerofast. S = 2.69 ft2 (0.25 m2), 9,843 ft. Plotted at CFD reference CG 2.0066 m."); fig.tight_layout(rect=(0, 0.03, 1, 1)); fig.savefig(os.path.join(OUT, "lift_validation.png"), dpi=160); plt.close(fig)
 
 if __name__ == "__main__":
     lad = ladder(); fig_lift(lad); json.dump(lad, open(os.path.join(ROOT, "analysis", "aerofast", "mesh_ladder.json"), "w"), indent=1)

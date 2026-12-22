@@ -7,7 +7,7 @@ from ssrc.aerofast.surfaces import cla_surface, vlm_cla
 from ssrc.reve import load_E
 
 @pytest.fixture(scope="module")
-def FE(): P = load_E(); P.pop("cfd_pitch_cal", None); return FastAero(P, xcg=1.94)
+def FE(): P = data.reve_cfd_params(); P.pop("cfd_pitch_cal", None); return FastAero(P, xcg=1.94)
 
 def test_ward_matches_sears_haack():
     L, Sm = 2.0, 0.01; x = np.linspace(0, L, 2001); S = Sm*(4*x/L*(1-x/L))**1.5

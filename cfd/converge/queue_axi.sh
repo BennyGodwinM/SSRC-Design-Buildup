@@ -1,6 +1,5 @@
 #!/bin/bash
-# G.2 body cases (coordinator 09:40Z): CAD total-net area curve (body + wing + canard + fins + spine + blisters), fitted vs strict skin, M1.05 at 8 and 9 km
+# axisymmetric pair (coordinator 10:03Z): optimised 2.7 m area curve vs CAD G.2 long, M1.05 at 9 km. Low priority, 1 core.
 cd "$(dirname "$0")"
-for alt in 8000 9000; do for n in fit strict; do
-  nice -n 5 python3 axi_body.py --params params/ssrc1_revG.json --alt $alt --M 1.05 --profile profiles/g2_${n}_total_net.csv --tag g2${n}_h$alt --nproc 2 >> results/queue_axi.log 2>&1
-done; done
+nice -n 19 python3 axi_body.py --params params/ssrc1_revG_L27.json --alt 9000 --M 1.05 --profile profiles/opt_L27_total.csv --tag opt27_h9000 --nproc 2 >> results/queue_axi.log 2>&1
+nice -n 19 python3 axi_body.py --params params/ssrc1_revG2long.json --alt 9000 --M 1.05 --profile profiles/g2long_total_net.csv --tag g2long_h9000 --nproc 2 >> results/queue_axi.log 2>&1

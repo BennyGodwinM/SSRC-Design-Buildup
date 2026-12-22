@@ -12,6 +12,7 @@ import os, sys, json, math, numpy as np, cadquery as cq
 from common import ROOT, geom
 from ssrc.design import Design
 from ssrc.aero import Aero
+from ssrc.export_cad import surface_solid
 
 EXT = dict(   # v2 (2026-12-22 08:00Z): streamlined fairings (ramp length >= 4-5 x height). v1 had 1.3:1 blunt blister ramps and added +1,700 N at M1.1.
     pod=dict(x0=0.40, x1=0.92, w=0.070, ramp_f=0.10, ramp_a=0.12),
@@ -79,7 +80,63 @@ def _mod_S(d, S, mods):
     return S
 
 
+CADDIR = "/mnt/project-files/cadasm/g2/oml3d/long"
+CADPART = dict(cad_wing=("WING_R", "WING_L"), cad_canard=("CANARD_R", "CANARD_L"), cad_fin=("UPFIN_R", "UPFIN_L"), cad_spine=("SPINE",), cad_nose=("NOSEGEAR_POCKET",),
+               cad_gear=("MAINGEAR_FAIRING_R", "MAINGEAR_FAIRING_L"), cad_chute=("CHUTE_BLISTER_OPTION_A",))
+
+
+def _cad(name, tscale=1.0, yc=0.0):
+    sh_ = cq.importers.importStep(os.path.join(CADDIR, name + ".step")).val().scale(0.001)
+    if abs(tscale - 1.0) > 1e-9:     # thickness scaling: wing/canard panels in z about z=0, fins in y about their mid-plane yc
+        if name.startswith("UPFIN"): M_ = cq.Matrix([[1, 0, 0, 0], [0, tscale, 0, yc * (1 - tscale)], [0, 0, 1, 0]])
+        else: M_ = cq.Matrix([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, tscale, 0]])
+        sh_ = sh_.transformGeometry(M_)
+    return cq.Workplane("XY").add(sh_)
+
+
+def _swfin(sweep_deg, tscale=1.0, cr=0.1427, ct=0.0573, h=0.2925, x_le=2.1746, tc=0.03, y0=0.198):
+    """E1: up fin with the CAD root chord, height, area and thickness but leading-edge sweep sweep_deg (tip LE = x_le + h tan(sweep)); fin TE follows (tip chord fixed)."""
+    sf = dict(cr=cr, ct=ct, semi=h, tc=tc * tscale, x_le=x_le, sweep_le=math.radians(sweep_deg)); out = None
+    for sg in (-1, 1):
+        f = surface_solid(sf, 0, vertical=True).translate((0, sg * y0, 0)); out = f if out is None else out.union(f, clean=False)
+    return out
+
+
+def _gearJ(csv="profiles/gear_J_right.csv", m=36):
+    """Main-gear fairing from the station table (x, y_min, y_max, z_min, z_max in mm): super-ellipse sections (n = 2.5), mirrored left/right."""
+    a = np.genfromtxt(os.path.join(os.path.dirname(os.path.abspath(__file__)), csv), delimiter=",", names=True); solid = None
+    for sg in (1, -1):
+        wires = []
+        for x, ya, yb, za, zb in zip(a["x_m"], a["y_min_mm"], a["y_max_mm"], a["z_min_mm"], a["z_max_mm"]):
+            yc, zc = 0.5e-3 * (ya + yb), 0.5e-3 * (za + zb); hw, hh = max(0.5e-3 * (yb - ya), 0.5e-3), max(0.5e-3 * (zb - za), 0.5e-3); pts = []
+            for t in np.linspace(0, 2 * math.pi, m, endpoint=False):
+                c, s_ = math.cos(t), math.sin(t); pts.append(cq.Vector(float(x), sg * (yc + hw * math.copysign(abs(c) ** 0.8, c)), zc + hh * math.copysign(abs(s_) ** 0.8, s_)))
+            wires.append(cq.Wire.makePolygon(pts, close=True))
+        b = cq.Workplane("XY").add(cq.Solid.makeLoft(wires, True)); solid = b if solid is None else solid.union(b, clean=False)
+    return solid
+
+
+def build_cad(params_path, out, items, body_csv, **kw):
+    """G.2 CAD skin: body = revolve of CAD S_body_net (inlet capture removed, equivalent body) + CAD wing/canard/up-fin panels + optional CAD blisters.
+    items: cad_wing cad_canard cad_fin (airframe) cad_spine cad_nose cad_gear cad_chute (externals) plume (reheat-on stand-in, ASSUMED)."""
+    P = json.load(open(params_path)); d = Design(P); A = Aero(d); a_ = np.genfromtxt(body_csv, delimiter=",", names=True)
+    Sb = np.interp(d.x, a_["x_m"], a_["S_body_net_m2"]); u = geom._body(d, _AMod(A, Sb))
+    for it in items:
+        base_it, _, opt = it.partition(":")
+        if base_it in CADPART:
+            ts = float(opt[1:]) if opt.startswith("t") else 1.0
+            for nm in CADPART[base_it]: u = u.union(_cad(nm, ts, 0.198 * (1 if nm.endswith("_R") else -1)), clean=False)
+        elif base_it == "swfin":
+            u = u.union(_swfin(float(opt)), clean=False)
+        elif it == "gearJ":
+            u = u.union(_gearJ(), clean=False)
+        elif it == "plume":
+            u = u.union(cq.Workplane("XY").add(cq.Solid.makeLoft([cq.Wire.makeCircle(0.047, cq.Vector(d.L - 0.012, 0, 0), cq.Vector(1, 0, 0)), cq.Wire.makeCircle(0.055, cq.Vector(d.L + 0.60, 0, 0), cq.Vector(1, 0, 0))], True)), clean=False)
+    cq.exporters.export(u, out, tolerance=0.0010, angularTolerance=0.12); return out
+
+
 def build(params_path, out, items=("pod", "fpv", "gear", "nose"), body_csv=None, **kw):
+    if any(i.startswith("cad_") or i == "gearJ" or i.startswith("swfin") for i in items): return build_cad(params_path, out, items, body_csv, **kw)
     P = json.load(open(params_path)); d = Design(P); A = Aero(d)
     r_eq = lambda x: float(np.sqrt(max(np.interp(x, d.x, np.asarray(A.S_net_closed)) / np.pi, 1e-6)))
     r_oml = lambda x: float(np.interp(x, d.x, d.r))

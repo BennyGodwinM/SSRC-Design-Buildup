@@ -2,7 +2,7 @@
  "meta": {
   "title": "SSRC-1 Program Gantt",
   "subtitle": "RESTARTED 2026-12-21 20:00 PT (pause lifted early). Goal: full build-ready detailed design package, MTOW under 55 lb (25 kg) with plenty of margin. Supersonic RC plane for the Boom Supersonic prize (M>=1.0 for 5 s, two flights same day)",
-  "updated": "2026-12-22T08:00Z",
+  "updated": "2026-12-22T09:00Z",
   "status_date": "2026-12-22",
   "repo": "https://github.com/BennyGodwinM/SSRC-Design-Buildup",
   "chief_engineer": "Benny",
@@ -1467,7 +1467,7 @@
    "name": "Close mass under 55 lb as Rev F integration",
    "start": "2026-12-21",
    "end": "2026-12-26",
-   "percent": 60,
+   "percent": 75,
    "status": "in-progress",
    "owner": "Claude (Rev F integration)",
    "deps": [],
@@ -1475,7 +1475,7 @@
     74
    ],
    "deliverables": [],
-   "notes": "Wave 1, launched 2026-12-21 20:00 PT. Owner of the Rev F baseline. Target: MTOW under 25 kg with plenty of margin (Benny 2026-12-21: \"find a way under 55 with plenty of margin\"). Starting point: Rev E.6 28.46 kg baseline, 25.72 kg best case. Percent is a launch estimate, not measured. Dates are planning estimates. | 2026-12-21 20:50 PT: Rev F mass PR #74: best case 24.56 kg with retractable gear, zero margin after growth, three high-risk levers. Packaging-driven layout study under way. | 2026-12-21 22:03 PT: Rev F.1 is the baseline, frozen at a7795f5 (branch claude/project-thread-ayqwgu, PR #74): bill 26.60 kg (58.6 lb), MC P50 26.8 kg, 3.6 lb over the 55 lb rule. Weight cutting continues as the design matures; no Boom waiver contact. Living docs in docs/revF/. | 2026-12-21 22:12 PT: Rev F.2 in work: larger canard and deflection limit for takeoff, tank for about 5.2 kg fuel. | 2026-12-21 22:40 PT: Rev F.2 frozen at b0fae18 (PR #74): bill 27.52 kg (60.7 lb), 3.3 kg over the 25 kg rule after growth. Canard 0.068 m2 for about 125 kt liftoff, fuel 5.2 kg, 0.4 m2 drag chute, ER-200 retracts with 90 mm oleos (gear plus chute 2.09 kg). Dry dash probability 37 % with pre-rig thrust uncertainty; reheat about 98 % at about 30 kg. Architecture-level mass closure study started in the mass thread. | 2026-12-21 23:00 PT: Closure study done (7c43b7e). Benny: keep all requirements (gear, chute, FPV) and finish at the honest weight with the 55 lb overage flagged.",
+   "notes": "Wave 1, launched 2026-12-21 20:00 PT. Owner of the Rev F baseline. Target: MTOW under 25 kg with plenty of margin (Benny 2026-12-21: \"find a way under 55 with plenty of margin\"). Starting point: Rev E.6 28.46 kg baseline, 25.72 kg best case. Percent is a launch estimate, not measured. Dates are planning estimates. | 2026-12-21 20:50 PT: Rev F mass PR #74: best case 24.56 kg with retractable gear, zero margin after growth, three high-risk levers. Packaging-driven layout study under way. | 2026-12-21 22:03 PT: Rev F.1 is the baseline, frozen at a7795f5 (branch claude/project-thread-ayqwgu, PR #74): bill 26.60 kg (58.6 lb), MC P50 26.8 kg, 3.6 lb over the 55 lb rule. Weight cutting continues as the design matures; no Boom waiver contact. Living docs in docs/revF/. | 2026-12-21 22:12 PT: Rev F.2 in work: larger canard and deflection limit for takeoff, tank for about 5.2 kg fuel. | 2026-12-21 22:40 PT: Rev F.2 frozen at b0fae18 (PR #74): bill 27.52 kg (60.7 lb), 3.3 kg over the 25 kg rule after growth. Canard 0.068 m2 for about 125 kt liftoff, fuel 5.2 kg, 0.4 m2 drag chute, ER-200 retracts with 90 mm oleos (gear plus chute 2.09 kg). Dry dash probability 37 % with pre-rig thrust uncertainty; reheat about 98 % at about 30 kg. Architecture-level mass closure study started in the mass thread. | 2026-12-21 23:00 PT: Closure study done (7c43b7e). Benny: keep all requirements (gear, chute, FPV) and finish at the honest weight with the 55 lb overage flagged. | 2026-12-22 00:55 PT: Provisional Rev G.2 frozen at e540b34 (PR #74 branch): P550 plus 127 mm dash afterburner (26 mm gutter, staged fuel), bill 23.82 kg (52.5 lb), MTOW P50 24.85 kg, P(<=25 kg) 55 %, dash M1.05 at 8 km 83 % mid case, joint about 39 %.",
    "risks": [
     "R10",
     "R01",
@@ -1575,13 +1575,13 @@
    "name": "Converge transonic and low-speed CFD",
    "start": "2026-12-21",
    "end": "2026-12-30",
-   "percent": 40,
+   "percent": 50,
    "status": "in-progress",
    "owner": "Claude (CFD)",
    "deps": [],
    "pr": [],
    "deliverables": [],
-   "notes": "Wave 1, launched 2026-12-21 20:00 PT. Second-order converged runs; low-speed RANS showed pitch-up above alpha ~9 deg. Percent is a launch estimate, not measured. Dates are planning estimates. | 2026-12-21 20:50 PT: In progress. | 2026-12-21 22:03 PT: About 3 h per run; moving to F.1 with pod, fairing and gear blisters. | 2026-12-21 23:56 PT: Re-prioritised to the Rev G geometry at M1.05.",
+   "notes": "Wave 1, launched 2026-12-21 20:00 PT. Second-order converged runs; low-speed RANS showed pitch-up above alpha ~9 deg. Percent is a launch estimate, not measured. Dates are planning estimates. | 2026-12-21 20:50 PT: In progress. | 2026-12-21 22:03 PT: About 3 h per run; moving to F.1 with pod, fairing and gear blisters. | 2026-12-21 23:56 PT: Re-prioritised to the Rev G geometry at M1.05. | 2026-12-22 00:55 PT: Clean G.0 vs F.2 comparison running; tail options queued.",
    "risks": [
     "R01",
     "R30"
@@ -1593,7 +1593,7 @@
    "name": "Build six-DOF flight simulation",
    "start": "2026-12-21",
    "end": "2026-12-31",
-   "percent": 70,
+   "percent": 85,
    "status": "in-progress",
    "owner": "Claude (flight dynamics)",
    "deps": [
@@ -1603,7 +1603,7 @@
     80
    ],
    "deliverables": [],
-   "notes": "Wave 1, launched 2026-12-21 20:00 PT. Full six-DOF with SAS and Monte-Carlo on the Rev F baseline. Percent is a launch estimate, not measured. Dates are planning estimates. | 2026-12-21 20:50 PT: In progress. | 2026-12-21 22:03 PT: First pass done (PR #80); now on takeoff study. | 2026-12-21 23:00 PT: Six-DOF on F.2: early rotation gives liftoff 113-116 kt. Canard size to be revisited in Rev F.3. | 2026-12-21 23:56 PT: Six-DOF confirmed P1000 dash 98-100 % at 7-9 km and flew OPT-C to M1.05 at 9 km. Successor thread F23 started 07:46Z.",
+   "notes": "Wave 1, launched 2026-12-21 20:00 PT. Full six-DOF with SAS and Monte-Carlo on the Rev F baseline. Percent is a launch estimate, not measured. Dates are planning estimates. | 2026-12-21 20:50 PT: In progress. | 2026-12-21 22:03 PT: First pass done (PR #80); now on takeoff study. | 2026-12-21 23:00 PT: Six-DOF on F.2: early rotation gives liftoff 113-116 kt. Canard size to be revisited in Rev F.3. | 2026-12-21 23:56 PT: Six-DOF confirmed P1000 dash 98-100 % at 7-9 km and flew OPT-C to M1.05 at 9 km. Successor thread F23 started 07:46Z. | 2026-12-22 00:55 PT: Fuel Monte-Carlo done: tank P90 5.0 kg at 8 km. Landing and go-around work in progress.",
    "risks": [
     "R01"
    ]
@@ -1614,8 +1614,8 @@
    "name": "Build CAD assembly and drawing set",
    "start": "2026-12-21",
    "end": "2027-01-02",
-   "percent": 55,
-   "status": "in-progress",
+   "percent": 100,
+   "status": "done",
    "owner": "Claude (CAD)",
    "deps": [
     "F02"
@@ -1624,7 +1624,7 @@
     77
    ],
    "deliverables": [],
-   "notes": "Wave 1, launched 2026-12-21 20:00 PT. Parametric assembly and per-component drawings from the master model. Percent is a launch estimate, not measured. Dates are planning estimates. | 2026-12-21 20:50 PT: First assembly: 129 parts, 96 sheets, PR #77. Paused for a session slot. Open findings: aft tube about 1.4 kg vs 0.35 kg in the bill; stale gear positions. | 2026-12-21 22:03 PT: Regenerating on F.1.",
+   "notes": "Wave 1, launched 2026-12-21 20:00 PT. Parametric assembly and per-component drawings from the master model. Percent is a launch estimate, not measured. Dates are planning estimates. | 2026-12-21 20:50 PT: First assembly: 129 parts, 96 sheets, PR #77. Paused for a session slot. Open findings: aft tube about 1.4 kg vs 0.35 kg in the bill; stale gear positions. | 2026-12-21 22:03 PT: Regenerating on F.1. | 2026-12-22 00:55 PT: Resolved. F.2 CAD set complete (PR #77 ab1abc5): 133 parts, 104 sheets. Rev G CAD tracked in F22; tail being enlarged for the afterburner.",
    "risks": []
   },
   {
@@ -1633,15 +1633,16 @@
    "name": "Design thrust rig and engine tests",
    "start": "2026-12-21",
    "end": "2026-12-28",
-   "percent": 65,
+   "percent": 75,
    "status": "in-progress",
    "owner": "Claude (propulsion)",
    "deps": [],
    "pr": [
-    82
+    82,
+    92
    ],
    "deliverables": [],
-   "notes": "Wave 1, launched 2026-12-21 20:00 PT. Rig design and test plan; model EGT vs datasheet limit is the open propulsion risk. Percent is a launch estimate, not measured. Dates are planning estimates. | 2026-12-21 20:50 PT: Parked for a session slot. | 2026-12-21 22:03 PT: First pass done (PR #82), includes afterburner/reheat option: dry P1000 baseline, reheat as option B. | 2026-12-21 23:00 PT: Ground-run cooling fan mandatory: engine-bay skin 258-341 C in still air.",
+   "notes": "Wave 1, launched 2026-12-21 20:00 PT. Rig design and test plan; model EGT vs datasheet limit is the open propulsion risk. Percent is a launch estimate, not measured. Dates are planning estimates. | 2026-12-21 20:50 PT: Parked for a session slot. | 2026-12-21 22:03 PT: First pass done (PR #82), includes afterburner/reheat option: dry P1000 baseline, reheat as option B. | 2026-12-21 23:00 PT: Ground-run cooling fan mandatory: engine-bay skin 258-341 C in still air. | 2026-12-22 00:55 PT: Afterburner detail and rig at round 2 (PR #92); drawings in work.",
    "risks": [
     "R01",
     "R26"
@@ -1782,7 +1783,7 @@
     84
    ],
    "deliverables": [],
-   "notes": "Required in the final deliverable (Benny 2026-12-21): cost and program time for a team of 3, with Monte-Carlo and sensitivity analysis. Percent is an estimate. | 2026-12-21 22:12 PT: Draft done in PR #84 (cost P50 $209k; schedule in group Program estimate). | 2026-12-21 22:40 PT: Cost baseline updated: team of 3 at 20 h/week each, $208k P50, Boom attempt June 2029 P50; shortened plans in PR #84. | 2026-12-21 23:00 PT: Cost updated: $219k P50 with two airframes, P(Boom attempt flown) 54 %, programme end about March 2030.",
+   "notes": "Required in the final deliverable (Benny 2026-12-21): cost and program time for a team of 3, with Monte-Carlo and sensitivity analysis. Percent is an estimate. | 2026-12-21 22:12 PT: Draft done in PR #84 (cost P50 $209k; schedule in group Program estimate). | 2026-12-21 22:40 PT: Cost baseline updated: team of 3 at 20 h/week each, $208k P50, Boom attempt June 2029 P50; shortened plans in PR #84. | 2026-12-21 23:00 PT: Cost updated: $219k P50 with two airframes, P(Boom attempt flown) 54 %, programme end about March 2030. | 2026-12-22 00:55 PT: Cost rerun on G.2 requested.",
    "risks": []
   },
   {
@@ -1791,7 +1792,7 @@
    "name": "Assemble detailed design package (HTML master and sub-sections, NTRS-style report, sectioned deck)",
    "start": "2026-12-21",
    "end": "2027-01-16",
-   "percent": 25,
+   "percent": 40,
    "status": "in-progress",
    "owner": "Claude (documentation)",
    "deps": [
@@ -1801,7 +1802,7 @@
     87
    ],
    "deliverables": [],
-   "notes": "Benny 2026-12-21: deliverables in HTML with master and sub sections; NTRS-style NASA release for the detailed design; comprehensive slide deck split into sections if large; full detail including theory; plenty of pictures. Umbrella for F13-F15. Percent is an estimate. | 2026-12-21 22:40 PT: First draft in PR #87: 22 sections, 286-page report, 8 decks. Successor threads: \"Deepen design package sections\", \"Write flight test plan and assembly sequence\", \"Finish structure checks and build instructions\".",
+   "notes": "Benny 2026-12-21: deliverables in HTML with master and sub sections; NTRS-style NASA release for the detailed design; comprehensive slide deck split into sections if large; full detail including theory; plenty of pictures. Umbrella for F13-F15. Percent is an estimate. | 2026-12-21 22:40 PT: First draft in PR #87: 22 sections, 286-page report, 8 decks. Successor threads: \"Deepen design package sections\", \"Write flight test plan and assembly sequence\", \"Finish structure checks and build instructions\". | 2026-12-22 00:55 PT: Package regenerating on G.2 provisional.",
    "risks": []
   },
   {
@@ -2044,7 +2045,7 @@
    "name": "Design custom lightweight engine",
    "start": "2026-12-21",
    "end": "2027-01-09",
-   "percent": 35,
+   "percent": 50,
    "status": "in-progress",
    "owner": "Claude (concept)",
    "deps": [
@@ -2055,7 +2056,7 @@
     92
    ],
    "deliverables": [],
-   "notes": "2026-12-21 23:00 PT: Benny: \"get innovative, even if it means a custom engine design; verify and validate analytically\". Started 06:51Z. Engine survey (PR #74, 4c45764): no catalogue engine or cluster closes 25 kg with dash probability above 80 %. Percent and end date are estimates. | 2026-12-21 23:56 PT: Draft PR #92 (customengine/): P550 preliminary design with de-risk plan: Gate A burner bench test, Gate B rating test. Altitude engine survey in PR #74.",
+   "notes": "2026-12-21 23:00 PT: Benny: \"get innovative, even if it means a custom engine design; verify and validate analytically\". Started 06:51Z. Engine survey (PR #74, 4c45764): no catalogue engine or cluster closes 25 kg with dash probability above 80 %. Percent and end date are estimates. | 2026-12-21 23:56 PT: Draft PR #92 (customengine/): P550 preliminary design with de-risk plan: Gate A burner bench test, Gate B rating test. Altitude engine survey in PR #74. | 2026-12-22 00:55 PT: Afterburner: 127 mm dash afterburner with 26 mm gutter and staged fuel, round 2.",
    "risks": [
     "R25",
     "R23"
@@ -2091,7 +2092,7 @@
    "name": "Rev G.0 parameters and analysis chain",
    "start": "2026-12-22",
    "end": "2027-01-09",
-   "percent": 5,
+   "percent": 30,
    "status": "in-progress",
    "owner": "Claude (Rev G)",
    "deps": [
@@ -2099,7 +2100,7 @@
    ],
    "pr": [],
    "deliverables": [],
-   "notes": "2026-12-21 23:56 PT: Rev F owner builds Rev G.0 params (OPT-C: P550, wing 0.20 m2, dash M1.05 at 8-9 km) and reruns the chain. Percent and end date are estimates.",
+   "notes": "2026-12-21 23:56 PT: Rev F owner builds Rev G.0 params (OPT-C: P550, wing 0.20 m2, dash M1.05 at 8-9 km) and reruns the chain. Percent and end date are estimates. | 2026-12-22 00:55 PT: Rev G CAD in work; tail enlarged for the afterburner. Cost rerun on G.2 requested (F16 follow-up).",
    "risks": [
     "R23",
     "R25"
@@ -2187,6 +2188,15 @@
    "id": "M22",
    "date": "2026-12-21",
    "name": "Rev F.2 baseline frozen (b0fae18, 27.52 kg bill)",
+   "status": "done",
+   "tasks": [
+    "F01"
+   ]
+  },
+  {
+   "id": "M23",
+   "date": "2026-12-22",
+   "name": "Rev G.2 provisional frozen (e540b34, 23.82 kg bill)",
    "status": "done",
    "tasks": [
     "F01"
@@ -2638,6 +2648,17 @@
     "F22",
     "F06"
    ]
+  },
+  {
+   "id": "D34",
+   "date": "2026-12-22",
+   "text": "Provisional Rev G.2 is the working baseline (e540b34): P550 plus 127 mm dash afterburner, bill 23.82 kg, MTOW P50 24.85 kg, dash M1.05 at 8 km.",
+   "by": "Coordinator",
+   "tasks": [
+    "F01",
+    "F20",
+    "F22"
+   ]
   }
  ],
  "risks": [
@@ -2822,7 +2843,7 @@
    "name": "MTOW 3.6 lb over the 55 lb rule",
    "likelihood": "high",
    "impact": "high",
-   "detail": "Rev F.2 bill 27.52 kg (60.7 lb), 3.3 kg over the 25 kg rule after growth.",
+   "detail": "Rev G.2 bill 23.82 kg (52.5 lb), MTOW P50 24.85 kg; P(<=25 kg) 55 %. Rev F.2 was 27.52 kg.",
    "mitigation": "Continue weight cuts (F01, F03, F04); no Boom waiver contact."
   },
   {
@@ -2838,7 +2859,7 @@
    "name": "Dry engine dash probability only 37 %",
    "likelihood": "high",
    "impact": "high",
-   "detail": "Pre-rig thrust uncertainty: dry dash probability 37 %; reheat about 98 % but at about 30 kg. No catalogue engine or cluster closes 25 kg with dash probability above 80 % (engine survey, PR #74).",
+   "detail": "Pre-rig thrust uncertainty: dry dash probability 37 %; reheat about 98 % but at about 30 kg. No catalogue engine or cluster closes 25 kg with dash probability above 80 % (engine survey, PR #74). Rev G.2: dash M1.05 at 8 km 83 % mid case, joint with mass about 39 %.",
    "mitigation": "Thrust rig (F09), reheat option B, architecture mass study (F19)."
   },
   {

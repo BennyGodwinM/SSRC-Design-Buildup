@@ -12,11 +12,11 @@ L.U0 = U0; L.Q = 0.5 * L.RHO * U0 ** 2
 DB = os.path.join(HERE, "results", "runs_lowspeed.jsonl")
 
 
-CAREA = None; COFF = False
+CAREA = None; COFF = False; ELEV = 0.0
 
 
 def _ct():
-    return ("_ca%g" % CAREA if CAREA else "") + ("_coff" if COFF else "")
+    return ("_ca%g" % CAREA if CAREA else "") + ("_coff" if COFF else "") + ("_e%g" % ELEV if ELEV else "")
 
 
 def mesh_for(tag, cfg, level, canard, params):
@@ -28,6 +28,7 @@ def mesh_for(tag, cfg, level, canard, params):
         kw = dict(canard=canard)
         if CAREA: kw["canard_area"] = CAREA
         if COFF: kw["canard_off"] = True
+        if ELEV: kw["elevon"] = ELEV
         ext_geom.build(params, stl, items, **kw)
         S.make_mesh(nm, stl, dx0=DX0[level])
     return nm
@@ -51,7 +52,7 @@ def run_one(tag, cfg, level, alpha, canard, params, iters=int(os.environ.get("LS
         Fp = L.RHO * (p * A)[:, None] * n; F = Fp.sum(0); M0 = np.cross(c, Fp).sum(0)
         co = S.coefficients(F, M0, dict(q=L.Q), alpha, 0.0); co["t"] = t; co["wet"] = float(A.sum()); rows.append(co)
     res = open(os.path.join(case, "log.run")).read(); last = re.findall(r"Solving for p, Initial residual = ([0-9.e-]+)", res)
-    rec = dict(name=nm, kind="lowspeed_RANS_cv", tag=tag, cfg=cfg, level=level, alpha=alpha, canard=canard, canard_area=CAREA, canard_off=COFF, V_kt=V_KT, U=U0, q=L.Q, iters=int(tl[-1]) if tl else 0,
+    rec = dict(name=nm, kind="lowspeed_RANS_cv", tag=tag, cfg=cfg, level=level, alpha=alpha, canard=canard, canard_area=CAREA, canard_off=COFF, elevon=ELEV, V_kt=V_KT, U=U0, q=L.Q, iters=int(tl[-1]) if tl else 0,
                p_res_last=float(last[-1]) if last else None, wall_s=w, cells=S.cells(os.path.join(S.CASES, mesh)), x_cg=S.X_CG_REF)
     for k in ("CL", "CD", "Cm"):
         v = np.array([r[k] for r in rows]); rec[k] = float(v.mean()); rec[k + "_spread"] = float(np.ptp(v))
@@ -62,7 +63,7 @@ def run_one(tag, cfg, level, alpha, canard, params, iters=int(os.environ.get("LS
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--params", default="params/ssrc1_revF.json"); ap.add_argument("--tag", default="f1"); ap.add_argument("--cfg", default="all")
-    ap.add_argument("--carea", type=float, default=None); ap.add_argument("--off", action="store_true"); ap.add_argument("--vkt", type=float, default=126.0)
-    ap.add_argument("level"); ap.add_argument("alpha", type=float); ap.add_argument("canard", type=float, nargs="?", default=0.0); a = ap.parse_args(); CAREA = a.carea; COFF = a.off
+    ap.add_argument("--carea", type=float, default=None); ap.add_argument("--off", action="store_true"); ap.add_argument("--elev", type=float, default=0.0); ap.add_argument("--vkt", type=float, default=126.0)
+    ap.add_argument("level"); ap.add_argument("alpha", type=float); ap.add_argument("canard", type=float, nargs="?", default=0.0); a = ap.parse_args(); CAREA = a.carea; COFF = a.off; ELEV = a.elev
     V_KT = a.vkt; U0 = V_KT * 0.514444; L.U0 = U0; L.Q = 0.5 * L.RHO * U0 ** 2
     run_one(a.tag, a.cfg, a.level, a.alpha, a.canard, a.params)

@@ -39,14 +39,15 @@ def profile_group():
 BEST = dict(BASE, h_dash=8000.0, sched=1.0, M_rh=0.975, dash_time=8.0, M_c6=0.65, V_desc_hi=0.6, gamma_desc=0.30, flare_k=0.38, M_cut=1.06)
 def job_mc_fuel(a):
     i, seed, h = a; rng = np.random.default_rng(seed); unc = draw_unc(rng); re = "full" if rng.random() < 0.5 else "none"; kf = float(np.exp(rng.normal(0, 0.08)))
-    turb = str(rng.choice(["none", "light", "moderate"])); wind = (float(rng.uniform(0, 10)), float(rng.uniform(0, 360)))
+    turb = str(rng.choice(["none", "light", "moderate"])); turb = (str(rng.choice(["none", "light"])) if os.environ.get("MCTURB") == "lt" else turb); wind = (float(rng.uniform(0, 10)), float(rng.uniform(0, 360)))
     s, ap = make(ap_kw=dict(BEST, h_dash=h), seed=seed, unc=unc, turb=turb, wind=wind, noise=True, re=re, eng_kw=dict(k_fuel=kf)); s.init_ground(float(os.environ.get("FUEL0F", "1.0")), 0.0)
     r = s.run(1000.0, every=1.0, stop=lambda S: S.ctrl.phase == "done" or S.fail); m = metrics(s, ap, r); mk = m["marks"]
-    return dict(i=i, h=h, re=re, kf=kf, turb=turb, wind=wind[0], k_thrust=unc["k_thrust"], k_cd=unc["k_cd"], burn=m["burn"], landed=m["landed"], sink=(-m["touchdown"]["sink"] if m["touchdown"] else None), t_M102=m["t_M102"], max_M=m["max_M"], reheat_s=m["reheat_s"],
+    kk = r["M"] > 0.95; bmax = float(np.abs(r["beta"][kk]).max()) if kk.any() else None; qmax = float(r["qbar"].max())
+    return dict(i=i, h=h, re=re, kf=kf, turb=turb, beta_max_dash=bmax, q_max=qmax, wind=wind[0], k_thrust=unc["k_thrust"], k_cd=unc["k_cd"], burn=m["burn"], landed=m["landed"], sink=(-m["touchdown"]["sink"] if m["touchdown"] else None), t_M102=m["t_M102"], max_M=m["max_M"], reheat_s=m["reheat_s"],
                 climb=5.5-0.1-mk.get("accel", {}).get("fuel", 5.4) if "accel" in mk else None, fuel_end=m["fuel_end"], t_end=m["t_end"], range_km=m["max_range_m"]/1e3, dash_dh=m["dash_dh_m"], q_climb=m["q_climb_Pa"], q_desc=m["q_descent_Pa"], fail=m["fail"], boom=bool(m["t_M102"] >= 5.0))
-def mc_fuel_group(n=100):
+def mc_fuel_group(n=100, tag=""):
     with Pool(4) as p: d = p.map(job_mc_fuel, [(i, 900+i, h) for h in (8000.0,) for i in range(n)])
-    save("revg_mc_fuel", d); return d
+    save("revg_mc_fuel"+tag, d); return d
 
 
 # ------------------------------------------------------------------ landing Monte-Carlo from the return/approach entry (go-around rule on)
@@ -54,7 +55,7 @@ def job_land_g(a):
     i, seed, kw, chute, oneshot = a; rng = np.random.default_rng(seed+7); unc = draw_unc(rng); turb = str(rng.choice(["none", "light", "moderate"])); wind = (float(rng.uniform(0, 10)), float(rng.uniform(0, 360)))
     if "DXCG" in os.environ: unc["x_cg_m"] = float(os.environ["DXCG"])+float(rng.normal(0, 0.01))
     if "FTURB" in os.environ: turb = os.environ["FTURB"]; wind = (float(rng.uniform(0, float(os.environ.get("WMAX", "10")))), wind[1])
-    ap_kw = dict(BEST, ga_h=1.0, **kw); fuel_kg = float(rng.uniform(0.5, 1.5)); fuel_kg = float(os.environ.get("LANDFUEL", fuel_kg)); s, ap = make(ap_kw=ap_kw, seed=seed, unc=unc, turb=turb, wind=wind, noise=True, eng_kw=dict(oneshot=oneshot)); ap.phase = "return"
+    ap_kw = dict(BEST, ga_h=1.0, **kw); fuel_kg = float(rng.uniform(0.5, 1.5)); fuel_kg = float(os.environ.get("LANDFUEL", fuel_kg)); s, ap = make(ap_kw=ap_kw, seed=seed, unc=unc, turb=turb, wind=wind, noise=True, eng_kw=dict(oneshot=oneshot), faults=({"servo_canard": ("jam", float(os.environ["LFAULT"]))} if "LFAULT" in os.environ else None)); ap.phase = "return"
     if oneshot: s.eng.nozzle_open = True
     h0 = float(rng.uniform(500, 900)); x0 = 1800.0+2500.0+float(rng.uniform(3000, 6000)); y0 = float(rng.normal(0, 1500)); V0 = float(rng.uniform(78, 95)); psi0 = 180.0+float(rng.normal(0, 25))
     tr = s.init_flight(V0/335.0, h0, fuel_kg/s.veh.fuel_full, psi0, -3.0); s.x[0] = x0; s.x[1] = y0; s.gear_down = 1.0; s.gear_cmd = 1.0; s.fuel = fuel_kg

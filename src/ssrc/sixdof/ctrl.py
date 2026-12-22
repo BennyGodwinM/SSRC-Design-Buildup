@@ -50,12 +50,14 @@ class SAS:
             nz_c = 1.0+(nz_c-1.0)*min(max((self.a_lim-a)/(4*DEG), 0.0), 1.0) if nz_c > 1.0 else nz_c       # taper demand toward the 12 deg limit
         e = s["nz"]-nz_c
         if active: self.xi = min(max(self.xi+dt*e, -2.0), 2.0)
+        if os.environ.get("CANFAIL"): Kn = Kn*float(os.environ.get("CANFAIL_KN", "0.0")); Ki = Ki*float(os.environ.get("CANFAIL_KN", "0.0"))       # elevon-only pitch: lift reverses sign (non-minimum phase), nz feedback is destabilising at full gain
         u = -(Kq*s["q"]+Kn*e+Ki*self.xi) if self.pitch_on else 0.0
         dc = (bias or 0.0)+self.nt["c"].step(u, dt)
         ds = dsym_extra
         if self.lim_on:
             ex = max(0.0, a-(self.a_lim-4*DEG)); dc -= 2.5*ex; ds += 3.0*max(0.0, a-(self.a_lim-2*DEG))+0.8*max(0.0, s["q"]) if a > (self.a_lim-2*DEG) else 0.0
             self.lim_flag = a > (self.a_lim-4*DEG)
+        if os.environ.get("CANFAIL"): ds = ds-float(os.environ.get("CANFAIL_R", "1.5"))*dc; dc = 0.0       # canard servo failed/jammed: reallocate the pitch command to symmetric elevon (nose-up = trailing edge up = negative dsym; ratio of Mq effectiveness canard/elevon about 1.5 at the approach)
         out["dc"] = dc; out["dsym"] = ds
         pc = min(max(4.0*(phi_c-nav["phi"]), -pmax), pmax) if phi_c is not None else p_c
         satd = abs(pc) >= pmax-1e-9 if phi_c is not None else False

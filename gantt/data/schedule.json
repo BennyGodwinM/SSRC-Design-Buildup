@@ -2,7 +2,7 @@
  "meta": {
   "title": "SSRC-1 Program Gantt",
   "subtitle": "RESTARTED 2026-12-21 20:00 PT (pause lifted early). Goal: full build-ready detailed design package, MTOW under 55 lb (25 kg) with plenty of margin. Supersonic RC plane for the Boom Supersonic prize (M>=1.0 for 5 s, two flights same day)",
-  "updated": "2026-12-22T10:10Z",
+  "updated": "2026-12-22T11:10Z",
   "status_date": "2026-12-22",
   "repo": "https://github.com/BennyGodwinM/SSRC-Design-Buildup",
   "chief_engineer": "Benny",
@@ -1467,7 +1467,7 @@
    "name": "Close mass under 55 lb as Rev F integration",
    "start": "2026-12-21",
    "end": "2026-12-26",
-   "percent": 80,
+   "percent": 85,
    "status": "in-progress",
    "owner": "Claude (Rev F integration)",
    "deps": [],
@@ -1475,7 +1475,7 @@
     74
    ],
    "deliverables": [],
-   "notes": "Wave 1, launched 2026-12-21 20:00 PT. Owner of the Rev F baseline. Target: MTOW under 25 kg with plenty of margin (Benny 2026-12-21: \"find a way under 55 with plenty of margin\"). Starting point: Rev E.6 28.46 kg baseline, 25.72 kg best case. Percent is a launch estimate, not measured. Dates are planning estimates. | 2026-12-21 20:50 PT: Rev F mass PR #74: best case 24.56 kg with retractable gear, zero margin after growth, three high-risk levers. Packaging-driven layout study under way. | 2026-12-21 22:03 PT: Rev F.1 is the baseline, frozen at a7795f5 (branch claude/project-thread-ayqwgu, PR #74): bill 26.60 kg (58.6 lb), MC P50 26.8 kg, 3.6 lb over the 55 lb rule. Weight cutting continues as the design matures; no Boom waiver contact. Living docs in docs/revF/. | 2026-12-21 22:12 PT: Rev F.2 in work: larger canard and deflection limit for takeoff, tank for about 5.2 kg fuel. | 2026-12-21 22:40 PT: Rev F.2 frozen at b0fae18 (PR #74): bill 27.52 kg (60.7 lb), 3.3 kg over the 25 kg rule after growth. Canard 0.068 m2 for about 125 kt liftoff, fuel 5.2 kg, 0.4 m2 drag chute, ER-200 retracts with 90 mm oleos (gear plus chute 2.09 kg). Dry dash probability 37 % with pre-rig thrust uncertainty; reheat about 98 % at about 30 kg. Architecture-level mass closure study started in the mass thread. | 2026-12-21 23:00 PT: Closure study done (7c43b7e). Benny: keep all requirements (gear, chute, FPV) and finish at the honest weight with the 55 lb overage flagged. | 2026-12-22 00:55 PT: Provisional Rev G.2 frozen at e540b34 (PR #74 branch): P550 plus 127 mm dash afterburner (26 mm gutter, staged fuel), bill 23.82 kg (52.5 lb), MTOW P50 24.85 kg, P(<=25 kg) 55 %, dash M1.05 at 8 km 83 % mid case, joint about 39 %. | 2026-12-22 02:00 PT: Rev G.2 rc1 frozen at 47aba85 (PR #74 branch): fuselage 2.57 m, engine at master station, 127 mm afterburner, no body swell, shaped fuel growth about 8 mm. Bill 24.07 kg (53.1 lb), MTOW P50 25.11 kg, P(<=25 kg) 46 %.",
+   "notes": "Wave 1, launched 2026-12-21 20:00 PT. Owner of the Rev F baseline. Target: MTOW under 25 kg with plenty of margin (Benny 2026-12-21: \"find a way under 55 with plenty of margin\"). Starting point: Rev E.6 28.46 kg baseline, 25.72 kg best case. Percent is a launch estimate, not measured. Dates are planning estimates. | 2026-12-21 20:50 PT: Rev F mass PR #74: best case 24.56 kg with retractable gear, zero margin after growth, three high-risk levers. Packaging-driven layout study under way. | 2026-12-21 22:03 PT: Rev F.1 is the baseline, frozen at a7795f5 (branch claude/project-thread-ayqwgu, PR #74): bill 26.60 kg (58.6 lb), MC P50 26.8 kg, 3.6 lb over the 55 lb rule. Weight cutting continues as the design matures; no Boom waiver contact. Living docs in docs/revF/. | 2026-12-21 22:12 PT: Rev F.2 in work: larger canard and deflection limit for takeoff, tank for about 5.2 kg fuel. | 2026-12-21 22:40 PT: Rev F.2 frozen at b0fae18 (PR #74): bill 27.52 kg (60.7 lb), 3.3 kg over the 25 kg rule after growth. Canard 0.068 m2 for about 125 kt liftoff, fuel 5.2 kg, 0.4 m2 drag chute, ER-200 retracts with 90 mm oleos (gear plus chute 2.09 kg). Dry dash probability 37 % with pre-rig thrust uncertainty; reheat about 98 % at about 30 kg. Architecture-level mass closure study started in the mass thread. | 2026-12-21 23:00 PT: Closure study done (7c43b7e). Benny: keep all requirements (gear, chute, FPV) and finish at the honest weight with the 55 lb overage flagged. | 2026-12-22 00:55 PT: Provisional Rev G.2 frozen at e540b34 (PR #74 branch): P550 plus 127 mm dash afterburner (26 mm gutter, staged fuel), bill 23.82 kg (52.5 lb), MTOW P50 24.85 kg, P(<=25 kg) 55 %, dash M1.05 at 8 km 83 % mid case, joint about 39 %. | 2026-12-22 02:00 PT: Rev G.2 rc1 frozen at 47aba85 (PR #74 branch): fuselage 2.57 m, engine at master station, 127 mm afterburner, no body swell, shaped fuel growth about 8 mm. Bill 24.07 kg (53.1 lb), MTOW P50 25.11 kg, P(<=25 kg) 46 %. | 2026-12-22 03:00 PT: Rev G.2 final preparation at f1fa448 (docs/revG/REV_G2F_PREP.md): bill about 23.9 kg (52.7 lb); P(<=25 kg) 52 % on policy growth, 78 % on the audited growth basis. Thrust model corrected upward (6 % rating had been under-applied). Dash criterion now from the six-DOF: at least 5 s above M1.02 within a 20 s afterburner burn lit from M0.9 at 8 km. Joint probability today 3-8 % with externals, 33-49 % if about 70 N of transonic drag is recovered.",
    "risks": [
     "R10",
     "R01",
@@ -1544,7 +1544,7 @@
     78
    ],
    "deliverables": [],
-   "notes": "Wave 1, launched 2026-12-21 20:00 PT. Servo, battery and wiring mass cuts without losing SAS bandwidth (supersonic short period ~50 rad/s needs servo >= 100-150 rad/s). Percent is a launch estimate, not measured. Dates are planning estimates. | 2026-12-21 20:50 PT: Package complete, PR #78: about 0.75 kg net saving. Belly pod proposed because avionics do not fit the 12 mm annulus. | 2026-12-21 22:03 PT: First pass done (PR #78), now includes FPV with instruments view and belly pod. | 2026-12-21 23:00 PT: Avionics on F.2 done (PR #78): two HV70 canard servos, dedicated engine pack.",
+   "notes": "Wave 1, launched 2026-12-21 20:00 PT. Servo, battery and wiring mass cuts without losing SAS bandwidth (supersonic short period ~50 rad/s needs servo >= 100-150 rad/s). Percent is a launch estimate, not measured. Dates are planning estimates. | 2026-12-21 20:50 PT: Package complete, PR #78: about 0.75 kg net saving. Belly pod proposed because avionics do not fit the 12 mm annulus. | 2026-12-21 22:03 PT: First pass done (PR #78), now includes FPV with instruments view and belly pod. | 2026-12-21 23:00 PT: Avionics on F.2 done (PR #78): two HV70 canard servos, dedicated engine pack. | 2026-12-22 03:00 PT: Avionics firm set done.",
    "risks": [
     "R10"
    ]
@@ -1555,7 +1555,7 @@
    "name": "Design lightest retractable landing gear",
    "start": "2026-12-21",
    "end": "2026-12-26",
-   "percent": 75,
+   "percent": 90,
    "status": "in-progress",
    "owner": "Claude (gear)",
    "deps": [
@@ -1565,9 +1565,10 @@
     81
    ],
    "deliverables": [],
-   "notes": "Wave 1, launched 2026-12-21 20:00 PT. Rail vs dolly vs gear; compliance with Boom rules and approach/landing speeds (touchdown ~105-110 kt). Percent is a launch estimate, not measured. Dates are planning estimates. | 2026-12-21 20:50 PT: Benny requires retractable gear. Rail, dolly and skid options dropped. Waiting on a session slot. | 2026-12-21 22:03 PT: COTS JP Hobby ER-150 retracts, 1.6 kg, PR #81; stations nose 0.30 m / mains 1.72 m on F.1. Retracts rated 20 kg vs 22.9 kg landing mass. | 2026-12-21 22:40 PT: Now ER-200 retracts with 90 mm oleos and a 0.4 m2 drag chute: gear plus chute 2.09 kg.",
+   "notes": "Wave 1, launched 2026-12-21 20:00 PT. Rail vs dolly vs gear; compliance with Boom rules and approach/landing speeds (touchdown ~105-110 kt). Percent is a launch estimate, not measured. Dates are planning estimates. | 2026-12-21 20:50 PT: Benny requires retractable gear. Rail, dolly and skid options dropped. Waiting on a session slot. | 2026-12-21 22:03 PT: COTS JP Hobby ER-150 retracts, 1.6 kg, PR #81; stations nose 0.30 m / mains 1.72 m on F.1. Retracts rated 20 kg vs 22.9 kg landing mass. | 2026-12-21 22:40 PT: Now ER-200 retracts with 90 mm oleos and a 0.4 m2 drag chute: gear plus chute 2.09 kg. | 2026-12-22 03:00 PT: Aft-folding mains with spring assist, 1.97 kg with chute; touchdown up to 154 kt accepted. Six-DOF touchdown P50 143 kt, liftoff P50 119 kt. Test-site strip requirement 2,800-3,000 ft for the no-chute case.",
    "risks": [
-    "R10"
+    "R10",
+    "R34"
    ]
   },
   {
@@ -1576,7 +1577,7 @@
    "name": "Converge transonic and low-speed CFD",
    "start": "2026-12-21",
    "end": "2026-12-30",
-   "percent": 60,
+   "percent": 70,
    "status": "in-progress",
    "owner": "Claude (CFD)",
    "deps": [],
@@ -1585,7 +1586,7 @@
     92
    ],
    "deliverables": [],
-   "notes": "Wave 1, launched 2026-12-21 20:00 PT. Second-order converged runs; low-speed RANS showed pitch-up above alpha ~9 deg. Percent is a launch estimate, not measured. Dates are planning estimates. | 2026-12-21 20:50 PT: In progress. | 2026-12-21 22:03 PT: About 3 h per run; moving to F.1 with pod, fairing and gear blisters. | 2026-12-21 23:56 PT: Re-prioritised to the Rev G geometry at M1.05. | 2026-12-22 00:55 PT: Clean G.0 vs F.2 comparison running; tail options queued. | 2026-12-22 02:00 PT: First CFD on clean Rev G: about 440 N drag at M1.05, 9 km vs 357 N in the design chain (wing, fin and canard interference under-predicted). Dash chance under 10 % until about 100 N is recovered by area-rule shaping and extra reheat thrust. F.2 comparison CFD due within the hour.",
+   "notes": "Wave 1, launched 2026-12-21 20:00 PT. Second-order converged runs; low-speed RANS showed pitch-up above alpha ~9 deg. Percent is a launch estimate, not measured. Dates are planning estimates. | 2026-12-21 20:50 PT: In progress. | 2026-12-21 22:03 PT: About 3 h per run; moving to F.1 with pod, fairing and gear blisters. | 2026-12-21 23:56 PT: Re-prioritised to the Rev G geometry at M1.05. | 2026-12-22 00:55 PT: Clean G.0 vs F.2 comparison running; tail options queued. | 2026-12-22 02:00 PT: First CFD on clean Rev G: about 440 N drag at M1.05, 9 km vs 357 N in the design chain (wing, fin and canard interference under-predicted). Dash chance under 10 % until about 100 N is recovered by area-rule shaping and extra reheat thrust. F.2 comparison CFD due within the hour. | 2026-12-22 03:00 PT: F.2 clean 491 N and G.0 clean 440 N at M1.05, 9 km: the design chain under-predicted transonic drag for both and has been recalibrated. On corrected drag the F.2/P1000 reference no longer dashes reliably either. Area-rule body shaping study closed (PR #91): worth at most 10-15 N.",
    "risks": [
     "R01",
     "R30",
@@ -2050,7 +2051,7 @@
    "name": "Design custom lightweight engine",
    "start": "2026-12-21",
    "end": "2027-01-09",
-   "percent": 50,
+   "percent": 75,
    "status": "in-progress",
    "owner": "Claude (concept)",
    "deps": [
@@ -2061,7 +2062,7 @@
     92
    ],
    "deliverables": [],
-   "notes": "2026-12-21 23:00 PT: Benny: \"get innovative, even if it means a custom engine design; verify and validate analytically\". Started 06:51Z. Engine survey (PR #74, 4c45764): no catalogue engine or cluster closes 25 kg with dash probability above 80 %. Percent and end date are estimates. | 2026-12-21 23:56 PT: Draft PR #92 (customengine/): P550 preliminary design with de-risk plan: Gate A burner bench test, Gate B rating test. Altitude engine survey in PR #74. | 2026-12-22 00:55 PT: Afterburner: 127 mm dash afterburner with 26 mm gutter and staged fuel, round 2.",
+   "notes": "2026-12-21 23:00 PT: Benny: \"get innovative, even if it means a custom engine design; verify and validate analytically\". Started 06:51Z. Engine survey (PR #74, 4c45764): no catalogue engine or cluster closes 25 kg with dash probability above 80 %. Percent and end date are estimates. | 2026-12-21 23:56 PT: Draft PR #92 (customengine/): P550 preliminary design with de-risk plan: Gate A burner bench test, Gate B rating test. Altitude engine survey in PR #74. | 2026-12-22 00:55 PT: Afterburner: 127 mm dash afterburner with 26 mm gutter and staged fuel, round 2. | 2026-12-22 03:00 PT: Afterburner design report, build pack, Gate A and B procedures and BOM ($32.6k) complete on PR #92.",
    "risks": [
     "R25",
     "R23"
@@ -2073,8 +2074,8 @@
    "name": "Invent ways to hit 55 lb (Rev G concept)",
    "start": "2026-12-21",
    "end": "2027-01-09",
-   "percent": 50,
-   "status": "in-progress",
+   "percent": 100,
+   "status": "done",
    "owner": "Claude (concept)",
    "deps": [
     "F01"
@@ -2083,7 +2084,7 @@
     91
    ],
    "deliverables": [],
-   "notes": "2026-12-21 23:00 PT: Rev G concept thread started 06:51Z. Verify and validate analytically. Percent and end date are estimates. | 2026-12-21 23:56 PT: Draft PR #91 (invention/). Rev G baseline candidate OPT-C: one JetCat P550 with 2000 K dash reheat and 6 % rpm rating, dash at 8-9 km, wing 0.20 m2, MTOW about 23.7 kg P50, tank about 5.5 kg. Joint probability of mass and dash about 77 % at 8 km if the resize drag saving holds (CFD to confirm), about 30 % if not.",
+   "notes": "2026-12-21 23:00 PT: Rev G concept thread started 06:51Z. Verify and validate analytically. Percent and end date are estimates. | 2026-12-21 23:56 PT: Draft PR #91 (invention/). Rev G baseline candidate OPT-C: one JetCat P550 with 2000 K dash reheat and 6 % rpm rating, dash at 8-9 km, wing 0.20 m2, MTOW about 23.7 kg P50, tank about 5.5 kg. Joint probability of mass and dash about 77 % at 8 km if the resize drag saving holds (CFD to confirm), about 30 % if not. | 2026-12-22 03:00 PT: Resolved. Area-rule shaping study closed (PR #91).",
    "risks": [
     "R23",
     "R28",
@@ -2097,7 +2098,7 @@
    "name": "Rev G.0 parameters and analysis chain",
    "start": "2026-12-22",
    "end": "2027-01-09",
-   "percent": 50,
+   "percent": 70,
    "status": "in-progress",
    "owner": "Claude (Rev G)",
    "deps": [
@@ -2108,7 +2109,7 @@
     96
    ],
    "deliverables": [],
-   "notes": "2026-12-21 23:56 PT: Rev F owner builds Rev G.0 params (OPT-C: P550, wing 0.20 m2, dash M1.05 at 8-9 km) and reruns the chain. Percent and end date are estimates. | 2026-12-22 00:55 PT: Rev G CAD in work; tail enlarged for the afterburner. Cost rerun on G.2 requested (F16 follow-up). | 2026-12-22 02:00 PT: Rev G.0 CAD set done (PR #77, 139 parts, 111 sheets). Rev G.2 packaging model and CFD bodies done (draft PR #96). Full G.2 part set waits for the body shape to settle. \"Model Rev G in CAD\" thread resolved.",
+   "notes": "2026-12-21 23:56 PT: Rev F owner builds Rev G.0 params (OPT-C: P550, wing 0.20 m2, dash M1.05 at 8-9 km) and reruns the chain. Percent and end date are estimates. | 2026-12-22 00:55 PT: Rev G CAD in work; tail enlarged for the afterburner. Cost rerun on G.2 requested (F16 follow-up). | 2026-12-22 02:00 PT: Rev G.0 CAD set done (PR #77, 139 parts, 111 sheets). Rev G.2 packaging model and CFD bodies done (draft PR #96). Full G.2 part set waits for the body shape to settle. \"Model Rev G in CAD\" thread resolved. | 2026-12-22 03:00 PT: Rev G.2 packaging model in CAD done (draft PR #96).",
    "risks": [
     "R23",
     "R25"
@@ -2133,6 +2134,25 @@
    "risks": [
     "R31",
     "R32"
+   ]
+  },
+  {
+   "id": "F24",
+   "group": "g-revf",
+   "name": "Cut transonic drag with CFD experiments",
+   "start": "2026-12-22",
+   "end": "2027-01-02",
+   "percent": 10,
+   "status": "in-progress",
+   "owner": "Claude (CFD)",
+   "deps": [
+    "F06"
+   ],
+   "pr": [],
+   "deliverables": [],
+   "notes": "2026-12-22 03:00 PT: New thread. Tests fin sweep, thinner surfaces and junction fillets to recover about 70 N of transonic drag. Percent and end date are estimates.",
+   "risks": [
+    "R33"
    ]
   }
  ],
@@ -2686,6 +2706,17 @@
     "F01",
     "F22"
    ]
+  },
+  {
+   "id": "D36",
+   "date": "2026-12-22",
+   "text": "Dash criterion defined from the six-DOF: at least 5 s above M1.02 within a 20 s afterburner burn lit from M0.9 at 8 km. Design-chain drag recalibrated to CFD; thrust model corrected upward.",
+   "by": "Coordinator",
+   "tasks": [
+    "F06",
+    "F07",
+    "F01"
+   ]
   }
  ],
  "risks": [
@@ -2870,7 +2901,7 @@
    "name": "MTOW 3.6 lb over the 55 lb rule",
    "likelihood": "high",
    "impact": "high",
-   "detail": "Rev G.2 rc1 bill 24.07 kg (53.1 lb), MTOW P50 25.11 kg; P(<=25 kg) 46 %. Rev F.2 was 27.52 kg.",
+   "detail": "Rev G.2 prep bill about 23.9 kg (52.7 lb); P(<=25 kg) 52 % on policy growth, 78 % on audited growth basis.",
    "mitigation": "Continue weight cuts (F01, F03, F04); no Boom waiver contact."
   },
   {
@@ -2947,11 +2978,19 @@
   },
   {
    "id": "R33",
-   "name": "Clean Rev G drag 440 N vs 357 N in chain: dash chance under 10 %",
+   "name": "Transonic drag under-predicted: joint dash and mass probability 3-8 %",
    "likelihood": "high",
    "impact": "high",
-   "detail": "Wing, fin and canard interference under-predicted. Dash chance falls under 10 % until about 100 N is recovered.",
-   "mitigation": "Area-rule shaping and extra reheat thrust (PR #91, PR #92); F.2 comparison CFD; recalibrate design chain drag."
+   "detail": "CFD at M1.05, 9 km: F.2 clean 491 N, G.0 clean 440 N; design chain under-predicted both and is recalibrated. Joint probability 3-8 % with externals, 33-49 % if about 70 N of drag is recovered. F.2/P1000 reference no longer dashes reliably on corrected drag.",
+   "mitigation": "Cut transonic drag with CFD experiments (F24): fin sweep, thinner surfaces, junction fillets. Body area-rule shaping gives at most 10-15 N."
+  },
+  {
+   "id": "R34",
+   "name": "Touchdown up to 154 kt and 2,800-3,000 ft strip needed without chute",
+   "likelihood": "high",
+   "impact": "medium",
+   "detail": "Six-DOF touchdown P50 143 kt, liftoff P50 119 kt. Test site must offer 2,800-3,000 ft of strip for the no-chute case.",
+   "mitigation": "Range and site selection (T45); chute carried."
   }
  ]
 }

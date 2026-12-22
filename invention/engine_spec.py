@@ -7,7 +7,7 @@ for p in (os.path.join(ROOT, "mission"), os.path.join(ROOT, "src"), os.path.join
 from mission_model_hi import Tables, build_tables
 from engine_uncertainty import draw
 tb = Tables(build_tables()); S = draw(400, 11); n = S["n"]; rng = np.random.default_rng(9)
-mG = np.load(os.path.join(ROOT, "invention", "out", "mtow_G.npy")).astype(float); SP = 1.07
+mGs = {"A": np.load(os.path.join(ROOT, "invention", "out", "mtow_G.npy")).astype(float), "B": np.load(os.path.join(ROOT, "invention", "out", "mtow_GB.npy")).astype(float)}; SP = 1.07
 HS = [4000, 5000, 6000, 7000, 8000, 9000, 10000]; W = 24.0*9.80665; ks = np.linspace(0.3, 1.6, 131); out = dict(HS=HS, rows=[])
 for M in (1.05, 1.10):
   for h in HS:
@@ -18,7 +18,8 @@ for M in (1.05, 1.10):
     out["rows"].append(row)
     print(M, h, {a: round(b) for a, b in row.items() if a.startswith("F_")})
 # mass cap: engine group mass (bare engine) such that Rev G MTOW hits 25.0 at P50/P80 (all else per Rev G; fuel/SFC unchanged)
-for q in (50, 80, 90):
-    gap = np.percentile(mG, q) - 25.0; out[f"engine_mass_max_P{q}"] = 11.0 - gap/SP
-    print(f"engine bare mass for MTOW P{q} <= 25.0 kg: {11.0-gap/SP:.2f} kg (P1000 11.00)")
+for pol, mG in mGs.items():
+  for q in (50, 80, 90):
+    gap = np.percentile(mG, q) - 25.0; out[f"engine_mass_max_P{q}" + ("" if pol == "A" else "_B")] = 11.0 - gap/SP
+    print(f"policy {pol}: engine bare mass for MTOW P{q} <= 25.0 kg: {11.0-gap/SP:.2f} kg (P1000 11.00)")
 json.dump(out, open(os.path.join(ROOT, "invention", "out", "engine_spec.json"), "w"), indent=1)

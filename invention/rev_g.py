@@ -1,97 +1,93 @@
-"""Rev G concept: fuel/glide model, mass-lever Monte-Carlo, ladder, sensitivity.   Run from repo root:  python3 invention/rev_g.py   (needs invention/out/dash_alt.json from dash_alt.py)
-Everything not computed from the repo chain is tagged ASSUMED and carries a distribution; sources in invention/REPORT.md.
-MTOW = 27.522 (F.2 bill, incl. C01 0.65 kg contingency) + G (growth draw) + spiral x dry-mass deltas + fuel delta (+ bladder/tank scaling)."""
+"""Rev G concept v2: fuel/glide model, mass-lever Monte-Carlo, ladder, sensitivity.   Run from repo root:  python3 invention/rev_g.py
+v2 (2026-12-22, after Rev F owner review): relight at <= 6,000 m / 150 m/s envelope (relight stage 2 km), dead-stick option, no-brake and engine-casing levers removed,
+tracker levers (ER-150, hatches, engine length, down fins, weigh-as-built) flagged and shown separately from this study's new levers, +0.19 kg high-altitude link/cold package.
+Everything not computed from the repo chain is ASSUMED and carries a distribution.  MTOW = 27.522 (F.2 bill, incl. C01) + growth draw + spiral x dry deltas + fuel delta."""
 import os, sys, json
 import numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT = os.path.join(ROOT, "invention", "out")
 rng = np.random.default_rng(20261222); N = 40000
 tri = lambda a, m, b, n=N: rng.triangular(a, m, b, n)
 BILL = 27.522; FUEL_F2 = 5.20
-# ---- growth of the F.2 bill (project MC: P50 27.8, P80 28.4 => +0.28 / +0.88 over nominal 27.52)  [calibrated triangular]
-G = tri(-0.35, 0.15, 1.5)
-# ---- spiral on dry-mass deltas: mission perturbation gave d(burn)/d(m_dry) = 0.053 kg/kg (invention/out/spiral.json) + structure/gear scaling 0.02 => 1.05-1.10 (project used 1.12)
-SP = tri(1.04, 1.07, 1.12)
-# ---- fuel model (kg).  Baseline need 5.0-5.4 incl. reserve (six-DOF F.1, PR #80 handoff); tank F.2 = 5.2
+G = tri(-0.35, 0.15, 1.5)                     # growth draw, calibrated to project MC (P50 27.8, P80 28.4)
+SP = tri(1.04, 1.07, 1.12)                    # spiral (mission perturbation 0.046-0.053 kg/kg + structure scaling)
+# ---- fuel: baseline need 5.0-5.4 kg incl. reserve (six-DOF F.1, 4 km, ~230 s idle return), tank F.2 = 5.2
 need0 = rng.uniform(5.0, 5.4, N)
-t_ret = rng.uniform(170, 230, N); t_on = rng.uniform(40, 90, N); mf_idle = rng.uniform(5.8, 7.3, N)*1e-3      # s, s, kg/s (550 mL/min x 0.8 kg/L = 7.3 g/s at SL; ASSUMED lower at altitude)
-save_shut = np.clip(t_ret-t_on, 0, None)*mf_idle                       # kg, engine off from decel end to relight, idle for the last t_on
-save_ground = rng.uniform(0.15, 0.39, N)                              # 90 s -> ~40 s ground idle (ground power + start at hold short): 50 s x 7.8 g/s max
-save_reserve = 0.22                                                   # 0.10 + 60 s idle -> 0.10 + 30 s idle
-alt_pen = rng.uniform(0.05, 0.30, N)                                  # 8 km vs 4 km: mission model +0.14 (8 km) + six-DOF climb adder (ASSUMED)
-load_margin = 0.10
-tank_by = {}
-tank_by["alt"] = need0 + alt_pen + load_margin                          # step 1: altitude only (no other fuel change)
-tank_by["ground"] = tank_by["alt"] - save_ground - save_reserve
-tank_by["shut"] = tank_by["ground"] - save_shut
-def fuel_delta(key): return tank_by[key] - FUEL_F2
-# bladder, collector and bulkhead scale with volume (F01+F02+F06 = 0.651 kg at 5.2 kg fuel), derived
-def tank_hw(tank): return 0.651*(tank/FUEL_F2 - 1)
-# ---- mass levers: (id, group, text, tri(min,mode,max) kg [negative = saving], p_success, rule/risk tag)
+T_b = rng.uniform(170, 230, N)                # s of idle in the six-DOF return/approach (baseline policy C)
+mf = rng.uniform(5.8, 7.3, N)*1e-3            # kg/s idle (550 mL/min x 0.8 kg/L = 7.3 g/s at SL; ASSUMED lower at altitude)
+h_rl = rng.uniform(1500, 2500, N)             # m AGL relight altitude (start takes 30-40 s; envelope <= 6,000 m, <= 150 m/s)
+t_on_A = h_rl/17.5*rng.uniform(0.9, 1.1, N) + rng.uniform(10, 25, N)   # s idle from relight to stop: descent at the six-DOF idle sink (~17.5 m/s = 4 km in 230 s) + landing roll
+t_on_B = rng.uniform(10, 25, N)               # dead-stick: engine never relit; a few seconds of idle on the ground only
+climb_pen = rng.uniform(0.10, 0.30, N)        # 8 km climb vs 4 km (mission model +0.14, six-DOF climb adder)
+save_ground = rng.uniform(0.10, 0.39, N); load_margin = 0.10
+res_C = 0.10 + 60*mf; res_A = 0.10 + 30*mf; res_B = 0.10 + 10*mf     # reserve policies: C = F.2 (60 s idle), A = 30 s, B = dead-stick (no go-around power)
+def tank(policy, ground=True):
+    base = need0 + climb_pen + load_margin
+    if policy == "alt_only": return base + (0.41 if False else 0.0)
+    g = save_ground if ground else 0.0
+    if policy == "ground": return base - g - (res_C - res_A)
+    if policy == "A":      return base - g - (res_C - res_A) - np.clip(T_b - t_on_A, 0, None)*mf
+    if policy == "B":      return base - g - (res_C - res_B) - np.clip(T_b - t_on_B, 0, None)*mf
+tanks = {k: tank(k) for k in ("alt_only", "ground", "A", "B")}
+def tank_hw(t): return 0.651*(t/FUEL_F2 - 1)    # bladder, collector, bulkheads F01+F02+F06 scale with volume
+# ---- mass levers.  src = "tracker" (already in the F.2 tracker / closure study: count once) or "new" (this study)
 L = [
- ("bat",  "systems",  "Ground power until line-up: avionics packs sized for 8 min flight, not 25 min (avionics_f: 36.3 Wh/pack at 25 min)", (-0.33, -0.20, -0.10), 0.55),
- ("paint","structure","Paint-free / in-mould gloss finish (S32 0.25 kg incl. paint ~3.4 m2 x 60-80 g/m2)",                          (-0.18, -0.12, -0.06), 0.60),
- ("thin", "structure","Thin-ply (30-60 gsm) skins: wing skin 0.55 -> 0.40 mm, fuselage shell ~10 % lighter",                        (-0.35, -0.22, -0.10), 0.45),
- ("hatch","structure","Consolidate three hatches to belly + one side (closure study)",                                                (-0.17, -0.17, -0.10), 0.50),
- ("lat",  "structure","Topology-optimised printed fittings / lattice (J-rows 0.27, gear ring 0.24, canard bulkhead 0.06)",           (-0.15, -0.10, -0.04), 0.50),
- ("estr", "structure","Engine casing as primary structure: delete mount rings/tabs (T02+T03 0.20 kg) in favour of two clamps",         (-0.20, -0.12, -0.04), 0.30),
- ("cont", "policy",   "Weigh-as-built: release contingency C01 (0.65 kg) as rows are weighed (closure study 0.30, 60 %)",             (-0.45, -0.30, -0.15), 0.60),
- ("er150","gear",     "ER-150 retracts instead of ER-200 (closure study; rating to be confirmed)",                                    (-0.34, -0.34, -0.20), 0.35),
- ("brk",  "gear",     "No wheel brakes (G04 0.17 kg) less a second chute for redundancy (+0.09 kg): chute-only stop",                    (-0.15, -0.08, -0.02), 0.40),
- ("dfin", "structure","Delete down tip fins (S37+S38 0.146 kg; Rev F: skid concept only)",                                            (-0.15, -0.15, -0.08), 0.40),
- ("elen", "propulsion","Engine length / tail-pipe trim per vendor drawing (closure study)",                                            (-0.10, -0.10, -0.04), 0.50),
+ ("hal",  "new*",    "MANDATORY high-altitude package: 900 MHz control, 1.3 GHz analog fallback, heated bay, extra cells (HIGH_ALT_LINKS.md +0.19)", (0.15, 0.19, 0.25), 1.00),
+ ("bat",  "new",     "Ground power until line-up: avionics packs sized for ~11 min, net of the extra cells above (36.3 Wh/pack at 25 min today)",    (-0.30, -0.18, -0.08), 0.45),
+ ("paint","new",     "Paint-free / in-mould finish (S32 0.25 kg incl. paint ~3.4 m2 x 60-80 g/m2)",                                              (-0.18, -0.12, -0.06), 0.60),
+ ("thin", "new",     "Thin-ply (30-60 gsm) skins: wing skin 0.55 -> 0.40 mm, shell ~10 % lighter",                                               (-0.35, -0.22, -0.10), 0.45),
+ ("lat",  "new",     "Topology-optimised printed fittings / lattice (J-rows 0.27, gear ring 0.24, canard bulkhead 0.06)",                        (-0.15, -0.10, -0.04), 0.50),
+ ("hatch","tracker", "Consolidate hatches (closure study)",                                                                                      (-0.17, -0.17, -0.10), 0.50),
+ ("cont", "tracker", "Weigh-as-built: release contingency C01 as rows are weighed (closure study 0.30, 60 %)",                                    (-0.45, -0.30, -0.15), 0.60),
+ ("er150","tracker", "ER-150 retracts instead of ER-200 (closure study)",                                                                        (-0.34, -0.34, -0.20), 0.35),
+ ("dfin", "tracker", "Delete down tip fins (closure study)",                                                                                    (-0.15, -0.15, -0.08), 0.40),
+ ("elen", "tracker", "Engine length / tail-pipe trim (closure study)",                                                                           (-0.10, -0.10, -0.04), 0.50),
 ]
-lev = {}
-for i, g, t, (a, m, b), p in L:
-    lev[i] = np.where(rng.random(N) < p, tri(a, m, b), 0.0)
-def mtow(keys, fuel_key=None):
-    dry = sum((lev[k] for k in keys), np.zeros(N))
-    f = fuel_delta(fuel_key) if fuel_key else np.zeros(N)
-    hw = tank_hw(tank_by[fuel_key]) if fuel_key else 0.0
+lev = {i: np.where(rng.random(N) < p, tri(a, m, b), 0.0) for i, g, t, (a, m, b), p in L}
+NEW = [i for i, g, *_ in L if g.startswith("new")]; TRK = [i for i, g, *_ in L if g == "tracker"]
+def mtow(keys, pol=None):
+    dry = sum((lev[k] for k in keys), np.zeros(N)); f = (tanks[pol] - FUEL_F2) if pol else 0.0; hw = tank_hw(tanks[pol]) if pol else 0.0
     return BILL + G + SP*(dry + hw) + f
-ladder_steps = [
- ("F.2 baseline (growth draw only)",                       [], None),
- ("+ 8 km dash (extra climb fuel, no other change)",                       [], "alt"),
- ("+ ground idle 90->40 s, reserve 30 s idle, smaller tank", [], "ground"),
- ("+ engine off in the glide (relight at ~1 km)",            [], "shut"),
- ("+ ground-power battery sizing",                           ["bat"], "shut"),
- ("+ paint-free, thin-ply, hatches, lattice, engine-as-structure", ["bat","paint","thin","hatch","lat","estr"], "shut"),
- ("+ weigh-as-built contingency release",                    ["bat","paint","thin","hatch","lat","estr","cont"], "shut"),
- ("+ gear: ER-150, no brakes",                               ["bat","paint","thin","hatch","lat","estr","cont","er150","brk"], "shut"),
- ("+ delete down fins, engine length (all levers)",          [k for k, *_ in L], "shut"),
+steps = [
+ ("F.2 baseline (growth draw only)",                                           [], None),
+ ("+ tracker levers only (what the F.2 owner already counts)",                 TRK, None),
+ ("+ 8 km dash, climb fuel, high-altitude package, no fuel policy change",     TRK+["hal"], "alt_only"),
+ ("+ ground idle 40 s, reserve 30 s idle, smaller tank",                        TRK+["hal"], "ground"),
+ ("+ engine off in glide, relight ~2 km (policy A)",                            TRK+["hal"], "A"),
+ ("+ new levers: ground-power packs, paint-free, thin-ply, lattice",           TRK+NEW, "A"),
+ ("Option B: dead-stick baseline instead of relight (same levers)",             TRK+NEW, "B"),
 ]
 res = dict(ladder=[], levers=[], fuel={})
-for name, keys, fk in ladder_steps:
-    m = mtow(keys, fk); res["ladder"].append(dict(step=name, mean=float(m.mean()), p10=float(np.percentile(m,10)), p50=float(np.percentile(m,50)), p80=float(np.percentile(m,80)), p90=float(np.percentile(m,90)),
-        P25=float((m <= 25.0).mean()), P26=float((m <= 26.0).mean()), P275=float((m <= 27.5).mean())))
-    print(f"{name:70s} P50 {np.percentile(m,50):6.2f}  P80 {np.percentile(m,80):6.2f}  P(<=25.0) {(m<=25.0).mean():5.3f}  P(<=26) {(m<=26).mean():5.3f}")
-allk = [k for k, *_ in L]; mG = mtow(allk, "shut")
-# lever contribution (expected kg, spiral applied) and rank correlation with MTOW
+for name, keys, pol in steps:
+    m = mtow(keys, pol)
+    res["ladder"].append(dict(step=name, mean=float(m.mean()), p10=float(np.percentile(m, 10)), p50=float(np.percentile(m, 50)), p80=float(np.percentile(m, 80)), p90=float(np.percentile(m, 90)), P25=float((m <= 25).mean()), P26=float((m <= 26).mean())))
+    print(f"{name:75s} P50 {np.percentile(m,50):6.2f} P80 {np.percentile(m,80):6.2f}  P(<=25.0) {(m<=25).mean():5.3f}  P(<=26) {(m<=26).mean():5.3f}")
+mA = mtow(TRK+NEW, "A"); mB = mtow(TRK+NEW, "B")
 for i, g, t, (a, m_, b), p in L:
-    c = float((SP*lev[i]).mean()); rc = float(np.corrcoef(np.argsort(np.argsort(lev[i])), np.argsort(np.argsort(mG)))[0, 1])
-    res["levers"].append(dict(id=i, group=g, text=t, tri=[a, m_, b], p=p, E_kg=c, rank_corr=rc))
-for key in ("alt", "ground", "shut"):
-    t = tank_by[key]; res["fuel"][key] = dict(mean=float(t.mean()), p10=float(np.percentile(t,10)), p90=float(np.percentile(t,90)))
-res["fuel"]["save_shut"] = dict(mean=float(save_shut.mean()), p10=float(np.percentile(save_shut,10)), p90=float(np.percentile(save_shut,90)))
-res["fuel"]["tank_hw_kg"] = float(tank_hw(tank_by["shut"]).mean())
-# tornado on the fuel inputs: effect of each input on tank (corr)
-fin = dict(need0=need0, alt_pen=alt_pen, save_ground=save_ground, save_shut=save_shut)
-res["fuel"]["rank_corr_tank"] = {k: float(np.corrcoef(np.argsort(np.argsort(v)), np.argsort(np.argsort(tank_by["shut"])))[0, 1]) for k, v in fin.items()}
-# what must be true for P(<=25.0 kg) = 50 %: required extra saving (kg) beyond all levers
-res["need_for_P50_25"] = float(np.percentile(mG, 50) - 25.0)
-res["need_for_P80_25"] = float(np.percentile(mG, 80) - 25.0)
-res["mG_hist"] = np.histogram(mG, bins=np.arange(22, 31.01, 0.1))[0].tolist()
-# sensitivity of the headline to the assumed lever success probabilities and to the fuel inputs
+    res["levers"].append(dict(id=i, src=g, text=t, tri=[a, m_, b], p=p, E_kg=float((SP*lev[i]).mean()), rank_corr=float(np.corrcoef(np.argsort(np.argsort(lev[i])), np.argsort(np.argsort(mA)))[0, 1])))
+for k, t in tanks.items(): res["fuel"][k] = dict(mean=float(t.mean()), p10=float(np.percentile(t, 10)), p90=float(np.percentile(t, 90)))
+res["fuel"]["save_A"] = float((np.clip(T_b - t_on_A, 0, None)*mf).mean()); res["fuel"]["save_B"] = float((np.clip(T_b - t_on_B, 0, None)*mf).mean())
+res["fuel"]["relight_vs_altitude"] = {str(h): float(np.mean(np.clip(T_b - (h/17.5 + 17.5), 0, None))*mf.mean()) for h in (1000, 1500, 2000, 3000, 4000, 6000)}   # sink 17.5 m/s idle descent + 17.5 s landing roll
+res["fuel"]["tank_hw_A"] = float(tank_hw(tanks["A"]).mean())
+res["need_for_P50_25_A"] = float(np.percentile(mA, 50) - 25.0); res["need_for_P80_25_A"] = float(np.percentile(mA, 80) - 25.0)
+res["need_for_P50_25_B"] = float(np.percentile(mB, 50) - 25.0)
+# sensitivity
 sens = {}
-for sc in (0.6, 0.8, 1.0, 1.2):
+for sc in (0.6, 0.8, 1.2):
     lv = {i: np.where(rng.random(N) < min(1.0, p*sc), tri(a, m_, b), 0.0) for i, g, t, (a, m_, b), p in L}
-    mm = BILL + G + SP*(sum(lv.values()) + tank_hw(tank_by["shut"])) + fuel_delta("shut"); sens[f"p_scale_{sc}"] = dict(P50=float(np.percentile(mm,50)), P25=float((mm<=25).mean()))
-for nm, dv in (("shutdown_saving_half", 0.5*save_shut.mean()), ("shutdown_saving_zero", save_shut.mean()), ("fuel_need_plus_0.5", -0.5)):
-    mm = mG + (dv if nm != "fuel_need_plus_0.5" else -dv); sens[nm] = dict(P50=float(np.percentile(mm,50)), P25=float((mm<=25).mean()))
+    mm = BILL + G + SP*(sum(lv.values()) + tank_hw(tanks["A"])) + (tanks["A"] - FUEL_F2); sens[f"p_scale_{sc}"] = dict(P50=float(np.percentile(mm, 50)), P25=float((mm <= 25).mean()))
+for nm, dv in (("relight_saving_zero", res["fuel"]["save_A"]), ("fuel_need_plus_0.5", 0.5), ("fuel_need_minus_0.5", -0.5), ("spiral_1.12", None)):
+    mm = mA + (dv if dv is not None else 0.0); 
+    if nm == "spiral_1.12": mm = BILL + G + 1.12*(sum(lev[k] for k in TRK+NEW) + tank_hw(tanks["A"])) + (tanks["A"] - FUEL_F2)
+    sens[nm] = dict(P50=float(np.percentile(mm, 50)), P25=float((mm <= 25).mean()))
 res["sens"] = sens
-# stretch: all levers + sibling engine thread hypotheticals (engine group -x kg, no other change)
-res["stretch"] = {f"engine_minus_{d}": dict(P50=float(np.percentile(mG - SP*d, 50)), P25=float(((mG - SP*d) <= 25.0).mean())) for d in (0.5, 1.0, 1.5, 2.0)}
-base = mtow([], None); res["base"] = dict(mean=float(base.mean()), p50=float(np.percentile(base,50)), P25=float((base<=25).mean()))
-np.save(os.path.join(OUT, "mtow_G.npy"), mG.astype(np.float32)); np.save(os.path.join(OUT, "mtow_base.npy"), base.astype(np.float32))
+# engine group stretch (A policy): bare engine mass change d kg (spiral applied) + airframe scaling when the engine core shrinks: structure -0.18 kg per -10 % thrust scale (ASSUMED, fuselage/duct/inlet rows ~1.8 kg scale ~ with core diameter)
+res["stretch"] = {}
+for d in (0.5, 1.0, 1.5, 2.0):
+    kscale = 1 - d/11.0                       # constant specific mass: thrust scale ~ mass scale
+    extra = 0.18*(1 - kscale)/0.1
+    res["stretch"][f"engine_minus_{d}"] = dict(P50=float(np.percentile(mA - SP*d, 50)), P25=float(((mA - SP*d) <= 25).mean()), P50_with_airframe_scaling=float(np.percentile(mA - SP*d - extra, 50)), P25_with_airframe_scaling=float(((mA - SP*d - extra) <= 25).mean()))
+res["base"] = dict(p50=float(np.percentile(mtow([], None), 50)))
+np.save(os.path.join(OUT, "mtow_G.npy"), mA.astype(np.float32)); np.save(os.path.join(OUT, "mtow_GB.npy"), mB.astype(np.float32)); np.save(os.path.join(OUT, "mtow_base.npy"), mtow([], None).astype(np.float32))
 json.dump(res, open(os.path.join(OUT, "rev_g.json"), "w"), indent=1)
-print(json.dumps(res["fuel"], indent=1)); print("need beyond all levers for P50<=25:", res["need_for_P50_25"], " P80:", res["need_for_P80_25"]); print(json.dumps(res["stretch"]))
-for l in res["levers"]: print(f"{l['id']:7s} E {l['E_kg']:+.3f} kg  rc {l['rank_corr']:+.2f}")
+print(json.dumps(res["fuel"], indent=0)); print("gap P50 A:", res["need_for_P50_25_A"], "P80:", res["need_for_P80_25_A"], " B:", res["need_for_P50_25_B"]); print(json.dumps(res["sens"])); print(json.dumps(res["stretch"]))
+for l in res["levers"]: print(f"{l['id']:6s} {l['src']:8s} E {l['E_kg']:+.3f}  rc {l['rank_corr']:+.2f}")

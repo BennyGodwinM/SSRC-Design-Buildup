@@ -108,7 +108,10 @@
    "F_P90": 881.3444444444445
   }
  ],
- "engine_mass_max_P50": 10.274256519068068,
- "engine_mass_max_P80": 9.804569779155411,
- "engine_mass_max_P90": 9.556001074960298
+ "engine_mass_max_P50": 9.431219118777836,
+ "engine_mass_max_P80": 8.969618111013254,
+ "engine_mass_max_P90": 8.727205686480087,
+ "engine_mass_max_P50_B": 10.364453609858717,
+ "engine_mass_max_P80_B": 9.906238948073343,
+ "engine_mass_max_P90_B": 9.661716318576135
 }

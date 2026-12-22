@@ -146,3 +146,8 @@ G.0 equivalent body alone, axisymmetric Euler, M1.05, 9 km: 117 N (chain table 1
 
 ## rc6 drag-cut E5 (2026-12-22 17:41Z; PR #100, cfd_dragcut/)
 Single 0.07 m2 dorsal fin (45 deg LE sweep, 3%) replacing the two tip up fins: airframe pressure drag 211.0 N vs 215.7 N baseline = -4.7 N, which is 11 N WORSE than the 45 deg swept tip fins (199.8 N). The dorsal's case is structure/flutter/mass only (docs/revG/DORSAL_FIN.md -0.15 kg), not drag. Not booked. Pending: 235 mm swept tip fin and 3 deg sideslip cases (Cn-beta, fin root moment) for current fin, short swept fin and dorsal; G.2 NP and wing-aft 0.06 m variant (low-speed CFD); six-DOF landings with SAS at CG 1.52/1.55/1.58 m.
+
+## rc6 landing concept and gear price (2026-12-22 18:36Z; six-DOF diagnosis; gear_f/gear_sink27_G2.json on PR #81)
+Hard landings came from lift margin at the 120 kt approach (alpha 10-12 vs 14 deg limiter). Concept: 72 m/s (140 kt) approach, minimal flare, chute on touchdown; sink P90 2.1 / P99 2.7 m/s, touchdown 131/140/156 kt; pass 7/7 calm, 4/6 light, 5/11 moderate; failures are lateral offset (no rudder), retune pending.
+Gear for 2.7 m/s sink at 140-156 kt: +0.059 kg (gear+chute 2.02 kg): 151 mm stroke, 231 mm oleo tubes 16x1.5, trough +0.06 m (frontal +2 cm2, assumed); tyres spin-tested to 28,300 rpm (fallback 75 mm wheels +0.03 kg); roll 613-835 ft with the 0.31 m2 chute, 2,000-2,900 ft if the chute fails; no option keeps touchdown <135 kt.
+BOOKED in rc6 as planned: +0.059 kg and the 140 kt concept. Operating limits: strip 2,900 ft, calm/light turbulence only. Pending: six-DOF lateral retune.

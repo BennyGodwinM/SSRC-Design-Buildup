@@ -90,3 +90,47 @@ How my 446 N treats each item:
 
 Waterfall from my model to the owner's assumptions (medians, N): mine **450** (this run; 446 in the lever table) -> Reynolds as owner **+11** (461) -> rating uplift as owner **-42** (419) -> reheat increment realised x tri(0.75, 0.92, 1.08) as owner **-10** (408) -> remainder **-11** (to 397: cycle ratio and dry thrust differences, not resolved).
 **The biggest term is the rating uplift:** the owner's engine uses a thrust gain of x1.06-1.12 (U(0.5,1) x 12 %). 12 % equals a **4 % rating** at k 2.9, the old figure. G.0 specifies 6 %, which on the deck law (k 2.6-3.5) gives x1.16-1.22. If G.2 keeps 6 %, the owner's median should be about 397 + 40 = **440 N**, consistent with my 446. If the rating is really only worth x1.09, then **R-lite's 8 % rating is the main lever lost** and the gap to the chain (493 N) is the engine prior and Reynolds. Whoever owns the rating exponent should state which is intended; the rig (Gate B) measures it: a stepped rating on the sacrificial engine gives the thrust-vs-rpm slope directly.
+
+---
+# Addendum R3.2 (11:00Z): lightest R-lite module, Gate B for 6-8 % rating, G.2 drawing set
+Files: `g2_geometry.py` -> `out/g2_geometry.json`, `out/g2_profiles.csv`, `figs/figG1_g2_tail.png`, `figs/figG2_details.png`.
+
+## A. Lightest credible module for R-lite (8 % rating + Cv 0.99 nozzle, 2000 K, ABM-1 127 mm)
+Baseline to start from (kg, P50): gross 3.13 (round 2 table) + O6 staging and 26 mm gutter 0.12 + hybrid insulation 0.04 = 3.29; net = 3.29 - 0.354 (removed stock tail pipe and nozzle) + 0.10 (relight) - 0.08 (no film line) + **0.05 (own engine controller, ECU delta, range 0-0.10 ASSUMED)** = **3.00 kg**.
+| Item | Change | Δ kg | Condition |
+|---|---|---|---|
+| Staging (second manifold + valve) | drop, keep the 26 mm gutter | **-0.10** | rig shows the flame holds. Keeping it is worth more: flame-hold chance 0.94 vs 0.82 without, i.e. +12 points of the joint chance for 0.10 kg (3.5 points per 0.1 kg) |
+| 18 mm gutter instead of 26 mm | | -0.02 | hold falls to 0.69: not recommended |
+| Diffuser 0.4 mm skin, lower quartile | | -0.03 | none |
+| Nozzle-section blanket deleted (bare petals + 0.2 mm shield) | | -0.04 | radiation test passes; envelope not binding there |
+| Controller and sensors, one board with the engine controller | | -0.02 | shared with ECU delta |
+| Brackets, shell as the V-band carrier | | -0.02 | none |
+| Cv 0.99 petal seals (fibre overlap) | | +0.03 | needed for R-lite |
+| Single igniter, none redundant | | -0.02 | Gate A proves lighting (ignition delay 0.5-1.2 ms at 1,131-1,216 K, so hot gas lights the spray); not before |
+| **Unconditional lightest** | | **-0.04** | **2.96 kg** |
+| **With the rig-gated items** (staging, nozzle blanket, igniter) | | **-0.20** | **2.80 kg** |
+- **ECU delta:** a stock ECU limits rpm and EGT, so 6-8 % over 83,000 rpm needs the own engine controller (+0.05, range 0-0.10 kg). Whether JetCat's own ECU can be re-parameterised is unpublished; do not assume it.
+- **Firewall P06 (booked 0.228 kg, 0.15 kg proposed):** I do not have P06's geometry or loads (not in the repository I can read). The hot side is the module shield at about 705 K (hybrid stack, hot case 787 K for 6 mm fibre alone) behind which the cold face is below 450 K for 15 s; Ti-6Al-4V keeps most strength to 600 K, so 0.15 kg (0.66 x the thickness) is credible **only if** it carries thermal and pressure load alone and sits behind the fibre-plus-aerogel stack. CAD should send the P06 outline and loads for a check.
+
+## B. Gate B for 6 % and 8 % rating
+**What is published:** the JetCat P550 datasheet gives 26,000-83,000 rpm, 480-750 C EGT probe limit, but **not** wheel materials, burst speed or overspeed margin (I found nothing further in a search of manufacturer pages). Cert benchmark: 14 CFR 33.27 requires rotors of certified engines to withstand 120 % of maximum permissible rpm; hobby engines are not certified and I did not check the text here. So material and margin are unknown: use the screen (`p550d.json`, centrifugal stress, crude): burst-speed margin at 8 %: Ti 1.23, aluminium 1.08, hot Inconel turbine wheel 1.04 (6 %: 1.26/1.10/1.06). Rating rpm: 6 % = 88,000, 8 % = 89,600 against 83,000.
+**Seconds at 8 %:** the dash needs 5 s of Mach > 1.0 net of uncertainty. With a 1.5 s ramp each side and a 1 s margin the rating is held about **8-10 s per dash**, inside the 12 s reheat window; two reciprocal flights = 16-20 s per run of the programme; about 100 s over ten flights. The extra thrust is +17 N P50 from 8 % over 6 %, so the dash needs only the window, not the whole burn. (Six-DOF should confirm the window.)
+**Stepped test (sacrificial engine, own controller, 2 engines budgeted, $12k):**
+1. Stock-ECU baseline: 30 s holds at 70, 85, 100 % to log thrust-vs-rpm slope, EGT, vibration (two accelerometers on the case), fuel flow.
+2. Own controller, steps +2, +4, +6 % above 83,000 rpm, 15 s hold each, 60 s cool between; accept each step if vibration < 1.5 x baseline at the 1x frequency, EGT probe < 750 C, no rub tone, rpm overshoot < 1 %, thrust slope inside the deck band (k 2.6-3.5).
+3. +8 % for 10 s (the real dash hold), twice; inspect blade-tip growth with feeler or optical check after each and after 3 hot cycles.
+4. **Proof on the second engine only:** +11 % (92,000 rpm) for 5 s behind the containment ring; this is 1.03 x the hot-Inconel screen burst speed (93,000 rpm), so it **will burst if the screen is right**, which is exactly the information wanted; a pass means 8 % has at least 1.03 x margin on the screen's wheel. Stop rule: any step failing criteria ends the sequence at the previous step.
+5. Pass for flight at 8 %: steps 2-3 clean and a wheel burst speed (or proof at +11 %) showing margin >= 1.10 over 8 % rpm; otherwise fly at 6 % (R-lite then +7 N from Cv only, 8 % lost: +17 N).
+**Containment:** rotor kinetic energy 2.1 kJ at 83,000 rpm (assumed inertia from the earlier screen) rises to **2.45 kJ at 89,600 rpm** (x1.17); the steel ring thickness from the rig screen grows by about 8 %; fragment energy dominated by one blade-sized piece, ring and 25 mm plate or sand-bag wall around the engine, personnel 10 m away behind a wall during the test.
+**Life:** EGT +142 K at 10 %, +113 K at 8 % (ASSUMED +85 K per 6 %), few seconds per dash; low-cycle fatigue and creep life not computed (wheel material unknown): record cumulative seconds above 83,000 rpm and retire the engine after a set total (suggest 150 s at 8 %).
+
+## C. G.2 drawing set: 127 mm + O6 + Cv 0.99 nozzle (`figG1_g2_tail.png`, `figG2_details.png`, `g2_profiles.csv`)
+Liner: diffuser 0.20 m from radius 52 mm (flange gas path 104 mm ASSUMED) to 63.5 mm, burner 0.40 m at Ø127, convergent nozzle 0.12 m to Ø90 throat (half-angle 9.2 deg, 8 overlapped petals), liner 0.5 mm IN625 (tapered to 0.8 mm aft if the 2100 K fallback is used), insulation stack 11.2 mm, V-gutter ring 26 mm wide, three struts, six spray bars (two manifolds if staging kept).
+**Fit in the G.2 tail** (skin 75.6 mm over x 2.1-2.3 m, 59.8 mm at 2.57 m, linear between 2.3 and 2.57; skin ahead of 2.1 m assumed >= 75.6 mm):
+| Engine exit plane x_e | Worst margin | Fix |
+|---|---|---|
+| **<= 1.706 m** | >= 0 (module ends 2.43 m) | none |
+| 1.78 m (engine 0.07 m forward of 1.85) | -4.3 mm at x 2.38 m | reduce burner end to Ø118 over the last 0.08-0.25 m (liner radius -4.5 mm) |
+| 1.85 m (as G.0) | -8.4 mm at x 2.45 m | reduce burner end to Ø110 over the last 0.15 m (radius -8.5 mm) or Ø77 over the last 0.08 m (not usable) |
+The binding point is the aft end of the burner, where the skin starts falling; the nozzle section does not bind (bare or blanketed gives the same worst margin). A taper to Ø118 at the burner end costs about 0.01 in efficiency (estimate, not computed); Ø110 costs more and should be checked against the Gate A efficiency threshold 0.72 (P10 0.75 at 127 mm). So the **engine exit plane should be at x 1.706 m or the burner tapered**, a CAD decision for the owner. CAD can use `out/g2_profiles.csv` (liner radius, required envelope blanketed and bare, skin radius, x_e = 1.706 m).
+Not drawn at this level: the V-band flange bolt pattern and gas-path ID (unpublished), the fuel line routing, and the controller bay.

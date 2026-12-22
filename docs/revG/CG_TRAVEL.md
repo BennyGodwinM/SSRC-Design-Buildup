@@ -74,3 +74,21 @@ Conclusion: the 1.55-1.58 m landing CG target does NOT give a positive static ma
 
 ## 18:15Z six-DOF landing vs CG (realistic servo, 3-sample delay, noise, ground-effect tables; 24 runs each)
 Inside limits 15 / 14 / 14 of 24 at landing CG 1.52 / 1.55 / 1.58 m: no pass-rate cliff in this range. By turbulence at every CG: none 6/7, light 6/6, moderate 2-3/11 (hard landings, sink 5-9 m/s, nose-flat). Touchdown about 120 kt P50, 131-136 kt P99. Landing CG is therefore chosen on trim and stability grounds once the G.2 NP is settled. OPEN RISK carried in rc6: moderate turbulence is not landable with the present flare law (fallback: calm-day limit; six-DOF diagnosing a landing concept). Six-DOF reheat flow 22.9 g/s at 8 km is 6-18% above the afterburner thread's 19.4 g/s (about -0.05 kg mission fuel); tank figures unchanged. Loop margins with a degraded sensor not done.
+
+## 18:25Z rc6: own G.2 neutral-point estimate and recovery options (hand model, NOT CFD, NOT booked)
+Method: NP = sum(CLa_i S_i x_i) / sum(CLa_i S_i) with the slender-body (Munk) body term: lift 2 alpha S_base at the base, moment 2 alpha (L S_base - V). Wing CLa 2.0/rad x 0.20 m2 at AC 1.675 + 0.35..0.43 = 2.03-2.10 m; canard 2.2 x 0.068 at 0.554 + 0.10; body volume 0.0551 m3 (G.2 core OML), fairings+spine+pocket 0.0072 m3 (closed-end bodies, moment -2 V alpha). No wing downwash on the canard, no carry-over.
+| Case | NP (m) |
+|---|---|
+| G.0-size body (V about 0.035 m3) | 1.55 |
+| G.2 core OML | 1.48-1.53 |
+| G.2 + fairings/spine/pocket | 1.46-1.51 |
+Reading: the Munk term reproduces the G.0 1.50-1.55 and a forward shift of 0.07-0.10 m for the larger body (coordinator's 0.08 m check agrees) but gives G.2 about 1.46-1.51 m, i.e. 0.1-0.2 m aft of the CFD 1.29-1.38. The model has no wing-body carry-over or wing downwash on the canard, so treat it as a +/-0.1 m cross-check only. Stability basis stays OPEN until the core-only run.
+Options to recover dNP = L_i (x_i - NP)/(sum L = 0.57 m2/rad), ranked (mass, dash drag at M1.05 8 km, rotation):
+1. Aft horizontal area / strakes at x about 2.4 m: +0.04 m2 gives about +0.10 m NP; mass +0.14 kg (3.5 kg/m2), drag about +8-10 N (friction + thickness wave; tracker credit for T7 is -16 N), rotation: negative; trim lift forces a bigger canard deflection, so needs the six-DOF check. Cheapest per metre of NP.
+2. Free-floating (or locked at speed) canard: removes its destabilising moment at low speed: canard CL slope drops, NP aft by about +0.1 m or more; mass +0.05-0.1 kg (mechanism, servo already there), drag 0, rotation: loses the pitch control that makes liftoff 116 kt; needs gate on floating dynamics.
+3. Canard 0.068 -> 0.045 m2: NP about +0.08 m, mass -0.05 kg, drag -3 N, but six-DOF showed 2.7x less authority; liftoff rises to about 139 kt (F.3). Reject for rotation.
+4. Wing aft 0.06 m: hand model +0.04 m, CFD so far +0.014 m; also +0.005 m CG and nose-gear load cost; mass about 0; weak.
+5. Larger wing: wing 0.20 -> 0.25 m2 at same station adds about +0.03 m and +0.4-0.6 kg: bad.
+6. Forward CG (tank/avionics): travel is fixed at about 0.08 m and the window floor is 1.48 m (canard saturation), so only about 0.02 m available; mass about +0.02-0.04 kg.
+7. Relaxed stability with SAS: free in mass; margin would be -0.1 to -0.3 m (-20 to -60% of cbar 0.4835) against -0.0 to -0.09 m flown so far (six-DOF 14-15/24 landings). Time-to-double and servo rate/delay (3-sample) limits not computed; six-DOF must run the NP shift.
+Conclusion: 1 then 2 are the only levers that move NP 0.1 m without breaking the mass closure (+0.14 to +0.2 kg, +8-10 N); everything else is too small or costs rotation. Per 0.1 kg mean growth about 4-5 joint points; 10 N drag is about 4 points at the dash, so option 1 costs about 5-8 joint points for 0.1 m of margin.

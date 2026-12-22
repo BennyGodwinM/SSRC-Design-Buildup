@@ -1,0 +1,22 @@
+{
+ "length_m": 2.5,
+ "sS": 1.0,
+ "REVE": {
+  "wing_x_le_m": 1.6404,
+  "canard": {
+   "area": 0.045,
+   "ar": 1.8,
+   "taper": 0.4,
+   "x_le": 0.554,
+   "tc": 0.04
+  },
+  "wing": {
+   "area": 0.25,
+   "aspect_ratio": 1.6,
+   "taper": 0.1
+  },
+  "fin_area": 0.11,
+  "fuel_kg": 4.5
+ },
+ "note": "Rev F.1: fuselage shortened to 2.5 m only; wing 0.25 m2, canard 0.045 m2, fins 0.11 m2 as E.6; fuel 4.5 kg. Wing and canard LE scaled with length. Engine length kept 0.55 m (vendor 0.444 m unconfirmed; if confirmed fuselage can go to about 2.4 m). Compact R4 trial kept in params/revFc_spec.json"
+}

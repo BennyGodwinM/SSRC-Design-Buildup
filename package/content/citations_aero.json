@@ -1,0 +1,62 @@
+{
+ "Ackeret": {
+  "cite": "Ackeret, J., Luftkräfte auf Flügel, die mit grösserer als Schallgeschwindigkeit bewegt werden, Zeitschrift für Flugtechnik und Motorluftschiffahrt 16, 1925, pp. 72-74.",
+  "url": ""
+ },
+ "Glauert": {
+  "cite": "Glauert, H., The Effect of Compressibility on the Lift of an Aerofoil, Proceedings of the Royal Society A 118, 1928, pp. 113-119.",
+  "url": ""
+ },
+ "Liepmann": {
+  "cite": "Liepmann, H. W., Roshko, A., Elements of Gasdynamics, Wiley, 1957 (Dover reprint 2001).",
+  "url": ""
+ },
+ "AshleyLandahl": {
+  "cite": "Ashley, H., Landahl, M., Aerodynamics of Wings and Bodies, Addison-Wesley, 1965 (Dover reprint 1985).",
+  "url": ""
+ },
+ "Ward": {
+  "cite": "Ward, G. N., Linearized Theory of Steady High-Speed Flow, Cambridge University Press, 1955.",
+  "url": ""
+ },
+ "Whitcomb1956": {
+  "cite": "Whitcomb, R. T., A Study of the Zero-Lift Drag-Rise Characteristics of Wing-Body Combinations Near the Speed of Sound, NACA Report 1273, 1956 (supersedes RM L52H08).",
+  "url": ""
+ },
+ "Polhamus": {
+  "cite": "Polhamus, E. C., A Concept of the Vortex Lift of Sharp-Edge Delta Wings Based on a Leading-Edge-Suction Analogy, NASA TN D-3767, 1966.",
+  "url": ""
+ },
+ "Munk": {
+  "cite": "Munk, M. M., The Aerodynamic Forces on Airship Hulls, NACA Report 184, 1924.",
+  "url": ""
+ },
+ "Toro": {
+  "cite": "Toro, E. F., Riemann Solvers and Numerical Methods for Fluid Dynamics, 3rd ed., Springer, 2009.",
+  "url": ""
+ },
+ "KurganovTadmor": {
+  "cite": "Kurganov, A., Tadmor, E., New High-Resolution Central Schemes for Nonlinear Conservation Laws and Convection-Diffusion Equations, Journal of Computational Physics 160(1), 2000, pp. 241-282.",
+  "url": ""
+ },
+ "Greenshields": {
+  "cite": "Greenshields, C. J., Weller, H. G., Gasparini, L., Reese, J. M., Implementation of semi-discrete, non-staggered central schemes in a colocated, polyhedral, finite volume framework, for high-speed viscous flows, International Journal for Numerical Methods in Fluids 63(1), 2010, pp. 1-21.",
+  "url": ""
+ },
+ "VanLeer": {
+  "cite": "van Leer, B., Towards the Ultimate Conservative Difference Scheme V: A Second-Order Sequel to Godunov's Method, Journal of Computational Physics 32(1), 1979, pp. 101-136.",
+  "url": ""
+ },
+ "Drela": {
+  "cite": "Drela, M., Flight Vehicle Aerodynamics, MIT Press, 2014.",
+  "url": ""
+ },
+ "Etkin": {
+  "cite": "Etkin, B., Reid, L. D., Dynamics of Flight: Stability and Control, 3rd ed., Wiley, 1996.",
+  "url": ""
+ },
+ "DUST": {
+  "cite": "DUST, open-source vortex-particle and vortex-lattice solver, Politecnico di Milano, Department of Aerospace Science and Technology, version 0.7.2 (as recorded in lowspeed/HANDOFF.md).",
+  "url": "https://public.gitlab.polimi.it/DAER/dust"
+ }
+}

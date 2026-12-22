@@ -1,0 +1,5 @@
+{
+ "NASA_RME54E04": {"cite": "NASA Research Memorandum RM E54E04 (altitude tests of the XT38-A-2 turboprop engine, compressor and combustor performance at 5,000 to 45,000 ft), NASA Technical Reports Server record 19930088305. Quoted as read by the customengine author in REPORT_P550_G0.md; the title wording was not re-checked in this package.", "url": "https://ntrs.nasa.gov/citations/19930088305"},
+ "NASA_TMX3463": {"cite": "Dengler, R. P., Macioce, L. E., NASA TM X-3463, 1976 (59 kg axial turbojet tested at Reynolds index 0.35 to 1.0 at Mach 0.38). Quoted as retrieved by the invention thread in REPORT_P550_CLOSEOUT.md (figure only, no percentage in the text it saw); not re-read here.", "url": ""},
+ "LarsonMiller1952": {"cite": "Larson, F. R., Miller, J., A time-temperature relationship for rupture and creep stresses, Transactions of the ASME 74, 765-775, 1952.", "url": ""}
+}

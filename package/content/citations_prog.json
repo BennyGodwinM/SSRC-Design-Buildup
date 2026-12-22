@@ -1,0 +1,70 @@
+{
+ "Wright1936": {
+  "cite": "Wright, T. P., Factors Affecting the Cost of Airplanes, Journal of the Aeronautical Sciences, 3(4), 122-128, 1936.",
+  "url": ""
+ },
+ "Malcolm1959": {
+  "cite": "Malcolm, D. G., Roseboom, J. H., Clark, C. E., Fazar, W., Application of a Technique for Research and Development Program Evaluation (PERT), Operations Research, 7(5), 646-669, 1959.",
+  "url": ""
+ },
+ "Goldratt1997": {
+  "cite": "Goldratt, E. M., Critical Chain, North River Press, 1997.",
+  "url": ""
+ },
+ "HessRomanoff": {
+  "cite": "Hess, R. W., Romanoff, H. P., Aircraft Airframe Cost Estimating Relationships: All Mission Types, RAND Report R-3255-AF, 1987.",
+  "url": ""
+ },
+ "Boehm1981": {
+  "cite": "Boehm, B. W., Software Engineering Economics, Prentice-Hall, 1981 (parametric effort model with a size exponent and cost drivers).",
+  "url": ""
+ },
+ "MILSTD882E": {
+  "cite": "MIL-STD-882E, Department of Defense Standard Practice: System Safety, 11 May 2012 (severity and probability categories, risk matrix).",
+  "url": ""
+ },
+ "NASASEH": {
+  "cite": "NASA, NASA Systems Engineering Handbook, NASA/SP-2016-6105 Rev2, 2016 (risk management, 5x5 likelihood-consequence matrix, technical reviews).",
+  "url": ""
+ },
+ "CooperHarper": {
+  "cite": "Cooper, G. E., Harper, R. P., The Use of Pilot Rating in the Evaluation of Aircraft Handling Qualities, NASA TN D-5153, 1969.",
+  "url": ""
+ },
+ "MILF8785": {
+  "cite": "MIL-F-8785C, Military Specification: Flying Qualities of Piloted Airplanes, 5 Nov 1980 (mode damping and frequency limits).",
+  "url": ""
+ },
+ "Bryan1911": {
+  "cite": "Bryan, G. H., Stability in Aviation, Macmillan, 1911 (small-disturbance equations of aircraft motion).",
+  "url": ""
+ },
+ "ASMEY143": {
+  "cite": "ASME Y14.3, Orthographic and Pictorial Views (multiview and third-angle projection practice for engineering drawings).",
+  "url": ""
+ },
+ "ISO10303": {
+  "cite": "ISO 10303-21, Industrial automation systems and integration: Product data representation and exchange, Part 21: Clear text encoding of the exchange structure (STEP files).",
+  "url": ""
+ },
+ "CadQuery": {
+  "cite": "CadQuery project, CadQuery: a Python parametric CAD scripting framework based on OpenCASCADE.",
+  "url": "https://github.com/CadQuery/cadquery"
+ },
+ "Spearman1904": {
+  "cite": "Spearman, C., The Proof and Measurement of Association between Two Things, American Journal of Psychology, 15(1), 72-101, 1904 (rank correlation used for the schedule sensitivities).",
+  "url": ""
+ },
+ "KelleyWalker": {
+  "cite": "Kelley, J. E., Walker, M. R., Critical-Path Planning and Scheduling, Proc. Eastern Joint Computer Conference, 160-173, 1959.",
+  "url": ""
+ },
+ "Cox2008": {
+  "cite": "Cox, L. A., What's Wrong with Risk Matrices?, Risk Analysis, 28(2), 497-512, 2008.",
+  "url": ""
+ },
+ "MILSTD1629A": {
+  "cite": "MIL-STD-1629A, Procedures for Performing a Failure Mode, Effects and Criticality Analysis, 1980.",
+  "url": ""
+ }
+}

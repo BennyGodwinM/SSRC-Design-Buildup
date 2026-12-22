@@ -1,0 +1,146 @@
+[
+ {
+  "levers": "G.0",
+  "step": "none",
+  "sigma": 0.7344987947523955,
+  "ratio": 1.0,
+  "Pmass": 0.259,
+  "joint": 0.19943000000000002
+ },
+ {
+  "levers": "G.0",
+  "step": "weigh engine + COTS on receipt",
+  "sigma": 0.7168957796995704,
+  "ratio": 0.9939890366788191,
+  "Pmass": 0.25784316782514694,
+  "joint": 0.19853923922536315
+ },
+ {
+  "levers": "G.0",
+  "step": "+ coupons (layup areal density, 6 specimens)",
+  "sigma": 0.6673639342985868,
+  "ratio": 0.9776749231961017,
+  "Pmass": 0.25463176130900544,
+  "joint": 0.1960664562079342
+ },
+ {
+  "levers": "G.0",
+  "step": "+ reconcile fuel (six-DOF 8 km profile)",
+  "sigma": 0.49282311309686805,
+  "ratio": 0.9278195911430419,
+  "Pmass": 0.24411791863163013,
+  "joint": 0.1879707973463552
+ },
+ {
+  "levers": "G.0",
+  "step": "+ build and weigh the reheat module",
+  "sigma": 0.28277839521874437,
+  "ratio": 0.8856763324283227,
+  "Pmass": 0.23430727699921863,
+  "joint": 0.18041660328939835
+ },
+ {
+  "levers": "G.0",
+  "step": "+ weigh every part as built (late)",
+  "sigma": 0.20945574224581448,
+  "ratio": 0.531036518766902,
+  "Pmass": 0.09764738584346812,
+  "joint": 0.07518848709947046
+ },
+ {
+  "levers": "analysed levers",
+  "step": "none",
+  "sigma": 0.7344987947523955,
+  "ratio": 1.0,
+  "Pmass": 0.3435064935064934,
+  "joint": 0.29541558441558435
+ },
+ {
+  "levers": "analysed levers",
+  "step": "weigh engine + COTS on receipt",
+  "sigma": 0.7168957796995704,
+  "ratio": 0.9939890366788191,
+  "Pmass": 0.3425601282118838,
+  "joint": 0.2946017102622201
+ },
+ {
+  "levers": "analysed levers",
+  "step": "+ coupons (layup areal density, 6 specimens)",
+  "sigma": 0.6673639342985868,
+  "ratio": 0.9776749231961017,
+  "Pmass": 0.33993298510519654,
+  "joint": 0.292342367190469
+ },
+ {
+  "levers": "analysed levers",
+  "step": "+ reconcile fuel (six-DOF 8 km profile)",
+  "sigma": 0.49282311309686805,
+  "ratio": 0.9278195911430419,
+  "Pmass": 0.33133196583970387,
+  "joint": 0.2849454906221453
+ },
+ {
+  "levers": "analysed levers",
+  "step": "+ build and weigh the reheat module",
+  "sigma": 0.28277839521874437,
+  "ratio": 0.8856763324283227,
+  "Pmass": 0.32330621157682193,
+  "joint": 0.27804334195606684
+ },
+ {
+  "levers": "analysed levers",
+  "step": "+ weigh every part as built (late)",
+  "sigma": 0.20945574224581448,
+  "ratio": 0.531036518766902,
+  "Pmass": 0.2163793465248528,
+  "joint": 0.18608623801137342
+ },
+ {
+  "levers": "all conditional + fuel",
+  "step": "none",
+  "sigma": 0.7344987947523955,
+  "ratio": 1.0,
+  "Pmass": 0.6062187499999997,
+  "joint": 0.5213481249999997
+ },
+ {
+  "levers": "all conditional + fuel",
+  "step": "weigh engine + COTS on receipt",
+  "sigma": 0.7168957796995704,
+  "ratio": 0.9939890366788191,
+  "Pmass": 0.6067162360247162,
+  "joint": 0.521775962981256
+ },
+ {
+  "levers": "all conditional + fuel",
+  "step": "+ coupons (layup areal density, 6 specimens)",
+  "sigma": 0.6673639342985868,
+  "ratio": 0.9776749231961017,
+  "Pmass": 0.6080972746024734,
+  "joint": 0.5229636561581271
+ },
+ {
+  "levers": "all conditional + fuel",
+  "step": "+ reconcile fuel (six-DOF 8 km profile)",
+  "sigma": 0.49282311309686805,
+  "ratio": 0.9278195911430419,
+  "Pmass": 0.6126186649231777,
+  "joint": 0.5268520518339328
+ },
+ {
+  "levers": "all conditional + fuel",
+  "step": "+ build and weigh the reheat module",
+  "sigma": 0.28277839521874437,
+  "ratio": 0.8856763324283227,
+  "Pmass": 0.6168376495016833,
+  "joint": 0.5304803785714476
+ },
+ {
+  "levers": "all conditional + fuel",
+  "step": "+ weigh every part as built (late)",
+  "sigma": 0.20945574224581448,
+  "ratio": 0.531036518766902,
+  "Pmass": 0.6788683183863707,
+  "joint": 0.5838267538122788
+ }
+]

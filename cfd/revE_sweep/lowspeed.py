@@ -46,7 +46,9 @@ laplacianSchemes { default Gauss linear corrected; } interpolationSchemes { defa
     w(f"{case}/system/fvSolution", "dictionary", "fvSolution", """solvers { p { solver GAMG; smoother GaussSeidel; tolerance 1e-8; relTol 0.05; } "(U|k|omega)" { solver smoothSolver; smoother symGaussSeidel; tolerance 1e-9; relTol 0.1; } }
 SIMPLE { nNonOrthogonalCorrectors 1; consistent yes; residualControl { p 1e-5; U 1e-6; "(k|omega)" 1e-6; } }
 relaxationFactors { equations { U 0.9; ".*" 0.9; } }""")
-    shutil.copy(os.path.join(case, "../revE_win_mesh/system/decomposeParDict"), os.path.join(case, "system", "decomposeParDict"))
+    src = os.path.join(case, "../revE_win_mesh/system/decomposeParDict")
+    if os.path.exists(src): shutil.copy(src, os.path.join(case, "system", "decomposeParDict"))
+    else: w(f"{case}/system/decomposeParDict", "dictionary", "decomposeParDict", "numberOfSubdomains 4; method simple; simpleCoeffs { n (4 1 1); delta 0.001; }")
     return case
 
 def run(case, iters=1500, wall=None):

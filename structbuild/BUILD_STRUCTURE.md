@@ -332,3 +332,19 @@ Geometry from gear_f/gear_stow_cd_G2.json: pivot x 1.66 m, y 0.09 m, leg 0.33 m 
 | 16 plies, y0 0.12 or no patch step (reference) | +0.61 | +0.73 | | 0.044 |
 This is lighter than the wide patch (0.119 kg/half) at the same <1 %: **book 16 plies, ξ0 0.34, y0 0.15: +0.000 kg vs the 8-ply baseline patch (0.045)**, and drop the wide patch.
 **26.7 mm root, FE not conclusive:** ramped (FE ramp ≈ 4:1, not the 20:1 stated in 10.12: 15.5 mm of rise needs 0.31 m for 20:1) bulge at 26.7 mm gives fin −0.03 with the wide patch and −0.78 (non-fin −0.67) with the y0 0.15 patch, while 23.7 mm gave +0.59: the shell model is too sensitive to the deep step, so the fin load path through the well region is **not demonstrated**. Needs a solid sub-model of the root with a 20:1 ramp (finfit with FF_PLUG-style bulge) before the wheel-well structure is accepted. Servo behind the spar: see message; no FE.
+
+### 10.15 Gear d2 wheel-well bulge, shell FE with a lower-surface-only bulge (`g_well_shell*.py`, `out/g_well_shell*.json`; `fem.py` gets an optional `g.zoff` mid-plane offset)
+Setup: plateau x 1.96–2.04, y 0.0875–0.1425, forward ramp 10:1, aft ramp 22:1, 56 mm well removed from the lower skin/patch/caps, 235 mm fin, swept, 28 kPa, aft-only 16-ply patch (y0 0.15), P from MS with σ(ln FI) 0.21. The earlier 10.12/10.14 runs used a symmetric thickening (upper skin also lifted): **those bulge numbers are superseded.** Solid sub-model NOT done: the shell results below are mesh-sensitive and not converged.
+
+| TBL 10.9 | caps | fin MS | non-fin MS | P(MS<0) |
+|---|---|---|---|---|
+| no bulge | 8 | +0.61 | +0.73 | 1.1 % |
+| 13 mm, 22:1, lateral ramp 6.5 mm, no cut | 8 | −0.85 | +1.03 | ≈ 100 % |
+| 13 mm, well cut | 8 | −0.46 | +1.12 | ≈ 100 % |
+| 13 mm, aft ramp 40:1 / 12:1 (well cut) | 8 | −0.48 / −0.47 | | ≈ 100 % |
+| 8 mm, lateral 6.5 / 30 mm | 8 | −0.27 / −0.13 | +1.0 | 93 % / 75 % |
+| 13 mm, lateral 30 mm | 8 / 16 / **24** | −0.82 / −0.42 / **+0.54** | +1.8 / +1.7 / +1.5 | 100 % / 99.5 % / **1.9 %** |
+| 13 mm, lateral 6.5 mm | 24 | −0.91 (non-fin −0.93) | | 100 % |
+
+Reading: (1) the governing elements move to the **lower spar cap strips, the front-spar web and the root rib around the well** (FI 1.0–1.7), not the skin; (2) aft ramp length (12:1 to 40:1) makes no difference, **lateral edge blend and local lower-cap thickness do** (13 mm bulge with a 30 mm lateral blend and 24 cap plies: +0.54, 1.9 %; with a 6.5 mm wall it fails even with 24 plies); (3) results flip between neighbouring cases (cap 16 vs 24: −0.42 vs +0.54), so the model is not converged and this is a screening ordering, not a demonstration. Mass of the 13 mm / 24-cap case: +0.057 kg per half in the model (caps are full-span there; a local ±0.15 m doubler would be ≈ +0.02 kg).
+**Lowest-risk shape recommended to CAD:** keep the bulge at the lowest height the wheel allows, blend all four edges ≥ 30 mm (no 6.5 mm side walls), build up the lower spar caps and the front-spar flange with a local 12–16 ply doubler across y 0.06–0.18 m, double the root rib, keep the well rim, and pull the wheel as far forward and inboard as the fuselage allows (thickness at x 1.90, y 0.09 is ≈ 16.7 mm vs 11.2 mm at the current wheel, which cuts the bulge to ≈ 7 mm). Before release: a refined solid sub-model of the well region with the real ramp (finfit-style), then a coupon test of the cap doubler.

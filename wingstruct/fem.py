@@ -25,11 +25,11 @@ class WingFEM:
             self.nid += 1; self.nodes[key] = self.nid; self.xyz[self.nid] = p; return self.nid
         for j, y in enumerate(ys):
             for i, xi in enumerate(xis):
-                x, yy = g.pt(y, xi); th = g.th(y, xi)
+                x, yy = g.pt(y, xi); th = g.th(y, xi); zo = g.zoff(y, xi) if hasattr(g, 'zoff') else 0.0
                 if i in (0, nx-1):
                     n = mk(("U", i, j, 0), (x, yy, 0.0)); self.nodes[("L", i, j, 0)] = n
                 else:
-                    mk(("U", i, j, 0), (x, yy, th/2)); mk(("L", i, j, 0), (x, yy, -th/2))
+                    mk(("U", i, j, 0), (x, yy, th/2+zo)); mk(("L", i, j, 0), (x, yy, -th/2+zo))
                 if self.in_ev[j] and i >= self.i_s:
                     if i == nx-1:
                         n = mk(("U", i, j, 1), (x, yy, 0.0)); self.nodes[("L", i, j, 1)] = n

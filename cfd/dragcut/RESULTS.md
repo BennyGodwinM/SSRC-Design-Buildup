@@ -10,6 +10,7 @@ Airframe-only force = body + canard + wing + fins + annulus at the body end; plu
 | 235 mm fin swept 45 deg | 205.4 | -10.3 | fins 4.4 |
 | E2 thickness x0.75 (wing, canard 3%, fins 2.25%) | 189.9 | -25.8 | wing -17.5, canard -2.9, fins -6.6 |
 | E5 dorsal fin 0.07 m2, 45 deg, 3% | 211.0 | -4.7 | dorsal about 16.5, body -5.3 |
+| 235 mm fin straight 18.1 deg | 218.0 | +2.3 | fins 15.8, wing +5.1, body -2.6; Cm -0.0003 about 2.0066 m |
 | Cone plume (jet exit 47 mm to 55 mm) | 212.9 | -2.8 vs capped | cap artefact removed: total 225.9 N |
 | Expanded plume (75 mm bulge) | 204.4 | -11.3 | boat-tail -8 N |
 | Dry jet (35 mm exit, annulus exposed) | 227.4 | +11.7 | boat-tail +7, annulus +5.4 |
@@ -23,5 +24,6 @@ Conventions: body axes x aft, y right, z up; beta > 0 = wind from the right (flo
 |---|---|---|---|---|---|---|
 | Baseline 292.5 mm fins, 18 deg | -0.334 | +0.662 | +0.582 | +0.522 | -1.27 | 24.5 / 21.2 |
 | 235 mm fin swept 45 deg | -0.357 | +0.484 | +0.416 | +0.365 | -1.07 | 21.3 / 11.7 |
+| 235 mm fin straight 18.1 deg | -0.430 | +0.484 | +0.410 | +0.355 | -1.16 | 17.1 / 15.9 |
 | Dorsal 0.07 m2, 45 deg | -0.698 | +0.245 | +0.169 | +0.112 | -1.20 | 27.3 (single fin) |
 Fin-only contribution about 2.0066 m: baseline +0.207 / +0.152; 235 mm swept +0.232 / +0.116; dorsal +0.039 (its force acts near the reference, so its weight shows up only when the reference moves forward). The chain's Cn_beta of +0.8 to +1.2 (M1.05, reference not known to me) is not reproduced: at the dash CG 1.55 m the CFD gives +0.58 (baseline), +0.42 (235 mm swept) and +0.17 (dorsal) per rad. Euler is inviscid, uses the equivalent body (no inlet flow) and 3 deg only; the forebody and the wing contribute the destabilising part. Root bending is |sum Fy (z - z_root)| on the fin faces at 3 deg (root z 0 for tip fins, 0.055 m for the dorsal); linear scaling to larger beta is not verified.

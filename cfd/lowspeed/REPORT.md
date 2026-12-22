@@ -43,3 +43,35 @@ At q = 2,533 Pa (125 kt), moment per 10 deg of canard (S 0.25, cbar 0.4835): F.2
 
 ## 7 Sources
 OpenFOAM v1912 simpleFoam; Menter 1994 (SST); Roache 1998 (GCI); Raymer, Aircraft Design (canard effects); project VLM canard-wake result (`/channel_private` note, PR #34).
+
+---
+# Addendum: G.0 landing and takeoff-roll set (2026-12-22)
+Set-up: `lowspeed_g.py` adds a slip ground plane (wheels on ground at z = -0.28 m, 20 mm below the body if the tail goes lower), the body rotated nose-up about the mains (x 1.72 m) with horizontal freestream, forces rotated back to body axes. Gear legs and wheels are not modelled, only the F.1 blisters. Ground is inviscid. Reference S 0.25 m2, cbar 0.4835 m, nose-up Cm. Re-referencing, NP and trim scripts: `npcalc.py`, `trim.py`, `takeoff_table.py`; data `g0_np_moments.json`, `g0_landing_trim.json`, `g0_takeoff_ground.json`.
+
+## A1 Free-air and ground, canard 0 (medium)
+| alpha | CL air | CL ground | Cm@1.4625 air | Cm@1.50 air | Cm@1.65 air | Cm@1.65 ground |
+|---|---|---|---|---|---|---|
+| 4 | 0.126 | | -0.035 | -0.025 | +0.014 | |
+| 8 | 0.259 | 0.269 | -0.047 | -0.026 | +0.056 | +0.066 |
+| 12 | 0.410 | 0.437 | -0.068 | -0.034 | +0.098 | +0.081 |
+| 14 | 0.495 | 0.531 | -0.088 | -0.048 | +0.113 | +0.094 |
+| 16 | 0.576 | 0.633 | -0.098 | -0.051 | +0.138 | +0.068 |
+Ground effect raises CL 4 to 10% and moves the NP aft. No pitch-up break in CL or Cm up to alpha 16 (coarse to 18). Fine mesh (670k cells) CL: alpha 12 0.424 (medium 0.410, +3.4%), alpha 16 0.594 (medium 0.576, +3.1%).
+
+## A2 Neutral point
+Secant x_np (canard 0, medium): free air 1.50 (alpha 4-8), 1.52 (8-12), 1.57 (12-14), 1.52 (14-16); ground 1.61, 1.59, 1.76 (tail-limited). Fine mesh (670k cells, canard 0): 1.489 (alpha 4-8), 1.556 (8-12), 1.569 (12-16), i.e. 0.00 to +0.05 m aft of medium; NP moves aft with alpha by about 0.08 m between alpha 6 and 14. Scatter between intervals is +/-0.03 m, the same size as the mesh effect, so a margin below 0.03 m is not resolved.
+
+## A3 Canard past saturation (medium, free air, Cm@1.65)
+Deflection -10 / 0 / +10 / +15 / +20: alpha 8: -0.071 / +0.056 / +0.143 / +0.159 / +0.169; alpha 12: -0.032 / +0.098 / +0.153 / +0.159 / +0.187. The negative side is linear (0.0127/deg); the positive side saturates beyond 10 deg. At CG 1.65 m (aft of NP) the airframe pitches nose-up and trims with negative canard: -4.4 deg at alpha 8 (CL 0.25), -7.5 deg at alpha 12 (CL 0.38), about -11 deg at alpha 16.
+
+## A4 Elevon (medium, free air, canard 0, Cm@1.65 / CL)
+Up -5 / -10: alpha 8: +0.091 / +0.131 / CL 0.227 / 0.190; alpha 12: +0.133 / +0.182 / 0.371 / 0.332: nose-up and a loss of lift. Droop +5 / +10: alpha 12: +0.090 / +0.053 / CL 0.412 / 0.452. Droop 5 and elevon up 5 meshed with 7% more cells than the 10 deg cases; treat the 5 deg points as lower confidence.
+
+## A5 Larger canard 0.115 m2 (medium, free air)
+Slope at alpha 8: 0.0203/deg (0.068 m2: 0.0080); alpha 12: 0.0155 (0.0053), about 2.5 to 3 times. But at canard 0 it carries lift, so the NP moves forward to x 1.41 m (0.068 m2: 1.52); Cm@1.65 at canard 0 is +0.167 / +0.251 (alpha 8 / 12), so trim needs -8 deg (alpha 8) and -16 deg (alpha 12): a larger canard does not help trim at an aft CG at high alpha.
+
+## A6 Takeoff roll in ground effect (alpha 0 / 2.5 / 5)
+See the table in `g0_takeoff_ground.json`. Canard +10 and +15 do not stall: slope about 0.013/deg (0-10) and 0.010 to 0.012/deg (10-15); the first CL drop appears at alpha 5 with +15 (CL 0.172 vs 0.186). Elevon up -20 adds +0.14 to +0.16 in Cm about 1.49 at a cost of 0.10 to 0.12 in CL.
+
+## A7 Sensitivity
+Mesh: fine vs medium CL +3%, Cm +3%; NP scatter +/-0.03 m. Model form (RANS, slip ground, no gear legs, pressure force only) not quantified; treat moment values as +/-15%.

@@ -70,7 +70,7 @@ def run_one(tag, level, alpha, canard, params, iters):
         co = S.coefficients(Ft, M0, dict(q=L.Q), alpha, 0.0); co["t"] = t; rows.append(co)
     rec = dict(name=nm, kind="ground_RANS", tag=tag, level=level, alpha=alpha, canard=canard, canard_area=F.CAREA, elevon=F.ELEV, V_kt=F.V_KT, q=L.Q, iters=int(tl[-1]) if tl else 0, wall_s=w,
                cells=S.cells(mc), x_main=X_MAIN, H=H, z_ground=zg, x_cg=S.X_CG_REF)
-    for k in ("CL", "CD", "Cm"):
+    for k in ("CL", "CD", "Cm", "CX_b", "CZ_b"):
         v = np.array([r[k] for r in rows]); rec[k] = float(v.mean()); rec[k + "_spread"] = float(np.ptp(v))
     open(DB, "a").write(json.dumps(rec, default=float) + "\n"); shutil.rmtree(case, ignore_errors=True)
     print(nm, "CL %.4f Cm %.4f CD %.4f wall %.0f cells %d" % (rec["CL"], rec["Cm"], rec["CD"], w, rec["cells"]), flush=True)

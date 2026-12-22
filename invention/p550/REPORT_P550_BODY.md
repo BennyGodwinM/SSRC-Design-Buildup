@@ -11,7 +11,7 @@ Branch claude/project-thread-4s2e0y, PR #91. Code: `invention/p550/bodyopt.py`, 
 ## 2. Method and validation
 - Von Karman slender-body wave drag on the normal-cut net area S(x) = pi r^2 − A_flow + wing + canard + up tip fins (+ pocket and spine where noted), closed to zero over 0.10 m behind the nozzle exit. Validated on Sears-Haack: numeric 1.4075e-3 vs analytic 1.4137e-3 m^2 (D/q).
 - Smoothing of S over SM grid points (dx 2.1 mm) sets the absolute value; it is a calibration, not physics. SM 10 reproduced the 3-D split (body 233 N vs 215 N), SM 25 reproduces the axisymmetric Euler body (107 N vs 117 N). Only differences are used here, and both SM values are reported.
-- Constraints: duct inner radius 35.3 to 89.3 mm (power law), 4.5 mm duct wall, engine casing r 97.3 mm, reheat envelope variant E (D100) + 2 mm for x past the engine face, cowl r(0) = 40 mm with 4 deg half angle over 0.4 m, |dr/dx| <= 0.06, tank window x 0.30 to (engine face − 0.15) with 2 mm wall and 0.6 mm duct wall, geometric volume 8.9 L (CAD: usable 6.87 L = 0.93 x geo − 0.8 L deductions), dry-jet exit area 57.7 cm^2 (66 cm^2 reheat-on case gave −10 N more at 2.7 m).
+- Constraints: duct inner radius 35.3 to 89.3 mm (power law), 4.5 mm duct wall, engine casing r 97.3 mm, reheat envelope variant E (D100) + 2 mm for x past the engine face, cowl r(0) = 40 mm with 4 deg half angle over 0.4 m, |dr/dx| <= 0.06, tank window x 0.30 to (engine face − 0.15) with 2 mm wall and 0.6 mm duct wall, geometric volume 8.9 L (CAD: usable 6.87 L = 0.93 x geo − 0.8 L deductions), dry-jet exit area 57.7 cm^2 (a reheat-on exit area of 66 cm^2 was run once at 2.7 m and was within optimiser noise).
 - Optimiser: L-BFGS-B over 24 radius knots, 60 iterations. Run-to-run noise about ±15 %: do not read differences under 15 % as real. The dense 101-point tables reproduce the optimiser drag within 4 %.
 
 ## 3. Results (area-rule drag, N)
@@ -27,7 +27,7 @@ Branch claude/project-thread-4s2e0y, PR #91. Code: `invention/p550/bodyopt.py`, 
 | Short inlet twin side scoops | 194 | 89 | 8.8 |
 | Dorsal flush | 197 | 92 | 8.7-8.8 |
 
-The tail grown to the reheat envelope is needed in every case and is the main reason the current body is worse than the master (+47 N at SM 10): variant A (D127) costs about +85 N over variant E at SM 10 and +14 N at SM 25.
+The tail grown to the reheat envelope is needed in every case and is the main reason the current body is worse than the master (+47 N at SM 10): for the unoptimised body, variant A (D127) costs +52 N (SM 10) and +29 N (SM 25) over variant E; the optimised variant A runs are within optimiser noise of variant E, so the D100 nozzle is not required for drag.
 
 ## 4. Short-inlet comparison
 | Item | Nose duct (2.7 m optimum) | Short inlet (lip 0.30 m ahead of face) |

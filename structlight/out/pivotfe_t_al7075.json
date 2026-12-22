@@ -1,0 +1,16 @@
+{
+ "skin_FI_max": 29.939865452529293,
+ "skin_FI_at_xyz": [
+  1.751,
+  0.0956,
+  -0.0137
+ ],
+ "band_vm_max_MPa": 3156.213631893172,
+ "band_MS_ult": -0.8339782850232187,
+ "band_MS_yield_on_ult": -0.8558399230640544,
+ "pedestal_ref_disp_mm": null,
+ "nodes": 4412,
+ "elems": 4340,
+ "belems": 350,
+ "mesh": "63x70"
+}

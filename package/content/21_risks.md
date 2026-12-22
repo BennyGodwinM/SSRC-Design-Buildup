@@ -55,11 +55,11 @@ A rig run that cuts σ to a few percent moves this probability to near 0 or near
 | R09 | Dutch-roll damping at the dash | 3 | 3 | 9 | Open-loop ζ {{j:sixdof:analysis/sixdof/linear_modes.json#9.dr.zeta|x|2}}; closed-loop 0.14 to 0.19 | Yaw gain schedule (Kr off above M0.4), bigger fin | SAS |
 | R10 | Flutter, GVT not run | 2 | 5 | 10 | Minimum model ratio {{flutter.min}} against criterion 1.15 (ASSUMED); DLM at Rev E | DLM rerun at F.2, GVT, flight envelope expansion | Aeroelastics |
 | R11 | Hot section heats avionics | 3 | 3 | 9 | DJI unit rated 40 °C, skin 52 °C in the dash | Heat path or thermal bench test BT-09 | Avionics, thermal |
-| R12 | Structure proof-test failure | 2 | 4 | 8 | Cost model P {{j:cost:cost/out/results.json#events.p_proof.p|pct|0}} | Coupons, FEA rerun at F.1 gauges | Structures |
+| R12 | Structure proof-test failure | 2 | 4 | 8 | Cost model P {{j:cost:cost/out/results.json#events.p_proof.p|pct|0}} | Coupons, FEA rerun at F.2 gauges | Structures |
 | R13 | No airspace route for supersonic flight at 4 to 5 km | 4 | 5 | 20 | Cost hand-off: route unknown; lead 12 to 60 weeks modelled | Early agreement with a hosting range; Boom 30-day notice | Project owner |
 | R14 | Crew hours drive the schedule | 4 | 3 | 12 | Rank correlation of finish date with hours {{j:cost:cost/out/results.json#options.D-F.spearman.0.rho_end|x|2}} | Plan at 20 h/week, shortening scenarios | Cost, project owner |
 | R15 | Cost basis mostly assumed | 3 | 3 | 9 | 14 % of the core bill by value sourced (hand-off) | Replace CLASS and ASSUMED rows with quotes | Cost |
-| R16 | Airframe or engine loss in test | 3 | 4 | 12 | Cost model: {{j:cost:cost/out/results.json#events.p_crash50.p|pct|0}} subsonic, {{j:cost:cost/out/results.json#events.p_crash51.p|pct|0}} transonic, engine {{j:cost:cost/out/results.json#events.p_engloss.p|pct|0}} | One airframe set plus spares policy, build review | Test, manufacturing |
+| R16 | Airframe or engine loss in test | 3 | 4 | 12 | Cost model: engine destroyed given an airframe loss {{j:cost:cost/out/results.json#events.p_engloss.p|pct|0}}, reheat module lost {{j:cost:cost/out/results.json#events.p_abloss.p|pct|0}} | One airframe set plus spares policy, build review | Test, manufacturing |
 | R17 | CAD and models one revision behind | 4 | 2 | 8 | CAD is Rev F.1 (section 17); cost is Rev F.1 | Regenerate at the F.2 freeze | CAD, cost |
 | R18 | Source files disagree | 3 | 2 | 6 | status page conflicts (eval mass, dash mass, params name) | Owners rerun and rename | Package owner |
 

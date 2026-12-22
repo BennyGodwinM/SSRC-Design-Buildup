@@ -10,7 +10,7 @@ links: [propulsion, avionics, risks, testplan, cost]
 ---
 ::key Thrust-shortfall gate, M1.1 at 4 km | {{j:prop:propulsion/rig/out/rig.json#thresholds.1.shortfall_to_TD1|pct|1}} below deck net thrust, or a {{j:prop:propulsion/rig/out/rig.json#thresholds.1.egt_cap_for_TD1_C|x|0}} °C EGT cap
 ::key Rig measurement uncertainty | {{j:prop:propulsion/rig/out/rig.json#thrust_uncert_N.rss|x|1}} N RSS, {{j:prop:propulsion/rig/out/rig.json#thrust_uncert_N.rss_frac|pct|2}} of 1,100 N class thrust
-::key Boom attempt (cost plan D-F), P50 | week {{j:cost:cost/out/results.json#options.D-F.tasks.32.f50|x|0}} from 2026-12-28
+::key Boom attempt (cost plan D-F), P50 | week {{j:cost:cost/out/results.json#options.D-F.tasks.31.f50|x|0}} from 2026-12-28
 ::status The programme is a sequence of gates chosen by risk reduction per dollar. The rig, the proof tests and the GVT are well enough defined to schedule; the flight ladder is defined as tasks and weeks in the cost model but its go/no-go criteria are not yet written, and the range and airspace route for a supersonic attempt does not exist. This section is the overview and the reasoning; the procedures are collected in sections 23 (build) and 24 (test procedures and flight-test plan, written by a separate thread), which this section links to and does not duplicate.
 
 ## 20.1 Theory: testing buys information
@@ -47,7 +47,7 @@ The ordering below follows the cost model's tasks (D-F option), with each finish
 | G6 | Flight readiness and range safety review | Flight approval | T43, week {{j:cost:cost/out/results.json#options.D-F.tasks.28.f50|x|0}} |
 | G7 | Subsonic envelope flights (8 lean, 14 full) | SAS tuning, drag calibration | T50, week {{j:cost:cost/out/results.json#options.D-F.tasks.29.f50|x|0}} |
 | G8 | Transonic and supersonic ladder (6 lean, 11 full flights) | Dash performance, flutter in flight | T51, week {{j:cost:cost/out/results.json#options.D-F.tasks.30.f50|x|0}} |
-| G9 | Boom attempt: two qualifying flights in one day | The goal | T52, week {{j:cost:cost/out/results.json#options.D-F.tasks.32.f50|x|0}} |
+| G9 | Boom attempt: two qualifying flights in one day | The goal | T52, week {{j:cost:cost/out/results.json#options.D-F.tasks.31.f50|x|0}} |
 
 The figure shows the same plan with P10 to P80 ranges. The week values are from the Monte-Carlo and are crew-limited estimates (3 people at 20 h/week), not commitments.
 

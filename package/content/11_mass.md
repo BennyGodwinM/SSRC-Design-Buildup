@@ -12,7 +12,7 @@ reqs: [R1, R7]
 ::key Boom rule | {{fuel.cap_rule}}
 ::key Margin after growth | {{mass.margin}}
 ::key P(MTOW ≤ rule) | {{mass.p_le25}}
-::status The Rev F.1 airframe does not meet the Boom MTOW rule. The bill is {{mass.total}} against {{fuel.cap_rule}}, and after the growth allowance the shortfall is {{mass.margin}}. The Monte-Carlo gives a probability of {{mass.p_le25}} of meeting the rule as designed.
+::status The Rev F.2 airframe does not meet the Boom MTOW rule. The bill is {{mass.total}} against {{fuel.cap_rule}}, and after the growth allowance the shortfall is {{mass.margin}}. The Monte-Carlo gives a probability of {{mass.p_le25}} of meeting the rule as designed.
 
 ## 11.1 Why mass is the governing requirement
 
@@ -34,7 +34,7 @@ where <i>m<sub>i</sub></i> is the mass of row <i>i</i>, <i>x<sub>i</sub></i> its
 
 A growth allowance on top of the bill follows the usual practice of adding mass to early weight estimates as detail matures [@Raymer]. The growth over the flat contingency is {{mass.growth}}.
 
-::gen mass.groups | Rev F.1 bill of mass by subsystem. The engine and installation is about half of MTOW. | analysis/revF_budget.json, src/ssrc/massprops/bom.py
+::gen mass.groups | Rev F.2 bill of mass by subsystem. The engine and installation is about half of MTOW. | analysis/revF2_budget.json, src/ssrc/massprops/bom.py
 
 ## 11.3 Lever ladder from Rev E.6 to Rev F.1
 
@@ -80,6 +80,13 @@ The engine swing is the largest because the engine is the largest group, not bec
 3. Mission fuel needs about 5.4 to 5.9 kg against the 4.5 kg tank, which moves MTOW further from the rule.
 4. The project owner decided not to contact Boom and to keep cutting weight as the design matures. The mass thread's compact 0.20 m² wing saved only about 0.7 kg and cost approach speed, so it was set aside for Rev F.1.
 
-::open Closing the rule needs about 2.3 kg plus 1 kg of margin beyond the Rev F.1 bill. Candidates not yet adopted: delete the down tip fins (0.15 kg, drag and SAS impact), delete engine bay hatches (0.17 kg), a shorter fuselage if the 444 mm engine length is confirmed. None reaches 2.3 kg.
+::open Closing the rule needs about 2.3 kg plus 1 kg of margin beyond the earlier Rev F.1 bill; see 11.7 for the F.2 closure study. Candidates not yet adopted: delete the down tip fins (0.15 kg, drag and SAS impact), delete engine bay hatches (0.17 kg), a shorter fuselage if the 444 mm engine length is confirmed. None reaches 2.3 kg.
 ::open Engine length is modelled at 0.55 m but the vendor table gives 0.444 m; the data-sheet drawing carries no length dimension.
-::open Rev F.2 (larger canard, more fuel) will change the bill; this page regenerates from analysis/revF_budget.json when the mass thread publishes it.
+
+## 11.7 Closure study: best path to 25 kg (Rev F.2)
+
+Benny kept all requirements, so the design is stated at its honest weight. The closure study below prices each requirement in kilograms, lists the remaining levers with judged probabilities, and compares engines. Probabilities in it are the mass thread's judgement (ASSUMED), not data.
+
+::md base:docs/revF/CLOSURE_STUDY.md | closure study (PR #74, docs/revF/CLOSURE_STUDY.md)
+
+::open The 55 lb (25 kg) Boom mass rule is not met: F.2 bill 60.7 lb, realistic about 58 lb after the savings list. The engine survey and the retract-gear and chute decisions are the open routes.

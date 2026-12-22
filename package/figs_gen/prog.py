@@ -105,7 +105,7 @@ def make(which):
         ax.set_yticks(range(len(names))); ax.set_yticklabels(names, fontsize=7.5); ax.set_xlabel("weeks from 2026-12-28 (bar = P10 to P80, dot = P50, tick = deterministic; D-F, 3 x 20 h/week)"); ax.set_xlim(0, 190); ax.grid(axis="y", visible=False); return save(fig, "prog_milestones")
     if which == "ladder":
         d = facts.js(COST)["options"]["D-F"]["tasks"]; ids = [("T21", "Rig Phase A: engine accepted"), ("T37", "Proof tests"), ("T41", "Weigh, CG, GVT"), ("T42", "Taxi, brakes, ground run"), ("T43", "Readiness review"),
-            ("T50", "Subsonic envelope"), ("T51", "Transonic and supersonic ladder"), ("T52", "Boom attempt")]
+            ("T50", "Flight campaign S0-S7"), ("T51n", "Boom 30-day notice"), ("T52", "Boom attempt")]
         tm = {t["id"]: t for t in d}; fig, ax = plt.subplots(figsize=(7.6, 3.8))
         for i, (k, n) in enumerate(ids[::-1]):
             t = tm[k]; ax.barh(i, t["f80"]-t["f10"], left=t["f10"], color=BL, alpha=.3, height=.5); ax.plot([t["f50"]], [i], "o", color=AM); ax.text(t["f80"]+2, i, f'{t["f50_date"]}', va="center", fontsize=7, color=MU)

@@ -12,7 +12,11 @@ def _grp(s, i):
             d += (s[j] == "{") - (s[j] == "}")
             if d == 0: return s[i+1:j], j+1
     return (s[i] if i < len(s) else ""), i+1
+def _norm(s):
+    s = re.sub(r'\\(?:mathbf|boldsymbol)\s*(\\[A-Za-z]+|[A-Za-z0-9])', r'\\mathbf{\1}', s)
+    return re.sub(r'\\bar\s*(\\[A-Za-z]+|[A-Za-z0-9])', r'\\bar{\1}', s)
 def conv(s):
+    s = _norm(s)
     out = []; i = 0
     while i < len(s):
         c = s[i]
@@ -22,12 +26,13 @@ def conv(s):
                 out.append(html.escape(s[i+1:i+2])); i += 2; continue
             n = m.group(1); i += len(m.group(0))
             while i < len(s) and s[i] == " " and n not in ("quad", "qquad"): i += 1
+            if n in ("tfrac", "dfrac"): n = "frac"
             if n == "frac":
                 a, i = _grp(s, i); b, i = _grp(s, i)
                 out.append(f'<span class="fr"><span class="nu">{conv(a)}</span><span class="de">{conv(b)}</span></span>')
             elif n == "sqrt":
                 a, i = _grp(s, i); out.append(f'√<span class="ov">{conv(a)}</span>')
-            elif n in ("text", "mathrm", "mathbf", "mathit"):
+            elif n in ("text", "mathrm", "mathbf", "mathit", "boldsymbol"):
                 a, i = _grp(s, i); out.append(f'<span class="{"up" if n!="mathit" else "var"}">{html.escape(a)}</span>' if n != "mathbf" else f"<b>{conv(a)}</b>")
             elif n in ("left", "right"): pass
             elif n in ("bar", "dot", "ddot", "tilde", "vec"):

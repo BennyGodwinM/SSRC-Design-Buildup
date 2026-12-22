@@ -44,8 +44,8 @@ For lift-dependent drag at low aspect ratio the Jones slender-wing result gives 
 
 Each T/D row is evaluated at altitude <i>h</i> and Mach <i>M</i> with density and speed of sound from the standard atmosphere. CFD drag replaces the model drag where a CFD value exists. The Monte-Carlo samples drag (±12 % CFD sigma), thrust (±6 % deck sigma), engine install loss and EGT cap, mass, and control deflection to trim.
 
-::gen perf.td | T/D from the Rev F.1 CFD drag (solid) and the analytic model (dashed) against altitude. | analysis/revF_perf.json
-::gen perf.thrust_drag | Thrust (solid) and CFD drag (dashed) in lbf against Mach at four altitudes. | analysis/revF_perf.json
+::gen perf.td | T/D from the Rev F.2 drag (CFD where available) (solid) and the analytic model (dashed) against altitude. | analysis/revF2_perf.json
+::gen perf.thrust_drag | Thrust (solid) and CFD drag (dashed) in lbf against Mach at four altitudes. | analysis/revF2_perf.json
 
 | Altitude | M1.02 | M1.1 | M1.2 |
 |---|---|---|---|
@@ -83,6 +83,6 @@ $$ V_s = \sqrt{\frac{2W}{\rho S C_{L,max}}}, \qquad V_{app} = 1.3\,V_s $$
 ::gen perf.appsens | Sensitivity of approach speed to wing area, CLmax, landing mass and other drivers. | analysis/revF_mc_sens.json
 
 ::open Pod, fairing and gear-blister drag are not yet in the CFD table. The sensitivity run shows a 25 N pod-plus-fairing increment moves T/D by about 0.03; the gear bays add 54 N at M1.1, 3 km per the gear report.
-::open Six-DOF says the mission needs 5.4 to 5.9 kg of fuel; the 4.5 kg tank in this table does not reach the end of the profile.
+::open Six-DOF says the mission needs 5.4 to 5.9 kg of fuel; the F.2 tank ({{fuel.tank}}) is close to but may not reach the end of the profile.
 ::open Thrust rig test not yet run; EGT and thrust at the dash are deck predictions.
-::open Two different probabilities appear in the project. {{pr.h4.m1p1}} (P(T/D at or above 1) at M1.1, 4 km in analysis/revF_perf.json) is the model-nominal thrust with CFD drag scatter. About 37 % for the dry engine is the pre-rig thrust uncertainty from the propulsion thread (PR #82, propulsion/weight/, engine uncertainty module), which puts a wide prior on the compressor model. Both are shown; the thrust rig is the stated way to narrow the second.
+::open Two different probabilities appear in the project. {{pr.h4.m1p1}} (P(T/D at or above 1) at M1.1, 4 km in analysis/revF2_perf.json) is the model-nominal thrust with CFD drag scatter. About 37 % for the dry engine is the pre-rig thrust uncertainty from the propulsion thread (PR #82, propulsion/weight/, engine uncertainty module), which puts a wide prior on the compressor model. Both are shown; the thrust rig is the stated way to narrow the second.

@@ -8,7 +8,7 @@ blurb: Amateur-workshop layup, tooling, joints, gear and avionics installation, 
 links: [manufacturing, structures, cad]
 reqs: [R4]
 ---
-::status This section collects what the source threads have written so far. Build-ready layup schedules, tooling drawings and inspection plans for every part are not yet written; a structure successor thread is producing them.
+::status This section collects the structure build instructions (layups, tooling, bonding, cure, inspection; Rev F.2), the structure DFM review and avionics installation. The whole-aircraft assembly sequence is section 23A, the test ladder is 24A.
 
 ## 23.1 Structure: amateur-workshop review
 
@@ -17,11 +17,13 @@ The structure workstream reviewed each lever and part for processes available to
 ::md struct:structlight/DFM.md | structure DFM review (PR #76)
 ::md struct:structlight/LEVERS.md | structural lever list (PR #76)
 
+## 23.1a Build-ready structure instructions (Rev F.2)
+
+::md struct:structbuild/BUILD_STRUCTURE.md | structure build instructions (PR #76, structbuild/)
+
 ## 23.2 Avionics installation
 
 ::md avi:avionics_f/PACKAGING.md | pod packaging (PR #78)
 ::md avi:avionics_f/WIRING.md | wiring (PR #78)
 
-::open GAP: layup schedules, tooling drawings, cure cycles and inspection plan for wing, canard, fuselage shells, fins and mount ring.
-::open GAP: assembly sequence and fit-check procedure; weigh-as-built log against the bill.
 ::open GAP: engine installation and hot-section procedure beyond the rig installation notes.

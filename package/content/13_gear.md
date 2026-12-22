@@ -26,7 +26,7 @@ $$ \frac{N_n}{W} = \frac{x_m - x_{cg}}{x_m - x_n} $$
 
 and the main-gear load is the remainder [@Currey; @Raymer]. Typical practice puts 8 to 20 % of the weight on the nose gear. The CG moves with the fuel burn, so the fraction is evaluated across the CG range. The tip-back angle is the angle from the main axle to the CG measured against the ground line when the tail would scrape.
 
-The Rev F.1 chosen stations are a nose gear at {{gear.xn}} aft of the nose, retracting forward, and main gear at {{gear.xm}}, a half-track of {{gear.ym}} and a gear height of {{gear.H}}. These give a nose load between {{gear.nose_min}} and {{gear.nose_max}} of weight, a tip-back angle of {{gear.tipback}}, a turnover angle of {{gear.turn}} and a body scrape angle of {{gear.ts_body}}. The mains sit forward of the delta leading edge, so they hang in external blisters and mount to the wing-root frames rather than to a ring across the engine casing.
+The Rev F.2 chosen stations are a nose gear at {{gear.xn}} aft of the nose, retracting forward, and main gear at {{gear.xm}}, a half-track of {{gear.ym}} and a gear height of {{gear.H}}. These give a nose load between {{gear.nose_min}} and {{gear.nose_max}} of weight, a tip-back angle of {{gear.tipback}}, a turnover angle of {{gear.turn}} and a body scrape angle of {{gear.ts_body}}. The mains sit forward of the delta leading edge, so they hang in external blisters and mount to the wing-root frames rather than to a ring across the engine casing.
 
 ::fig gear:gear_f/figs/fig1_layout.png | Rev F gear layout and stations in side view. | gear_f/src/geom_f.py (PR #81)
 

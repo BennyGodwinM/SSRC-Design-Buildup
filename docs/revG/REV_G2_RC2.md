@@ -17,3 +17,11 @@ Dash P(T/D>=1, M1.05) mid Reynolds: 8 km 6% rating 31%, R-lite 63%; 9 km 44% / 7
 
 ## Still PLACEHOLDER
 Fitted-skin CFD drag (calibration x1.87 holds only at 9 km M1.05 and is assumed at 8 km, M1.1); fairing 15 N (Euler basis +4 N pending 3-D run); shaping/fin-sweep/thickness credit 0 N; R-lite nozzle Cv +8 N (no cold-flow test); flame 0.85, efficiency 0.92 (rig priors); shell volume for 5.6 kg (+1.4 mm equivalent, not in drag or mass); six-DOF dash criterion (>= 5 s above M1.02, break-even k ~1.25) is marginal at k 1.24; tank linear in k; 9 km fuel not re-run; engine.py has no R-lite engine (R-lite only in rc2.py).
+
+## rc2b (11:58Z): tank from six-DOF 20 s-burn fuel (sixdof_g/REPORT_REVG_SIXDOF.md)
+The 5.6 kg tank above used 2.6 kg per unit k, which came from a 15 s burn limit forcing a long dry push; the 20 s burn gives 4.41 kg (6% rating) / 4.26 kg (R-lite) at k 1.22. Tank booked 4.9 kg = 4.43 (k 1.24, extrapolated) + 0.15 ground + 0.30 reserve; fits the 5.0 kg volume. Dash time above M1.02 is 9.5-10 s at k 1.10-1.22 (criterion passes); k 1.24 is just outside the tested range.
+| | P50 | P(<=25) |
+|---|---|---|
+| Policy F (1.67 kg) | 24.84 | 56% |
+| Audited (1.09 kg) | 24.24 | 82% |
+Joint, mid Reynolds, flame 0.85: 8 km 6% rating 14% policy / 20% audited; 8 km R-lite 26% / 39%; 9 km 6% 19% / 28%; 9 km R-lite 31% / 46%. Dash probabilities unchanged (31/63% at 8 km, 44/73% at 9 km). Tank placeholder: Monte-Carlo (100 runs) and k 1.24-1.34 runs pending; dutch-roll damping with down fins out 0.089 and fin-load scatter 16-18% are not yet in the structure booking.

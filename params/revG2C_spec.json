@@ -16,11 +16,11 @@
    "taper": 0.1
   },
   "fin_area": 0.11,
-  "fuel_kg": 5.6,
+  "fuel_kg": 4.9,
   "fuel_bulge_m": 0.0,
   "engine_tail_gap_m": 0.72
  },
- "note": "Rev G.2 rc2 (11:20Z): G2F + deck-law rating (engine.py x1.19), CFD-calibrated increment x1.87, tank 5.6 kg (5.0 + 0.6 for chain drag k 1.24, six-DOF P90 rule). Shell volume for 5.6 kg (+1.4 mm equivalent) is a PLACEHOLDER not in drag.",
+ "note": "Rev G.2 rc2b (11:58Z): rc2 with tank 4.9 kg from six-DOF 20 s-burn mission fuel 4.41 kg (6% rating, k 1.22; ~4.43 at k 1.24) + 0.15 ground + 0.30 reserve. Fits the 5.0 kg volume (no shell growth).",
  "levers_exclude": [
   "X1"
  ],

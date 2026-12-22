@@ -1,0 +1,2536 @@
+{
+ "generated": "2026-12-22",
+ "note": "Dates from week 0 = 2026-12-28. start = median ready date; finish = Monte-Carlo percentile; det_* = resource-levelled expected run.",
+ "options": {
+  "D-L": {
+   "name": "Dry engine, lean test",
+   "start": "2026-12-28",
+   "tasks": [
+    {
+     "id": "T01",
+     "name": "Rev F freeze, design-package review, mass decision",
+     "group": "WP1 Design release",
+     "skill": "E",
+     "depends_on": [],
+     "start": "2026-12-28",
+     "finish_p10": "2027-01-11",
+     "finish_p50": "2027-01-11",
+     "finish_p80": "2027-01-13",
+     "det_start": "2026-12-28",
+     "det_finish": "2027-01-11",
+     "effort_h": 70,
+     "criticality": 1.0
+    },
+    {
+     "id": "T02",
+     "name": "Release drawings, BOM, vendor quote loop, purchase orders",
+     "group": "WP1 Design release",
+     "skill": "E",
+     "depends_on": [
+      "T01"
+     ],
+     "start": "2027-01-11",
+     "finish_p10": "2027-02-12",
+     "finish_p50": "2027-02-23",
+     "finish_p80": "2027-03-09",
+     "det_start": "2027-01-11",
+     "det_finish": "2027-02-16",
+     "effort_h": 60,
+     "criticality": 0.999
+    },
+    {
+     "id": "T03",
+     "name": "Engine order and delivery",
+     "group": "WP2 Procurement",
+     "skill": "P",
+     "depends_on": [
+      "T02"
+     ],
+     "start": "2027-02-26",
+     "finish_p10": "2027-05-13",
+     "finish_p50": "2027-06-17",
+     "finish_p80": "2027-07-16",
+     "det_start": "2027-02-18",
+     "det_finish": "2027-05-16",
+     "effort_h": 8,
+     "criticality": 0.016
+    },
+    {
+     "id": "T04",
+     "name": "Composite and metal stock order and delivery",
+     "group": "WP2 Procurement",
+     "skill": "S",
+     "depends_on": [
+      "T02"
+     ],
+     "start": "2027-02-26",
+     "finish_p10": "2027-03-13",
+     "finish_p50": "2027-03-29",
+     "finish_p80": "2027-04-14",
+     "det_start": "2027-02-18",
+     "det_finish": "2027-03-17",
+     "effort_h": 6,
+     "criticality": 0.05
+    },
+    {
+     "id": "T05",
+     "name": "Outsourced parts (Ti/IN625 blanks, mount rings, waterjet, bladders, CNC fittings)",
+     "group": "WP2 Procurement",
+     "skill": "P",
+     "depends_on": [
+      "T02"
+     ],
+     "start": "2027-02-26",
+     "finish_p10": "2027-04-08",
+     "finish_p50": "2027-04-29",
+     "finish_p80": "2027-05-17",
+     "det_start": "2027-02-18",
+     "det_finish": "2027-04-15",
+     "effort_h": 30,
+     "criticality": 0.0
+    },
+    {
+     "id": "T06",
+     "name": "COTS avionics, FPV, servos, gear order and delivery",
+     "group": "WP2 Procurement",
+     "skill": "E",
+     "depends_on": [
+      "T02"
+     ],
+     "start": "2027-02-26",
+     "finish_p10": "2027-03-27",
+     "finish_p50": "2027-04-20",
+     "finish_p80": "2027-05-07",
+     "det_start": "2027-02-18",
+     "det_finish": "2027-03-30",
+     "effort_h": 12,
+     "criticality": 0.0
+    },
+    {
+     "id": "T07",
+     "name": "Rig Phase A materials order and delivery",
+     "group": "WP2 Procurement",
+     "skill": "P",
+     "depends_on": [
+      "T02"
+     ],
+     "start": "2027-02-26",
+     "finish_p10": "2027-03-20",
+     "finish_p50": "2027-04-08",
+     "finish_p80": "2027-04-25",
+     "det_start": "2027-02-18",
+     "det_finish": "2027-03-26",
+     "effort_h": 10,
+     "criticality": 0.646
+    },
+    {
+     "id": "T08",
+     "name": "Supersonic airspace route and hosting-range agreement, legal opinion",
+     "group": "WP3 Regulatory",
+     "skill": "E",
+     "depends_on": [
+      "T01"
+     ],
+     "start": "2027-01-11",
+     "finish_p10": "2027-07-06",
+     "finish_p50": "2027-09-25",
+     "finish_p80": "2027-12-09",
+     "det_start": "2027-01-11",
+     "det_finish": "2027-08-21",
+     "effort_h": 120,
+     "criticality": 0.001
+    },
+    {
+     "id": "T08a",
+     "name": "Local turbine test site, insurance, subsonic flight approvals",
+     "group": "WP3 Regulatory",
+     "skill": "E",
+     "depends_on": [
+      "T01"
+     ],
+     "start": "2027-01-11",
+     "finish_p10": "2027-03-12",
+     "finish_p50": "2027-03-27",
+     "finish_p80": "2027-04-08",
+     "det_start": "2027-01-11",
+     "det_finish": "2027-03-17",
+     "effort_h": 40,
+     "criticality": 0.0
+    },
+    {
+     "id": "T10",
+     "name": "Shop set-up: oven, vacuum, freezer, thermocouple map",
+     "group": "WP4 Tooling",
+     "skill": "S",
+     "depends_on": [
+      "T02"
+     ],
+     "start": "2027-02-26",
+     "finish_p10": "2027-03-14",
+     "finish_p50": "2027-04-06",
+     "finish_p80": "2027-05-02",
+     "det_start": "2027-02-18",
+     "det_finish": "2027-03-22",
+     "effort_h": 117,
+     "criticality": 0.286
+    },
+    {
+     "id": "T11",
+     "name": "Molds and jigs: wing, canard, fins, fuselage zones, duct mandrel",
+     "group": "WP4 Tooling",
+     "skill": "S",
+     "depends_on": [
+      "T10"
+     ],
+     "start": "2027-04-09",
+     "finish_p10": "2027-05-05",
+     "finish_p50": "2027-06-20",
+     "finish_p80": "2027-08-02",
+     "det_start": "2027-03-22",
+     "det_finish": "2027-05-09",
+     "effort_h": 299,
+     "criticality": 0.085
+    },
+    {
+     "id": "T12",
+     "name": "Coupon build and test (skin allowables)",
+     "group": "WP4 Tooling",
+     "skill": "S",
+     "depends_on": [
+      "T04",
+      "T10"
+     ],
+     "start": "2027-04-09",
+     "finish_p10": "2027-05-11",
+     "finish_p50": "2027-07-04",
+     "finish_p80": "2027-08-31",
+     "det_start": "2027-03-22",
+     "det_finish": "2027-05-28",
+     "effort_h": 71,
+     "criticality": 0.251
+    },
+    {
+     "id": "T20",
+     "name": "Thrust rig Phase A build (pad, stand, DAQ, safety)",
+     "group": "WP5 Thrust rig",
+     "skill": "P",
+     "depends_on": [
+      "T07"
+     ],
+     "start": "2027-04-09",
+     "finish_p10": "2027-05-24",
+     "finish_p50": "2027-09-06",
+     "finish_p80": "2027-11-30",
+     "det_start": "2027-03-26",
+     "det_finish": "2027-06-30",
+     "effort_h": 208,
+     "criticality": 0.646
+    },
+    {
+     "id": "T21",
+     "name": "Rig Phase A engine runs, EGT offset, acceptance",
+     "group": "WP5 Thrust rig",
+     "skill": "P",
+     "depends_on": [
+      "T20",
+      "T03"
+     ],
+     "start": "2027-09-06",
+     "finish_p10": "2027-09-05",
+     "finish_p50": "2028-02-01",
+     "finish_p80": "2028-06-03",
+     "det_start": "2027-07-02",
+     "det_finish": "2027-12-11",
+     "effort_h": 66,
+     "criticality": 0.662
+    },
+    {
+     "id": "T30",
+     "name": "Wing and canard build",
+     "group": "WP7 Airframe build",
+     "skill": "S",
+     "depends_on": [
+      "T11",
+      "T12",
+      "T05"
+     ],
+     "start": "2027-07-16",
+     "finish_p10": "2027-08-14",
+     "finish_p50": "2027-11-13",
+     "finish_p80": "2028-02-10",
+     "det_start": "2027-05-31",
+     "det_finish": "2027-10-04",
+     "effort_h": 195,
+     "criticality": 0.0
+    },
+    {
+     "id": "T31",
+     "name": "Fin and tip-fin build",
+     "group": "WP7 Airframe build",
+     "skill": "S",
+     "depends_on": [
+      "T11",
+      "T12"
+     ],
+     "start": "2027-07-16",
+     "finish_p10": "2027-09-05",
+     "finish_p50": "2027-12-22",
+     "finish_p80": "2028-04-02",
+     "det_start": "2027-05-31",
+     "det_finish": "2027-10-12",
+     "effort_h": 52,
+     "criticality": 0.083
+    },
+    {
+     "id": "T32",
+     "name": "Fuselage zones, duct liner, frames",
+     "group": "WP7 Airframe build",
+     "skill": "S",
+     "depends_on": [
+      "T11",
+      "T12",
+      "T05"
+     ],
+     "start": "2027-07-16",
+     "finish_p10": "2027-07-23",
+     "finish_p50": "2027-10-16",
+     "finish_p80": "2028-01-03",
+     "det_start": "2027-05-31",
+     "det_finish": "2027-09-03",
+     "effort_h": 212,
+     "criticality": 0.254
+    },
+    {
+     "id": "T33",
+     "name": "Hot section: aft tube, mounts, firewall, blankets",
+     "group": "WP7 Airframe build",
+     "skill": "P",
+     "depends_on": [
+      "T32",
+      "T05"
+     ],
+     "start": "2027-10-18",
+     "finish_p10": "2027-11-07",
+     "finish_p50": "2028-02-25",
+     "finish_p80": "2028-06-17",
+     "det_start": "2027-09-06",
+     "det_finish": "2027-12-16",
+     "effort_h": 78,
+     "criticality": 0.128
+    },
+    {
+     "id": "T34",
+     "name": "Fuel system: bladders, plumbing, leak test",
+     "group": "WP8 Systems",
+     "skill": "P",
+     "depends_on": [
+      "T32",
+      "T05"
+     ],
+     "start": "2027-10-18",
+     "finish_p10": "2027-11-03",
+     "finish_p50": "2028-02-27",
+     "finish_p80": "2028-06-17",
+     "det_start": "2027-09-06",
+     "det_finish": "2027-12-25",
+     "effort_h": 78,
+     "criticality": 0.126
+    },
+    {
+     "id": "T35",
+     "name": "Retractable gear bench build, cycling, drop test",
+     "group": "WP8 Systems",
+     "skill": "P",
+     "depends_on": [
+      "T06",
+      "T05"
+     ],
+     "start": "2027-05-03",
+     "finish_p10": "2027-10-13",
+     "finish_p50": "2028-01-24",
+     "finish_p80": "2028-05-07",
+     "det_start": "2027-04-15",
+     "det_finish": "2027-11-13",
+     "effort_h": 169,
+     "criticality": 0.0
+    },
+    {
+     "id": "T36",
+     "name": "Avionics: harness, flight-control firmware, SAS gains, FPV, HIL",
+     "group": "WP8 Systems",
+     "skill": "E",
+     "depends_on": [
+      "T06"
+     ],
+     "start": "2027-04-23",
+     "finish_p10": "2027-07-16",
+     "finish_p50": "2027-10-04",
+     "finish_p80": "2027-12-27",
+     "det_start": "2027-04-01",
+     "det_finish": "2027-08-13",
+     "effort_h": 320,
+     "criticality": 0.0
+    },
+    {
+     "id": "T37",
+     "name": "Structural proof tests (wing, fin, aft tube)",
+     "group": "WP9 Ground test",
+     "skill": "S",
+     "depends_on": [
+      "T30",
+      "T31",
+      "T32"
+     ],
+     "start": "2027-12-23",
+     "finish_p10": "2027-10-23",
+     "finish_p50": "2028-02-10",
+     "finish_p80": "2028-05-31",
+     "det_start": "2027-10-14",
+     "det_finish": "2027-11-29",
+     "effort_h": 124,
+     "criticality": 0.083
+    },
+    {
+     "id": "T40",
+     "name": "Integration: engine, fuel, avionics, gear, thermal, rigging",
+     "group": "WP9 Ground test",
+     "skill": "P",
+     "depends_on": [
+      "T37",
+      "T33",
+      "T34",
+      "T35",
+      "T36",
+      "T21"
+     ],
+     "start": "2028-03-16",
+     "finish_p10": "2028-01-05",
+     "finish_p50": "2028-05-17",
+     "finish_p80": "2028-09-30",
+     "det_start": "2027-12-27",
+     "det_finish": "2028-02-15",
+     "effort_h": 312,
+     "criticality": 0.999
+    },
+    {
+     "id": "T41",
+     "name": "Weigh, CG, GVT, servo frequency response",
+     "group": "WP9 Ground test",
+     "skill": "E",
+     "depends_on": [
+      "T40"
+     ],
+     "start": "2028-05-19",
+     "finish_p10": "2028-02-01",
+     "finish_p50": "2028-06-22",
+     "finish_p80": "2028-11-11",
+     "det_start": "2028-02-17",
+     "det_finish": "2028-03-16",
+     "effort_h": 140,
+     "criticality": 0.999
+    },
+    {
+     "id": "T42",
+     "name": "Taxi, brake, retract, engine-in-airframe ground runs",
+     "group": "WP9 Ground test",
+     "skill": "P",
+     "depends_on": [
+      "T41"
+     ],
+     "start": "2028-06-22",
+     "finish_p10": "2028-02-15",
+     "finish_p50": "2028-07-09",
+     "finish_p80": "2028-12-03",
+     "det_start": "2028-03-16",
+     "det_finish": "2028-03-29",
+     "effort_h": 78,
+     "criticality": 0.999
+    },
+    {
+     "id": "T43",
+     "name": "Flight readiness and range safety review",
+     "group": "WP9 Ground test",
+     "skill": "E",
+     "depends_on": [
+      "T42",
+      "T08a"
+     ],
+     "start": "2028-07-10",
+     "finish_p10": "2028-02-23",
+     "finish_p50": "2028-07-18",
+     "finish_p80": "2028-12-13",
+     "det_start": "2028-03-30",
+     "det_finish": "2028-04-06",
+     "effort_h": 40,
+     "criticality": 0.999
+    },
+    {
+     "id": "T50",
+     "name": "Flight test A: subsonic envelope (8 / 14 flights)",
+     "group": "WP10 Flight test",
+     "skill": "P",
+     "depends_on": [
+      "T43"
+     ],
+     "start": "2028-07-20",
+     "finish_p10": "2028-04-18",
+     "finish_p50": "2028-09-20",
+     "finish_p80": "2029-02-21",
+     "det_start": "2028-04-07",
+     "det_finish": "2028-05-23",
+     "effort_h": 208,
+     "criticality": 0.999
+    },
+    {
+     "id": "T51",
+     "name": "Flight test B: transonic and supersonic ladder (6 / 11 flights)",
+     "group": "WP10 Flight test",
+     "skill": "P",
+     "depends_on": [
+      "T50",
+      "T08"
+     ],
+     "start": "2028-09-22",
+     "finish_p10": "2028-05-29",
+     "finish_p50": "2028-11-11",
+     "finish_p80": "2029-04-21",
+     "det_start": "2028-05-25",
+     "det_finish": "2028-06-30",
+     "effort_h": 160,
+     "criticality": 0.29
+    },
+    {
+     "id": "T51n",
+     "name": "Give Boom the 30-day notice; schedule witnesses and range",
+     "group": "WP10 Flight test",
+     "skill": "E",
+     "depends_on": [
+      "T50"
+     ],
+     "start": "2028-09-22",
+     "finish_p10": "2028-06-01",
+     "finish_p50": "2028-11-05",
+     "finish_p80": "2029-04-07",
+     "det_start": "2028-05-25",
+     "det_finish": "2028-07-02",
+     "effort_h": 6,
+     "criticality": 0.71
+    },
+    {
+     "id": "T52",
+     "name": "Boom attempt: two qualifying flights in one day, reserve days",
+     "group": "WP10 Flight test",
+     "skill": "P",
+     "depends_on": [
+      "T51",
+      "T51n"
+     ],
+     "start": "2028-11-20",
+     "finish_p10": "2028-07-02",
+     "finish_p50": "2028-12-19",
+     "finish_p80": "2029-06-01",
+     "det_start": "2028-07-03",
+     "det_finish": "2028-07-27",
+     "effort_h": 150,
+     "criticality": 1.0
+    }
+   ],
+   "milestones": [
+    {
+     "name": "Design release (drawings, BOM, POs)",
+     "p10": "2027-02-12",
+     "p50": "2027-02-23",
+     "p80": "2027-03-09"
+    },
+    {
+     "name": "Engine on hand",
+     "p10": "2027-05-13",
+     "p50": "2027-06-17",
+     "p80": "2027-07-16"
+    },
+    {
+     "name": "Rig Phase A complete, engine accepted",
+     "p10": "2027-09-05",
+     "p50": "2028-02-01",
+     "p80": "2028-06-03"
+    },
+    {
+     "name": "Airframe structures proof-tested",
+     "p10": "2027-10-23",
+     "p50": "2028-02-10",
+     "p80": "2028-05-31"
+    },
+    {
+     "name": "Ground tests complete, aircraft ready",
+     "p10": "2028-02-23",
+     "p50": "2028-07-18",
+     "p80": "2028-12-13"
+    },
+    {
+     "name": "Subsonic flight test complete",
+     "p10": "2028-04-18",
+     "p50": "2028-09-20",
+     "p80": "2029-02-21"
+    },
+    {
+     "name": "Supersonic ladder complete",
+     "p10": "2028-05-29",
+     "p50": "2028-11-11",
+     "p80": "2029-04-21"
+    },
+    {
+     "name": "Boom attempt complete",
+     "p10": "2028-07-02",
+     "p50": "2028-12-19",
+     "p80": "2029-06-01"
+    }
+   ],
+   "total_cost_usd": {
+    "p10": 129706.01216039059,
+    "p50": 147561.46919680288,
+    "p80": 160135.786537491
+   }
+  },
+  "D-F": {
+   "name": "Dry engine, full test",
+   "start": "2026-12-28",
+   "tasks": [
+    {
+     "id": "T01",
+     "name": "Rev F freeze, design-package review, mass decision",
+     "group": "WP1 Design release",
+     "skill": "E",
+     "depends_on": [],
+     "start": "2026-12-28",
+     "finish_p10": "2027-01-11",
+     "finish_p50": "2027-01-11",
+     "finish_p80": "2027-01-13",
+     "det_start": "2026-12-28",
+     "det_finish": "2027-01-11",
+     "effort_h": 70,
+     "criticality": 1.0
+    },
+    {
+     "id": "T02",
+     "name": "Release drawings, BOM, vendor quote loop, purchase orders",
+     "group": "WP1 Design release",
+     "skill": "E",
+     "depends_on": [
+      "T01"
+     ],
+     "start": "2027-01-11",
+     "finish_p10": "2027-02-19",
+     "finish_p50": "2027-03-05",
+     "finish_p80": "2027-03-20",
+     "det_start": "2027-01-11",
+     "det_finish": "2027-02-25",
+     "effort_h": 60,
+     "criticality": 1.0
+    },
+    {
+     "id": "T03",
+     "name": "Engine order and delivery",
+     "group": "WP2 Procurement",
+     "skill": "P",
+     "depends_on": [
+      "T02"
+     ],
+     "start": "2027-03-08",
+     "finish_p10": "2027-05-24",
+     "finish_p50": "2027-06-29",
+     "finish_p80": "2027-07-30",
+     "det_start": "2027-02-26",
+     "det_finish": "2027-05-25",
+     "effort_h": 8,
+     "criticality": 0.001
+    },
+    {
+     "id": "T04",
+     "name": "Composite and metal stock order and delivery",
+     "group": "WP2 Procurement",
+     "skill": "S",
+     "depends_on": [
+      "T02"
+     ],
+     "start": "2027-03-08",
+     "finish_p10": "2027-03-22",
+     "finish_p50": "2027-04-09",
+     "finish_p80": "2027-04-27",
+     "det_start": "2027-02-26",
+     "det_finish": "2027-03-27",
+     "effort_h": 10,
+     "criticality": 0.052
+    },
+    {
+     "id": "T05",
+     "name": "Outsourced parts (Ti/IN625 blanks, mount rings, waterjet, bladders, CNC fittings)",
+     "group": "WP2 Procurement",
+     "skill": "P",
+     "depends_on": [
+      "T02"
+     ],
+     "start": "2027-03-08",
+     "finish_p10": "2027-04-18",
+     "finish_p50": "2027-05-12",
+     "finish_p80": "2027-06-01",
+     "det_start": "2027-02-26",
+     "det_finish": "2027-04-24",
+     "effort_h": 40,
+     "criticality": 0.0
+    },
+    {
+     "id": "T06",
+     "name": "COTS avionics, FPV, servos, gear order and delivery",
+     "group": "WP2 Procurement",
+     "skill": "E",
+     "depends_on": [
+      "T02"
+     ],
+     "start": "2027-03-08",
+     "finish_p10": "2027-04-07",
+     "finish_p50": "2027-05-02",
+     "finish_p80": "2027-05-23",
+     "det_start": "2027-02-26",
+     "det_finish": "2027-04-14",
+     "effort_h": 16,
+     "criticality": 0.0
+    },
+    {
+     "id": "T07",
+     "name": "Rig Phase A materials order and delivery",
+     "group": "WP2 Procurement",
+     "skill": "P",
+     "depends_on": [
+      "T02"
+     ],
+     "start": "2027-03-08",
+     "finish_p10": "2027-03-30",
+     "finish_p50": "2027-04-20",
+     "finish_p80": "2027-05-10",
+     "det_start": "2027-02-26",
+     "det_finish": "2027-04-05",
+     "effort_h": 10,
+     "criticality": 0.681
+    },
+    {
+     "id": "T07b",
+     "name": "Phase B air-supply booking and plenum parts",
+     "group": "WP2 Procurement",
+     "skill": "P",
+     "depends_on": [
+      "T02"
+     ],
+     "start": "2027-03-08",
+     "finish_p10": "2027-04-15",
+     "finish_p50": "2027-05-08",
+     "finish_p80": "2027-05-28",
+     "det_start": "2027-02-26",
+     "det_finish": "2027-04-20",
+     "effort_h": 10,
+     "criticality": 0.0
+    },
+    {
+     "id": "T08",
+     "name": "Supersonic airspace route and hosting-range agreement, legal opinion",
+     "group": "WP3 Regulatory",
+     "skill": "E",
+     "depends_on": [
+      "T01"
+     ],
+     "start": "2027-01-11",
+     "finish_p10": "2027-07-23",
+     "finish_p50": "2027-10-14",
+     "finish_p80": "2027-12-27",
+     "det_start": "2027-01-11",
+     "det_finish": "2027-09-03",
+     "effort_h": 180,
+     "criticality": 0.0
+    },
+    {
+     "id": "T08a",
+     "name": "Local turbine test site, insurance, subsonic flight approvals",
+     "group": "WP3 Regulatory",
+     "skill": "E",
+     "depends_on": [
+      "T01"
+     ],
+     "start": "2027-01-11",
+     "finish_p10": "2027-03-13",
+     "finish_p50": "2027-03-27",
+     "finish_p80": "2027-04-09",
+     "det_start": "2027-01-11",
+     "det_finish": "2027-03-17",
+     "effort_h": 40,
+     "criticality": 0.0
+    },
+    {
+     "id": "T10",
+     "name": "Shop set-up: oven, vacuum, freezer, thermocouple map",
+     "group": "WP4 Tooling",
+     "skill": "S",
+     "depends_on": [
+      "T02"
+     ],
+     "start": "2027-03-08",
+     "finish_p10": "2027-03-25",
+     "finish_p50": "2027-04-19",
+     "finish_p80": "2027-05-15",
+     "det_start": "2027-02-26",
+     "det_finish": "2027-04-03",
+     "effort_h": 117,
+     "criticality": 0.266
+    },
+    {
+     "id": "T11",
+     "name": "Molds and jigs: wing, canard, fins, fuselage zones, duct mandrel",
+     "group": "WP4 Tooling",
+     "skill": "S",
+     "depends_on": [
+      "T10"
+     ],
+     "start": "2027-04-21",
+     "finish_p10": "2027-05-15",
+     "finish_p50": "2027-07-02",
+     "finish_p80": "2027-08-15",
+     "det_start": "2027-04-05",
+     "det_finish": "2027-05-23",
+     "effort_h": 299,
+     "criticality": 0.097
+    },
+    {
+     "id": "T12",
+     "name": "Coupon build and test (skin allowables)",
+     "group": "WP4 Tooling",
+     "skill": "S",
+     "depends_on": [
+      "T04",
+      "T10"
+     ],
+     "start": "2027-04-23",
+     "finish_p10": "2027-05-29",
+     "finish_p50": "2027-07-19",
+     "finish_p80": "2027-09-04",
+     "det_start": "2027-04-05",
+     "det_finish": "2027-06-24",
+     "effort_h": 128,
+     "criticality": 0.221
+    },
+    {
+     "id": "T20",
+     "name": "Thrust rig Phase A build (pad, stand, DAQ, safety)",
+     "group": "WP5 Thrust rig",
+     "skill": "P",
+     "depends_on": [
+      "T07"
+     ],
+     "start": "2027-04-23",
+     "finish_p10": "2027-07-03",
+     "finish_p50": "2028-01-30",
+     "finish_p80": "2028-06-03",
+     "det_start": "2027-04-05",
+     "det_finish": "2027-12-10",
+     "effort_h": 208,
+     "criticality": 0.681
+    },
+    {
+     "id": "T21",
+     "name": "Rig Phase A engine runs, EGT offset, acceptance",
+     "group": "WP5 Thrust rig",
+     "skill": "P",
+     "depends_on": [
+      "T20",
+      "T03"
+     ],
+     "start": "2028-01-31",
+     "finish_p10": "2027-11-28",
+     "finish_p50": "2028-06-11",
+     "finish_p80": "2028-11-05",
+     "det_start": "2027-12-13",
+     "det_finish": "2028-03-11",
+     "effort_h": 66,
+     "criticality": 0.682
+    },
+    {
+     "id": "T22",
+     "name": "Rig Phase B plenum build",
+     "group": "WP5 Thrust rig",
+     "skill": "P",
+     "depends_on": [
+      "T21",
+      "T07b"
+     ],
+     "start": "2028-06-12",
+     "finish_p10": "2028-07-13",
+     "finish_p50": "2029-02-15",
+     "finish_p80": "2029-09-10",
+     "det_start": "2028-03-13",
+     "det_finish": "2028-09-15",
+     "effort_h": 182,
+     "criticality": 0.146
+    },
+    {
+     "id": "T23",
+     "name": "Rig Phase B ram-air runs (M1.1 points)",
+     "group": "WP5 Thrust rig",
+     "skill": "P",
+     "depends_on": [
+      "T22"
+     ],
+     "start": "2029-02-15",
+     "finish_p10": "2028-08-01",
+     "finish_p50": "2029-03-15",
+     "finish_p80": "2029-10-21",
+     "det_start": "2028-09-18",
+     "det_finish": "2028-09-28",
+     "effort_h": 60,
+     "criticality": 0.146
+    },
+    {
+     "id": "T30",
+     "name": "Wing and canard build",
+     "group": "WP7 Airframe build",
+     "skill": "S",
+     "depends_on": [
+      "T11",
+      "T12",
+      "T05"
+     ],
+     "start": "2027-07-30",
+     "finish_p10": "2027-09-20",
+     "finish_p50": "2028-01-03",
+     "finish_p80": "2028-04-06",
+     "det_start": "2027-06-24",
+     "det_finish": "2027-10-11",
+     "effort_h": 332,
+     "criticality": 0.0
+    },
+    {
+     "id": "T31",
+     "name": "Fin and tip-fin build",
+     "group": "WP7 Airframe build",
+     "skill": "S",
+     "depends_on": [
+      "T11",
+      "T12"
+     ],
+     "start": "2027-07-30",
+     "finish_p10": "2027-11-20",
+     "finish_p50": "2028-04-11",
+     "finish_p80": "2028-08-06",
+     "det_start": "2027-06-24",
+     "det_finish": "2027-12-28",
+     "effort_h": 88,
+     "criticality": 0.002
+    },
+    {
+     "id": "T32",
+     "name": "Fuselage zones, duct liner, frames",
+     "group": "WP7 Airframe build",
+     "skill": "S",
+     "depends_on": [
+      "T11",
+      "T12",
+      "T05"
+     ],
+     "start": "2027-07-30",
+     "finish_p10": "2027-08-22",
+     "finish_p50": "2027-11-19",
+     "finish_p80": "2028-02-06",
+     "det_start": "2027-06-24",
+     "det_finish": "2027-08-21",
+     "effort_h": 360,
+     "criticality": 0.316
+    },
+    {
+     "id": "T33",
+     "name": "Hot section: aft tube, mounts, firewall, blankets",
+     "group": "WP7 Airframe build",
+     "skill": "P",
+     "depends_on": [
+      "T32",
+      "T05"
+     ],
+     "start": "2027-11-22",
+     "finish_p10": "2028-02-02",
+     "finish_p50": "2028-06-28",
+     "finish_p80": "2028-11-12",
+     "det_start": "2027-08-23",
+     "det_finish": "2028-03-22",
+     "effort_h": 104,
+     "criticality": 0.026
+    },
+    {
+     "id": "T34",
+     "name": "Fuel system: bladders, plumbing, leak test",
+     "group": "WP8 Systems",
+     "skill": "P",
+     "depends_on": [
+      "T32",
+      "T05"
+     ],
+     "start": "2027-11-22",
+     "finish_p10": "2028-02-14",
+     "finish_p50": "2028-07-16",
+     "finish_p80": "2028-12-04",
+     "det_start": "2027-08-23",
+     "det_finish": "2028-04-01",
+     "effort_h": 91,
+     "criticality": 0.29
+    },
+    {
+     "id": "T35",
+     "name": "Retractable gear bench build, cycling, drop test",
+     "group": "WP8 Systems",
+     "skill": "P",
+     "depends_on": [
+      "T06",
+      "T05"
+     ],
+     "start": "2027-05-17",
+     "finish_p10": "2027-12-31",
+     "finish_p50": "2028-05-09",
+     "finish_p80": "2028-09-10",
+     "det_start": "2027-04-26",
+     "det_finish": "2028-02-07",
+     "effort_h": 221,
+     "criticality": 0.0
+    },
+    {
+     "id": "T36",
+     "name": "Avionics: harness, flight-control firmware, SAS gains, FPV, HIL",
+     "group": "WP8 Systems",
+     "skill": "E",
+     "depends_on": [
+      "T06"
+     ],
+     "start": "2027-05-03",
+     "finish_p10": "2027-08-30",
+     "finish_p50": "2028-01-12",
+     "finish_p80": "2028-05-13",
+     "det_start": "2027-04-15",
+     "det_finish": "2027-12-07",
+     "effort_h": 380,
+     "criticality": 0.0
+    },
+    {
+     "id": "T37",
+     "name": "Structural proof tests (wing, fin, aft tube)",
+     "group": "WP9 Ground test",
+     "skill": "S",
+     "depends_on": [
+      "T30",
+      "T31",
+      "T32"
+     ],
+     "start": "2028-04-13",
+     "finish_p10": "2028-01-12",
+     "finish_p50": "2028-06-04",
+     "finish_p80": "2028-10-10",
+     "det_start": "2027-12-31",
+     "det_finish": "2028-02-28",
+     "effort_h": 179,
+     "criticality": 0.002
+    },
+    {
+     "id": "T40",
+     "name": "Integration: engine, fuel, avionics, gear, thermal, rigging",
+     "group": "WP9 Ground test",
+     "skill": "P",
+     "depends_on": [
+      "T37",
+      "T33",
+      "T34",
+      "T35",
+      "T36",
+      "T21"
+     ],
+     "start": "2028-07-24",
+     "finish_p10": "2028-04-04",
+     "finish_p50": "2028-09-21",
+     "finish_p80": "2029-02-26",
+     "det_start": "2028-04-03",
+     "det_finish": "2028-05-23",
+     "effort_h": 312,
+     "criticality": 0.854
+    },
+    {
+     "id": "T41",
+     "name": "Weigh, CG, GVT, servo frequency response",
+     "group": "WP9 Ground test",
+     "skill": "E",
+     "depends_on": [
+      "T40"
+     ],
+     "start": "2028-09-22",
+     "finish_p10": "2028-05-09",
+     "finish_p50": "2028-11-08",
+     "finish_p80": "2029-04-24",
+     "det_start": "2028-05-25",
+     "det_finish": "2028-07-01",
+     "effort_h": 196,
+     "criticality": 0.854
+    },
+    {
+     "id": "T42",
+     "name": "Taxi, brake, retract, engine-in-airframe ground runs",
+     "group": "WP9 Ground test",
+     "skill": "P",
+     "depends_on": [
+      "T41"
+     ],
+     "start": "2028-11-09",
+     "finish_p10": "2028-05-26",
+     "finish_p50": "2028-11-30",
+     "finish_p80": "2029-05-22",
+     "det_start": "2028-07-03",
+     "det_finish": "2028-07-20",
+     "effort_h": 104,
+     "criticality": 0.854
+    },
+    {
+     "id": "T43",
+     "name": "Flight readiness and range safety review",
+     "group": "WP9 Ground test",
+     "skill": "E",
+     "depends_on": [
+      "T42",
+      "T08a"
+     ],
+     "start": "2028-12-01",
+     "finish_p10": "2028-06-05",
+     "finish_p50": "2028-12-11",
+     "finish_p80": "2029-06-04",
+     "det_start": "2028-07-20",
+     "det_finish": "2028-07-28",
+     "effort_h": 50,
+     "criticality": 0.854
+    },
+    {
+     "id": "T50",
+     "name": "Flight test A: subsonic envelope (8 / 14 flights)",
+     "group": "WP10 Flight test",
+     "skill": "P",
+     "depends_on": [
+      "T43"
+     ],
+     "start": "2028-12-15",
+     "finish_p10": "2028-08-28",
+     "finish_p50": "2029-03-06",
+     "finish_p80": "2029-08-30",
+     "det_start": "2028-07-31",
+     "det_finish": "2028-10-21",
+     "effort_h": 228,
+     "criticality": 0.854
+    },
+    {
+     "id": "T51",
+     "name": "Flight test B: transonic and supersonic ladder (6 / 11 flights)",
+     "group": "WP10 Flight test",
+     "skill": "P",
+     "depends_on": [
+      "T50",
+      "T08"
+     ],
+     "start": "2029-03-09",
+     "finish_p10": "2028-11-05",
+     "finish_p50": "2029-05-16",
+     "finish_p80": "2029-11-13",
+     "det_start": "2028-10-23",
+     "det_finish": "2029-01-01",
+     "effort_h": 179,
+     "criticality": 0.836
+    },
+    {
+     "id": "T51n",
+     "name": "Give Boom the 30-day notice; schedule witnesses and range",
+     "group": "WP10 Flight test",
+     "skill": "E",
+     "depends_on": [
+      "T50"
+     ],
+     "start": "2029-03-09",
+     "finish_p10": "2028-10-10",
+     "finish_p50": "2029-04-20",
+     "finish_p80": "2029-10-15",
+     "det_start": "2028-10-23",
+     "det_finish": "2028-11-29",
+     "effort_h": 6,
+     "criticality": 0.018
+    },
+    {
+     "id": "T52",
+     "name": "Boom attempt: two qualifying flights in one day, reserve days",
+     "group": "WP10 Flight test",
+     "skill": "P",
+     "depends_on": [
+      "T51",
+      "T51n"
+     ],
+     "start": "2029-05-18",
+     "finish_p10": "2028-11-30",
+     "finish_p50": "2029-06-16",
+     "finish_p80": "2029-12-19",
+     "det_start": "2029-01-01",
+     "det_finish": "2029-01-25",
+     "effort_h": 150,
+     "criticality": 0.854
+    }
+   ],
+   "milestones": [
+    {
+     "name": "Design release (drawings, BOM, POs)",
+     "p10": "2027-02-19",
+     "p50": "2027-03-05",
+     "p80": "2027-03-20"
+    },
+    {
+     "name": "Engine on hand",
+     "p10": "2027-05-24",
+     "p50": "2027-06-29",
+     "p80": "2027-07-30"
+    },
+    {
+     "name": "Rig Phase A complete, engine accepted",
+     "p10": "2027-11-28",
+     "p50": "2028-06-11",
+     "p80": "2028-11-05"
+    },
+    {
+     "name": "Airframe structures proof-tested",
+     "p10": "2028-01-12",
+     "p50": "2028-06-04",
+     "p80": "2028-10-10"
+    },
+    {
+     "name": "Ground tests complete, aircraft ready",
+     "p10": "2028-06-05",
+     "p50": "2028-12-11",
+     "p80": "2029-06-04"
+    },
+    {
+     "name": "Subsonic flight test complete",
+     "p10": "2028-08-28",
+     "p50": "2029-03-06",
+     "p80": "2029-08-30"
+    },
+    {
+     "name": "Supersonic ladder complete",
+     "p10": "2028-11-05",
+     "p50": "2029-05-16",
+     "p80": "2029-11-13"
+    },
+    {
+     "name": "Boom attempt complete",
+     "p10": "2028-11-30",
+     "p50": "2029-06-16",
+     "p80": "2029-12-19"
+    }
+   ],
+   "total_cost_usd": {
+    "p10": 187532.07155634492,
+    "p50": 209095.5343322314,
+    "p80": 224271.17888248985
+   }
+  },
+  "A-L": {
+   "name": "Afterburner, lean test",
+   "start": "2026-12-28",
+   "tasks": [
+    {
+     "id": "T01",
+     "name": "Rev F freeze, design-package review, mass decision",
+     "group": "WP1 Design release",
+     "skill": "E",
+     "depends_on": [],
+     "start": "2026-12-28",
+     "finish_p10": "2027-01-11",
+     "finish_p50": "2027-01-11",
+     "finish_p80": "2027-01-13",
+     "det_start": "2026-12-28",
+     "det_finish": "2027-01-11",
+     "effort_h": 70,
+     "criticality": 1.0
+    },
+    {
+     "id": "T02",
+     "name": "Release drawings, BOM, vendor quote loop, purchase orders",
+     "group": "WP1 Design release",
+     "skill": "E",
+     "depends_on": [
+      "T01"
+     ],
+     "start": "2027-01-11",
+     "finish_p10": "2027-02-12",
+     "finish_p50": "2027-02-23",
+     "finish_p80": "2027-03-09",
+     "det_start": "2027-01-11",
+     "det_finish": "2027-02-16",
+     "effort_h": 60,
+     "criticality": 0.999
+    },
+    {
+     "id": "T03",
+     "name": "Engine order and delivery",
+     "group": "WP2 Procurement",
+     "skill": "P",
+     "depends_on": [
+      "T02"
+     ],
+     "start": "2027-02-26",
+     "finish_p10": "2027-05-14",
+     "finish_p50": "2027-06-16",
+     "finish_p80": "2027-07-16",
+     "det_start": "2027-02-18",
+     "det_finish": "2027-05-16",
+     "effort_h": 8,
+     "criticality": 0.086
+    },
+    {
+     "id": "T04",
+     "name": "Composite and metal stock order and delivery",
+     "group": "WP2 Procurement",
+     "skill": "S",
+     "depends_on": [
+      "T02"
+     ],
+     "start": "2027-02-26",
+     "finish_p10": "2027-03-13",
+     "finish_p50": "2027-03-30",
+     "finish_p80": "2027-04-15",
+     "det_start": "2027-02-18",
+     "det_finish": "2027-03-17",
+     "effort_h": 6,
+     "criticality": 0.042
+    },
+    {
+     "id": "T05",
+     "name": "Outsourced parts (Ti/IN625 blanks, mount rings, waterjet, bladders, CNC fittings)",
+     "group": "WP2 Procurement",
+     "skill": "P",
+     "depends_on": [
+      "T02"
+     ],
+     "start": "2027-02-26",
+     "finish_p10": "2027-04-08",
+     "finish_p50": "2027-04-30",
+     "finish_p80": "2027-05-18",
+     "det_start": "2027-02-18",
+     "det_finish": "2027-04-15",
+     "effort_h": 30,
+     "criticality": 0.002
+    },
+    {
+     "id": "T06",
+     "name": "COTS avionics, FPV, servos, gear order and delivery",
+     "group": "WP2 Procurement",
+     "skill": "E",
+     "depends_on": [
+      "T02"
+     ],
+     "start": "2027-02-26",
+     "finish_p10": "2027-03-27",
+     "finish_p50": "2027-04-19",
+     "finish_p80": "2027-05-08",
+     "det_start": "2027-02-18",
+     "det_finish": "2027-03-30",
+     "effort_h": 12,
+     "criticality": 0.0
+    },
+    {
+     "id": "T07",
+     "name": "Rig Phase A materials order and delivery",
+     "group": "WP2 Procurement",
+     "skill": "P",
+     "depends_on": [
+      "T02"
+     ],
+     "start": "2027-02-26",
+     "finish_p10": "2027-03-19",
+     "finish_p50": "2027-04-08",
+     "finish_p80": "2027-04-25",
+     "det_start": "2027-02-18",
+     "det_finish": "2027-03-26",
+     "effort_h": 10,
+     "criticality": 0.696
+    },
+    {
+     "id": "T08",
+     "name": "Supersonic airspace route and hosting-range agreement, legal opinion",
+     "group": "WP3 Regulatory",
+     "skill": "E",
+     "depends_on": [
+      "T01"
+     ],
+     "start": "2027-01-11",
+     "finish_p10": "2027-07-08",
+     "finish_p50": "2027-09-29",
+     "finish_p80": "2027-12-10",
+     "det_start": "2027-01-11",
+     "det_finish": "2027-08-21",
+     "effort_h": 120,
+     "criticality": 0.001
+    },
+    {
+     "id": "T08a",
+     "name": "Local turbine test site, insurance, subsonic flight approvals",
+     "group": "WP3 Regulatory",
+     "skill": "E",
+     "depends_on": [
+      "T01"
+     ],
+     "start": "2027-01-11",
+     "finish_p10": "2027-03-13",
+     "finish_p50": "2027-03-27",
+     "finish_p80": "2027-04-07",
+     "det_start": "2027-01-11",
+     "det_finish": "2027-03-17",
+     "effort_h": 40,
+     "criticality": 0.0
+    },
+    {
+     "id": "T10",
+     "name": "Shop set-up: oven, vacuum, freezer, thermocouple map",
+     "group": "WP4 Tooling",
+     "skill": "S",
+     "depends_on": [
+      "T02"
+     ],
+     "start": "2027-02-26",
+     "finish_p10": "2027-03-14",
+     "finish_p50": "2027-04-06",
+     "finish_p80": "2027-04-30",
+     "det_start": "2027-02-18",
+     "det_finish": "2027-03-22",
+     "effort_h": 117,
+     "criticality": 0.174
+    },
+    {
+     "id": "T11",
+     "name": "Molds and jigs: wing, canard, fins, fuselage zones, duct mandrel",
+     "group": "WP4 Tooling",
+     "skill": "S",
+     "depends_on": [
+      "T10"
+     ],
+     "start": "2027-04-09",
+     "finish_p10": "2027-05-06",
+     "finish_p50": "2027-06-21",
+     "finish_p80": "2027-08-03",
+     "det_start": "2027-03-22",
+     "det_finish": "2027-05-09",
+     "effort_h": 299,
+     "criticality": 0.052
+    },
+    {
+     "id": "T12",
+     "name": "Coupon build and test (skin allowables)",
+     "group": "WP4 Tooling",
+     "skill": "S",
+     "depends_on": [
+      "T04",
+      "T10"
+     ],
+     "start": "2027-04-09",
+     "finish_p10": "2027-05-11",
+     "finish_p50": "2027-07-04",
+     "finish_p80": "2027-09-01",
+     "det_start": "2027-03-22",
+     "det_finish": "2027-05-28",
+     "effort_h": 71,
+     "criticality": 0.164
+    },
+    {
+     "id": "T20",
+     "name": "Thrust rig Phase A build (pad, stand, DAQ, safety)",
+     "group": "WP5 Thrust rig",
+     "skill": "P",
+     "depends_on": [
+      "T07"
+     ],
+     "start": "2027-04-09",
+     "finish_p10": "2027-05-21",
+     "finish_p50": "2027-09-02",
+     "finish_p80": "2027-11-25",
+     "det_start": "2027-03-26",
+     "det_finish": "2027-06-30",
+     "effort_h": 208,
+     "criticality": 0.696
+    },
+    {
+     "id": "T21",
+     "name": "Rig Phase A engine runs, EGT offset, acceptance",
+     "group": "WP5 Thrust rig",
+     "skill": "P",
+     "depends_on": [
+      "T20",
+      "T03"
+     ],
+     "start": "2027-09-02",
+     "finish_p10": "2027-08-30",
+     "finish_p50": "2028-01-23",
+     "finish_p80": "2028-05-23",
+     "det_start": "2027-07-02",
+     "det_finish": "2027-12-11",
+     "effort_h": 66,
+     "criticality": 0.782
+    },
+    {
+     "id": "T24",
+     "name": "Afterburner module build and bench (hot flow, controls)",
+     "group": "WP6 Afterburner",
+     "skill": "P",
+     "depends_on": [
+      "T21"
+     ],
+     "start": "2028-01-24",
+     "finish_p10": "2028-03-13",
+     "finish_p50": "2028-09-04",
+     "finish_p80": "2029-02-08",
+     "det_start": "2027-12-13",
+     "det_finish": "2028-04-30",
+     "effort_h": 286,
+     "criticality": 0.466
+    },
+    {
+     "id": "T25",
+     "name": "Afterburner rig tests (20 s light-ups)",
+     "group": "WP6 Afterburner",
+     "skill": "P",
+     "depends_on": [
+      "T24"
+     ],
+     "start": "2028-09-08",
+     "finish_p10": "2028-05-01",
+     "finish_p50": "2028-10-22",
+     "finish_p80": "2029-04-07",
+     "det_start": "2028-05-01",
+     "det_finish": "2028-07-02",
+     "effort_h": 84,
+     "criticality": 0.466
+    },
+    {
+     "id": "T30",
+     "name": "Wing and canard build",
+     "group": "WP7 Airframe build",
+     "skill": "S",
+     "depends_on": [
+      "T11",
+      "T12",
+      "T05"
+     ],
+     "start": "2027-07-16",
+     "finish_p10": "2027-08-14",
+     "finish_p50": "2027-11-17",
+     "finish_p80": "2028-02-09",
+     "det_start": "2027-05-31",
+     "det_finish": "2027-10-04",
+     "effort_h": 195,
+     "criticality": 0.0
+    },
+    {
+     "id": "T31",
+     "name": "Fin and tip-fin build",
+     "group": "WP7 Airframe build",
+     "skill": "S",
+     "depends_on": [
+      "T11",
+      "T12"
+     ],
+     "start": "2027-07-16",
+     "finish_p10": "2027-09-07",
+     "finish_p50": "2027-12-27",
+     "finish_p80": "2028-03-31",
+     "det_start": "2027-05-31",
+     "det_finish": "2027-10-12",
+     "effort_h": 52,
+     "criticality": 0.054
+    },
+    {
+     "id": "T32",
+     "name": "Fuselage zones, duct liner, frames",
+     "group": "WP7 Airframe build",
+     "skill": "S",
+     "depends_on": [
+      "T11",
+      "T12",
+      "T05"
+     ],
+     "start": "2027-07-16",
+     "finish_p10": "2027-07-26",
+     "finish_p50": "2027-10-17",
+     "finish_p80": "2028-01-01",
+     "det_start": "2027-05-31",
+     "det_finish": "2027-09-03",
+     "effort_h": 212,
+     "criticality": 0.163
+    },
+    {
+     "id": "T33",
+     "name": "Hot section: aft tube, mounts, firewall, blankets",
+     "group": "WP7 Airframe build",
+     "skill": "P",
+     "depends_on": [
+      "T32",
+      "T05"
+     ],
+     "start": "2027-10-18",
+     "finish_p10": "2027-11-05",
+     "finish_p50": "2028-02-27",
+     "finish_p80": "2028-06-13",
+     "det_start": "2027-09-06",
+     "det_finish": "2027-12-16",
+     "effort_h": 78,
+     "criticality": 0.088
+    },
+    {
+     "id": "T34",
+     "name": "Fuel system: bladders, plumbing, leak test",
+     "group": "WP8 Systems",
+     "skill": "P",
+     "depends_on": [
+      "T32",
+      "T05"
+     ],
+     "start": "2027-10-18",
+     "finish_p10": "2027-11-06",
+     "finish_p50": "2028-02-27",
+     "finish_p80": "2028-06-13",
+     "det_start": "2027-09-06",
+     "det_finish": "2027-12-25",
+     "effort_h": 78,
+     "criticality": 0.076
+    },
+    {
+     "id": "T35",
+     "name": "Retractable gear bench build, cycling, drop test",
+     "group": "WP8 Systems",
+     "skill": "P",
+     "depends_on": [
+      "T06",
+      "T05"
+     ],
+     "start": "2027-05-03",
+     "finish_p10": "2027-10-15",
+     "finish_p50": "2028-01-24",
+     "finish_p80": "2028-05-03",
+     "det_start": "2027-04-15",
+     "det_finish": "2027-11-13",
+     "effort_h": 169,
+     "criticality": 0.0
+    },
+    {
+     "id": "T36",
+     "name": "Avionics: harness, flight-control firmware, SAS gains, FPV, HIL",
+     "group": "WP8 Systems",
+     "skill": "E",
+     "depends_on": [
+      "T06"
+     ],
+     "start": "2027-04-23",
+     "finish_p10": "2027-07-16",
+     "finish_p50": "2027-10-04",
+     "finish_p80": "2027-12-24",
+     "det_start": "2027-04-01",
+     "det_finish": "2027-08-13",
+     "effort_h": 320,
+     "criticality": 0.0
+    },
+    {
+     "id": "T37",
+     "name": "Structural proof tests (wing, fin, aft tube)",
+     "group": "WP9 Ground test",
+     "skill": "S",
+     "depends_on": [
+      "T30",
+      "T31",
+      "T32"
+     ],
+     "start": "2027-12-27",
+     "finish_p10": "2027-10-23",
+     "finish_p50": "2028-02-14",
+     "finish_p80": "2028-05-31",
+     "det_start": "2027-10-14",
+     "det_finish": "2027-11-29",
+     "effort_h": 124,
+     "criticality": 0.054
+    },
+    {
+     "id": "T40",
+     "name": "Integration: engine, fuel, avionics, gear, thermal, rigging",
+     "group": "WP9 Ground test",
+     "skill": "P",
+     "depends_on": [
+      "T37",
+      "T33",
+      "T34",
+      "T35",
+      "T36",
+      "T21"
+     ],
+     "start": "2028-03-16",
+     "finish_p10": "2028-01-05",
+     "finish_p50": "2028-05-19",
+     "finish_p80": "2028-09-25",
+     "det_start": "2027-12-27",
+     "det_finish": "2028-02-15",
+     "effort_h": 312,
+     "criticality": 0.533
+    },
+    {
+     "id": "T41",
+     "name": "Weigh, CG, GVT, servo frequency response",
+     "group": "WP9 Ground test",
+     "skill": "E",
+     "depends_on": [
+      "T40"
+     ],
+     "start": "2028-05-22",
+     "finish_p10": "2028-02-07",
+     "finish_p50": "2028-07-02",
+     "finish_p80": "2028-11-25",
+     "det_start": "2028-02-17",
+     "det_finish": "2028-03-16",
+     "effort_h": 140,
+     "criticality": 0.533
+    },
+    {
+     "id": "T42",
+     "name": "Taxi, brake, retract, engine-in-airframe ground runs",
+     "group": "WP9 Ground test",
+     "skill": "P",
+     "depends_on": [
+      "T41"
+     ],
+     "start": "2028-07-03",
+     "finish_p10": "2028-02-25",
+     "finish_p50": "2028-07-29",
+     "finish_p80": "2029-01-05",
+     "det_start": "2028-03-16",
+     "det_finish": "2028-04-28",
+     "effort_h": 78,
+     "criticality": 0.533
+    },
+    {
+     "id": "T43",
+     "name": "Flight readiness and range safety review",
+     "group": "WP9 Ground test",
+     "skill": "E",
+     "depends_on": [
+      "T42",
+      "T08a"
+     ],
+     "start": "2028-07-31",
+     "finish_p10": "2028-03-05",
+     "finish_p50": "2028-08-10",
+     "finish_p80": "2029-01-18",
+     "det_start": "2028-05-01",
+     "det_finish": "2028-05-07",
+     "effort_h": 40,
+     "criticality": 0.533
+    },
+    {
+     "id": "T50",
+     "name": "Flight test A: subsonic envelope (8 / 14 flights)",
+     "group": "WP10 Flight test",
+     "skill": "P",
+     "depends_on": [
+      "T43"
+     ],
+     "start": "2028-08-11",
+     "finish_p10": "2028-04-30",
+     "finish_p50": "2028-10-17",
+     "finish_p80": "2029-04-01",
+     "det_start": "2028-05-08",
+     "det_finish": "2028-06-24",
+     "effort_h": 208,
+     "criticality": 0.533
+    },
+    {
+     "id": "T51",
+     "name": "Flight test B: transonic and supersonic ladder (6 / 11 flights)",
+     "group": "WP10 Flight test",
+     "skill": "P",
+     "depends_on": [
+      "T50",
+      "T08",
+      "T25"
+     ],
+     "start": "2028-11-03",
+     "finish_p10": "2028-06-27",
+     "finish_p50": "2028-12-26",
+     "finish_p80": "2029-06-17",
+     "det_start": "2028-07-03",
+     "det_finish": "2028-08-07",
+     "effort_h": 160,
+     "criticality": 0.694
+    },
+    {
+     "id": "T51n",
+     "name": "Give Boom the 30-day notice; schedule witnesses and range",
+     "group": "WP10 Flight test",
+     "skill": "E",
+     "depends_on": [
+      "T50"
+     ],
+     "start": "2028-10-20",
+     "finish_p10": "2028-06-13",
+     "finish_p50": "2028-12-01",
+     "finish_p80": "2029-05-17",
+     "det_start": "2028-06-26",
+     "det_finish": "2028-08-02",
+     "effort_h": 6,
+     "criticality": 0.306
+    },
+    {
+     "id": "T52",
+     "name": "Boom attempt: two qualifying flights in one day, reserve days",
+     "group": "WP10 Flight test",
+     "skill": "P",
+     "depends_on": [
+      "T51",
+      "T51n"
+     ],
+     "start": "2028-12-29",
+     "finish_p10": "2028-07-24",
+     "finish_p50": "2029-01-26",
+     "finish_p80": "2029-07-23",
+     "det_start": "2028-08-07",
+     "det_finish": "2028-08-31",
+     "effort_h": 150,
+     "criticality": 1.0
+    }
+   ],
+   "milestones": [
+    {
+     "name": "Design release (drawings, BOM, POs)",
+     "p10": "2027-02-12",
+     "p50": "2027-02-23",
+     "p80": "2027-03-09"
+    },
+    {
+     "name": "Engine on hand",
+     "p10": "2027-05-14",
+     "p50": "2027-06-16",
+     "p80": "2027-07-16"
+    },
+    {
+     "name": "Rig Phase A complete, engine accepted",
+     "p10": "2027-08-30",
+     "p50": "2028-01-23",
+     "p80": "2028-05-23"
+    },
+    {
+     "name": "Airframe structures proof-tested",
+     "p10": "2027-10-23",
+     "p50": "2028-02-14",
+     "p80": "2028-05-31"
+    },
+    {
+     "name": "Ground tests complete, aircraft ready",
+     "p10": "2028-03-05",
+     "p50": "2028-08-10",
+     "p80": "2029-01-18"
+    },
+    {
+     "name": "Subsonic flight test complete",
+     "p10": "2028-04-30",
+     "p50": "2028-10-17",
+     "p80": "2029-04-01"
+    },
+    {
+     "name": "Supersonic ladder complete",
+     "p10": "2028-06-27",
+     "p50": "2028-12-26",
+     "p80": "2029-06-17"
+    },
+    {
+     "name": "Boom attempt complete",
+     "p10": "2028-07-24",
+     "p50": "2029-01-26",
+     "p80": "2029-07-23"
+    }
+   ],
+   "total_cost_usd": {
+    "p10": 135183.62024302527,
+    "p50": 153023.5609380867,
+    "p80": 165675.2739956889
+   }
+  },
+  "A-F": {
+   "name": "Afterburner, full test",
+   "start": "2026-12-28",
+   "tasks": [
+    {
+     "id": "T01",
+     "name": "Rev F freeze, design-package review, mass decision",
+     "group": "WP1 Design release",
+     "skill": "E",
+     "depends_on": [],
+     "start": "2026-12-28",
+     "finish_p10": "2027-01-11",
+     "finish_p50": "2027-01-11",
+     "finish_p80": "2027-01-13",
+     "det_start": "2026-12-28",
+     "det_finish": "2027-01-11",
+     "effort_h": 70,
+     "criticality": 1.0
+    },
+    {
+     "id": "T02",
+     "name": "Release drawings, BOM, vendor quote loop, purchase orders",
+     "group": "WP1 Design release",
+     "skill": "E",
+     "depends_on": [
+      "T01"
+     ],
+     "start": "2027-01-11",
+     "finish_p10": "2027-02-19",
+     "finish_p50": "2027-03-05",
+     "finish_p80": "2027-03-20",
+     "det_start": "2027-01-11",
+     "det_finish": "2027-02-25",
+     "effort_h": 60,
+     "criticality": 1.0
+    },
+    {
+     "id": "T03",
+     "name": "Engine order and delivery",
+     "group": "WP2 Procurement",
+     "skill": "P",
+     "depends_on": [
+      "T02"
+     ],
+     "start": "2027-03-08",
+     "finish_p10": "2027-05-24",
+     "finish_p50": "2027-07-01",
+     "finish_p80": "2027-07-29",
+     "det_start": "2027-02-26",
+     "det_finish": "2027-05-25",
+     "effort_h": 8,
+     "criticality": 0.033
+    },
+    {
+     "id": "T04",
+     "name": "Composite and metal stock order and delivery",
+     "group": "WP2 Procurement",
+     "skill": "S",
+     "depends_on": [
+      "T02"
+     ],
+     "start": "2027-03-08",
+     "finish_p10": "2027-03-23",
+     "finish_p50": "2027-04-09",
+     "finish_p80": "2027-04-27",
+     "det_start": "2027-02-26",
+     "det_finish": "2027-03-27",
+     "effort_h": 10,
+     "criticality": 0.033
+    },
+    {
+     "id": "T05",
+     "name": "Outsourced parts (Ti/IN625 blanks, mount rings, waterjet, bladders, CNC fittings)",
+     "group": "WP2 Procurement",
+     "skill": "P",
+     "depends_on": [
+      "T02"
+     ],
+     "start": "2027-03-08",
+     "finish_p10": "2027-04-18",
+     "finish_p50": "2027-05-11",
+     "finish_p80": "2027-05-31",
+     "det_start": "2027-02-26",
+     "det_finish": "2027-04-24",
+     "effort_h": 40,
+     "criticality": 0.0
+    },
+    {
+     "id": "T06",
+     "name": "COTS avionics, FPV, servos, gear order and delivery",
+     "group": "WP2 Procurement",
+     "skill": "E",
+     "depends_on": [
+      "T02"
+     ],
+     "start": "2027-03-08",
+     "finish_p10": "2027-04-07",
+     "finish_p50": "2027-05-01",
+     "finish_p80": "2027-05-22",
+     "det_start": "2027-02-26",
+     "det_finish": "2027-04-14",
+     "effort_h": 16,
+     "criticality": 0.0
+    },
+    {
+     "id": "T07",
+     "name": "Rig Phase A materials order and delivery",
+     "group": "WP2 Procurement",
+     "skill": "P",
+     "depends_on": [
+      "T02"
+     ],
+     "start": "2027-03-08",
+     "finish_p10": "2027-03-29",
+     "finish_p50": "2027-04-20",
+     "finish_p80": "2027-05-10",
+     "det_start": "2027-02-26",
+     "det_finish": "2027-04-05",
+     "effort_h": 10,
+     "criticality": 0.806
+    },
+    {
+     "id": "T07b",
+     "name": "Phase B air-supply booking and plenum parts",
+     "group": "WP2 Procurement",
+     "skill": "P",
+     "depends_on": [
+      "T02"
+     ],
+     "start": "2027-03-08",
+     "finish_p10": "2027-04-15",
+     "finish_p50": "2027-05-07",
+     "finish_p80": "2027-05-28",
+     "det_start": "2027-02-26",
+     "det_finish": "2027-04-20",
+     "effort_h": 10,
+     "criticality": 0.0
+    },
+    {
+     "id": "T08",
+     "name": "Supersonic airspace route and hosting-range agreement, legal opinion",
+     "group": "WP3 Regulatory",
+     "skill": "E",
+     "depends_on": [
+      "T01"
+     ],
+     "start": "2027-01-11",
+     "finish_p10": "2027-07-22",
+     "finish_p50": "2027-10-15",
+     "finish_p80": "2027-12-24",
+     "det_start": "2027-01-11",
+     "det_finish": "2027-09-03",
+     "effort_h": 180,
+     "criticality": 0.0
+    },
+    {
+     "id": "T08a",
+     "name": "Local turbine test site, insurance, subsonic flight approvals",
+     "group": "WP3 Regulatory",
+     "skill": "E",
+     "depends_on": [
+      "T01"
+     ],
+     "start": "2027-01-11",
+     "finish_p10": "2027-03-14",
+     "finish_p50": "2027-03-28",
+     "finish_p80": "2027-04-08",
+     "det_start": "2027-01-11",
+     "det_finish": "2027-03-17",
+     "effort_h": 40,
+     "criticality": 0.0
+    },
+    {
+     "id": "T10",
+     "name": "Shop set-up: oven, vacuum, freezer, thermocouple map",
+     "group": "WP4 Tooling",
+     "skill": "S",
+     "depends_on": [
+      "T02"
+     ],
+     "start": "2027-03-08",
+     "finish_p10": "2027-03-24",
+     "finish_p50": "2027-04-19",
+     "finish_p80": "2027-05-16",
+     "det_start": "2027-02-26",
+     "det_finish": "2027-04-03",
+     "effort_h": 117,
+     "criticality": 0.127
+    },
+    {
+     "id": "T11",
+     "name": "Molds and jigs: wing, canard, fins, fuselage zones, duct mandrel",
+     "group": "WP4 Tooling",
+     "skill": "S",
+     "depends_on": [
+      "T10"
+     ],
+     "start": "2027-04-23",
+     "finish_p10": "2027-05-17",
+     "finish_p50": "2027-07-01",
+     "finish_p80": "2027-08-15",
+     "det_start": "2027-04-05",
+     "det_finish": "2027-05-23",
+     "effort_h": 299,
+     "criticality": 0.045
+    },
+    {
+     "id": "T12",
+     "name": "Coupon build and test (skin allowables)",
+     "group": "WP4 Tooling",
+     "skill": "S",
+     "depends_on": [
+      "T04",
+      "T10"
+     ],
+     "start": "2027-04-23",
+     "finish_p10": "2027-05-30",
+     "finish_p50": "2027-07-18",
+     "finish_p80": "2027-09-03",
+     "det_start": "2027-04-05",
+     "det_finish": "2027-06-24",
+     "effort_h": 128,
+     "criticality": 0.116
+    },
+    {
+     "id": "T20",
+     "name": "Thrust rig Phase A build (pad, stand, DAQ, safety)",
+     "group": "WP5 Thrust rig",
+     "skill": "P",
+     "depends_on": [
+      "T07"
+     ],
+     "start": "2027-04-23",
+     "finish_p10": "2027-06-26",
+     "finish_p50": "2028-01-26",
+     "finish_p80": "2028-06-02",
+     "det_start": "2027-04-05",
+     "det_finish": "2027-12-10",
+     "effort_h": 208,
+     "criticality": 0.806
+    },
+    {
+     "id": "T21",
+     "name": "Rig Phase A engine runs, EGT offset, acceptance",
+     "group": "WP5 Thrust rig",
+     "skill": "P",
+     "depends_on": [
+      "T20",
+      "T03"
+     ],
+     "start": "2028-01-28",
+     "finish_p10": "2027-11-12",
+     "finish_p50": "2028-06-05",
+     "finish_p80": "2028-11-01",
+     "det_start": "2027-12-13",
+     "det_finish": "2028-03-11",
+     "effort_h": 66,
+     "criticality": 0.839
+    },
+    {
+     "id": "T22",
+     "name": "Rig Phase B plenum build",
+     "group": "WP5 Thrust rig",
+     "skill": "P",
+     "depends_on": [
+      "T21",
+      "T07b"
+     ],
+     "start": "2028-06-08",
+     "finish_p10": "2028-09-22",
+     "finish_p50": "2029-05-12",
+     "finish_p80": "2029-12-11",
+     "det_start": "2028-03-13",
+     "det_finish": "2028-11-22",
+     "effort_h": 182,
+     "criticality": 0.28
+    },
+    {
+     "id": "T23",
+     "name": "Rig Phase B ram-air runs (M1.1 points)",
+     "group": "WP5 Thrust rig",
+     "skill": "P",
+     "depends_on": [
+      "T22"
+     ],
+     "start": "2029-05-14",
+     "finish_p10": "2028-10-11",
+     "finish_p50": "2029-06-17",
+     "finish_p80": "2030-01-29",
+     "det_start": "2028-11-23",
+     "det_finish": "2028-12-31",
+     "effort_h": 60,
+     "criticality": 0.28
+    },
+    {
+     "id": "T24",
+     "name": "Afterburner module build and bench (hot flow, controls)",
+     "group": "WP6 Afterburner",
+     "skill": "P",
+     "depends_on": [
+      "T21"
+     ],
+     "start": "2028-06-08",
+     "finish_p10": "2028-07-15",
+     "finish_p50": "2029-01-16",
+     "finish_p80": "2029-07-17",
+     "det_start": "2028-03-13",
+     "det_finish": "2028-08-25",
+     "effort_h": 338,
+     "criticality": 0.283
+    },
+    {
+     "id": "T25",
+     "name": "Afterburner rig tests (20 s light-ups)",
+     "group": "WP6 Afterburner",
+     "skill": "P",
+     "depends_on": [
+      "T24"
+     ],
+     "start": "2029-01-18",
+     "finish_p10": "2028-09-04",
+     "finish_p50": "2029-04-03",
+     "finish_p80": "2029-10-16",
+     "det_start": "2028-08-25",
+     "det_finish": "2028-11-06",
+     "effort_h": 108,
+     "criticality": 0.283
+    },
+    {
+     "id": "T30",
+     "name": "Wing and canard build",
+     "group": "WP7 Airframe build",
+     "skill": "S",
+     "depends_on": [
+      "T11",
+      "T12",
+      "T05"
+     ],
+     "start": "2027-07-30",
+     "finish_p10": "2027-09-22",
+     "finish_p50": "2028-01-04",
+     "finish_p80": "2028-04-02",
+     "det_start": "2027-06-24",
+     "det_finish": "2027-10-11",
+     "effort_h": 332,
+     "criticality": 0.0
+    },
+    {
+     "id": "T31",
+     "name": "Fin and tip-fin build",
+     "group": "WP7 Airframe build",
+     "skill": "S",
+     "depends_on": [
+      "T11",
+      "T12"
+     ],
+     "start": "2027-07-30",
+     "finish_p10": "2027-11-24",
+     "finish_p50": "2028-04-08",
+     "finish_p80": "2028-08-05",
+     "det_start": "2027-06-24",
+     "det_finish": "2027-12-28",
+     "effort_h": 88,
+     "criticality": 0.0
+    },
+    {
+     "id": "T32",
+     "name": "Fuselage zones, duct liner, frames",
+     "group": "WP7 Airframe build",
+     "skill": "S",
+     "depends_on": [
+      "T11",
+      "T12",
+      "T05"
+     ],
+     "start": "2027-07-30",
+     "finish_p10": "2027-08-23",
+     "finish_p50": "2027-11-18",
+     "finish_p80": "2028-02-08",
+     "det_start": "2027-06-24",
+     "det_finish": "2027-08-21",
+     "effort_h": 360,
+     "criticality": 0.16
+    },
+    {
+     "id": "T33",
+     "name": "Hot section: aft tube, mounts, firewall, blankets",
+     "group": "WP7 Airframe build",
+     "skill": "P",
+     "depends_on": [
+      "T32",
+      "T05"
+     ],
+     "start": "2027-11-19",
+     "finish_p10": "2028-02-05",
+     "finish_p50": "2028-06-26",
+     "finish_p80": "2028-11-07",
+     "det_start": "2027-08-23",
+     "det_finish": "2028-03-22",
+     "effort_h": 104,
+     "criticality": 0.017
+    },
+    {
+     "id": "T34",
+     "name": "Fuel system: bladders, plumbing, leak test",
+     "group": "WP8 Systems",
+     "skill": "P",
+     "depends_on": [
+      "T32",
+      "T05"
+     ],
+     "start": "2027-11-19",
+     "finish_p10": "2028-02-17",
+     "finish_p50": "2028-07-13",
+     "finish_p80": "2028-11-29",
+     "det_start": "2027-08-23",
+     "det_finish": "2028-04-01",
+     "effort_h": 91,
+     "criticality": 0.143
+    },
+    {
+     "id": "T35",
+     "name": "Retractable gear bench build, cycling, drop test",
+     "group": "WP8 Systems",
+     "skill": "P",
+     "depends_on": [
+      "T06",
+      "T05"
+     ],
+     "start": "2027-05-17",
+     "finish_p10": "2027-12-31",
+     "finish_p50": "2028-05-06",
+     "finish_p80": "2028-09-04",
+     "det_start": "2027-04-26",
+     "det_finish": "2028-02-07",
+     "effort_h": 221,
+     "criticality": 0.0
+    },
+    {
+     "id": "T36",
+     "name": "Avionics: harness, flight-control firmware, SAS gains, FPV, HIL",
+     "group": "WP8 Systems",
+     "skill": "E",
+     "depends_on": [
+      "T06"
+     ],
+     "start": "2027-05-03",
+     "finish_p10": "2027-08-30",
+     "finish_p50": "2028-01-04",
+     "finish_p80": "2028-05-14",
+     "det_start": "2027-04-15",
+     "det_finish": "2027-12-07",
+     "effort_h": 380,
+     "criticality": 0.0
+    },
+    {
+     "id": "T37",
+     "name": "Structural proof tests (wing, fin, aft tube)",
+     "group": "WP9 Ground test",
+     "skill": "S",
+     "depends_on": [
+      "T30",
+      "T31",
+      "T32"
+     ],
+     "start": "2028-04-10",
+     "finish_p10": "2028-01-12",
+     "finish_p50": "2028-06-03",
+     "finish_p80": "2028-10-08",
+     "det_start": "2027-12-31",
+     "det_finish": "2028-02-28",
+     "effort_h": 179,
+     "criticality": 0.0
+    },
+    {
+     "id": "T40",
+     "name": "Integration: engine, fuel, avionics, gear, thermal, rigging",
+     "group": "WP9 Ground test",
+     "skill": "P",
+     "depends_on": [
+      "T37",
+      "T33",
+      "T34",
+      "T35",
+      "T36",
+      "T21"
+     ],
+     "start": "2028-07-20",
+     "finish_p10": "2028-04-10",
+     "finish_p50": "2028-09-25",
+     "finish_p80": "2029-02-28",
+     "det_start": "2028-04-03",
+     "det_finish": "2028-05-23",
+     "effort_h": 312,
+     "criticality": 0.437
+    },
+    {
+     "id": "T41",
+     "name": "Weigh, CG, GVT, servo frequency response",
+     "group": "WP9 Ground test",
+     "skill": "E",
+     "depends_on": [
+      "T40"
+     ],
+     "start": "2028-09-27",
+     "finish_p10": "2028-05-21",
+     "finish_p50": "2028-11-26",
+     "finish_p80": "2029-05-10",
+     "det_start": "2028-05-25",
+     "det_finish": "2028-07-01",
+     "effort_h": 196,
+     "criticality": 0.437
+    },
+    {
+     "id": "T42",
+     "name": "Taxi, brake, retract, engine-in-airframe ground runs",
+     "group": "WP9 Ground test",
+     "skill": "P",
+     "depends_on": [
+      "T41"
+     ],
+     "start": "2028-11-27",
+     "finish_p10": "2028-06-13",
+     "finish_p50": "2029-01-01",
+     "finish_p80": "2029-07-11",
+     "det_start": "2028-07-03",
+     "det_finish": "2028-08-27",
+     "effort_h": 104,
+     "criticality": 0.437
+    },
+    {
+     "id": "T43",
+     "name": "Flight readiness and range safety review",
+     "group": "WP9 Ground test",
+     "skill": "E",
+     "depends_on": [
+      "T42",
+      "T08a"
+     ],
+     "start": "2029-01-01",
+     "finish_p10": "2028-06-23",
+     "finish_p50": "2029-01-17",
+     "finish_p80": "2029-07-31",
+     "det_start": "2028-08-28",
+     "det_finish": "2028-09-05",
+     "effort_h": 50,
+     "criticality": 0.437
+    },
+    {
+     "id": "T50",
+     "name": "Flight test A: subsonic envelope (8 / 14 flights)",
+     "group": "WP10 Flight test",
+     "skill": "P",
+     "depends_on": [
+      "T43"
+     ],
+     "start": "2029-01-18",
+     "finish_p10": "2028-09-18",
+     "finish_p50": "2029-04-15",
+     "finish_p80": "2029-10-24",
+     "det_start": "2028-09-08",
+     "det_finish": "2028-11-28",
+     "effort_h": 228,
+     "criticality": 0.437
+    },
+    {
+     "id": "T51",
+     "name": "Flight test B: transonic and supersonic ladder (6 / 11 flights)",
+     "group": "WP10 Flight test",
+     "skill": "P",
+     "depends_on": [
+      "T50",
+      "T08",
+      "T25"
+     ],
+     "start": "2029-04-26",
+     "finish_p10": "2028-11-30",
+     "finish_p50": "2029-07-08",
+     "finish_p80": "2030-01-20",
+     "det_start": "2028-12-01",
+     "det_finish": "2029-02-09",
+     "effort_h": 179,
+     "criticality": 0.719
+    },
+    {
+     "id": "T51n",
+     "name": "Give Boom the 30-day notice; schedule witnesses and range",
+     "group": "WP10 Flight test",
+     "skill": "E",
+     "depends_on": [
+      "T50"
+     ],
+     "start": "2029-04-16",
+     "finish_p10": "2028-10-30",
+     "finish_p50": "2029-05-30",
+     "finish_p80": "2029-12-08",
+     "det_start": "2028-12-01",
+     "det_finish": "2029-01-07",
+     "effort_h": 6,
+     "criticality": 0.001
+    },
+    {
+     "id": "T52",
+     "name": "Boom attempt: two qualifying flights in one day, reserve days",
+     "group": "WP10 Flight test",
+     "skill": "P",
+     "depends_on": [
+      "T51",
+      "T51n"
+     ],
+     "start": "2029-07-09",
+     "finish_p10": "2028-12-25",
+     "finish_p50": "2029-08-08",
+     "finish_p80": "2030-02-26",
+     "det_start": "2029-02-09",
+     "det_finish": "2029-03-04",
+     "effort_h": 150,
+     "criticality": 0.72
+    }
+   ],
+   "milestones": [
+    {
+     "name": "Design release (drawings, BOM, POs)",
+     "p10": "2027-02-19",
+     "p50": "2027-03-05",
+     "p80": "2027-03-20"
+    },
+    {
+     "name": "Engine on hand",
+     "p10": "2027-05-24",
+     "p50": "2027-07-01",
+     "p80": "2027-07-29"
+    },
+    {
+     "name": "Rig Phase A complete, engine accepted",
+     "p10": "2027-11-12",
+     "p50": "2028-06-05",
+     "p80": "2028-11-01"
+    },
+    {
+     "name": "Airframe structures proof-tested",
+     "p10": "2028-01-12",
+     "p50": "2028-06-03",
+     "p80": "2028-10-08"
+    },
+    {
+     "name": "Ground tests complete, aircraft ready",
+     "p10": "2028-06-23",
+     "p50": "2029-01-17",
+     "p80": "2029-07-31"
+    },
+    {
+     "name": "Subsonic flight test complete",
+     "p10": "2028-09-18",
+     "p50": "2029-04-15",
+     "p80": "2029-10-24"
+    },
+    {
+     "name": "Supersonic ladder complete",
+     "p10": "2028-11-30",
+     "p50": "2029-07-08",
+     "p80": "2030-01-20"
+    },
+    {
+     "name": "Boom attempt complete",
+     "p10": "2028-12-25",
+     "p50": "2029-08-08",
+     "p80": "2030-02-26"
+    }
+   ],
+   "total_cost_usd": {
+    "p10": 195395.88080286823,
+    "p50": 218494.38709497228,
+    "p80": 234404.216260273
+   }
+  }
+ }
+}

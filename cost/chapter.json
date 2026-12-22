@@ -1,0 +1,222 @@
+{
+ "id": "cost_schedule",
+ "title": "Program cost and schedule (team of three)",
+ "owner": "Estimate program cost and schedule",
+ "status": "draft",
+ "abstract": "Costed bill of materials (84 lines: 12 sourced, 62 class, 10 assumed), labour by work package and a resource-levelled schedule for a team of three building SSRC-1 Rev F.1 in an amateur workshop. Recommended plan (dry engine, full test): $209,096 P50 / $224,271 P80, Boom attempt complete 2029-06-16 P50 / 2029-12-24 P80 at 20 h per person per week. Monte-Carlo with sensitivity tornadoes for cost and date.",
+ "results": [
+  {
+   "name": "Cost P10 / P50 / P80, D-L",
+   "us": "$129,706 / $147,561 / $160,136",
+   "si": "",
+   "source": "cost/out/results.json"
+  },
+  {
+   "name": "Cost P10 / P50 / P80, D-F",
+   "us": "$187,532 / $209,096 / $224,271",
+   "si": "",
+   "source": "cost/out/results.json"
+  },
+  {
+   "name": "Cost P10 / P50 / P80, A-L",
+   "us": "$135,184 / $153,024 / $165,675",
+   "si": "",
+   "source": "cost/out/results.json"
+  },
+  {
+   "name": "Cost P10 / P50 / P80, A-F",
+   "us": "$195,396 / $218,494 / $234,404",
+   "si": "",
+   "source": "cost/out/results.json"
+  },
+  {
+   "name": "Boom attempt complete P50 / P80, D-L",
+   "us": "2028-12-19 / 2029-06-01",
+   "si": "103 / 127 weeks",
+   "source": "cost/model.py"
+  },
+  {
+   "name": "Boom attempt complete P50 / P80, D-F",
+   "us": "2029-06-16 / 2029-12-24",
+   "si": "129 / 156 weeks",
+   "source": "cost/model.py"
+  },
+  {
+   "name": "Boom attempt complete P50 / P80, A-L",
+   "us": "2029-01-26 / 2029-07-23",
+   "si": "109 / 134 weeks",
+   "source": "cost/model.py"
+  },
+  {
+   "name": "Boom attempt complete P50 / P80, A-F",
+   "us": "2029-08-09 / 2030-03-04",
+   "si": "136 / 166 weeks",
+   "source": "cost/model.py"
+  },
+  {
+   "name": "Person-hours P50 / P80 (D-F)",
+   "us": "5,570 / 6,507 h",
+   "si": "",
+   "source": "Labour sheet"
+  },
+  {
+   "name": "Top cost drivers (D-F)",
+   "us": "Price multiplier, CLASS lines; Flight-day cost multiplier; Range fee multiplier ($0 to $30k)",
+   "si": "",
+   "source": "Sensitivity"
+  },
+  {
+   "name": "Top date drivers (D-F)",
+   "us": "Hours per person per week (part-time amateurs); Effort growth (scope creep, rework); Amateur learning factor on hands-on tasks",
+   "si": "",
+   "source": "Sensitivity"
+  }
+ ],
+ "tables": [
+  {
+   "caption": "Options",
+   "head": [
+    "",
+    "D-L",
+    "D-F",
+    "A-L",
+    "A-F"
+   ],
+   "rows": [
+    [
+     "Cost P50",
+     "$147,561",
+     "$209,096",
+     "$153,024",
+     "$218,494"
+    ],
+    [
+     "Cost P80",
+     "$160,136",
+     "$224,271",
+     "$165,675",
+     "$234,404"
+    ],
+    [
+     "Done P50",
+     "2028-12-19",
+     "2029-06-16",
+     "2029-01-26",
+     "2029-08-09"
+    ],
+    [
+     "Done P80",
+     "2029-06-01",
+     "2029-12-24",
+     "2029-07-23",
+     "2030-03-04"
+    ]
+   ]
+  },
+  {
+   "caption": "Milestones, D-F",
+   "head": [
+    "Milestone",
+    "P10",
+    "P50",
+    "P80"
+   ],
+   "rows": [
+    [
+     "Design release (drawings, BOM, POs)",
+     "2027-02-19",
+     "2027-03-05",
+     "2027-03-20"
+    ],
+    [
+     "Engine on hand",
+     "2027-05-24",
+     "2027-06-29",
+     "2027-07-30"
+    ],
+    [
+     "Rig Phase A complete, engine accepted",
+     "2027-11-28",
+     "2028-06-11",
+     "2028-11-05"
+    ],
+    [
+     "Airframe structures proof-tested",
+     "2028-01-12",
+     "2028-06-04",
+     "2028-10-10"
+    ],
+    [
+     "Ground tests complete, aircraft ready",
+     "2028-06-05",
+     "2028-12-11",
+     "2029-06-04"
+    ],
+    [
+     "Subsonic flight test complete",
+     "2028-08-28",
+     "2029-03-06",
+     "2029-08-30"
+    ],
+    [
+     "Supersonic ladder complete",
+     "2028-11-05",
+     "2029-05-16",
+     "2029-11-13"
+    ],
+    [
+     "Boom attempt complete",
+     "2028-11-30",
+     "2029-06-16",
+     "2029-12-19"
+    ]
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "path": "figs/fig1_cost_stack.png",
+   "caption": "Cost by category and option",
+   "source": "cost/build_report.py"
+  },
+  {
+   "path": "figs/fig2_cost_cdf.png",
+   "caption": "Cost distribution",
+   "source": "cost/build_report.py"
+  },
+  {
+   "path": "figs/fig3_end_cdf.png",
+   "caption": "Completion distribution",
+   "source": "cost/build_report.py"
+  },
+  {
+   "path": "figs/fig4_tornado_cost.png",
+   "caption": "Cost tornado",
+   "source": "cost/build_report.py"
+  },
+  {
+   "path": "figs/fig5_tornado_end.png",
+   "caption": "Completion tornado",
+   "source": "cost/build_report.py"
+  },
+  {
+   "path": "figs/fig6_gantt.png",
+   "caption": "Resource-levelled Gantt",
+   "source": "cost/build_report.py"
+  },
+  {
+   "path": "figs/fig7_loading.png",
+   "caption": "Crew loading",
+   "source": "cost/build_report.py"
+  }
+ ],
+ "animations": [],
+ "body_md": "Full chapter: cost/SSRC1_RevF_Cost_Schedule.html; workbook cost/SSRC1_RevF_Cost_Schedule_Workbook.xlsx; machine-readable schedule cost/out/schedule.json.",
+ "sources": [
+  {
+   "key": "BOMsrc",
+   "cite": "Vendor pages listed in TBL 3.1, fetched 2026-12-20 to 22",
+   "url": "https://www.robotshop.com/products/cube-orange-standard-set"
+  }
+ ]
+}

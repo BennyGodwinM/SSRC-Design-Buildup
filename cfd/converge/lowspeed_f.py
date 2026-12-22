@@ -17,7 +17,7 @@ def mesh_for(tag, cfg, level, canard, params):
     nm = f"cvls_{tag}_{cfg}_c{int(canard)}_{level}".replace("-", "m"); md = os.path.join(S.CASES, nm)
     if not os.path.exists(os.path.join(md, "constant", "polyMesh", "points")):
         stl = os.path.join(ROOT, "cad", "revE", f"cfd_{nm}.stl")
-        items = {"clean": (), "all": ("pod", "fpv", "gear", "nose")}[cfg]
+        items = {"clean": (), "all": ("pod", "fpv", "gear", "nose") + (("chute",) if tag.startswith("f2") else ())}[cfg]
         ext_geom.build(params, stl, items, canard=canard)
         S.make_mesh(nm, stl, dx0=DX0[level])
     return nm

@@ -3,8 +3,9 @@ stages:  geom | mesh <coarse|medium|fine> | base <M> <level> [t_end] | all (tran
 import sys, os, json, argparse
 from common import *
 ap = argparse.ArgumentParser(); ap.add_argument("--params", default=os.path.join(ROOT, "params", "ssrc1_revE.json")); ap.add_argument("--tag", default="e6")
-ap.add_argument("stage"); ap.add_argument("rest", nargs="*"); a = ap.parse_args()
+ap.add_argument("stage"); ap.add_argument("--alt", type=float, default=3000.0); ap.add_argument("--base-tag", default=None); ap.add_argument("rest", nargs="*"); a = ap.parse_args()
 tag = a.tag
+S.H = a.alt; S.freestream.__defaults__ = (a.alt,)      # altitude of the freestream (default 3 km)
 def done(nm): return os.path.exists(S.DB) and any(json.loads(l)["name"] == nm for l in open(S.DB))
 def mesh_dir(lv): return os.path.join(S.CASES, f"cv_{tag}_{lv}")
 def mesh(lv):
@@ -20,7 +21,7 @@ def base(M, lv, t_end=0.056):
     r = S.post(case, nm, M, 0, 0, wall_s=t, extra=dict(level=lv, cells=S.cells(mesh_dir(lv)), dx0=DX0[lv], tag=tag), ntimes=5)
     print(nm, "CD %.5f spread %.5f cells %d" % (r["CD"], r["CD_spread"], r["cells"]), flush=True)
 # ---------------- F.1 configurations (clean airframe + external items) at the medium mesh
-CFG = {"clean": (), "all": ("pod", "fpv", "gear", "nose"), "pod": ("pod",), "fpv": ("fpv",), "gear": ("gear",), "nose": ("nose",)}
+CFG = {"clean": (), "all": ("pod", "fpv", "gear", "nose") + (("chute",) if tag.startswith("f2") else ()), "chute": ("chute",), "pod": ("pod",), "fpv": ("fpv",), "gear": ("gear",), "nose": ("nose",)}
 def cfg_stl(cfg, **kw):
     import ext_geom
     ex = "_".join(f"{k}{v:g}" for k, v in sorted(kw.items()))
@@ -38,7 +39,7 @@ def fmap(cfg, M, alpha=0.0, **kw):   # mapped run of a configuration from the cl
     ex = "".join(f"_{k}{v:g}" for k, v in sorted(kw.items())); nm = f"cv_{tag}_{cfg}{ex}_M{int(round(M*100)):03d}_a{alpha:g}"
     if done(nm): return
     stl = cfg_stl(cfg, **kw); mc = S.make_mesh(nm + "_mesh", stl)
-    base_case = os.path.join(S.CASES, f"cv_{tag}_clean_M{int(round(M*100)):03d}_a0_base")
+    base_case = os.path.join(S.CASES, f"cv_{a.base_tag or tag}_clean_M{int(round(M*100)):03d}_a0_base")
     case = S.clone(mc, nm); S.shutil.copytree(os.path.join(mc, "constant", "polyMesh"), os.path.join(case, "constant", "polyMesh"), dirs_exist_ok=True)
     t_b = S.latest(base_case); tt = f"{t_b:g}"
     if not os.path.exists(os.path.join(base_case, tt, ".ascii")): S.ascii_state(base_case, t_b); open(os.path.join(base_case, tt, ".ascii"), "w").write("1")
@@ -58,7 +59,25 @@ def fatt(cfg, M, alpha, beta=0.0):   # alpha/beta restart from the mapped a0 cas
     r = S.post(case, nm, M, alpha, beta, wall_s=t, extra=dict(cfg=cfg, tag=tag, restart=True), ntimes=5)
     print(nm, "CD %.5f CL %.4f Cm %.4f" % (r["CD"], r["CL"], r["Cm"]), flush=True)
     S.shutil.rmtree(mc, ignore_errors=True); S.shutil.rmtree(os.path.join(case, "VTK"), ignore_errors=True)
-if a.stage == "fbase": fbase(float(a.rest[0]))
+def abase(cfg, M):             # impulsive-start baseline of a configuration at --alt (own mesh), 56 ms
+    nm = f"cv_{tag}_{cfg}_M{int(round(M*100)):03d}_h{a.alt/1000:g}_a0"
+    if done(nm): return
+    mn = f"cv_{tag}_{cfg}_mesh"; mc = os.path.join(S.CASES, mn)
+    if not os.path.exists(os.path.join(mc, "constant", "polyMesh", "points")): mc = S.make_mesh(mn, cfg_stl(cfg))
+    case, t = S.run_baseline(mc, nm + "_base", M)
+    S.set_ctl(case, 0.056, 0.004, start="latestTime", maxco=0.4); S.sh("sed -i 's/purgeWrite [0-9]*;/purgeWrite 6;/' system/controlDict", case); S.mpirun(case)
+    r = S.post(case, nm, M, 0, 0, wall_s=t, extra=dict(cfg=cfg, tag=tag, alt_m=a.alt, cells=S.cells(mc), baseline=True), ntimes=5); print(nm, "CD %.5f CL %.4f Cm %.4f" % (r["CD"], r["CL"], r["Cm"]), flush=True)
+def arest(cfg, M, M_from, alpha=0.0, dt=0.044, beta=0.0):   # restart on the same mesh from a baseline of the same config at another Mach / alpha
+    nm = f"cv_{tag}_{cfg}_M{int(round(M*100)):03d}_h{a.alt/1000:g}_a{alpha:g}" + (f"_b{beta:g}" if beta else "")
+    if done(nm): return
+    src = os.path.join(S.CASES, f"cv_{tag}_{cfg}_M{int(round(M_from*100)):03d}_h{a.alt/1000:g}_a0_base"); mc = os.path.join(S.CASES, f"cv_{tag}_{cfg}_mesh")
+    if not os.path.exists(src): src = src[:-5]      # chained restart: the source is itself a restart case (no _base suffix)
+    case, t = S.run_restart(src, mc, nm, M, alpha, beta, dt=dt)
+    r = S.post(case, nm, M, alpha, beta, wall_s=t, extra=dict(cfg=cfg, tag=tag, alt_m=a.alt, restart_from_M=M_from, cells=S.cells(mc)), ntimes=5); print(nm, "CD %.5f CL %.4f Cm %.4f" % (r["CD"], r["CL"], r["Cm"]), flush=True)
+    S.shutil.rmtree(os.path.join(case, "VTK"), ignore_errors=True)
+if a.stage == "abase": abase(a.rest[0], float(a.rest[1]))
+elif a.stage == "arest": arest(a.rest[0], float(a.rest[1]), float(a.rest[2]), float(a.rest[3]) if len(a.rest) > 3 else 0.0, beta=float(a.rest[4]) if len(a.rest) > 4 else 0.0)
+elif a.stage == "fbase": fbase(float(a.rest[0]))
 elif a.stage == "fmap": fmap(a.rest[0], float(a.rest[1]), float(a.rest[2]) if len(a.rest) > 2 else 0.0, **{k: float(v) for k, v in (x.split("=") for x in a.rest[3:])})
 elif a.stage == "fatt": fatt(a.rest[0], float(a.rest[1]), float(a.rest[2]), float(a.rest[3]) if len(a.rest) > 3 else 0.0)
 elif a.stage == "geom": print(build_geometry(a.params, tag))

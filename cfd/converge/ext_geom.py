@@ -4,7 +4,8 @@ equivalent-body surface out to (OML radius + proud height): frontal area equals 
 Body axes: x aft, y right, z up, nose at x=0.
   pod      belly avionics pod x 0.40-0.92, 70 mm wide, 24 mm proud (x 0.40-0.62) then 15 mm (x 0.62-0.92)   [avionics_f/PACKAGING.md, PR #78]
   fpv      dorsal FPV fairing x 0.98-1.22, 50 mm wide, 25 mm proud                                          [ASSUMED size; camera x 0.95, PR #78]
-  gear     main-gear blisters on the fuselage flanks, x 1.58-1.88, 55 mm proud of the flank, z -0.07..+0.02 [ASSUMED from 82.5 mm wheel, xm 1.72 m, PR #81]
+  gear     main-gear blisters on the fuselage flanks, x 1.58-1.88, 45 mm proud of the flank, x 1.45-1.95, z -0.065..+0.02 [ASSUMED from 82.5 mm wheel, xm 1.72 m, PR #81]
+  chute    F.2 tail chute canister, dorsal x 2.15-2.40, 60 mm wide, 30 mm proud (ASSUMED)
   nose     nose-gear bay blister, belly x 0.04-0.34, 40 mm wide, 20 mm proud                                [ASSUMED, PR #81 bay 0.04-0.34]
 """
 import os, sys, json, math, numpy as np, cadquery as cq
@@ -12,11 +13,12 @@ from common import ROOT, geom
 from ssrc.design import Design
 from ssrc.aero import Aero
 
-EXT = dict(
-    pod=dict(x0=0.40, x1=0.92, w=0.070, segs=[(0.40, 0.62, 0.024), (0.62, 0.92, 0.015)], ramp_f=0.06, ramp_a=0.10),
-    fpv=dict(x0=0.98, x1=1.22, w=0.050, h=0.025, ramp_f=0.05, ramp_a=0.09),
-    gear=dict(x0=1.58, x1=1.88, proud=0.055, z0=-0.07, z1=0.02, ramp_f=0.07, ramp_a=0.07),
-    nose=dict(x0=0.04, x1=0.34, w=0.040, h=0.020, ramp_f=0.04, ramp_a=0.06),
+EXT = dict(   # v2 (2026-12-22 08:00Z): streamlined fairings (ramp length >= 4-5 x height). v1 had 1.3:1 blunt blister ramps and added +1,700 N at M1.1.
+    pod=dict(x0=0.40, x1=0.92, w=0.070, ramp_f=0.10, ramp_a=0.12),
+    fpv=dict(x0=0.98, x1=1.22, w=0.050, h=0.025, ramp_f=0.09, ramp_a=0.10),
+    gear=dict(x0=1.45, x1=1.95, proud=0.045, z0=-0.065, z1=0.020, ramp_f=0.22, ramp_a=0.20),
+    chute=dict(x0=2.15, x1=2.40, w=0.060, h=0.030, ramp_f=0.08, ramp_a=0.10),   # ASSUMED dorsal chute canister (F.2, 0.4 m2 chute)
+    nose=dict(x0=0.04, x1=0.34, w=0.040, h=0.020, ramp_f=0.10, ramp_a=0.12),
 )
 
 
@@ -36,9 +38,9 @@ def build(params_path, out, items=("pod", "fpv", "gear", "nose"), **kw):
     for it in items:
         e = EXT[it]
         if it == "pod":
-            xs = [0.40, 0.46, 0.62, 0.68, 0.82, 0.92]; hs = [0.0, 0.024, 0.024, 0.015, 0.015, 0.0]   # FC stack then packs; ramps 60 mm / 100 mm
+            xs = [0.40, 0.50, 0.62, 0.70, 0.80, 0.92]; hs = [0.0, 0.024, 0.024, 0.015, 0.015, 0.0]   # FC stack (24 mm) then packs (15 mm); ramps 100 / 120 mm
             solid = _prof_box(xs, hs, e["w"], True, r_eq, r_oml)
-        elif it in ("fpv", "nose"):
+        elif it in ("fpv", "nose", "chute"):
             xs = [e["x0"], e["x0"] + e["ramp_f"], e["x1"] - e["ramp_a"], e["x1"]]; hs = [0, e["h"], e["h"], 0]
             solid = _prof_box(xs, hs, e["w"], it == "nose", r_eq, r_oml)
         elif it == "gear":

@@ -17,10 +17,11 @@ Airframe-only force = body + canard + wing + fins + annulus at the body end; plu
 
 Capped plume stand-in total 383.6 N includes a 164 N end-cap artefact.
 
-## Sideslip 3 deg (Cn_beta per rad, stable positive, about x_cg 2.0066 m, Sref 0.25, b 0.6325)
-| Case | Cn_beta fins | Cn_beta airframe | C_Y beta | Root bending windward / leeward fin N.m |
-|---|---|---|---|---|
-| Baseline 292.5 mm fins 18 deg | +0.207 + 0.152 = +0.359 | -0.334 | -1.27 | 24.5 / 21.2 |
-| 235 mm fin swept 45 deg | +0.232 + 0.116 = +0.348 | -0.357 | -1.07 | 21.3 / 11.7 |
-| Dorsal | pending | pending | pending | pending |
-Euler only: the airframe without fins is strongly unstable in Euler (about -0.7 per rad); the chain's +0.8 to +1.2 does not reproduce. Root bending = |sum Fy (z - z_root)| from pressure on the fin faces at 3 deg, linear scaling to larger beta is not verified.
+## Sideslip 3 deg, Euler pressure forces (plume surfaces excluded)
+Conventions: body axes x aft, y right, z up; beta > 0 = wind from the right (flow towards -y); Sref 0.25 m2, b_ref 0.6325 m, q 27.47 kPa, beta 3 deg = 0.05236 rad. Yaw moment Mz = sum[(x - x_ref) Fy - y Fx]; Cn_beta (stable positive) = -Mz / (q S b beta). Moving the reference from 2.0066 m to x': Mz' = Mz + (2.0066 - x') Fy, with Fy about -430 to -460 N, so moving forward adds stability. Mapped runs 44 ms from the alpha-0 case. C_Y-beta = Fy / (q S beta).
+| Case | Cn_beta about 2.0066 m (the CFD reference) | about 1.51 m | about 1.55 m (dash CG) | about 1.58 m | C_Y-beta per rad | fin root bending N.m (windward / leeward) |
+|---|---|---|---|---|---|---|
+| Baseline 292.5 mm fins, 18 deg | -0.334 | +0.662 | +0.582 | +0.522 | -1.27 | 24.5 / 21.2 |
+| 235 mm fin swept 45 deg | -0.357 | +0.484 | +0.416 | +0.365 | -1.07 | 21.3 / 11.7 |
+| Dorsal 0.07 m2, 45 deg | -0.698 | +0.245 | +0.169 | +0.112 | -1.20 | 27.3 (single fin) |
+Fin-only contribution about 2.0066 m: baseline +0.207 / +0.152; 235 mm swept +0.232 / +0.116; dorsal +0.039 (its force acts near the reference, so its weight shows up only when the reference moves forward). The chain's Cn_beta of +0.8 to +1.2 (M1.05, reference not known to me) is not reproduced: at the dash CG 1.55 m the CFD gives +0.58 (baseline), +0.42 (235 mm swept) and +0.17 (dorsal) per rad. Euler is inviscid, uses the equivalent body (no inlet flow) and 3 deg only; the forebody and the wing contribute the destabilising part. Root bending is |sum Fy (z - z_root)| on the fin faces at 3 deg (root z 0 for tip fins, 0.055 m for the dorsal); linear scaling to larger beta is not verified.

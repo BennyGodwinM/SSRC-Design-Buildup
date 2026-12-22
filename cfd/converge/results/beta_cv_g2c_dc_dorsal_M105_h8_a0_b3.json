@@ -1,0 +1,19 @@
+{
+ "case": "cv_g2c_dc_dorsal_M105_h8_a0_b3",
+ "beta": 3.0,
+ "q": 27474.133213840534,
+ "Fy_airframe_N": -431.82159682712347,
+ "Mz_airframe_Nm": 158.67440902550192,
+ "CY_beta_per_rad": -1.2007199551773322,
+ "Cn_beta_per_rad_stable_positive": -0.6975634693293217,
+ "Mx_roll_airframe_Nm": 21.729736530942358,
+ "fins": [
+  {
+   "Fy_N": -242.38324159840448,
+   "Mz_Nm": -8.972383851853081,
+   "Cn_beta_contrib_per_rad": 0.039444339174107855,
+   "root_bending_Nm": 27.26786077473305,
+   "area_cm2": 1234.844820615017
+  }
+ ]
+}

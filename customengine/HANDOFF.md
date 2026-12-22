@@ -6,3 +6,10 @@ Result: only concept A (custom 0.62-scale core + 2000 K dash reheat + 5 % rpm da
 Near-term: P1000 dash uprate (rpm +4 %, EGT +55 K, own controller) lifts dash 34 -> 78 % at 4 km for no mass; lite-core -0.5 kg. COTS P550 + ramjet bypass burner 25.4-26.4 kg (module mass 4.1 kg at 0.0055 m2 is ASSUMED, drives the result; no published M1.1 small-ramjet data).
 Caveats: fuel split 1.25/1.69/2.26 of 5.2 kg is an assumption; reheat realisation factor 0.85-1.12 (model -8 % vs J85, -25 % vs TJ-90); rating gain uses k 2.6-3.5 from the P550 datasheet slope (deck slope 5.5 would double it, not used); core mass exponent 1.10 from JetCat fit; water injection likely banned ("steam injection"); no vendor or Boom contact; fuel volume (7.5 L needed vs 4.2 L) unsolved; six-DOF takeoff not rerun with a 0.62 core.
 Next: rig-measure reheat ratio and rpm/EGT rating on a P1000/P550 (PR #82 rig plan); decide staffing (40 h/wk) before committing to the custom core; test a ramjet bypass module in a 1.1 Mach flow.
+
+## Round 2 (Rev G, high-altitude dash 7-10 km)
+- Entry points: `precompute_alt.py` -> `revg.py` (composer, candidate list CAND) -> `run_revg.py` (lapse check, operability, ranking, tornado, cost) -> `build_report_revg.py` (REPORT_REVG.md, SSRC1_RevG_Engine_Ranking.html). Needs PR #91 `invention/out/{dash_alt.json,mtow_G.npy}`. Outputs in `out/revg*.json`, `figs/figR1-4`.
+- Best route: COTS JetCat P550 + 2000 K dash reheat + 4 % rpm rating: 20.5 kg, dash 76/85/89 % at 8/9/10 km, ~$93k, ~17 months P50 at 3x20 h/wk. Hedge: 2xTJ40 + 1400 K reheat (24.4 kg, P25 71 %, dash 87/92/95 %), but outside the TJ40 envelope (M0.8, 9,000 m), availability unknown.
+- Lite P1000 does not close (25.55 kg). Custom 0.85 core + rating: 23.6 kg, $294k, 64 months.
+- Slim-fuselage drag credit from PR #74 survey removed by default (hidden 8 % for single engines); `body_credit` flag restores it.
+- Open: reheat model validated only to -8 % (J85) / -25 % (TJ-90); Reynolds loss extrapolated above 8 km; 4 % rating needs a replacement controller; P550 altitude envelope unstated; six-DOF not re-run; TJ40 engine-out yaw authority unverified.

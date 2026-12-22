@@ -1,0 +1,46 @@
+{
+ "_doc": "SSRC-1 Rev G.0 avionics external shapes for CFD/CAD. mm unless stated, x from nose. Body radius and duct radius from Design(params/ssrc1_revG.json): net radial gap = gap - 2 mm (skin + clearance) is 11 mm at x 0.4, 9 at 0.5, 6 mm for x 0.6-1.4 m, so nothing thicker than 6-9 mm fits inside the body. Item sizes: FC stack 48x38x32, pack 72x67x23, engine pack 4S1P P28A 1x4 flat 88x72x22 (ASSUMED). Total internal volume needed about 0.6 L.",
+ "inside_body_possible": false,
+ "reason": "annulus between duct and skin is 6-9 mm net over x 0.5-1.4 m (free annulus 5.5 L forward of the engine face against 6.9 L of fuel); wing root is 17.6 mm thick at y=0.10 m (4 % of 0.44 m chord): too thin for 23 mm packs",
+ "optionA_ventral_pod": {
+  "x_start": 274,
+  "x_plateau_start": 406,
+  "x_plateau_end": 738,
+  "x_end": 870,
+  "width": 92,
+  "proud_max": 22,
+  "fore_ramp_ratio": 6.0,
+  "aft_ramp_ratio": 6.0,
+  "frontal_area_cm2": 18.0,
+  "contents": "FC stack at x 0.41-0.47, avionics packs A and B, engine pack to x 0.74",
+  "ramp_note": "ratios on proud height at the body centreline; sides blend with R 20 mm fillets"
+ },
+ "optionB_axisymmetric_swell": {
+  "x_start": 150,
+  "plateau_start": 500,
+  "plateau_end": 800,
+  "x_end": 1100,
+  "delta_r_peak": 24,
+  "fore_ramp_ratio": 14.6,
+  "aft_ramp_ratio": 12.5,
+  "added_area_cm2_at_plateau": 10.6,
+  "added_volume_L": 5.8,
+  "note": "smooth body swell, no pod; net annulus 33 mm at x 0.5 holds FC 32 mm and packs 23 mm; extra 5.8 L also closes the fuel volume gap (6.9 L needed, 5.5 L free); skin mass +0.05 kg ASSUMED; CFD must confirm wave drag against option A and the baseline"
+ },
+ "fpv_camera": {
+  "x": 1100,
+  "azimuth": "dorsal centreline",
+  "window_dia": 26,
+  "proud": 9,
+  "ramp_ratio": 5.0,
+  "ramp_length": 45,
+  "note": "x >= 1.08 m keeps the canard (TE about x 0.83) in view; the 25 mm-class O4 camera module (depth 15 mm ASSUMED, 14 mm lens) sits in a small blister; the video unit (32 g) stays in the swell/pod bay on a short cable; with option B extended to x 1.2 at 12 mm the camera is flush",
+  "antennas": "two 5.8 GHz whips replaced by flush patch or inside the glass skin at x 0.3 ventral and dorsal; glass over antennas"
+ },
+ "wing_root": {
+  "thickness_mm_at_y0.10": 17.6,
+  "chord_mm": 438,
+  "tc": 0.04
+ },
+ "engine_bay": "casing r 89 mm vs body r 97-99 mm: 8-10 mm gap; liner x 1.85-2.50 m hot (700 K shell): no avionics aft of x 1.80 m"
+}

@@ -21,3 +21,4 @@ Open: HV70 backlash/idle current, pack margin 1.04, DJI 40 C skin limit, pod dra
 
 ## Rev G.0 (6e808b9): see G0_AVIONICS.md
 Engine control +0.395 (net +0.095 vs booked 0.30), links -0.150, engine pack P28A -0.096: net -0.151 vs bill; further savings -0.440 (-0.570 incl. high risk). Not rebuilt: workbook, F.2 HTML, wiring figures still F.2 (add J30-J32, nozzle servo, reheat pump). Next: update fig5 wiring for controller, bench tests for controller spin-up, overspeed trip, nozzle cycles, cold soak.
+G.0 package: src/g0.py writes G0_package_dims.json, fig8/fig9, workbook sheets G0_*, SSRC1_RevG0_Avionics_Update.html. Avionics cannot go inside body (net gap 6-9 mm); option A ventral pod 92x22 mm, 6:1 ramps, or option B +24 mm swell; camera blister 26 mm x 9 mm. WIRING.md/fig5 not redrawn for J30-J32.

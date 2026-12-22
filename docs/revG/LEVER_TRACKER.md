@@ -30,3 +30,11 @@ Mass kg negative = lighter. P-effect is on joint at M1.05, 8 km, basis F (see MA
 
 ## Rejected
 Delete chute (violates requirement, X1 excluded), brake deletion, engine casing as structure, thin-ply, paint-free, lattice, 4-ply skins (wing is 6 g driven), weigh-as-built credit (unsupported by the project's growth history), wing-root frame deletion, 6->5 plies.
+
+## Added 08:30Z (structure, BUILD_STRUCTURE.md 10.7)
+| ID | Item | kg | Status |
+|---|---|---:|---|
+| ST3 | Up-fin attachment at 24-ply patch (MS +0.43; 10 % chance MS<0 at 25 % fin-load sigma, about 1 % if a SAS sideslip/fin-load limiter holds sigma to about 8 %) | +0.104 vs 8 plies | BOOK in G.2; trim to 16 plies (-0.04) if G.0 sideslip CFD is low |
+| SAS1 | Sideslip/fin-load limiter as a SAS requirement | 0 | REQUIREMENT for G.2 |
+| Q1 | 28 kPa cap adopted as operating limit | 0 | G.2 |
+Housekeeping for G.2: fix "Rev E" name fields in params/ssrc1_revG*.json and analysis/revG_eval.json.

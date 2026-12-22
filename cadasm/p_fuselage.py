@@ -1,0 +1,108 @@
+"""Fuselage shell zones, frames, rings, hatches, duct, engine envelope, aft tube, blanket, fuel bladders. All radii come from Ctx (master OML + duct/envelope profile)."""
+import numpy as np, cadquery as cq
+from .geo import Part, band, ring_L, rev, MATS
+
+TPLY = 0.14e-3        # cured ply thickness, fuselage thread (120 g/m2 prepreg, 0.14 mm; fuselage/HANDOFF.md)
+
+def zone_skin(c, zname):
+    """(thickness [m], material, rho_eq, layup string) per fuselage zone from fuselage/data/sizing_lean2.json."""
+    z = [v for k, v in c.fus["zones"].items() if k.startswith(zname)][0]
+    if z["skin"] in ("TI64", "IN625"):
+        t = z["t_metal"]; return t, z["skin"], None, "%s sheet %.2f mm (metal hot zone)" % (z["skin"], t*1e3)
+    n = z["plies"]; core = z.get("core", 0.0)
+    if core:
+        t = 2*n*TPLY+core; rho = (2*n*TPLY*MATS["CFRP_QI"][0]+core*MATS["ROHACELL71"][0])/t
+        return t, "CFRP_QI", rho, "sandwich: %d x QI ply (0.14 mm) / Rohacell 71 core %.1f mm / %d x QI ply; t = %.2f mm" % (n, core*1e3, n, t*1e3)
+    t = n*TPLY; return t, "CFRP_QI", None, "monocoque: %d x QI ply (0.14 mm) = %.2f mm" % (n, t*1e3)
+
+def build(c):
+    parts = []; A = parts.append
+    zs = c.zones(); L = c.L
+    skin_t = {}
+    # --- hatch boxes (cut from the skin and built as separate panels): belly avionics hatch 0.25 x 0.09 (fuselage thread), 2 engine-bay side hatches
+    xh_b = 0.62; hb = dict(x0=xh_b, x1=xh_b+0.25, w=0.09)
+    xe_mid = 0.5*(c.x_face+c.x_exit); hs = dict(x0=xe_mid-0.14, x1=xe_mid+0.14, w=0.07)   # side hatch size: ASSUMED (joints PR #41 hatch geometry not in the Rev E base)
+    def hatch_cut(h, side):
+        # box through the shell wall at the hatch location: side = 'belly' (-z) or '+y'/'-y'
+        dx = h["x1"]-h["x0"]
+        if side == "belly":
+            return cq.Workplane("XY").box(dx, h["w"], 0.5, centered=(False, True, False)).translate((h["x0"], 0, -0.5))
+        sgn = 1 if side == "+y" else -1
+        return cq.Workplane("XY").box(dx, 0.5, h["w"], centered=(False, False, True)).translate((h["x0"], 0 if sgn > 0 else -0.5, 0))
+    hatches = [("belly", hb, "Z2"), ("+y", hs, "Z4"), ("-y", hs, "Z4")]
+    for k, (zn, x0, x1) in enumerate(zs):
+        t, mat, rho, lay = zone_skin(c, zn); skin_t[zn] = t
+        sh = band(x0, x1, lambda x, t=t: c.r_oml(x)-t, lambda x: c.r_oml(x))
+        for side, h, hz in hatches:
+            if hz == zn: sh = sh.cut(hatch_cut(h, side))
+        st = "DEFINED"
+        A(Part("FUS-1%02d" % (k+1), "Fuselage shell %s x %.2f-%.2f m" % (zn, x0, x1), "FUS", sh, mat, rho_eq=rho, status=st,
+               source="fuselage thread (fuselage/data/sizing_lean2.json zone %s); zone limits re-derived from the Rev E.6 engine position" % zn, layup=lay,
+               tol="OML +/-0.5 mm; wall +/-10 % (mold-controlled outer surface); skin cut-outs per hatch drawing", bom="S01-S14"))
+    # --- hatch panels
+    for k, (side, h, hz) in enumerate(hatches):
+        zn = hz; t = skin_t[zn]; mat = "CFRP_QI"
+        hp = band(h["x0"], h["x1"], lambda x: c.r_oml(x)-t-0.0015, lambda x: c.r_oml(x)).intersect(hatch_cut(h, side))
+        A(Part("FUS-2%02d" % (k+1), "Hatch panel %s (%.0f x %.0f mm)" % (side, (h["x1"]-h["x0"])*1e3, h["w"]*1e3), "FUS", hp, mat, status="DERIVED" if side == "belly" else "ENVELOPE",
+               source="belly hatch 0.25 x 0.09 m: fuselage thread notes; side hatches: size ASSUMED, local 2-3 ply face patches from joints PR #41 (not in this base)", layup="skin laminate + 1.5 mm local doubler (2-3 plies)", tol="gap to shell 0.5 mm, flush +/-0.3 mm", bom="T04,J01-J03"))
+    # --- ring frames (L section) per zone at the fuselage-thread pitch, h clipped to the free annulus
+    fid = 0
+    for zn, x0, x1 in zs:
+        z = [v for k, v in c.fus["zones"].items() if k.startswith(zn)][0]
+        if zn == "Z3": continue                     # fuel bay: the tank bulkheads are the frames (see FUL parts)
+        pitch = z["pitch"]; b, h, t, mat = z["fr"]; mat = {"CFRP_QI": "CFRP_QI"}.get(mat, mat)
+        xs = [x0+pitch*k for k in range(1, 100) if x0+pitch*k < x1-0.02]
+        for x in xs:
+            gap = c.r_oml(x)-skin_t[zn]-c.r_env(x)
+            blank = 0.004+0.0005 if zn in ("Z4", "Z5", "Z6") else 0.0
+            hh = max(min(h, gap-blank-0.0005), 0.002)
+            fid += 1
+            A(Part("FUS-3%02d" % fid, "Ring frame %s x=%.2f m" % (zn, x), "FUS", ring_L(x, c.r_oml(x)-skin_t[zn], b, hh, t), mat, status="DERIVED",
+                   source="fuselage thread frame section %.0f x %.0f x %.1f mm at pitch %.2f m; depth clipped to the free annulus (%.1f mm)" % (b*1e3, h*1e3, t*1e3, pitch, hh*1e3),
+                   layup="L-section: web %.1f mm + inward flange %.0f mm; 2 plies QI" % (t*1e3, b*1e3), tol="+/-0.3 mm on radius, bonded to skin", bom="S15-S20"))
+    # --- lip ring Al7075 (knife edge) x<0.15, between gas path and OML
+    lip = band(0.0, 0.05, lambda x: c.r_env(x), lambda x: c.r_oml(x)-0.0003)
+    A(Part("INL-101", "Inlet lip ring, Al 7075 (CNC knife edge, 50 mm)", "INL", lip, "AL7075", status="DERIVED", source="fuselage thread zone 1 note (Al7075 knife-edge lip ring x<0.15 m, sharp-lip 1 mm bevel per Design.r_min)",
+           layup="CNC from 7075-T6 bar; wall = OML - gas path", tol="lip edge radius 0.05 mm max, +/-0.05 mm on gas-path radius", bom="T08"))
+    # --- duct liner CFRP 0.3 mm (BOM S21), gas path radius from the master duct profile, up to 0.05 m ahead of the engine face
+    xd1 = c.x_face-0.05
+    A(Part("INL-102", "Inlet duct liner (throat + diffuser, integrated shell)", "INL", band(0.15, xd1, lambda x: c.r_env(x), lambda x: c.r_env(x)+0.0003), "CFRP", status="DERIVED",
+           source="master inlet.duct stations (inlet thread PR #27, throat 0.05 m + 2.4 deg diffuser); wall 0.3 mm from BOM S21 (fuel thread assumed 0.6 mm: DISAGREEMENT)",
+           layup="[0/90 weave] x 2 = 0.28 mm; stiffener rings at 0.2 m pitch (T10)", tol="gas-path radius +/-0.1 mm (CMM on mandrel)", bom="S21,T10"))
+    # --- engine casing envelope + mounts
+    xf, xe = c.x_face, c.x_exit
+    eng = band(xf, xe, lambda x: 0.0, lambda x: c.r_env(x), n=int((xe-xf)/0.02)+2)
+    A(Part("PRP-101", "JetCat P1000-PRO turbojet (envelope; mass per vendor)", "PRP", eng, "VENDOR", mass_kg=11.35, status="ENVELOPE",
+           source="JetCat P1000-PRO data sheet V1.2 (dia 234 mm, 11 kg). Casing taper to the tail cone follows the master envelope: NO VENDOR DRAWING (needed for the tail-cone profile)",
+           layup="vendor part", tol="mount holes per vendor drawing (not available)", bom="P01"))
+    for k, xr in enumerate((xf+0.06, xf+0.30)):
+        ro = c.r_oml(xr)-skin_t["Z4"]
+        A(Part("PRP-10%d" % (k+2), "Engine mount ring %d (Ti-6Al-4V, 2 mm web)" % (k+1), "PRP", band(xr-0.001, xr+0.001, lambda x: c.r_env(xr)+0.0045, lambda x: ro), "TI64", status="DERIVED",
+               source="fuselage thread MR1/MR2 (Ti mount rings), web thickness chosen here to fit the 8 mm engine-bay annulus; mount flexure tabs not defined", layup="Ti-6Al-4V sheet 2.0 mm, chem-milled lightening", tol="+/-0.1 mm bore", bom="T02,T03"))
+    # --- thermal blanket and foil on the casing, tail pipe, aft blanket
+    A(Part("PRP-111", "Casing blanket 4 mm + Ti foil 0.1 mm", "PRP", band(xf, xe, lambda x: c.r_env(x), lambda x: c.r_env(x)+0.0041), "BLANKET", status="DERIVED",
+           source="inlet thread cad_dims.json (blanket 4 mm, foil 0.1 mm, 190 kg/m3); foil lumped into the blanket density", layup="aerogel/ceramic blanket 4 mm, Ti foil 0.1 mm wrap", tol="-", bom="T09"))
+    A(Part("PRP-112", "Tail pipe, Ti 0.8 mm (nozzle exit to aft end)", "PRP", band(xe, L, lambda x: c.r_env(x)-0.0008, lambda x: c.r_env(x)), "TI64", status="DERIVED",
+           source="inlet thread aft_shell_Ti (Ti shell 0.8 mm) re-lofted on the master envelope; fuselage thread instead carries the aft tube in the OML (Z5/Z6): DISAGREEMENT kept, both modelled", layup="Ti-6Al-4V sheet 0.8 mm rolled and welded", tol="+/-0.2 mm", bom="P07"))
+    A(Part("PRP-113", "Tail pipe blanket sleeve 4 mm (option A)", "PRP", band(xe, L, lambda x: c.r_env(x), lambda x: c.r_env(x)+0.004), "BLANKET", status="DERIVED",
+           source="fuel/thermal thread PR #25 (aft shell option A, 10 mm blanket sleeve) / inlet thread 4 mm blanket", layup="blanket 4 mm", tol="-", bom="T91"))
+    # --- firewall
+    xfw = xe-0.01
+    A(Part("PRP-121", "Firewall / heat shield (Ti + ceramic)", "PRP", band(xfw-0.001, xfw+0.001, lambda x: c.r_env(xfw)+0.0041, lambda x: c.r_oml(xfw)-skin_t["Z4"]), "TI64", status="ENVELOPE",
+           source="bill of mass P06 0.30 kg: geometry not defined by any thread; 2 mm Ti ring placeholder", layup="Ti 2 mm + ceramic felt (not modelled)", tol="-", bom="P06"))
+    # --- fuel bladders: 4 compartments between duct and skin, bulkheads 3 mm
+    X0, X1 = 0.30, xf-0.15; edges = np.linspace(X0, X1, 5); bw = 0.003; tduct = 0.0003; cl = 0.0005
+    tsk = skin_t["Z3"]
+    def r_in(x): return c.r_env(x)+tduct+cl
+    def r_out(x): return c.r_oml(x)-(skin_t["Z2"] if x < 1.0 else skin_t["Z3"])-cl
+    for i in range(4):
+        a, b = edges[i]+bw/2, edges[i+1]-bw/2
+        A(Part("FUL-10%d" % (i+1), "Fuel bladder compartment %d (0.20 mm TPU film)" % (i+1), "FUL", band(a, b, r_in, r_out), "TPU", mass_kg=0.442/4, status="DERIVED",
+               source="fuel thread PR #25 (ft_cad.py): annulus between duct and skin, 4 compartments, 3 mm bulkheads; bag film mass from bottom-up F01 (0.442 kg / 4); fuel not included",
+               layup="TPU film 0.20 mm welded seams; zero-ullage", tol="bag-to-shell clearance 0.5 mm", bom="F01"))
+    for i, xb in enumerate(edges):
+        xb = float(np.clip(xb, X0+bw/2, X1-bw/2))
+        A(Part("FUL-11%d" % i, "Compartment bulkhead / frame %d (CFRP 0.4 mm)" % i, "FUL", band(xb-bw/2, xb+bw/2, lambda x: c.r_env(x)+tduct, lambda x: c.r_oml(x)-(skin_t["Z2"] if x < 1.0 else skin_t["Z3"])), "CFRP", status="DERIVED",
+               source="fuel thread bulkheads (3 mm slot, CFRP 0.4 mm skins over foam); modelled as solid slot ring with equivalent density", rho_eq=1550*0.4e-3*2/bw+75*(bw-0.8e-3)/bw, layup="0.4 mm CFRP both faces over 2.2 mm foam", tol="+/-0.3 mm", bom="F06"))
+    c.dims = dict(skin_t=skin_t, hatches=dict(belly=hb, side=hs), fuel_x=(X0, X1), fuel_edges=[float(e) for e in edges])
+    return parts

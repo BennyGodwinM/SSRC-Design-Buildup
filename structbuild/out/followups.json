@@ -1,0 +1,50 @@
+{
+ "canard_bearing": {
+  "part": "SKF 6000 10x26x8 x2 per panel",
+  "C0_N": 1960,
+  "mass_g_each": 18.5,
+  "options": {
+   "L26mm": {
+    "R_out_N": 984.310271467227,
+    "R_in_N": 689.4719857529415,
+    "MS_out": 0.991242047163031,
+    "MS_in": 1.8427550944793962
+   },
+   "L32mm": {
+    "R_out_N": 855.0342741385505,
+    "R_in_N": 560.1959884242649,
+    "MS_out": 1.2923057698180647,
+    "MS_in": 2.4987755008977186
+   }
+  },
+  "mass_delta_kg": 0.068,
+  "note": "4 x 6000 (74 g) replace 4 x 61800 (10 g): +64 g; two 14 g stubs replace the 34 g single shaft (-6 g): +58 g, housings +10 g est.: +0.068 kg total"
+ },
+ "fin_angle": {
+  "F_edge_N": 9357.142857142857,
+  "bond_web_only_MS_noKD": 0.028091603053435055,
+  "bond_web_only_MS_KD": -0.4859541984732825,
+  "bond_channel_area_mm2": 1220.9999999999998,
+  "bond_channel_MS_noKD": 1.6097709923664119,
+  "bond_channel_MS_KD": 0.30488549618320593,
+  "strap_stress_MPa": 168.5971685971686,
+  "strap_MS": 1.0759541984732826,
+  "strap_lap_tau_MPa": 3.161196911196911,
+  "strap_lap_MS": 2.163358778625954,
+  "mass_per_edge_g": 8.381841249999999,
+  "mass_vs_flat_angle_g_per_edge": 5.67862125,
+  "mass_delta_aircraft_kg": 0.022714485
+ },
+ "slip_joint": {
+  "RF_hot_N": 407.7245969225091,
+  "T_ti_bolt_C": 370.14,
+  "T_bmi_bolt_C": 120.0,
+  "Ti_0.4mm_bearing_MS": 1.678278446388512,
+  "BMI_doubler_4ply_bearing_MS": 0.01980602381716423,
+  "BMI_doubler_5ply_bearing_MS": 0.27475752977145573,
+  "BMI_doubler_6ply_bearing_MS": 0.5297090357257468,
+  "doubler_area_m2": 0.02667212162897735,
+  "mass_5ply_g": 5.974555244890926,
+  "mass_6ply_g": 11.949110489781852
+ }
+}

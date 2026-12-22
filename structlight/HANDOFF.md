@@ -27,3 +27,6 @@ Branch same (claude/project-thread-ygzap4, PR #76), F.2 (b0fae18) merged. Run wi
 - `structbuild/`: `BUILD_STRUCTURE.md` (report-ready sections 1-8), `SSRC1_RevF2_Structure_Build.html` (`python3 -m structbuild.build_html`), `figs.py` (figures), `canard_stub.py` (two-HV70 stub shaft/bearing sizing: 61800 bearing fails on the outer position at the 32 mm annulus, needs C0 >= 830 N).
 - Open: sideslip CFD fin load, coupon allowables, lug temperature, proof of adhesive on the fin angles, 6000-class bearing C0 (unverified).
 - Clean after FE runs: `git checkout fuselage wingstruct/out/lc2_fields.json`; fea dirs are gitignored.
+
+### Follow-ups closed (2026-12-22 07:10Z)
+`structbuild/followups.py` -> `out/followups.json`: canard bearing SKF 6000 (C0 1.96 kN, RS listing; +0.068 kg), fin angle channel + 3-ply wrap strap (MS +0.30 with 0.5 peel factor; +0.023 kg), slip joint: the 716-762 MPa bolt-zone value is a point-tie singularity; real thin item is the BMI doubler bearing (MS +0.02) -> 5-ply doubler (MS +0.27, +6 g). Wing-lug unit stack rerun with `UNIT_FAX_SCALE=1.13 UNIT_FLAT_SCALE=1.03 python3 -m joints.unit wing` (stresses +3-8 %, lug T 123 C unchanged). BUILD_STRUCTURE.md Sec. 9 = ground-run fan and cool-down requirement (propulsion lug_temps.json).

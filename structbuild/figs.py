@@ -79,8 +79,8 @@ def fig_canard():
     d = json.load(open("structbuild/out/canard_stub.json")); fig, ax = plt.subplots(figsize=(6.2, 3.2)); Ls = np.linspace(25, 70, 50)
     N, ov = d["N_ult"], d["overhang_m"]*1e3
     ax.plot(Ls, N*(ov+Ls)/Ls, color=BL, lw=2, label="outer bearing reaction"); ax.plot(Ls, N*ov/Ls, color=TE, lw=2, label="inner bearing reaction")
-    ax.axhline(585, color=CO, ls="--", lw=1); ax.text(70, 600, "61800 C0 585 N", color=CO, fontsize=7, ha="right"); ax.axvline(d["L_available_m"]*1e3, color=AM, lw=1.2); ax.text(d["L_available_m"]*1e3+0.5, 1150, "annulus 32 mm", color=AM, fontsize=7)
-    ax.set_xlabel("bearing spacing (mm)"); ax.set_ylabel("ultimate reaction (N)"); ax.legend(frameon=False, fontsize=7); tag(ax, "FIG 3.6", "Canard stub shaft bearing pair (per panel, 0.068 m2)")
+    ax.axhline(585, color=CO, ls="--", lw=1); ax.text(70, 600, "SKF 61800 C0 585 N (fails)", color=CO, fontsize=7, ha="right"); ax.axhline(1960, color=TE, ls="--", lw=1); ax.text(70, 1990, "SKF 6000 C0 1960 N (selected)", color=TE, fontsize=7, ha="right"); ax.axvline(26, color=AM, lw=1.2); ax.text(26.5, 1500, "L = 26 mm in 34 mm annulus", color=AM, fontsize=7); ax.set_ylim(0, 2300)
+    ax.set_xlabel("bearing spacing (mm)"); ax.set_ylabel("ultimate reaction (N)"); ax.legend(frameon=False, fontsize=7); tag(ax, "FIG 3.6", "Canard stub bearing pair reactions (per panel, 0.068 m2)")
     foot(fig, "Source: structbuild/canard_stub.py; N_ult 295 N per panel, overhang 2.4 in (60.8 mm) from the Rev E sizing scaled by area."); fig.tight_layout(rect=(0, 0.03, 1, 1)); fig.savefig(os.path.join(D, "fig3_6_canard_stub.png"), dpi=200); plt.close(fig)
 
 def fig_zones():

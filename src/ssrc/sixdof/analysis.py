@@ -40,3 +40,39 @@ def modes(A):
     real = sorted([e.real for e in ev2 if abs(e.imag) < 1e-6]); out["real_lat"] = real
     if real: out["roll_tau"] = -1.0/real[0] if real[0] < 0 else float("inf"); out["spiral"] = real[-1]
     return out
+
+# ---------------------------------------------------------------------------------------------------------------- loop margins from the nonlinear sim
+def loop_margins(M, h, fuel, loop="pitch", amp_deg=0.15, T0=16.0, settle=6.0, dt=0.0025, unc=None, ctrl_kw=None):
+    """Middlebrook break at the SAS output (canard command for pitch, antisymmetric elevon command for roll/yaw): multisine injection d, return ratio L(jw) = -Uc/Up
+    measured in the full nonlinear 6-DOF with sensors lags, notch, delay, servo dynamics and rate limits in the loop (no noise/turbulence).  Small amplitude keeps servos off their limits."""
+    from .ctrl import Hold, Cmd, SAS
+    ns = [2, 3, 4, 6, 8, 11, 15, 20, 27, 36, 48, 64, 84, 110, 145, 190, 250, 330, 420, 520, 640]
+    ns = [n for n in ns if 2*np.pi*n/T0 < 0.8*np.pi/dt/2*1.0 and 2*np.pi*n/T0 < 330.0]; w = 2*np.pi*np.array(ns)/T0; ph0 = np.random.default_rng(5).uniform(0, 2*np.pi, len(w))
+    ctrl = Hold(sas=SAS(**(ctrl_kw or {})), cmd=Cmd(), M_target=None); sim = Sim(ctrl=ctrl, dt=dt, noise=False, unc=unc); tr = sim.init_flight(M, h, fuel); ctrl.thr = tr["thr"]
+    amp = np.radians(amp_deg)/np.sqrt(len(w))*2.0; key = "dc" if loop == "pitch" else "da"; store = {"uc": [], "up": []}
+    def inj(t, o):
+        d = 0.0
+        if t >= settle: d = float(np.sum(amp*np.sin(w*(t-settle)+ph0)*(1.0/np.maximum(1.0, w/30.0))))
+        store["uc"].append(o[key]); o[key] = o[key]+d; store["up"].append(o[key]); return o
+    ctrl.loop_inject = inj; n = int((settle+T0)/dt); sim._prime()
+    for i in range(n): sim.step()
+    uc = np.array(store["uc"]); up = np.array(store["up"]); t = np.arange(len(uc))*dt; m = t >= settle; tt = t[m]-settle; uc = uc[m]; up = up[m]
+    bias = np.mean(uc); L = []
+    for wk in w:
+        e = np.exp(-1j*wk*tt); Uc = np.sum((uc-bias)*e); Up = np.sum((up-np.mean(up))*e); L.append(-Uc/Up)
+    L = np.array(L); mag = np.abs(L); ph = np.unwrap(np.angle(L)); S = np.abs(1.0/(1.0+L))
+    out = dict(w=w.tolist(), mag=mag.tolist(), phase_deg=np.degrees(ph).tolist(), Ms=float(S.max()), Ms_w=float(w[np.argmax(S)]), min_dist=float(np.min(np.abs(1+L))))
+    # classical margins on the interpolated response (crossings of |L|=1 and phase = -180 mod 360)
+    lw = np.log(w); lm = np.log(mag); pm = None; wc = None
+    for k in range(len(w)-1):
+        if (lm[k] > 0) != (lm[k+1] > 0):
+            f = lm[k]/(lm[k]-lm[k+1]); wc_ = float(np.exp(lw[k]+f*(lw[k+1]-lw[k]))); p_ = float(np.degrees(np.angle(np.exp(1j*(ph[k]+f*(ph[k+1]-ph[k])))))); pm_ = 180.0+p_ if p_ < 0 else p_-180.0
+            pm = pm_ if pm is None else min(pm, pm_); wc = wc_ if wc is None else wc
+    gm_up = gm_dn = None
+    for k in range(len(w)-1):
+        a, b = np.degrees(ph[k]) % 360, np.degrees(ph[k+1]) % 360
+        if (a-180)*(b-180) < 0 and abs(a-b) < 180:
+            f = (180-a)/(b-a); mg = float(np.exp(lm[k]+f*(lm[k+1]-lm[k]))); db = -20*np.log10(mg)
+            if mg < 1: gm_up = db if gm_up is None else min(gm_up, db)
+            else: gm_dn = -db if gm_dn is None else min(gm_dn, -db)
+    out.update(PM_deg=pm, wc=wc, GM_up_dB=gm_up, GM_dn_dB=gm_dn); return out

@@ -7,8 +7,8 @@ from .aero import DEG
 from ..atmos import G0
 
 def wrap(a): return (a+math.pi) % (2*math.pi)-math.pi
-DEFAULT = dict(h_dash=4000.0, M_dash=1.2, dash_time=12.0, M_dash_min=1.02, V_R=58.0, theta_rot_deg=9.0, V_climb=100.0, M_climb=0.80, x_td=1800.0, V_app=64.0, gs_deg=4.0,
-               iaf_dist=9000.0, h_fl=6.0, tau_flare=1.2, phi_max_dash=15.0, phi_max_turn=50.0, phi_max_final=25.0, t_brake=2.0, speed_cap_M=0.82, V_fin=75.0)
+DEFAULT = dict(h_dash=4000.0, M_dash=1.2, dash_time=12.0, M_dash_min=1.02, V_R=58.0, theta_rot_deg=9.0, V_climb=100.0, M_climb=0.80, x_td=1800.0, V_app=64.0, gs_deg=4.5,
+               iaf_dist=4000.0, h_fl=9.0, tau_flare=1.2, phi_max_dash=15.0, phi_max_turn=60.0, phi_max_final=25.0, t_brake=2.0, speed_cap_M=0.62, V_fin=75.0)
 
 class Autopilot:
     def __init__(self, sas=None, **kw):
@@ -16,7 +16,7 @@ class Autopilot:
         self.psi_c = 0.0; self.h_c = 0.0; self.thr = 0.0; self.gear = 1.0; self.nzc = 1.0; self.mark = {}; self.td_marks = None; self.theta_c = 0.0; self.bank_dir = 1.0; self.dash_done = False
     def set(self, ph, t, nav=None):
         self.phase = ph; self.t_phase = t; self.events.append((t, ph)); self.ithr = 0.0
-        if nav: self.mark[ph] = dict(t=t, x=nav["x"], y=nav["y"], h=nav["h"], V=nav["Vt"])
+        if nav: self.mark[ph] = dict(t=t, x=nav["x"], y=nav["y"], h=nav["h"], V=nav["Vt"], fuel=nav["fuel"])
     def atmos_a(self, h): return math.sqrt(1.4*287.053*(288.15-0.0065*min(max(h, 0), 11000)))
     def step(self, t, dt, s, nav):
         P = self.P; V = max(nav["Vt"], 1.0); h = nav["h"]; M = s["M"]; ph = self.phase; wow = nav["wow"] > 0.5; psi = nav["psi"]; y = nav["y"]; x = nav["x"]
@@ -43,7 +43,8 @@ class Autopilot:
             iaf = (P["x_td"]+P["iaf_dist"], 0.0); hdg_c = math.atan2(iaf[1]-y, iaf[0]-x); phi_max = P["phi_max_turn"]
             if ph == "return" and math.hypot(iaf[0]-x, iaf[1]-y) < 4500.0 or (ph == "return" and wrap(math.pi-psi) < math.radians(40)): pass
         if ph in ("final", "flare", "rollout"):
-            hdg_c = math.pi+max(min(0.0009*y, 0.30), -0.30); phi_max = P["phi_max_final"]
+            hdg_c = math.pi+max(min(0.0015*y, 0.70), -0.70); phi_max = P["phi_max_final"]
+        self.dbg = (ph, hdg_c, psi, y)
         phi_c = max(min(1.2*wrap(hdg_c-psi), math.radians(phi_max)), -math.radians(phi_max)); pmax = math.radians(30.0 if M < 0.5 else 60.0)
         # ------------------------------------------------------------ vertical and speed
         if ph == "climb":
@@ -64,12 +65,12 @@ class Autopilot:
             if M < P["speed_cap_M"]: self.set("return", t, nav)
         elif ph in ("return", "descent"):
             iaf = (P["x_td"]+P["iaf_dist"], 0.0); dist = math.hypot(iaf[0]-x, iaf[1]-y); h_iaf = math.tan(P["gs_deg"]*DEG)*P["iaf_dist"]+0.0
-            Vt = min(P["speed_cap_M"]*a_snd, 150.0) if h > 1800.0 else P["V_fin"]+10.0; h_prof = max(h_iaf+0.0, 0.0)
+            Vt = P["speed_cap_M"]*a_snd if h > 1500.0 else P["V_fin"]+10.0; h_prof = max(h_iaf+0.0, 0.0)
             # descend at up to -8 deg until profile altitude reached
-            gamma_c = min(max((h_iaf+120.0-h)/(6.0*V), -0.14), 0.05)
+            h_des = h_iaf+60.0+max(0.0, dist-2500.0)*math.tan(5.5*DEG); gamma_c = min(max((h_des-h)/(6.0*V), -0.14), 0.05)
             thr = 0.0 if V > Vt else None
             if thr is None: thr = min(max(0.35+0.04*(Vt-V), 0.0), 1.0)
-            if dist < 1500.0 and h < h_iaf+500.0 and abs(wrap(math.pi-psi)) < math.radians(35): self.set("final", t, nav)
+            if dist < 3000.0 and h < h_iaf+1000.0 and abs(wrap(math.pi-psi)) < math.radians(75): self.set("final", t, nav)
             self.set("descent", t) if ph == "return" and h < 3000.0 else None
         elif ph == "final":
             Vt = P["V_app"]+ (0.0); d_td = x-P["x_td"]; h_gs = math.tan(P["gs_deg"]*DEG)*d_td; e_h = h_gs-h
@@ -78,7 +79,7 @@ class Autopilot:
             if d_td < 6000.0: o["gear"] = 1.0
             if h < P["h_fl"]: self.set("flare", t, nav)
         elif ph == "flare":
-            Vt = P["V_app"]; hd_c = -(h+0.2)/P["tau_flare"]*0.5-0.1; gamma_c = max(min(hd_c/V, 0.0), -0.12); thr = 0.0 if h < 3.0 else min(max(0.25+0.05*(Vt-V), 0.0), 1.0); o["gear"] = 1.0
+            Vt = P["V_app"]; hd_c = -(0.30*h+0.25); gamma_c = max(min(hd_c/V, 0.0), -0.12); thr = 0.0 if h < 3.0 else min(max(0.25+0.05*(Vt-V), 0.0), 1.0); o["gear"] = 1.0
             if wow: self.set("rollout", t, nav); self.td_marks = dict(t=t, V=V, sink=-nav["vD"], theta=math.degrees(nav["theta"]), phi=math.degrees(nav["phi"]), x=x, y=y, psi=math.degrees(psi))
         elif ph == "rollout":
             thr = 0.0; o["gear"] = 1.0
@@ -86,7 +87,7 @@ class Autopilot:
             nom = self.sas.nom; mp = nom.mass_props(nav["fuel"]); b = self.sas.trim_bias(0.12, 800.0, mp["x_cg"], mp["m"])
             o["dc"] = b+0.0-1.5*max(th-0.0, 0.0)-0.4*s["q"]; o["dsym"] = 0.3*min(max(th, 0.0), 0.3)
             o["steer"] = float(min(max(0.9*wrap(math.pi-psi)+0.004*y-0.25*s["r"], -0.3), 0.3)*(20.0/max(V, 20.0))**2) if V < 45 else 0.0
-            o["brake"] = 1.0 if (t-self.t_phase > P["t_brake"] and nav["Vg"] < 50.0 and wow) else 0.0
+            o["brake"] = 1.0 if (t-self.t_phase > P["t_brake"] and wow) else 0.0
             if nav["Vg"] < 1.0 and wow: self.set("done", t, nav)
             o["thr"] = 0.0; return o
         if ph == "done": o["thr"] = 0.0; o["brake"] = 1.0; return o

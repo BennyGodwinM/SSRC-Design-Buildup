@@ -19,6 +19,7 @@ class SAS:
         self.T = {k: np.array(v) for k, v in self.t.items() if k in ("M", "qp", "ql", "pitch", "lat")}
         self.lim_on, self.yaw_on, self.pitch_on, self.roll_on = lim_on, yaw_on, pitch_on, roll_on
         # no-rudder yaw gains (design q, Kr, Kay): takeoff, landing from norudderCFD (mean of +-Cn_da cases)
+        d = json.load(open(os.path.join(ROOT, 'sixdof', 'lat_design.json'))); o = sorted(d.values(), key=lambda v: v['q']); self.lat = dict(q=[v['q'] for v in o], Kp=[v['g'][0] for v in o], Kip=[v['g'][1] for v in o], Kr=[v['g'][2] for v in o]); self.dash_yaw = True
         self.yaw = dict(M=[0.25, 0.28, 0.6, 0.8], G=[[2.52, 0.0], [1.54, 0.06], [0.0, 0.0], [0.0, 0.0]], q=[4433.0, 5551.0, 5551.0, 5551.0])
         self.reset()
     def reset(self):
@@ -28,6 +29,11 @@ class SAS:
         gp = np.array([np.interp(Mc, Ms, self.T["pitch"][:, j]) for j in range(3)])*np.interp(Mc, Ms, self.T["qp"])/qq
         gl = np.array([np.interp(Mc, Ms, self.T["lat"][:, j]) for j in range(4)])*np.interp(Mc, Ms, self.T["ql"])/qq
         Gy = np.array([np.interp(Mc, self.yaw["M"], [g[j] for g in self.yaw["G"]]) for j in range(2)])*np.interp(Mc, self.yaw["M"], self.yaw["q"])/qq
+        # lateral (no rudder, differential elevon): gains designed on the sim's own linearisation (latdesign.py), interpolated in log q of the design points
+        ld = self.lat; lq = np.log(max(q, ld["q"][0])); g3 = [float(np.interp(lq, np.log(ld["q"]), ld[k])) for k in ("Kp", "Kip", "Kr")]
+        fy = 1.0 if M < 0.95 else (0.0 if M > 1.05 or not self.dash_yaw else 1.0)
+        if self.dash_yaw is False: fy = 1.0 if M < 0.9 else (0.0 if M > 1.0 else (1.0-M)/0.1)
+        gl = np.array([g3[0], g3[1], 0.0, 0.0]); Gy = np.array([g3[2]*fy, 0.0])
         return gp, gl, Gy
     def trim_bias(self, M, q, xcg, m, alpha_hat=0.0):
         """analytic canard bias for 1 g from the nominal model (linearised about alpha = 0)"""
@@ -50,7 +56,9 @@ class SAS:
             self.lim_flag = a > 8*DEG
         out["dc"] = dc; out["dsym"] = ds
         pc = min(max(4.0*(phi_c-nav["phi"]), -pmax), pmax) if phi_c is not None else p_c
-        self.xip = min(max(self.xip+dt*(s["p"]-pc), -3.0), 3.0) if active else self.xip
+        satd = abs(pc) >= pmax-1e-9 if phi_c is not None else False
+        if active and not satd: self.xip += dt*(s["p"]-pc)
+        self.xip = min(max(self.xip*(1.0-0.01*dt), -1.0), 1.0)                    # leak 0.01/s as in the design model, clamp, freeze while the rate command saturates
         da = -self.nt["a"].step(Kp*(s["p"]-pc)+Kip*self.xip, dt) if self.roll_on else 0.0
         self.xw += dt*(s["r"]-self.xw)/TAU_W
         if self.yaw_on: da += self.nt["r"].step(Gy[0]*(s["r"]-self.xw)-Gy[1]*s["ay"], dt)       # da = -(g2 r_wo + g3 ay), g2 < 0 (norudderCFD)

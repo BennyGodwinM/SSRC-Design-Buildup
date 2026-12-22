@@ -24,7 +24,9 @@ class Veh:
         self.dm = u.get("dm_kg", 0.0)                       # mass error (kg), dry-mass tolerance
     # ---- mass properties by fuel mass
     def mass_props(self, fuel_kg):
-        f = min(max(fuel_kg/self.fuel_full, 0.0), 1.0); o = {k: float(np.interp(f, self.fg, v)) for k, v in self.mt.items()}
+        f0 = max(fuel_kg/self.fuel_full, 0.0); f = min(f0, 1.0); o = {k: float(np.interp(f, self.fg, v)) for k, v in self.mt.items()}
+        if f0 > 1.0:                                   # what-if: more fuel than the tank holds (linear extrapolation of the last table segment)
+            for k, v in self.mt.items(): o[k] += (f0-1.0)*(v[-1]-v[-2])/(self.fg[-1]-self.fg[-2])
         o["m"] += self.dm; o["x_cg"] += self.dx_cg; return o
     def row(self, M):
         Mc = min(max(M, self.Mg[0]), self.Mg[-1]); j = int(np.searchsorted(self.Mg, Mc)); j = min(max(j, 1), len(self.Mg)-1); w = (Mc-self.Mg[j-1])/(self.Mg[j]-self.Mg[j-1])

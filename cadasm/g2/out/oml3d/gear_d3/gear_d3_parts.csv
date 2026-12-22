@@ -8,8 +8,8 @@ MG-112,clip-on 3:1 lenticular leg fairing 54 x 18,CUSTOM,0.02,"foam core + 1 ply
 MG-111,"oleo internals: gland, piston, seals, gas valve, torque link, fork",CUSTOM+COTS seals,0.055,"O-rings/PTFE seals COTS, Schrader-type 1.0 mm valve, torque link 2 mm 7075 plate; 0.055 each side (0.11 pair per gear thread)"
 MG-106,down-lock strut + 7075 clevis,CUSTOM,0.04,booked by structure thread
 MG-107,over-centre latch pawl + limit switch,CUSTOM,0.012,COTS micro limit switch; pawl machined
-MG-108,well door 62 x 62 x 0.6 CFRP,CUSTOM,0.0075,sandwich 1.6 mm (2 plies + 1 mm Rohacell each face as sheet MG-108); 3 mm under the wheel
-MG-109,slot door 25 x 40 x 0.6 CFRP,CUSTOM,0.003,sandwich 1.6 mm
+MG-108,well door 64 x 64 x 1.6 CFRP sandwich,CUSTOM,0.0075,sandwich 1.6 mm (2 plies + 1 mm Rohacell each face as sheet MG-108); 3 mm under the wheel
+MG-109,slot door 25 x 40 x 1.6 CFRP sandwich,CUSTOM,0.003,sandwich 1.6 mm
 MG-113,"down-lock hard stop (steel block on the knuckle, vertical-impact couple reverses)",CUSTOM,0.005,"gear review: over-centre toggle alone is not enough; 4340 block + 2 x M2, adds +0.005 kg"
 MG-114,"pivot bond doubler (x 1.74 ring, 58 N.m + 578 N)",CUSTOM,0.01,gear review +0.010 kg: 3 plies CFRP bonded under the saddle
 MG-115,"external belt band 360 deg, x 1.74, 0.8 x 20 mm (7075 or Ti; one per airframe)",CUSTOM,0.045,structure 10.16: carries the 578 N point load on a 0.4 mm shell with no room for an internal ring; flush in a joggle (see report); 7075 0.026 kg or Ti-6Al-4V 0.041 kg + adhesive; booked +0.045 kg

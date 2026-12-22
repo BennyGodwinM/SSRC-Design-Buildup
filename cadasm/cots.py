@@ -65,9 +65,31 @@ RULES = [
  (r"AVN-", dict(s="COTS", pn=NOPN, p="bought", a="")),
 ]
 
+G2_RULES = [
+ (r"GER-10[1236]|GER-10[3]", dict(s="CUSTOM", pn="", p="lathe/mill in a workshop: 7075-T6 tube 18 x 1.5 (stock), Ti-6Al-4V tube 12 x 1.5 (stock), 7075 knuckle block and down-lock strut; see sheet D-G2-GEAR-02", a="COTS tube stock; no COTS oleo found for 25 kg")),
+ (r"GER-104", dict(s="COTS", pn="JP Hobby JP50MMWBS 50 mm wheel with brake (width, load and spin rating not published: verify, test 36,800 rpm)", p="bought; custom 4340 axle stub", a="")),
+ (r"GER-105", dict(s="COTS+CUSTOM", pn="KST X10 Pro servo (25 g, 10.5 kg.cm at 7.4 V)", p="bought servo; crank and toggle link machined from 7075", a="")),
+ (r"GER-107", dict(s="CUSTOM", pn="COTS micro limit switch (PN not in sources)", p="pawl machined from 4340 plate", a="")),
+ (r"GER-10[89]", dict(s="CUSTOM", pn="", p="CFRP/Rohacell sandwich door on a flat plate, 2 hinge knuckles", a="")),
+ (r"GER-110", dict(s="CUSTOM", pn="", p="Ti-6Al-4V 1.0 mm sheet formed to the skin radius, job-shop waterjet then hand-formed", a="")),
+ (r"GER-111", dict(s="CUSTOM", pn="COTS O-rings, PTFE band and Schrader-type valve (PN not in sources)", p="turned parts + COTS seals", a="")),
+ (r"GER-11[2]", dict(s="CUSTOM", pn="", p="foam core + 1 ply glass, snap-on", a="")),
+ (r"GER-11[34]|GER-117", dict(s="CUSTOM", pn="", p="steel block (113) / CFRP laminate bonded to the skin (114, 117)", a="")),
+ (r"GER-115", dict(s="CUSTOM", pn="", p="7075 or Ti strip 0.8 x 20 mm rolled, spliced with a bonded lap and two rivets; flush in a 0.8 mm skin joggle", a="")),
+ (r"GER-116", dict(s="COTS", pn="PTFE-lined bronze flanged bushing 12 x 14 x 10 (family ASSUMED)", p="bought; pressed in", a="")),
+ (r"GER-51[12]|GER-703", dict(s="CUSTOM", pn="", p="CFRP 0.6 mm in a printed mould, 5:1 ramps", a="")),
+ (r"GER-701", dict(s="CUSTOM", pn="", p="PA12 or CFRP flat housing; COTS chute canopy to be selected", a="")),
+ (r"AVN-SV[IO][RL]", dict(s="COTS", pn="KST X10 Pro (30 x 10 x 33.5 mm, 25 g, 1.13 N.m at 8.4 V; robu.in datasheet)", p="bought", a="")),
+ (r"AVN-HSH|AVN-SPN", dict(s="CUSTOM", pn="", p="Al foil over aerogel strip (HSH) / glass layup (SPN)", a="")),
+ (r"WNG-5\d1", dict(s="CUSTOM", pn="", p="co-bonded 16-ply CFRP patch inside the wing upper skin", a="")),
+ (r"FIN-[12]0[34]", dict(s="CUSTOM", pn="", p="rudder panel, same process as the fin, 2 hinges", a="")),
+]
+
 def annotate(parts):
+    import os
+    rules = (G2_RULES+RULES) if os.environ.get("SSRC_REV", "").startswith("G2") else RULES
     for p in parts:
-        for rx, d in RULES:
+        for rx, d in rules:
             if re.match(rx, p.pid):
                 p.sourcing, p.pn, p.process, p.alt = d["s"], d["pn"], d["p"], d["a"]; break
         else:

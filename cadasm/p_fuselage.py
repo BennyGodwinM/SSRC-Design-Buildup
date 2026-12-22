@@ -105,10 +105,10 @@ def build(c):
     A(Part("PRP-121", "Firewall / heat shield (Ti + ceramic)", "PRP", band(xfw-0.001, xfw+0.001, lambda x: c.r_env(xfw)+0.0041, lambda x: c.r_oml(xfw)-skin_t["Z4"]), "TI64", status="ENVELOPE",
            source="bill of mass P06 0.30 kg: geometry not defined by any thread; 2 mm Ti ring placeholder", layup="Ti 2 mm + ceramic felt (not modelled)", tol="-", bom="P06"))
     # --- fuel bladders: 4 compartments between duct and skin, bulkheads 3 mm
-    X0, X1 = 0.30, xf-0.15; edges = np.linspace(X0, X1, 5); bw = 0.003; tduct = 0.0003; cl = 0.0005
+    X0, X1 = (0.08, xf-0.08) if c.isG2 else (0.30, xf-0.15); edges = np.linspace(X0, X1, 5); bw = 0.003; tduct = 0.0003; cl = 0.0005
     tsk = skin_t["Z3"]
-    def r_in(x): return c.r_env(x)+tduct+cl
-    def r_out(x): return c.r_oml(x)-(skin_t["Z2"] if x < 1.0 else skin_t["Z3"])-cl
+    def r_in(x): return c.r_env(x)+(0.0006+0.0005 if c.isG2 else tduct+cl)
+    def r_out(x): return c.r_oml(x)-(0.0020 if c.isG2 else (skin_t["Z2"] if x < 1.0 else skin_t["Z3"])+cl)
     for i in range(4):
         a = edges[i]+(bw if i == 0 else bw/2); b = edges[i+1]-(bw if i == 3 else bw/2)
         A(Part("FUL-10%d" % (i+1), "Fuel bladder compartment %d (0.20 mm TPU film)" % (i+1), "FUL", band(a, b, r_in, r_out), "TPU", mass_kg=0.442/4, status="DERIVED",

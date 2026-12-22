@@ -27,6 +27,7 @@ def plane_sections(parts, axis, val, ids=None):
         for f in r.Faces():
             try: v, t = f.tessellate(0.00025, 0.3)
             except Exception: continue
+            if len(v) == 0: continue
             V = np.array([[q.x, q.y, q.z] for q in v]); 
             if axis == "y": uv = V[:, [0, 2]]
             else: uv = V[:, [1, 2]]

@@ -4,7 +4,7 @@ import cadquery as cq
 from . import p_fuselage, p_aero, p_sys
 from .ctx import ROOT
 
-OUT = os.path.join(ROOT, "cadasm", "out")
+OUT = os.path.join(ROOT, "cadasm", "out_g2" if os.environ.get("SSRC_REV", "").startswith("G2") else "out")
 COLORS = dict(FUS=(0.82, 0.84, 0.88), INL=(0.45, 0.55, 0.75), PRP=(0.85, 0.35, 0.2), WNG=(0.31, 0.55, 1.0), CAN=(0.17, 0.77, 0.66), FIN=(0.61, 0.53, 0.96), GER=(0.35, 0.35, 0.38), FUL=(0.96, 0.65, 0.14), AVN=(0.94, 0.4, 0.3))
 
 def bom_rows():
@@ -15,14 +15,14 @@ def bom_rows():
 def all_parts(c, timing=None):
     import time
     parts = []
-    for name, fn in (("fuselage", lambda: p_fuselage.build(c)), ("wing", lambda: p_aero.wing(c)), ("canard", lambda: p_aero.canard(c)), ("fins", lambda: p_aero.fins(c)),
+    for name, fn in (("fuselage", lambda: p_fuselage.build(c)), ("wing", lambda: p_aero.wing(c)), ("canard", lambda: p_aero.canard(c)), ("fins", lambda: (__import__("cadasm.p_g2", fromlist=["x"]).fins_g2(c) if c.isG2 else p_aero.fins(c))),
                      ("gear", lambda: p_sys.gear(c)), ("wing root frames", lambda: p_sys.wing_root_frames(c)), ("avionics", lambda: p_sys.avionics(c))):
         t = time.time(); parts += fn()
         if timing is not None: timing[name] = round(time.time()-t, 1)
     # design intent: foam is pocketed for the wing servos
     servos = [p for p in parts if p.pid.startswith(("AVN-SVI", "AVN-SVO"))]
     for p in parts:
-        if p.pid.startswith(("WNG-141", "WNG-241")):
+        if p.pid.startswith(("WNG-141", "WNG-241", "WNG-180", "WNG-280")):
             for sv in servos:
                 if (p.pid[4] == "1") == (sv.pid[-1] == "R"): p.shape = p.shape.cut(sv.shape)
     shafts = {p.pid[4]: p for p in parts if p.pid.startswith("CAN-") and p.pid.endswith("03")}
@@ -43,7 +43,8 @@ def all_parts(c, timing=None):
                     if q.pid in ("FUS-401", "FUS-402", "FUS-403"): p.shape = p.shape.cut(q.shape)
         v1 = sum(p.volume() for p in parts if p.pid.startswith("FUL-10"))
         # usable fuel volume: bag volume minus 3 % unusable (ASSUMED), Jet-A 0.80 kg/L
-        c.g0_fuel = dict(bag_annulus_L_before_cuts=v0*1e3, bag_annulus_L_after_cuts=v1*1e3, usable_L=v1*1e3*0.97, kg_jetA=v1*1e3*0.97*0.80, kg_needed=c.P.get("fuel_kg", 5.5))
+        _fp = [p for p in parts if p.pid.startswith("FUL-10")]; _cx = sum(p.volume()*p.shape.val().Center().x for p in _fp)/sum(p.volume() for p in _fp)
+        c.g0_fuel = dict(centroid_x_m_full_bag=_cx, bag_annulus_L_before_cuts=v0*1e3, bag_annulus_L_after_cuts=v1*1e3, usable_L=v1*1e3*0.97, kg_jetA=v1*1e3*0.97*0.80, kg_needed=c.P.get("fuel_kg", 5.5))
     from . import cots; cots.annotate(parts)
     ids = [p.pid for p in parts]; assert len(ids) == len(set(ids)), [i for i in ids if ids.count(i) > 1]
     return parts

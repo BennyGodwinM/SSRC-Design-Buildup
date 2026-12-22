@@ -13,3 +13,8 @@ Next: rig-measure reheat ratio and rpm/EGT rating on a P1000/P550 (PR #82 rig pl
 - Lite P1000 does not close (25.55 kg). Custom 0.85 core + rating: 23.6 kg, $294k, 64 months.
 - Slim-fuselage drag credit from PR #74 survey removed by default (hidden 8 % for single engines); `body_credit` flag restores it.
 - Open: reheat model validated only to -8 % (J85) / -25 % (TJ-90); Reynolds loss extrapolated above 8 km; 4 % rating needs a replacement controller; P550 altitude envelope unstated; six-DOF not re-run; TJ40 engine-out yaw authority unverified.
+
+## Round 3 (P550 + reheat preliminary design)
+- Scripts: `prelim_p550.py` (dash vs Tt7 x rating, burner geometry, liner transient, bottom-up mass, MTOW allocation -> out/p550.json, figs/figP1-4), `p550_accel.py` (M0.8-1.1 acceleration at 9 km, reheat on-time, no-rating options, closed-form gain check, Larson-Miller -> out/p550b.json; needs mission/out/tables_hi.npz built by mission_model_hi), `build_report_p550.py` -> REPORT_P550_PRELIM.md and SSRC1_P550_Reheat_Prelim_Design.html.
+- Result: coolest T with P(dash 9 km) >= 90 % is ~1950 K with 6 % rating (none with 4 %); design 2000 K + 6 %: 94 % at 9 km. Honest MTOW 24.1 kg P50 (45 s reheat, 3.4 kg bottom-up module, relight 0.3, own ECU 0.25), P(<=25 kg) 72 %, joint ~68 %.
+- Open: burner efficiency at this size, rating on a locked ECU, film-cooling bleed cost, six-DOF not re-run, workbook not extended with round-3 sheets.

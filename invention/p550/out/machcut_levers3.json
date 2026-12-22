@@ -1,0 +1,22 @@
+{
+ "G 3.4:1 ramps (plateau and section unchanged)": {
+  "SM10": 300.2,
+  "SM25": 181.4
+ },
+ "H 5:1 ramps (plateau and section unchanged)": {
+  "SM10": 253.7,
+  "SM25": 146.1
+ },
+ "I 7:1 ramps": {
+  "SM10": 239.7,
+  "SM25": 133.0
+ },
+ "J 5:1 ramps, plateau 0.10 m aft": {
+  "SM10": 233.1,
+  "SM25": 128.4
+ },
+ "K 5:1 ramps, plateau 0.10 m fwd": {
+  "SM10": 294.9,
+  "SM25": 169.8
+ }
+}

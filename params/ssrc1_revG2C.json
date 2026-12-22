@@ -85,7 +85,7 @@
   "excrescence_frac": 0.08
  },
  "mass_kg": {
-  "fuel": 4.9
+  "fuel": 4.95
  },
  "cg_frac_L": 0.585,
  "mass_model": {
@@ -454,7 +454,7 @@
  "revF": {
   "sL": 0.8928571428571429,
   "sS": 0.8,
-  "fuel_kg": 4.9,
+  "fuel_kg": 4.95,
   "main_x_m": 1.67,
   "levers": [
    "S1",

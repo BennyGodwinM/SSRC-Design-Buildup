@@ -24,17 +24,21 @@ def blister(c, cx, cy, cz, dx, dy, dz, t=0.0006):
 
 def gear(c):
     """Rev F retractable gear (gear_f, PR #81, concept H): nose x 0.30 m retracting forward, mains x 2.08 m in external blisters on the wing-root frames, H 0.26 m."""
-    g = _gear_f(); P = []; A = P.append; xm, xn, H, ym = g["xm"], g["xn"], g["H"], g["ym"]
-    src = "gear_f/out/geom_f.json 'chosen' (PR #81): xm %.2f, xn %.2f, H %.2f, ym %.2f; wheel and unit sizes from concept H (gear_f/HANDOFF.md)" % (xm, xn, H, ym)
+    import json, os
+    from .ctx import ROOT
+    st = json.load(open(os.path.join(ROOT, "cadasm", "stations.json"))); g = _gear_f(); P = []; A = P.append
+    xm = st["xm_override"] if st["xm_override"] else c.m["cg"]["x_dash_m"]+st["xm_offset_from_cg"]
+    xn, H, ym = g["xn"], g["H"], g["ym"]
+    src = "gear_f/out/geom_f.json 'chosen' (PR #81): xn %.2f, H %.2f, ym %.2f; main x %.3f = dash CG %.3f + %.3f (cadasm/stations.json, parametric); sizes from concept H" % (xn, H, ym, xm, c.m["cg"]["x_dash_m"], xm-c.m["cg"]["x_dash_m"])
     rw, ww = 0.04125, 0.030; rn, wn = 0.025, 0.020
-    zax = -(H-rw); yroot = 0.14
+    zax = -(H-rw); yroot = 0.15
     for i, sg in enumerate((1, -1)):
         s_ = "R" if sg > 0 else "L"
         A(Part("GER-%d01" % (i+1), "Main leg %s (CFRP tube 15 mm OD x 2 mm)" % s_, "GER", tube((xm, sg*yroot, -0.083), (xm, sg*ym, zax), 0.015), "CFRP", status="DERIVED", source=src+"; tube size from concept H", layup="COTS CFRP tube 15 x 2 mm cut to length + end fittings", tol="length +/-0.5 mm", bom="G01"))
         A(Part("GER-%d02" % (i+1), "Main brake wheel %s (82.5 mm)" % s_, "GER", wheel(xm, sg*(ym+ww/2+0.001), zax, rw, ww), "VENDOR", mass_kg=0.14, status="ENVELOPE", source=src+"; wheel+tire+magnetic brake envelope", layup="vendor", tol="-", bom="G03,G04"))
         A(Part("GER-40%d" % (i+1), "Main retract unit %s (JP Hobby ER-150, envelope)" % s_, "GER", cq.Workplane("XY").box(0.075, 0.040, 0.045).translate((xm, sg*yroot, -0.06)), "VENDOR", mass_kg=0.144, status="ENVELOPE", source="gear_f concept H: JPH-ER-150 144 g; box size ASSUMED (no drawing in sources)", layup="vendor", tol="-", bom="G05"))
         A(Part("GER-50%d" % (i+1), "Main gear blister %s (CFRP, 0.30 x 0.10 x 0.09 m)" % s_, "GER", blister(c, xm, sg*(0.12+0.05), -0.07, 0.30, 0.10, 0.09), "CFRP", mass_kg=0.5*0.132, status="ENVELOPE", source="gear_f: external blister on the wing-root frames, shape not published; box chosen here", layup="CFRP 0.6 mm hand layup", tol="-", bom="G06"))
-    A(Part("GER-301", "Nose leg (CFRP tube 10 mm, forward-retracting)", "GER", tube((xn, 0, -0.11), (xn, 0, -(H-rn)), 0.010), "CFRP", status="DERIVED", source=src, layup="CFRP tube + custom fork", tol="-", bom="G07"))
+    A(Part("GER-301", "Nose leg (CFRP tube 10 mm, forward-retracting)", "GER", tube((xn, 0, -0.11), (xn, 0, -(H-2*rn)), 0.010), "CFRP", status="DERIVED", source=src, layup="CFRP tube + custom fork", tol="-", bom="G07"))
     A(Part("GER-302", "Nose wheel (50 mm)", "GER", wheel(xn, 0, -(H-rn), rn, wn), "VENDOR", mass_kg=0.05, status="ENVELOPE", source=src, layup="vendor", tol="-", bom="G07"))
     A(Part("GER-403", "Nose retract unit (JP Hobby ER-150, envelope)", "GER", cq.Workplane("XY").box(0.075, 0.040, 0.045).translate((xn, 0, -0.085)), "VENDOR", mass_kg=0.144, status="ENVELOPE", source="gear_f concept H; box size ASSUMED", layup="vendor", tol="-", bom="G08"))
     A(Part("GER-503", "Nose gear bay fairing (x %.2f-%.2f m)" % (g["bay_lo"], g["bay_hi"]), "GER", blister(c, 0.5*(g["bay_lo"]+g["bay_hi"]), 0, -(c.r_oml(xn)+0.0), g["bay_hi"]-g["bay_lo"], 0.045, 0.075), "CFRP", mass_kg=0.04, status="ENVELOPE", source="gear_f bay 0.04-0.34 m; blister shape not published (CFD needed)", layup="CFRP 0.6 mm", tol="-", bom="G09"))
@@ -44,9 +48,9 @@ def wing_root_frames(c):
     P = []; w = c.w; zt = zone_skin(c, "Z4")[0]
     for i, xi in enumerate((w["xi_f"], w["xi_r"])):
         x = c.wing_xle(0.0)+xi*c.wing_c(0.0); gap = c.r_oml(x)-zt-c.r_env(x)
-        h = max(gap-0.0045-0.0005, 0.002)
-        P.append(Part("WNG-30%d" % (i+1), "Wing root frame %d at x=%.3f m (CFRP, 3 mm)" % (i+1, x), "WNG", ring_L(x, c.r_oml(x)-zt, 0.02, h, 0.003), "CFRP", status="DERIVED",
-                      source="wing thread: root frames 0.22 kg in the bill (S33); section chosen here, depth limited by the 8 mm engine-bay annulus. Wing carry-through bolts/lugs: joints PR #41 geometry not in base", layup="12-ply QI flange + web", tol="+/-0.2 mm", bom="S33"))
+        free = gap-0.0041-0.0003; tf_ = max(min(0.003, free-0.0002), 0.0005); h = tf_
+        P.append(Part("WNG-30%d" % (i+1), "Wing root frame %d at x=%.3f m (CFRP, 3 mm)" % (i+1, x), "WNG", ring_L(x, c.r_oml(x)-zt, 0.02, h, tf_), "CFRP", status="DERIVED",
+                      source="wing thread: root frames 0.22 kg in the bill (S33); FLANGE-ONLY doubler: the engine-bay annulus leaves only 2-3 mm between the 4 mm blanket and the skin, so a 3 mm frame does not fit; structural adequacy not checked. Wing carry-through bolts/lugs: joints PR #41 geometry not in base", layup="12-ply QI flange + web", tol="+/-0.2 mm", bom="S33"))
     return P
 
 def avionics(c, bom_rows=None):
@@ -76,12 +80,12 @@ def avionics(c, bom_rows=None):
     item("AVN-PKA", "Avionics pack A: 3 x Samsung INR18650-35E", 0.66, 0.068, 0.058, 0.020, 0.3, S)
     item("AVN-PKB", "Avionics pack B: 3 x Samsung INR18650-35E", 0.75, 0.068, 0.058, 0.020, 0.3, S)
     item("AVN-PDB", "Power distribution board", 0.83, 0.050, 0.040, 0.008, 0.035, S)
-    item("AVN-ADN", "Air-data node (2x MS5803-14BA)", 0.88, 0.030, 0.025, 0.008, 0.012, S)
-    item("AVN-FTS", "Flight-termination board", 0.905, 0.030, 0.030, 0.008, 0.025, S)
+    item("AVN-ADN", "Air-data node (2x MS5803-14BA)", 0.872, 0.030, 0.025, 0.008, 0.012, S)
+    item("AVN-FTS", "Flight-termination board", 0.907, 0.030, 0.030, 0.008, 0.025, S)
     item("AVN-GNA", "GNSS Matek SAM-M10Q-5883 A", 0.45, 0.025, 0.025, 0.008, 0.0075, S, y=0.025)
     item("AVN-RX", "ELRS receivers (3)", 0.47, 0.030, 0.015, 0.006, 0.012, S, y=-0.025)
     # canard servo side pods below the canard root
-    xp = 0.757
+    xp = c.cn["x_le_root_m"]+json.load(open(os.path.join(ROOT, "cadasm", "stations.json")))["canard_pivot_frac_root_chord"]*c.cn["root_chord_m"]
     for sg in (1, -1):
         y_in = c.r_oml(xp)
         bx = cq.Workplane("XY").box(0.12, 0.04, 0.045).translate((xp, sg*(y_in+0.02), -0.04)).cut(band(0.5, 1.0, lambda x: 0.0, lambda x: c.r_oml(x)))

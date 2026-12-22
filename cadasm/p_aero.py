@@ -80,7 +80,9 @@ def canard(c):
                       source="master canard surface (A1: 0.045 m2, AR 1.8, taper 0.4, 4 % biconvex); skin 4 plies chosen here (mass target 6 kg/m2 in bill S25)", layup="skin [45,-45,0,0] ... 4 plies x 0.125 mm = 0.5 mm per face over foam", tol="OML +/-0.2 mm, incidence +/-0.1 deg", bom="S25"))
         P.append(Part("CAN-%d02" % (1 if sg > 0 else 2), "Canard panel %s foam" % side, "CAN", tf(core), "ROHACELL71", status="DERIVED", source="as skins", layup="Rohacell 71", tol="-", bom="S25"))
         # shaft stub: Al 7075 d 8 mm from inside the fuselage wall to 60 % of the exposed semi-span, at the pivot x
-        xp = 0.757
+        import json, os
+        from .ctx import ROOT
+        xp = x0+json.load(open(os.path.join(ROOT, "cadasm", "stations.json")))["canard_pivot_frac_root_chord"]*cr
         yy0 = y0-0.012; yy1 = y0+0.6*(semi-y0)
         sh = cq.Workplane("XZ", origin=(xp, yy0, 0)).circle(0.004).extrude(-(yy1-yy0))
         P.append(Part("CAN-%d03" % (1 if sg > 0 else 2), "Canard shaft stub %s (Al 7075, d 8 mm)" % side, "CAN", tf(sh), "AL7075", status="DERIVED",

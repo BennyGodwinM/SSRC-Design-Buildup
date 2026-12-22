@@ -38,16 +38,44 @@ def mass_cg(parts, bom):
     return dict(rows=rows, cad_modelled_kg=cad_tot, bom_modelled_kg=bom_in, unmodelled=[(r["id"], r["name"], r["kg"]) for r in unmod], unmodelled_kg=um,
                 cad_plus_unmod_kg=cad_tot+um, cad_plus_unmod_x=allx, bom_dry_kg=dry, bom_dry_x=dry_x, bom_total_kg=sum(r["kg"] for r in bom))
 
-def interferences(parts, tol_m3=2e-9):
-    """Pairwise solid intersections (bbox prefilter). Returns list of (pidA, pidB, volume m3)."""
-    bbs = [p.bbox() for p in parts]; out = []; n = 0
+_PARTS = None
+def _worker(wid, q, rq, cur):
+    import time
+    while True:
+        item = q.get()
+        if item is None: return
+        k, i, j = item; cur[wid*2] = k+1; cur[wid*2+1] = time.time()
+        try: v = _PARTS[i].solid().intersect(_PARTS[j].solid()).Volume()
+        except Exception: v = -1.0
+        rq.put((k, v)); cur[wid*2] = 0
+
+def interferences(parts, tol_m3=2e-9, timeout=45.0, nproc=4):
+    """Pairwise solid intersections: bbox prefilter, forked workers, a worker stuck on one boolean for `timeout` s is killed and the pair is reported with volume -2 (not decided)."""
+    global _PARTS
+    import multiprocessing as mp, time, os, signal, queue
+    _PARTS = parts; bbs = [p.bbox() for p in parts]; cand = []
     def ov(a, b): return not (a[3] < b[0] or b[3] < a[0] or a[4] < b[1] or b[4] < a[1] or a[5] < b[2] or b[5] < a[2])
     for i, j in itertools.combinations(range(len(parts)), 2):
-        if not ov(bbs[i], bbs[j]): continue
-        n += 1
+        if ov(bbs[i], bbs[j]): cand.append((i, j))
+    ctx = mp.get_context("fork"); q = ctx.Queue(); rq = ctx.Queue(); cur = ctx.Array("d", 2*nproc)
+    for k, (i, j) in enumerate(cand): q.put((k, i, j))
+    procs = {}
+    def spawn(w):
+        p = ctx.Process(target=_worker, args=(w, q, rq, cur), daemon=True); p.start(); procs[w] = p
+    for w in range(nproc): spawn(w)
+    res = {}; t0 = time.time()
+    while len(res) < len(cand):
         try:
-            v = parts[i].solid().intersect(parts[j].solid()).Volume()
-        except Exception:
-            v = -1.0
-        if v > tol_m3 or v < 0: out.append((parts[i].pid, parts[j].pid, float(v)))
-    return out, n
+            k, v = rq.get(timeout=2.0); res[k] = v
+        except queue.Empty: pass
+        now = time.time()
+        for w in range(nproc):
+            k1 = int(cur[w*2])
+            if k1 and now-cur[w*2+1] > timeout:
+                os.kill(procs[w].pid, signal.SIGKILL); procs[w].join(); res[k1-1] = -2.0; cur[w*2] = 0; spawn(w)
+        if now-t0 > 1500: break
+    for w in range(nproc): 
+        try: os.kill(procs[w].pid, signal.SIGKILL)
+        except Exception: pass
+    out = [(parts[cand[k][0]].pid, parts[cand[k][1]].pid, float(v)) for k, v in res.items() if v > tol_m3 or v < 0]
+    return out, len(cand)

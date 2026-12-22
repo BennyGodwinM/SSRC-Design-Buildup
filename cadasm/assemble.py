@@ -25,6 +25,9 @@ def all_parts(c, timing=None):
         if p.pid.startswith(("WNG-141", "WNG-241")):
             for sv in servos:
                 if (p.pid[4] == "1") == (sv.pid[-1] == "R"): p.shape = p.shape.cut(sv.shape)
+    shafts = {p.pid[4]: p for p in parts if p.pid.startswith("CAN-") and p.pid.endswith("03")}
+    for p in parts:
+        if p.pid.startswith("CAN-") and p.pid.endswith("02") and p.pid[4] in shafts: p.shape = p.shape.cut(shafts[p.pid[4]].shape)
     from . import cots; cots.annotate(parts)
     ids = [p.pid for p in parts]; assert len(ids) == len(set(ids)), [i for i in ids if ids.count(i) > 1]
     return parts

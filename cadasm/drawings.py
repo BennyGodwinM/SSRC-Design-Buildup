@@ -293,7 +293,7 @@ def build_all(c, parts, mc, inter, out):
         if nm == "SIDE": v.dim((bb.xmax, bb.zmin), (bb.xmax, bb.zmax), 0.3, "H "+fmt_m(bb.zlen), side=-1)
     put(sh, "D-002", "Three-view")
     sh = sheet_inboard(c, parts, ph, (idx["D-003"], nt), "D-003"); put(sh, "D-003", "Inboard profile")
-    xs_all = [0.12, 0.62, 1.00, 1.30, 1.70, 2.05, 2.40, 2.70]
+    xs_all = [0.12, c.cn['x_le_root_m']+0.14, 0.90, c.x_face-0.12, c.x_face+0.10, c.w['x0']+0.35*c.w['cr'], c.x_exit-0.10, c.L-0.10]
     sh = sheet_stations(c, parts, ph, (idx["D-004"], nt), "D-004", xs_all[:4], 1); put(sh, "D-004", "Station cuts 1/2")
     sh = sheet_stations(c, parts, ph, (idx["D-005"], nt), "D-005", xs_all[4:], 2); put(sh, "D-005", "Station cuts 2/2")
     # D-006 mass
@@ -303,6 +303,14 @@ def build_all(c, parts, mc, inter, out):
            "%-46s %9.3f   x_cg %.3f m" % ("CAD + unmodelled rows (dry, no fuel, no contingency)", mc["cad_plus_unmod_kg"], mc["cad_plus_unmod_x"]), "%-46s %9.3f   x_cg %.3f m" % ("Bill of mass dry (no fuel, no contingency)", mc["bom_dry_kg"], mc["bom_dry_x"]),
            "%-46s %9.3f" % ("Bill of mass total with 4.5 kg fuel and contingency", mc["bom_total_kg"]), "", "BOM rows with no CAD geometry:"]
     for i, n, k in mc["unmodelled"]: ln.append("  %-5s %-92s %7.3f" % (i, n[:92], k))
+    try:
+        bj = json.load(open(os.path.join(os.path.dirname(os.path.dirname(out)), "analysis", "revF_budget.json"))); gm = {g["name"]: g["kg"] for g in bj["groups"]}
+        mp = [("Engine and installation", ["PRP"]), ("Fuel system and fuel", ["FUL"]), ("Fuselage structure", ["FUS", "INL"]), ("Wing, canard, tip fins", ["WNG", "CAN", "FIN"]), ("Landing gear", ["GER"]), ("Avionics, servos, power, harness", ["AVN"])]
+        ln += ["", "TBL D-006.2  CAD vs REV F.1 MASS BUDGET (analysis/revF_budget.json, docs/revF/MASS_BUDGET.md), kg; fuel itself (4.5 kg) is in the budget row, not in CAD", "", "%-40s %9s %9s %9s" % ("subsystem", "CAD", "budget", "CAD-bud")]
+        for nm, gs in mp:
+            cm = sum(p.mass() for p in parts if p.group in gs); ln.append("%-40s %9.3f %9.3f %+9.3f" % (nm, cm, gm.get(nm, 0.0), cm-gm.get(nm, 0.0)))
+        ln += ["", "Budget total %.2f kg includes joints/patches %.2f, contingency %.2f and other %.2f kg that have no CAD solids." % (bj["total_kg"], gm.get("Joints and local patches", 0), gm.get("Contingency", 0), gm.get("Other", 0))]
+    except Exception as e: ln += ["", "Rev F budget table unavailable: %s" % e]
     ln += ["", "CAD masses are volume x density of the modelled solids (sandwich shells use equivalent density); vendor items and envelopes carry the bill-of-mass value."]
     sh = sheet_text("D-006", "Mass, CG and bill-of-mass reconciliation", ph, (idx["D-006"], nt), ln); put(sh, "D-006", "Mass reconciliation")
     # D-007 findings
@@ -310,6 +318,8 @@ def build_all(c, parts, mc, inter, out):
     ln = ["TBL D-007.1  PARTS WITH NO DEFINED GEOMETRY (ENVELOPE status) or placeholder shape", ""]
     for p in parts:
         if p.status == "ENVELOPE" and p.group != "AVN": ln.append("  %-8s %-60s %s" % (p.pid, p.name[:60], p.source[:90]))
+    ln += ["  (none)   dorsal FPV fairing + FPV unit (avionics PR #78 update): no dimensions in any source; not modelled", "  (none)   hardpoints, wing-root bolts and lugs, joints PR #41 hardware, longerons, fuel hopper and feed line, shock units: no geometry published",
+           "  (none)   Rev F.1 gear station: main x derived from CG + offset in cadasm/stations.json (rotation fix still moving)"]
     ln += ["  AVN-*    avionics, servo, battery and power boxes (%d): sizes from the bill of mass; no thread has defined a packaging layout" % len([p for p in parts if p.group == "AVN"]), "",
            "TBL D-007.2  FIT FINDINGS (envelopes that do not fit the airframe as drawn)", ""]
     for pid, t in gaps: ln.append("  %-9s %s" % (pid, t[:150]))

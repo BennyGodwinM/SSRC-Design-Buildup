@@ -2,6 +2,7 @@
 wingstruct/params_ws.json for wing layups, geom/external/* snapshots for gear/fuel/fuselage-structure). SI internally (m, kg); drawings show inches (mm)."""
 import os, sys, json
 import numpy as np
+os.environ.setdefault("SSRC_REV", "F")   # Rev F.1 baseline; set SSRC_REV=E for Rev E.6
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "src"))
 
@@ -13,7 +14,7 @@ class Ctx:
         if refresh_master:
             interface.write()                      # master is always regenerated from the params: never stale
         self.m = _j("geom/ssrc_master.json")
-        self.P = _j("params/ssrc1_revE.json")
+        self.rev = os.environ["SSRC_REV"]; self.P = _j("params/ssrc1_rev%s.json" % self.rev)
         self.ws = _j("wingstruct/params_ws.json")
         self.fus = _j("fuselage/data/sizing_lean2.json")
         self.ext = {k: _j("geom/external/%s.json" % k)["data"] for k in ("gear", "gear_summary", "inlet_doors", "wing_struct", "fuel")}

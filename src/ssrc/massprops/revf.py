@@ -29,6 +29,9 @@ LEV = [
  ("S8", "M", "Paint/fastener allowance 0.35 -> 0.25", lambda r: setkg(r, "S32", 0.25)),
  ("S9", "M", "Up-fin skin 1.5 -> 1.2 mm (GVT needed)", sub(UP, 0.06)),
  ("V1", "M", "Packs to larger 21700 cells for FPV load (avionics PR #78 update: net avionics saving 0.54 kg; bench test BT-06)", lambda r: setkg(r, "Y06", 0.702-0.198)),
+ ("N2", "M", "F.2: 0.4 m2 drag chute kept, 0.25 kg installation (six-DOF PR #80 landing MC; gear PR #81)", lambda r: setkg(setkg(r, "Y20", 0.25*0.25/0.40), "Y21", 0.25*0.15/0.40)),
+ ("N3", "M", "F.2: belly-pod cut-out CFRP rim caps and end frames +0.12 kg (structlight/CANARD_F2.md)", lambda r: add(r, "Y94", "Avionics pod cut-out rim caps/end frames", 0.12, 0.65, "EST")),
+ ("N4", "M", "F.2: 5.5 mm fuel shell bump +0.01 kg structure", lambda r: add(r, "S39", "Fuel shell bump structure", 0.01, 1.0, "CALC")),
  ("V2", "M", "Lighter GNSS pair", lambda r: setkg(r, "Y12", 0.116-0.101)),
  ("V3", "M", "Y05 hardware double-count with S30/S25", lambda r: setkg(r, "Y05", 0.04)),
  ("V4", "M", "BECs and carrier", sub(["Y18"], 0.036)),
@@ -39,6 +42,8 @@ LEV = [
  ("G1", "M", "COTS-first retractable gear planning value 1.60 kg (PR #81: 3x JP Hobby ER-150 retracts, COTS brake wheels; range 1.21-2.08)", lambda r: scale_rows(r, lambda i: i.startswith("G"), 1.60/1.69)),
  ("AM", "M", "Amateur-workshop allowance: bought TPU bladders, outsourced welded aft tube blank, heavier face cloth (structlight/DFM.md nets +0.3 kg, worst +0.8)", lambda r: add(r, "AM01", "Amateur-build allowance (DFM review, +0.3 kg net of structure levers)", 0.30, 1.2, "EST")),
  ("H1", "M", "Hot section re-estimate: gas pipe + Ti/IN625 skin + 4 mm blanket (propulsion thread) net over bill rows (+0.75, range +0.6..+0.9)", lambda r: add(r, "H01", "Hot-section increment over bill (pipe 0.3+0.2, blanket 0.09, midpoint)", 0.75, 2.6)),
+ ("N1", "M", "F.2: hot section and mount rows 1.80 -> 1.19 kg (propulsion PR #82): H01 net +0.75 -> +0.14", lambda r: setkg(r, "H01", 0.14)),
+ ("N5", "M", "F.2: gear PR #81 ER-200 retracts + 90 mm custom oleo struts + smaller brake rotor: gear 1.84 kg (gear plus chute 2.09 kg nominal, P50 2.15)", lambda r: scale_rows(r, lambda i: i.startswith("G"), 1.84/1.60)),
  ("X1", "H", "Delete recovery parachute (0.40 kg); Boom/FAA range requirement unresolved", lambda r: drop(r, lambda q: q["id"] in ("Y20", "Y21"))),
 ]
 def harness(r): return add(r, "Y92", "Wiring harness (avionics PR #78: 0.361 kg excludes engine power and gear wiring; ~0.015 overlap)", 0.34, 1.2, "EST")
@@ -46,8 +51,9 @@ def harness(r): return add(r, "Y92", "Wiring harness (avionics PR #78: 0.361 kg 
 def apply(rows, rf):
     """rf = P["revF"]: dict(levers=[ids] or None for all, sL, sS, fuel_kg)."""
     rows = harness(rows); want = rf.get("levers")
+    NEW = ("N1", "N2", "N3", "N4", "N5")   # F.2 levers: only when listed explicitly (keeps F.1 reproducible)
     for lid, risk, nm, fn in LEV:
-        if want is None or lid in want: rows = fn(rows)
+        if (want is None and lid not in NEW) or (want is not None and lid in want): rows = fn(rows)
     sL, sS = rf.get("sL", 1.0), rf.get("sS", 1.0); m0 = sum(r["kg"] for r in rows)
     isfus = lambda i: (i[0] == "S" and i[1:].isdigit() and int(i[1:]) <= 21) or i in ("T01", "T04", "T05", "T10", "T91", "J01", "J02", "J03")
     for r in rows:

@@ -30,3 +30,14 @@ Rows are bill rows or levers. kg = saving against the E.6 bill (negative = adds 
 | T2 | Delete engine-bay side hatches | 0.17 | M | structure | PROPOSED | engine access by splitting joints |
 | T3 | Fuselage 0.28 m shorter via 444 mm engine | open | M | Rev F | PROPOSED | P1 |
 | T4 | Reheat module: allows lower dry thrust margin or heavier mass | n/a | M | propulsion | OPTION | PR #82 numbers |
+
+## Rev F.2 changes (see HANDOFF.md)
+| ID | Change | kg | Owner | Status |
+|---|---|---:|---|---|
+| N1 | Hot section and mount rows 1.80 -> 1.19 kg | 0.61 | propulsion | ADOPTED in F.2 |
+| N2 | 0.4 m2 drag chute kept (0.25 kg) | -0.25 | gear | ADOPTED (landing-roll evidence: 100 % within 1,500 ft vs 62 %) |
+| N3 | Belly-pod cut-out rim caps | -0.12 | structure | ADOPTED |
+| N4 | Fuel shell bump structure | -0.01 | structure | ADOPTED |
+| N5 | Gear: ER-200 retracts + 90 mm oleo (1.84 kg, gear+chute 2.09) | -0.24 vs 1.60 | gear | ADOPTED; ER-150 1.75 kg opportunity, vendor confirm |
+| F.2 canard | 0.045 -> 0.068 m2 | -0.14 (bom rule) | structure/SAS | ADOPTED; liftoff 125 kt |
+| F.2 fuel | 4.5 -> 5.2 kg | -0.7 | mission/sim | ADOPTED; still short of sim need |

@@ -1,0 +1,68 @@
+{
+ "dorsal hardpoint z +0.075, deploy t=1 s, no canard": {
+  "light fuel CG 1.574": {
+   "Nn_min_N": 23.635965607522163,
+   "Nn_min_fraction": 0.1205098866968953
+  },
+  "mid CG 1.492": {
+   "Nn_min_N": 35.494517702485,
+   "Nn_min_fraction": 0.1809716758652802
+  }
+ },
+ "dorsal, deploy at 90 kt (delay to V<=90), no canard": {
+  "light fuel CG 1.574": {
+   "Nn_min_N": 29.641508812754978,
+   "Nn_min_fraction": 0.15112963556747197
+  },
+  "mid CG 1.492": {
+   "Nn_min_N": 41.27718342519486,
+   "Nn_min_fraction": 0.2104550658236751
+  }
+ },
+ "dorsal, canard nose-down CL -0.8": {
+  "light fuel CG 1.574": {
+   "Nn_min_N": 39.01818093794013,
+   "Nn_min_fraction": 0.1989373585166195
+  },
+  "mid CG 1.492": {
+   "Nn_min_N": 51.04117569271402,
+   "Nn_min_fraction": 0.26023757191657715
+  }
+ },
+ "dorsal, deploy 90 kt + canard -0.8": {
+  "light fuel CG 1.574": {
+   "Nn_min_N": 39.01601975112251,
+   "Nn_min_fraction": 0.1989263395304335
+  },
+  "mid CG 1.492": {
+   "Nn_min_N": 51.03844277425116,
+   "Nn_min_fraction": 0.2602236379102505
+  }
+ },
+ "hardpoint at centerline z 0": {
+  "light fuel CG 1.574": {
+   "Nn_min_N": 38.871427490707866,
+   "Nn_min_fraction": 0.1981891241693538
+  },
+  "mid CG 1.492": {
+   "Nn_min_N": 50.89493754022074,
+   "Nn_min_fraction": 0.25949196484131043
+  }
+ },
+ "hardpoint low z -0.05": {
+  "light fuel CG 1.574": {
+   "Nn_min_N": 38.93649591881769,
+   "Nn_min_fraction": 0.19852088082483668
+  },
+  "mid CG 1.492": {
+   "Nn_min_N": 50.9594784682454,
+   "Nn_min_fraction": 0.2598210319948474
+  }
+ },
+ "no chute": {
+  "Nn_min_N": 38.86341754093213
+ },
+ "chute_force_N_117kt": 687.8848159160834,
+ "nose_up_moment_Nm": 47.46405229820976,
+ "weight_restoring_light_Nm": 18.82876799999997
+}

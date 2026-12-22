@@ -1,0 +1,151 @@
+{
+ "_doc": "Rev G.2 gear and chute inputs for CAD and CFD. Frame: x aft from nose tip, y right, z up from centerline (m). Screening drags are lower bounds (see gear_fairings_G0.json).",
+ "chute_pack": {
+  "pack_envelope_mm": [
+   70,
+   18,
+   220
+  ],
+  "usable_interior_mm": [
+   67,
+   15,
+   217
+  ],
+  "usable_volume_L": 0.218,
+  "needed_L": {
+   "ring_slot_Cd0p65_D0_0p78m": 0.135,
+   "Iris_Ultra_class_Cd2p2_D0_0p42m": 0.09,
+   "note": "canopy fabric 36 g/m2 packed at 0.35 g/cm3, 8 lines, pilot chute and bag 0.03 L, 2.6 m x 12 mm 1,000 lb Spectra riser 0.04 L, ASSUMED"
+  },
+  "verdict": "fits with about 1.6-2.4x volume margin (CdA 0.31 m2 either type)",
+  "canopy_D0_m": {
+   "ring_slot": 0.78,
+   "Iris_class": 0.42
+  },
+  "riser": {
+   "length_m": 2.6,
+   "hardpoint": "dorsal, aft end of pack x 1.26",
+   "material": "600-1,000 lb Spectra over the body; use an aramid (Kevlar) section where the line passes within 0.15 m of the exhaust, Spectra softens near 150 C"
+  },
+  "path": {
+   "riser_height_above_nozzle_exit_m": 0.18,
+   "note": "riser rises at about 8 deg while the canopy trails, so it passes about 0.2 m above the nozzle lip at x 2.55; up fins are at y +/-0.221 m (0.44 m gap) so the centerline riser passes between them; canopy sits 3.9 m aft of the nose, 1.3 m behind the tail; verify in tow test T4 and with a plume survey (idle EGT not available)"
+  }
+ },
+ "chute_pitch": {
+  "chute_force_117kt_N": 687.8848159160834,
+  "nose_up_moment_about_main_contact_Nm": 47.46405229820976,
+  "weight_restoring_light_fuel_Nm": 18.82876799999997,
+  "nose_wheel_load_min": {
+   "no chute (brakes mu 0.35)": "39 N (20 %)",
+   "dorsal hardpoint z +0.075, mu 0.35, light fuel": "24 N (12 %)",
+   "dorsal, mu 0.25": "19 N (9 %)",
+   "dorsal, mu 0.10": "10 N (5 %)",
+   "dorsal, no brakes": "4 N (2 %)",
+   "hardpoint at z 0": "39 N (20 %)",
+   "dorsal + canard nose-down CL -0.8": "39 N (20 %)"
+  },
+  "verdict": "the nose wheel stays on the ground in every case, but with a dorsal hardpoint and no brakes the margin is 2 % of weight: apply brakes before or with the chute, or add 0.8 canard nose-down; a hardpoint at the centerline height removes the problem"
+ },
+ "nose_gear_without_pod": {
+  "available_radial_depth_mm": 17.4,
+  "ventral_pocket_width_mm": 56,
+  "options": {
+   "N-a 50x25 flat (CAD baseline)": {
+    "depth_needed_mm": 32.0,
+    "blister_proud_mm": 14.6,
+    "blister_area_cm2": 6.42,
+    "rpm_at_80kt": 15737
+   },
+   "N-b 45 mm custom hub, 12 mm tire, two-plate fork": {
+    "depth_needed_mm": 19.0,
+    "blister_proud_mm": 1.6,
+    "blister_area_cm2": 0.7,
+    "rpm_at_80kt": 17486
+   },
+   "N-c COTS Turnigy 107000109 45x8 mm tire, 6 mm cantilever axle": {
+    "depth_needed_mm": 15.0,
+    "blister_proud_mm": 0.0,
+    "blister_area_cm2": 0.0,
+    "rpm_at_80kt": 17486
+   }
+  },
+  "recommended": "N-c if the 45x8 mm COTS tire is accepted for 20 kg (nose load static 47 N, ultimate braked about 240 N: needs a 6 mm cantilever axle and a bushing, 3 mm bore is too small); otherwise N-b. Both remove or nearly remove the blister. Tire load rating is not published: drop test on the nose leg is required"
+ },
+ "main_fairing_min_frontal": {
+  "A current G.0: 82.5 mm wheel, depth 0.040": {
+   "dims": {
+    "name": "main",
+    "n": 2,
+    "plateau": 0.351,
+    "w": 0.095,
+    "hh": 0.04,
+    "l": 0.751,
+    "ramp_ratio": 5.0,
+    "x_start": null
+   },
+   "frontal_each_cm2": 29.845130209103033,
+   "frontal_pair_cm2": 59.690260418206066,
+   "length_m": 0.751,
+   "D3_screen_N": 27.195732740520107,
+   "doors_kg": 0.22750338658875216
+  },
+  "B minimum frontal: 65 mm wheel, depth 0.030": {
+   "dims": {
+    "name": "main",
+    "n": 2,
+    "plateau": 0.31,
+    "w": 0.073,
+    "hh": 0.03,
+    "l": 0.61,
+    "ramp_ratio": 5.0,
+    "x_start": null
+   },
+   "frontal_each_cm2": 17.200219778404115,
+   "frontal_pair_cm2": 34.40043955680823,
+   "length_m": 0.61,
+   "D3_screen_N": 16.270904466920143,
+   "doors_kg": 0.14051760144809144
+  },
+  "C 65 mm wheel, thin 18 mm tire+brake, depth 0.026": {
+   "dims": {
+    "name": "main",
+    "n": 2,
+    "plateau": 0.31,
+    "w": 0.073,
+    "hh": 0.026,
+    "l": 0.5700000000000001,
+    "ramp_ratio": 5.0,
+    "x_start": null
+   },
+   "frontal_each_cm2": 14.906857141283565,
+   "frontal_pair_cm2": 29.81371428256713,
+   "length_m": 0.5700000000000001,
+   "D3_screen_N": 14.383232594539045,
+   "doors_kg": 0.12398137224050686
+  }
+ },
+ "main_fairing_recommended": {
+  "option": "B 65 mm wheel",
+  "y_center": 0.11,
+  "tangent_to_body": "inner edge flush with the body surface (body radius 94-98.6 mm at x 1.45-1.67)",
+  "wheel_stowed_center": {
+   "x": 1.4,
+   "y": 0.11,
+   "z": -0.05
+  },
+  "plateau_x": [
+   1.355,
+   1.665
+  ],
+  "x_start": 1.205,
+  "x_end": 1.815,
+  "ramps": "5:1 ogive fore and aft, side taper at least 3:1",
+  "gear_ring": "no ring around the body: two lateral mount pads inside each fairing, 40 x 60 mm, 3 mm proud, faired by the blister (no extra frontal area); wing-root frame flange doubler stays outside the skin",
+  "savings_vs_current": {
+   "frontal_cm2_pair": 25.289820861397835,
+   "doors_kg": 0.08698578514066072
+  },
+  "risk": "65 mm brake wheels are the SebArt/JP 6-12 kg class (SebArt ER-120 set: 65 mm wheels); a 4 g, 20 kg landing needs a wheel and brake rating check; tire 17,700 rpm at 117 kt"
+ }
+}

@@ -42,7 +42,10 @@ RULES = [
  (r"GER-6", dict(s="COTS", pn="JP Hobby controller/brake module SKU ER-150JP", p="bought", a="")),
  # avionics (part numbers from avionics_f/PARTS.md)
  (r"AVN-FC", dict(s="COTS", pn="CubePilot Cube Orange+ Mini Set", p="bought", a="")),
- (r"AVN-PK", dict(s="COTS", pn="Samsung SDI INR18650-35E x3 per pack (custom spot-welded pack)", p="bought cells, spot-welded pack", a="")),
+ (r"AVN-FPVF", dict(s="CUSTOM", pn="", p="printed PA12/PLA shell or layup", a="")),
+ (r"AVN-FPV$", dict(s="COTS", pn="DJI O4 Air Unit Pro", p="bought", a="")),
+ (r"AVN-SVD", dict(s="COTS", pn="Volz DA 15-N-12-BLDC-250", p="bought", a="")),
+ (r"AVN-PK", dict(s="COTS", pn="Molicel INR21700-P42A cells (custom spot-welded pack)", p="bought cells, spot-welded pack", a="")),
  (r"AVN-GN", dict(s="COTS", pn="Matek SAM-M10Q-5883", p="bought", a="")),
  (r"AVN-SVC|AVN-SVI", dict(s="COTS", pn="9imod BLS-HV70KG-180", p="bought", a="")),
  (r"AVN-SVO", dict(s="COTS", pn="Volz DA 15-N-12-BLDC-250", p="bought", a="")),

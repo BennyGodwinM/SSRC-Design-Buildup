@@ -1,21 +1,33 @@
 # CAD assembly and drawing set (thread "Build CAD assembly and drawing set")
-Branch claude/project-thread-u0tt57, based on the merged baseline (claude/project-thread-u3c10t, PR #75). Everything is in `cadasm/`.
+Branch claude/project-thread-u0tt57, draft PR #77 (base claude/project-thread-u3c10t). Everything in `cadasm/`; one small edit in `src/ssrc/master/interface.py` (reads `params/ssrc1_rev$SSRC_REV.json`).
 
-## One command (repo root)
-`python3 -m cadasm.build` (about 6 min: parts 15 s, interference ~3 min, drawings 80 s, STEP). Flags: `--no-step --no-drawings --no-interf`.
-Needs `pip install cadquery matplotlib pypdf`. It first regenerates `geom/ssrc_master.json` from `params/ssrc1_revE.json`, so a Rev F params change flows to every part and sheet.
-Outputs in `cadasm/out/`: `model.json` (part inventory, mass vs bill, interferences), `step/` (one STEP per part plus SSRC1_RevE_assembly.step), `drawings/D-xxx.pdf`, `SSRC1_RevE_Drawing_Set.pdf` (bookmarked), `drawing_index.json`.
+## Run (repo root)
+`SSRC_REV=G python3 -m cadasm.build` (default SSRC_REV is F2 in cadasm/ctx.py; E, F, F2, G all load). Flags `--no-step --no-drawings --no-interf`. Needs `pip install cadquery matplotlib pypdf`. About 3 min for parts, up to 10-15 min for the interference check, 2 min drawings.
+It regenerates `geom/ssrc_master.json` first, so a params change flows to every part and sheet.
+Outputs in `cadasm/out/`: `model.json` (inventory, mass vs bill, interferences), `step/` (STEP per part + assembly), `drawings/D-xxx.pdf`, `SSRC1_RevE_Drawing_Set.pdf` (bookmarked), `cots_register.csv`, `drawing_index.json`.
+
+## Parametric inputs not in the params file
+- `cadasm/stations.json`: main-gear x override and canard pivot fraction. Edit when the rotation fix moves the gear.
+- `cadasm/inputs/gear_cad_input.json`: copy of the gear thread's `gear_f/cad_input.json` (F.1/F.2 gear: ER-200 retracts, oleo struts, blisters, chute canister, hardpoint, pod keep-out). Replace with the G.0 gear input (ER-150) when published. Positions there are absolute x values: main x from the file overrides; for G.0 set `xm_override` or update the file.
+- Avionics layout: `avionics_f/out/packaging.json` (pod x, width, proud heights) plus item sizes in `p_sys.avionics` (ASSUMED sizes, COTS dims not in sources).
+- Engine: `master.engine` (face, exit, casing radius from the master). G.0 uses a P550 with an afterburner module, casing radius 0.0875 m: the engine solid is the master envelope; the reheat duct and two-position nozzle are NOT modelled (no geometry in the repo yet, see /mnt/project-files/customengine/p550/).
 
 ## Layout
-ctx.py (single read point: master + params + wingstruct layups), geo.py (Part record, materials, revolve/loft helpers), p_fuselage.py (shells, hatches, frames, lip ring, duct, engine, blankets, fuel bladders), p_aero.py (wing per wingstruct rework: box 0-62 %, 2 pivoting 38 % panels per side split by tip-fin slot, 8 ribs, pins; canard; 4 tip fins), p_sys.py (gear, wing root frames, avionics envelopes, doors), checks.py (mass groups vs bom.py, pairwise interference), hlr.py (OCC polygon HLR), sheet.py (benny-brand light sheets), drawings.py (D-000 index, D-001 GA, D-002 three-view, D-003 inboard, D-004/5 station cuts, D-006 mass, D-007 gaps, D-110..190 assemblies, D-2xx one per part, L hand = mirror).
+ctx.py, geo.py (Part with sourcing/pn/process/alt fields), cots.py (rule table: COTS with vendor PN, STOCK-cut, CUSTOM + process + COTS alternative; references structlight/DFM.md), p_fuselage.py, p_aero.py (wing per wingstruct rework: box 0-62 %, 2 pivoting 38 % panels per side split by the tip-fin slot, 8 ribs, 4 pins per side; canard; tip fins), p_sys.py (gear, root frames, avionics pod/servos, doors), checks.py, hlr.py, sheet.py, drawings.py.
+Sheets: D-000 index, D-001 GA, D-002 three-view, D-003 inboard, D-004/5 station cuts, D-006 mass (vs bom.py and vs Rev F budget), D-007 gaps/fit/interference, D-008 COTS register, D-110..190 assemblies, D-2xx one per part (L hand = mirror).
 
-## Results (Rev E.6 master)
-129 parts, 96 sheets. CAD + unmodelled BOM rows 22.50 kg vs bill dry 23.17 kg. 207 interference pairs (most tiny; the large ones are avionics/gear envelopes).
-Not done / next:
-1. OpenVSP model not regenerated here (no OpenVSP binary; run `python3 -m ssrc.master.gen_vsp` where available). Existing gen_vsp reads the same master.
-2. I did not visually review every sheet: check D-001, D-003, D-004/5 for layout, labels overlap, and the D-2xx part scale. Fonts are DejaVu (IBM Plex not installed).
-3. Interference list needs triage (designed contacts vs real). Skin/frame/bulkhead touching pairs appear as tiny volumes.
-4. Aft-body tube is 0.5 m long now (engine 0.2 m forward): CAD aft tube + tail pipe heavier than bill (see D-006).
-5. Wing root bolts/lugs, joints (PR #41), hatch hardware, longerons, hopper, feed line, shock units, retract actuators have no geometry (list in D-006/D-007).
-6. Gear positions are the gear thread's E.3 values (main x 2.12 m, ring r 0.112 < engine casing): not re-derived for E.6.
-7. Part dedupe: L-hand parts have no sheet (mirror).
+## Pitfalls found
+- OCC boolean on coincident faces (skin vs its foam core) took 209 s: those pairs are exempt (`_laminate_pair`). A worker pool with killed workers deadlocks the queue: the check now forks one child per pair with a 25 s kill.
+- `Shape.cut(*tools)` and cutting with a Compound of overlapping tools silently does nothing: fuse the tools, then one cut.
+- HLR: use `HLRBRep_PolyAlgo` (the exact algo gave no silhouettes on revolved shells).
+- Wing structure thread changed after E.6 (pivot 75 %, rear spar 62 %, slot 0.214-0.228 m): Ctx reads wingstruct/params_ws.json, not the old keys.
+
+## Known fit problems / gaps (F.2 build; check model.json and D-007 for the current list)
+- Avionics: pod and annulus too shallow for 21700 packs and FC stack; packs hit the fuel bladders; engine pack (4S1P) has no space.
+- Wing servos (HV70 20 mm min dimension) thicker than the wing at their stations.
+- Wing root frames cannot be 3 mm in the engine bay: 2-3 mm left between blanket and skin (flange-only doubler modelled).
+- Nose gear bay overlaps the first fuel compartment (x 0.30-0.34); pod x 0.40-0.92 sits under the fuel bay.
+- No geometry: dorsal FPV fairing size, hardpoints other than doublers, wing-root bolts/lugs, joints PR #41 hardware, longerons, fuel hopper/feed line, 8 V buck, retract controller, reheat duct and nozzle (G.0).
+- Amateur workshop (structlight/DFM.md): aft tubes 0.25-0.4 mm (outsource laser-welded blank), Ti mount rings (job-shop machined), fuel bladders (bought), 120 g/m2 prepreg not available (use 150 g/m2): flagged per part in the COTS register process column.
+- Sheet layout not yet reviewed visually after the F.2 changes (fonts are DejaVu, IBM Plex not installed).
+- OpenVSP model not regenerated (no binary): `python3 -m ssrc.master.build_all` where OpenVSP exists; it reads the same master.

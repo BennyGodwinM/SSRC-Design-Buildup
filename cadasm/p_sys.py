@@ -83,14 +83,21 @@ def avionics(c, bom_rows=None):
         bx = cq.Workplane("XY").box(dx, dy, dz).translate((x, y, zf+dz/2))
         A(Part(pid, nm, "AVN", bx, "VENDOR", mass_kg=kg, status="ENVELOPE", source=src, layup="COTS item on pod floor", tol="-", bom=pid))
     S = "avionics_f/PARTS.md + out/packaging.json; box size ASSUMED"
-    item("AVN-FC", "Flight controller CubePilot Cube Orange+ Mini + carrier", 0.52, 0.090, 0.050, 0.024, 0.06+0.02, S)
-    item("AVN-PKA", "Avionics pack A: 3 x Samsung INR18650-35E", 0.66, 0.068, 0.058, 0.020, 0.3, S)
-    item("AVN-PKB", "Avionics pack B: 3 x Samsung INR18650-35E", 0.75, 0.068, 0.058, 0.020, 0.3, S)
-    item("AVN-PDB", "Power distribution board", 0.83, 0.050, 0.040, 0.008, 0.035, S)
-    item("AVN-ADN", "Air-data node (2x MS5803-14BA)", 0.872, 0.030, 0.025, 0.008, 0.012, S)
-    item("AVN-FTS", "Flight-termination board", 0.907, 0.030, 0.030, 0.008, 0.025, S)
+    item("AVN-FC", "Flight controller CubePilot Cube Orange+ Mini + carrier", 0.495, 0.090, 0.050, 0.024, 0.06+0.02, S)
+    item("AVN-PDB", "Power distribution board", 0.57, 0.050, 0.040, 0.008, 0.035, S)
+    item("AVN-ADN", "Air-data node (2x MS5803-14BA)", 0.61, 0.030, 0.025, 0.008, 0.012, S, y=0.02)
+    item("AVN-FTS", "Flight-termination board", 0.61, 0.030, 0.025, 0.008, 0.025, S, y=-0.02)
+    item("AVN-PKA", "Avionics pack A: 3 x Molicel INR21700-P42A (3S1P)", 0.665, 0.075, 0.068, 0.0235, 0.243, S)
+    item("AVN-PKB", "Avionics pack B: 3 x Molicel INR21700-P42A (3S1P)", 0.75, 0.075, 0.068, 0.0235, 0.243, S)
+    item("AVN-PKE", "Engine pack: 4 x Molicel INR21700-P42A (4S1P, option D), 2x2", 0.835, 0.072, 0.046, 0.046, 0.32, S)
     item("AVN-GNA", "GNSS Matek SAM-M10Q-5883 A", 0.45, 0.025, 0.025, 0.008, 0.0075, S, y=0.025)
     item("AVN-RX", "ELRS receivers (3)", 0.47, 0.030, 0.015, 0.006, 0.012, S, y=-0.025)
+    # dorsal FPV: DJI O4 Air Unit Pro in a dorsal fairing at x 0.95 (camera dz 0.133 m above the axis, avionics_f/out/fpv.json)
+    fx = 0.95; fz = 0.133
+    A(Part("AVN-FPV", "FPV unit DJI O4 Air Unit Pro (envelope 40 x 32 x 20 mm)", "AVN", cq.Workplane("XY").box(0.04, 0.032, 0.02).translate((fx, 0, fz-0.012)), "VENDOR", mass_kg=0.04, status="ENVELOPE", source="avionics_f/out/fpv.json camera x 0.95 m, 0.133 m above the axis; unit size ASSUMED", layup="COTS", tol="-", bom="FPV"))
+    A(Part("AVN-FPVF", "Dorsal FPV fairing (CFRP/PA12 shell)", "AVN", blister(c, fx, 0.0, 0.5*(c.r_oml(fx)+fz), 0.12, 0.045, (fz-c.r_oml(fx))*2+0.02), "CFRP", mass_kg=0.04, status="ENVELOPE", source="PR #78 update: dorsal fairing 25 N drag; no dimensions published, shape chosen here", layup="printed or layup shell", tol="-", bom="FPV"))
+    # chute-door servo (Volz DA 15) at the tail beside the canister
+    A(Part("AVN-SVD", "Chute-door actuator Volz DA 15-N-12-BLDC-250 (envelope)", "AVN", cq.Workplane("XY").box(0.027, 0.013, 0.027).translate((2.30, 0.0, 0.04)), "VENDOR", mass_kg=0.03, status="ENVELOPE", source="avionics PARTS_F2: third DA 15 drives the chute door; position chosen here", layup="COTS", tol="-", bom="SV-2"))
     # canard servo side pods below the canard root
     xp = c.cn["x_le_root_m"]+json.load(open(os.path.join(ROOT, "cadasm", "stations.json")))["canard_pivot_frac_root_chord"]*c.cn["root_chord_m"]
     for sg in (1, -1):

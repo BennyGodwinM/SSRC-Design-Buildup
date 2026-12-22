@@ -38,44 +38,36 @@ def mass_cg(parts, bom):
     return dict(rows=rows, cad_modelled_kg=cad_tot, bom_modelled_kg=bom_in, unmodelled=[(r["id"], r["name"], r["kg"]) for r in unmod], unmodelled_kg=um,
                 cad_plus_unmod_kg=cad_tot+um, cad_plus_unmod_x=allx, bom_dry_kg=dry, bom_dry_x=dry_x, bom_total_kg=sum(r["kg"] for r in bom))
 
+def _laminate_pair(a, b):
+    """Skin/foam pairs share their faces by construction (skin = outer - core): designed contact, not an interference (the boolean on the coincident faces also takes minutes)."""
+    a, b = sorted((a, b))
+    if a[:3] in ("FIN", "CAN") and a[:5] == b[:5] and {a[5:], b[5:]} == {"01", "02"}: return True
+    if a[:3] == "WNG" and a[:5] == b[:5] and {a[5:], b[5:]} in ({"11", "41"}, {"51", "52"}, {"70", "80"}, {"71", "81"}): return True
+    return False
+
 _PARTS = None
-def _worker(wid, q, rq, cur):
-    import time
-    while True:
-        item = q.get()
-        if item is None: return
-        k, i, j = item; cur[wid*2] = k+1; cur[wid*2+1] = time.time()
-        try: v = _PARTS[i].solid().intersect(_PARTS[j].solid()).Volume()
-        except Exception: v = -1.0
-        rq.put((k, v)); cur[wid*2] = 0
+def _child(i, j, conn):
+    try: v = _PARTS[i].solid().intersect(_PARTS[j].solid(), tol=2e-4).Volume()
+    except Exception: v = -1.0
+    conn.send(v); conn.close()
 
 def interferences(parts, tol_m3=2e-9, timeout=25.0, nproc=4):
-    """Pairwise solid intersections: bbox prefilter, forked workers, a worker stuck on one boolean for `timeout` s is killed and the pair is reported with volume -2 (not decided)."""
+    """Pairwise solid intersections: bbox prefilter, one forked child per pair (4 at a time, no shared queues); a child stuck for `timeout` s is killed and the pair is reported with volume -2 (undecided)."""
     global _PARTS
-    import multiprocessing as mp, time, os, signal, queue
+    import multiprocessing as mp, time, os, signal
     _PARTS = parts; bbs = [p.bbox() for p in parts]; cand = []
     def ov(a, b): return not (a[3] < b[0] or b[3] < a[0] or a[4] < b[1] or b[4] < a[1] or a[5] < b[2] or b[5] < a[2])
     for i, j in itertools.combinations(range(len(parts)), 2):
-        if ov(bbs[i], bbs[j]): cand.append((i, j))
-    ctx = mp.get_context("fork"); q = ctx.Queue(); rq = ctx.Queue(); cur = ctx.Array("d", 2*nproc)
-    for k, (i, j) in enumerate(cand): q.put((k, i, j))
-    procs = {}
-    def spawn(w):
-        p = ctx.Process(target=_worker, args=(w, q, rq, cur), daemon=True); p.start(); procs[w] = p
-    for w in range(nproc): spawn(w)
-    res = {}; t0 = time.time()
-    while len(res) < len(cand):
-        try:
-            k, v = rq.get(timeout=2.0); res[k] = v
-        except queue.Empty: pass
-        now = time.time()
-        for w in range(nproc):
-            k1 = int(cur[w*2])
-            if k1 and now-cur[w*2+1] > timeout:
-                os.kill(procs[w].pid, signal.SIGKILL); procs[w].join(); res[k1-1] = -2.0; cur[w*2] = 0; spawn(w)
-        if now-t0 > 1500: break
-    for w in range(nproc): 
-        try: os.kill(procs[w].pid, signal.SIGKILL)
-        except Exception: pass
-    out = [(parts[cand[k][0]].pid, parts[cand[k][1]].pid, float(v)) for k, v in res.items() if v > tol_m3 or v < 0]
-    return out, len(cand)
+        if ov(bbs[i], bbs[j]) and not _laminate_pair(parts[i].pid, parts[j].pid): cand.append((i, j))
+    ctx = mp.get_context("fork"); res = {}; active = []; nxt = 0
+    while nxt < len(cand) or active:
+        while nxt < len(cand) and len(active) < nproc:
+            pc, cc = ctx.Pipe(False); p = ctx.Process(target=_child, args=(cand[nxt][0], cand[nxt][1], cc), daemon=True); p.start(); cc.close()
+            active.append((p, pc, time.time(), nxt)); nxt += 1
+        time.sleep(0.02); still = []
+        for p, pc, t0, k in active:
+            if pc.poll(): res[k] = pc.recv(); p.join()
+            elif time.time()-t0 > timeout: os.kill(p.pid, signal.SIGKILL); p.join(); res[k] = -2.0
+            else: still.append((p, pc, t0, k))
+        active = still
+    return [(parts[cand[k][0]].pid, parts[cand[k][1]].pid, float(v)) for k, v in res.items() if v > tol_m3 or v < 0], len(cand)

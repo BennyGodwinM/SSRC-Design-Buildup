@@ -137,9 +137,9 @@ def engine_mult(i, h, n=96, seed=11, M=1.1):
     if h not in _ENG["base"]: _ENG["base"][h] = float(P1000(duct=duct_revE).point(M, h)["F"])*0.935
     S = _ENG["S"]; return float(S["eng"][i % S["n"]](M, h)["F"]*S["inst"][i % S["n"]]/_ENG["base"][h])
 def job_mc_dash(a):
-    i, seed = a; rng = np.random.default_rng(seed); unc = draw_unc(rng); h_d = float(rng.choice([3000.0, 4000.0, 5000.0])); unc["k_thrust"] = (lambda m: m if np.isfinite(m) else 0.85)(engine_mult(i, h_d)); turb = str(rng.choice(["light", "moderate"])); wind = (float(rng.uniform(0, 10)), float(rng.uniform(0, 360)))
+    i, seed = a[:2]; h_over = a[2] if len(a) > 2 else None; rng = np.random.default_rng(seed); unc = draw_unc(rng); h_d = float(rng.choice([3000.0, 4000.0, 5000.0])); h_d = h_over or h_d; unc["k_thrust"] = (lambda m: m if np.isfinite(m) else 0.85)(engine_mult(i, h_d)); turb = str(rng.choice(["light", "moderate"])); wind = (float(rng.uniform(0, 10)), float(rng.uniform(0, 360)))
     ap = Autopilot(h_dash=h_d, dash_time=12.0); ap.phase = "accel"; s = Sim(ctrl=ap, env=Env(wind_speed=wind[0], wind_from_deg=wind[1], turb=turb, seed=seed), noise=True, seed=seed, unc=unc)
-    s.init_flight(0.95, h_d, 0.55, 0.0); r = s.run(130.0, every=0.1, stop=lambda S: S.ctrl.phase in ("return", "done") or S.fail or S.fuel <= 0.0); M = r["M"]; dt = float((r["t"][-1]-r["t"][0])/(len(r["t"])-1))
+    s.init_flight(0.95, h_d, (0.55 if h_over is None else 0.6), 0.0); r = s.run(130.0, every=0.1, stop=lambda S: S.ctrl.phase in ("return", "done") or S.fail or S.fuel <= 0.0); M = r["M"]; dt = float((r["t"][-1]-r["t"][0])/(len(r["t"])-1))
     t_above = float(np.sum(M >= 1.02)*dt)
     return dict(i=i, h_dash=h_d, turb=turb, wind=wind[0], unc=unc, t_M102=t_above, max_M=float(M.max()), dash_ok=bool(ap.dash_done), max_alpha=float(np.abs(r["alpha"]).max()), max_beta=float(np.abs(r["beta"]).max()), max_nz=float(r["nz"].max()), min_nz=float(r["nz"].min()),
                 max_phi=float(np.abs(r["phi"]).max()), fuel_end=float(s.fuel), fail=s.fail, departed=bool(s.fail or np.abs(r["alpha"]).max() > 16), fuel_out=bool(s.fuel <= 0.0), boom=bool(t_above >= 5.0), T_end=float(r["t"][-1]), canard_max=float(np.abs(r["d_can"]).max()), elevon_max=float(max(np.abs(r["d_elL"]).max(), np.abs(r["d_elR"]).max())))

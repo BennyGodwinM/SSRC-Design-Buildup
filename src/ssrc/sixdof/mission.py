@@ -9,7 +9,7 @@ from ..atmos import G0
 def wrap(a): return (a+math.pi) % (2*math.pi)-math.pi
 DEFAULT = dict(h_dash=4000.0, M_dash=1.2, dash_time=6.0, M_dash_min=1.02, V_R=25.0, theta_rot_deg=11.0, rot_rate_dps=8.0, V_climb=100.0, M_climb=0.80, x_td=1800.0, V_app=72.0, gs_deg=4.5,
                iaf_dist=2500.0, h_fl=14.0, tau_flare=1.2, phi_max_dash=15.0, phi_max_turn=60.0, phi_max_final=35.0, t_brake=2.0, speed_cap_M=0.62, V_fin=75.0, thr_roll=1.0, shutdown=0.0, reheat=0.0, V_glide=85.0, flare_k=0.50, flare_kg=2.0, track_ctl=1.0, y_gain=0.008, hdg_lim=0.70,
-               pattern=0.0, cN=0.0, cE=0.0, R_c=4000.0, psi_d=math.pi, R_d=3500.0, gamma_desc=0.25, xt_gate=400.0, dN_gate=0.0, bank_orbit=55.0, M_orbit=0.65, gate_dV=12.0, V_desc_hi=0.60, line_off=0.0)
+               pattern=0.0, cN=0.0, cE=0.0, R_c=4000.0, psi_d=math.pi, R_d=3500.0, gamma_desc=0.25, xt_gate=400.0, dN_gate=0.0, bank_orbit=55.0, M_orbit=0.65, gate_dV=12.0, V_desc_hi=0.60, line_off=0.0, M_rh=0.75, q_cap=26000.0, sched=0.0, M_c0=0.25, M_c6=0.75)
 
 class Autopilot:
     def __init__(self, sas=None, **kw):
@@ -52,7 +52,9 @@ class Autopilot:
             xt = self.xtrack(x, y); hdg_c = self.line[2]-max(min(0.0007*xt, 0.35), -0.35); phi_max = P["phi_max_dash"] if ph == "dash" else 30.0
             if ph == "decel" and M < 0.90: hdg_c = self.orbit(x, y, P["x_td"]+P["iaf_dist"], -P["R_d"], P["R_d"]); phi_max = P["bank_orbit"]
         if P["pattern"] > 0 and ph in ("return", "descent"):
-            hdg_c = self.orbit(x, y, P["x_td"]+P["iaf_dist"], -P["R_d"], P["R_d"]); phi_max = P["bank_orbit"]
+            h_low = math.tan(P["gs_deg"]*DEG)*P["iaf_dist"]+900.0
+            if h > h_low: hdg_c = self.orbit(x, y, P["x_td"]+P["iaf_dist"], -P["R_d"], P["R_d"]); phi_max = P["bank_orbit"]
+            else: hdg_c = math.atan2(0.0-y, P["x_td"]+P["iaf_dist"]-x); phi_max = P["phi_max_turn"]
         elif ph in ("return", "descent"):
             iaf = (P["x_td"]+P["iaf_dist"], 0.0); hdg_c = math.atan2(iaf[1]-y, iaf[0]-x); phi_max = P["phi_max_turn"]
             if ph == "return" and math.hypot(iaf[0]-x, iaf[1]-y) < 4500.0 or (ph == "return" and wrap(math.pi-psi) < math.radians(40)): pass
@@ -65,10 +67,11 @@ class Autopilot:
         # ------------------------------------------------------------ vertical and speed
         if ph == "climb":
             thr = 1.0; Vt_ = P["V_climb"] if h < 800.0 else min(P["M_climb"]*a_snd, 0.0+max(P["V_climb"], P["M_climb"]*a_snd)); Vt = Vt_
+            if P["sched"] > 0: Vt = a_snd*float(np.interp(h, [0.0, 6000.0, 20000.0], [P["M_c0"], P["M_c6"], P["M_c6"]]))
             g_speed = 0.016*(V-Vt); g_alt = (P["h_dash"]-h)/(7.0*V); gamma_c = min(max(min(g_speed, g_alt*1.0), -0.05), 0.40)
             if h < 40: gamma_c = min(gamma_c, 0.17)
             if P["pattern"] > 0:
-                thr = min(max(1.0-0.15*(V-Vt-8.0), 0.3), 1.0); gamma_c = min(max(min(g_speed, g_alt), -0.05), 0.40)
+                thr = min(max(1.0-0.15*(V-Vt-8.0), 0.3), 1.0); gamma_c = min(max(min(g_speed, g_alt), 0.0 if h > 100.0 else -0.05), 0.40)
             if P["h_dash"]-h < 40.0:
                 if P["pattern"] > 0: self.line = (x, y, math.atan2(-y+P["line_off"], -x)); self.events.append((t, "dash line toward home, psi_d %.0f deg" % math.degrees(self.line[2])))
                 self.set("accel", t, nav)
@@ -98,11 +101,18 @@ class Autopilot:
             thr = 0.0 if V > Vt else None
             if thr is None: thr = min(max(0.35+0.04*(Vt-V), 0.0), 1.0)
             if P["pattern"] > 0:
-                Vt = P["V_desc_hi"]*a_snd if h > 1500.0 else P["V_fin"]+10.0
-                gamma_c = max(min(0.02*(V-Vt), 0.05), -P["gamma_desc"]) if h > h_iaf+60.0 else max(min((h_iaf-h)/(6.0*V), 0.05), -0.05)
-                if P["shutdown"] > 0 and h > h_iaf+60.0: gamma_c = max(min(0.02*(V-P["V_glide"]), 0.05), -P["gamma_desc"])
-                thr = 0.0 if V > Vt-8.0 else min(max(0.15+0.04*(Vt-8.0-V), 0.0), 1.0)
-                gate = (abs(h-h_iaf) < 50.0 and abs(wrap(math.pi-psi)) < math.radians(12) and abs(y) < P["xt_gate"] and abs(x-(P["x_td"]+P["iaf_dist"])) < 800.0 and V < P["V_app"]+P["gate_dV"])
+                from ..atmos import isa
+                rho_h = float(isa(max(h, 0.0))[2]); Vcap = math.sqrt(2.0*P["q_cap"]/rho_h); h_low = h_iaf+900.0
+                Vt = min(float(np.interp(h, [400.0, 2500.0], [P["V_fin"]+10.0, P["V_desc_hi"]*a_snd])), Vcap)
+                if h > h_low:
+                    gamma_c = max(min(0.03*(V-Vt), 0.0), -P["gamma_desc"])
+                    if P["shutdown"] > 0: gamma_c = max(min(0.03*(V-P["V_glide"]), 0.0), -P["gamma_desc"])
+                else:
+                    h_des = h_iaf+60.0+max(0.0, dist-2500.0)*math.tan(5.5*DEG); gamma_c = min(max((h_des-h)/(6.0*V), -0.14), 0.05)
+                    if P["shutdown"] > 0: gamma_c = min(gamma_c, max(min(0.02*(V-P["V_glide"]), 0.05), -0.20))
+                thr = 0.0 if (V > 62.0 and (h > 2500.0 or V > Vt-4.0)) else min(max(0.15+0.04*(Vt-4.0-V), 0.0), 1.0)
+                if P["shutdown"] > 0: thr = 0.0
+                gate = (dist < 3000.0 and h < h_iaf+1000.0 and abs(wrap(math.pi-psi)) < math.radians(60) and V < P["V_app"]+P["gate_dV"]+10.0)
                 if gate: self.set("final", t, nav)
             elif dist < 3000.0 and h < h_iaf+1000.0 and abs(wrap(math.pi-psi)) < math.radians(75): self.set("final", t, nav)
             if P["pattern"] <= 0: self.set("descent", t) if ph == "return" and h < 3000.0 else None
@@ -124,7 +134,7 @@ class Autopilot:
             o["brake"] = 1.0 if (t-self.t_phase > P["t_brake"] and wow) else 0.0
             if nav["Vg"] < 1.0 and wow: self.set("done", t, nav)
             o["thr"] = 0.0; return o
-        if P["reheat"] > 0 and ph in ("accel", "dash") and M > 0.75: o["reheat"] = True
+        if P["reheat"] > 0 and ph in ("accel", "dash") and M > P["M_rh"]: o["reheat"] = True
         if ph == "done": o["thr"] = 0.0; o["brake"] = 1.0; return o
         # SAS with autopilot-generated demands
         if thr is None: thr = 0.5

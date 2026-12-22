@@ -40,3 +40,13 @@ Tank growth with k (tank = burn + reserve; 5.0 kg was sized at the chain-drag P9
 | + thin-surface -15 N | 391 | 1.10 | 0.26 | 42 % / 68 % | 90 % / 99 % | 53 % / 58 % |
 | chain drag (reference) | 357 | 1.00 | 0 | 52 % / 78 % | | |
 (Joint = audited mass x dash x rig priors 0.86; dash from thrust_fix.json interpolated between its drag rows; R-lite counts +8 N nozzle Cv which is unproven; policy-growth joints are about 0.6 of the audited ones. Files revG2/out/k_fuel.json, thrust_fix.json.) **The fuel-at-CFD-drag penalty reduces every joint by 5-10 points compared with the tables that held the tank at 5.0 kg.**
+
+## 11:40Z: G.2 final operating assumptions (afterburner R3.5): burn limit 20 s, dash at 8 km, flame factor 0.85
+A 20 s burn at 2000 K costs no liner mass (wall 1,314 K in the hot case vs 1,400 K limit), +0.09 kg fuel; 25 s is at the wall limit. Rating schedule: 6 % from light-off, 8 % for about 10 s at the dash. Light-off at M0.9 works at 8 km (flame hold 0.83-0.87 there vs 0.94 at the dash point; marginal at 9-10 km), needs spark ignition and about 50 % fuel at light-off: new hard-light risk for Gate A (risk 15). **G.2 final uses: dash altitude 8 km, burn limit 20 s, flame factor 0.85 (M0.9 light-off), tank +0.09 kg.** Dash at 8 km uses the chain-ratio drag scaling (D8 = D9 x 409.5/357) and the thrust_fix deck-law rating with the 0.92 haircut, mid Reynolds.
+| Scenario | D9 N / k | dash 8 km, 6 % / R-lite | P(<=25 kg) audited / policy (+0.09 kg fuel on top of the k penalty) | joint audited 6 % / R-lite | joint policy 6 % / R-lite |
+|---|---|---|---|---|---|
+| externals, fins out | 476 / 1.33 | 12 / 33 % | 32 / 16 % | 3 / 8 % | 2 / 4 % |
+| shaping -40 N | 436 / 1.22 | 39 / 73 % | 49 / 27 % | 15 / 27 % | 8 / 15 % |
+| shaping -70 N | 406 / 1.14 | 71 / 93 % | 60 / 35 % | 33 / 43 % | 19 / 25 % |
+| + thin-surface -15 N | 391 / 1.10 | 85 / 98 % | 65 / 39 % | 43 / 49 % | 26 / 29 % |
+(Joint = P(mass) x dash x flame 0.85 x wall 0.99 x efficiency 0.92; P(mass) shift for the extra 0.09 kg approximated by the table slope; revG2/out/g2_8km_20s.json; R-lite includes the unproven +8 N nozzle Cv.) Versus the 11:30Z table (9 km, flame 0.94, 15 s burn): the 8 km dash is higher at the same drag (thrust ratio at 8 km), the lower flame factor cuts about 10 % relative, and the extra fuel about 3 points of mass.

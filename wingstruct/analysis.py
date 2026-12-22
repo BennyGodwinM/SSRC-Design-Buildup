@@ -9,7 +9,7 @@ def hand_checks(g, ws, st, fem):
     m = ws["materials"]; res = []; ev = ws["structure"]["elevon"]; at = ws["structure"]["attach"]
     # --- sandwich skin wrinkling (Hoff-Mautner, coefficient 0.5; foam Rohacell 71 IG-F)
     Ef = fem.lam["skin"].E1; Ec, Gc = m["foam"]["E"], m["foam"]["G"]; sig_wr = 0.5*(Ef*Ec*Gc)**(1/3)
-    smax = max(max(abs(v["env_MPa"][k][0]) for k in ("skin_u", "skin_l", "cap_u", "cap_l")) for v in st["results"].values())*1e6
+    smax = max(max(abs(v["env_MPa"][k][0]) for k in ("skin_u", "skin_l", "cap_u", "cap_l", "patch_u", "patch_l") if k in v["env_MPa"]) for v in st["results"].values())*1e6
     res.append(dict(item="Skin wrinkling (Hoff-Mautner 0.5 coeff.)", allow_MPa=sig_wr/1e6, applied_MPa=smax/1e6, MS=sig_wr/smax-1, basis="ultimate; foam 75 kg/m3"))
     # --- foam core shear: shear flow from vertical shear at root (V / (box width)), conservative using min foam depth
     V = max(abs(v["sum_RF"][2]) for v in st["results"].values()); depth = g.th(g.y_b, 0.5); width = 0.5*g.chord(g.y_b)
@@ -27,31 +27,38 @@ def hand_checks(g, ws, st, fem):
     res.append(dict(item="Root bolt bearing in CFRP skin+doubler", allow_N=Fbr*d*t_br, applied_N=Pb, MS=Fbr*d*t_br/Pb-1, basis="450 MPa quasi-iso bearing (ASSUMED) x knock-down 0.55; e/D>=3"))
     # root shear pins carry V; torsion from root My; two pins (front/rear spar) of d
     Vp = V/2.0*1.25; res.append(dict(item="Root shear pins (2x M3, double shear)", allow_N=Fsu*As*2, applied_N=Vp, MS=Fsu*As*2/Vp-1, basis="V_ult/2 x1.25"))
-    # --- elevon hinges: 3 hinges, continuous-beam reaction 0.625 at middle
-    ls = [v for k, v in st["results"].items() if k.startswith("LC5")][0]
-    cases = st["cases"]; Nev = max(c["elevon"]["N"] for c in cases if c.get("elevon"))*ws["loads"]["ult"]; Rm = 0.625*Nev; dp = ev["hinge_pin_d_mm"]*1e-3
-    res.append(dict(item=f"Elevon hinge pin {ev['hinge_pin_d_mm']:.0f} mm double shear (middle hinge, R={Rm:.0f} N)", allow_N=Fsu*2*np.pi*dp**2/4, applied_N=Rm, MS=Fsu*2*np.pi*dp**2/4/Rm-1, basis="continuous-beam 0.625 N on 3 hinges"))
-    res.append(dict(item="Hinge-bracket bearing in CFRP (2 mm pin, 1.0 mm lug)", allow_N=Fbr*dp*1.0e-3, applied_N=Rm, MS=Fbr*dp*1.0e-3/Rm-1, basis="lug t=1.0 mm ASSUMED"))
-    # --- servo horn / pushrod: stall torque / horn arm
-    arm = st["servo"]["arm"]; Fp = ev["servo_stall_Nm"]/arm*1.5; Ap = np.pi*(1.5e-3)**2   # 3 mm steel pushrod
-    res.append(dict(item="Servo pushrod 3 mm (tension/compression)", allow_N=1000e6*0+ 250e6*Ap, applied_N=Fp, MS=250e6*Ap/Fp-1, basis="Euler/yield screen, 250 MPa ASSUMED; horn arm {:.0f} mm".format(arm*1e3)))
-    # --- elevon analytic checks (shell FE elevon stresses not credible, see run_static): chordwise cantilever sandwich strip + torsion box
-    lam_e = fem.lam["elev"]; c_ev = ev["chord_frac"]*g.chord(g.y_e1); h_e = g.th(g.y_e1, 0.88); pu = max(c["elevon"]["p_Pa"] for c in cases if c.get("elevon"))*ws["loads"]["ult"]
-    pu = max(pu, 1.5*0.5*(0.0)+pu)+1.5*8e3          # + base wing pressure on the elevon area (~8 kPa ult-ish, upper bound from FE LC2)
-    M = pu*c_ev**2/2; sig = M/(lam_e.t*h_e); V = pu*c_ev; tau = V/h_e
-    Fall = m["cfrp_ud"]["Xt"]*m["cfrp_ud"]["knock_down"]
-    res.append(dict(item=f"Elevon skin chordwise bending (strip c_e={c_ev*1e3:.0f} mm, depth {h_e*1e3:.1f} mm, p_ult {pu/1e3:.1f} kPa)", allow_MPa=min(sig_wr, Fall)/1e6*0+ min(sig_wr, 0.5*Fall)/1e6, applied_MPa=sig/1e6, MS=min(sig_wr, 0.5*Fall)/sig-1, basis="cantilever strip from hinge; allowable = min(wrinkling, 0.5 Xt kd)"))
-    res.append(dict(item="Elevon foam core shear", allow_MPa=m["foam"]["Fs"]/1e6, applied_MPa=tau/1e6, MS=m["foam"]["Fs"]/tau-1, basis="V/depth"))
-    Hs = ev["servo_stall_Nm"]*1.5; yc = g.y_hinge[1]; ce = ev["chord_frac"]*g.chord(yc); Ae = 0.6*ce*g.th(yc, 0.875+0.0)*1.0 + 0.6*ce*g.th(yc, 0.80)*0.0
-    Ae = 0.6*ce*0.5*(g.th(yc, 0.80)+g.th(yc, 0.95)); q = 0.5*Hs/(2*Ae); tq = q/lam_e.t; Sall = m["cfrp_ud"]["S"]*m["cfrp_ud"]["knock_down"]
-    res.append(dict(item=f"Elevon torsion box at servo horn (A={Ae*1e6:.0f} mm2, T={0.5*Hs:.1f} N.m one side)", allow_MPa=Sall/1e6, applied_MPa=tq/1e6, MS=Sall/tq-1, basis="Bredt-Batho, half the stall torque each side"))
+    # --- pivoting elevon panel: all normal force N goes through 3 pivot bearings (continuous beam, 0.625 N on the middle one)
+    cases = st["cases"]; el = [c["elevon"] for c in cases if c.get("elevon")]
+    Nev = max(abs(e["N"]) for e in el)*ws["loads"]["ult"]; Hev = max(abs(e["hinge_moment_worst_Nm"]) for e in el)*ws["loads"]["ult"]
+    Rm = 0.625*Nev; dp = ev["hinge_pin_d_mm"]*1e-3; tl = ev["lug_t_mm"]*1e-3; Fbr = 450e6*m["cfrp_ud"]["knock_down"]
+    res.append(dict(item=f"Pivot pin {ev['hinge_pin_d_mm']:.0f} mm double shear (middle bearing, R={Rm:.0f} N ult)", allow_N=Fsu*2*np.pi*dp**2/4, applied_N=Rm, MS=Fsu*2*np.pi*dp**2/4/Rm-1, basis="N_ult x 0.625 on 3 bearings"))
+    res.append(dict(item=f"Pivot lug bearing in CFRP ({ev['hinge_pin_d_mm']:.0f} mm pin, {ev['lug_t_mm']:.1f} mm lug)", allow_N=Fbr*dp*tl, applied_N=Rm, MS=Fbr*dp*tl/Rm-1, basis="450 MPa bearing ASSUMED x kd 0.55"))
+    arm = st["servo"]["arm"]; Fp = ev["servo_peak_Nm"]*ev["servo_SF"]/arm*1.5; Ap = np.pi*(1.5e-3)**2
+    res.append(dict(item=f"Servo pushrod 3 mm (peak {ev['servo_peak_Nm']:.0f} N.m x SF, horn arm {arm*1e3:.0f} mm)", allow_N=250e6*Ap, applied_N=Fp, MS=250e6*Ap/Fp-1, basis="yield screen, 250 MPa ASSUMED"))
+    # tip-fin root fitting: Mx couple reacted as bolt tension between the two slot-edge double ribs; Fy as shear over all fitting bolts
+    tf = ws["structure"]["tipfin"]; ft = tf["fitting"]; dy = g.slot[1]-g.slot[0]; Mx_u = abs(np.array(tf["up"]["M"])[0]+np.array(tf["down"]["M"])[0]); Fy_u = tf["up"]["F"][1]+tf["down"]["F"][1]
+    nb = ft["n_bolts_per_edge"]; Asb = np.pi*(ft["bolt_d_mm"]*1e-3)**2/4; Tb = Mx_u/dy/nb
+    res.append(dict(item=f"Tip-fin root bolts in tension ({nb} M{ft['bolt_d_mm']:.0f} per slot edge, Mx={Mx_u:.0f} N.m over {dy*1e3:.0f} mm)", allow_N=0.75*ft["Ftu_MPa"]*1e6*Asb, applied_N=Tb, MS=0.75*ft["Ftu_MPa"]*1e6*Asb/Tb-1, basis="0.75 Ftu thread factor on stress area; 4 M3 per edge in a 2 mm 7075 angle bonded to the double rib"))
+    Vb = Fy_u/(2*nb); res.append(dict(item=f"Tip-fin root bolts in shear (Fy={Fy_u:.0f} N over {2*nb} bolts)", allow_N=Fsu*Asb, applied_N=Vb, MS=Fsu*Asb/Vb-1, basis="Fsu A286"))
+    # panel analytic checks: FE shell stresses in the panel are not credible, so check as spanwise continuous beam between bearings + torsion box
+    lam_e = fem.lam["elev"]; ym = 0.5*(g.y_e1+g.y_e2); Lp = g.panel_span(); cm = g.elevon_area()/Lp; ls = Lp/4.0
+    h_e = g.th(ym, g.xi_h); w_ = Nev/Lp; M = w_*ls**2/10.0; sig = M/(lam_e.t*h_e*cm)   # two skins, couple arm h
+    sig_wr_e = 0.5*(lam_e.E1*m["foam"]["E"]*m["foam"]["G"])**(1/3); Fall = m["cfrp_ud"]["Xt"]*m["cfrp_ud"]["knock_down"]
+    res.append(dict(item=f"Panel spanwise bending between bearings (ls={ls*1e3:.0f} mm, depth {h_e*1e3:.1f} mm, N_ult {Nev:.0f} N)", allow_MPa=min(sig_wr_e, 0.5*Fall)/1e6, applied_MPa=sig/1e6, MS=min(sig_wr_e, 0.5*Fall)/sig-1, basis="w ls^2/10 continuous beam; allowable min(wrinkling, 0.5 Xt kd)"))
+    pu = max(abs(e["p_Pa"]) for e in el)*ws["loads"]["ult"] + 1.5*8e3; cE = ev["chord_frac"]*g.chord(ym); Mc = pu*(cE*(1-0.5*(1-0)))**2/2*0.5
+    sigc = pu*(0.66*cE)**2/2/(lam_e.t*h_e); V = pu*0.66*cE; tau = V/h_e
+    res.append(dict(item=f"Panel chordwise strip (longer side of pivot, {0.66*cE*1e3:.0f} mm, p_ult {pu/1e3:.1f} kPa)", allow_MPa=min(sig_wr_e, 0.5*Fall)/1e6, applied_MPa=sigc/1e6, MS=min(sig_wr_e, 0.5*Fall)/sigc-1, basis="cantilever from pivot beam"))
+    res.append(dict(item="Panel foam core shear", allow_MPa=m["foam"]["Fs"]/1e6, applied_MPa=tau/1e6, MS=m["foam"]["Fs"]/tau-1, basis="V/depth"))
+    Hs = ev["servo_peak_Nm"]*1.5; Ae = 0.5*cE*0.5*(g.th(ym, 0.62)+g.th(ym, 0.9)); q = 0.5*Hs/(2*Ae); tq = q/lam_e.t; Sall = m["cfrp_ud"]["S"]*m["cfrp_ud"]["knock_down"]
+    res.append(dict(item=f"Panel torsion box at horn (A={Ae*1e6:.0f} mm2, T={0.5*Hs:.1f} N.m one side)", allow_MPa=Sall/1e6, applied_MPa=tq/1e6, MS=Sall/tq-1, basis="Bredt-Batho, half the stall torque each side"))
     return res
 
 def flutter_screen(g, ws, fem, hz):
     from ssrc.flutter import martin_Mf
     from ssrc.atmos import isa
     lam = fem.lam["skin"]; cmean = 0.5*(g.cr+g.ct); h = g.tc*cmean
-    GE = 0.8*(8.0/3.0)*lam.G12*lam.t/h
+    box = (g.xi_s-g.xi_f)/0.45 if hasattr(g,'xi_s') else 1.0   # box width relative to the 30-75 % baseline
+    GE = 0.8*(8.0/3.0)*lam.G12*lam.t/h*min(box,1.0)
     out = {}
     for tag, hh, MD in (("sea level", 0.0, 1.2), ("3 km", 3000.0, 1.3)):
         T, p, rho, a, _ = isa(hh); Mf = martin_Mf(g.w["ar"], g.w["taper"], g.tc, GE, float(p)); out[tag] = dict(Mf=float(Mf), MD=MD, ratio=float(Mf/MD), pass_=bool(Mf >= 1.15*MD))
@@ -61,8 +68,8 @@ def flutter_screen(g, ws, fem, hz):
 
 def mass_account(g, ws, fem, mb):
     ex = sum(mb.values()); full = 2*ex; at = ws["structure"]["attach"]; m = ws["materials"]
-    bolts = 2*at["rows"]*at["n_per_row"]*0.003; doublers = 2*at["rows"]*0.45*0.04*at["doubler_t_mm"]*1e-3*1550  # CFRP doublers
-    hinges = 2*3*0.004; horn = 2*0.03; pins = 2*2*0.01
+    bolts = 2*at["rows"]*at["n_per_row"]*0.003; doublers = 2*at["rows"]*0.45*0.04*at["doubler_t_mm"]*1e-3*1550 + 2*ws["structure"]["tipfin"]["wing_doubler_kg"]  # CFRP root doublers + tip-fin attachment doublers
+    hinges = 2*3*0.006; horn = 2*0.03; pins = 2*3*0.005
     frames = 0.22   # wing-root frame reinforcement: 2 partial 7075 ring frames, 2.5 mm x 25 mm band (ESTIMATE; fuselage thread to confirm)
     return dict(panels_kg=full, breakdown_half={k: round(v, 4) for k, v in mb.items()}, bolts_kg=bolts, doublers_kg=doublers, hinges_kg=hinges, horn_linkage_kg=horn, hinge_pins_kg=pins, root_frames_kg=frames,
                 total_kg=full+bolts+doublers+hinges+horn+pins+frames, budget_wing_kg=g.w["wing_mass_budget_kg"], budget_elevon_kg=g.w["elevon_sys_budget_kg"])

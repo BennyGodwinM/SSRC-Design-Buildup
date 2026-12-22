@@ -14,7 +14,7 @@ Pivot (1.740, 0.082, -0.036) m; leg 0.348 m raked forward 0.07 m, axle stays x 1
 | Clearances: >= 3 mm vertical each side, 3 mm fore-aft, 4 mm to spars, brake-stop before retract | sheet notes + assembly step | - |
 | Tube 18 x 1.5 kept (16 x 1.5 fails at the 134 N.m bound, MS -0.11; 18 x 1.5 MS +0.16 at 134, +0.55 at 100 N.m) | MG-101 | 0.0415 kg |
 | 360-degree external belt band 0.8 x 20 mm at x 1.74 | MG-115 | +0.045 kg per airframe |
-Mechanism totals: 0.381 kg per side excl. band (d2 0.360), pair 0.762 + band 0.045 = 0.807 kg (parametric parts only; wheels, fairings, doors and servos are included in the per-side lines; the gear thread's 1.66 kg gear+chute is the booked figure).
+Mechanism totals: 0.381 kg per side excl. band from the drawing sheets (parts table nominal 0.393; d2 0.360), pair 0.762 + band 0.045 = 0.807 kg (parametric parts only; wheels, fairings, doors and servos are included in the per-side lines; the gear thread's 1.66 kg gear+chute is the booked figure).
 
 ## Belt band answers
 - Frontal area: ring 2 pi r t = 4.5 cm2 (r 89.5 mm, t 0.8) if bolted on proud; about 0 if flush.

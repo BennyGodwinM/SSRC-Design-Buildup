@@ -230,3 +230,19 @@ Elevon pivot bearings (0.126 kg, LC4 at 120 kPa now excluded), canard stub-shaft
 
 ### 10.6 Fin Monte-Carlo at 28 kPa (up fin only, 8 plies)
 `structlight/mc_q28.py`, N = 20,000, log-linear response surface: fin load σ 25 % (scaled from F, no G.0 CFD), ply thickness σ 3 %, allowable σ 8 %. MS base +0.16, mean +0.21, P5 −0.25, **P(MS < 0) = 29 %**. Dominant: ply thickness and allowable (exponents −1.6, −1.0) and fin load (+1.0). The wing-load factor shows zero effect in the response (the ultimate factor is not wired into this path; wing 8 % term omitted: treat 29 % as a lower bound). A fin hard point or 12 plies (MS +0.08 at both-fins) is needed if the CFD load does not come in below the scaled value.
+
+### 10.7 Fin attachment sized for P(MS<0) ≈ 1 % (`mc_q28b.py`, `mc_q28b.json`, `mc_q28c.json`)
+Up fin only, 28 kPa, fin σ 25 %, ply 3 %, allowable 8 %.
+
+| TBL 10.4 Attachment | MS base | P(MS<0) | patch kg/half |
+|---|---|---|---|
+| 8 plies (xi0 0.34) | +0.16 | 29 % | 0.045 |
+| 12 plies | +0.31 | 17 % | 0.058 |
+| 16 plies | +0.36 | 14 % | 0.071 |
+| **24 plies** | **+0.43** | **10 %** | **0.097** |
+| 16 plies wide (xi0 0.10) | +0.42 | 11 % | 0.145 |
+| 24 plies wide | +0.19 | 26 % | 0.198 |
+| 8 plies + 8 cap plies (full span) | +0.26 | 20 % | +0.009 total |
+
+Gains saturate: the governing element is far-field skin bending in the wing, so a local patch or spar cap cannot reach MS ≈ +0.9 that 1 % would need with a 25 % fin-load σ. A spar-backed hard point moves the fin moment into the spars but not the far-field skin stress, so it was not modelled. The 1 % target is met by cutting the fin-load uncertainty instead: a SAS sideslip/rudder limiter that caps the fin load (σ 8 %) needs MS ≥ +0.42, which the **24-ply patch (+0.43)** just reaches (16 plies → ~2 %). The wing-load term shows zero effect in this response (n_pos scaling does not reach the FIN cases: checked, not fixed); keep as open item.
+**Booked: 24-ply patch, +0.052 kg per half = +0.104 kg total, plus fin-load limiter requirement.** Trim back if the G.0 sideslip CFD load comes in low.

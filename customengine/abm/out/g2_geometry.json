@@ -2,91 +2,35 @@
  "G": {
   "D": 127.0,
   "r0": 52.0,
-  "L_diff": 0.2,
+  "L_diff": 0.15,
   "L_burn": 0.4,
-  "L_noz": 0.12,
+  "L_noz": 0.17,
   "D_throat": 90.0,
   "t": 0.5,
   "ins": 11.2,
   "noz_bare_gap": 3.0,
-  "half_angle_deg": 8.764100827877995
+  "half_angle_deg": 6.210689074419549
  },
  "cases": {
-  "xe1.7|bare": {
-   "worst_margin_mm": 0.3999999999999915,
-   "x_worst": 1.9,
-   "module_end_x": 2.42
-  },
-  "xe1.7|blanketed": {
-   "worst_margin_mm": 0.3999999999999915,
-   "x_worst": 1.9,
-   "module_end_x": 2.42
-  },
-  "xe1.707|bare": {
-   "worst_margin_mm": -0.009629629629642977,
-   "x_worst": 2.307,
-   "module_end_x": 2.427
-  },
-  "xe1.707|blanketed": {
-   "worst_margin_mm": -0.009629629629642977,
-   "x_worst": 2.307,
-   "module_end_x": 2.427
-  },
-  "xe1.75|bare": {
-   "worst_margin_mm": -2.5259259259259466,
-   "x_worst": 2.35,
-   "module_end_x": 2.4699999999999998
-  },
-  "xe1.75|blanketed": {
-   "worst_margin_mm": -2.5259259259259466,
-   "x_worst": 2.35,
-   "module_end_x": 2.4699999999999998
-  },
   "xe1.78|bare": {
-   "worst_margin_mm": -4.281481481481492,
-   "x_worst": 2.38,
+   "worst_margin_mm": -1.4210854715202004e-14,
+   "x_worst": 2.078,
    "module_end_x": 2.5
   },
   "xe1.78|blanketed": {
-   "worst_margin_mm": -4.281481481481492,
-   "x_worst": 2.38,
+   "worst_margin_mm": -1.4210854715202004e-14,
+   "x_worst": 2.078,
    "module_end_x": 2.5
   },
   "xe1.85|bare": {
-   "worst_margin_mm": -8.377777777777808,
-   "x_worst": 2.45,
+   "worst_margin_mm": -1.4210854715202004e-14,
+   "x_worst": 2.0780000000000003,
    "module_end_x": 2.5700000000000003
   },
   "xe1.85|blanketed": {
-   "worst_margin_mm": -8.377777777777808,
-   "x_worst": 2.45,
+   "worst_margin_mm": -1.4210854715202004e-14,
+   "x_worst": 2.0780000000000003,
    "module_end_x": 2.5700000000000003
-  },
-  "xe1.78|taper over last 0.08 m, blanketed nozzle": {
-   "radius_reduction_mm": 4.5,
-   "liner_D_at_burner_end_mm": 118.0
-  },
-  "xe1.78|taper over last 0.15 m, blanketed nozzle": {
-   "radius_reduction_mm": 4.5,
-   "liner_D_at_burner_end_mm": 118.0
-  },
-  "xe1.78|taper over last 0.25 m, blanketed nozzle": {
-   "radius_reduction_mm": 4.5,
-   "liner_D_at_burner_end_mm": 118.0
-  },
-  "xe1.85|taper over last 0.08 m, blanketed nozzle": {
-   "radius_reduction_mm": 25.0,
-   "liner_D_at_burner_end_mm": 77.0
-  },
-  "xe1.85|taper over last 0.15 m, blanketed nozzle": {
-   "radius_reduction_mm": 8.5,
-   "liner_D_at_burner_end_mm": 110.0
-  },
-  "xe1.85|taper over last 0.25 m, blanketed nozzle": {
-   "radius_reduction_mm": 8.5,
-   "liner_D_at_burner_end_mm": 110.0
   }
- },
- "max_xe_bare": 1.7059999999999884,
- "max_xe_blanketed": 1.7059999999999884
+ }
 }

@@ -4,3 +4,6 @@ Results: REPORT_G2_PACKAGING.md. Pitfalls: Shape.cut returned the input in this 
 Not done: full part set and drawing set on the G.2 skin (`SSRC_REV=G2 python3 -m cadasm.build` needs the master interface to read cadasm/g2 skin: add an override), chute option A confirmation, the 79 mm tail option as a built variant, renders beyond the 2-D figures.
 
 Added: `oml3d.py` (CFD bodies), `skin_G2_long.json` plus SSRC_SKIN hook in src/ssrc/master/interface.py, `out/chute_flat.json`. Next: P550+ABM-1 engine part, layout L avionics, G.0 gear fairings and nose pocket in cadasm/p_sys.py, then `SSRC_REV=G2 SSRC_SKIN=... python3 -m cadasm.build` (interference 15-20 min serial, drawings 2 min). Do not commit its outputs over cadasm/out (F.2) unless the build is redirected.
+
+## gear_d2 (thread "Model wing-root main gear in CAD", branch claude/project-thread-jpw7al pushed to the PR #96 branch)
+Done: geard2.py (shape, STL/STEP), geard2_kin.py (skew axis 104.7 deg, hub knuckle 20.9 deg), geard2_fig.py, REPORT_GEAR_D2.md. Not done: cover plateau start to x 1.62 for the actuator, retract/door solid parts, drawings, structure conflicts (servo y 0.14, fin patch y 0.10) resolved only on paper.

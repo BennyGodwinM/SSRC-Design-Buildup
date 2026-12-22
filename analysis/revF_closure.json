@@ -1,68 +1,272 @@
 {
  "rule_kg": 25.0,
- "results": [
-  {
-   "label": "Rev E.6 baseline (unified bom.py)",
-   "mass_kg": 28.363198210276195,
-   "mass_lb": 62.5300740383391,
-   "margin_vs_25_kg": -3.3631982102761953,
-   "growth_over_contingency_kg": 0.7373730260541969,
-   "margin_vs_25_after_growth_kg": -4.100571236330392,
-   "x_cg": 1.7181352319497054
-  },
-  {
-   "label": "+ A1 (A): Share engine battery with avionics (delete P02, +0.20 kg on avionics pack)",
-   "mass_kg": 28.113198210276195,
-   "mass_lb": 61.9789190383391,
-   "margin_vs_25_kg": -3.1131982102761953,
-   "growth_over_contingency_kg": 0.7123730260541983,
-   "margin_vs_25_after_growth_kg": -3.8255712363303935,
-   "x_cg": 1.7082033775258814
-  },
-  {
-   "label": "+ A2 (A): Fasteners/paint/sealant allowance 0.35 -> 0.25 kg (weigh-as-built target)",
-   "mass_kg": 28.013198210276197,
-   "mass_lb": 61.7584570383391,
-   "margin_vs_25_kg": -3.0131982102761974,
-   "growth_over_contingency_kg": 0.6973730260541977,
-   "margin_vs_25_after_growth_kg": -3.710571236330395,
-   "x_cg": 1.708803820846431
-  },
-  {
-   "label": "+ A3 (A): Avionics packs 0.70 -> 0.50 kg (size 7S1P pair to a 25 min flight; ASSUMED, avionics thread to confirm)",
-   "mass_kg": 27.811198210276196,
-   "mass_lb": 61.3131237983391,
-   "margin_vs_25_kg": -2.8111982102761957,
-   "growth_over_contingency_kg": 0.6771730260541986,
-   "margin_vs_25_after_growth_kg": -3.4883712363303943,
-   "x_cg": 1.7179468419377346
-  },
-  {
-   "label": "+ A4 (A): Lean ground operations: load 4.5 -> 4.25 kg (45 s idle, engine-off descent; mission PR #37 ladder)",
-   "mass_kg": 27.561198210276196,
-   "mass_lb": 60.7619687983391,
-   "margin_vs_25_kg": -2.5611982102761957,
-   "growth_over_contingency_kg": 0.6646730260541993,
-   "margin_vs_25_after_growth_kg": -3.225871236330395,
-   "x_cg": 1.724284981127173
-  },
-  {
-   "label": "+ B1 (B): Rail/catapult launch + belly skid instead of retractable tricycle gear (lug 0.15 + skid 0.35 kg)",
-   "mass_kg": 26.369298670176196,
-   "mass_lb": 58.13428323424384,
-   "margin_vs_25_kg": -1.369298670176196,
-   "growth_over_contingency_kg": 0.4608880950391985,
-   "margin_vs_25_after_growth_kg": -1.8301867652153945,
-   "x_cg": 1.7211398377390787
-  },
-  {
-   "label": "+ C1 (C): Delete recovery parachute + hardware (0.40 kg); no Boom text requires it, range/FAA unresolved",
-   "mass_kg": 25.969298670176197,
-   "mass_lb": 57.25243523424384,
-   "margin_vs_25_kg": -0.9692986701761974,
-   "growth_over_contingency_kg": 0.41338809503919904,
-   "margin_vs_25_after_growth_kg": -1.3826867652153965,
-   "x_cg": 1.7073988403622733
-  }
- ]
+ "ladders": {
+  "rail+skid, no chute": [
+   {
+    "label": "Rev E.6 baseline (unified bom.py)",
+    "mass_kg": 28.363198210276195,
+    "mass_lb": 62.5300740383391,
+    "margin_vs_25_kg": -3.3631982102761953,
+    "growth_over_contingency_kg": 0.7373730260541969,
+    "margin_vs_25_after_growth_kg": -4.100571236330392,
+    "x_cg": 1.7181352319497054
+   },
+   {
+    "label": "+ A1: Share engine battery with avionics (delete P02, +0.20 kg on avionics pack)",
+    "mass_kg": 28.113198210276195,
+    "mass_lb": 61.9789190383391,
+    "margin_vs_25_kg": -3.1131982102761953,
+    "growth_over_contingency_kg": 0.7123730260541983,
+    "margin_vs_25_after_growth_kg": -3.8255712363303935,
+    "x_cg": 1.7082033775258814
+   },
+   {
+    "label": "+ A2: Fasteners/paint/sealant allowance 0.35 -> 0.25 kg (weigh-as-built target)",
+    "mass_kg": 28.013198210276197,
+    "mass_lb": 61.7584570383391,
+    "margin_vs_25_kg": -3.0131982102761974,
+    "growth_over_contingency_kg": 0.6973730260541977,
+    "margin_vs_25_after_growth_kg": -3.710571236330395,
+    "x_cg": 1.708803820846431
+   },
+   {
+    "label": "+ A3: Avionics packs 0.70 -> 0.50 kg (7S1P pair sized to a 25 min flight; ASSUMED, avionics thread to confirm)",
+    "mass_kg": 27.811198210276196,
+    "mass_lb": 61.3131237983391,
+    "margin_vs_25_kg": -2.8111982102761957,
+    "growth_over_contingency_kg": 0.6771730260541986,
+    "margin_vs_25_after_growth_kg": -3.4883712363303943,
+    "x_cg": 1.7179468419377346
+   },
+   {
+    "label": "+ A4: Lean ground operations: load 4.5 -> 4.25 kg (45 s idle, engine-off descent; mission PR #37 ladder)",
+    "mass_kg": 27.561198210276196,
+    "mass_lb": 60.7619687983391,
+    "margin_vs_25_kg": -2.5611982102761957,
+    "growth_over_contingency_kg": 0.6646730260541993,
+    "margin_vs_25_after_growth_kg": -3.225871236330395,
+    "x_cg": 1.724284981127173
+   },
+   {
+    "label": "+ E1: Engine at data-sheet 11.00 kg (bom carries 11.35); weigh the unit on receipt",
+    "mass_kg": 27.211198210276198,
+    "mass_lb": 59.990351798339105,
+    "margin_vs_25_kg": -2.211198210276198,
+    "growth_over_contingency_kg": 0.6576730260541979,
+    "margin_vs_25_after_growth_kg": -2.8688712363303956,
+    "x_cg": 1.7204170788101871
+   },
+   {
+    "label": "+ E2: Delete separate oil system P03: JetCat runs 3-5 % oil premixed in the fuel (data sheet); ASSUMED, vendor to confirm",
+    "mass_kg": 27.111198210276196,
+    "mass_lb": 59.7698897983391,
+    "margin_vs_25_kg": -2.1111982102761964,
+    "growth_over_contingency_kg": 0.6476730260541963,
+    "margin_vs_25_after_growth_kg": -2.7588712363303927,
+    "x_cg": 1.7196624720989564
+   },
+   {
+    "label": "+ A5: Fuselage 2.8 -> 2.6 m (shell, frames, longerons, sleeve x0.93); fuel annulus still holds 4.25 kg; needs layout/CG chain re-run",
+    "mass_kg": 26.991481410276197,
+    "mass_lb": 59.50595974672311,
+    "margin_vs_25_kg": -1.9914814102761973,
+    "growth_over_contingency_kg": 0.641267186054197,
+    "margin_vs_25_after_growth_kg": -2.6327485963303943,
+    "x_cg": 1.7205777999756855
+   },
+   {
+    "label": "+ B1: Rail/catapult launch + belly skid instead of retractable gear (lug 0.15 + skid 0.35 kg)",
+    "mass_kg": 25.799581870176198,
+    "mass_lb": 56.87827418262784,
+    "margin_vs_25_kg": -0.7995818701761976,
+    "growth_over_contingency_kg": 0.4374822550391997,
+    "margin_vs_25_after_growth_kg": -1.2370641252153973,
+    "x_cg": 1.717191938402026
+   },
+   {
+    "label": "+ C1: Delete recovery parachute + hardware (0.40 kg); no Boom text requires it, range/FAA unresolved",
+    "mass_kg": 25.399581870176196,
+    "mass_lb": 55.996426182627836,
+    "margin_vs_25_kg": -0.3995818701761955,
+    "growth_over_contingency_kg": 0.3899822550391967,
+    "margin_vs_25_after_growth_kg": -0.7895641252153922,
+    "x_cg": 1.70308055552686
+   }
+  ],
+  "retractable gear (low range), chute kept": [
+   {
+    "label": "Rev E.6 baseline (unified bom.py)",
+    "mass_kg": 28.363198210276195,
+    "mass_lb": 62.5300740383391,
+    "margin_vs_25_kg": -3.3631982102761953,
+    "growth_over_contingency_kg": 0.7373730260541969,
+    "margin_vs_25_after_growth_kg": -4.100571236330392,
+    "x_cg": 1.7181352319497054
+   },
+   {
+    "label": "+ A1: Share engine battery with avionics (delete P02, +0.20 kg on avionics pack)",
+    "mass_kg": 28.113198210276195,
+    "mass_lb": 61.9789190383391,
+    "margin_vs_25_kg": -3.1131982102761953,
+    "growth_over_contingency_kg": 0.7123730260541983,
+    "margin_vs_25_after_growth_kg": -3.8255712363303935,
+    "x_cg": 1.7082033775258814
+   },
+   {
+    "label": "+ A2: Fasteners/paint/sealant allowance 0.35 -> 0.25 kg (weigh-as-built target)",
+    "mass_kg": 28.013198210276197,
+    "mass_lb": 61.7584570383391,
+    "margin_vs_25_kg": -3.0131982102761974,
+    "growth_over_contingency_kg": 0.6973730260541977,
+    "margin_vs_25_after_growth_kg": -3.710571236330395,
+    "x_cg": 1.708803820846431
+   },
+   {
+    "label": "+ A3: Avionics packs 0.70 -> 0.50 kg (7S1P pair sized to a 25 min flight; ASSUMED, avionics thread to confirm)",
+    "mass_kg": 27.811198210276196,
+    "mass_lb": 61.3131237983391,
+    "margin_vs_25_kg": -2.8111982102761957,
+    "growth_over_contingency_kg": 0.6771730260541986,
+    "margin_vs_25_after_growth_kg": -3.4883712363303943,
+    "x_cg": 1.7179468419377346
+   },
+   {
+    "label": "+ A4: Lean ground operations: load 4.5 -> 4.25 kg (45 s idle, engine-off descent; mission PR #37 ladder)",
+    "mass_kg": 27.561198210276196,
+    "mass_lb": 60.7619687983391,
+    "margin_vs_25_kg": -2.5611982102761957,
+    "growth_over_contingency_kg": 0.6646730260541993,
+    "margin_vs_25_after_growth_kg": -3.225871236330395,
+    "x_cg": 1.724284981127173
+   },
+   {
+    "label": "+ E1: Engine at data-sheet 11.00 kg (bom carries 11.35); weigh the unit on receipt",
+    "mass_kg": 27.211198210276198,
+    "mass_lb": 59.990351798339105,
+    "margin_vs_25_kg": -2.211198210276198,
+    "growth_over_contingency_kg": 0.6576730260541979,
+    "margin_vs_25_after_growth_kg": -2.8688712363303956,
+    "x_cg": 1.7204170788101871
+   },
+   {
+    "label": "+ E2: Delete separate oil system P03: JetCat runs 3-5 % oil premixed in the fuel (data sheet); ASSUMED, vendor to confirm",
+    "mass_kg": 27.111198210276196,
+    "mass_lb": 59.7698897983391,
+    "margin_vs_25_kg": -2.1111982102761964,
+    "growth_over_contingency_kg": 0.6476730260541963,
+    "margin_vs_25_after_growth_kg": -2.7588712363303927,
+    "x_cg": 1.7196624720989564
+   },
+   {
+    "label": "+ A5: Fuselage 2.8 -> 2.6 m (shell, frames, longerons, sleeve x0.93); fuel annulus still holds 4.25 kg; needs layout/CG chain re-run",
+    "mass_kg": 26.991481410276197,
+    "mass_lb": 59.50595974672311,
+    "margin_vs_25_kg": -1.9914814102761973,
+    "growth_over_contingency_kg": 0.641267186054197,
+    "margin_vs_25_after_growth_kg": -2.6327485963303943,
+    "x_cg": 1.7205777999756855
+   },
+   {
+    "label": "+ B2: Retractable gear at the low end of the gear-thread range (1.12 kg, -35 %; needs weight-optimised design)",
+    "mass_kg": 26.42084073698803,
+    "mass_lb": 58.24791390557854,
+    "margin_vs_25_kg": -1.4208407369880298,
+    "growth_over_contingency_kg": 0.5556710850609718,
+    "margin_vs_25_after_growth_kg": -1.9765118220490017,
+    "x_cg": 1.7202961279383913
+   }
+  ],
+  "retractable gear (low range), no chute": [
+   {
+    "label": "Rev E.6 baseline (unified bom.py)",
+    "mass_kg": 28.363198210276195,
+    "mass_lb": 62.5300740383391,
+    "margin_vs_25_kg": -3.3631982102761953,
+    "growth_over_contingency_kg": 0.7373730260541969,
+    "margin_vs_25_after_growth_kg": -4.100571236330392,
+    "x_cg": 1.7181352319497054
+   },
+   {
+    "label": "+ A1: Share engine battery with avionics (delete P02, +0.20 kg on avionics pack)",
+    "mass_kg": 28.113198210276195,
+    "mass_lb": 61.9789190383391,
+    "margin_vs_25_kg": -3.1131982102761953,
+    "growth_over_contingency_kg": 0.7123730260541983,
+    "margin_vs_25_after_growth_kg": -3.8255712363303935,
+    "x_cg": 1.7082033775258814
+   },
+   {
+    "label": "+ A2: Fasteners/paint/sealant allowance 0.35 -> 0.25 kg (weigh-as-built target)",
+    "mass_kg": 28.013198210276197,
+    "mass_lb": 61.7584570383391,
+    "margin_vs_25_kg": -3.0131982102761974,
+    "growth_over_contingency_kg": 0.6973730260541977,
+    "margin_vs_25_after_growth_kg": -3.710571236330395,
+    "x_cg": 1.708803820846431
+   },
+   {
+    "label": "+ A3: Avionics packs 0.70 -> 0.50 kg (7S1P pair sized to a 25 min flight; ASSUMED, avionics thread to confirm)",
+    "mass_kg": 27.811198210276196,
+    "mass_lb": 61.3131237983391,
+    "margin_vs_25_kg": -2.8111982102761957,
+    "growth_over_contingency_kg": 0.6771730260541986,
+    "margin_vs_25_after_growth_kg": -3.4883712363303943,
+    "x_cg": 1.7179468419377346
+   },
+   {
+    "label": "+ A4: Lean ground operations: load 4.5 -> 4.25 kg (45 s idle, engine-off descent; mission PR #37 ladder)",
+    "mass_kg": 27.561198210276196,
+    "mass_lb": 60.7619687983391,
+    "margin_vs_25_kg": -2.5611982102761957,
+    "growth_over_contingency_kg": 0.6646730260541993,
+    "margin_vs_25_after_growth_kg": -3.225871236330395,
+    "x_cg": 1.724284981127173
+   },
+   {
+    "label": "+ E1: Engine at data-sheet 11.00 kg (bom carries 11.35); weigh the unit on receipt",
+    "mass_kg": 27.211198210276198,
+    "mass_lb": 59.990351798339105,
+    "margin_vs_25_kg": -2.211198210276198,
+    "growth_over_contingency_kg": 0.6576730260541979,
+    "margin_vs_25_after_growth_kg": -2.8688712363303956,
+    "x_cg": 1.7204170788101871
+   },
+   {
+    "label": "+ E2: Delete separate oil system P03: JetCat runs 3-5 % oil premixed in the fuel (data sheet); ASSUMED, vendor to confirm",
+    "mass_kg": 27.111198210276196,
+    "mass_lb": 59.7698897983391,
+    "margin_vs_25_kg": -2.1111982102761964,
+    "growth_over_contingency_kg": 0.6476730260541963,
+    "margin_vs_25_after_growth_kg": -2.7588712363303927,
+    "x_cg": 1.7196624720989564
+   },
+   {
+    "label": "+ A5: Fuselage 2.8 -> 2.6 m (shell, frames, longerons, sleeve x0.93); fuel annulus still holds 4.25 kg; needs layout/CG chain re-run",
+    "mass_kg": 26.991481410276197,
+    "mass_lb": 59.50595974672311,
+    "margin_vs_25_kg": -1.9914814102761973,
+    "growth_over_contingency_kg": 0.641267186054197,
+    "margin_vs_25_after_growth_kg": -2.6327485963303943,
+    "x_cg": 1.7205777999756855
+   },
+   {
+    "label": "+ B2: Retractable gear at the low end of the gear-thread range (1.12 kg, -35 %; needs weight-optimised design)",
+    "mass_kg": 26.42084073698803,
+    "mass_lb": 58.24791390557854,
+    "margin_vs_25_kg": -1.4208407369880298,
+    "growth_over_contingency_kg": 0.5556710850609718,
+    "margin_vs_25_after_growth_kg": -1.9765118220490017,
+    "x_cg": 1.7202961279383913
+   },
+   {
+    "label": "+ C1: Delete recovery parachute + hardware (0.40 kg); no Boom text requires it, range/FAA unresolved",
+    "mass_kg": 26.02084073698803,
+    "mass_lb": 57.36606590557855,
+    "margin_vs_25_kg": -1.0208407369880312,
+    "growth_over_contingency_kg": 0.5081710850609724,
+    "margin_vs_25_after_growth_kg": -1.5290118220490037,
+    "x_cg": 1.706569378966867
+   }
+  ]
+ }
 }

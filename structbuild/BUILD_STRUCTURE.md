@@ -255,3 +255,17 @@ Source: cadasm/g2/REPORT_G2_PACKAGING.md (fuselage 2.57 m, body radius ≤ 98.6 
 - **Buried elevon servo at y 0.14 m.** Cut-out in the skin where the wing is 10.8 mm deep: unreinforced Kt ≈ 3 on ~55 % of root stress gives MS ≈ +0.1; 2-ply doubler and radiused corners (Kt ≈ 2) gives MS ≈ +0.7. Mass +0.01 kg per side. FE confirmation open. Pivot/hinge load path unchanged.
 - Tail 75.6 mm (vs 65 mm assumed for Z5): bending stress drops ~25 %; 0.4 mm Ti shell and ABM blanket 75.2 mm still fit (0.4–1.6 mm margin).
 Mass delta G.2 vs G.0 structure: tank skin +0.07 (3-ply), tail length +0.015, doublers +0.03, saddles 0 = **+0.115 kg**.
+
+### 10.9 Fin root on 17 % load scatter (six-DOF input), up fin only, 28 kPa (`mc_q28d.py`, `mc_q28e.json`)
+Required: σ(ln FI) = 0.19, so < 1 % failure needs MS ≥ +0.57. (Cap plies are full-span spar-cap extras; default 4.)
+
+| TBL 10.5 Patch / caps | MS base | P(MS<0) | total kg both wings vs 8-ply |
+|---|---|---|---|
+| 24 plies / 8 | +0.45 | 3.1 % | +0.12 |
+| 32 / 8 | +0.55 | 1.5 % | +0.17 |
+| 32 / 8 + swept-fin yaw moment (Mz = F·0.055 m) | +0.49 | 2.3 % | +0.17 |
+| 32 / 12 | +0.56 | 1.2 % | +0.19 |
+| **40 / 8** | **+0.67** | **0.5 %** | **+0.22** |
+| 40 / 12 | +0.69 | 0.4 % | +0.24 |
+
+**Geometry limit:** wing depth at the fin is 7.6 mm. 40 patch plies + 6 skin = 46 × 0.125 = 5.75 mm per face; two faces exceed the depth. So the "patch" is physically a solid laminated root plug (no foam) between the skins over y 0.10–0.25 m, ξ 0.34–0.62: build as a cured solid CFRP block (also the spar-backed hard point), +0.22 kg total vs the 8-ply patch (+0.12 kg vs the 24-ply already booked). The earlier 24-ply booking was already at the depth limit. Swept fins (40–45°, tip aft ~0.055 m of CP): +29 N·m yaw moment into the tip, −0.06 margin (P 1.5 → 2.3 % at 32 plies; ≈ 0.8 % estimated at 40/8). Flutter not rerun on G: aft tip mass shift ~0.02 m on 0.25 kg per side adds tip inertia and moves the section cg aft; ASSUMED −3 to −5 % flutter speed; **rerun the wing flutter (DLM + GVT) before accepting sweep**. Touchdown at 135 kt: tire/spin-up loads follow sink rate and μN, not speed; chute pull 0.64 kN at 135 kt vs 1.8 kN design: no change to gear (MR 16) or ring. Wing-load term still unwired (n_pos does not reach FIN cases): P values are lower bounds.

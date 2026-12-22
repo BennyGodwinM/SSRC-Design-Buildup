@@ -4,7 +4,7 @@ import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "src"))
 from ssrc.gear import common as C, geometry as G
 
-P = json.load(open(os.path.join(C.ROOT, "params", "ssrc1_revE.json")))
+P = json.load(open(os.path.join(C.ROOT, "params", "ssrc1_revF.json" if os.environ.get("SSRC_REV") == "F" else "ssrc1_revE.json")))
 FIN = [f for f in P["tipfins"]["fins"] if f["role"] == "down"][0]
 # lowest point of the down tip fin (tip trailing edge), frame: x aft from nose, z up from centerline
 dxt = np.tan(np.radians(FIN["sweep_le_deg"]))*FIN["height_m"]

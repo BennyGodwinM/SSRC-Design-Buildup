@@ -240,7 +240,7 @@
    "mass_kg": 0.007788609866073671,
    "volume_m3": 5.024909591015272e-06,
    "status": "DERIVED",
-   "source": "fuselage thread frame section 6 x 8 x 1.0 mm at pitch 0.35 m; depth clipped to the free annulus (1.5 mm)",
+   "source": "fuselage thread frame section 6 x 8 x 1.0 mm at pitch 0.35 m; depth clipped to the free annulus (8.0 mm)",
    "layup": "L-section: web 1.0 mm + inward flange 6 mm; 2 plies QI",
    "tol": "+/-0.3 mm on radius, bonded to skin",
    "bom": "S15-S20",
@@ -261,8 +261,8 @@
    "mass_kg": 0.005935523627991635,
    "volume_m3": 3.829370082575249e-06,
    "status": "DERIVED",
-   "source": "fuselage thread frame section 6 x 8 x 1.0 mm at pitch 0.35 m; depth clipped to the free annulus (1.0 mm)",
-   "layup": "L-section: web 1.0 mm + inward flange 6 mm; 2 plies QI",
+   "source": "fuselage thread frame section 6 x 6 x 0.5 mm at pitch 0.15 m; depth clipped to the free annulus (0.6 mm)",
+   "layup": "L-section: web 0.5 mm + inward flange 6 mm; 2 plies QI",
    "tol": "+/-0.3 mm on radius, bonded to skin",
    "bom": "S15-S20",
    "bbox": [
@@ -300,8 +300,8 @@
    "name": "Ring frame Z6 x=2.45 m",
    "group": "FUS",
    "material": "IN625",
-   "mass_kg": 0.010537048795367454,
-   "volume_m3": 1.248465497081452e-06,
+   "mass_kg": 0.008193315633506459,
+   "volume_m3": 9.707719944912867e-07,
    "status": "DERIVED",
    "source": "fuselage thread frame section 6 x 6 x 0.5 mm at pitch 0.15 m; depth clipped to the free annulus (0.6 mm)",
    "layup": "L-section: web 0.5 mm + inward flange 6 mm; 2 plies QI",
@@ -360,7 +360,7 @@
   },
   {
    "pid": "PRP-101",
-   "name": "JetCat P1000-PRO turbojet (envelope; mass per vendor)",
+   "name": "JetCat P550-PRO-GH turbojet (envelope; mass per vendor)",
    "group": "PRP",
    "material": "VENDOR",
    "mass_kg": 11.35,
@@ -384,8 +384,8 @@
    "name": "Engine mount ring 1 (Ti-6Al-4V, 2 mm web)",
    "group": "PRP",
    "material": "TI64",
-   "mass_kg": 0.01377642396399701,
-   "volume_m3": 3.1098022492092572e-06,
+   "mass_kg": 0.041744818872280494,
+   "volume_m3": 9.423209677715687e-06,
    "status": "DERIVED",
    "source": "fuselage thread MR1/MR2 (Ti mount rings), web thickness chosen here to fit the 8 mm engine-bay annulus; mount flexure tabs not defined",
    "layup": "Ti-6Al-4V sheet 2.0 mm, chem-milled lightening",
@@ -741,8 +741,8 @@
    "name": "Wing R rear / panel-nose (62 %c) spar web",
    "group": "WNG",
    "material": "CFRP",
-   "mass_kg": 0.004225117292377782,
-   "volume_m3": 2.7258821241146984e-06,
+   "mass_kg": 0.0028776573366068583,
+   "volume_m3": 1.8565531203915214e-06,
    "status": "DEFINED",
    "source": "wingstruct thread spar at xi=0.62",
    "layup": "web 10 plies [45, -45, 0, 0, 0, 0, 0, 0, -45, 45] x 0.125 mm = 1.25 mm",
@@ -775,7 +775,7 @@
     -0.00871454002128647,
     2.179266397569181,
     0.1215,
-    0.00871454002128647
+    0.007197095055097036
    ]
   },
   {
@@ -783,8 +783,8 @@
    "name": "Wing R rib 2 (y=0.132 m)",
    "group": "WNG",
    "material": "CFRP",
-   "mass_kg": 0.0034970585325322023,
-   "volume_m3": 2.256166795182066e-06,
+   "mass_kg": 0.0023674453163056706,
+   "volume_m3": 1.5273840750359167e-06,
    "status": "DEFINED",
    "source": "wingstruct thread rib stations (root rib 3 mm)",
    "layup": "root rib 3.0 mm laminate; others [45, -45, 0, 0, 0, 0, -45, 45] = 1.00 mm",
@@ -796,7 +796,7 @@
     -0.00822364952101751,
     2.1885936702964535,
     0.1325,
-    0.00822364952101751
+    0.006706204554828074
    ]
   },
   {
@@ -804,8 +804,8 @@
    "name": "Wing R rib 3 (y=0.202 m)",
    "group": "WNG",
    "material": "CFRP",
-   "mass_kg": 0.0015487698152648977,
-   "volume_m3": 9.992063324289663e-07,
+   "mass_kg": 0.0008325903689983307,
+   "volume_m3": 5.371550767731166e-07,
    "status": "DEFINED",
    "source": "wingstruct thread rib stations (root rib 3 mm)",
    "layup": "root rib 3.0 mm laminate; others [45, -45, 0, 0, 0, 0, -45, 45] = 1.00 mm",
@@ -817,7 +817,7 @@
     -0.005360121602781901,
     2.2430027612055445,
     0.20249999999999999,
-    0.005360121602781901
+    0.0038426766365924642
    ]
   },
   {
@@ -838,7 +838,7 @@
     -0.004869231102512938,
     2.252330033932817,
     0.2145,
-    0.004869231102512938
+    0.003351786136323501
    ]
   },
   {
@@ -859,7 +859,7 @@
     -0.0042965255188658165,
     2.2632118521146354,
     0.2285,
-    0.0042965255188658165
+    0.0027790805526763792
    ]
   },
   {
@@ -880,16 +880,16 @@
     -0.003805635018596853,
     2.272539124841908,
     0.24050000000000002,
-    0.003805635018596853
+    0.002288190052407417
    ]
   },
   {
    "pid": "WNG-137",
-   "name": "Wing R rib 7 (y=0.295 m)",
+   "name": "Wing R rib 7 (y=0.262 m)",
    "group": "WNG",
    "material": "CFRP",
-   "mass_kg": 0.00016907512291667055,
-   "volume_m3": 1.090807244623681e-07,
+   "mass_kg": 0.00013553887824215615,
+   "volume_m3": 8.744443757558461e-08,
    "status": "DEFINED",
    "source": "wingstruct thread rib stations (root rib 3 mm)",
    "layup": "root rib 3.0 mm laminate; others [45, -45, 0, 0, 0, 0, -45, 45] = 1.00 mm",
@@ -906,7 +906,7 @@
   },
   {
    "pid": "WNG-138",
-   "name": "Wing R rib 8 (y=0.316 m)",
+   "name": "Wing R rib 8 (y=0.283 m)",
    "group": "WNG",
    "material": "CFRP",
    "mass_kg": 4.4812873213015104e-05,
@@ -972,8 +972,8 @@
    "name": "Wing R tip cap foam",
    "group": "WNG",
    "material": "ROHACELL71",
-   "mass_kg": 1.3651698344972389e-05,
-   "volume_m3": 1.8202264459963185e-07,
+   "mass_kg": 8.390363309732817e-06,
+   "volume_m3": 1.1187151079643756e-07,
    "status": "DERIVED",
    "source": "as skins",
    "layup": "Rohacell 71",
@@ -1006,7 +1006,7 @@
     -0.008892824474254905,
     2.359099568220086,
     0.2136501,
-    0.008892824474254905
+    0.0074627182990117955
    ]
   },
   {
@@ -1027,7 +1027,7 @@
     -0.008142824474254904,
     2.359099568220086,
     0.2136501,
-    0.008142824474254904
+    0.006712718299011796
    ]
   },
   {
@@ -1174,7 +1174,7 @@
     -0.009444836541441511,
     2.3317889884277228,
     -0.11999989999999999,
-    0.009444836541441511
+    0.00793056665726728
    ]
   },
   {
@@ -1195,7 +1195,7 @@
     -0.007200514702461084,
     2.3090052261837024,
     -0.11969255894185438,
-    0.007200514702461083
+    0.0059258126581218165
    ]
   },
   {
@@ -1203,8 +1203,8 @@
    "name": "Wing L rear / panel-nose (62 %c) spar web",
    "group": "WNG",
    "material": "CFRP",
-   "mass_kg": 0.004225117292377782,
-   "volume_m3": 2.7258821241146984e-06,
+   "mass_kg": 0.0028776573366068583,
+   "volume_m3": 1.8565531203915214e-06,
    "status": "DEFINED",
    "source": "wingstruct thread spar at xi=0.62",
    "layup": "web 10 plies [45, -45, 0, 0, 0, 0, 0, 0, -45, 45] x 0.125 mm = 1.25 mm",
@@ -1216,7 +1216,7 @@
     -0.008169720304284912,
     2.3322823543175084,
     -0.11961644242203022,
-    0.008169720304284912
+    0.006739626010730953
    ]
   },
   {
@@ -1237,7 +1237,7 @@
     -0.00871454002128647,
     2.179266397569181,
     -0.1185,
-    0.00871454002128647
+    0.007197095055097036
    ]
   },
   {
@@ -1245,8 +1245,8 @@
    "name": "Wing L rib 2 (y=0.132 m)",
    "group": "WNG",
    "material": "CFRP",
-   "mass_kg": 0.0034970585325322023,
-   "volume_m3": 2.256166795182066e-06,
+   "mass_kg": 0.0023674453163056706,
+   "volume_m3": 1.5273840750359167e-06,
    "status": "DEFINED",
    "source": "wingstruct thread rib stations (root rib 3 mm)",
    "layup": "root rib 3.0 mm laminate; others [45, -45, 0, 0, 0, 0, -45, 45] = 1.00 mm",
@@ -1258,7 +1258,7 @@
     -0.00822364952101751,
     2.1885936702964535,
     -0.1315,
-    0.00822364952101751
+    0.006706204554828074
    ]
   },
   {
@@ -1266,8 +1266,8 @@
    "name": "Wing L rib 3 (y=0.202 m)",
    "group": "WNG",
    "material": "CFRP",
-   "mass_kg": 0.0015487698152648977,
-   "volume_m3": 9.992063324289663e-07,
+   "mass_kg": 0.0008325903689983307,
+   "volume_m3": 5.371550767731166e-07,
    "status": "DEFINED",
    "source": "wingstruct thread rib stations (root rib 3 mm)",
    "layup": "root rib 3.0 mm laminate; others [45, -45, 0, 0, 0, 0, -45, 45] = 1.00 mm",
@@ -1279,7 +1279,7 @@
     -0.005360121602781901,
     2.2430027612055445,
     -0.20149999999999998,
-    0.005360121602781901
+    0.0038426766365924642
    ]
   },
   {
@@ -1300,7 +1300,7 @@
     -0.004869231102512938,
     2.252330033932817,
     -0.2135,
-    0.004869231102512938
+    0.003351786136323501
    ]
   },
   {
@@ -1321,7 +1321,7 @@
     -0.0042965255188658165,
     2.2632118521146354,
     -0.2275,
-    0.0042965255188658165
+    0.0027790805526763792
    ]
   },
   {
@@ -1342,16 +1342,16 @@
     -0.003805635018596853,
     2.272539124841908,
     -0.23950000000000002,
-    0.003805635018596853
+    0.002288190052407417
    ]
   },
   {
    "pid": "WNG-237",
-   "name": "Wing L rib 7 (y=0.295 m)",
+   "name": "Wing L rib 7 (y=0.262 m)",
    "group": "WNG",
    "material": "CFRP",
-   "mass_kg": 0.00016907512291667055,
-   "volume_m3": 1.090807244623681e-07,
+   "mass_kg": 0.00013553887824215615,
+   "volume_m3": 8.744443757558461e-08,
    "status": "DEFINED",
    "source": "wingstruct thread rib stations (root rib 3 mm)",
    "layup": "root rib 3.0 mm laminate; others [45, -45, 0, 0, 0, 0, -45, 45] = 1.00 mm",
@@ -1368,7 +1368,7 @@
   },
   {
    "pid": "WNG-238",
-   "name": "Wing L rib 8 (y=0.316 m)",
+   "name": "Wing L rib 8 (y=0.283 m)",
    "group": "WNG",
    "material": "CFRP",
    "mass_kg": 4.4812873213015104e-05,
@@ -1405,7 +1405,7 @@
     -0.00869483654144151,
     2.3309522943927092,
     -0.11999989999999999,
-    0.00869483654144151
+    0.007180566657267282
    ]
   },
   {
@@ -1434,8 +1434,8 @@
    "name": "Wing L tip cap foam",
    "group": "WNG",
    "material": "ROHACELL71",
-   "mass_kg": 1.3651698344972389e-05,
-   "volume_m3": 1.8202264459963185e-07,
+   "mass_kg": 8.390363309732817e-06,
+   "volume_m3": 1.1187151079643756e-07,
    "status": "DERIVED",
    "source": "as skins",
    "layup": "Rohacell 71",
@@ -1468,7 +1468,7 @@
     -0.008892824474254905,
     2.359099568220086,
     -0.1203499,
-    0.008892824474254905
+    0.0074627182990117955
    ]
   },
   {
@@ -1489,7 +1489,7 @@
     -0.008142824474254904,
     2.359099568220086,
     -0.1203499,
-    0.008142824474254904
+    0.006712718299011796
    ]
   },
   {
@@ -1531,7 +1531,7 @@
     -0.003979075527503043,
     2.359099568220086,
     -0.2283499,
-    0.003979075527503043
+    0.0025489312929068268
    ]
   },
   {
@@ -1791,8 +1791,8 @@
    "name": "Tip fin up R skins",
    "group": "FIN",
    "material": "CFRP",
-   "mass_kg": 0.08948069913381324,
-   "volume_m3": 5.7729483312137574e-05,
+   "mass_kg": 0.08948069913381322,
+   "volume_m3": 5.772948331213756e-05,
    "status": "DEFINED",
    "source": "params/ssrc1_revE.json tipfins (variant b, t/c 3.0 %, area 0.0327 m2, skin 1.5 mm); no rudder (SAS yaw by elevon)",
    "layup": "skin 1.5 mm per face (12 plies x 0.125) over Rohacell; root fitting through the wing (variant-b patch)",
@@ -1986,7 +1986,7 @@
    "source": "gear thread cad_input.json (H 0.31 m, main x 1.72 m, nose x 0.30 m); bay box from gear thread",
    "layup": "CFRP 0.6 mm hand layup",
    "tol": "-",
-   "bom": "G06",
+   "bom": "G10",
    "bbox": [
     1.525,
     0.109,
@@ -2135,7 +2135,7 @@
    "tol": "-",
    "bom": "G07",
    "bbox": [
-    0.295,
+    0.445,
     -0.005,
     -0.285,
     0.305,
@@ -2145,11 +2145,11 @@
   },
   {
    "pid": "GER-302",
-   "name": "Nose wheel (50 mm)",
+   "name": "Nose wheel (50 x 25 mm)",
    "group": "GER",
    "material": "VENDOR",
    "mass_kg": 0.05,
-   "volume_m3": 3.926990816987245e-05,
+   "volume_m3": 4.908738521234055e-05,
    "status": "ENVELOPE",
    "source": "gear thread cad_input.json (H 0.31 m, main x 1.72 m, nose x 0.30 m)",
    "layup": "vendor",
@@ -2186,8 +2186,8 @@
    ]
   },
   {
-   "pid": "GER-503",
-   "name": "Nose gear bay fairing (x 0.04-0.34 m)",
+   "pid": "GER-504",
+   "name": "Nose gear belly door (CFRP 1.5 mm, 280 x 55 mm, leg-driven)",
    "group": "GER",
    "material": "CFRP",
    "mass_kg": 0.04,
@@ -2340,10 +2340,10 @@
    "mass_kg": 0.08,
    "volume_m3": 0.00010799999999999998,
    "status": "ENVELOPE",
-   "source": "avionics_f/PARTS.md + out/packaging.json; box size ASSUMED",
-   "layup": "COTS item on pod floor",
+   "source": "avionics PARTS_F2: third DA 15 drives the chute door; position chosen here",
+   "layup": "COTS",
    "tol": "-",
-   "bom": "AVN-FC",
+   "bom": "SV-2",
    "bbox": [
     0.45,
     -0.025,
@@ -2653,7 +2653,7 @@
    "group": "AVN",
    "material": "VENDOR",
    "mass_kg": 0.03,
-   "volume_m3": 9.477000000000033e-06,
+   "volume_m3": 9.477000000000035e-06,
    "status": "ENVELOPE",
    "source": "avionics_f PARTS (HV70 83 g, DA 15 30 g); body size ASSUMED, position chosen here at mid-chord",
    "layup": "COTS",
@@ -2792,6 +2792,447 @@
     0.09200000000000001,
     0.047976289053488955,
     0.04797628905348895
+   ]
+  },
+  {
+   "pid": "AVN-FC",
+   "name": "Flight controller CubePilot Cube Orange+ Mini + carrier",
+   "group": "AVN",
+   "material": "VENDOR",
+   "mass_kg": 0.08,
+   "volume_m3": 0.00010799999999999998,
+   "status": "ENVELOPE",
+   "source": "avionics_f/G0_package_dims.json option B' (+30 mm swell); item sizes ASSUMED (PARTS.md); azimuth placement chosen here",
+   "layup": "COTS item in swell annulus",
+   "tol": "-",
+   "bom": "AVN-FC",
+   "bbox": [
+    0.47500000000000003,
+    -0.025,
+    0.058640011939173176,
+    0.5650000000000001,
+    0.025,
+    0.08264001193917317
+   ]
+  },
+  {
+   "pid": "AVN-PDB",
+   "name": "Power distribution board",
+   "group": "AVN",
+   "material": "VENDOR",
+   "mass_kg": 0.035,
+   "volume_m3": 1.6000000000000023e-05,
+   "status": "ENVELOPE",
+   "source": "avionics_f/G0_package_dims.json option B' (+30 mm swell); item sizes ASSUMED (PARTS.md); azimuth placement chosen here",
+   "layup": "COTS item in swell annulus",
+   "tol": "-",
+   "bom": "AVN-PDB",
+   "bbox": [
+    0.575,
+    -0.02,
+    0.062143675610463925,
+    0.625,
+    0.02,
+    0.07014367561046393
+   ]
+  },
+  {
+   "pid": "AVN-ADN",
+   "name": "Air-data node (2x MS5803-14BA)",
+   "group": "AVN",
+   "material": "VENDOR",
+   "mass_kg": 0.012,
+   "volume_m3": 6.000000000000011e-06,
+   "status": "ENVELOPE",
+   "source": "avionics_f/G0_package_dims.json option B' (+30 mm swell); item sizes ASSUMED (PARTS.md); azimuth placement chosen here",
+   "layup": "COTS item in swell annulus",
+   "tol": "-",
+   "bom": "AVN-ADN",
+   "bbox": [
+    0.45499999999999996,
+    0.022139116695321596,
+    0.03907160941594218,
+    0.485,
+    0.04720652929335477,
+    0.059964236679030274
+   ]
+  },
+  {
+   "pid": "AVN-FTS",
+   "name": "Flight-termination board",
+   "group": "AVN",
+   "material": "VENDOR",
+   "mass_kg": 0.025,
+   "volume_m3": 6.000000000000011e-06,
+   "status": "ENVELOPE",
+   "source": "avionics_f/G0_package_dims.json option B' (+30 mm swell); item sizes ASSUMED (PARTS.md); azimuth placement chosen here",
+   "layup": "COTS item in swell annulus",
+   "tol": "-",
+   "bom": "AVN-FTS",
+   "bbox": [
+    0.45499999999999996,
+    -0.04720652929335477,
+    0.039071609415942184,
+    0.485,
+    -0.022139116695321596,
+    0.05996423667903028
+   ]
+  },
+  {
+   "pid": "AVN-GNA",
+   "name": "GNSS Matek SAM-M10Q-5883 A",
+   "group": "AVN",
+   "material": "VENDOR",
+   "mass_kg": 0.0075,
+   "volume_m3": 4.9999999999999945e-06,
+   "status": "ENVELOPE",
+   "source": "avionics_f/G0_package_dims.json option B' (+30 mm swell); item sizes ASSUMED (PARTS.md); azimuth placement chosen here",
+   "layup": "COTS item in swell annulus",
+   "tol": "-",
+   "bom": "AVN-GNA",
+   "bbox": [
+    0.6475000000000001,
+    0.010406973742515733,
+    0.056589976781316026,
+    0.6725000000000001,
+    0.0366354504087688,
+    0.07265802133074502
+   ]
+  },
+  {
+   "pid": "AVN-RX",
+   "name": "ELRS receivers (3)",
+   "group": "AVN",
+   "material": "VENDOR",
+   "mass_kg": 0.012,
+   "volume_m3": 2.7000000000000063e-06,
+   "status": "ENVELOPE",
+   "source": "avionics_f/G0_package_dims.json option B' (+30 mm swell); item sizes ASSUMED (PARTS.md); azimuth placement chosen here",
+   "layup": "COTS item in swell annulus",
+   "tol": "-",
+   "bom": "AVN-RX",
+   "bbox": [
+    0.645,
+    -0.03125294701818792,
+    0.05830007749794437,
+    0.675,
+    -0.015105436846445277,
+    0.06906853537254486
+   ]
+  },
+  {
+   "pid": "AVN-PKA",
+   "name": "Avionics pack A: 3 x Molicel INR21700-P42A (3S1P)",
+   "group": "AVN",
+   "material": "VENDOR",
+   "mass_kg": 0.243,
+   "volume_m3": 0.00011984999999999989,
+   "status": "ENVELOPE",
+   "source": "avionics_f/G0_package_dims.json option B' (+30 mm swell); item sizes ASSUMED (PARTS.md); azimuth placement chosen here",
+   "layup": "COTS item in swell annulus",
+   "tol": "-",
+   "bom": "AVN-PKA",
+   "bbox": [
+    0.5425,
+    0.05038026387250886,
+    -0.016984215034608216,
+    0.6174999999999999,
+    0.09067921585727338,
+    0.05478098871295768
+   ]
+  },
+  {
+   "pid": "AVN-PKB",
+   "name": "Avionics pack B: 3 x Molicel INR21700-P42A (3S1P)",
+   "group": "AVN",
+   "material": "VENDOR",
+   "mass_kg": 0.243,
+   "volume_m3": 0.0001198499999999999,
+   "status": "ENVELOPE",
+   "source": "avionics_f/G0_package_dims.json option B' (+30 mm swell); item sizes ASSUMED (PARTS.md); azimuth placement chosen here",
+   "layup": "COTS item in swell annulus",
+   "tol": "-",
+   "bom": "AVN-PKB",
+   "bbox": [
+    0.5425,
+    -0.09067921585727338,
+    -0.016984215034608213,
+    0.6174999999999999,
+    -0.05038026387250886,
+    0.05478098871295768
+   ]
+  },
+  {
+   "pid": "AVN-PKE",
+   "name": "Engine pack 4S1P P28A 1x4 flat 88 x 72 x 22 mm (ASSUMED)",
+   "group": "AVN",
+   "material": "VENDOR",
+   "mass_kg": 0.32,
+   "volume_m3": 0.000139392,
+   "status": "ENVELOPE",
+   "source": "avionics_f/G0_package_dims.json option B' (+30 mm swell); item sizes ASSUMED (PARTS.md); azimuth placement chosen here",
+   "layup": "COTS item in swell annulus",
+   "tol": "-",
+   "bom": "AVN-PKE",
+   "bbox": [
+    0.6559999999999999,
+    0.04507628678373813,
+    -0.07003862456939312,
+    0.744,
+    0.09544357294387477,
+    0.004513137855541072
+   ]
+  },
+  {
+   "pid": "AVN-VTX",
+   "name": "Video unit DJI O4 Air Unit (32 g)",
+   "group": "AVN",
+   "material": "VENDOR",
+   "mass_kg": 0.032,
+   "volume_m3": 1.920000000000003e-05,
+   "status": "ENVELOPE",
+   "source": "avionics_f/G0_package_dims.json option B' (+30 mm swell); item sizes ASSUMED (PARTS.md); azimuth placement chosen here",
+   "layup": "COTS item in swell annulus",
+   "tol": "-",
+   "bom": "AVN-VTX",
+   "bbox": [
+    0.88,
+    -0.016,
+    0.07528241437780431,
+    0.92,
+    0.016,
+    0.09028241437780432
+   ]
+  },
+  {
+   "pid": "AVN-FPVF",
+   "name": "Dorsal FPV blister (9 mm proud, 5:1 ramps, 26 mm window)",
+   "group": "AVN",
+   "material": "CFRP",
+   "mass_kg": 0.02,
+   "volume_m3": 1.5805225827941174e-05,
+   "status": "DERIVED",
+   "source": "avionics_f/G0_package_dims.json fpv_camera: x 1.10 m, window 26 mm, proud 9 mm, ramp 45 mm; shell shape chosen here",
+   "layup": "printed PA12 or CFRP shell + acrylic window",
+   "tol": "-",
+   "bom": "FPV",
+   "bbox": [
+    1.0580253212238997,
+    -0.020261819281034783,
+    0.08990328113620613,
+    1.144143393566225,
+    0.0202618192810348,
+    0.09990348113620616
+   ]
+  },
+  {
+   "pid": "AVN-FPV",
+   "name": "FPV camera module (O4 class, 25 mm, depth 15 mm ASSUMED)",
+   "group": "AVN",
+   "material": "VENDOR",
+   "mass_kg": 0.02,
+   "volume_m3": 9.374999999999967e-06,
+   "status": "ENVELOPE",
+   "source": "G0_package_dims.json fpv_camera",
+   "layup": "COTS",
+   "tol": "-",
+   "bom": "FPV",
+   "bbox": [
+    1.0875000000000001,
+    -0.0125,
+    0.08540338113620616,
+    1.1125,
+    0.0125,
+    0.10040338113620616
+   ]
+  },
+  {
+   "pid": "RHT-101",
+   "name": "ABM-1 diffuser (IN625 0.5 mm, 72.5 to 127 mm over 200 mm)",
+   "group": "PRP",
+   "material": "IN625",
+   "mass_kg": 0.2631617918132475,
+   "volume_m3": 3.1180307086877665e-05,
+   "status": "DEFINED",
+   "source": "customengine/abm out/geometry.json + REPORT_ABM.md sec 1.2-1.4 (ABM-1); axial placement from the engine exit plane ASSUMED (flange geometry not available)",
+   "layup": "IN625 0.5 mm rolled cone, TIG with argon purge, one seam",
+   "tol": "+/-0.3 mm",
+   "bom": "P08",
+   "bbox": [
+    1.85,
+    -0.0635,
+    -0.0635,
+    2.0500000000000003,
+    0.0635,
+    0.0635
+   ]
+  },
+  {
+   "pid": "RHT-102",
+   "name": "ABM-1 burner liner (IN625 0.5 mm, ID 127 mm, 400 mm)",
+   "group": "PRP",
+   "material": "IN625",
+   "mass_kg": 0.6761335709055893,
+   "volume_m3": 8.011061266653902e-05,
+   "status": "DEFINED",
+   "source": "customengine/abm out/geometry.json + REPORT_ABM.md sec 1.2-1.4 (ABM-1); axial placement from the engine exit plane ASSUMED (flange geometry not available)",
+   "layup": "IN625 0.5 mm rolled, one longitudinal TIG seam",
+   "tol": "ID +/-0.3 mm, roundness 0.5 mm",
+   "bom": "P08",
+   "bbox": [
+    2.0500000000000003,
+    -0.064,
+    -0.064,
+    2.45,
+    0.064,
+    0.064
+   ]
+  },
+  {
+   "pid": "RHT-131",
+   "name": "ABM-1 dash nozzle petal ring (8 petals, IN625 0.5 mm, dry throat 72.5 mm; wet 91.5 mm)",
+   "group": "PRP",
+   "material": "IN625",
+   "mass_kg": 0.15789707508795367,
+   "volume_m3": 1.870818425212721e-05,
+   "status": "DEFINED",
+   "source": "customengine/abm out/geometry.json + REPORT_ABM.md sec 1.2-1.4 (ABM-1); axial placement from the engine exit plane ASSUMED (flange geometry not available); one-shot latch",
+   "layup": "8 laser-cut IN625 petals, folded and welded to a ring (OUTSOURCE cutting)",
+   "tol": "-",
+   "bom": "P08",
+   "bbox": [
+    2.45,
+    -0.0635,
+    -0.0635,
+    2.5700000000000003,
+    0.0635,
+    0.0635
+   ]
+  },
+  {
+   "pid": "RHT-132",
+   "name": "Nozzle latch servo (9 g class, envelope)",
+   "group": "PRP",
+   "material": "VENDOR",
+   "mass_kg": 0.03,
+   "volume_m3": 6.623999999999939e-06,
+   "status": "ENVELOPE",
+   "source": "REPORT_ABM sec 1.3: 9 g servo (COTS)",
+   "layup": "COTS",
+   "tol": "-",
+   "bom": "P08",
+   "bbox": [
+    2.4485,
+    -0.006,
+    0.07150000000000001,
+    2.4715000000000003,
+    0.006,
+    0.0955
+   ]
+  },
+  {
+   "pid": "RHT-111",
+   "name": "ABM-1 V-gutter ring (310 SS 1.0 mm sheet, width 18, depth 14, centreline dia 67.2)",
+   "group": "PRP",
+   "material": "STEEL",
+   "mass_kg": 0.037122466228341276,
+   "volume_m3": 4.728976589597614e-06,
+   "status": "DEFINED",
+   "source": "customengine/abm out/geometry.json + REPORT_ABM.md sec 1.2-1.4 (ABM-1); axial placement from the engine exit plane ASSUMED (flange geometry not available); V cross-section drawn as two 1 mm walls",
+   "layup": "310 SS 1.0 mm, OUTSOURCE laser flat pattern, fold and weld",
+   "tol": "-",
+   "bom": "P08",
+   "bbox": [
+    2.0960000000000005,
+    -0.043100000000000006,
+    -0.043100000000000006,
+    2.1100000000000003,
+    0.043100000000000006,
+    0.043100000000000006
+   ]
+  },
+  {
+   "pid": "RHT-112",
+   "name": "ABM-1 gutter support struts x3 (310 SS 4 mm wide)",
+   "group": "PRP",
+   "material": "STEEL",
+   "mass_kg": 0.028222320000000318,
+   "volume_m3": 3.5952000000000406e-06,
+   "status": "DEFINED",
+   "source": "customengine/abm out/geometry.json + REPORT_ABM.md sec 1.2-1.4 (ABM-1); axial placement from the engine exit plane ASSUMED (flange geometry not available)",
+   "layup": "310 SS strip, spot- or TIG-welded to the liner",
+   "tol": "-",
+   "bom": "P08",
+   "bbox": [
+    2.096,
+    -0.05620911949125797,
+    -0.03360705080756891,
+    2.1100000000000003,
+    0.056209119491257946,
+    0.06375
+   ]
+  },
+  {
+   "pid": "RHT-121",
+   "name": "ABM-1 spray bars x6 (316 SS tube 3.2 x 0.5 mm, 5 x 0.20 mm orifices each)",
+   "group": "PRP",
+   "material": "STEEL",
+   "mass_kg": 0.14,
+   "volume_m3": 2.701006785940862e-06,
+   "status": "DEFINED",
+   "source": "customengine/abm out/geometry.json + REPORT_ABM.md sec 1.2-1.4 (ABM-1); axial placement from the engine exit plane ASSUMED (flange geometry not available); mass 0.14 kg with manifold and fittings (REPORT_ABM 1.4)",
+   "layup": "316 SS tube, brazed, orifices laser-drilled or jewel orifices brazed in",
+   "tol": "orifice 0.20 mm",
+   "bom": "P08",
+   "bbox": [
+    2.0824000000000007,
+    -0.050293351826280676,
+    -0.05715,
+    2.0856000000000003,
+    0.05029335182628067,
+    0.05715
+   ]
+  },
+  {
+   "pid": "RHT-141",
+   "name": "ABM-1 blanket 6 mm (12 mm planned) around the burner",
+   "group": "PRP",
+   "material": "BLANKET",
+   "mass_kg": 0.1919638775049507,
+   "volume_m3": 0.0010103361973944774,
+   "status": "DEFINED",
+   "source": "customengine/abm out/geometry.json + REPORT_ABM.md sec 1.2-1.4 (ABM-1); axial placement from the engine exit plane ASSUMED (flange geometry not available); thermal isolation sec 1.5 plans 12 mm",
+   "layup": "ceramic fibre blanket + 0.2 mm Ti foil",
+   "tol": "-",
+   "bom": "T91",
+   "bbox": [
+    2.0500000000000003,
+    -0.07,
+    -0.07,
+    2.45,
+    0.07,
+    0.07
+   ]
+  },
+  {
+   "pid": "RHT-142",
+   "name": "V-band clamps x2 (COTS stainless exhaust class, envelope)",
+   "group": "PRP",
+   "material": "STEEL",
+   "mass_kg": 0.12,
+   "volume_m3": 4.606360228326075e-05,
+   "status": "ENVELOPE",
+   "source": "REPORT_ABM: V-band at engine flange; flange geometry NOT available, envelope only",
+   "layup": "COTS",
+   "tol": "-",
+   "bom": "P08",
+   "bbox": [
+    1.855,
+    -0.04825,
+    -0.04825,
+    1.87,
+    0.04825,
+    0.04825
    ]
   }
  ],
@@ -2956,7 +3397,7 @@
    [
     "S23",
     "Wing root bolts",
-    0.072
+    0.06439875775199394
    ],
    [
     "S24",
@@ -3448,7 +3889,12 @@
    1.047966937787309e-08
   ],
   [
-   "WNG-122",
+   "WNG-141",
+   "WNG-171",
+   -2.0
+  ],
+  [
+   "WNG-141",
    "WNG-181",
    8.673454085320577e-08
   ],
@@ -3461,6 +3907,11 @@
    "WNG-180",
    "WNG-191",
    3.769911184307613e-08
+  ],
+  [
+   "WNG-171",
+   "AVN-SVOR",
+   2.1889938450576046e-08
   ],
   [
    "WNG-181",
@@ -3548,7 +3999,12 @@
    1.047966937787309e-08
   ],
   [
-   "WNG-222",
+   "WNG-241",
+   "WNG-271",
+   -2.0
+  ],
+  [
+   "WNG-241",
    "WNG-281",
    8.673454085320577e-08
   ],
@@ -3571,6 +4027,11 @@
    "WNG-280",
    "WNG-291",
    3.769911184307613e-08
+  ],
+  [
+   "WNG-271",
+   "AVN-SVOL",
+   2.1889938450576042e-08
   ],
   [
    "WNG-281",

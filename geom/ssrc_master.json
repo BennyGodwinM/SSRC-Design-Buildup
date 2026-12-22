@@ -1,8 +1,8 @@
 {
  "schema": 2,
- "name": "SSRC-1 Rev G2 (canard-delta)",
- "params_file": "params/ssrc1_revE.json",
- "params_hash": "d0de9d6132ab7624",
+ "name": "SSRC-1 Rev E (canard-delta)",
+ "params_file": "params/ssrc1_revG.json",
+ "params_hash": "227f3bd6bd211145",
  "overrides": {},
  "frame": "x aft from nose tip, y starboard, z up, origin at nose tip",
  "units": "SI (m, kg, deg); US customary conversions are done by consumers",
@@ -14,8 +14,8 @@
   "b_ref_m": 0.5656854249492381
  },
  "cg": {
-  "x_dash_m": 1.5470837149762329,
-  "mass_dash_kg": 21.821820110520683,
+  "x_dash_m": 1.5683010002906432,
+  "mass_dash_kg": 22.73838078215466,
   "x_cg_param_m": 1.4625,
   "mtow_kg": 24.9
  },

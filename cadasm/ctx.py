@@ -22,6 +22,26 @@ class Ctx:
         self.L = m["fuselage"]["length_m"]
         self.st = np.array(m["fuselage"]["stations"]); self.duct = np.array(m["inlet"]["duct"]["stations"])
         self.eng = m["engine"]; self.x_face = self.eng["x_face_m"]; self.x_exit = self.eng["x_exit_m"]; self.r_cas = self.eng["diameter_m"]/2
+        self.isG = self.rev.startswith("G")
+        self.swell = None
+        if self.isG:
+            # G0 package B-prime (avionics_f/G0_package_dims.json via coordinator 08:05Z): axisymmetric swell +30 mm, plateau 0.45-0.80, ramps from 0.15 to 1.15 m; no pod
+            self.swell = _j("cadasm/inputs/g0_swell.json"); sw = self.swell; self.st = self.st.copy()
+            xs = np.linspace(0.0, self.L, 126)
+            self.st = np.array([[x, self._r0(x)+self.swell_dr(x)] for x in xs])
+        self.opt = os.environ.get("G0_OPT", "")
+        if self.isG and os.environ.get("G0_SWELL_DR"): self.swell["dr_peak"] = float(os.environ["G0_SWELL_DR"]); self.st = np.array([[x, self._r0(x)+self.swell_dr(x)] for x in np.linspace(0.0, self.L, 126)])
+        if self.isG and self.opt == "fwd":
+            # option F: engine + module 0.07 m forward (coordinator 08:42Z); fuller tail so ABM-1 clears the skin. Inlet duct diffuser is NOT re-cut (flag)
+            self.eng = dict(self.eng); self.x_face -= 0.07; self.x_exit -= 0.07
+            g = _j("cadasm/inputs/abm1_geometry.json"); R = g["D"]/2e3+g["t_liner"]*1e-3+g["gap_to_skin"]*1e-3+0.0004; x0 = self.x_exit; x1 = x0+0.2; x2 = x1+0.4; x3 = x2+0.12
+            def need(x):
+                rj = g["D_eng"]/2e3+0.0165
+                if x < x0: return 0.0
+                if x < x1: return rj+(R-rj)*(x-x0)/0.2
+                if x < x2: return R
+                return R-(R-0.0526)*min(1, (x-x2)/0.12)
+            xs = np.linspace(0.0, self.L, 126); self.st = np.array([[x, max(self.r_oml(x), need(x)+0.0005)] for x in xs])
         self.surf = {s["name"]: s for s in m["surfaces"]}
         self.params_hash = m["params_hash"]
         # wing in the wing thread's own terms (stations, spars, hinges) but driven by the master wing
@@ -37,6 +57,17 @@ class Ctx:
         self.tipfins = self.P.get("tipfins", {}).get("fins", [])
         self.cn = self.surf["canard"]
     # ----- radius profiles (outer mold line, duct/envelope)
+    def swell_dr(self, x):
+        sw = self.swell
+        if not sw: return 0.0
+        a, b, c_, d = sw["x_start"], sw["plateau_start"], sw["plateau_end"], sw["x_end"]
+        if x <= a or x >= d: return 0.0
+        if x < b: u = (x-a)/(b-a); return sw["dr_peak"]*(3*u*u-2*u**3)
+        if x <= c_: return sw["dr_peak"]
+        u = (d-x)/(d-c_); return sw["dr_peak"]*(3*u*u-2*u**3)
+    def _r0(self, x):
+        if not hasattr(self, "_st0"): self._st0 = np.array(self.m["fuselage"]["stations"])
+        return float(np.interp(x, self._st0[:, 0], self._st0[:, 1]))
     def r_oml(self, x): return float(np.interp(x, self.st[:, 0], self.st[:, 1]))
     def r_env(self, x): return float(np.interp(x, self.duct[:, 0], self.duct[:, 1]))
     def wing_c(self, y): return self.w["cr"]-self.w["tanL"]*y

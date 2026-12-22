@@ -1,0 +1,98 @@
+{
+ "_doc": "Rev G.0 gear fairing dimensions for CFD and CAD. Frame: x aft from nose tip (m), y right (mirror for left), z up from fuselage centerline (m). Drag numbers are from a Sears-Haack + flat-plate screening model that does NOT capture bluntness (it gives only +34 N for a 1.3:1 ramp where CFD gave about +1,700 N): treat them as lower bounds and use CFD.",
+ "frame": "G.0 params/ssrc1_revG.json: fuselage 2.5 m, body radius 0.1008 m at x 1.67, 0.0406 m at x 0.08",
+ "main_fairing_each_side": {
+  "shape": "ogive-ramped blister, cross-section super-ellipse exponent 2.5, 10 mm fillet to the body, leg folds forward, wheel flat (axis vertical)",
+  "x_start": 1.159,
+  "x_plateau_start": 1.359,
+  "x_plateau_end": 1.71,
+  "x_end": 1.91,
+  "length": 0.751,
+  "ramp_fore_to_depth": 5.0,
+  "ramp_aft_to_depth": 5.0,
+  "side_taper_ratio_min": 3.0,
+  "y_center": 0.14,
+  "width": 0.095,
+  "depth_below_body_surface": 0.04,
+  "z_top_at_body_surface": -0.0256,
+  "z_bottom": -0.0656,
+  "wheel_stowed_center": {
+   "x": 1.4,
+   "y": 0.14,
+   "z": -0.045
+  },
+  "wheel_deployed_center": {
+   "x": 1.67,
+   "y": 0.24,
+   "z": -0.289
+  },
+  "pivot": {
+   "x": 1.67,
+   "y": 0.12,
+   "z": -0.06
+  },
+  "leg_extended_length": 0.27,
+  "door": "leg-mounted door closes the 0.351 x 0.095 opening in the underside",
+  "wing_clearance": "wing leading edge at y 0.14 is x 1.96 m; aft ramp ends 1.910"
+ },
+ "nose_gear_recommended": {
+  "option": "N2 pod-integrated: nose gear at x 0.45, leg folds aft into the avionics ventral pod (pod x 0.40-0.92, 70 mm wide)",
+  "x_deployed_wheel": 0.45,
+  "wheel_stowed_center_x": 0.68,
+  "wheel": "50 mm x 25 mm, flat",
+  "pod_local_depth_needed_m": 0.035,
+  "pod_depth_now_m": 0.024,
+  "bulge_x_range": [
+   0.425,
+   0.705
+  ],
+  "nose_load_fraction": [
+   0.079,
+   0.193
+  ],
+  "note": "needs the avionics thread to allow a 35 mm deep local bulge; a separate nose blister cannot have a 5:1 fore ramp because the nose is only 0.04-0.06 m radius there"
+ },
+ "alternatives": {
+  "L82_ramp_1p3_to_6": {
+   "L82 mains, leg folded forward, ramp 1.3:1": {
+    "D3_N_screening": 34.50034439348785,
+    "length": 0.45499999999999996,
+    "doors_kg": 0.1378349412754757
+   },
+   "L82 mains, leg folded forward, ramp 3.0:1": {
+    "D3_N_screening": 28.648586325892815,
+    "length": 0.591,
+    "doors_kg": 0.17903395668968378
+   },
+   "L82 mains, leg folded forward, ramp 4.0:1": {
+    "D3_N_screening": 27.496784632768467,
+    "length": 0.671,
+    "doors_kg": 0.203268671639218
+   },
+   "L82 mains, leg folded forward, ramp 5.0:1": {
+    "D3_N_screening": 27.195732740520107,
+    "length": 0.751,
+    "doors_kg": 0.22750338658875216
+   },
+   "L82 mains, leg folded forward, ramp 6.0:1": {
+    "D3_N_screening": 27.426931178992895,
+    "length": 0.831,
+    "doors_kg": 0.25173810153828635
+   }
+  },
+  "L65_65mm_wheels_5to1": {
+   "D3_N_screening": 19.35622794272855,
+   "length": 0.645,
+   "doors_kg": 0.16290497070626125,
+   "risk": "tire 17,600 rpm at 117 kt, load rating of 65 mm wheels (SebArt class is for 6-12 kg)"
+  },
+  "wing_root_stow": "infeasible: wing is 16 mm thick at y 0.12 (4 % of 0.40 m chord), wheel needs 27 mm plus skins",
+  "inside_body": "infeasible: engine casing r 0.0893 + 4 mm wall in body r 0.1008 leaves 7.5 mm",
+  "tip_fin_wheels": "infeasible: fins are 3 % thick"
+ },
+ "door_mass_kg": {
+  "previous_booking_basis": 0.14744261563620867,
+  "new_5to1": 0.24750338658875215,
+  "delta": 0.10006077095254348
+ }
+}

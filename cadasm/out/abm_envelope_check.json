@@ -1,0 +1,32 @@
+{
+ "A as booked: D 127 const, L 0.40": {
+  "worst_margin_mm": -18.3,
+  "x_worst": 2.347,
+  "max_skin_diff_mm": 0.11,
+  "x_end": "2.4591"
+ },
+ "B D 127 for 0.15 m then taper to 100": {
+  "worst_margin_mm": -6.8,
+  "x_worst": 2.459,
+  "max_skin_diff_mm": 0.11,
+  "x_end": "2.4591"
+ },
+ "C D 115 for 0.15 m then taper to 100": {
+  "worst_margin_mm": -6.8,
+  "x_worst": 2.459,
+  "max_skin_diff_mm": 0.11,
+  "x_end": "2.4591"
+ },
+ "D D 110 for 0.10 m then taper to 95, L 0.35": {
+  "worst_margin_mm": -4.0,
+  "x_worst": 2.41,
+  "max_skin_diff_mm": 0.11,
+  "x_end": "2.41"
+ },
+ "E D 100 constant, L 0.35": {
+  "worst_margin_mm": -4.2,
+  "x_worst": 2.41,
+  "max_skin_diff_mm": 0.11,
+  "x_end": "2.41"
+ }
+}

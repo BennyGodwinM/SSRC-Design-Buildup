@@ -28,6 +28,22 @@ def all_parts(c, timing=None):
     shafts = {p.pid[4]: p for p in parts if p.pid.startswith("CAN-") and p.pid.endswith("03")}
     for p in parts:
         if p.pid.startswith("CAN-") and p.pid.endswith("02") and p.pid[4] in shafts: p.shape = p.shape.cut(shafts[p.pid[4]].shape)
+    if c.isG:
+        import cadquery as cq
+        sw = [p for p in parts if p.pid in ("AVN-FC", "AVN-PDB", "AVN-ADN", "AVN-FTS", "AVN-GNA", "AVN-RX", "AVN-PKA", "AVN-PKB", "AVN-PKE", "AVN-VTX")]
+        d = c.swell["door"]; strip = cq.Workplane("XY").box(d["x1"]-d["x0"], d["w"]+0.004, 0.2).translate((0.5*(d["x0"]+d["x1"]), 0, -0.1))
+        v0 = sum(p.volume() for p in parts if p.pid.startswith("FUL-10"))
+        cutter = strip
+        for b in sw: cutter = cutter.union(b.shape.faces(">X").workplane().rect(0.001, 0.001).extrude(0.0001) if False else b.shape)
+        for p in parts:
+            if p.pid.startswith("FUL-11"): p.shape = p.shape.cut(cutter)          # bulkhead notches for the avionics boxes and the nose-gear bay (design intent)
+            if p.pid.startswith("FUL-10"):
+                p.shape = p.shape.cut(cutter)
+                for q in parts:
+                    if q.pid in ("FUS-401", "FUS-402", "FUS-403"): p.shape = p.shape.cut(q.shape)
+        v1 = sum(p.volume() for p in parts if p.pid.startswith("FUL-10"))
+        # usable fuel volume: bag volume minus 3 % unusable (ASSUMED), Jet-A 0.80 kg/L
+        c.g0_fuel = dict(bag_annulus_L_before_cuts=v0*1e3, bag_annulus_L_after_cuts=v1*1e3, usable_L=v1*1e3*0.97, kg_jetA=v1*1e3*0.97*0.80, kg_needed=c.P.get("fuel_kg", 5.5))
     from . import cots; cots.annotate(parts)
     ids = [p.pid for p in parts]; assert len(ids) == len(set(ids)), [i for i in ids if ids.count(i) > 1]
     return parts

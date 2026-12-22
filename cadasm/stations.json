@@ -1,2 +1,2 @@
 {"_doc": "Stations that no thread has frozen for Rev F.1. Edit here, then rerun python3 -m cadasm.build. Main gear x = master dash CG + xm_offset_from_cg unless xm_override is set (gear thread: rotation fix still moving, 2026-12-22). Offset 0.314 m = gear_f E.6 choice (xm 2.08 m, CG 1.766 m).",
- "xm_offset_from_cg": 0.314, "xm_override": null, "canard_pivot_frac_root_chord": 0.606}
+ "xm_offset_from_cg": 0.314, "xm_override": 1.67, "canard_pivot_frac_root_chord": 0.606}

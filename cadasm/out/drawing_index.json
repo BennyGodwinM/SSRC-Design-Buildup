@@ -236,6 +236,10 @@
   "title": "WNG-135 Wing R rib 5 (y=0.228 m)"
  },
  {
+  "no": "D-240",
+  "title": "WNG-137 Wing R rib 7 (y=0.262 m)"
+ },
+ {
   "no": "D-241",
   "title": "WNG-136 Wing R rib 6 (y=0.240 m)"
  },
@@ -332,6 +336,10 @@
   "title": "FIN-401 Tip fin down R skins"
  },
  {
+  "no": "D-264",
+  "title": "GER-101 Main strut R (90 mm oleo, extended 240 mm, splay 18 deg)"
+ },
+ {
   "no": "D-265",
   "title": "FIN-402 Tip fin down R foam"
  },
@@ -414,5 +422,41 @@
  {
   "no": "D-285",
   "title": "INL-204 Blow-in door 4 at 315 deg (spring flap)"
+ },
+ {
+  "no": "D-284",
+  "title": "RHT-101 ABM-1 diffuser (IN625 0.5 mm, 72.5 to 127 mm over 200 mm)"
+ },
+ {
+  "no": "D-285",
+  "title": "RHT-102 ABM-1 burner liner (IN625 0.5 mm, ID 127 mm, 400 mm)"
+ },
+ {
+  "no": "D-286",
+  "title": "RHT-131 ABM-1 dash nozzle petal ring (8 petals, IN625 0.5 mm, dry throat 72.5 mm; wet 91.5 mm)"
+ },
+ {
+  "no": "D-287",
+  "title": "RHT-132 Nozzle latch servo (9 g class, envelope)"
+ },
+ {
+  "no": "D-288",
+  "title": "RHT-111 ABM-1 V-gutter ring (310 SS 1.0 mm sheet, width 18, depth 14, centreline dia 67.2)"
+ },
+ {
+  "no": "D-289",
+  "title": "RHT-112 ABM-1 gutter support struts x3 (310 SS 4 mm wide)"
+ },
+ {
+  "no": "D-290",
+  "title": "RHT-121 ABM-1 spray bars x6 (316 SS tube 3.2 x 0.5 mm, 5 x 0.20 mm orifices each)"
+ },
+ {
+  "no": "D-291",
+  "title": "RHT-141 ABM-1 blanket 6 mm (12 mm planned) around the burner"
+ },
+ {
+  "no": "D-292",
+  "title": "RHT-142 V-band clamps x2 (COTS stainless exhaust class, envelope)"
  }
 ]

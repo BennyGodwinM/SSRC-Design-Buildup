@@ -1,0 +1,25 @@
+# Rev G.0 CAD fit report (cadasm, PR #77), 2026-12-22
+
+Build: `SSRC_REV=G python3 -m cadasm.build`, 139 parts, params hash in `cadasm/out/model.json`. US customary in the drawings; SI here. Inputs: ABM-1 (customengine/abm/out/geometry.json), gear fairings (gear_f/gear_fairings_G0.json), swell B' (avionics_f/G0_package_dims.json), P550 flange sheet (customengine/abm/p550_flange_interface.json).
+
+## 1. Afterburner in the tail (does not fit as the fuselage stands)
+- ABM-1 (127 mm liner, 0.72 m from the engine exit at x 1.85 m) ends at x 2.57 m, 0.07 m past the fuselage end. The liner needs outer skin radius 79 mm (liner OD + 15 mm gap); the boat-tail is 72.6 mm at x 2.05 m and 51.5 mm at 2.45 m. The liner pierces the skin from x 2.25 m. Master skin vs the afterburner thread's skin column: within 0.11 mm.
+- Worst margins with the thread's required-radius column (hybrid insulation): A 127 mm -18.3 mm (x 2.35 m); B/C -6.8 mm; D (ABM-1b 110 to 95 mm, 0.57 m) -4.0 mm at its end x 2.41 m (nozzle blanket); positive to x 2.30 m. The thread confirmed the +0.2 mm assumed a bare nozzle (exit outer radius 49.2 mm bare, 57.5 mm blanketed).
+- Fix laid out (`out/tail_option_fwd.json`, `G0_OPT=fwd`): engine and module 0.07 m forward (exit plane 1.78 m), tail held at 75.7 mm radius from x 2.00 to 2.28 m, tapering to 58.0 mm at x 2.40 m, 58 mm to the end (blanketed nozzle; the bare nozzle needs only 49.7 mm). Fill relative to the current skin: +0.4 mm at x 2.0, +11 mm at 2.2, +15 mm at 2.26-2.28 (peak; the afterburner thread's +18.4 mm is for the engine at its old station), +9 mm at 2.5 m (blanketed nozzle). Propulsion mass about 7.3 kg moves 0.07 m forward: CG shifts forward by about 0.020 m (7.3 x 0.07 / 24.9) in this build, and the gear can stay at x 1.67 m. Inlet-duct diffuser would be 0.07 m shorter (not re-cut here).
+- Drag-chute canister (x 2.05-2.30 m, dorsal) overlaps the ABM-1 blanket by 47 cm3 and the Z6 shell by 19 cm3; wing root frame 2 (x 2.073 m) overlaps the blanket by 4 cm3. The canister must move aft of the nozzle or the module must shorten.
+
+## 2. Avionics, fuel and swell
+- B' (+30 mm swell): all ten avionics boxes fit in the annulus, tightest corner clearance to the skin 3.7 mm (engine pack at x 0.70 m, 4.4 mm for packs A/B). Usable fuel volume 11.2 L (8.97 kg Jet-A) against 6.9 L needed. Swell cancelled by the coordinator (area rule +69 to +84 N).
+- No-swell study (`g0_alt/nofswell_layout.json`): without a swell the annulus is 6-13 mm net from x 0.3 m aft and nothing forward of x 0.25 m, so nothing fits there: fuel 2.7-3.2 L usable at best. With a forward swell (ramp x 0.15-0.45, plateau to 0.80, down to 1.00 m) and the tank run to the engine face: +10 mm 5.7 L, +15 mm 7.1 L usable (6.9 L with the engine 0.07 m forward), +20 mm 8.6 L (8.4 L forward). The fuel need is 6.9 L, 7.6 L with 10 %, and 0.6 L of avionics must share the same annulus (21 mm net gap at +15 mm, 24-25 mm at x 0.4-0.5 m; the 23.5 mm packs fit only at +18 mm or more). Minimum swell that holds avionics plus 7.6 L fuel: about +20 mm. +15 mm works only if the packs are flat pouch cells 8 mm thick or less. There is no free engine-bay length: the 175 mm P550 sits in a 195-210 mm body with an 8-10 mm gap.
+- Nose: my OML between x 0.10 and 0.28 m is already nearly linear (slope 0.114); smoothing with a Hermite blend moves the skin by at most 0.4 mm (`nose_smooth` in the json). The 27-to-74 cm2 jump does not appear in the skin or in the net annulus (14 to 51 cm2, monotone); it is probably the inlet lip and wall bevel, which need the inlet thread's numbers.
+
+## 3. Gear and externals
+- Main fairings (x 1.159-1.910 m, 5:1 ramps, width 95 mm, depth 40 mm) built as specified. The source places the section centre at y 0.14 m with the body only 0.10 m in radius there, so it is a sponson on the lower flank, not a flush blister; ER-200 body overlaps the fairing wall by 2.4 cm3 each. Check with the gear thread.
+- Nose gear in the swell: leg pivot x 0.45 m, wheel 50 x 25 mm stowed at x 0.68 m, door 55 x 280 mm; wheel fits the bay with 2.5 mm each side, bay interferes with fuel bulkhead 1 (notched in the model).
+- FPV blister at x 1.10 m, 9 mm proud, 5:1 ramps, replaces the dorsal fairing at x 0.95 m (33 mm proud in F.2).
+
+## 4. Mass (CAD vs G.0 bill, kg)
+See `out/model.json` and sheet D-006. Modelled parts 16.7 kg including envelopes against the 18.87 kg dry bill; reheat module as drawn 1.83 kg (CAD) against 4.08 kg bill group (module 3.7 kg incl. pump, controller, relight, mounts not drawn); ABM-1 bottom-up net is 2.79 kg per the afterburner thread (0.9 kg below the G.0 bill). Mass savings seen: module -0.9 kg (ABM-1 vs bill), Ti 0.4 mm shell not needed in ABM-1.
+
+## 5. Amateur workshop flags
+Parts a workshop cannot make: IN625 0.5 mm liner/diffuser/nozzle petals (job-shop laser-welded blanks), 310 SS gutter flat patterns (laser cut), spray-bar orifices 0.20 mm (laser/EDM or brazed jewel orifices), Ti mount rings, 0.25-0.4 mm aft tubes, fuel bladders (bought). See `cadasm/out/cots_register.csv` (column process).

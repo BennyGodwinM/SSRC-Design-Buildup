@@ -1,0 +1,23 @@
+{
+ "D": 127.0,
+ "t_liner": 0.5,
+ "L_diff": 200.0,
+ "L_burn": 400.0,
+ "L_noz": 120.0,
+ "D_eng": 72.5,
+ "D8_dry": 72.5,
+ "D8_wet": 91.5,
+ "gutter_w": 18.0,
+ "gutter_ring_dia": 67.2,
+ "gutter_depth": 14.0,
+ "n_struts": 3,
+ "n_bars": 6,
+ "n_orif": 5,
+ "orif_d": 0.2,
+ "bar_od": 3.2,
+ "bar_x": -26.0,
+ "fuel_r_max": 57.15,
+ "blanket_t": 6.0,
+ "shield_t": 0.2,
+ "gap_to_skin": 15.0
+}

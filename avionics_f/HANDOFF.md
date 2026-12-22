@@ -25,3 +25,6 @@ G.0 package: src/g0.py writes G0_package_dims.json, fig8/fig9, workbook sheets G
 
 ## G.2 rc6 (07e3ac5): see G2_RC6_AVIONICS.md, G2_AVIONICS_FIRM.md, G0_package_dims.json, out/g2set.json (src/g2set.py)
 Ledger: book -0.116 gross, controller +0.060, rc6 rudders +0.080, three 8 V rails +0.055: net +0.079 kg heavier booked; credible -0.106 after bench. Gates: X10 backlash/stall/PWM travel/bandwidth/-10 C, elevon bay thickness at x 2.20, fin-root blister vs no rudder, elevon pitch authority at landing (else dual canard X10 +0.060). Not rebuilt: wiring figures, workbook (still F.2/G.0), PARTS_F2.md prices.
+
+## rc7 (daec722): rudders deleted, see G2_RC7_SAS_REQUIREMENTS.md
+Net avionics vs G.0 set 0.000 kg booked, -0.186 credible, -0.282 all gates. Context of this thread is nearly full: next owner should read HANDOFF, G2_RC7_SAS_REQUIREMENTS.md, G2_RC6_AVIONICS.md, G2_AVIONICS_FIRM.md, G0_package_dims.json and run src/g2set.py. Workbook, wiring figures and PARTS md are still F.2/G.0.

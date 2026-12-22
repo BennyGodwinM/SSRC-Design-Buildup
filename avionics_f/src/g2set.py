@@ -47,7 +47,6 @@ L = [
  ("C", "Engine controller G.2: 8 % rating, staged reheat valves (+2 valves 0.050, vibration accel 0.010) on the G.0 control set", 0.395, 0.395+0.060, "bench spin-up on the sacrificial engine", "BOOK"),
 ]
 RC6 = [  # additions forced by rc6 (kg, + heavier)
- ("R1", "Rudder servos: 2 x KST X10 + levers in the 235 mm fins + 0.5 m wiring each (rudder hinge moment ASSUMED 2.8 N m with SF at 28 kPa; 3:1 lever gives 3.39)", 0.080),
  ("R2", "Separate 8 V rails: flight servos 2 bucks (one per pack, diode-OR) + gear 1 buck, instead of one shared buck (gear motors must not brown out the landing SAS)", 0.055),
 ]
 R_OPT = [("R3", "Dual X10 per canard panel for fail-operational pitch at landing (CG 0.03 m aft of NP)", 0.060)]

@@ -1,11 +1,6 @@
 {
  "rc6": [
   [
-   "R1",
-   "Rudder servos: 2 x KST X10 + levers in the 235 mm fins + 0.5 m wiring each (rudder hinge moment ASSUMED 2.8 N m with SF at 28 kPa; 3:1 lever gives 3.39)",
-   0.08
-  ],
-  [
    "R2",
    "Separate 8 V rails: flight servos 2 bucks (one per pack, diode-OR) + gear 1 buck, instead of one shared buck (gear motors must not brown out the landing SAS)",
    0.055
@@ -18,9 +13,9 @@
    0.06
   ]
  ],
- "rc6_add": 0.135,
- "net_book": -0.07905373059995022,
- "net_credible": 0.20194626940004973,
+ "rc6_add": 0.055,
+ "net_book": 0.0009462694000497915,
+ "net_credible": 0.28194626940004974,
  "S": 0.56,
  "need": {
   "elev_in": 1.9880000000000004,

@@ -1,16 +1,16 @@
 {
- "_doc": "Rev F.1 gear CAD input. Frame: x aft from nose tip (m), y right, z up from fuselage centerline. Ground plane z = -H. Static ride height shown; strut extended length from pivot to axle 0.24 m; stroke 0.090 m.",
- "H": 0.31,
- "ground_z": -0.31,
+ "_doc": "Rev %s gear CAD input. Frame: x aft from nose tip (m), y right, z up from fuselage centerline. Ground plane z = -H. Static ride height shown; strut extended length from pivot to axle 0.24 m; stroke 0.090 m.",
+ "H": 0.33,
+ "ground_z": -0.33,
  "main": {
-  "x": 1.72,
+  "x": 1.67,
   "y_axle": 0.24,
   "pivot_y": 0.12,
   "pivot_z": -0.06,
   "splay_deg": 18.0,
   "wheel_d": 0.0825,
   "wheel_w": 0.027,
-  "axle_z": -0.26875,
+  "axle_z": -0.28875,
   "strut_extended_len": 0.24,
   "stroke": 0.09,
   "retract": "ER-200 85 deg, folds inboard-forward into blister",
@@ -18,24 +18,24 @@
    "l": 0.39,
    "w": 0.092,
    "h": 0.042,
-   "x_center": 1.72,
+   "x_center": 1.67,
    "y_center": 0.155,
    "z_bottom": -0.115
   }
  },
  "nose": {
-  "x": 0.3,
+  "x": 0.34,
   "y": 0.0,
   "wheel_d": 0.05,
-  "axle_z": -0.285,
-  "strut_len": 0.27,
+  "axle_z": -0.305,
+  "strut_len": 0.25,
   "retract": "ER-200 unit, forward-retracting",
   "bay": {
    "l": 0.3,
    "w": 0.06,
-   "h": 0.032,
-   "x_lo": 0.04,
-   "x_hi": 0.34
+   "h": 0.034,
+   "x_lo": 0.08000000000000002,
+   "x_hi": 0.38
   }
  },
  "hardpoints": {
@@ -68,7 +68,7 @@
   "proud": 0.024
  },
  "CG": {
-  "full": 1.53,
-  "light": 1.641
+  "full": 1.434,
+  "light": 1.574
  }
 }

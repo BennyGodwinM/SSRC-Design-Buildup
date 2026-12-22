@@ -44,6 +44,11 @@ LEV = [
  ("H1", "M", "Hot section re-estimate: gas pipe + Ti/IN625 skin + 4 mm blanket (propulsion thread) net over bill rows (+0.75, range +0.6..+0.9)", lambda r: add(r, "H01", "Hot-section increment over bill (pipe 0.3+0.2, blanket 0.09, midpoint)", 0.75, 2.6)),
  ("N1", "M", "F.2: hot section and mount rows 1.80 -> 1.19 kg (propulsion PR #82): H01 net +0.75 -> +0.14", lambda r: setkg(r, "H01", 0.14)),
  ("N5", "M", "F.2: gear PR #81 ER-200 retracts + 90 mm custom oleo struts + smaller brake rotor: gear 1.84 kg (gear plus chute 2.09 kg nominal, P50 2.15)", lambda r: scale_rows(r, lambda i: i.startswith("G"), 1.84/1.60)),
+ ("G2", "M", "Rev G: single JetCat P550-GH group 5.40 kg incl. ECU/pump/starter (table 4.90 + 0.5 ASSUMED), reheat module 3.4 kg + 0.3 kg relight/controller (customengine PR #92, replaces nozzle shell P07), install rows scaled by casing diameter 0.76",
+  lambda r: add(scale_rows(setkg(setkg(r, "P01", 5.40), "P07", 0.0), lambda i: i in ("P04", "P05", "P06", "T02", "T03", "T09", "T91", "H01"), 0.76), "P08", "Reheat module: liner, flameholder, spray bar, two-position nozzle, relight/controller", 3.70, 2.6, "ASSUMED")),
+ ("G3", "M", "Rev G: ER-150 retracts (landing mass about 18 kg): gear 1.60 -> 1.50 kg (gear thread must confirm loads)", lambda r: scale_rows(r, lambda i: i.startswith("G"), 1.50/1.60)),
+ ("G4", "M", "Rev G: 0.31 m2 drag chute (stop energy scales with mass)", lambda r: scale_rows(r, lambda i: i in ("Y20", "Y21"), 0.31/0.40)),
+ ("G5", "M", "Rev G: booked deltas from tracker: avionics A1 +0.20 (dedicated engine pack) and A2 -0.104 (2x HV70 canard), structure S2 +0.097, high-altitude links +0.19", lambda r: add(r, "Y95", "Booked deltas A1+A2+S2+links (WEIGHT_TRACKER)", 0.096+0.097+0.19, 1.2, "EST")),
  ("X1", "H", "Delete recovery parachute (0.40 kg); Boom/FAA range requirement unresolved", lambda r: drop(r, lambda q: q["id"] in ("Y20", "Y21"))),
 ]
 def harness(r): return add(r, "Y92", "Wiring harness (avionics PR #78: 0.361 kg excludes engine power and gear wiring; ~0.015 overlap)", 0.34, 1.2, "EST")
@@ -51,7 +56,7 @@ def harness(r): return add(r, "Y92", "Wiring harness (avionics PR #78: 0.361 kg 
 def apply(rows, rf):
     """rf = P["revF"]: dict(levers=[ids] or None for all, sL, sS, fuel_kg)."""
     rows = harness(rows); want = rf.get("levers")
-    NEW = ("N1", "N2", "N3", "N4", "N5")   # F.2 levers: only when listed explicitly (keeps F.1 reproducible)
+    NEW = ("N1", "N2", "N3", "N4", "N5", "G2", "G3", "G4", "G5")   # F.2 levers: only when listed explicitly (keeps F.1 reproducible)
     for lid, risk, nm, fn in LEV:
         if (want is None and lid not in NEW) or (want is not None and lid in want): rows = fn(rows)
     sL, sS = rf.get("sL", 1.0), rf.get("sS", 1.0); m0 = sum(r["kg"] for r in rows)

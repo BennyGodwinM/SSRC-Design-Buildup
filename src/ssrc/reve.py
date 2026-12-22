@@ -7,17 +7,25 @@ from .design import Design, load, ROOT, _surface
 from .layout_trade import Layout, SPEC, build_params, mass_rows, roll
 from . import vlm
 
-PARAMS_E = os.path.join(ROOT, "params", "ssrc1_revE.json")
+REV = os.environ.get("SSRC_REV", "E")   # "F" = Rev F compact airframe (params/revF_spec.json); all other modules read PARAMS_E so the whole chain follows
+PARAMS_E = os.path.join(ROOT, "params", "ssrc1_rev%s.json" % REV)
 # --- Rev E design choices (see docs/revE/REVE.md). Fuel tanks: forward (x_fwd) and aft (x_aft) with transfer pump.
 REVE = dict(wing_x_le_m=1.8372, elevon=dict(chord_frac=0.38, span_frac=0.80, de_max_deg=5.0, balance_arm=0.10), fuel_kg=4.5, fuel_bulge_m=0.0040, inlet_throat_len_m=0.05, engine_tail_gap_m=0.5, aft_taper_frac=0.45, canard=dict(area=0.045, ar=1.8, taper=0.4, x_le=0.62, tc=0.04), wing=dict(area=0.25, aspect_ratio=1.6, taper=0.10),
             sm_target_low=0.03, fuel_policy="forward", sm_target_landing=0.03, wing_te_clear_m=0.04, fin_area=0.11, fuel_x_fwd_frac=0.364, fuel_x_aft_frac=0.62, interference_k=1.0)
+
+if REV[0] in "FG":   # Rev F/G spec: overrides of REVE and of the base fuselage length (python3 -m ssrc.reve_f_resize chose R4)
+    _F = json.load(open(os.path.join(ROOT, "params", "rev%s_spec.json" % REV))); REVE.update(_F["REVE"])
 
 def spec_C():
     s = copy.deepcopy([x for x in SPEC if x["key"] == "C"][0]); s["wing"].update(REVE["wing"]); s["canard"] = dict(REVE["canard"]); s["sm"] = REVE["sm_target_low"]; s["elevon_kg"] = 0.15; s["fuel_transfer_kg"] = 0.25 if REVE["fuel_policy"] == "transfer" else 0.0
     return s
 
 def build(base=None, write=True):
-    base = base or load(); s = spec_C(); L = Layout(base, s); P = L.P
+    base = base or load()
+    if REV[0] in "FG": base = copy.deepcopy(base); base["fuselage"]["length"] = _F["length_m"]
+    s = spec_C(); L = Layout(base, s); P = L.P
+    if REV[0] in "FG" and _F.get("engine_model"): P["engine"]["model"] = _F["engine_model"]   # Rev G: P550 + reheat module (tail gap holds the 0.65 m reheat liner)
+    if REV[0] in "FG" and _F.get("cfd_inc_scale"): P["cfd_inc_scale"] = _F["cfd_inc_scale"]   # Rev G.2 transonic increment calibration (aero.py)
     P["engine"]["tail_gap"] = REVE["engine_tail_gap_m"]; P["engine"]["aft_taper_frac"] = REVE["aft_taper_frac"]   # Rev E.3: engine 0.2 m further forward, taper starts 45 % along the engine (casing clash; axisymmetric CFD analysis/aft_study.json w4_tg50_fr45: 248 N vs 259 N for tg 0.3 / 20 %, 544 N for a cylindrical casing at tg 0.3)
     fb = REVE["fuel_bulge_m"]   # shell radius growth (fuselage.shell_bump_dr_m, applied in design.py after the duct max) over x 0.3 m to the 0.15 m stop for fuel volume (fuel thread PR #25: +2.25 mm gives 5.13 L net, +6 N drag)
     P["fuselage"]["shell_bump_dr_m"] = fb
@@ -25,7 +33,7 @@ def build(base=None, write=True):
     if REVE.get("tipfins", True): P["tipfins"] = json.load(open(os.path.join(ROOT, "params", "tipfins.json")))   # Rev E.4: outboard up/down fin pairs replace the centre fin (fin thread PR #40); vtail block kept for the drag table and CAD stub
     P["elevon"] = dict(REVE["elevon"])   # roll-control baseline (Rev E.3): balanced pivoting elevons, larger chord and span; avionics PR #39 DA 26 per elevon
     P["inlet"]["throat_len_m"] = REVE["inlet_throat_len_m"]   # PR #27: 0.05 m throat, ~2.4 deg diffuser; blow-in doors ~2 in2 aft of the lip needed (not modelled)
-    P["name"] = "SSRC-1 Rev E (canard-delta)"; P["layout"] = dict(kind="canard", canard=s["canard"], fuel_x_fwd_frac=REVE["fuel_x_fwd_frac"], fuel_x_aft_frac=(REVE["fuel_x_aft_frac"] if REVE["fuel_policy"] == "transfer" else REVE["fuel_x_fwd_frac"]), fuel_policy=REVE["fuel_policy"], interference_k=REVE["interference_k"],
+    P["name"] = "SSRC-1 Rev %s (canard-delta)" % REV if REV[0] in "FG" else "SSRC-1 Rev E (canard-delta)"; P["layout"] = dict(kind="canard", canard=s["canard"], fuel_x_fwd_frac=REVE["fuel_x_fwd_frac"], fuel_x_aft_frac=(REVE["fuel_x_aft_frac"] if REVE["fuel_policy"] == "transfer" else REVE["fuel_x_fwd_frac"]), fuel_policy=REVE["fuel_policy"], interference_k=REVE["interference_k"],
                                                               _doc="Rev E: canard-delta, chosen by the layout trade (trade/ + analysis/trade_score.json). htail block is a 0.004 m2 placeholder (no tail).")
     P["layout"]["no_rudder"] = True   # SAS thread PR #38: no rudder, yaw by differential elevon (rudder servos and 12 V DC-DC dropped from the bill of mass)
     # fin: 0.09 -> 0.11 m2 (landing Dutch roll: Cn_beta 0.09 at 15 % fuel is unstable, 0.33 is not); fin CFD table scales with area (drag ~ area x (t/c)^2)
@@ -41,6 +49,9 @@ def build(base=None, write=True):
     if REVE.get("wing_x_le_m") is not None:   # Rev E.6: A1 adopted by Benny (wing 0.10 m forward, canard 0.045 m2, tip fins move with the wing); overrides the landing-SM placement above
         x_old = P["wing"]["x_le_root_frac"]*P["fuselage"]["length"]; P["wing"]["x_le_root_frac"] = float(REVE["wing_x_le_m"]/P["fuselage"]["length"])
         for f in P.get("tipfins", {}).get("fins", []): f["x_le_root_m"] += REVE["wing_x_le_m"]-1.9372   # overlay positions are for the E.5 wing LE 1.9372 m
+    if REV[0] in "FG":
+        from .massprops.revf import LEV as _LEV
+        P["revF"] = dict(sL=_F.get("mass_length_m", _F["length_m"])/2.8, sS=_F.get("sS", 0.8), fuel_kg=REVE["fuel_kg"], main_x_m=_F.get("main_x_m"), levers=([l[0] for l in _LEV if l[0] not in _F.get("levers_exclude", []) and not l[0].startswith("N")]+_F.get("levers_add", [])) if (_F.get("levers_exclude") or _F.get("levers_add")) else None)
     if write: json.dump(P, open(PARAMS_E, "w"), indent=1)
     return P
 

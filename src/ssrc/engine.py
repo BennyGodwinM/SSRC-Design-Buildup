@@ -37,6 +37,7 @@ class Engine:
     ab_T: float = None    # reheat (afterburner) exit total temperature [K]; None = dry engine
     ab_eta: float = 0.85  # reheat combustion efficiency (ASSUMED; small flame holders are poor, cf. Wren MW54 afterburner tests)
     ab_dp: float = 0.05   # cold-flow total-pressure loss of reheat duct + flame holder (ASSUMED)
+    rating_gain: float = 1.0   # Rev G: dash rpm/EGT rating thrust multiplier applied with reheat (ASSUMED)
 
     def __post_init__(self):
         self.t4 = self._calibrate()
@@ -83,6 +84,7 @@ class Engine:
         else:
             Vj = np.sqrt(2*CP_H*Tt7*(1-(p0/pt7)**((GAM_H-1)/GAM_H)))
             F = mdot*((1+f)*Vj - V0)
+        if fab > 0: F *= self.rating_gain
         mf = f*mdot
         return F, mf, mdot
 
@@ -110,6 +112,8 @@ ENGINES = {
  # ---- Rev D engine study options (analysis/engine_study.json). Reheat modules are ASSUMED designs: no commercial micro-reheat exists.
  "P1000AB": Engine("JetCat P1000-PRO + reheat module", 1100, 1.80, 11.35+1.2+2.4, 0.234, 0.55+0.45, 0.136, pr0=4.0, ab_T=1450.0, source="P1000 data sheet + ASSUMED 0.45 m, 2.4 kg reheat module with variable nozzle"),
  "P550AB": Engine("JetCat P550-PRO + reheat module", 550, 0.93, 4.90+0.9+1.8, 0.175, 0.40+0.40, 0.144, pr0=3.8, ab_T=1450.0, source="P550 data sheet + ASSUMED 0.40 m, 1.8 kg reheat module"),
+ # Rev G (customengine PR #92, invention/p550): single P550-GH + 2000 K dash reheat (0.40 m, two-position nozzle), 6 % rpm rating ~ x1.12 thrust (report samples 1.07-1.20)
+ "P550RG": Engine("JetCat P550-PRO-GH + 2000 K dash reheat", 550, 0.93, 4.90+0.5+3.4, 0.1786, 0.416, 0.144, pr0=3.8, ab_T=2000.0, ab_eta=0.80, ab_dp=0.06, rating_gain=1.19, source="JetCat 2024 table + PR #92 reheat module (ASSUMED); rating gain = deck law (1+r)^k, r 6 %, k 2.6-3.5 mean 3.05 -> x1.16-1.23 (G.2 rc2 correction; was 1.12 = a 4 % rating)"),
  "TJ150": Engine("PBS TJ150", 1500, 2.6, 17.1, 0.272, 0.636, 0.116, pr0=4.0, source="PBS TJ150 (1500 N, 17.1 kg, 636 mm, 272 mm: pbs.cz / Wikipedia); mdot, SFC ASSUMED"),
 }
 

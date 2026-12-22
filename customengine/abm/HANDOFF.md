@@ -17,3 +17,6 @@ HTML renders: `python3 build_html.py` -> SSRC1_ABM_Design_Report_G2.html (REPORT
 
 ## Round 3.6 (12:30Z)
 Burn duration and lighting (R3.5, burn_time.py): 0.5 mm liner holds 25 s at 2000 K if the outer layer stays unfuelled (hot 1321 K); extra fuel +0.09 kg (20 s) / +0.17 kg (25 s); w>0.85 breaks it. Rating: 6 % from light-off, 8 % only for the dash (about 10 s); full-burn 8 % life cost unquantified. Lighting at M0.9 8 km: P(hold) 0.83-0.87 with rating on, needs about 50 % fuel at light-off (not 15 %), 9-10 km marginal. FIRST OPEN ITEM: re-run controller sequence C5 with 50 % light-off fuel and check hard-light in Gate A; late-fuelling/2100 K fallback incompatible with a 20-25 s burn.
+
+## Round 3.7 (18:10Z)
+R3.6: 15 s was the booked burn, mass identical for 20/25 s (0.5 mm liner saturates at ~1322 K hot even from a 1100 K start; first model's 650 K start was optimistic but peak insensitive). Nozzle petals only ~10 K under 1400 K hot (rough scaling, UNQUALIFIED): add petal TCs in Gate A. Two burns allowed after 45 s dry cool-down; one-shot nozzle stays open (reclosable +0.10-0.15 kg). Reheat fuel = 0.0315 x core flow: 19.4 g/s at 8 km, 17.4 g/s at 9 km. thermal.py now accepts cfg Tw0 (default 650).

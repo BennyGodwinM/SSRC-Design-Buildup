@@ -19,7 +19,7 @@ def film_eta(method, x, xs, mc_line, Tg, Tc, s, kc=1.0):
     return np.where(x > xs, eta, 0.0)
 def run(cfg, method=1, eta_b=0.85, hmul=1.0, kc=1.0, eps_g=0.12, t_burn=18.0, nx=26, ret_hist=False):
     x = np.linspace(0.02, L, nx); t_w = cfg["t"]/1e3; dt = 0.02; nt = int(t_burn/dt)
-    Tw = np.full(nx, 650.0); peak = Tw.copy(); hist = []
+    Tw = np.full(nx, cfg.get('Tw0', 650.0)); peak = Tw.copy(); hist = []
     mc_total = cfg.get("bleed", 0.0)*MDOT; ns = cfg.get("slots", 3); xs_list = [0.0]+[L*i/ns for i in range(1, ns)] if ns else []
     mline = mc_total/ns/(np.pi*D) if ns else 0.0; s = cfg.get("slot_mm", 0.5)/1e3; Tc = cfg.get("Tc", 466.0)
     buf = cfg.get("buffer", 0.0)                                         # fraction of mass flow kept unfueled along the wall (buffer layer), temperature TT5

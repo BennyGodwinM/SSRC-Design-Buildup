@@ -135,10 +135,13 @@ def job_mc_dash(a):
     return dict(i=i, h_dash=h_d, turb=turb, wind=wind[0], unc=unc, t_M102=t_above, max_M=float(M.max()), dash_ok=bool(ap.dash_done), max_alpha=float(np.abs(r["alpha"]).max()), max_beta=float(np.abs(r["beta"]).max()), max_nz=float(r["nz"].max()), min_nz=float(r["nz"].min()),
                 max_phi=float(np.abs(r["phi"]).max()), fuel_end=float(s.fuel), fail=s.fail, departed=bool(s.fail or np.abs(r["alpha"]).max() > 16), fuel_out=bool(s.fuel <= 0.0), boom=bool(t_above >= 5.0), T_end=float(r["t"][-1]), canard_max=float(np.abs(r["d_can"]).max()), elevon_max=float(max(np.abs(r["d_elL"]).max(), np.abs(r["d_elR"]).max())))
 def job_mc_land(a):
-    i, seed = a; rng = np.random.default_rng(seed+7); unc = draw_unc(rng); turb = str(rng.choice(["none", "light", "moderate"])); wind = (float(rng.uniform(0, 10)), float(rng.uniform(150, 210)))
+    i, seed = a[:2]; chute = a[2] if len(a) > 2 else 0.0; rng = np.random.default_rng(seed+7); unc = draw_unc(rng); turb = str(rng.choice(["none", "light", "moderate"])); wind = (float(rng.uniform(0, 10)), float(rng.uniform(150, 210)))
     ap = Autopilot(); ap.phase = "final"; s = Sim(ctrl=ap, env=Env(wind_speed=wind[0], wind_from_deg=wind[1], turb=turb, seed=seed), noise=True, seed=seed, unc=unc)
     f = float(rng.uniform(0.2, 0.4)); tr = s.init_flight(64.0/340.0, 250.0, f, 180.0, -4.5); s.x[0] = 1800.0+250.0/math.tan(4.5*DEG); s.x[1] = float(rng.normal(0, 15.0)); s.gear_down = 1.0; s.gear_cmd = 1.0
-    r = s.run(150.0, every=0.1, stop=lambda S: S.ctrl.phase == "done" or S.fail); td = ap.td_marks or {}
+    def _st(S):
+        if ap.td_marks and chute > 0: S.chute_CdA = chute
+        return S.ctrl.phase == "done" or S.fail
+    r = s.run(150.0, every=0.1, stop=_st); td = ap.td_marks or {}
     ok = bool(td) and td["sink"] > -3.7 and td["sink"] < 0.5 or False
     if td: sink = float(-td["sink"]); ok = sink < 3.7 and abs(td["y"]) < 12.0 and td["theta"] < 14.0 and td["V"] > 50.0 and not s.fail
     return dict(i=i, turb=turb, wind=wind[0], fuel_frac=f, landed=bool(td), ok=bool(ok), V_td=td.get("V"), sink=(float(-td["sink"]) if td else None), theta_td=td.get("theta"), y_td=td.get("y"), x_td=td.get("x"), psi_td=td.get("psi"),

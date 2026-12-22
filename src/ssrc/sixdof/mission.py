@@ -8,7 +8,7 @@ from ..atmos import G0
 
 def wrap(a): return (a+math.pi) % (2*math.pi)-math.pi
 DEFAULT = dict(h_dash=4000.0, M_dash=1.2, dash_time=12.0, M_dash_min=1.02, V_R=58.0, theta_rot_deg=11.0, rot_rate_dps=8.0, V_climb=100.0, M_climb=0.80, x_td=1800.0, V_app=64.0, gs_deg=4.5,
-               iaf_dist=4000.0, h_fl=9.0, tau_flare=1.2, phi_max_dash=15.0, phi_max_turn=60.0, phi_max_final=25.0, t_brake=2.0, speed_cap_M=0.62, V_fin=75.0, thr_roll=1.0)
+               iaf_dist=4000.0, h_fl=10.0, tau_flare=1.2, phi_max_dash=15.0, phi_max_turn=60.0, phi_max_final=25.0, t_brake=2.0, speed_cap_M=0.62, V_fin=75.0, thr_roll=1.0, flare_k=0.50, flare_kg=1.4, track_ctl=1.0)
 
 class Autopilot:
     def __init__(self, sas=None, **kw):
@@ -45,7 +45,9 @@ class Autopilot:
         if ph in ("final", "flare", "rollout"):
             hdg_c = math.pi+max(min(0.0015*y, 0.70), -0.70); phi_max = P["phi_max_final"]
         self.dbg = (ph, hdg_c, psi, y)
-        phi_c = max(min(1.2*wrap(hdg_c-psi), math.radians(phi_max)), -math.radians(phi_max)); pmax = math.radians(30.0 if M < 0.5 else 60.0)
+        psi_e = psi
+        if ph == "final" and P["track_ctl"] > 0 and nav["Vg"] > 20.0: psi_e = math.atan2(nav["vE"], nav["vN"])     # fly the ground track on final: wind-drift correction (crab), decrab happens in the flare
+        phi_c = max(min(1.2*wrap(hdg_c-psi_e), math.radians(phi_max)), -math.radians(phi_max)); pmax = math.radians(30.0 if M < 0.5 else 60.0)
         # ------------------------------------------------------------ vertical and speed
         if ph == "climb":
             thr = 1.0; Vt_ = P["V_climb"] if h < 800.0 else min(P["M_climb"]*a_snd, 0.0+max(P["V_climb"], P["M_climb"]*a_snd)); Vt = Vt_
@@ -79,7 +81,7 @@ class Autopilot:
             if d_td < 6000.0: o["gear"] = 1.0
             if h < P["h_fl"]: self.set("flare", t, nav)
         elif ph == "flare":
-            Vt = P["V_app"]; hd_c = -(0.30*h+0.25); gamma_c = max(min(hd_c/V, 0.0), -0.12); thr = 0.0 if h < 3.0 else min(max(0.25+0.05*(Vt-V), 0.0), 1.0); o["gear"] = 1.0
+            Vt = P["V_app"]; hd_c = -(P["flare_k"]*h+0.25); gamma_c = max(min(hd_c/V, 0.0), -0.12); thr = 0.0 if h < 3.0 else min(max(0.25+0.05*(Vt-V), 0.0), 1.0); o["gear"] = 1.0
             if wow: self.set("rollout", t, nav); self.td_marks = dict(t=t, V=V, sink=-nav["vD"], theta=math.degrees(nav["theta"]), phi=math.degrees(nav["phi"]), x=x, y=y, psi=math.degrees(psi))
         elif ph == "rollout":
             thr = 0.0; o["gear"] = 1.0
@@ -93,7 +95,7 @@ class Autopilot:
         if ph == "done": o["thr"] = 0.0; o["brake"] = 1.0; return o
         # SAS with autopilot-generated demands
         if thr is None: thr = 0.5
-        nz_c = math.cos(gamma)/max(math.cos(phi_c), 0.5)+(V/G0)*0.9*(gamma_c-gamma)
+        nz_c = math.cos(gamma)/max(math.cos(phi_c), 0.5)+(V/G0)*(P["flare_kg"] if ph == "flare" else 0.9)*(gamma_c-gamma)
         nz_c = min(max(nz_c, -0.5), 3.5 if M < 0.9 else 2.5)
         if ph in ("final", "flare"): nz_c = min(max(nz_c, 0.5), 1.4)
         nom = self.sas.nom; mp = nom.mass_props(nav["fuel"]); b = self.sas.trim_bias(M, max(s["qbar"], 800.0), mp["x_cg"], mp["m"])

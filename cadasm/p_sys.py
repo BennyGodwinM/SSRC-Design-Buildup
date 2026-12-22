@@ -38,17 +38,30 @@ def gear(c):
         A(Part("GER-40%d" % (i+1), "Main retract unit %s (JP Hobby ER-200, envelope)" % s_, "GER", cq.Workplane("XY").box(0.09, 0.045, 0.05).translate((xm, sg*(m["pivot_y"]+0.02), m["pivot_z"]+0.02)), "VENDOR", mass_kg=0.18, status="ENVELOPE", source="ER-200: 85 deg, folds inboard-forward; body size ASSUMED (no drawing in sources)", layup="vendor", tol="-", bom="G05"))
         A(Part("GER-50%d" % (i+1), "Main gear blister %s (CFRP, %.0f x %.0f x %.0f mm)" % (s_, bay["l"]*1e3, bay["w"]*1e3, bay["h"]*1e3), "GER", blister(c, bay["x_center"] if not st["xm_override"] else xm, sg*bay["y_center"], bay["z_bottom"]+bay["h"]/2, bay["l"], bay["w"], bay["h"]), "CFRP", mass_kg=0.066, status="DEFINED", source=src+"; bay box from gear thread", layup="CFRP 0.6 mm hand layup", tol="-", bom="G06"))
         A(Part("GER-60%d" % (i+1), "Main gear hardpoint doubler %s (1.5 mm CFRP, 50 x 80 mm)" % s_, "GER", cq.Workplane("XY").box(0.002, 0.05, 0.08).translate((xm-0.02, 0, 0)).translate((0, sg*0, 0)) if False else cq.Workplane("XY").box(0.05, 0.002, 0.08).translate((xm, sg*(c.r_oml(xm)-0.004), -0.05)), "CFRP", status="DERIVED", source=src+"; doubler 50 x 80 x 1.5 mm at the wing-root frame, bearing spacing 60 mm, 2 x M4 per bearing; position chosen here", layup="1.5 mm CFRP, bonded to root frame", tol="-", bom="G10"))
+    if c.isG:
+        from . import p_g0
+        P = [q for q in P if not q.pid.startswith("GER-50")]
+        return P+p_g0.main_fairings(c)+p_g0.nose_gear(c)+_chute_G(c, g)
     A(Part("GER-301", "Nose strut (CFRP, %.0f mm)" % (n["strut_len"]*1e3), "GER", tube((n["x"], 0, -0.09), (n["x"], 0, n["axle_z"]), 0.010), "CFRP", status="DERIVED", source=src, layup="CFRP tube + custom fork", tol="-", bom="G07"))
     A(Part("GER-302", "Nose wheel (50 mm)", "GER", wheel(n["x"], 0, n["axle_z"], rn, 0.02), "VENDOR", mass_kg=0.05, status="ENVELOPE", source=src, layup="vendor", tol="-", bom="G07"))
     A(Part("GER-403", "Nose retract unit (JP Hobby ER-200, envelope)", "GER", cq.Workplane("XY").box(0.09, 0.045, 0.05).translate((n["x"]+0.01, 0, -0.085)), "VENDOR", mass_kg=0.18, status="ENVELOPE", source="ER-200, forward-retracting; size ASSUMED", layup="vendor", tol="-", bom="G08"))
     nb = n["bay"]
     A(Part("GER-503", "Nose gear bay fairing (x %.2f-%.2f m)" % (nb["x_lo"], nb["x_hi"]), "GER", blister(c, 0.5*(nb["x_lo"]+nb["x_hi"]), 0, -(c.r_oml(n["x"])+nb["h"]/2-0.01), nb["x_hi"]-nb["x_lo"], nb["w"], nb["h"]+0.02), "CFRP", mass_kg=0.04, status="DEFINED", source=src+"; bay l/w/h from the gear thread (blister in the inlet lip shock zone: CFD needed)", layup="CFRP 0.6 mm", tol="-", bom="G09"))
+    P_chute = None
     # drag chute: dorsal canister and tail hardpoint
     ch = g["chute"]; cn = ch["canister"]; xm_ = 0.5*(cn["x_lo"]+cn["x_hi"]); zc = c.r_oml(xm_)+cn["od"]/2-0.015
     can = cq.Workplane("YZ", origin=(cn["x_lo"], 0, zc)).circle(cn["od"]/2).extrude(cn["x_hi"]-cn["x_lo"]).cut(band(cn["x_lo"]-0.01, cn["x_hi"]+0.01, lambda x: 0.0, lambda x: c.r_oml(x)))
     A(Part("GER-701", "Drag-chute canister (dorsal, OD %.0f mm, %.0f mm long)" % (cn["od"]*1e3, (cn["x_hi"]-cn["x_lo"])*1e3), "GER", can, "CFRP", mass_kg=0.15, status="DEFINED", source="gear thread cad_input chute.canister; CdA %.1f m2, riser %.1f m; canopy must stay out of the plume" % (ch["CdA"], ch["riser_len_m"]), layup="CFRP tube 1 mm + end cap", tol="-", bom="Y20,Y21"))
     hp = ch["hardpoint"]
     A(Part("GER-702", "Chute tail hardpoint (Ti lug, %.1f kN)" % hp["rating_kN"], "GER", cq.Workplane("XY").box(0.03, 0.02, 0.012).translate((hp["x"], 0, hp["z"])), "TI64", status="DERIVED", source="gear thread chute.hardpoint x %.2f m z %.2f m, rating 3 kN; lug size chosen here" % (hp["x"], hp["z"]), layup="machined Ti-6Al-4V lug, bonded and riveted to the aft tube frame", tol="-", bom="Y21"))
+    return P
+
+def _chute_G(c, g):
+    P = []; A = P.append; ch = g["chute"]; cn = ch["canister"]; xm_ = 0.5*(cn["x_lo"]+cn["x_hi"]); zc = c.r_oml(xm_)+cn["od"]/2-0.015
+    can = cq.Workplane("YZ", origin=(cn["x_lo"], 0, zc)).circle(cn["od"]/2).extrude(cn["x_hi"]-cn["x_lo"]).cut(band(cn["x_lo"]-0.01, cn["x_hi"]+0.01, lambda x: 0.0, lambda x: c.r_oml(x)))
+    A(Part("GER-701", "Drag-chute canister (dorsal, OD %.0f mm, %.0f mm long)" % (cn["od"]*1e3, (cn["x_hi"]-cn["x_lo"])*1e3), "GER", can, "CFRP", mass_kg=0.15, status="DEFINED", source="gear thread chute.canister; 0.31 m2 canopy in G.0; canopy must stay out of the plume", layup="CFRP tube 1 mm + end cap", tol="-", bom="Y20,Y21"))
+    hp = ch["hardpoint"]
+    A(Part("GER-702", "Chute tail hardpoint (Ti lug, %.1f kN)" % hp["rating_kN"], "GER", cq.Workplane("XY").box(0.03, 0.02, 0.012).translate((hp["x"], 0, hp["z"])), "TI64", status="DERIVED", source="gear thread chute.hardpoint x %.2f m z %.2f m; lug size chosen here" % (hp["x"], hp["z"]), layup="machined Ti-6Al-4V lug, bonded and riveted to the aft tube frame", tol="-", bom="Y21"))
     return P
 
 def wing_root_frames(c):
@@ -65,6 +78,9 @@ def avionics(c, bom_rows=None):
     Item sizes are envelopes (COTS data not all in sources); a box that does not fit its pod+annulus depth is reported by the fit check, not shrunk."""
     import json, os
     from .ctx import ROOT
+    if c.isG:
+        from . import p_g0
+        return _svos(c)+p_g0.avionics_swell(c)+p_g0.reheat(c)
     pk = json.load(open(os.path.join(ROOT, "avionics_f/out/packaging.json")))["pod"]
     x0, x1, wpod = pk["x0"], pk["x1"], pk["width_mm"]*1e-3; hfc, hpk = pk["h_fc_mm"]*1e-3, pk["h_pack_mm"]*1e-3
     P = []; A = P.append; t = 0.0015
@@ -96,6 +112,12 @@ def avionics(c, bom_rows=None):
     fx = 0.95; fz = 0.133
     A(Part("AVN-FPV", "FPV unit DJI O4 Air Unit Pro (envelope 40 x 32 x 20 mm)", "AVN", cq.Workplane("XY").box(0.04, 0.032, 0.02).translate((fx, 0, fz-0.012)), "VENDOR", mass_kg=0.04, status="ENVELOPE", source="avionics_f/out/fpv.json camera x 0.95 m, 0.133 m above the axis; unit size ASSUMED", layup="COTS", tol="-", bom="FPV"))
     A(Part("AVN-FPVF", "Dorsal FPV fairing (CFRP/PA12 shell)", "AVN", blister(c, fx, 0.0, 0.5*(c.r_oml(fx)+fz), 0.12, 0.045, (fz-c.r_oml(fx))*2+0.02), "CFRP", mass_kg=0.04, status="ENVELOPE", source="PR #78 update: dorsal fairing 25 N drag; no dimensions published, shape chosen here", layup="printed or layup shell", tol="-", bom="FPV"))
+    return P+_svos(c)
+
+def _svos(c):
+    import json, os
+    from .ctx import ROOT
+    P = []; A = P.append; t = 0.0015
     # chute-door servo (Volz DA 15) at the tail beside the canister
     A(Part("AVN-SVD", "Chute-door actuator Volz DA 15-N-12-BLDC-250 (envelope)", "AVN", cq.Workplane("XY").box(0.027, 0.013, 0.027).translate((2.30, 0.0, 0.04)), "VENDOR", mass_kg=0.03, status="ENVELOPE", source="avionics PARTS_F2: third DA 15 drives the chute door; position chosen here", layup="COTS", tol="-", bom="SV-2"))
     # canard servo side pods below the canard root

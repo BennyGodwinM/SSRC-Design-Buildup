@@ -23,7 +23,8 @@ def build(c):
     import json as _j, os as _o
     from .ctx import ROOT as _R
     pod = _j.load(_o.open(_o.path.join(_R, 'cadasm', 'inputs', 'gear_cad_input.json'))) if False else _j.load(open(_o.path.join(_R, 'cadasm', 'inputs', 'gear_cad_input.json')))['pod']
-    hb = dict(x0=pod['x_lo'], x1=pod['x_hi'], w=pod['w'])    # belly pod cut-out replaces the 0.25 x 0.09 m hatch (gear/structure threads)
+    hb = dict(x0=pod['x_lo'], x1=pod['x_hi'], w=pod['w'])
+    if c.isG: d_ = c.swell['door']; hb = dict(x0=d_['x0'], x1=d_['x1'], w=d_['w'])   # G.0: belly cut-out is the 55 x 280 mm nose-gear door in the swell, no pod    # belly pod cut-out replaces the 0.25 x 0.09 m hatch (gear/structure threads)
     xe_mid = 0.5*(c.x_face+c.x_exit); hs = dict(x0=xe_mid-0.14, x1=xe_mid+0.14, w=0.07)   # side hatch size: ASSUMED (joints PR #41 hatch geometry not in the Rev E base)
     def hatch_cut(h, side):
         # box through the shell wall at the hatch location: side = 'belly' (-z) or '+y'/'-y'
@@ -85,7 +86,7 @@ def build(c):
     # --- engine casing envelope + mounts
     xf, xe = c.x_face, c.x_exit
     eng = band(xf, xe, lambda x: 0.0, lambda x: c.r_env(x), n=int((xe-xf)/0.02)+2)
-    A(Part("PRP-101", "JetCat P1000-PRO turbojet (envelope; mass per vendor)", "PRP", eng, "VENDOR", mass_kg=11.35, status="ENVELOPE",
+    A(Part("PRP-101", "JetCat %s turbojet (envelope; mass per vendor)" % ("P550-PRO-GH" if c.isG else "P1000-PRO"), "PRP", eng, "VENDOR", mass_kg=5.40 if c.isG else 11.35, status="ENVELOPE",
            source="JetCat P1000-PRO data sheet V1.2 (dia 234 mm, 11 kg). Casing taper to the tail cone follows the master envelope: NO VENDOR DRAWING (needed for the tail-cone profile)",
            layup="vendor part", tol="mount holes per vendor drawing (not available)", bom="P01"))
     for k, xr in enumerate((xf+0.06, xf+0.30)):
@@ -95,9 +96,9 @@ def build(c):
     # --- thermal blanket and foil on the casing, tail pipe, aft blanket
     A(Part("PRP-111", "Casing blanket 4 mm + Ti foil 0.1 mm", "PRP", band(xf, xe, lambda x: c.r_env(x), lambda x: c.r_env(x)+0.0041), "BLANKET", status="DERIVED",
            source="inlet thread cad_dims.json (blanket 4 mm, foil 0.1 mm, 190 kg/m3); foil lumped into the blanket density", layup="aerogel/ceramic blanket 4 mm, Ti foil 0.1 mm wrap", tol="-", bom="T09"))
-    A(Part("PRP-112", "Gas pipe, IN625 0.3 mm (nozzle exit to aft end)", "PRP", band(xe, L, lambda x: c.r_env(x)-0.0003, lambda x: c.r_env(x)), "IN625", status="DERIVED",
+    if not c.isG: A(Part("PRP-112", "Gas pipe, IN625 0.3 mm (nozzle exit to aft end)", "PRP", band(xe, L, lambda x: c.r_env(x)-0.0003, lambda x: c.r_env(x)), "IN625", status="DERIVED",
            source="propulsion thread (2026-12-22): hot section is two parts, a 0.3 mm IN625 gas pipe inside the 0.4 mm outer skin (Z5/Z6) with a 4 mm blanket between", layup="Inconel 625 sheet 0.3 mm rolled, laser-welded blank", tol="+/-0.2 mm", bom="P07"))
-    A(Part("PRP-113", "Tail pipe blanket sleeve 4 mm (option A)", "PRP", band(xe, L, lambda x: c.r_env(x), lambda x: c.r_env(x)+0.004), "BLANKET", status="DERIVED",
+    if not c.isG: A(Part("PRP-113", "Tail pipe blanket sleeve 4 mm (option A)", "PRP", band(xe, L, lambda x: c.r_env(x), lambda x: c.r_env(x)+0.004), "BLANKET", status="DERIVED",
            source="fuel/thermal thread PR #25 (aft shell option A, 10 mm blanket sleeve) / inlet thread 4 mm blanket", layup="blanket 4 mm", tol="-", bom="T91"))
     # --- firewall
     xfw = xe-0.01

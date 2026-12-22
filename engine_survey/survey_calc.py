@@ -14,7 +14,7 @@ F2_MTOW = 27.52; SPIRAL = 1.12; FUEL_F2 = 5.2; INST_P1000 = 12.34 - 11.00   # en
 SFC_REF = 0.1265                    # P1000 JetCat 2024 table: 2.32 kg/min x 60 / 1100 N
 R0 = 0.117 + 0.045                  # F.2 max fuselage radius ~ engine radius + skin/fuel annulus (ASSUMED)
 ALT = bool(os.environ.get("ALT"))      # ALT=1: dash at 6-10 km, idle fuel scaled with core size (coordinator 2026-12-22)
-CONDS = [(1.1, h) for h in (6000, 7000, 8000, 9000, 10000)] if ALT else [(M, h) for M in (1.02, 1.1, 1.2) for h in (3000, 4000, 5000)]
+CONDS = [(M, h) for M in (1.05, 1.1) for h in (6000, 7000, 8000, 9000, 10000)] if ALT else [(M, h) for M in (1.02, 1.1, 1.2) for h in (3000, 4000, 5000)]
 # id, label, n, F_each N, m_each kg (as used), acc_add kg each (ECU/pump where the datasheet mass is bare, ASSUMED), L m, D m, sfc kg/N/h, pr0, extra sigma, availability, source
 C = [
  ("P1000", "JetCat P1000-PRO (baseline)", 1, 1100, 11.00, 0.0, .444, .234, .1265, 4.0, 0.0, "hobby dealers; quote", "JetCat datasheet V1.2 / 2024 table"),
@@ -78,10 +78,10 @@ for c in C:
     if c[0] in RHC: out["cands"].append(evaluate(c, reheat=True))
 if ALT:
     P550 = [c for c in C if c[0] == "P550x1"][0]
-    for nm, rr, mass, fuel_, rat in (("A_theirs", 1.55, 1.25, 0.035*20, 1.10), ("B_45s", 1.55, 1.25, 0.035*45, 1.10), ("C_45s_x2dashes", 1.55, 1.25, 0.035*90, 1.10), ("D_45s_norating", 1.55, 1.25, 0.035*45, 1.0), ("E_45s_gain1.3", 1.30, 1.25, 0.035*45, 1.10)):
+    for nm, rr, mass, fuel_, rat in (("G_M105_30s_r6", 1.55, 3.4, 0.035*30, 1.15), ("G2_M105_30s_r6_gain1.4", 1.40, 3.4, 0.035*30, 1.15), ("G3_M105_30s_r4", 1.55, 3.4, 0.035*30, 1.10), ("G4_M105_30s_norate", 1.55, 3.4, 0.035*30, 1.0), ("A_theirs", 1.55, 1.25, 0.035*20, 1.10), ("B_45s", 1.55, 1.25, 0.035*45, 1.10), ("C_45s_x2dashes", 1.55, 1.25, 0.035*90, 1.10), ("D_45s_norating", 1.55, 1.25, 0.035*45, 1.0), ("E_45s_gain1.3", 1.30, 1.25, 0.035*45, 1.10)):
         for cr in (False, True):
             r = evaluate(P550, reheat=True, rh_ratio=rr, rh_mass=mass, rh_fuel=fuel_, rating=rat, credit=cr, tag=f"_{nm}_{'credit' if cr else 'nocredit'}"); out["cands"].append(r)
-            print(f"{r['id']:34s} MTOW={r['mtow']:5.2f} fuel={r['fuel_kg']:.2f} dash 6-10km:" + "/".join(f"{r['p'][f'1.1_{h}']:.2f}" for h in (6000,7000,8000,9000,10000)))
+            print(f"{r['id']:34s} MTOW={r['mtow']:5.2f} fuel={r['fuel_kg']:.2f} dash 6-10km:" + "/".join(f"{r['p'][f'1.1_{h}']:.2f}" for h in (6000,7000,8000,9000,10000)) + "  M1.05: " + "/".join(f"{r['p'][f'1.05_{h}']:.2f}" for h in (6000,7000,8000,9000,10000)))
 # bounding case: how much thrust is needed for P(T/D>=1)=0.8 at M1.1, 4 km dry, and what would the engine weigh at the best T/W seen
 ks = np.linspace(0.5, 2.0, 91); k4 = (1.1, 8000) if ALT else (1.1, 4000)
 pk = [float(((lambda t: t[np.isfinite(t)])(F1000[k4]*k/(D[k4]*np.clip(rng.normal(1, .06, n), .5, None)))>=1).mean()) for k in ks]

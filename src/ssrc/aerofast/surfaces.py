@@ -1,6 +1,6 @@
 """Lift-curve slope of a single lifting surface on its own area, subsonic through supersonic.
-Subsonic M<=0.8: planar vortex-lattice (repo vlm.py) with the Prandtl-Glauert factor 1/beta that vlm.solve() omits -- vlm.solve returns lift that is low by beta
-(checked against Helmbold for a rectangular AR 4 wing: unscaled 0.58 of Helmbold at M0.8, corrected 0.97).  Ratios computed with vlm.py (eta_w, eta_c) are unaffected.
+Subsonic M<=0.8: planar vortex-lattice (repo vlm.py) (vlm.solve now carries the Prandtl-Glauert 1/beta that it used to omit: it returned lift low by beta
+(checked against Helmbold for a rectangular AR 4 wing: old 0.58 of Helmbold at M0.8, fixed 0.97)).  Ratios computed with vlm.py (eta_w, eta_c) are unaffected.
 Supersonic M>=1.2: linear theory as in stability._cla_surface (supersonic edges 4/beta (1-1/2AR beta); subsonic edges Jones/Lomax elliptic-integral result).
 1.2>M>0.8: cubic smoothstep (conical-flow theory is continuous through M=1 for slender wings).  Values at the VLM grid are cached per planform."""
 import numpy as np
@@ -13,7 +13,7 @@ def _key(s): return tuple(round(float(s[k]), 5) for k in ("cr", "ct", "semi", "s
 
 def vlm_cla(s, M, nc=8, ny=24):
     sd = dict(x_le=0.0, cr=s["cr"], ct=s["ct"], semi=s["semi"], sweep_le=s["sweep_le"])
-    r = vlm.solve([sd], M, 1.0, nc, ny); return float(2*r["L_surf"][0]/(s["area"]*np.sqrt(1-M*M)))
+    r = vlm.solve([sd], M, 1.0, nc, ny); return float(2*r["L_surf"][0]/s["area"])
 
 def cla_surface(M, s):
     k = _key(s)

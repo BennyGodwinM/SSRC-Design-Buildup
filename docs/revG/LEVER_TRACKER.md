@@ -1,0 +1,32 @@
+# Rev G lever tracker (booked / conditional / rejected). One list; evidence needed to move a row. Updated 2026-12-22 08:30Z
+Mass kg negative = lighter. P-effect is on joint at M1.05, 8 km, basis F (see MASS_BASIS.md), approximate.
+
+## Booked in G.1 bill (24.66 kg)
+| ID | Item | kg | Evidence still owed |
+|---|---|---:|---|
+| G2 | Single P550-GH group 5.40 kg | -2.49 vs P1000 | weigh on receipt |
+| G6 | M6 reheat module 3.32 kg (0.7 m duct, film liner, one-shot nozzle, relight) | -0.38 vs G.0 | burner bench test; 20 % sigma row |
+| G7/G8 | gear 1.73 + chute 0.22; avionics net -0.151 | +0.29 / -0.15 | ER-150 rating vendor statement (published data only), bench tests |
+| S/V/E levers | structure FE-proven and avionics parts | about -1.9 | FE, bench BT-06, HV70 servo gate |
+
+## Conditional (not in params; each needs the stated evidence)
+| ID | Item | kg | Evidence | P-effect |
+|---|---|---:|---|---|
+| M5 | 0.5 m reheat duct, 2.36 kg | -0.60 | burner efficiency >= 0.72 on throttled-inlet bench; reheat thread | +25 pts |
+| T1 | Delete down tip fins | -0.15, drag -2.1 % | SAS Cnb 0.36 vs 0.33 criterion; sideslip CFD; structure says needed at 28 kPa | +4 |
+| T2 | Delete side hatches | -0.17 (structure 08:15Z; was -0.12) | split-joint engine access | +1 |
+| Q1 | 28 kPa dynamic-pressure cap as operating limit (adopted in G.2) | structure | six-DOF climb/dash schedule must live under it (dash q 24-27 kPa) | enabling |
+| ST1 | Reheat shell as structural aft body | -0.20 | afterburner thread | +5 |
+| TK | Tank 5.0 / 4.5 kg | -0.56 / -1.12 | six-DOF racetrack fuel (needs 5.4-6.0 now) | +17 / +29, not credible yet |
+| L1 | Liner 0.6 mm, DA15 servos, fin skin | -0.4, -0.2, -0.05 | thermal test, bench, GVT | +4 |
+
+## Adds not yet booked
+| ID | Item | kg | Note |
+|---|---|---:|---|
+| ST2 | Ti wing-root frames +0.08, 2 mm aerogel on module +0.09, corner doubler +0.01 | +0.18 | structure 08:15Z; netted in T2 row above |
+| GP1 | Fuel volume: 7.08 L needed vs 4.74 L annulus; shell bump 3.7 mm (+7 N drag) or swell +24 mm | +0.05..0.13 | dash-critical, CFD |
+| GP2 | Gear fairings 5:1 | +0.10 | CFD |
+| GX1 | External item drag; any item above 20 N costs about 5 points | risk | CFD clean G.0 vs F.2 |
+
+## Rejected
+Delete chute (violates requirement, X1 excluded), brake deletion, engine casing as structure, thin-ply, paint-free, lattice, 4-ply skins (wing is 6 g driven), weigh-as-built credit (unsupported by the project's growth history), wing-root frame deletion, 6->5 plies.

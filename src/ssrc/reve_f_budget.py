@@ -15,6 +15,6 @@ def run():
     md = ["# SSRC-1 Rev F mass budget", "", "Source: `src/ssrc/massprops/bom.py` with the `revF` block of `params/ssrc1_revF.json` (levers in `massprops/revf.py`). Rule: Boom 3.1, 25.0 kg (55.1 lb) MTOW including fuel and gear.", "", "| Subsystem | kg | lb | rows |", "|---|---:|---:|---:|"]
     for n, k, c in out: md.append("| %s | %.2f | %.2f | %d |" % (n, k, k*2.20462, c))
     md += ["| **Total** | **%.2f** | **%.2f** | |" % (s["mass"], s["mass"]*2.20462), "", "Growth allowance over the flat contingency: %.2f kg. Margin to the 25.0 kg rule after growth: **%+.2f kg (%+.1f lb)**; target at least +1.0 kg." % (gr, 25.0-s["mass"]-gr, (25.0-s["mass"]-gr)*2.20462), ""]
-    json.dump(dict(groups=[dict(name=n, kg=k, rows=c) for n, k, c in out], total_kg=s["mass"], growth_kg=gr, margin_after_growth_kg=25.0-s["mass"]-gr), open(os.path.join(ROOT, "analysis", "revF_budget.json"), "w"), indent=1)
-    open(os.path.join(ROOT, "docs", "revF", "MASS_BUDGET.md"), "w").write("\n".join(md)); print("\n".join(md))
+    json.dump(dict(groups=[dict(name=n, kg=k, rows=c) for n, k, c in out], total_kg=s["mass"], growth_kg=gr, margin_after_growth_kg=25.0-s["mass"]-gr), open(os.path.join(ROOT, "analysis", "rev%s_budget.json" % os.environ.get("SSRC_REV","F")), "w"), indent=1)
+    open(os.path.join(ROOT, "docs", "revF", "MASS_BUDGET%s.md" % ("" if os.environ.get("SSRC_REV","F") == "F" else "_" + os.environ["SSRC_REV"])), "w").write("\n".join(md)); print("\n".join(md))
 if __name__ == "__main__": run()

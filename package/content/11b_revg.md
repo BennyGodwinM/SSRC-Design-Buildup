@@ -40,6 +40,8 @@ Sources: <code>docs/revG/REV_G2_RC2.md</code>, <code>docs/revG/REV_G2_RC4.md</co
 | Joint with mass, flame, wall, efficiency, 6 % rating | {{rc5.joint.a.mid}} |
 | Joint, R-lite | {{rc5.joint.b.mid}} |
 
+Indicative values from the coordinator (2026-12-22 15:11Z), NOT booked, to be replaced by rc5: with the jet exhaust modelled, dash drag at Mach 1.05, 8 km is about 396 N expected and 409 N booked, against 510 N from the earlier recalibration; dash probability 96 to 100 %; joint probability 41 to 46 % on policy growth and 61 to 65 % on audited growth at the 6 % rating.
+
 Placeholders still open (REV_G2_RC2.md and RC4.md): fitted-skin CFD drag, fairing 15 N (Euler +4 N), spine 15 N, tail 3 to 5 N, shaping credit 0 N, R-lite nozzle Cv +8 N (no cold-flow test), flame 0.85 and efficiency 0.92 (rig priors), R-lite break-even k beyond 1.34, 9 km not rerun with six-DOF, shell volume for the tank. Everything below 11B.1 is history or comparison from earlier revisions and says so in its heading.
 
 ## 11B.1 Definition, route and progression G.0 → G.1 → G.2

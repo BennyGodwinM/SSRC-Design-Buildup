@@ -32,6 +32,8 @@ reqs: [R3]
 | P(dash), 6 % rating / R-lite, mid Reynolds | {{rc5.dash.a.mid}} / {{rc5.dash.b.mid}} |
 | Joint with mass, flame, wall, efficiency | {{rc5.joint.a.mid}} / {{rc5.joint.b.mid}} |
 
+Indicative values from the coordinator (2026-12-22 15:11Z), NOT booked, to be replaced by rc5: with the jet exhaust modelled, dash drag at Mach 1.05, 8 km is about 396 N expected and 409 N booked, against 510 N from the earlier recalibration; dash probability 96 to 100 %; joint probability 41 to 46 % on policy growth and 61 to 65 % on audited growth at the 6 % rating.
+
 Drag-reduction experiments (thread "Cut transonic drag with CFD experiments", /mnt/project-files/cfd_dragcut/): one baseline run exists (Euler pressure drag 384 N at Mach 1.05, 8 km on the CAD G.2 geometry, which includes the artefact cap); the variants are pending (see section 5).
 
 ## 12.1 Governing relation

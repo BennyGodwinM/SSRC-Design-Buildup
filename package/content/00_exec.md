@@ -66,6 +66,8 @@ The full register with mitigations, owners and evidence is section 21; the score
 | P(dash), 6 % rating / R-lite | {{rc5.dash.a.mid}} / {{rc5.dash.b.mid}} |
 | Joint with mass, flame, wall, efficiency | {{rc5.joint.a.mid}} / {{rc5.joint.b.mid}} |
 
+Indicative values from the coordinator (2026-12-22 15:11Z), NOT booked, to be replaced by rc5: with the jet exhaust modelled, dash drag at Mach 1.05, 8 km is about 396 N expected and 409 N booked, against 510 N from the earlier recalibration; dash probability 96 to 100 %; joint probability 41 to 46 % on policy growth and 61 to 65 % on audited growth at the 6 % rating.
+
 ## 0.5 Reading guide
 
-Every section's banner names the revision its numbers come from. Sections marked "Rev F.2 reference" describe the P1000 design; "awaiting Rev G.2 rerun" sections carry Rev G.0 or G.1 results. The status page lists every one. The package is not published to GitHub Pages; that is on hold until the project owner approves.
+Every section's banner names the revision its numbers come from. Sections marked "Rev F.2 reference" describe the P1000 design; "awaiting Rev G.2 rerun" sections carry Rev G.0 or G.1 results. The status page lists every one. The package is published on GitHub Pages with these under-review banners on the drag, dash and joint figures (project owner decision, 2026-12-22).

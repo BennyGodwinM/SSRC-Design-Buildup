@@ -12,7 +12,7 @@ L.U0 = U0; L.Q = 0.5 * L.RHO * U0 ** 2
 DB = os.path.join(HERE, "results", "runs_lowspeed.jsonl")
 
 
-CAREA = None; COFF = False; ELEV = 0.0
+CAREA = None; COFF = False; ELEV = 0.0; STL = None
 
 
 def _ct():
@@ -29,7 +29,8 @@ def mesh_for(tag, cfg, level, canard, params):
         if CAREA: kw["canard_area"] = CAREA
         if COFF: kw["canard_off"] = True
         if ELEV: kw["elevon"] = ELEV
-        ext_geom.build(params, stl, items, **kw)
+        if STL: shutil.copy(STL, stl)
+        else: ext_geom.build(params, stl, items, **kw)
         S.make_mesh(nm, stl, dx0=DX0[level])
     return nm
 
@@ -63,7 +64,7 @@ def run_one(tag, cfg, level, alpha, canard, params, iters=int(os.environ.get("LS
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--params", default="params/ssrc1_revF.json"); ap.add_argument("--tag", default="f1"); ap.add_argument("--cfg", default="all")
-    ap.add_argument("--carea", type=float, default=None); ap.add_argument("--off", action="store_true"); ap.add_argument("--elev", type=float, default=0.0); ap.add_argument("--vkt", type=float, default=126.0)
-    ap.add_argument("level"); ap.add_argument("alpha", type=float); ap.add_argument("canard", type=float, nargs="?", default=0.0); a = ap.parse_args(); CAREA = a.carea; COFF = a.off; ELEV = a.elev
+    ap.add_argument("--carea", type=float, default=None); ap.add_argument("--off", action="store_true"); ap.add_argument("--elev", type=float, default=0.0); ap.add_argument("--stl", default=None); ap.add_argument("--vkt", type=float, default=126.0)
+    ap.add_argument("level"); ap.add_argument("alpha", type=float); ap.add_argument("canard", type=float, nargs="?", default=0.0); a = ap.parse_args(); CAREA = a.carea; COFF = a.off; ELEV = a.elev; STL = os.path.abspath(a.stl) if a.stl else None
     V_KT = a.vkt; U0 = V_KT * 0.514444; L.U0 = U0; L.Q = 0.5 * L.RHO * U0 ** 2
     run_one(a.tag, a.cfg, a.level, a.alpha, a.canard, a.params)

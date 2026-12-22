@@ -43,7 +43,9 @@ def run_one(tag, level, alpha, canard, params, iters):
     if F.CAREA: kw["canard_area"] = F.CAREA
     if F.ELEV: kw["elevon"] = F.ELEV
     stl0 = os.path.join(ROOT, "cad", "revE", f"cfd_{nm}_b.stl"); stl = os.path.join(ROOT, "cad", "revE", f"cfd_{nm}.stl")
-    ext_geom.build(params, stl0, ("pod", "fpv", "gear", "nose"), **kw); rot_stl(stl0, stl, alpha)
+    if F.STL: shutil.copy(F.STL, stl0)
+    else: ext_geom.build(params, stl0, ("pod", "fpv", "gear", "nose"), **kw)
+    rot_stl(stl0, stl, alpha)
     zmin = float(pv.read(stl).bounds[4]); zg = min(-H, zmin - 0.02)   # wheels on ground unless the tail/body gets lower (then 20 mm clearance)
     mc = make_mesh(mname, stl, DX0[level], zg)
     case = L.prep(nm, 0.0, canard, mesh_name=mname)
@@ -78,7 +80,9 @@ def run_one(tag, level, alpha, canard, params, iters):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--params", default="../../params/ssrc1_revG.json"); ap.add_argument("--tag", default="g0")
-    ap.add_argument("--carea", type=float, default=None); ap.add_argument("--elev", type=float, default=0.0); ap.add_argument("--vkt", type=float, default=126.0)
+    ap.add_argument("--carea", type=float, default=None); ap.add_argument("--elev", type=float, default=0.0); ap.add_argument("--vkt", type=float, default=126.0); ap.add_argument("--stl", default=None); ap.add_argument("--xmain", type=float, default=None)
     ap.add_argument("level"); ap.add_argument("alpha", type=float); ap.add_argument("canard", type=float, nargs="?", default=0.0); a = ap.parse_args()
+    F.STL = os.path.abspath(a.stl) if a.stl else None
+    if a.xmain: X_MAIN = a.xmain
     F.CAREA = a.carea; F.ELEV = a.elev; F.V_KT = a.vkt; F.U0 = a.vkt * 0.514444; L.U0 = F.U0; L.Q = 0.5 * L.RHO * F.U0 ** 2
     run_one(a.tag, a.level, a.alpha, a.canard, a.params, int(os.environ.get("LS_ITERS", 1200)))

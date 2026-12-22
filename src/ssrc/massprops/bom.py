@@ -106,7 +106,8 @@ def build(P, fuel_kg=None, fuel_frac=1.0):
             cxf, czf, Af, Iyf, Izf = _poly_own(poly, 1.0, "xz")
             R(_row(fid, "Structure", "Tip fin %s %s (CFRP skins, caps, webs; rudder on up fins)" % (role, "L" if sg < 0 else "R"), kg_, "CALC", TF, cxf, ys, zs*abs(czf), "POLY_XZ", (Af, 0, 0), own=(kg_*Iyf, kg_*Izf)))
     # Landing gear: retractable tricycle in 3 external bays, bottom-up build-up from the gear thread (PR #22, gear/chapter.json; range 1.12-2.51 kg). Replaces the 0.35 kg belly skid.
-    LB_ = 0.45359237; xm, xn, ym = 2.12, 0.80, 0.24
+    LB_ = 0.45359237; sx_ = L/2.8; xm, xn, ym = (2.08, 0.30, 0.24) if P.get("revF") else (2.12, 0.80, 0.24)   # Rev F: gear thread PR #81 stations (nose 0.30 m retracting forward, mains 2.08 m); main station scaled with fuselage length
+    if P.get("revF"): xm *= sx_
     G = [("G01", "Main legs (carbon tube + lugs)", 0.11, "m", -0.15, (0.30, 0.02, 0.02)), ("G02", "Main shock units / dampers", 0.35, "m", -0.17, (0.12, 0.03, 0.03)), ("G03", "Main wheels + tires, 3.9 in", 0.49, "m", -0.27, (0.02, 0.05, 0.05)), ("G04", "Main brakes (disc + caliper)", 0.35, "m", -0.27, (0.04, 0.05, 0.05)),
          ("G05", "Main retract actuators", 0.73*2/3, "m", -0.10, (0.06, 0.03, 0.03)), ("G06", "Main bay fairings and doors", 0.44*2/3, "m", -0.10, (0.45, 0.10, 0.04))]
     for i, n, lb, k, z_, dm in G:
@@ -122,7 +123,7 @@ def build(P, fuel_kg=None, fuel_frac=1.0):
     # Avionics thread (PR #21, avionics/out/avionics.json): qty x unit mass; datasheet masses for servos, cells, GNSS; others ASSUMED there
     A = [("Y01a", "Elevon servo inboard L, Volz DA 26 (28 V)", 0.27, "VENDOR", "avionics PR #39 panels.py: DA 26 inboard (85 % of hinge moment); 4 servos total 0.600 kg", wg["x_le"]+wg["cr"]-0.06, -0.17, 0.0, (0.06, 0.04, 0.04)), ("Y01b", "Elevon servo outboard L, Volz DA 15-N-12", 0.03, "VENDOR", "avionics PR #39: DA 15-N-12 outboard (15 % of hinge moment), 0.030 kg each by difference from the 0.600 kg total", wg["x_le"]+wg["cr"]-0.06, -0.27, 0.0, (0.06, 0.04, 0.04)),
          ("Y02a", "Elevon servo inboard R, Volz DA 26", 0.27, "VENDOR", "same", wg["x_le"]+wg["cr"]-0.06, 0.17, 0.0, (0.06, 0.04, 0.04)), ("Y02b", "Elevon servo outboard R, Volz DA 15-N-12", 0.03, "VENDOR", "avionics PR #39", wg["x_le"]+wg["cr"]-0.06, 0.27, 0.0, (0.06, 0.04, 0.04)),
-         ("Y03L", "Rudder servo L, up tip fin (83 g, 3:1 horn)", 0.083, "VENDOR", "avionics PR #21 update; placed in the tip fin per PR #40", 2.55, -0.221, 0.10, (0.04, 0.02, 0.04)), ("Y04", "Canard actuator, Volz DA 26-30-5024", 0.27, "VENDOR", "datasheet (avionics PR #21)", cs["x_le"]+0.15, 0.0, 0.0, (0.06, 0.04, 0.04)),
+         ("Y03L", "Rudder servo L, up tip fin (83 g, 3:1 horn)", 0.083, "VENDOR", "avionics PR #21 update; placed in the tip fin per PR #40", 2.55*(L/2.8), -0.221, 0.10, (0.04, 0.02, 0.04)), ("Y04", "Canard actuator, Volz DA 26-30-5024", 0.27, "VENDOR", "datasheet (avionics PR #21)", cs["x_le"]+0.15, 0.0, 0.0, (0.06, 0.04, 0.04)),
          ("Y05", "Horns, pushrods, hinges, canard shaft bearings", 0.10, "ASSUMED", "avionics PR #21 LNK (elevon hardware S30 kept separate)", wg["x_le"]+0.9*wg["cr"], 0.0, 0.0, (0.10, 0.30, 0.02)),
          ("Y10", "Flight computer CubePilot Cube Orange+ + carrier", 0.080, "ASSUMED", "avionics PR #21 (module mass not listed)", 0.10, 0.0, 0.0, (0.09, 0.05, 0.03)),
          ("Y12", "GNSS Holybro H-RTK F9P Helical x2", 0.116, "VENDOR", "Holybro spec 58 g each", 0.20, 0.0, 0.0, (0.08, 0.06, 0.03)), ("Y13", "Air-data nodes x2 (STM32 + 2x MS5803)", 0.024, "ASSUMED", "avionics PR #21", 0.06, 0.0, 0.0, (0.05, 0.03, 0.02)),
@@ -140,15 +141,17 @@ def build(P, fuel_kg=None, fuel_frac=1.0):
     for sgn, sd in ((-1, "L"), (1, "R")):
         R(_row("Y07"+sd, "Systems", "Elevon lead mass balance "+sd+" (balanced-elevon option)", 0.044, "EST", "avionics thread note (PR #21, balanced-elevon option): 2 x 0.044 kg", wg["x_le"]+0.9*wg["cr"]-0.02, sgn*0.25, 0.0, "PT", (0, 0, 0)))
     # Joint detail FEA (PR #41, joints/out/mass_delta.json): net +0.285 kg; fin root frame line (T07, 0.10) deleted above, 24 flange bolts removed from T05.
-    JS = "joint FEA thread PR #41 (joints/out/mass_delta.json)"; xj = 2.50
+    JS = "joint FEA thread PR #41 (joints/out/mass_delta.json)"; xj = 2.50*(L/2.8)
     for i, n, k, xx, yy, shp, dm in (("J01", "Belly hatch local face-ply patch (2-ply faces)", 0.021528, 0.45*L, 0.0, "CYL", (0.33, 0.08, 0)), ("J02", "Side hatch local face-ply patches x2 (3-ply faces)", 0.119787, 0.50*L, 0.0, "CYL", (0.38, 0.08, 0)), ("J03", "Hatch hoop bands (2.5 mm CFRP)", 0.00837, 0.48*L, 0.0, "CYL", (0.3, 0.08, 0)),
                                  ("J04", "Aft-tube lap collar (Ti 0.4 mm x 20 mm)", 0.018905, xj, 0.0, "SHELL", (0.02, 0.11, 0)), ("J05", "BMI 4-ply lap doubler (70 mm)", 0.016729, xj, 0.0, "SHELL", (0.07, 0.11, 0)), ("J06", "48 x M3 Ti bolts at the hot joint", 0.0528, xj, 0.0, "SHELL", (0.02, 0.11, 0)),
-                                 ("J07", "Wing aft root stand-offs x4 (Ti post + polyimide break)", 0.044559, 2.62, 0.0, "BOX", (0.05, 0.30, 0.04))):
+                                 ("J07", "Wing aft root stand-offs x4 (Ti post + polyimide break)", 0.044559, 2.62*(L/2.8), 0.0, "BOX", (0.05, 0.30, 0.04))):
         R(_row(i, "Structure", n, k, "CALC", JS, xx, yy, 0.0 if i != "J08" else 0.05, shp, dm))
     R(_row("Y91", "Systems", "Blow-in doors x4 (inlet, spring flaps, 2.2 in2 total)", 0.040, "EST", "inlet/nozzle thread PR #27 inlet_nozzle/params_doors.json", 0.086, shape="CYL", dims=(0.02, 0.052, 0)))
     R(_row("T91", "Structure", "Tailpipe sleeve (10 mm blanket sleeve, option A) for 0.5 m tailpipe", 0.12, "EST", "fuel/thermal thread PR #25 (aft shell option A +0.12 kg)", L-0.25, shape="CYL", dims=(0.5, 0.08, 0)))
     R(_row("Y20", "Systems", "Recovery parachute (brake/recovery) pack", 0.25, "EST", SRC["legacy"]+" (parachute 0.4 kg)", 0.94*L, 0, 0.1, "BOX", (0.15, 0.10, 0.10)))
     R(_row("Y21", "Systems", "Parachute deployment hardware", 0.15, "ASSUMED", SRC["legacy"], 0.94*L-0.05, 0, 0.1, "BOX", (0.10, 0.05, 0.05)))
+    if P.get("revF"):   # Rev F: levers and compact scaling live in massprops/revf.py (params/ssrc1_revF.json "revF" block)
+        from . import revf; rows[:] = revf.apply(rows, P["revF"])
     # ---------------- fuel (usable + unusable)
     unus = 0.03
     fq = fuel_total*fuel_frac

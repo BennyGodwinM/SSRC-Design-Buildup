@@ -59,6 +59,11 @@ def wing(c):
             xh = c.wing_xle(yh)+xp*c.wing_c(yh)
             pin = cq.Workplane("XZ", origin=(xh, yh-0.006, 0)).circle(w["pin_d"]/2).extrude(-0.012)
             A(Part("WNG-%d9%d" % (h, i), "Panel pivot pin %s %d (steel d%.0f x 12 mm)" % (side, i+1, w["pin_d"]*1e3), "WNG", tf(pin), "STEEL", status="DEFINED", source="wingstruct rework hinge pins (n=2 per panel, d 2 mm, 12 mm)", layup="17-4PH, h6 fit", tol="d +0/-0.01 mm", bom="S30"))
+        if getattr(c, "isG2", False):   # structure PR #117: hinge 1 needs lug plates (8-ply CFRP, 25 x 12 x 1.0 mm, one each face of the hinge rib, pin through both)
+            yh = w["y_hinge"][0]; xh = c.wing_xle(yh)+xp*c.wing_c(yh)
+            for k, sgn in enumerate((-1, 1)):
+                pl = cq.Workplane("XY").box(0.025, 0.0010, 0.012).translate((xh, yh+sgn*(tr/2+0.0005), 0))
+                A(Part("WNG-%d9%d" % (h, 5+k), "Hinge 1 lug plate %s %d (8 ply CFRP, 25 x 12 x 1.0 mm, bonded to the hinge rib)" % (side, k+1), "WNG", tf(pl), "CFRP_QI", mass_kg=0.0005, status="DEFINED", source="structure PR #117 FIN_PIVOT_REPORT: hinge 1 lug plates", layup="8 plies QI 0.125 mm", tol="+/-0.2 mm", bom="S22"))
     import copy
     for q in list(P):
         m = copy.copy(q); m.pid = q.pid.replace("WNG-1", "WNG-2", 1); m.name = q.name.replace(" R ", " L ", 1).replace("panel R", "panel L"); m.shape = mirror_y(q.shape); P.append(m)

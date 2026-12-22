@@ -6,7 +6,7 @@ from .geo import Part, band
 from .ctx import ROOT
 from . import p_sys
 
-G3 = os.path.join(ROOT, "cadasm", "g2", "out", "oml3d", "gear_d3")
+G3 = os.path.join(ROOT, "cadasm", "g2", "out", "oml3d", os.environ.get("G3_DIR", "gear_d3b"))
 MM = 1000.0
 
 def _imp(path):

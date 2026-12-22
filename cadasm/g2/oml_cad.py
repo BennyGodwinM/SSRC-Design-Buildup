@@ -8,10 +8,20 @@ from ..ctx import Ctx
 c = Ctx(refresh_master=False); st = np.array(c.st)
 R = json.load(open(os.path.join(os.path.dirname(O.OUT), "study2.json")))["long"]
 g, _ = make("long", np.array(R["growth_mm"]))
+TAIL = os.environ.get("G2_TAIL") == "1"
+if TAIL:   # ABM-1 127 mm module grown tail (same need() as ctx option F, engine at the master station): skin = max(skin, need + 0.5 mm)
+    ab = json.load(open("cadasm/inputs/abm1_geometry.json")); Rn = ab["D"]/2e3+ab["t_liner"]*1e-3+ab["gap_to_skin"]*1e-3+0.0004; x0 = c.x_exit; x1 = x0+0.2; x2 = x1+0.4
+    def need(x):
+        rj = ab["D_eng"]/2e3+0.0165
+        if x < x0: return 0.0
+        if x < x1: return rj+(Rn-rj)*(x-x0)/0.2
+        if x < x2: return Rn
+        return Rn-(Rn-0.0526)*min(1, (x-x2)/0.12)
+    st = np.array([[x, max(r, need(x)+0.0005)] for x, r in st]); print("tail growth max mm", max(r2-r1 for (_, r1), (_, r2) in zip(np.array(c.st), st))*1000, "x_exit", x0)
 g.oml = np.interp(g.x, st[:, 0], st[:, 1])          # swap in the CAD skin on the same x grid (tail beyond the skin length keeps the last radius)
 for a in ("r", "R", "radius"):
     if hasattr(g, a) and getattr(g, a, None) is not None and np.shape(getattr(g, a)) == np.shape(g.x): setattr(g, a, g.oml)
-d = os.path.join(O.OUT, "gear_d3b_cadskin"); os.makedirs(d, exist_ok=True)
+d = os.path.join(O.OUT, "gear_d3b_cadskin" + ("_tail" if TAIL else "")); os.makedirs(d, exist_ok=True)
 O_make = O.make; O.make = lambda var, v: (g, None)
 B = O.build("long"); O.make = O_make
 for sg, nm in ((1, "R"), (-1, "L")): B["MAINGEAR_FAIRING_"+nm], _ = G3.build_side(g, sg)

@@ -25,7 +25,7 @@ if SO_ > 0:   # pivot stands off the CAD skin: bonded parts are curved shells on
         xs = np.linspace(xc-sx/2, xc+sx/2, 9)
         ro = [(float(x)*mm, (_c.r_oml(float(x))+t_out)*mm) for x in xs]; ri = [(float(x)*mm, (_c.r_oml(float(x))-t_in)*mm) for x in xs]
         ring = cq.Workplane("XY").polyline(ro+ri[::-1]).close().revolve(360, (0, 0, 0), (1, 0, 0)).val()
-        win = cq.Workplane("XY").box(sx*mm, sy*mm, 0.2*mm, centered=(True, True, False)).translate((xc*mm, yc*mm, -0.2*mm)).val()
+        win = cq.Workplane("XY").box(sx*mm, sy*mm, 0.2*mm, centered=(True, True, False)).edges("|Z").fillet(min(15.0, 0.45*min(sx, sy)*mm)).translate((xc*mm, yc*mm, -0.2*mm)).val()
         return ring.intersect(win)
 parts = {}
 parts["MG-101 oleo outer tube 18x1.5 (7075-T6, custom)"] = ("CUSTOM", cyl(P+0.01*down, P+0.19*down, 0.009), 0.0415, "lathe/tube stock, 7075-T6 (gear review: keep 18 x 1.5, strut load 625 N, bending about 100 N.m); two guide bushings spaced >= 0.12 m (MG-116)")
@@ -41,7 +41,7 @@ parts["MG-108 well door 64 x 64 x 1.6 CFRP sandwich"] = ("CUSTOM", box(np.array(
 parts["MG-109 slot door 25 x 40 x 1.6 CFRP sandwich"] = ("CUSTOM", box(np.array([P[0]+0.012, P[1], P[2]-0.001]), (0.040, 0.025, 0.0016)), 0.003, "sandwich 1.6 mm")
 parts["MG-113 down-lock hard stop (steel block on the knuckle, vertical-impact couple reverses)"] = ("CUSTOM", box(We-0.06*down, (0.016, 0.012, 0.010)), 0.005, "gear review: over-centre toggle alone is not enough; 4340 block + 2 x M2, adds +0.005 kg")
 parts["MG-114 pivot bond doubler (x 1.74 ring, 58 N.m + 578 N)"] = ("CUSTOM", box(P+np.array([0, 0, 0.0007]), (0.070, 0.060, 0.0012)), 0.010, "gear review +0.010 kg: 3 plies CFRP bonded under the saddle")
-parts["MG-115 external belt band 360 deg, x 1.74, 0.8 x 20 mm (7075 or Ti; one per airframe)"] = ("CUSTOM", cq.Workplane("YZ").workplane(offset=1.74*mm-10).circle((Rb(1.74)+0.0008)*mm).circle(Rb(1.74)*mm).extrude(20.0).val(), 0.045, "structure 10.16: carries the 578 N point load on a 0.4 mm shell with no room for an internal ring; flush in a joggle (see report); 7075 0.026 kg or Ti-6Al-4V 0.041 kg + adhesive; booked +0.045 kg")
+parts["MG-115 external belt band 360 deg, x 1.74, 1.2 x 25 mm (7075 or Ti; one per airframe)"] = ("CUSTOM", cq.Workplane("YZ").workplane(offset=1.74*mm-12.5).circle((Rb(1.74)+0.0012)*mm).circle(Rb(1.74)*mm).extrude(25.0).val(), 0.0844, "structure PR #117 FIN_PIVOT_REPORT: band grown 0.8x20 -> 1.2x25 mm (x1.875 mass); structure 10.16: carries the 578 N point load on a 0.4 mm shell with no room for an internal ring; flush in a joggle (see report); 7075 0.026 kg or Ti-6Al-4V 0.041 kg + adhesive; booked +0.045 kg")
 parts["MG-116 oleo guide bushings x2, PTFE-lined bronze, spacing >= 0.12 m"] = ("COTS", cyl(P+0.015*down, P+0.150*down, 0.0075), 0.006, "gear review: leg axis tilt 27 deg, side load 258 N ultimate; breakout test < 5 N; spacing 0.135 m in the 0.18 m tube")
 parts["MG-117 well lower-skin doubler 12-ply UD-heavy x 2.03-2.14, y 0.06-0.18, INSIDE the skin, hole 56 x 56 + 6-ply 24 mm rim (structure 10.17)"] = ("CUSTOM", box(np.array([2.085, 0.115, -(float(wing_half_t(2.085, 0.115))+0.0123)+0.0016+0.0008]), (0.110, 0.120, 0.0016)), 0.028, "structure 10.17: +0.056 kg both sides incl. the 6-ply rim; 12 plies UD-heavy 150 g/m2 about 1.7 mm on the INSIDE of the lower skin, frame around the 56 mm cut-out: outside the wheel disc (r 25) so the stack under the wheel is unchanged; outer surface and bulge height unaffected")
 parts["MG-110 Ti saddle (bonded, bolts secondary)"] = ("CUSTOM", box(P+np.array([0, 0, 0.002]), (0.040, 0.030, 0.003)), 0.020, "per structure BUILD_STRUCTURE 10.13; mass booked there")
@@ -50,7 +50,10 @@ if SO_ > 0:
     _k = list(parts)
     for key in _k:
         pn = key.split()[0]; src, sh, m, note = parts[key]
-        if pn == "MG-110": parts[key] = (src, skin_patch(P[0], P[1], 0.100, 0.080, 0.0, 0.003), m+0.004, note+"; formed Ti hat, 8 mm pedestal to the pivot (+0.004 kg, G.2 CAD pivot standoff)")
+        if pn == "MG-110":
+            core = skin_patch(P[0], P[1], 0.070, 0.050, 0.0, 0.001); feather = skin_patch(P[0], P[1], 0.100, 0.080, 0.0, 0.0003)
+            shp = core.fuse(feather); m_new = round(shp.Volume()*1e-9*4430, 4)+0.004   # Ti-6Al-4V 4430 kg/m3 + 8 mm hat pedestal 0.004
+            parts[key] = (src, shp, m_new, note+"; Ti-6Al-4V saddle 100 x 80 mm, 15 mm corner radii, 1.0 mm core 70 x 50 feathering to 0.3 mm at the edge (thickness ASSUMED, structure PR #117 to size), formed hat with 8 mm pedestal (+0.004 kg), mass from the solid")
         if pn == "MG-114": parts[key] = (src, skin_patch(P[0], P[1], 0.100, 0.080, 0.0012, 0.0), m, note+"; curved shell inside the CAD skin")
         if pn == "MG-109": parts[key] = (src, skin_patch(P[0]+0.012, P[1], 0.040, 0.025, 0.0, 0.0016), m, note)
         if pn == "MG-105":
@@ -73,7 +76,7 @@ for name, (src, s, m, note) in parts.items():
     asm_e.add(cq.Workplane("XY").add(s), name=pn); asm_s.add(cq.Workplane("XY").add(pose(s, True, pn not in fixed)), name=pn)
 asm_e.save(os.path.join(OUT, "GEAR_D3_extended.step")); asm_s.save(os.path.join(OUT, "GEAR_D3_stowed.step"))
 tot = sum(r[3] for r in rows if not r[0].startswith("MG-115"))   # per side; the belt band is one per airframe
-band_kg = 0.045
+band_kg = 0.0844
 with open(os.path.join(O.OUT, os.environ.get("G3_DIR", "gear_d3"), "gear_d3_parts.csv"), "w", newline="") as fh:
     w = csv.writer(fh); w.writerow(["pn", "description", "sourcing", "mass_kg_each_side_ASSUMED", "process_or_COTS_note"]); w.writerows(rows)
 # drawing sheet: GA with pose overlays + parts table + kinematic data

@@ -1,0 +1,10 @@
+{
+ "0 mine: k 2.6-3.5, reheat from Cantera + Rayleigh, Re weight U(0,1)": 449.97565120999104,
+ "dry installed thrust, 0 % rating (N)": 272.9249635980819,
+ "1 Reynolds as owner (mid: 7.8 %*U(0,1)*0.5)": 460.6634707747953,
+ "2 + rating uplift as owner (x1.06-1.12 instead of 1.06^k = 1.16-1.22)": 418.5992761685392,
+ "3 + reheat increment realised x tri(0.75,0.92,1.08) as owner": 408.0672482641059,
+ "3b same with realisation 1.0 (no haircut)": 420.6950993555678,
+ "owner (PR #74 revg_mc style) P50 mid Reynolds": 397.0,
+ "chain deterministic": 493.0
+}

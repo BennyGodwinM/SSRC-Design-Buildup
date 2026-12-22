@@ -56,3 +56,37 @@ Each 10 N is worth 8-10 points of dash chance on your numbers, so R is worth abo
 - **Gate A (throttled-inlet static stand, 0.64 bar):** efficiency, cold loss, wall and exit Tt profile (late fuelling), CO at exit, thrust vs fuel flow at 2000 and 2100 K; C-D petals vs convergent gross thrust (NPR 3.9 reachable); nozzle Cv from thrust vs mass flow and pt7.
 - **Gate B:** stepped rating 6 -> 8 % on the sacrificial engine with burst margin and EGT; 10 % is out of scope.
 - **Not provable on the stand:** inlet recovery, base recovery, Reynolds effect: CFD and flight.
+
+---
+# Addendum R3.1 (10:40Z): lightest 2100 K, Cv 0.99 nozzle, thrust baseline reconciliation
+Files: `light21.py` -> `out/light21.json`, `reconcile.py` -> `out/reconcile.json`.
+
+## A. Lightest route to the 2100 K lever (+24 N P50, P10-P90 +22 to +27 N, outer layer fuelled late)
+Wall peaks at the **aft end of the burner (x 0.40 m)**, not along the whole liner, so thickness can taper. Hot case (eta 1, h x1.25, eps 0.18), 15 s, conservatively with Tt7 held at the lever value for the whole burn, quantised to 0.5/0.6/0.7/0.8 mm foil:
+| Option | Liner mass (uniform 0.5 mm = 0.673 kg) | Hot peak | Extra kg | Thrust (P10/P50/P90) |
+|---|---|---|---|---|
+| 2100 K, 5 s window, uniform 0.8 mm | 1.08 | 1368 K | +0.40 | +22/+24/+27 N |
+| **2100 K, 5 s window, tapered: 0.5 mm to x 0.20, 0.6 to 0.25, 0.7 to 0.37, 0.8 to 0.40, hot limit 1400 K** | 0.81 | <= 1400 K | **+0.14** | +22/+24/+27 N |
+| 2100 K, 5 s window, tapered, hot limit 1450 K (0.5 mm to 0.29 m, 0.6 aft) | 0.71 | <= 1450 K (solidus 1563 K) | **+0.04** | same |
+| 2100 K, 4 s window, tapered, limit 1400 K | 0.78 | <= 1400 K | +0.11 | same during window; 4 s is shorter than the 5 s dash |
+| 2050 K, 5 s window, tapered to 1400 K (0.5/0.6/0.7) | 0.75 | <= 1400 K | +0.08 | **+13/+14/+16 N** |
+| 2050 K, uniform 0.5 mm | 0.673 | 1443 K | 0 | +13/+14/+16 N, margin 7 K to 1450 K |
+Recommendation: **2100 K with tapered liner, +0.04 kg at a 1450 K hot limit or +0.14 kg at 1400 K**. This is the cheapest +24 N: 0.04-0.14 kg against the 0.40 kg of the uniform liner. A shorter window helps by about 0.03 kg per second but the dash needs 5 s. Caveat: foil of different gauge is joined by lap or rolled sections (extra bonds not in the mass); the gauge steps are ASSUMED manufacturable (water-jet or rolled IN625 sheet in 0.5-0.8 mm is COTS; step joints need welding). Fuel extra 3 g/s in the window only = 0.015 kg (nothing if the whole burn is at 2100 K: 0.045 kg).
+
+## B. Cv 0.99 nozzle, and the C-D section
+- **R-lite** = 8 % rating + Cv 0.99 at fixed 2000 K: **+24 N P50 (P10 +18, P90 +32)**, matching your +25 N. Adding 2100 K with the outer layer fuelled and tapered liner gives **+50 N (+42/+58)**; with 2050 K, +40 N (+32/+47).
+- **What Cv 0.99 means in hardware** (published convergent nozzle coefficients are typically 0.95-0.99; I did not verify a specific source here): (1) smooth convergent contour with 12 deg half angle and throat rounded to at least 0.5 throat diameters; (2) 8 petals with overlapped, spring-loaded or fibre-seal edges so total leak gap is under 0.3 mm x 15 mm x 8 = 36 mm^2 against a 6,080 mm^2 throat (0.6 % mass flow lost, the allowance already inside the 0.99); (3) petal and ring thermally matched so the throat does not distort more than 0.5 mm at 1,400 K; (4) throat area set within +-2 % of the wet-size target (reset in the ground-reset step), because area error shifts pt5 and moves thrust more than Cv does; (5) bare outside surface, 0.2 mm radiation shield. The rig measures it: gross thrust vs (mass flow, pt7, Tt7).
+- **C-D section alone: not worth 0.15 kg.** +6 N P50 with P10 -4 N and P90 +16 N, so about +5 points of dash chance against -5 points of mass (0.15 kg x 3.5 points per 0.1 kg). Expected value near zero, and it takes base area from the base-recovery lever. Keep it as a Gate A rig experiment (bolt-on divergent petals on the rig nozzle) and decide on measured thrust. If a C-D is wanted, a **short fixed bell of 0.05 kg (0.2 mm Ti sheet) at area ratio 1.15** would capture about 60 % of the gain; not modelled in detail.
+
+## C. Reconciling 446 N with the chain (493 N) and the owner's Monte-Carlo (397 N), M1.05, 9 km
+I reran the owner's thrust model (PR #74 `engine_survey/revg_mc.py` / `revG2/dash_scen.py`, `propulsion/weight/engine_uncertainty.py` from PR #82, 400 draws): P10/P50/P90 with no / mid / full Reynolds = 389/414/442, 370/**397**/428, 347/382/417 N; deterministic chain thrust 493 N. Installed factor 0.937 (P10 0.902, P90 0.969) in both models.
+
+How my 446 N treats each item:
+- **Reynolds:** thrust x (1 - w x 0.124), w uniform 0-1 (mean 6.2 %); owner mid case: mean 3.9 %.
+- **Installation / inlet recovery:** installed factor 0.937 (the same as the owner's `inst`); inlet recovery is inside that factor, nothing extra.
+- **Bleed:** none (ABM-1 has no film bleed; engine bleed unchanged).
+- **Engine-to-engine prior:** mine samples only rating exponent k 2.6-3.5, burner efficiency (sd 0.075), cold loss, nozzle Cv; the owner draws the P1000-deck flow-exponent prior (P10-P90 about +-7 %) instead. Medians are similar; spreads differ.
+- **Dry thrust:** both start from about 250-270 N installed dry (owner 251 N; mine 254-273 N depending on nozzle Cv).
+
+Waterfall from my model to the owner's assumptions (medians, N): mine **450** (this run; 446 in the lever table) -> Reynolds as owner **+11** (461) -> rating uplift as owner **-42** (419) -> reheat increment realised x tri(0.75, 0.92, 1.08) as owner **-10** (408) -> remainder **-11** (to 397: cycle ratio and dry thrust differences, not resolved).
+**The biggest term is the rating uplift:** the owner's engine uses a thrust gain of x1.06-1.12 (U(0.5,1) x 12 %). 12 % equals a **4 % rating** at k 2.9, the old figure. G.0 specifies 6 %, which on the deck law (k 2.6-3.5) gives x1.16-1.22. If G.2 keeps 6 %, the owner's median should be about 397 + 40 = **440 N**, consistent with my 446. If the rating is really only worth x1.09, then **R-lite's 8 % rating is the main lever lost** and the gap to the chain (493 N) is the engine prior and Reynolds. Whoever owns the rating exponent should state which is intended; the rig (Gate B) measures it: a stepped rating on the sacrificial engine gives the thrust-vs-rpm slope directly.

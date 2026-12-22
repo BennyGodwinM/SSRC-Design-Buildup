@@ -42,5 +42,46 @@
   "chord_mm": 438,
   "tc": 0.04
  },
- "engine_bay": "casing r 89 mm vs body r 97-99 mm: 8-10 mm gap; liner x 1.85-2.50 m hot (700 K shell): no avionics aft of x 1.80 m"
+ "engine_bay": "casing r 89 mm vs body r 97-99 mm: 8-10 mm gap; liner x 1.85-2.50 m hot (700 K shell): no avionics aft of x 1.80 m",
+ "nose_gear_sharing": {
+  "source": "gear_f/gear_fairings_G0.json nose option N2: leg pivot x 0.45, wheel 50 x 25 mm flat stowed at x 0.68, needs 35 mm depth over x 0.425-0.705",
+  "net_gap_mm": {
+   "x0.425": 12,
+   "x0.50": 9,
+   "x0.705": 6
+  },
+  "answer": "Pod A cannot share the 35 mm bulge efficiently: the wheel and leg strip (50 mm wide, 25 mm + 2 mm door) occupies the pod centreline over x 0.425-0.705, and the 72 mm packs and 48 mm FC stack no longer fit beside it in a 92 mm pod. Avionics move aft of the gear zone (x 0.705-1.02, 26 mm proud for the FC stack, 17 mm for the packs): pod A' is then x 0.215-1.18 (0.97 m long), gear section 70 mm wide 35 mm deep, avionics section 92 mm wide 26 mm deep, 6:1 ramps. Option B (swell) shares naturally: raise the peak to +30 mm (net depth 35 mm at x 0.705) with plateau x 0.45-0.80, ramps 10:1 fore (from x 0.15) and 11.7:1 aft (to x 1.15); the gear takes a 55 mm wide sector on the bottom, avionics sit in the other sectors, +13 cm2 at plateau, +8.2 L annulus, skin +0.06 kg ASSUMED.",
+  "optionA_prime_ventral_pod": {
+   "x_start": 215,
+   "gear_section_x": [
+    425,
+    705
+   ],
+   "gear_section_width": 70,
+   "gear_section_depth": 35,
+   "avionics_section_x": [
+    705,
+    1020
+   ],
+   "avionics_section_width": 92,
+   "avionics_section_proud": 26,
+   "x_end": 1176,
+   "fore_ramp_ratio": 6.0,
+   "aft_ramp_ratio": 6.0,
+   "frontal_area_cm2": 24.0
+  },
+  "optionB_prime_swell": {
+   "x_start": 150,
+   "plateau_start": 450,
+   "plateau_end": 800,
+   "x_end": 1150,
+   "delta_r_peak": 30,
+   "fore_ramp_ratio": 10.0,
+   "aft_ramp_ratio": 11.7,
+   "added_area_cm2_at_plateau": 13.0,
+   "added_volume_L": 8.2,
+   "gear_door_opening": "55 mm wide x 280 mm on the bottom, x 0.425-0.705"
+  },
+  "nose_gear_fairing_only_if_avionics_inside": "not possible (avionics do not fit inside); if avionics were elsewhere, the gear fairing alone would be 70 mm wide, 35 mm deep, x 0.25-0.88 with 5:1 ramps (frontal about 20 cm2)"
+ }
 }

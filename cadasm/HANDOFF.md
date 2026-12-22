@@ -34,3 +34,12 @@ Sheets: D-000 index, D-001 GA, D-002 three-view, D-003 inboard, D-004/5 station 
 
 ## F.2 final build result (2026-12-22)
 `SSRC_REV=F2 python3 -m cadasm.build`: 133 parts, 104 sheets, 543 pairs tested, 1226 s. Interference check now runs serially in-process (forked OCC workers deadlocked). 128 pairs report overlap; 30 are >= 1 cm3, 2 are undecided (volume -1). Largest: FUS-102 vs FUL-102 (1.5 L, fuselage Z2 shell vs fuel bladder 2: check whether the shell is modelled solid there), INL-102 vs AVN-PKE 86 cm3, FUL-102/103 vs the battery packs ~40 cm3. These are the real F.2 fit conflicts. Not run on G.0 (successor "Model Rev G in CAD" does that). OpenVSP not regenerated (no binary). Sheet layouts not visually reviewed since the F.2 changes.
+
+
+## Rev G.0 (thread "Model Rev G in CAD", 2026-12-22)
+`SSRC_REV=G python3 -m cadasm.build` builds G.0 (139 parts); outputs go to cadasm/out, copy them to `cadasm/out_g0/` (cadasm/out keeps F.2). Findings and numbers: `cadasm/G0_FIT_REPORT.md`. Copies and the CFD outer mould line: /mnt/project-files/cadasm_g0/ (oml/ has STEP and STL per body).
+- `p_g0.py`: ABM-1 reheat module `RHT-1xx` (inputs/abm1_geometry.json = customengine/abm/out/geometry.json, starts at engine exit x 1.85), main gear ogive fairings GER-501/502, nose gear folding aft GER-301/302/403/504, avionics boxes in the swell annulus, FPV blister x 1.10, fit tables in model.json key `g0`. Gear inputs now G.0 (`inputs/gear_cad_input.json`, `inputs/gear_fairings_G0.json`, xm_override 1.67).
+- Swell B' (+30 mm, ctx.py, inputs/g0_swell.json) was CANCELLED by the coordinator (area rule +69-84 N). `G0_SWELL_DR=0.02` changes its height; `G0_OPT=fwd` moves engine and module 0.07 m forward and fills the tail (out_g0/tail_option_fwd.json; inlet diffuser not re-cut). `g0_alt/nofswell_layout.py` is the no-swell study.
+- Wall rule: master OML = max(knots, duct radius + 8 mm wall) (interface.py OML_RULES), so the 8 mm gap is a design allowance, not free space. Agreed net wall 2 mm (0.5 skin, 0.25 bladder, 1.25 clearance) plus 1.6 mm bump x 0.3-1.4 m.
+- checks.py interference is serial in-process with a SIGALRM per pair (INTF_TIMEOUT s): the forked pool deadlocked here. About 13 min.
+- Open: G.2 packaging (avionics layout L: dorsal 21700 cell spine, boards inside x 0.20-0.50 m, buried elevon servos, 127 mm afterburner in fuller tail) is for the successor thread "Model Rev G.2 packaging in CAD". Interferences left in G.0: chute canister vs ABM-1 blanket 47 cm3, Z6 shell vs blanket 19 cm3, wing root frame 2 vs blanket 4 cm3.

@@ -11,7 +11,7 @@ from .gearvar import wing_half_t
 from .study2 import make
 S = O.S
 P = dict(x0=1.55, xc0=1.62, xc1=1.82, xb0=1.955, xb1=2.035, x1=2.26,   # cover start, cover plateau, bulge plateau, end
-         r_cover=0.014, y_leg=0.09, y_wheel=0.115, a_bulge=0.034, b_bulge=0.013, nose_x1=0.765)
+         r_cover=0.014, a_cover=0.028, y_leg=0.09, y_wheel=0.115, a_bulge=0.034, b_bulge=0.013, nose_x1=0.765)
 def build_side(g, sg, p=P):
     R = lambda x: float(np.interp(x, g.x, g.oml))
     def center(x):
@@ -21,7 +21,7 @@ def build_side(g, sg, p=P):
         yw = p["y_wheel"]; zw = -float(wing_half_t(x, yw))
         return yb+(yw-yb)*s, zb+(zw-zb)*s
     xs = [p["x0"], p["xc0"], p["xc1"], 1.89, p["xb0"], p["xb1"], 2.15, p["x1"]]
-    ab = [0.001, p["r_cover"], p["r_cover"], 0.026, p["a_bulge"], p["a_bulge"], 0.018, 0.002]
+    ab = [0.001, p["a_cover"], p["a_cover"], 0.030, p["a_bulge"], p["a_bulge"], 0.018, 0.002]
     bb = [0.001, p["r_cover"], p["r_cover"], 0.012, p["b_bulge"], p["b_bulge"], 0.005, 0.0005]
     X = np.unique(np.concatenate([np.linspace(p["x0"], p["x1"], 34), xs]))
     a = np.interp(X, xs, ab); b = np.interp(X, xs, bb); yz = np.array([center(x) for x in X])

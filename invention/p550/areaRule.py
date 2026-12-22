@@ -6,12 +6,15 @@ import sys, json, copy
 sys.path[:0] = ["/tmp/gwt/src"]
 import numpy as np
 from ssrc.reve import load_E, RevE
+_KC = {}
 def vk(x, S, sm=None):
     from scipy.ndimage import gaussian_filter1d
     S = gaussian_filter1d(S, SM, mode='nearest') if SM else S
     dx = x[1]-x[0]; w = np.zeros_like(S); w[1:-1] = (S[2:]-2*S[1:-1]+S[:-2])/dx; w[0] = (S[1]-S[0])/dx; w[-1] = -(S[-1]-S[-2])/dx
-    X = x[:, None]-x[None, :]; np.fill_diagonal(X, 1.0); K = np.log(np.abs(X)); np.fill_diagonal(K, np.log(dx)-1.5)
-    return -(w @ K @ w)/(2*np.pi)
+    key = (len(x), round(float(dx), 9))
+    if key not in _KC:
+        X = x[:, None]-x[None, :]; np.fill_diagonal(X, 1.0); K = np.log(np.abs(X)); np.fill_diagonal(K, np.log(dx)-1.5); _KC[key] = K
+    return -(w @ _KC[key] @ w)/(2*np.pi)
 SM = 10     # gaussian smoothing of S in grid points (dx 2.1 mm): 10 -> 0.02 m, representing shock/boundary-layer thickness; absolute value is sensitive to it, deltas much less
 def sears_check():
     L = 2.0; x = np.linspace(0, L, 801); xi = x/L; S = 0.02*(4*xi*(1-xi))**1.5; return vk(x, S), 9*np.pi/2*(0.02/L)**2

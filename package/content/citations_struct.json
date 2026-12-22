@@ -1,0 +1,23 @@
+{
+ "Bruhn": {"cite": "Bruhn, E. F., Analysis and Design of Flight Vehicle Structures, Jacobs Publishing, 1973.", "url": ""},
+ "Megson": {"cite": "Megson, T. H. G., Aircraft Structures for Engineering Students, 5th ed., Butterworth-Heinemann, 2012.", "url": ""},
+ "JonesMech": {"cite": "Jones, R. M., Mechanics of Composite Materials, 2nd ed., Taylor & Francis, 1999.", "url": ""},
+ "CMH17": {"cite": "SAE International, Composite Materials Handbook-17 (CMH-17, formerly MIL-HDBK-17), Volumes 1 to 3.", "url": "https://www.cmh17.org"},
+ "BAH": {"cite": "Bisplinghoff, R. L., Ashley, H., Halfman, R. L., Aeroelasticity, Addison-Wesley, 1955 (Dover reprint 1996).", "url": ""},
+ "HodgesPierce": {"cite": "Hodges, D. H., Pierce, G. A., Introduction to Structural Dynamics and Aeroelasticity, 2nd ed., Cambridge University Press, 2011.", "url": ""},
+ "Theodorsen": {"cite": "Theodorsen, T., General Theory of Aerodynamic Instability and the Mechanism of Flutter, NACA Report 496, 1935.", "url": "https://ntrs.nasa.gov"},
+ "AlbanoRodden": {"cite": "Albano, E., Rodden, W. P., A Doublet-Lattice Method for Calculating Lift Distributions on Oscillating Surfaces in Subsonic Flows, AIAA Journal 7(2), 279-285, 1969.", "url": ""},
+ "Martin4197": {"cite": "Martin, D. J., Summary of Flutter Experiences as a Guide to the Preliminary Design of Lifting Surfaces on Missiles, NACA TN 4197, 1958.", "url": "https://ntrs.nasa.gov"},
+ "Etkin": {"cite": "Etkin, B., Reid, L. D., Dynamics of Flight: Stability and Control, 3rd ed., Wiley, 1996.", "url": ""},
+ "StevensLewis": {"cite": "Stevens, B. L., Lewis, F. L., Johnson, E. N., Aircraft Control and Simulation, 3rd ed., Wiley, 2016.", "url": ""},
+ "SkogestadPostlethwaite": {"cite": "Skogestad, S., Postlethwaite, I., Multivariable Feedback Control: Analysis and Design, 2nd ed., Wiley, 2005.", "url": ""},
+ "Gibson": {"cite": "Gibson, R. F., Principles of Composite Material Mechanics, 4th ed., CRC Press, 2016.", "url": ""},
+ "Zenkert": {"cite": "Zenkert, D., An Introduction to Sandwich Construction, EMAS Publishing, 1995.", "url": ""},
+ "Hashin": {"cite": "Hashin, Z., Failure Criteria for Unidirectional Fiber Composites, Journal of Applied Mechanics 47(2), 329-334, 1980.", "url": ""},
+ "Pratt": {"cite": "Pratt, K. G., Walker, W. G., A Revised Gust-Load Formula and a Re-Evaluation of V-G Data Taken on Civil Transport Airplanes from 1933 to 1950, NACA Report 1206, 1954.", "url": "https://ntrs.nasa.gov"},
+ "Bathe": {"cite": "Bathe, K.-J., Finite Element Procedures, Prentice Hall, 1996.", "url": ""},
+ "Campbell": {"cite": "Campbell, F. C., Manufacturing Processes for Advanced Composites, Elsevier, 2004.", "url": ""},
+ "Mazumdar": {"cite": "Mazumdar, S. K., Composites Manufacturing: Materials, Product, and Process Engineering, CRC Press, 2002.", "url": ""},
+ "Shigley": {"cite": "Budynas, R. G., Nisbett, J. K., Shigley's Mechanical Engineering Design, 10th ed., McGraw-Hill, 2014.", "url": ""},
+ "Ackeret": {"cite": "Ackeret, J., Air Forces on Airfoils Moving Faster than Sound Velocity, NACA TM 317, 1925.", "url": "https://ntrs.nasa.gov"}
+}

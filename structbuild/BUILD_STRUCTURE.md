@@ -227,3 +227,6 @@ Build: 2 mm aerogel blanket on the module shell (+0.09 kg). Ground-run fan (≥2
 Net: −0.17 −0.15 −0.006 −0.20 + 0.18 = **−0.35 kg** if all conditional items hold (−0.15 kg without the module-shell item).
 ### 10.5 Items oversized by the lower q (not yet quantified)
 Elevon pivot bearings (0.126 kg, LC4 at 120 kPa now excluded), canard stub-shaft and servos (12.7 N·m sized at the old q; ESTIMATE torque ×0.475 may allow a smaller COTS servo, ~0.02–0.03 kg per panel, avionics thread), flutter margins (flutter q margin grows ×2). Wing skins, spars and fuselage are NOT released: they are set by 6 g and thermal rules.
+
+### 10.6 Fin Monte-Carlo at 28 kPa (up fin only, 8 plies)
+`structlight/mc_q28.py`, N = 20,000, log-linear response surface: fin load σ 25 % (scaled from F, no G.0 CFD), ply thickness σ 3 %, allowable σ 8 %. MS base +0.16, mean +0.21, P5 −0.25, **P(MS < 0) = 29 %**. Dominant: ply thickness and allowable (exponents −1.6, −1.0) and fin load (+1.0). The wing-load factor shows zero effect in the response (the ultimate factor is not wired into this path; wing 8 % term omitted: treat 29 % as a lower bound). A fin hard point or 12 plies (MS +0.08 at both-fins) is needed if the CFD load does not come in below the scaled value.

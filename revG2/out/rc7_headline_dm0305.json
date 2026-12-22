@@ -1,0 +1,276 @@
+{
+ "bill_ex_C01": 22.826516519691836,
+ "mass": {
+  "policy_F": {
+   "growth": 1.642485275947491,
+   "p50": 24.377424497687706,
+   "p80": 25.34107804725867,
+   "p_le_25": 0.71034
+  },
+  "audited": {
+   "growth": 1.0513290392948047,
+   "p50": 23.763955131401914,
+   "p80": 24.464575797464533,
+   "p_le_25": 0.91173
+  }
+ },
+ "dash": [
+  {
+   "h": 8000,
+   "cfg": "A 6% rating",
+   "reynolds": "none",
+   "D": 510.2274917383616,
+   "F_med": 500.403312210288,
+   "TD": 0.9807454915951269,
+   "kBE": 1.31,
+   "dash": 1.0
+  },
+  {
+   "h": 8000,
+   "cfg": "A 6% rating",
+   "reynolds": "mid",
+   "D": 510.2274917383616,
+   "F_med": 488.81196918332313,
+   "TD": 0.958027501650146,
+   "kBE": 1.31,
+   "dash": 1.0
+  },
+  {
+   "h": 8000,
+   "cfg": "A 6% rating",
+   "reynolds": "full",
+   "D": 510.2274917383616,
+   "F_med": 475.79996691968154,
+   "TD": 0.9325251473585158,
+   "kBE": 1.31,
+   "dash": 0.9974025974025974
+  },
+  {
+   "h": 8000,
+   "cfg": "B R-lite 8%+Cv, k_BE 1.40",
+   "reynolds": "none",
+   "D": 510.2274917383616,
+   "F_med": 536.479777116942,
+   "TD": 1.051452118522932,
+   "kBE": 1.4,
+   "dash": 1.0
+  },
+  {
+   "h": 8000,
+   "cfg": "B R-lite 8%+Cv, k_BE 1.40",
+   "reynolds": "mid",
+   "D": 510.2274917383616,
+   "F_med": 525.139244075892,
+   "TD": 1.0292256935954696,
+   "kBE": 1.4,
+   "dash": 1.0
+  },
+  {
+   "h": 8000,
+   "cfg": "B R-lite 8%+Cv, k_BE 1.40",
+   "reynolds": "full",
+   "D": 510.2274917383616,
+   "F_med": 512.0284926009689,
+   "TD": 1.00352979973006,
+   "kBE": 1.4,
+   "dash": 1.0
+  },
+  {
+   "h": 8000,
+   "cfg": "B2 R-lite, k_BE 1.34",
+   "reynolds": "none",
+   "D": 510.2274917383616,
+   "F_med": 536.479777116942,
+   "TD": 1.051452118522932,
+   "kBE": 1.34,
+   "dash": 1.0
+  },
+  {
+   "h": 8000,
+   "cfg": "B2 R-lite, k_BE 1.34",
+   "reynolds": "mid",
+   "D": 510.2274917383616,
+   "F_med": 525.139244075892,
+   "TD": 1.0292256935954696,
+   "kBE": 1.34,
+   "dash": 1.0
+  },
+  {
+   "h": 8000,
+   "cfg": "B2 R-lite, k_BE 1.34",
+   "reynolds": "full",
+   "D": 510.2274917383616,
+   "F_med": 512.0284926009689,
+   "TD": 1.00352979973006,
+   "kBE": 1.34,
+   "dash": 0.9974025974025974
+  }
+ ],
+ "joint": [
+  {
+   "h": 8000,
+   "cfg": "A 6% rating",
+   "reynolds": "none",
+   "basis": "policy_F",
+   "p_mass": 0.61277,
+   "dash": 1.0,
+   "joint": 0.4743942786
+  },
+  {
+   "h": 8000,
+   "cfg": "A 6% rating",
+   "reynolds": "none",
+   "basis": "audited",
+   "p_mass": 0.85868,
+   "dash": 1.0,
+   "joint": 0.6647728824
+  },
+  {
+   "h": 8000,
+   "cfg": "A 6% rating",
+   "reynolds": "mid",
+   "basis": "policy_F",
+   "p_mass": 0.61277,
+   "dash": 1.0,
+   "joint": 0.4743942786
+  },
+  {
+   "h": 8000,
+   "cfg": "A 6% rating",
+   "reynolds": "mid",
+   "basis": "audited",
+   "p_mass": 0.85868,
+   "dash": 1.0,
+   "joint": 0.6647728824
+  },
+  {
+   "h": 8000,
+   "cfg": "A 6% rating",
+   "reynolds": "full",
+   "basis": "policy_F",
+   "p_mass": 0.61277,
+   "dash": 0.9974025974025974,
+   "joint": 0.4731620856685715
+  },
+  {
+   "h": 8000,
+   "cfg": "A 6% rating",
+   "reynolds": "full",
+   "basis": "audited",
+   "p_mass": 0.85868,
+   "dash": 0.9974025974025974,
+   "joint": 0.6630461995885715
+  },
+  {
+   "h": 8000,
+   "cfg": "B R-lite 8%+Cv, k_BE 1.40",
+   "reynolds": "none",
+   "basis": "policy_F",
+   "p_mass": 0.63985,
+   "dash": 1.0,
+   "joint": 0.49535907300000004
+  },
+  {
+   "h": 8000,
+   "cfg": "B R-lite 8%+Cv, k_BE 1.40",
+   "reynolds": "none",
+   "basis": "audited",
+   "p_mass": 0.87551,
+   "dash": 1.0,
+   "joint": 0.6778023318
+  },
+  {
+   "h": 8000,
+   "cfg": "B R-lite 8%+Cv, k_BE 1.40",
+   "reynolds": "mid",
+   "basis": "policy_F",
+   "p_mass": 0.63985,
+   "dash": 1.0,
+   "joint": 0.49535907300000004
+  },
+  {
+   "h": 8000,
+   "cfg": "B R-lite 8%+Cv, k_BE 1.40",
+   "reynolds": "mid",
+   "basis": "audited",
+   "p_mass": 0.87551,
+   "dash": 1.0,
+   "joint": 0.6778023318
+  },
+  {
+   "h": 8000,
+   "cfg": "B R-lite 8%+Cv, k_BE 1.40",
+   "reynolds": "full",
+   "basis": "policy_F",
+   "p_mass": 0.63985,
+   "dash": 1.0,
+   "joint": 0.49535907300000004
+  },
+  {
+   "h": 8000,
+   "cfg": "B R-lite 8%+Cv, k_BE 1.40",
+   "reynolds": "full",
+   "basis": "audited",
+   "p_mass": 0.87551,
+   "dash": 1.0,
+   "joint": 0.6778023318
+  },
+  {
+   "h": 8000,
+   "cfg": "B2 R-lite, k_BE 1.34",
+   "reynolds": "none",
+   "basis": "policy_F",
+   "p_mass": 0.63985,
+   "dash": 1.0,
+   "joint": 0.49535907300000004
+  },
+  {
+   "h": 8000,
+   "cfg": "B2 R-lite, k_BE 1.34",
+   "reynolds": "none",
+   "basis": "audited",
+   "p_mass": 0.87551,
+   "dash": 1.0,
+   "joint": 0.6778023318
+  },
+  {
+   "h": 8000,
+   "cfg": "B2 R-lite, k_BE 1.34",
+   "reynolds": "mid",
+   "basis": "policy_F",
+   "p_mass": 0.63985,
+   "dash": 1.0,
+   "joint": 0.49535907300000004
+  },
+  {
+   "h": 8000,
+   "cfg": "B2 R-lite, k_BE 1.34",
+   "reynolds": "mid",
+   "basis": "audited",
+   "p_mass": 0.87551,
+   "dash": 1.0,
+   "joint": 0.6778023318
+  },
+  {
+   "h": 8000,
+   "cfg": "B2 R-lite, k_BE 1.34",
+   "reynolds": "full",
+   "basis": "policy_F",
+   "p_mass": 0.63985,
+   "dash": 0.9974025974025974,
+   "joint": 0.4940724260571429
+  },
+  {
+   "h": 8000,
+   "cfg": "B2 R-lite, k_BE 1.34",
+   "reynolds": "full",
+   "basis": "audited",
+   "p_mass": 0.87551,
+   "dash": 0.9974025974025974,
+   "joint": 0.676041806262857
+  }
+ ],
+ "D": {
+  "8000": 510.2274917383616
+ }
+}

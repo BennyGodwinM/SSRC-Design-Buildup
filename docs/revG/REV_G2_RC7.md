@@ -1,0 +1,45 @@
+# Rev G.2 rc7: mass recovery pass (2026-12-22, SSRC_REV=G2G, lever G23)
+Bill **23.357 kg (51.49 lb)** incl. contingency, down from rc6.1 24.137 kg (53.21 lb): **-0.78 kg (-1.72 lb)**, of which -0.757 kg booked in G23 and -0.023 kg contingency C01 (3 % of dry). Basis: rc6.1 reproduced exactly (24.137 kg) before changing anything. Headline (rc5.py, k 1.0, 6 % rating, M1.05, 8 km, flame 0.85 / wall 0.99 / efficiency 0.92; policy / audited):
+
+| Case | MTOW P50 kg (lb) | P(<=25 kg) | Joint ex-fuel | Per attempt incl. fuel (x0.80) |
+|---|---|---|---|---|
+| rc6.1 | 25.18 / 24.57 (55.5 / 54.2) | 43 / 70 % | 33 / 54 % | 27 / 43 % |
+| **rc7** | 24.38 / 23.76 (53.7 / 52.4) | 71 / 91 % | 55 / 71 % | 44 / 57 % |
+| rc7 if engine group is 0.305 kg heavier (GL weight 5.305 kg) | | 61 / 86 % | 47 / 66 % | 38 / 53 % |
+| rc7 if the whole 0.5 kg P01 cushion comes back | | 54 / 81 % | 42 / 63 % | 34 / 50 % |
+
+## Booked (G23, each checked against a source)
+| Row | kg | Evidence |
+|---|---|---|
+| P01 5.40 -> 5.00 | -0.40 | JetCat P550 PRO datasheet: weight 4,900 g incl. ECU, fuel pump, 2 solenoids, post filter, spark, EGT probe; PRO Engines 2024 table: P550-PRO-GH 4.9 kg, GL 5.305 kg (jetcat.de). Revf.py G2 booked 4.90 + 0.5 "ASSUMED". Kept +0.10 (2 %) for weighing tolerance; the P04/P05 externals are separate rows. Gate: weigh on receipt (GL would be +0.305). |
+| T91 tailpipe sleeve | -0.081 | ABM-1 removes the stock 0.5 m tail pipe (credit -0.354 inside P08) and carries its own 4 mm fibre + 2 mm aerogel + 0.2 mm shield (customengine/abm CG_ITEMS.md, REPORT_ABM_R2.md). |
+| H01 hot-section increment | -0.106 | Row is the P1000-era "gas pipe + Ti/IN625 skin + 4 mm blanket" re-estimate (revf.py H1/N1); module liner, shield, insulation are in P08 and the aft metal skin is now sized in the aft-skin item below. |
+| Y94 pod rim caps | -0.12 | Row came from the F.2 belly pod (N3); layout L has no pod (REPORT_G2_PACKAGING.md section 5, avionics boards in the annulus, cells in the dorsal spine, +0.066 in Y96). CAD parts FUS-401..403 are DERIVED from the bill row, not drawn from geometry. |
+| S41 fuller-tail placeholder | -0.05 | Placeholder for the ABM-1 tail; the CAD skin (skin_G2_long.json, adopted below) already contains the fuller tail, so the aft metal skin carries it. |
+
+## The +0.61 kg "shell under-booking" is the aft metal skin, and it is a design choice
+CAD Z5 (Ti 0.40 mm, x 1.85-2.00 m) + Z6 (IN625 0.40 mm, x 2.00-2.57 m) weigh 1.024 kg (area 0.339 m2) against a bill that carries 0.354 kg of metal (lean2: Ti 0.4 mm x 0.148 m + IN625 0.4 mm x 0.152 m). The sizing thread's FE-proven gauges were Ti 0.30 / IN625 0.25 mm (structlight LEVERS.md), not 0.40. Screening checks (hand calculations, not FE):
+- Skin temperature in flight: shield outer face 705 K (ABM R2), 5 mm gap (air 8 W/m2K + radiation about 8), external h about 430 W/m2K at M1.05, 8 km (Stanton 0.0025): skin about 300 K. Bare petals at 1,500 K, 3 mm from the skin: about 590 K quasi-steady. Ti-6Al-4V is fine to about 750 K, so IN625 is needed only for post-burn ground soak at the nozzle.
+- External pressure: cylinder r 65 mm, t 0.30 mm Ti, ring spacing 0.15 m (frames at 2.15/2.30/2.45 m): p_cr about 52 kPa against 28 kPa cap x 1.5 = 42 kPa, and the real differential is far smaller because the cavity is vented.
+- Thermal buckling needs a free end: the skin is fixed at x 2.00 m and free at the tail (ABM sliding rear mount), so no axial constraint.
+Design: **Ti-6Al-4V 0.30 mm over x 1.85-2.45 m, IN625 0.25 mm over the last 0.12 m**: 0.395 + 0.089 = **0.484 kg (1.07 lb) against 1.024 kg drawn (-0.54 kg, -1.19 lb)**. With that, the CAD shell group is 1.11 kg after also deleting the pod rim parts (FUS-401..403, 0.153 kg) against bill shell rows 1.196 + S44 0.065 (+ S41 now 0) = 1.26 kg, so the bill is not under-booked in shells once CAD follows the gauge. **If CAD keeps 0.40 mm IN625, the bill is +0.54 kg low.** Action for the CAD thread: re-gauge Z5/Z6, delete FUS-401..403.
+
+## Other candidates from MASS_RECON_RC61.md
+| # | Result |
+|---|---|
+| R1 fuel calibrated | stays (flight data) |
+| R2 elevon lead balance 0.088 | NOT verified: needs DLM flutter with actuator stiffness (X10 stiffness unpublished, BT-02) |
+| R6 battery -15 % | rejected: pack A is P42A at 3S (37.2 Wh usable vs 29.7 Wh need), next smaller cell choice is P28A 26.0 Wh which fails |
+| R7 harness | stays (BT-06 weigh) |
+| R8 single hybrid thermal layer -0.15 | stays (Gate A thermocouples) |
+| R9 gear d3 all-in 1.81 vs booked 1.897 | NOT booked: gear thread's d3 review added +0.018 (saddle hats, cover) and the doubler is not coupon-proven; -0.05 to -0.085 possible after the 3-coupon test |
+| inlet CAD +0.24 | lip ring: CAD drew a solid 4 mm wall (0.168 kg) where T08 is a 1.0-1.2 mm CNC shell (0.040): CAD to thin it, bill stays. Duct: CAD 0.24 against bill 0.132 because MR1 (duct and tank as one shell, -0.25 kg) is not yet drawn: risk +0.11 kg stays open |
+| gear CAD +0.29 | parts drawn are lower bound; bill 1.897 vs gear thread 1.81: no change |
+Checked and found NOT to be double counts: Y90 + A1 (engine pack, A1 is the F.2 row correction, avionics thread bills 0.224 + 0.486), down fins (already netted in S40 via G10).
+
+## Authoritative outer skin: the CAD part-set skin (skin_G2_long.json)
+Reasons: ABM-1 fits it by construction (zero margin at x 2.05-2.30 m), the gear pivot, tank volume (6.87 L), interference checks and fuel CG were all done on it; the CFD OML (study2 long) is +7 mm thinner at x 1.5-1.8 m and 11-23 mm fatter at x 2.2-2.4 m, i.e. the CFD tail is not buildable around the module as drawn (it is bigger, so its drag is more likely conservative aft, less so at the engine bay).
+Must be rerun on the CAD skin: (1) jet-on dash drag at M1.05, 8 km (booked 409-510 N, rc5 basis) including gear_d3b; (2) low-speed neutral point (core 1.544 m, d3 1.556 m) because the engine bay is 7 mm larger forward; (3) nothing for the tank or gear (already on the CAD skin); (4) CAD re-gauges the aft skin. Until (1) lands the dash numbers carry the old CFD basis.
+
+## Still open (not mine to close here)
+CG window W1/W2 waits for six-DOF landing runs at CG 1.573/1.581/1.594 m; gear_d3/d3b dash drag; wheel-well coupon result. Joint figures above exclude them.

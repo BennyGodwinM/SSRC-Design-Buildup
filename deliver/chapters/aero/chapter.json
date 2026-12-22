@@ -1,0 +1,274 @@
+{
+ "id": "aero",
+ "title": "Aerodynamics model",
+ "owner": "integration rollup",
+ "status": "draft",
+ "abstract": "Aerodynamics of Rev E.6 as built from the CFD sweep (M1.1 Euler, M0.6 and M0.12 RANS anchors), the low-speed vortex-lattice model, the inlet and duct study, and the OpenVSP cross-check of wave drag. CFD drag at Mach 1.1 and 9,840 ft is 121 lbf (537 N) for case A1 against 120 lbf (534 N) for A0.",
+ "results": [],
+ "tables": [
+  {
+   "caption": "Key results collected from component chapters",
+   "head": [
+    "Component",
+    "Quantity",
+    "US customary",
+    "SI",
+    "Source"
+   ],
+   "rows": [
+    [
+     "Full-aircraft OpenFOAM CFD of Rev E (force/moment database)",
+     "CL_alpha, centre fin, M1.1",
+     "2.56 /rad",
+     "",
+     "cfd/revE_sweep/results/database.json"
+    ],
+    [
+     "Full-aircraft OpenFOAM CFD of Rev E (force/moment database)",
+     "Neutral point / static margin, centre fin, M1.1",
+     "85.6 in, SM 35 % MAC",
+     "2.175 m",
+     "cfd/revE_sweep/results/database.json"
+    ],
+    [
+     "Full-aircraft OpenFOAM CFD of Rev E (force/moment database)",
+     "Neutral point / static margin, tip-fin winner, M1.1",
+     "83.9 in, SM 26 % MAC",
+     "2.131 m",
+     "cfd/revE_sweep/results/database.json"
+    ],
+    [
+     "Full-aircraft OpenFOAM CFD of Rev E (force/moment database)",
+     "Canard-off neutral point (centre fin)",
+     "87.5 in",
+     "2.221 m",
+     "cfd/revE_sweep/results/database.json"
+    ],
+    [
+     "Low-speed aerodynamics: takeoff, landing, climb (VLM; DUST pending)",
+     "Wing CL_alpha in canard wake (VLM, M0.15)",
+     "1.90 /rad",
+     "",
+     "analysis/lowspeed/lowspeed_results.json"
+    ],
+    [
+     "Low-speed aerodynamics: takeoff, landing, climb (VLM; DUST pending)",
+     "Wing lift factor in canard wake eta_w",
+     "0.87",
+     "",
+     "VLM; earlier ssrc.vlm gave 0.80"
+    ],
+    [
+     "Low-speed aerodynamics: takeoff, landing, climb (VLM; DUST pending)",
+     "Whole-aircraft CL_alpha (wing+canard, no body)",
+     "2.31 /rad",
+     "",
+     "VLM"
+    ],
+    [
+     "Low-speed aerodynamics: takeoff, landing, climb (VLM; DUST pending)",
+     "Static margin, lattice + Munk body, landing 15 % fuel, free air",
+     "-28 %",
+     "",
+     "VLM + Munk (Allen & Perkins)"
+    ],
+    [
+     "Inlet, duct, nozzle and hot-section integration",
+     "Inlet type",
+     "pitot, sharp lip, capture dia 3.86 in",
+     "98 mm",
+     "inlet_nozzle/results/inlet_analysis.json"
+    ],
+    [
+     "Inlet, duct, nozzle and hot-section integration",
+     "Normal-shock recovery M1.1",
+     "0.9989",
+     "",
+     "NACA 1135 relations"
+    ],
+    [
+     "Inlet, duct, nozzle and hot-section integration",
+     "Duct total-pressure loss, Rev E, M1.1, 9,840 ft",
+     "2.0 % viscous RANS to 4.6 % 1-D (model assumes 1.5 %)",
+     "",
+     "inlet_nozzle/results/duct_design.json"
+    ],
+    [
+     "Inlet, duct, nozzle and hot-section integration",
+     "Thrust change vs Rev E model from duct loss",
+     "-9 to -49 N, T/D -0.009 to -0.052",
+     "",
+     "inlet_nozzle/results/thrust_effects.json"
+    ],
+    [
+     "Master parametric model: one parameter file to OpenVSP, FreeCAD and CFD",
+     "Wing/canard/fin area read back from .vsp3",
+     "2.69 / 0.377 / 1.184 ft\u00b2",
+     "0.25 / 0.035 / 0.11 m\u00b2",
+     "models/openvsp/vsp_results.json (rel. error < 1e-15)"
+    ],
+    [
+     "Master parametric model: one parameter file to OpenVSP, FreeCAD and CFD",
+     "Fuselage volume, OpenVSP vs master",
+     "3.004 vs 3.046 ft\u00b3",
+     "0.0851 vs 0.0863 m\u00b3 (1.4%)",
+     "models/openvsp/vsp_results.json"
+    ],
+    [
+     "Master parametric model: one parameter file to OpenVSP, FreeCAD and CFD",
+     "Wave drag D/q at M1.1, OpenVSP closed equivalent body + canard",
+     "0.058 ft\u00b2",
+     "0.00541 m\u00b2",
+     "OpenVSP WaveDrag, 90 slices x 10 cuts"
+    ],
+    [
+     "Master parametric model: one parameter file to OpenVSP, FreeCAD and CFD",
+     "Wave drag D/q at M1.1, ssrc area rule, same body (no canard)",
+     "0.030 ft\u00b2",
+     "0.00282 m\u00b2",
+     "ssrc.areaRule.wave_drag_DoQ"
+    ],
+    [
+     "Propulsion and inlet: P1000 cycle deck, installation, ECU, thrust rig",
+     "Installed thrust M1.10 13100 ft",
+     "189 lbf",
+     "840 N",
+     "propulsion/deck/p1000_summary.json"
+    ],
+    [
+     "Propulsion and inlet: P1000 cycle deck, installation, ECU, thrust rig",
+     "T/D M1.10 13100 ft (Rev E duct; map range; old 1.5 % duct; short throat)",
+     "1.05 (0.85 to 1.05; 1.11; 1.07)",
+     "",
+     "propulsion/deck/p1000_summary.json; analysis/revE_perf.json; inlet_nozzle PR #27"
+    ],
+    [
+     "Propulsion and inlet: P1000 cycle deck, installation, ECU, thrust rig",
+     "Installed thrust M1.10 16400 ft",
+     "174 lbf",
+     "775 N",
+     "propulsion/deck/p1000_summary.json"
+    ],
+    [
+     "Propulsion and inlet: P1000 cycle deck, installation, ECU, thrust rig",
+     "T/D M1.10 16400 ft (Rev E duct; map range; old 1.5 % duct; short throat)",
+     "1.10 (0.93 to 1.10; 1.16; 1.12)",
+     "",
+     "propulsion/deck/p1000_summary.json; analysis/revE_perf.json; inlet_nozzle PR #27"
+    ]
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "path": "rollup_cfd_alpha_curves.png",
+   "caption": "Full-aircraft OpenFOAM CFD of Rev E (force/moment database): CL, Cm and CD vs alpha, M1.1 (Euler)",
+   "source": "chapter 7"
+  },
+  {
+   "path": "rollup_cfd_drag_split.png",
+   "caption": "Full-aircraft OpenFOAM CFD of Rev E (force/moment database): Pressure-drag split by patch for centre fin and tip-fin variants",
+   "source": "chapter 7"
+  },
+  {
+   "path": "rollup_config_fig_areaRule.png",
+   "caption": "Master parametric model: one parameter file to OpenVSP, FreeCAD and CFD: FIG 1.1/1.2  Area distribution and wave-drag cross-check",
+   "source": "chapter 2"
+  },
+  {
+   "path": "rollup_propulsion_fig1_thrust_fuel.png",
+   "caption": "Propulsion and inlet: P1000 cycle deck, installation, ECU, thrust rig: FIG 6.1 Installed thrust and fuel flow vs Mach and altitude (baseline, 100 % rpm, Rev E duct)",
+   "source": "chapter 6"
+  },
+  {
+   "path": "rollup_propulsion_fig2_egt_td.png",
+   "caption": "Propulsion and inlet: P1000 cycle deck, installation, ECU, thrust rig: FIG 6.2 Probe EGT and T/D with compressor-map uncertainty",
+   "source": "chapter 6"
+  }
+ ],
+ "sources": [
+  {
+   "key": "OpenFOAM",
+   "cite": "OpenCFD Ltd, OpenFOAM v1912 (ESI), rhoCentralFoam (Kurganov-Noelle-Petrova central-upwind flux).",
+   "url": "https://www.openfoam.com"
+  },
+  {
+   "key": "KNP",
+   "cite": "Kurganov, Noelle, Petrova, Semidiscrete central-upwind schemes for hyperbolic conservation laws, SIAM J. Sci. Comput. 23 (2001) 707-740.",
+   "url": ""
+  },
+  {
+   "key": "Katz",
+   "cite": "Katz, J. and Plotkin, A., Low-Speed Aerodynamics, 2nd ed., Cambridge Univ. Press, 2001, Ch. 12",
+   "url": ""
+  },
+  {
+   "key": "Polhamus",
+   "cite": "Polhamus, E.C., A Concept of the Vortex Lift of Sharp-Edge Delta Wings Based on a Leading-Edge-Suction Analogy, NASA TN D-3767, 1966",
+   "url": "https://ntrs.nasa.gov/citations/19670003842"
+  },
+  {
+   "key": "Wentz",
+   "cite": "Wentz, W.H. and Kohlman, D.L., Vortex Breakdown on Slender Sharp-Edged Wings, J. Aircraft 8(3), 1971",
+   "url": ""
+  },
+  {
+   "key": "NACA1135",
+   "cite": "Ames Research Staff, Equations, Tables, and Charts for Compressible Flow, NACA Report 1135 (1953)",
+   "url": "https://ntrs.nasa.gov/citations/19930091059"
+  },
+  {
+   "key": "Reneau1967",
+   "cite": "Reneau, Johnston, Kline, Performance and design of straight two-dimensional diffusers, J. Basic Eng. 89 (1967) (trend only, values not re-read)",
+   "url": ""
+  },
+  {
+   "key": "Seddon1999",
+   "cite": "Seddon and Goldsmith, Intake Aerodynamics, 2nd ed. (1999) (additive drag definition, not re-read)",
+   "url": ""
+  },
+  {
+   "key": "OpenVSP",
+   "cite": "Hahn, A., Vehicle Sketch Pad (OpenVSP) 3.57; NASA/OpenVSP project",
+   "url": "https://github.com/OpenVSP/OpenVSP"
+  },
+  {
+   "key": "Ward",
+   "cite": "Ward, G. N., Linearized Theory of Steady High-Speed Flow, Cambridge Univ. Press, 1955",
+   "url": ""
+  },
+  {
+   "key": "FreeCAD",
+   "cite": "FreeCAD 26.3, conda-forge build",
+   "url": "https://www.freecad.org"
+  },
+  {
+   "key": "S1",
+   "cite": "JetCat P1000-PRO Datasheet V1.2 (07/2025)",
+   "url": "https://hepf.com/mediafiles/downloads/JetCat/DataSheet-P1000-PRO-Versions_V1.2.pdf"
+  },
+  {
+   "key": "S2",
+   "cite": "JetCat P1000-PRO Basic Technical Information (2023-01-02)",
+   "url": "https://hepf.com/mediafiles/downloads/JetCat/P1000-BasicTechn-Information-2023-01-02.pdf"
+  },
+  {
+   "key": "S3",
+   "cite": "JetCat PRO Engines 2024 table",
+   "url": "https://www.jetcat.de/jetcat/2024/2025/JetCat%20PROEngines%202024.pdf"
+  }
+ ],
+ "open_items": [
+  "[Full-aircraft OpenFOAM CFD of Rev E (force/moment database)] Mesh convergence at M1.1 (coarse/fine) not yet done",
+  "[Full-aircraft OpenFOAM CFD of Rev E (force/moment database)] Low-speed high-alpha (M0.15) runs not yet done",
+  "[Low-speed aerodynamics: takeoff, landing, climb (VLM; DUST pending)] Canard stall/departure not resolved by DUST or VLM (needs separated-flow CFD)",
+  "[Low-speed aerodynamics: takeoff, landing, climb (VLM; DUST pending)] Fin component returns NaN in DUST (zero-thickness vertical surface in plane flow); lateral-directional not studied",
+  "[Inlet, duct, nozzle and hot-section integration] Vendor drawing of P1000 aft casing and compressor-face radius (envelope interference at x = 81-98 in)",
+  "[Inlet, duct, nozzle and hot-section integration] Thrust rig: engine-face total pressure and ground-run skin temperature",
+  "[Master parametric model: one parameter file to OpenVSP, FreeCAD and CFD] VSPAERO full airframe not achieved: blunt body crashes, closed equivalent body gives non-physical CL(alpha); needs a body-wake/intersection fix or a panel code with proper body handling",
+  "[Master parametric model: one parameter file to OpenVSP, FreeCAD and CFD] Inlet duct profile follows the inlet thread's definition (PR #27); update when the thread changes it. OML-follows-duct is the default (needs the fuel thread to confirm it accepts up to 0.25 in OML growth)",
+  "[Propulsion and inlet: P1000 cycle deck, installation, ECU, thrust rig] Vendor written statement on operation above Mach 0.9 and compressor-face limits",
+  "[Propulsion and inlet: P1000 cycle deck, installation, ECU, thrust rig] Measure probe-to-total EGT offset, compressor map and engine-face recovery on the rig"
+ ],
+ "body_md": "**Full-aircraft OpenFOAM CFD of Rev E (force/moment database)** (chapter 7). Inviscid (Euler) second-order OpenFOAM runs of the full Rev E aircraft at M1.1 (3,000 m, about 9,800 ft) give CL_alpha about 2.6-2.7 per rad and a neutral point 2.13-2.18 m (84-86 in) from the nose, static margin +26 to +35 % MAC about the dash CG, which is stable and differs from the earlier unconverged estimate.\n\n**Low-speed aerodynamics: takeoff, landing, climb (VLM; DUST pending)** (chapter X12). A validated 3-D vortex-lattice model (1.3 % from Helmbold on a rectangular wing) of the Rev E canard-delta gives a wing lift slope of 1.90/rad in the canard wake, ground effect that raises lift about 25 % at 0.82 ft (0.25 m) CG height, and a static margin of about -28 % at 15 % fuel and -1 % at takeoff (SAS needed at both).\n\n**Inlet, duct, nozzle and hot-section integration** (chapter X10). A pitot (normal-shock) nose inlet is the right inlet for M1.0 to 1.3: a spike could recover at most the 0.11 % total-pressure loss of a normal shock at M1.1, and cannot attach below about 6 deg cone angle.\n\n**Master parametric model: one parameter file to OpenVSP, FreeCAD and CFD** (chapter 2). A single resolved geometry file (geom/ssrc_master.json, generated from params/ssrc1_revE.json) now drives an OpenVSP 3.57 model, a FreeCAD 26.3 document and the CFD STL set.\n\n**Propulsion and inlet: P1000 cycle deck, installation, ECU, thrust rig** (chapter 6). A stand-alone JetCat P1000-PRO cycle deck calibrated to the V1.2 datasheet, with the Rev E duct total-pressure loss from the inlet workstream (4.6 to 5.2 %, not the 1.5 % in the original model), gives installed thrust of 189 lbf (840 N) at M1.1 and 13,100 ft and 174 lbf (775 N) at 16,400 ft: T/D 1.05 and 1.10 against Rev E CFD-corrected drag (1.11 and 1.16 with the old 1.5 % loss; 1.07 and 1.12 with the shorter 2.0 in throat)."
+}

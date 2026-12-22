@@ -14,10 +14,15 @@ def load_all():
     for cid, num, title, scope in CHAPTERS:
         d = have.pop(cid, {"id": cid, "status": "skeleton", "owner": "unassigned", "results": [], "tables": [], "figures": [], "sources": [], "open_items": ["Awaiting workstream results."]})
         d.setdefault("title", title); d["num"] = num; d["scope"] = scope; d.setdefault("status", "draft"); out.append(d)
+    ov = json.load(open(os.path.join(ROOT, 'deliver', 'overrides.json')))
     for i, (cid, d) in enumerate(have.items()):
         d["num"] = f"X{i+1}"; d.setdefault("title", cid); d.setdefault("scope", ""); out.append(d)
+    for c in out:
+        if c['id'] in ov: c['banner'] = ov[c['id']]['banner']
     return out
-def md(s): return _md.markdown(s or "", extensions=["tables", "fenced_code"])
+def md(s):
+    h = _md.markdown(s or "", extensions=["tables", "fenced_code"])
+    return re.sub(r"<(/?)h([1-6])>", lambda m: f"<{m.group(1)}h{min(int(m.group(2))+2, 6)}>", h)
 def data_uri(c, rel):
     p = os.path.join(c["_dir"], rel)
     if not os.path.exists(p): return None

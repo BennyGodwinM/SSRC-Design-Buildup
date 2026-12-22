@@ -11,3 +11,5 @@ th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--bd);vertical
 .refs li{margin:4px 0}.k{font:12px 'IBM Plex Mono',monospace;color:var(--bl)}footer{margin-top:60px;border-top:1px solid var(--bd);padding-top:12px;color:var(--mu);font:12px 'IBM Plex Mono',monospace}
 .ntrs th{width:110px}code{font:12px 'IBM Plex Mono',monospace;background:var(--sf);padding:1px 5px;border-radius:6px}
 @media print{main{max-width:none}h2{break-before:page;break-after:avoid}figure{break-inside:avoid}.docpage{break-after:page}}
+.banner{border-left:3px solid var(--am);background:var(--sf);padding:8px 12px;border-radius:0 8px 8px 0;color:var(--am);font:12px 'IBM Plex Mono',monospace}
+td{overflow-wrap:anywhere}td:first-child{min-width:90px}h4,h5,h6{font:600 13px 'IBM Plex Sans';margin:14px 0 2px}@media print{h2{break-before:auto}section+section h2{break-before:page}tr{break-inside:avoid}}

@@ -1,0 +1,14 @@
+{
+ "requirements": {"banner": "E.6 CHECK: the 0.30 kg mass margin and the 57/68/78 % prize probability in this chapter predate Rev E.6. Rev E.6 (docs/HANDOFF.md): full bill 27.9 kg, 3.0 kg over the cap, best-case closure 25.3 kg; dynamic Monte-Carlo with SAS 75/90/93 % at 3/4/5 km. Compliance rows on mass and probability must be re-read with those values."},
+ "test": {"banner": "E.6 CHECK: mass margin (0.30 kg) and single-flight probability (57/68/78 %) are from Rev E.3 to E.5. Rev E.6 values: mass 3.0 kg over cap on the full bill, P(boom) 75/90/93 %. Landing speeds also change: touchdown floor 110 kt, approach about 125 kt (SAS alpha limiter, PR #38 sec. 8)."},
+ "risks": {"banner": "E.6 CHECK: mass-margin and pitch-stability risks were ranked at Rev E.3. At E.6 the mass risk is larger (3.0 kg over on the full bill) and the dash static margin is positive (+56 %, CFD sweep +26 to +35 %), so re-rank them."},
+ "manufacturing": {"banner": "E.6 CHECK: cost and schedule are for Rev E.3 geometry (wing 0.10 m aft of E.6, canard 0.035 m2, centre fin). Part list and cost need a rerun for the E.6 tip-fin layout and canard 0.045 m2."},
+ "structures_wing": {"banner": "E.6 CHECK: loads use the 24.60 kg design mass and the wing station before the 0.10 m forward move (A1). Re-run the FE load cases at the E.6 mass and CG."},
+ "fuel_thermal": {"banner": "E.6 CHECK: quotes a 0.30 kg Rev E mass margin; at E.6 the full bill is 3.0 kg over, so the +0.40 kg fuel-system growth worsens an already negative margin."},
+ "flutter_dlm": {"banner": "E.6 CHECK: baseline is Rev E.3 wing and tip fins; wing moved 0.10 m forward and canard grew to 0.045 m2 at E.6. Flutter margins need a rerun with the E.6 FE modes."},
+ "config": {"banner": "E.6 CHECK: master model reflects params/ssrc1_revE.json on its source branch. Rev E.3 layout details are noted as not in params there; confirm E.6 (wing LE 1.837 m, canard 0.045 m2) is what the .vsp3 and FreeCAD files contain."},
+ "cfd": {"banner": "E.6 CHECK: sweep cases named revE_tip2_*, revE_win_* predate E.3 geometry; the A1 (E.6) runs give drag 537 N vs 534 N for A0. Static margin here (+26 to +35 % MAC) is the Euler CFD sweep; the pitch model used elsewhere gives +56 %. Both are stable; the difference is open."},
+ "mass": {"banner": "E.6 CHECK: this bottom-up bill (95 items) totals 26.77 kg, 1.87 kg over the cap with 3 % contingency. The params-chain bill used by the integration thread is 27.92 kg (3.02 kg over). The two bills differ in what is included; the summary quotes both."},
+ "fin": {"banner": "E.6 CHECK: sized for the centre fin 0.11 m2. Rev E.6 moves the tip fins with the wing and removes the rudder; fin_baseline and fin_tips chapters hold the tip-fin variants."},
+ "performance": {"banner": "E.6 CHECK: T/D table is regenerated from analysis/revE_perf.json (E.6 chain). Mission fuel and Monte-Carlo are in the mission and sas chapters."}
+}

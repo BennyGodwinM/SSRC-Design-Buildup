@@ -337,3 +337,54 @@ def _f_ply():
     ax.axhline(0.14, color=CO, lw=1); ax.text(375, .15, "0.14 mm face (single ply, lean fuselage)", ha="right", fontsize=7, color=CO)
     ax.set_xlabel("fabric areal weight, g/m² (3.54 oz/yd² per 120 g/m²)"); ax.set_ylabel("cured ply thickness, mm (0.14 mm = 0.0055 in)"); ax.legend(frameon=False, fontsize=8, loc="upper left")
     return save(fig, "struct_ply")
+
+# ================= Rev G additions (28 kPa dynamic-pressure cap; data: struct branch structlight/out, structbuild/out) =================
+def _isa(h):
+    """ISA troposphere (to 11 km), SI: static pressure Pa and temperature K. Theory curve, not a workstream result."""
+    T = 288.15 - 0.0065 * h; return 101325.0 * (T / 288.15) ** 5.25588, T
+
+def _f_qcap():
+    """Dynamic pressure q = 0.5 gamma p M^2 against altitude at fixed Mach, with the Rev G 28 kPa envelope cap and the F-series fin-load reference q (59 kPa, M1.1 at 3 km)."""
+    fig, (a, b) = plt.subplots(1, 2, figsize=(9.4, 3.8)); h = np.linspace(0, 11000, 120)
+    for M, c in ((1.05, BL), (1.1, AM), (1.3, VI)):
+        a.plot([0.7 * _isa(x)[0] * M**2 / 1000 for x in h], h / 1000, color=c, lw=2, label=f"Mach {M}")
+    a.axvline(28, color=CO, ls="--"); a.text(28.6, 10.2, "Rev G cap 28 kPa\n(585 psf)", fontsize=7, color=CO)
+    a.axvline(59, color=MU, ls=":"); a.text(59.6, 10.2, "F-series fin-load\nreference 59 kPa", fontsize=7, color=MU)
+    a.axhspan(8, 9, color=TE, alpha=.15); a.text(1, 8.3, "dash band 8 to 9 km", fontsize=7, color=TE)
+    a.set_xlabel("dynamic pressure q, kPa  (1 kPa = 20.9 psf)"); a.set_ylabel("altitude, km  (1 km = 3,281 ft)"); a.legend(frameon=False, fontsize=8, loc="upper right", bbox_to_anchor=(0.62, 0.78)); a.set_xlim(0, 110); a.set_title("q = ½ γ p M² on the ISA troposphere", fontsize=9, color=MU)
+    q = np.linspace(0, 65, 60); b.plot(q, q / 59.0, color=BL, lw=2, label="fin load scale q/59 (assumed linear)")
+    b.axvline(28, color=CO, ls="--"); b.plot([28], [28 / 59.0], "o", color=CO); b.annotate("0.475 at 28 kPa", (28, 28 / 59.0), (31, 0.30), fontsize=8, color=CO)
+    b.set_xlabel("dynamic pressure q, kPa"); b.set_ylabel("fin side-load factor on the F-geometry load"); b.legend(frameon=False, fontsize=8, loc="upper left"); b.set_title("Fin load scaling used by the structure thread", fontsize=9, color=MU)
+    fig.tight_layout(); return save(fig, "struct_qcap")
+
+def _f_q28fin():
+    """Tip-fin margin at 28 kPa by case (g_fin_q28.json) and fin-attachment reliability by patch size (mc_q28b.json)."""
+    r = facts.js(S_ + "g_fin_q28.json"); c = facts.js(S_ + "mc_q28b.json"); fig, (a, b) = plt.subplots(1, 2, figsize=(9.6, 3.9))
+    lab = [("%d ply\n%s" % (x["plies"], "both fins" if x["down"] else "up fin")) for x in r]; col = [CO if x["MS_fin"] < 0 else (AM if x["MS_fin"] < 0.1 else TE) for x in r]
+    a.bar(range(len(r)), [x["MS_fin"] for x in r], color=col)
+    for i, x in enumerate(r): a.text(i, x["MS_fin"] + (0.02 if x["MS_fin"] >= 0 else (-0.07 if x["MS_fin"] > -0.3 else 0.03)), f"{x['MS_fin']:+.2f}", ha="center", fontsize=8)
+    a.axhline(0, color=TX, lw=.8); a.set_xticks(range(len(r))); a.set_xticklabels(lab, fontsize=7); a.grid(axis="x", visible=False); a.set_ylabel("fin-case margin of safety (ultimate)"); a.set_title("Fin case at q = 28 kPa (load ×0.475)", fontsize=9, color=MU)
+    s = [x for x in c if abs(x["xi0"] - 0.34) < 1e-6]; b.plot([x["patch_kg_half"] * 1000 for x in s], [100 * x["P_neg"] for x in s], "-o", color=BL, label="patch from xi0 0.34")
+    for x in s: b.annotate("%d ply" % x["plies"], (x["patch_kg_half"] * 1000, 100 * x["P_neg"]), (x["patch_kg_half"] * 1000 + 2, 100 * x["P_neg"] + 1.5), fontsize=7)
+    w = [x for x in c if abs(x["xi0"] - 0.1) < 1e-6]; b.plot([x["patch_kg_half"] * 1000 for x in w], [100 * x["P_neg"] for x in w], "-s", color=AM, label="wide patch (xi0 0.10)")
+    b.axhline(1, color=CO, ls="--"); b.text(100, 2.0, "1 % target needs the load limiter (σ 8 %)", fontsize=7, color=CO)
+    b.set_xlabel("patch mass per half, g"); b.set_ylabel("P(MS < 0), %  (fin-load σ 25 %)"); b.legend(frameon=False, fontsize=8); b.set_title("Attachment sizing, Monte-Carlo N = 20,000", fontsize=9, color=MU)
+    fig.tight_layout(); return save(fig, "struct_q28fin")
+
+def _f_aftthermal():
+    """Outer-shell temperature of the Rev G aft module against blanket thickness (aft_thermal_G.json)."""
+    d = facts.js("struct:structbuild/out/aft_thermal_G.json"); fig, ax = plt.subplots(figsize=(7.4, 3.8)); th = [0, 2, 4, 6]
+    for (k, c, ls) in (("ground still air", CO, "-"), ("ground fan 25 m/s", AM, "-"), ("flight dry M1.1 4 km", BL, "--"), ("flight M1.05 9 km", TE, "--")):
+        ax.plot(th, [d[k][f"{t} mm blanket"]["Ts_C"] for t in th], marker="o", color=c, ls=ls, label=k)
+    ax.axhline(126, color=MU, ls=":"); ax.text(0.1, 130, "CFRP skin limit 126 °C (wet Tg − 28 °C)", fontsize=7, color=MU); ax.axhline(232, color=MU, ls=":"); ax.text(0.1, 236, "BMI limit 232 °C", fontsize=7, color=MU)
+    ax.set_xlabel("aerogel blanket thickness, mm"); ax.set_ylabel("outer shell temperature, °C  (×1.8 + 32 = °F)"); ax.legend(frameon=False, fontsize=8); ax.set_xticks(th)
+    ax.set_title("Aft module shell, liner 1100 K wet, blanket k 0.05 W/m·K ASSUMED", fontsize=9, color=MU); return save(fig, "struct_aftthermal")
+
+def _f_q28margin():
+    """Margins by load case on the G.0 wing with the fin on (g_fin_q28.json, up fin only, 8 plies): the cap helps only the fin cases."""
+    r = facts.js(S_ + "g_fin_q28.json")[1]["ms"]; ks = [k for k in r if k.startswith("LC") and k not in ("LC6",)]
+    fig, ax = plt.subplots(figsize=(7.6, 3.6)); v = [r[k] for k in ks]; ax.bar(range(len(ks)), v, color=BL)
+    fk = [k for k in r if k.startswith("FIN")]; ax.bar(range(len(ks), len(ks) + len(fk)), [r[k] for k in fk], color=AM)
+    n = ks + fk; ax.set_xticks(range(len(n))); ax.set_xticklabels([k.split(" ")[0] for k in n], fontsize=8)
+    for i, k in enumerate(n): ax.text(i, r[k] + 0.08, f"{r[k]:.2f}", ha="center", fontsize=7)
+    ax.set_ylabel("margin of safety"); ax.grid(axis="x", visible=False); ax.set_title("Wing load cases (blue) and fin cases (amber) at 28 kPa, up fin only, 8 plies", fontsize=9, color=MU); return save(fig, "struct_q28margin")

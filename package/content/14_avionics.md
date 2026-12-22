@@ -4,17 +4,19 @@ num: 14
 title: Avionics, servos, power and FPV
 group: Systems
 status: draft
-basis: F2
+basis: G
 blurb: Hinge moments and servo sizing, power and pack energy, FPV link budget, wiring, packaging and bench tests, with honest margins.
 chapters: [avionics]
 links: [sas, mass, fuel_thermal]
 reqs: [R5]
 ---
-::key Avionics group in bill | {{j:base:analysis/revF2_budget.json#groups.5.kg|kg|2}}
+::key Avionics group in bill, Rev G.1 | {{j:base:analysis/revG1_budget.json#groups.5.kg|kg|2}}
+::key Avionics group, Rev G.0 and F.2 (comparison) | {{j:base:analysis/revG_budget.json#groups.5.kg|kg|2}} and {{j:base:analysis/revF2_budget.json#groups.5.kg|kg|2}}
+::key Net avionics and engine-control change vs the G.0 bill | -0.151 kg (hand-typed, avionics_f/G0_AVIONICS.md)
 ::key Net avionics change vs Rev E.6 rows (with harness) | {{j:avi:avionics_f/out/levers.json#net_with_harness|kg|2}}
 ::key Average electrical load | {{j:avi:avionics_f/out/levers.json#energy.P_avg|x|0}} W
 ::key Pack energy margin (usable / need) | {{j:avi:avionics_f/out/levers.json#packs.(3, 1).Wh_use|x|1}} Wh / {{j:avi:avionics_f/out/levers.json#E_need|x|1}} Wh
-::status Net avionics mass fell against the Rev E.6 rows after COTS substitutions and the added FPV chain and harness. Three things are not yet shown to work: the 9imod HV70 servos have no published backlash or stiffness (bench tests BT-01 to BT-05); the Volz DA 15-N outboard servo is under-torqued at the worst case (margin below 1.0, section 14.2); and the FPV link margin at 11 km slant is negative with the 10 dB derate, while the bench test BT-10 asks for 10 dB there (section 14.4). Mass savings that depend on these parts are gated on the tests.
+::status Rev G adds an engine controller, a reheat pump and igniters, a nozzle actuator and a second look at links and packaging. The net avionics and engine-control change against the G.0 bill is −0.151 kg (hand-typed from G0_AVIONICS.md; all masses ASSUMED COTS-class). The avionics group is {{j:base:analysis/revG1_budget.json#groups.5.kg|kg|2}} in G.1 ({{j:base:analysis/revG_budget.json#groups.5.kg|kg|2}} in G.0, {{j:base:analysis/revF2_budget.json#groups.5.kg|kg|2}} in F.2). Three consequences of the altitude and the 28 kPa cap: the links run at a 15 km racetrack with ELRS 900 MHz at +32 dB and the DJI O4 needing a tracking patch; the hinge torque falls with q so the outboard servo margin recovers (14.10); and nothing fits inside the body, so avionics need an external pod or swell that must also host the nose gear (14.9). The detailed servo, power, link and harness blocks of 14.1 to 14.7 are still the F.2 model outputs and are labelled as such.
 
 ## 14.1 Architecture
 
@@ -109,3 +111,79 @@ Procedures and criteria are quoted from `avionics_f/BENCH_TESTS.md`:
 ::open The outboard DA 15-N servo has a torque ratio of about 0.74 at the worst case (section 14.2); either re-run the load with the flight-control deflection history or move those positions to the DA 26.
 ::open BT-10 asks for 10 dB at 11 km; the budget gives a negative margin there. The criterion or the antenna (a higher-gain ground patch or helical, tracking) must change, or the requirement drops to the 3 km mission range, which has a margin of about 4 dB.
 ::open Pod drag (10 to 22 N) is assumed and absent from the CFD table; the L5 elevon lead removal needs a DLM re-run and a ground vibration test (flutter F4 requires zero static unbalance).
+
+::open Awaiting rerun: sections 14.2 to 14.7 (hinge-moment model, power sum, F.2 FPV link table, harness, bench-test list) still read the F.2 outputs in <code>avionics_f/out/</code>; the Rev G.0 update changes them only by the engine-control and link deltas in 14.8 and 14.11. The avionics model has not been rerun with the 28 kPa cap, the 0.20 m² wing (G0_AVIONICS.md estimates 20 % lower elevon hinge torque, 4.43 to about 3.5 N·m) or the G.1 servo decisions.
+::open Source conflict: the F.2 and Rev G documents disagree on the link range: HIGH_ALT_LINKS.md quotes margins at 20 km slant (ELRS 900 +30 dB, O4 stock antenna −3.7 dB, O4 with patch +7 dB before derate), while G0_AVIONICS.md and the G.0 update HTML re-base on a 15 km racetrack (ELRS 900 +32 dB, O4 stock −1 dB, O4 with patch about +5 dB after derate). The package uses the 15 km set as current and the 20 km set as comparison. The older sections above still carry the BT-10 11 km and 10 dB criterion.
+
+## 14.8 Rev G.0 engine control, reheat hardware and the mass delta
+
+The single P550 with dash reheat has no stock-ECU path for a reheat module, so the avionics thread books an own controller (STM32 or Teensy class boards, 1 kHz log). Hand-typed from <code>avionics_f/G0_AVIONICS.md</code> section 1 (every mass ASSUMED, "no engine data exists on the P550 ECU"):
+
+| # | Item | kg | Note |
+|---|---|---:|---|
+| C1 | Own engine controller: engine, reheat and driver boards, case | +0.100 | |
+| C2 | Stock ECU removed | −0.100 | mass UNVERIFIED; stock unit is locked anyway |
+| C3 | Reheat fuel pump (about 1.3 L/min, 60 W for 45 s), shut-off and bleed valve | +0.135 | the P08 module row has a spray bar but no pump |
+| C4 | Reheat igniter: 2 plugs and exciter | +0.060 | 10 W pulsed |
+| C5 | Two-position nozzle actuator: HV70, pushrod, spring to dry | +0.115 | 6.4 N·m at 40 mm arm = 160 N; gas load ASSUMED |
+| C6 | Duct and fuel pressure, 2 EGT amps, burn-through, rpm conditioning, overspeed comparator and relay | +0.045 | hard-wired trip outside software |
+| C7 | High-temperature wiring, 25 mm standoff from the liner | +0.040 | liner shell up to 700 K |
+| | Engine-control subtotal | +0.395 | the bill books 0.30 kg in P08: net +0.095 |
+| L1 | 20 km link kit (G5 +0.19) replaced by a 15 km kit in an insulated pack bay | −0.150 | drops the 1.3 GHz VTX |
+| E1 | Engine pack 4S1P P28A instead of P42A (0.224 vs 0.320 kg) | −0.096 | need 27.3 Wh, margin 1.27 |
+| | Net against the G.0 bill | −0.151 | |
+
+::gen avi.ctrl | Rev G.0 engine-control and savings rows from G0_AVIONICS.md (red: added, green: removed). | avionics_f/G0_AVIONICS.md (hand-typed, ASSUMED masses)
+::fig avi:avionics_f/figs/fig9_g0_engine_controller.png | Controller architecture: the overspeed comparator and relay act outside the software. | avionics_f/figs (PR #78)
+
+The controller owns rpm and EGT limits, the +6 % rating schedule, the nozzle, the spark and the valves. The flight computer sends throttle PWM, a reheat-arm discrete (armed only above Mach 0.80, expires after 45 s) and the engine kill; the controller returns rpm, EGT, reheat state and fuel pressure by MAVLink. Connectors J30 (12 pin, sensors), J31 (10 pin, pump, valves, spark) and J32 (3 pin, nozzle servo). Open: whether the P550 stock sensors and pump can be driven by an aftermarket controller is decided by the first bench spin-up. The reheat theory and gates are in section 11B.
+
+## 14.9 Packaging: nothing fits inside the body
+
+The annulus between duct and skin is 6 to 9 mm net over x = 0.5 to 1.4 m (11 mm at x = 0.4 m), the wing root is 17.6 mm thick at y = 0.10 m, and the engine bay leaves an 8 to 10 mm gap with a liner that is hot from x = 1.85 m, so nothing thicker than 6 to 9 mm fits inside and no avionics go aft of x = 1.80 m ({{j:avi:avionics_f/G0_package_dims.json#wing_root.thickness_mm_at_y0.10|x|1}} mm wing-root thickness from the JSON; the others are in its text). The flight-controller stack is 32 mm and the packs 23 mm, so a bump is unavoidable. Two shapes were drawn for CFD to rank against the baseline:
+
+| Option | Geometry (from G0_package_dims.json) | Notes |
+|---|---|---|
+| A: ventral pod | x {{j:avi:avionics_f/G0_package_dims.json#optionA_ventral_pod.x_start|x|0}} to {{j:avi:avionics_f/G0_package_dims.json#optionA_ventral_pod.x_end|x|0}} mm, {{j:avi:avionics_f/G0_package_dims.json#optionA_ventral_pod.width|x|0}} mm wide, {{j:avi:avionics_f/G0_package_dims.json#optionA_ventral_pod.proud_max|x|0}} mm proud, {{j:avi:avionics_f/G0_package_dims.json#optionA_ventral_pod.fore_ramp_ratio|x|0}}:1 ramps, frontal area {{j:avi:avionics_f/G0_package_dims.json#optionA_ventral_pod.frontal_area_cm2|x|0}} cm² | cannot share the nose-gear bulge |
+| B: axisymmetric swell | x {{j:avi:avionics_f/G0_package_dims.json#optionB_axisymmetric_swell.x_start|x|0}} to {{j:avi:avionics_f/G0_package_dims.json#optionB_axisymmetric_swell.x_end|x|0}} mm, +{{j:avi:avionics_f/G0_package_dims.json#optionB_axisymmetric_swell.delta_r_peak|x|0}} mm peak, ramps {{j:avi:avionics_f/G0_package_dims.json#optionB_axisymmetric_swell.fore_ramp_ratio|x|1}}:1 and {{j:avi:avionics_f/G0_package_dims.json#optionB_axisymmetric_swell.aft_ramp_ratio|x|1}}:1, +{{j:avi:avionics_f/G0_package_dims.json#optionB_axisymmetric_swell.added_area_cm2_at_plateau|x|1}} cm² at plateau | adds {{j:avi:avionics_f/G0_package_dims.json#optionB_axisymmetric_swell.added_volume_L|x|1}} L, which also closes the fuel volume gap (6.9 L needed, 5.5 L free); skin +0.05 kg ASSUMED |
+| A': pod behind the gear | x {{j:avi:avionics_f/G0_package_dims.json#nose_gear_sharing.optionA_prime_ventral_pod.x_start|x|0}} to {{j:avi:avionics_f/G0_package_dims.json#nose_gear_sharing.optionA_prime_ventral_pod.x_end|x|0}} mm, gear section 70 mm wide and {{j:avi:avionics_f/G0_package_dims.json#nose_gear_sharing.optionA_prime_ventral_pod.gear_section_depth|x|0}} mm deep, avionics section 92 mm wide and {{j:avi:avionics_f/G0_package_dims.json#nose_gear_sharing.optionA_prime_ventral_pod.avionics_section_proud|x|0}} mm proud, frontal area {{j:avi:avionics_f/G0_package_dims.json#nose_gear_sharing.optionA_prime_ventral_pod.frontal_area_cm2|x|0}} cm² | avionics move aft of the nose-gear zone (x 0.705 to 1.02 m) |
+| B': swell with the gear sector | peak +{{j:avi:avionics_f/G0_package_dims.json#nose_gear_sharing.optionB_prime_swell.delta_r_peak|x|0}} mm, ramps {{j:avi:avionics_f/G0_package_dims.json#nose_gear_sharing.optionB_prime_swell.fore_ramp_ratio|x|1}}:1 and {{j:avi:avionics_f/G0_package_dims.json#nose_gear_sharing.optionB_prime_swell.aft_ramp_ratio|x|1}}:1 | shares naturally; 55 mm wide sector on the bottom for the gear; skin +0.06 kg ASSUMED |
+
+The FPV camera needs only a {{j:avi:avionics_f/G0_package_dims.json#fpv_camera.window_dia|x|0}} mm blister, {{j:avi:avionics_f/G0_package_dims.json#fpv_camera.proud|x|0}} mm proud, with 5:1 ramps at x = {{j:avi:avionics_f/G0_package_dims.json#fpv_camera.x|x|0}} mm or aft so the canard stays in view; antennas are flush patches under glass at x = 0.3 m. The F.2 pod was x = 0.40 to 0.92 m with a 22 mm proud height; the G.0 casing (178.6 mm) is smaller than the P1000 envelope, so the duct-to-skin gap grows, but not enough to bury the packs. The wing is 0.20 m² and cuts the elevon hinge torque by about 20 % (hand-typed estimate in G0_AVIONICS.md), but the thickness at the servo needs a CAD check.
+
+::fig avi:avionics_f/figs/fig8_g0_package.png | Body radius, duct and the equipment shapes (item sizes ASSUMED; CFD must rank A, B and the baseline). | avionics_f/figs (PR #78)
+
+## 14.10 The 28 kPa cap and the servo margin
+
+The hinge torque of a surface is proportional to dynamic pressure (14.2). The F.2 model took the torque at q = 50 kPa and found the outboard DA 15-N under-torqued (ratio about 0.74). With the Rev G envelope cap of 28 kPa (q at Mach 1.05 and 8 to 9 km is 24 to 27 kPa, REV_G1.md) the linear model gives a torque of {{j:avi:avionics_f/out/levers.json#req.elevon_out|x|2}} N·m × 28/50 at the outboard elevon, about 0.45 N·m against the 0.60 N·m peak. The figure computes it from the same coefficients as the F.2 figure; it is a derived result under the assumption that the load is linear in q and that SAS and flight plan hold the cap in climb and descent, which they must prove (structure section 9.13).
+
+::gen avi.servo28 | Left: hinge torque against dynamic pressure with the F.2 point and the 28 kPa cap. Right: required torque at the F.2 q (grey) and at 28 kPa (red) against the servo peak, with the margin ratio before and after. | avionics_f/out/levers.json (PR #78) and the 28 kPa cap (REV_G1.md); derived here, ASSUMED linear in q
+
+The other consequence is for the canard: the structure thread's ESTIMATE (BUILD_STRUCTURE.md 10.5) is that torque at ×0.475 may let a smaller COTS servo carry each canard panel (about 0.02 to 0.03 kg per panel), which the avionics thread must confirm; the servo bench tests BT-01 to BT-05 remain the gates.
+
+## 14.11 Power, relight and cold at 8 to 9 km
+
+Dedicated engine pack, isolated from the avionics (hand-typed from G0_AVIONICS.md section 2): pump and ECU about 28.5 W (0.55 of the P1000's assumed 51.8 W) for 25 min with a 1.5 factor is 17.8 Wh, the start 2.1 Wh, the reheat pump 0.75 Wh, the nozzle 0.3 Wh, the igniter 0.2 Wh and three relights reserved at 6.2 Wh (25 A at 14.8 V for 20 s each, ASSUMED): 27.3 Wh against 34.7 Wh usable from a 4S1P P28A (margin 1.27). The engine has no generator, so the relight energy is all in this pack. The avionics packs are unchanged at 37.3 Wh against 38.9 Wh (margin 1.04); no heater and no VTX is added. Gliding with the engine off, avionics draw about 60 W.
+
+Cold: the skin recovery temperature at Mach 1.05 and 9 km is about +8 °C, so cold soak at −43 °C ISA happens only in descent and glide. A 10 mm foam or aerogel wrap on each pack (UA about 0.04 W/K, 240 J/K per pack) loses about 9 K in 25 min from 20 °C, so no heater is needed if the packs start at 15 °C. The O4 (minimum −10 °C), the HV70 grease and the P28A below −20 °C each need a freezer or dry-ice bench test. JetCat altitude relight is unproven; HIGH_ALT_LINKS.md notes the same.
+
+## 14.12 Links at 8 to 9 km altitude
+
+At 9 km the aircraft is far above the ground antennas, so the slant range, not the horizon, sets the link. The Rev G racetrack stays within 15 km. Control: ELRS 900 MHz at 1 W, +32 dB, with telemetry on the same link and the 2.4 GHz ELRS as backup; the retune of telemetry from 2.4 GHz to 900 MHz is the main change from F.2. Video: the DJI O4 claims 15 km but the stock ground antenna is −1 dB in free space there, so the plan uses the ArduPilot antenna tracker with a 14 dBi patch (ground-only mass), about +5 dB after the 5 dB derate; the 1.3 GHz analog fallback and its heater and extra cells are dropped (saves 0.15 kg, 14.8). If video is lost, the ground view falls back to a synthetic instruments view from telemetry. GNSS cutoffs (515 m/s and 18 km) are not reached.
+
+::gen avi.hilink | Margin against slant range for the three Rev G links, free-space law anchored to the G0 numbers (hand-typed anchors; the 20 km values in HIGH_ALT_LINKS.md are the comparison). | avionics_f/G0_AVIONICS.md, HIGH_ALT_LINKS.md (hand-typed anchors)
+
+The 20 km comparison (hand-typed from HIGH_ALT_LINKS.md, free space, no derate): ELRS 900 MHz +30 dB, DJI O4 stock antenna −3.7 dB (does not close), O4 with the patch +7 dB (marginal before a 5 to 10 dB derate), 1.3 GHz analog 2 W with a 10 dBi ground antenna about +11 dB. The 1.3 GHz link needs an amateur licence in the US and must stay clear of GNSS L1.
+
+::fig avi:avionics_f/figs/fig4_power_tree.png | Power tree (F.2; the Rev G.0 change is the dedicated 4S1P engine pack). | avionics_f/figs (PR #78)
+::fig avi:avionics_f/figs/fig6_layout_side.png | Avionics layout, side view (F.2 pod; Rev G moves it as in 14.9). | avionics_f/figs (PR #78)
+
+## 14.13 Range tests and parts
+
+The Rev F.2 range and system tests RT-01 to RT-06 (<code>avionics_f/RANGE_TESTS.md</code>) stay as the verification set: RT-01 video range walk to 2 km (pass: no drop, trend extrapolates to at least 4.7 km), RT-02 interference (GNSS C/N0 drop at most 3 dB-Hz, ELRS LQ drop at most 5 points), RT-03 flight range at 1, 2, 3, 5 and 8 km slant (within 6 dB of prediction), RT-04 Doppler and attitude at 150 kt or more, RT-05 instruments view check, RT-06 engine battery start sag (ECU supply at least 10.5 V; the P550 start from the 4S1P pack). Their criteria are written for the F.2 4.7 km video reach and must be extended to 15 km for Rev G: RT-03 stops at 8 km and no test reaches the 15 km racetrack range, so the 15 km claim is a calculation only.
+
+Parts and price (hand-typed from <code>avionics_f/PARTS_F2.md</code>): the F.2 list totals about $4,063, of which $1,262 is sourced from a retail page and the rest ASSUMED; the Rev G.0 deltas (own controller, reheat pump and valves, igniters, nozzle HV70, P28A cells, tracker patch) are not yet priced. Cost for the project is in section 19.
+
+::open Reheat pump, igniter, nozzle actuator and the controller masses and prices are ASSUMED; the first bench spin-up decides whether the P550 stock sensors and pump can be driven by an aftermarket controller.
+::open The pod or swell decision and the 35 mm nose-gear bulge are one decision shared with the gear thread (13.6); CFD must rank A', B' and the baseline.
+::open Link range at 15 km has no range test; extend RT-03 and the criterion of BT-10 to the Rev G racetrack.

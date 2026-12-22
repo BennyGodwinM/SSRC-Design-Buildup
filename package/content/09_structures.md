@@ -199,3 +199,92 @@ Total proven or probable saving is about 0.93 kg (0.85 kg on skid gear). Levers 
 ::open Rerun wing, fuselage and joint FE at the Rev F.2 gauges and mass; joints finite-element model has not been rerun at F.1.
 ::open Bench-test the 0.6 mm titanium mount ring and the HV70 servo fitting before counting the saving.
 ::open Decision for Benny: delete the two engine-bay side hatches (about 0.15 kg) at the price of access by splitting the x = 1.75 m and 2.5 m joints. Not proven.
+
+::open Awaiting rerun on Rev G: sections 9.1 to 9.12 are the Rev F.1/F.2 analysis (wing {{f2.geom.wing_area}}, F.1 finite-element set, bill {{f2.mass.total}}) and keep their f2 numbers. Only section 9.13 is Rev G; the wing and fuselage finite-element models, the V-n diagram on the 0.20 m² wing at the G.1 mass and the joints model have not been rerun, and their results are not scaled here.
+
+## 9.13 Rev G: the 28 kPa dynamic-pressure cap and the aft module
+
+Source: structure thread, branch of PR #76, <code>structbuild/BUILD_STRUCTURE.md</code> section 10 (Rev G.0 delta), with the outputs <code>structlight/out/g_fin_q28.json</code>, <code>mc_q28.json</code>, <code>mc_q28b.json</code>, <code>mc_q28c.json</code>, <code>fus_sizing_G.json</code> and <code>structbuild/out/aft_thermal_G.json</code>. Rev G is a single P550 (engine x 1.434 to 1.85 m) with an afterburner module (x 1.85 to 2.5 m, SS321 0.9 mm outer shell) and a 0.20 m² wing at x<sub>le</sub> = 1.6745 m. The G.1 bill has {{j:base:analysis/revG1_budget.json#groups.2.kg|kg|2}} for the fuselage structure, {{j:base:analysis/revG1_budget.json#groups.3.kg|kg|2}} for wing, canard and fins and {{j:base:analysis/revG1_budget.json#groups.7.kg|kg|2}} for joints; the F.2 values are {{j:base:analysis/revF2_budget.json#groups.2.kg|kg|2}}, {{j:base:analysis/revF2_budget.json#groups.3.kg|kg|2}} and {{j:base:analysis/revF2_budget.json#groups.7.kg|kg|2}}.
+
+### 9.13.1 The cap and what it releases
+
+The dynamic pressure is <i>q = ½ γ p M²</i> [@Anderson], and at fixed Mach it falls with static pressure, so the 8 to 9 km dash sits far below the F-series design point (M 1.1 at 3 km, about 59 kPa). The Rev G envelope cap is <b>28 kPa</b> (587 psf), to be held by the SAS and the flight plan in climb and descent. At Mach 1.05, 8 to 9 km the dash q is 24 to 27 kPa (REV_G1.md). The structure thread scales the F-geometry fin side load (<i>M<sub>x</sub></i> = 148 N·m) by 28/59 = {{j:struct:structlight/out/g_fin_q28.json#1.k|x|3}}, assuming the load is linear in <i>q</i>, which is an assumption until the G.0 sideslip CFD replaces it.
+
+::gen struct.qcap | Left: dynamic pressure against altitude for Mach 1.05, 1.1 and 1.3 on the ISA troposphere, with the 28 kPa cap and the F-series 59 kPa fin-load reference. Right: the linear load scale used for the fin. | ISA troposphere computed here (theory curve); cap and reference from structbuild/BUILD_STRUCTURE.md 10.1
+
+The cap releases the fin case, the canard and elevon torque and the flutter margin (the flutter q margin grows by 2); it does <b>not</b> release the wing skins, spars or fuselage, which are set by the +6 g manoeuvre and by the thermal rules (not by q). Items oversized by the lower q and not yet quantified: the elevon pivot bearings (0.126 kg, LC4 at 120 kPa is now excluded), the canard stub shaft and servos (12.7 N·m sized at the old q), see section 14.10.
+
+### 9.13.2 Fin case at 28 kPa
+
+| Fin case, 6-ply skin, ultimate | MS fin | MS non-fin | Patch kg per half |
+|---|---:|---:|---:|
+| 28 kPa, both fins, 8 plies | {{j:struct:structlight/out/g_fin_q28.json#0.MS_fin|x|2}} | {{j:struct:structlight/out/g_fin_q28.json#0.MS_non|x|2}} | {{j:struct:structlight/out/g_fin_q28.json#0.patch_kg_half|x|3}} |
+| **28 kPa, up fin only, 8 plies** | **{{j:struct:structlight/out/g_fin_q28.json#1.MS_fin|x|2}}** | {{j:struct:structlight/out/g_fin_q28.json#1.MS_non|x|2}} | {{j:struct:structlight/out/g_fin_q28.json#1.patch_kg_half|x|3}} |
+| 28 kPa, up fin only, 6 plies | {{j:struct:structlight/out/g_fin_q28.json#3.MS_fin|x|2}} | {{j:struct:structlight/out/g_fin_q28.json#3.MS_non|x|2}} | {{j:struct:structlight/out/g_fin_q28.json#3.patch_kg_half|x|3}} |
+| 28 kPa, up fin only, 4 plies | {{j:struct:structlight/out/g_fin_q28.json#2.MS_fin|x|2}} | {{j:struct:structlight/out/g_fin_q28.json#2.MS_non|x|2}} | {{j:struct:structlight/out/g_fin_q28.json#2.patch_kg_half|x|3}} |
+| 28 kPa, up fin only, no patch | {{j:struct:structlight/out/g_fin_q28.json#4.MS_fin|x|2}} | {{j:struct:structlight/out/g_fin_q28.json#4.MS_non|x|2}} | {{j:struct:structlight/out/g_fin_q28.json#4.patch_kg_half|x|3}} |
+| 28 kPa, both fins, 12 plies | {{j:struct:structlight/out/g_fin_q28.json#5.MS_fin|x|2}} | {{j:struct:structlight/out/g_fin_q28.json#5.MS_non|x|2}} | {{j:struct:structlight/out/g_fin_q28.json#5.patch_kg_half|x|3}} |
+
+At the old q the same 8-ply, both-fin case gave MS −0.55 (hand-typed, BUILD_STRUCTURE.md 10.1); at 28 kPa it is −0.05 and the up fin alone is +0.16. The up fin carries the moment (148 N·m against 16.5 N·m for the down fin), so deleting the down fins helps by about 0.2 of margin, not by half. The skin cannot be thinned: a 4-ply [45, −45, −45, 45] skin gives MS {{j:struct:structlight/out/g_skin_q28.json#1.MS_fin|x|2}} (fin) and {{j:struct:structlight/out/g_skin_q28.json#1.MS_non|x|2}} (non-fin), and [45, 0, 0, 45] gives {{j:struct:structlight/out/g_skin_q28.json#2.MS_fin|x|2}} on the fin. The wing shell is driven by the 6 g case, not by q. The load cases LC1 to LC8 for the up-fin case are in the margin chart below.
+
+::gen struct.q28margin | Margin of safety by load case with the fin on at 28 kPa: wing load cases (blue) and the three fin cases (amber). | structlight/out/g_fin_q28.json (PR #76 branch)
+
+### 9.13.3 Fin attachment reliability
+
+A Monte-Carlo (N = 20,000, log-linear response surface, fin load σ 25 % scaled from F with no G.0 CFD, ply thickness σ 3 %, allowable σ 8 %) gives, for the 8-ply up-fin case, a base margin {{j:struct:structlight/out/mc_q28.json#MS_base|x|2}}, mean {{j:struct:structlight/out/mc_q28.json#MS_mean|x|2}}, P5 {{j:struct:structlight/out/mc_q28.json#MS_p5|x|2}} and <b>P(MS &lt; 0) = {{j:struct:structlight/out/mc_q28.json#P_MS_lt_0|pct|0}}</b>. The dominant exponents are ply thickness ({{j:struct:structlight/out/mc_q28.json#coeffs.ply|x|1}}), allowable ({{j:struct:structlight/out/mc_q28.json#coeffs.allow|x|1}}) and fin load ({{j:struct:structlight/out/mc_q28.json#coeffs.fin|x|1}}); the wing-load factor shows zero effect because the ultimate factor is not wired into this path, so 29 % is a lower bound. Patch size trade:
+
+| Attachment | MS base | P(MS < 0) | Patch kg per half |
+|---|---:|---:|---:|
+| 8 plies, xi0 0.34 | {{j:struct:structlight/out/mc_q28b.json#0.MS_base|x|2}} | {{j:struct:structlight/out/mc_q28b.json#0.P_neg|pct|0}} | {{j:struct:structlight/out/mc_q28b.json#0.patch_kg_half|x|3}} |
+| 12 plies | {{j:struct:structlight/out/mc_q28b.json#1.MS_base|x|2}} | {{j:struct:structlight/out/mc_q28b.json#1.P_neg|pct|0}} | {{j:struct:structlight/out/mc_q28b.json#1.patch_kg_half|x|3}} |
+| 16 plies | {{j:struct:structlight/out/mc_q28b.json#2.MS_base|x|2}} | {{j:struct:structlight/out/mc_q28b.json#2.P_neg|pct|0}} | {{j:struct:structlight/out/mc_q28b.json#2.patch_kg_half|x|3}} |
+| **24 plies** | **{{j:struct:structlight/out/mc_q28b.json#3.MS_base|x|2}}** | **{{j:struct:structlight/out/mc_q28b.json#3.P_neg|pct|0}}** | {{j:struct:structlight/out/mc_q28b.json#3.patch_kg_half|x|3}} |
+| 16 plies wide (xi0 0.10) | {{j:struct:structlight/out/mc_q28b.json#4.MS_base|x|2}} | {{j:struct:structlight/out/mc_q28b.json#4.P_neg|pct|0}} | {{j:struct:structlight/out/mc_q28b.json#4.patch_kg_half|x|3}} |
+| 24 plies wide | {{j:struct:structlight/out/mc_q28b.json#5.MS_base|x|2}} | {{j:struct:structlight/out/mc_q28b.json#5.P_neg|pct|0}} | {{j:struct:structlight/out/mc_q28b.json#5.patch_kg_half|x|3}} |
+| 32 plies wide | {{j:struct:structlight/out/mc_q28b.json#6.MS_base|x|2}} | {{j:struct:structlight/out/mc_q28b.json#6.P_neg|pct|0}} | {{j:struct:structlight/out/mc_q28b.json#6.patch_kg_half|x|3}} |
+| 8 plies + 8 spar-cap plies | {{j:struct:structlight/out/mc_q28c.json#1.MS_base|x|2}} | {{j:struct:structlight/out/mc_q28c.json#1.P_neg|pct|0}} | {{j:struct:structlight/out/mc_q28c.json#1.patch_kg_half|x|3}} |
+
+::gen struct.q28fin | Left: fin-case margin at 28 kPa by ply count and fin configuration. Right: P(MS < 0) against patch mass for the standard and wide patch. The dashed line is the 1 % target. | structlight/out/g_fin_q28.json, mc_q28b.json (PR #76 branch)
+
+The gains saturate because the governing element is far-field skin bending in the wing, so a local patch or spar cap cannot reach the margin of about +0.9 that 1 % would need with a 25 % load σ. The 1 % target is met instead by cutting the fin-load uncertainty: a SAS sideslip and rudder limiter that caps the fin load (σ 8 %) needs MS at least +0.42, which the 24-ply patch (+0.43) just reaches (16 plies gives about 2 %). Booked by the structure thread (hand-typed, BUILD_STRUCTURE.md 10.7): the 24-ply patch, +0.052 kg per half or +0.104 kg total over the 8-ply patch, plus a fin-load limiter requirement on the SAS (section 8). A spar-backed hard point was not modelled.
+
+### 9.13.4 Fuselage, aft module and joints
+
+The fuselage is rezoned (<code>fus_sizing_G.json</code>): Z1 nose and inlet lip (x 0 to 0.35 m), Z2 avionics and canard (0.35 to 1.0 m), Z3 fuel bay (1.0 to 1.434 m), Z4 engine bay (1.434 to 1.85 m, BMI skin with aerogel) and Z5 aft structural tube (1.85 to 2.5 m, SS321 0.9 mm). Hand-typed from BUILD_STRUCTURE.md 10.2 and 10.3:
+
+- Pod cut-out: finite-element peak 488 MPa (rim 16×4 mm; 20×5 455; 24×6 439; no pod 66) is a sharp-corner singularity; build with at least a 10 mm corner radius and a 2-ply face doubler (+0.01 kg). Hand check: net section × 1.8 × K<sub>t</sub> 2.5 is about 170 MPa against 350 allowable.
+- Both wing-root spar frames (x 1.87 and 2.07 m) sit on the hot module: Ti-6Al-4V frames (+0.04 kg each; 7075 is limited to about 120 °C). The chute hardpoint moves to the cold x 1.85 m frame.
+- Z5 module shell: SS321 0.9 mm, buckling MS +15.6 on M 236 N·m and V 1,044 N; it is over-strength by an order of magnitude (thermal and stiffness set it, not strength).
+- Slip joint moves to the engine and module interface at x about 1.85 m; the flux falls to 14 kN/m from 23.4, so the F.2 5-ply doubler goes back to 4 plies (−0.006 kg).
+
+Shell temperature (analytic, liner 1100 K wet and 1050 K dry, blanket k 0.05 W/m·K ASSUMED), from <code>aft_thermal_G.json</code>:
+
+| Outer shell, °C | bare | 2 mm blanket | 4 mm | 6 mm |
+|---|---:|---:|---:|---:|
+| Flight M 1.05, 9 km | {{j:struct:structbuild/out/aft_thermal_G.json#flight M1.05 9 km.0 mm blanket.Ts_C|x|0}} | {{j:struct:structbuild/out/aft_thermal_G.json#flight M1.05 9 km.2 mm blanket.Ts_C|x|0}} | {{j:struct:structbuild/out/aft_thermal_G.json#flight M1.05 9 km.4 mm blanket.Ts_C|x|0}} | {{j:struct:structbuild/out/aft_thermal_G.json#flight M1.05 9 km.6 mm blanket.Ts_C|x|0}} |
+| Flight dry M 1.1, 4 km | {{j:struct:structbuild/out/aft_thermal_G.json#flight dry M1.1 4 km.0 mm blanket.Ts_C|x|0}} | {{j:struct:structbuild/out/aft_thermal_G.json#flight dry M1.1 4 km.2 mm blanket.Ts_C|x|0}} | {{j:struct:structbuild/out/aft_thermal_G.json#flight dry M1.1 4 km.4 mm blanket.Ts_C|x|0}} | {{j:struct:structbuild/out/aft_thermal_G.json#flight dry M1.1 4 km.6 mm blanket.Ts_C|x|0}} |
+| Ground, 25 m/s fan | {{j:struct:structbuild/out/aft_thermal_G.json#ground fan 25 m/s.0 mm blanket.Ts_C|x|0}} | {{j:struct:structbuild/out/aft_thermal_G.json#ground fan 25 m/s.2 mm blanket.Ts_C|x|0}} | {{j:struct:structbuild/out/aft_thermal_G.json#ground fan 25 m/s.4 mm blanket.Ts_C|x|0}} | {{j:struct:structbuild/out/aft_thermal_G.json#ground fan 25 m/s.6 mm blanket.Ts_C|x|0}} |
+| Ground, still air | {{j:struct:structbuild/out/aft_thermal_G.json#ground still air.0 mm blanket.Ts_C|x|0}} | {{j:struct:structbuild/out/aft_thermal_G.json#ground still air.2 mm blanket.Ts_C|x|0}} | {{j:struct:structbuild/out/aft_thermal_G.json#ground still air.4 mm blanket.Ts_C|x|0}} | {{j:struct:structbuild/out/aft_thermal_G.json#ground still air.6 mm blanket.Ts_C|x|0}} |
+
+::gen struct.aftthermal | Outer shell temperature of the aft module against blanket thickness for the four cases, with the CFRP and BMI limits. | structbuild/out/aft_thermal_G.json (PR #76 branch); ASSUMED conductivity
+
+Build: a 2 mm aerogel blanket on the module shell (+0.09 kg) brings the flight temperature to about 66 °C. The ground-run fan (25 m/s or more) and the 60 s cool-down of section 9 stay mandatory: still air exceeds the BMI and titanium-adhesive limits even with the blanket.
+
+### 9.13.5 Saving candidates, each tested (hand-typed, BUILD_STRUCTURE.md 10.4)
+
+| Candidate | Verdict | kg |
+|---|---|---:|
+| Delete side hatches | confirm, conditional (uncut shell buckling factor 3.8 vs 1.39 capped; engine access by splitting the 1.434 and 1.85 m joints) | −0.17 |
+| Delete down tip fins | confirm structurally (stability by six-DOF) | −0.15 |
+| Module shell as the structural aft body (drop the 0.35 kg Ti Z5 tube, add 0.15 kg of flange and blanket) | conditional on the engine thread | −0.20 |
+| Slip doubler 5 to 4 plies | confirm | −0.006 |
+| Thin-ply faces, paint-free finish, lattice brackets | reject | 0 |
+| 8 to 6 patch plies | hold | −0.012 |
+| Added: blanket +0.09, Ti frames +0.08, corner doubler +0.01 | | +0.18 |
+
+Net −0.35 kg if all conditional items hold (−0.15 kg without the module-shell item); the 24-ply fin patch of 9.13.3 (+0.104 kg) is not in that sum and must be added. REV_G1.md lists the Ti frames (+0.08 kg) and the 2 mm aerogel (+0.09 kg) as open rows not yet in the bill.
+
+::open Source conflict: BUILD_STRUCTURE.md 10.1 says "Build: 8-ply patch (kept), up fins only" with MS +0.16, while 10.7 books a 24-ply patch (MS +0.43, +0.104 kg) and a fin-load limiter; the 8-ply case has P(MS < 0) of {{j:struct:structlight/out/mc_q28.json#P_MS_lt_0|pct|0}} and the 24-ply case {{j:struct:structlight/out/mc_q28b.json#3.P_neg|pct|0}}, so neither reaches the 1 % target without the limiter. The package follows 10.7 (later).
+::open Source conflict: the structure thread books the down-fin deletion at −0.15 kg; the Rev G.1 joint table (<code>gj.fins</code>) uses the same lever, but with the fin load now carried by the up fin alone the margin depends on the unrun G.0 sideslip CFD.
+::open The 28 kPa cap is an operating limit, not yet a flight-control requirement: the SAS must hold q at or below 28 kPa in climb and descent (section 8) and the V-n diagram at the cap on the 0.20 m² wing at the G.1 mass is not drawn.
+::open Awaiting rerun: wing and fuselage finite-element at the G.1 gauges, the joints model (wing-lug stack with Ti frames), the G.0 sideslip CFD for the fin load, coupons for the allowables (set X1).

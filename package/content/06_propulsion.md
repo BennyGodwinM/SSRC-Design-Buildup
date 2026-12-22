@@ -1,170 +1,292 @@
 ---
 id: propulsion
 num: 6
-title: Propulsion, inlet and nozzle, thrust rig and reheat option
+title: Propulsion: JetCat P550, 2000 K dash reheat, 6 % rating and the bench-test gates
 group: Propulsion
 status: draft
-basis: F2
-blurb: JetCat P1000-PRO cycle theory, installed thrust and EGT limit, inlet recovery, nozzle, thrust uncertainty, rig thresholds, dash-only reheat option.
-chapters: [propulsion, inlet_nozzle]
-links: [performance, mass, fuel_thermal]
+basis: G
+blurb: Single P550 turbojet theory, reheat thermodynamics at 2000 K, nozzle area scheduling, rating uplift, altitude lapse, Reynolds-index loss, the two bench-test gates, module design and failure cases. The P1000 is kept as the superseded reference.
+chapters: [inlet_nozzle]
+links: [performance, mass, fuel_thermal, revg]
 reqs: [R3, R5, R6]
 ---
-::key Net thrust M1.1, 4 km | {{f2.T.h4.m1p1}}
-::key CFD drag M1.1, 4 km | {{f2.D.h4.m1p1}}
-::key T/D M1.1, 4 km (F.2 CFD drag, deck thrust) | {{f2.td.h4.m1p1}}
-::key P(T/D ≥ 1) at M1.1, 4 km, pre-rig prior | {{j:prop:propulsion/weight/out/weight.json#mc.4000_1.1.P_TD_ge_1|pct|0}}
-::key Engine and installation group in bill | {{f2.mass.engine}}
-::status Thrust is the largest uncertainty after drag. The cycle model carries a turbine-exit total temperature {{j:prop:propulsion/deck/p1000_summary.json#calib.d_egt_K|x|0}} K above the probe reading the engine controller limits, and no one has measured that offset. At M1.1 the engine is outside the vendor envelope (M0.9). The deck says T/D {{f2.td.h4.m1p1}} at 4 km; the pre-rig Monte-Carlo says that thrust is a coin toss around the T/D = 1 line. The thrust rig has not been run, so every thrust number here is a prediction. The aircraft is also overweight against the 55 lb rule ({{f2.mass.total}} bill), so reheat (+2.7 kg) is a margin option, not a way to close mass.
+::key Engine and installation group, Rev G.1 bill | {{mass.engine}}
+::key Reheat module M6 net of relight and controller (hand-typed from REV_G1.md) | 3.32 kg
+::key Wet/dry thrust ratio, M1.1, 9 km, 2000 K (deck) | {{j:ceng:customengine/out/p550.json#geo.9000.ratio|x|2}}
+::key Reheat fuel flow, 9 km (model) | {{j:ceng:customengine/out/p550.json#fuel.mf_ab_g_s|x|1}} g/s
+::key P(dash) M1.05, 8 km, none / mid / full Reynolds loss | {{gd.bill.none}} / {{gd.bill.mid}} / {{gd.bill.full}}
+::status The propulsion is one JetCat P550 turbojet with a dump-type reheat module burning at 2000 K, run at a 6 % rpm rating, for a Mach 1.05 dash at 8 to 9 km. At 9 km and Mach 1.1 the dry engine has T/D well below one (the invention thread's dry T/D is 0.64 to 0.78 at M1.0 to 1.1) and cannot reach Mach 1.0 without reheat; with reheat and the rating the deck gives a wet/dry thrust ratio of {{j:ceng:customengine/out/p550.json#geo.9000.ratio|x|2}} and a thrust-to-drag above one with a probability of {{gd.bill.none}} / {{gd.bill.mid}} / {{gd.bill.full}} at 8 km (no / mid / full Reynolds-index loss, Rev G.1 bill). Nothing here has run on hardware. Two gates decide whether the numbers are real: gate A, a throttled-inlet static test that measures reheat burner efficiency and pressure loss, and gate B, a stepped rating test on a sacrificial engine with an own controller. The P1000 of Rev F.2 is kept in 6.11 as the superseded reference.
 
-## 6.1 Theory: the single-spool turbojet as a Brayton cycle
+## 6.1 What the engine has to do
 
-The JetCat P1000-PRO is a single-spool turbojet with a centrifugal compressor, annular combustor and axial turbine [@JetCatDS]. Using the station numbering of [@Mattingly]: 0 free stream, 2 compressor face, 3 compressor exit, 4 turbine inlet, 5 turbine exit, 9 nozzle exit. In flight the free stream is brought to rest in the inlet with a total-pressure recovery <i>η<sub>r</sub></i>:
+The mission needs one burst: the aircraft climbs on dry thrust, lights the reheat near Mach 0.8, accelerates through the transonic drag rise, holds Mach 1.05 for at least five continuous seconds (rule text from the Boom prize page, as quoted in the customengine report [@BoomRules]), and returns at idle. Two consequences set the whole propulsion design. First, the dash is at 8 to 9 km, where static pressure and density are about a third and a quarter of the sea-level values, so drag at fixed Mach falls much faster than thrust (6.7). Second, the dry engine is short of thrust exactly at the transonic pinch: the customengine study finds the dry stock engine and the dry engine with a 6 % rating both stay below drag near Mach 1.0 at 9 km (deficits of 17 and 18 N at 22.5 kg, hand-typed from REPORT_P550_PRELIM.md, TBL 3.1), while reheat at 2000 K from Mach 0.80 reaches Mach 1.02 in 10.4 s without a rating and in 6.3 s with +6 %. Reheat is therefore the thrust source and the rating is the margin on top of it.
+
+::gen p550.burn_time | Reheat on-time (to M1.02, 5 s hold and 3 s margin) and reheat fuel for the 22.5 kg aircraft at 9 km. Without reheat the engine never reaches Mach 1.0. | ceng:customengine/out/p550b.json
+
+| Case (22.5 kg, 9 km, hand-typed from REPORT_P550_PRELIM.md TBL 3.1) | t to M1.02 | min excess thrust | reheat on-time and fuel |
+|---|---:|---:|---:|
+| Dry stock | not reached | −17 N | none |
+| Reheat 2000 K from M0.80, no rating | 10.4 s | 27 N | 18 s, 548 g |
+| Reheat from M0.80, +4 % rating | 7.2 s | 79 N | 15 s, 273 g |
+| Reheat from M0.80, +6 % rating | 6.3 s | 107 N | 14 s, 223 g |
+| Pessimistic (thrust ×0.93, reheat gain ×0.85, drag +10 %), +6 % | 12.4 s | 8 N | 20 s, 1049 g |
+
+## 6.2 Theory: the single-spool turbojet as a Brayton cycle
+
+A small turbojet is a single-spool machine with a centrifugal compressor, annular combustor and axial turbine. Using the station numbering of [@Mattingly]: 0 free stream, 2 compressor face, 3 compressor exit, 4 turbine inlet, 5 turbine exit, 7 reheat exit, 9 nozzle exit. In flight the free stream is stagnated in the inlet with a total-pressure recovery η<sub>r</sub>:
 
 $$ T_{t0} = T_0\left(1+\tfrac{\gamma-1}{2}M_0^2\right), \qquad p_{t2} = \eta_r\, p_0\left(1+\tfrac{\gamma-1}{2}M_0^2\right)^{\gamma/(\gamma-1)} $$
 
-The ideal Brayton cycle has thermal efficiency <i>η<sub>th</sub> = 1 − π<sub>c</sub><sup>−(γ−1)/γ</sup></i>, set only by the compressor pressure ratio <i>π<sub>c</sub></i>. The real compressor adds entropy: for an adiabatic efficiency <i>η<sub>c</sub></i> the exit total temperature is
+The ideal Brayton cycle has thermal efficiency η<sub>th</sub> = 1 − π<sub>c</sub><sup>−(γ−1)/γ</sup>, set only by the compressor pressure ratio π<sub>c</sub>. A real compressor of adiabatic efficiency η<sub>c</sub> delivers
 
 $$ T_{t3} = T_{t2}\left[1+\frac{\pi_c^{(\gamma_c-1)/\gamma_c}-1}{\eta_c}\right] $$
 
-The combustor adds heat at nearly constant pressure (loss <i>π<sub>b</sub></i> about 0.95 to 0.97). With burner efficiency <i>η<sub>b</sub></i>, fuel heating value <i>h<sub>f</sub></i> and the fuel-air ratio <i>f</i>,
+The combustor adds heat at nearly constant pressure (loss π<sub>b</sub> of about 0.95 to 0.97). With burner efficiency η<sub>b</sub>, fuel heating value h<sub>f</sub> and fuel-air ratio f,
 
 $$ f = \frac{c_{p,h}T_{t4}-c_{p,c}T_{t3}}{\eta_b h_f - c_{p,h}T_{t4}} $$
 
-The turbine must drive the compressor and the accessories (shaft efficiency <i>η<sub>m</sub></i>), which fixes its exit temperature:
+The turbine drives the compressor, which fixes its exit temperature:
 
-$$ c_{p,c}(T_{t3}-T_{t2}) = \eta_m (1+f)\,c_{p,h}(T_{t4}-T_{t5}) \quad\Rightarrow\quad T_{t5} = T_{t4} - \frac{c_{p,c}(T_{t3}-T_{t2})}{\eta_m(1+f)\,c_{p,h}} $$
+$$ T_{t5} = T_{t4} - \frac{c_{p,c}(T_{t3}-T_{t2})}{\eta_m (1+f)\,c_{p,h}} $$
 
-and the turbine pressure ratio follows from <i>η<sub>t</sub></i>. The remaining pressure <i>p<sub>t5</sub></i> is expanded in the nozzle (section 6.3). The net thrust of the whole engine is
+and the net thrust and thrust-specific fuel consumption of the whole engine are
 
-$$ F = \dot m_a\left[(1+f)V_9 - V_0\right] + (p_9-p_0)A_9, \qquad \mathrm{TSFC} = \frac{\dot m_f}{F} = \frac{f\,\dot m_a}{F} $$
+$$ F = \dot m_a\left[(1+f)V_9 - V_0\right] + (p_9-p_0)A_9, \qquad \mathrm{TSFC} = \frac{f\,\dot m_a}{F} $$
 
-[@Mattingly; @HillPeterson; @Saravanamuttoo]. The first term is gross thrust, the <i>V<sub>0</sub></i> term is ram drag. Because ram drag grows with speed while gross thrust grows only with <i>p<sub>t5</sub></i>, net thrust falls with Mach at subsonic speed and recovers only when the inlet ram pressure rise lifts the whole cycle (the minimum near M0.4 in the lapse figure below).
+[@Mattingly; @HillPeterson; @Saravanamuttoo; @Kerrebrock]. The first term is gross thrust and the V<sub>0</sub> term is ram drag. At fixed corrected speed the corrected mass flow ṁ<sub>a</sub>√θ<sub>t2</sub>/δ<sub>t2</sub> is constant, so air flow, and with it thrust, scales with inlet total pressure δ<sub>t2</sub> and falls with inlet total temperature through the corrected speed. This is the origin of both the altitude lapse (6.7) and the Reynolds-index penalty (6.3).
 
-::gen prop.brayton | T-s diagram of the calibrated P1000-PRO cycle at the static point, from the deck calibration (η_c, η_t, T4, Tt5 and nozzle pressure ratio from the propulsion deck). Dashed lines are the isentropic compression and expansion for comparison. | propulsion/deck/p1000_summary.json, rig.json
+**How the P550 numbers were obtained.** The vendor operating envelope and start limits of the P550 are not in the published documents the customengine thread reviewed (REPORT_P550_G0.md section 4). The P550 deck used by the package is therefore a scaling: the customengine thread takes 0.5 × the calibrated P1000 deck, giving a static thrust of 550 N, with an installation factor of 0.935 already included (<code>customengine/decks/README.md</code>). This is a model, not P550 data, and it is the first thing a bench test replaces. The engine plus accessories are {{j:ceng:customengine/decks/p550_mass_cg.json#engine_P550_incl_accessories_kg|kg|2}} and the installation {{j:ceng:customengine/decks/p550_mass_cg.json#installation_kg|kg|2}} in the customengine mass file; the G.1 bill engine group, which includes the reheat module, is {{mass.engine}} (F.2 with the P1000: {{f2.mass.engine}}). The core air flow at the 9 km dash point is {{j:ceng:customengine/out/p550.json#geo.9000.md|x|2}} kg/s and the turbine-exit total temperature {{j:ceng:customengine/out/p550.json#geo.9000.Tt5|x|0}} K.
 
-## 6.2 Engine data and the calibrated deck
+::gen prop.brayton | T-s diagram of the calibrated P1000-PRO cycle at the static point (the deck that the P550 deck scales by 0.5). Dashed: isentropic compression and expansion. | propulsion/deck/p1000_summary.json, rig.json (PR #82)
 
-The engine is the JetCat P1000-PRO. Vendor data (hand-typed from `propulsion/SOURCES.md`): 1,100 N static thrust, 61,500 rpm, pressure ratio 4.0, mass flow 1.8 kg/s, EGT 480 to 750 °C, 11 kg with ECU, pumps, solenoids, filter and starter [@JetCatDS; @JetCatTech2023; @JetCat2024]. The vendor operating envelope is M0.9 and 10,000 m; the dash is at M1.02 to M1.2, outside it.
+## 6.3 Inlet, ram recovery and the Reynolds-index penalty
 
-The propulsion thread's deck (`propulsion/p1000_deck.py`) is a station-by-station cycle calibrated to two vendor points: static thrust and EGT. The calibration returns a compressor efficiency of {{j:prop:propulsion/deck/p1000_summary.json#calib.eta_c|x|2}}, a turbine efficiency of {{j:prop:propulsion/deck/p1000_summary.json#calib.eta_t|x|2}} and a static turbine-inlet temperature of {{j:prop:propulsion/deck/p1000_summary.json#calib.T4_static_C|x|0}} °C. The model's turbine-exit total temperature at the static point is {{j:prop:propulsion/deck/p1000_summary.json#calib.Tt5_static_C|x|0}} °C, while the vendor controller limits a probe reading of 750 °C. The difference, {{j:prop:propulsion/deck/p1000_summary.json#calib.d_egt_K|x|0}} K, is the EGT offset; it is a fitted quantity, not a measurement. The deck is run for a family of 18 flow-exponent and efficiency cases at each flight point (the ensemble) and the baseline is the member that matches static thrust. Installed thrust is the deck value times an installation factor of {{j:prop:propulsion/deck/p1000_summary.json#calib.inst|x|3}} (inlet, duct and shroud losses).
+Pitot-inlet recovery at Mach 1.05 is the normal-shock value; the customengine study finds it is about 0.9998 at Mach 1.05, so a better inlet buys nothing at this speed and the only inlet lever is the subsonic duct loss (REPORT_P550_G0.md section 2). The military-specification fit η<sub>r</sub> = 1 − 0.075 (M<sub>0</sub> − 1)<sup>1.35</sup> [@MIL5008B] applies above Mach 1 and is a small term here.
 
-## 6.3 Inlet, ram recovery and nozzle
+The larger effect at altitude is the loss of Reynolds index. Define
 
-Inlet total-pressure recovery for a pitot or external-compression inlet follows the military specification fit
+$$ \mathrm{RNI} = \frac{p_{t2}/101.3\ \mathrm{kPa}}{\mu_{rel}\sqrt{\theta_{t2}}} $$
 
-$$ \eta_r = 1-0.075\,(M_0-1)^{1.35}\qquad (M_0>1) $$
+(invention thread, hand-typed from REPORT_P550_CLOSEOUT.md section 1). It is 0.69 at 8 km, 0.62 at 9 km and 0.55 at 10 km for Mach 1.05, against 1.06 at 4 km. Compressor and turbine efficiency fall once RNI drops below a critical value that rises as the engine gets smaller, because component Reynolds number scales with size. The close-out model takes the critical RNI as 0.5 D<sub>ref</sub>/D with D<sub>ref</sub> of 0.25 to 0.35 m (ASSUMED) and a loss d_eta = 1 − (RNI·D/(0.5 D<sub>ref</sub>))<sup>n</sup> with n of 0.1 to 0.3 (ASSUMED), applied to compressor and turbine efficiency with air flow reduced by the same factor. The result is that the loss is size-driven.
 
-[@MIL5008B; @Mattingly] (hand-typed from `propulsion/SOURCES.md` S6, whose primary source was not re-read). Recovery is within 1 % at M1.1 and 2.1 % lower at M1.4 than at M1.0. The recovery loss is small; the larger inlet and duct effects are subsonic diffuser loss, the 82 mm duct and spillage [@SeddonGoldsmith]. The corrected mass flow of the engine is <i>ṁ<sub>a</sub>√θ<sub>t2</sub>/δ<sub>t2</sub></i> = constant at fixed corrected speed, so the ram rise p<sub>t2</sub>/p<sub>0</sub> raises air flow and thrust almost in proportion, while the higher <i>T<sub>t2</sub></i> lowers corrected speed and, for a controller that holds EGT, caps thrust.
+| Mach 1.05 (hand-typed from the close-out report) | RNI | P550 thrust loss, n = 0.1 / 0.2 / 0.3 | P1000, n = 0.2 |
+|---|---:|---|---:|
+| 6 km | 0.86 | 0 / 0 / 0 % | 0 % |
+| 8 km | 0.69 | 3.8 / 7.6 / 11.4 % | 0 % |
+| 9 km | 0.62 | 5.7 / 11.4 / 17.2 % | 1.1 % |
+| 10 km | 0.55 | 7.6 / 15.3 / 23.0 % | 5.1 % |
 
-::gen prop.lapse | Left: bare net flight thrust (deck, lbf) against Mach at four altitudes, with the sea-level deck line. Right: inlet recovery and ram pressure ratio against Mach. | propulsion/deck/rig_predictions.json, p1000_deck_baseline.csv
-::anim base:package/assets/anim/td_sweep.gif | Animation (data-driven): thrust and model drag across the dash band M 1.02 to 1.2 as altitude rises from 3 to 6 km; green is thrust surplus. Altitude between the four tabulated values is linearly interpolated. | analysis/revF2_perf.json rows via package/figs_gen/anim.py
+::gen p550.reynolds | Thrust loss from Reynolds index against altitude for the P550 (three exponents) and the larger P1000, Mach 1.05. | invention/p550/REPORT_P550_CLOSEOUT.md section 1 (hand-typed)
 
-The nozzle is choked whenever the nozzle pressure ratio exceeds the critical value <i>((γ+1)/2)<sup>γ/(γ−1)</sup></i>, about 1.85 for hot gas (γ = 1.33). The throat area then fixes the flow:
+What published data support this is thin. A turbocharger compressor test cited in a Nanyang thesis (read second-hand by the customengine author) shows a 6.9 % efficiency loss for a 3.3-fold fall in Reynolds number, and NASA altitude tests of the XT38-A-2 turboprop show at most 4 points of compressor efficiency lost as Reynolds index fell from 0.86 to 0.3 with no effect at rated speed [@NASA_RME54E04]; the exponent of 0.2 is consistent with both. The NASA axial-turbojet data of Dengler and Macioce (RNI 0.35 to 1.0) show corrected flow and efficiency collapsing onto one curve for RNI ≥ 0.5 [@NASA_TMX3463]. Neither gives a small-turbojet thrust loss; the customengine report states that no published small-turbojet altitude thrust table was found. The deck's full-loss column therefore comes from degrading the calibrated deck, not from data (REPORT_P550_G0.md section 3). The package carries three weights, none, mid (0.5) and full, as the dash probability bounds, and the throttled-inlet bench run (6.9) measures the penalty directly.
 
-$$ \dot m = \frac{p_{t5}A_8}{\sqrt{T_{t5}}}\sqrt{\frac{\gamma}{R}}\left(\frac{2}{\gamma+1}\right)^{\frac{\gamma+1}{2(\gamma-1)}} $$
+## 6.4 Reheat thermodynamics at 2000 K
 
-so for a fixed stock nozzle the choked area is the turbine-inlet area of the flow, and the exit stays sonic at static conditions. In flight the NPR rises with ram pressure: the exhaust is under-expanded and the plume is wider than the throat, with an ideal exit-to-throat area ratio of
+Heat added downstream of the turbine raises the total temperature from T<sub>t5</sub> to T<sub>t7</sub>. For the burner efficiency η<sub>b</sub> the extra fuel-air ratio follows the same energy balance as the main combustor,
 
-$$ \frac{A_9}{A_8} = \frac{1}{M_9}\left[\frac{2}{\gamma+1}\left(1+\frac{\gamma-1}{2}M_9^2\right)\right]^{\frac{\gamma+1}{2(\gamma-1)}} $$
+$$ f_{ab} = \frac{c_{p,h}\,(T_{t7}-T_{t5})}{\eta_b\,h_f - c_{p,h}\,T_{t7}}\,(1+f) $$
 
-[@AndersonCF]. The rig workstream's deck-state throat is {{j:prop:propulsion/rig/out/rig.json#nozzle.d_star_m|m|3}} in diameter ({{j:prop:propulsion/rig/out/rig.json#nozzle.A_star_m2|m2|4}}), choked at NPR {{j:prop:propulsion/rig/out/rig.json#nozzle.NPR_static|x|2}} static. At M1.2 and 4 km the NPR is {{j:prop:propulsion/rig/out/rig.json#plume.6.NPR|x|2}}, the ideal plume diameter {{j:prop:propulsion/rig/out/rig.json#plume.6.d_plume_mm|x|0}} mm, and the jet-shroud inner diameter of 125 mm leaves a ratio of {{j:prop:propulsion/rig/out/rig.json#shroud.ID_over_plume|x|2}} to the widest plume. The tailpipe thrust effect (the shroud sees the jet) is {{j:prop:propulsion/rig/out/rig.json#tailpipe_thrust_N_per_pct|x|1}} N for each percent of pressure loss.
+(station properties are those of the hot gas), and if the nozzle throat is opened so that the turbine sees the same back pressure, the exhaust velocity scales with the square root of total temperature, so that the gross thrust ratio is
 
-::fig prop:propulsion/rig/figs/fig5_plume_vs_shroud.png | Plume diameter against shroud inner diameter at the rig and flight conditions. | propulsion/rig (PR #82)
+$$ \frac{F_{ab}}{F_{dry}} \approx \sqrt{\frac{T_{t7}}{T_{t5}}}\ \frac{p_{t7}}{p_{t5}} \qquad\text{(nozzle opened to hold turbine back pressure)} $$
 
-## 6.4 The EGT limit and what it costs
+[@Mattingly; @WalshFletcher]. For T<sub>t5</sub> = {{j:ceng:customengine/out/p550.json#geo.9000.Tt5|x|0}} K and T<sub>t7</sub> = 2000 K the square root is 1.33, and the deck's wet/dry net ratio at Mach 1.1 and 9 km is {{j:ceng:customengine/out/p550.json#geo.9000.ratio|x|2}}, higher than the ideal trend because the same nozzle pressure ratio now works on a lower-density, hotter jet while ram drag stays constant. Ram drag is why reheat pays most in the dash: net thrust is the difference of two large terms, so a given rise in exhaust velocity is a larger fraction of it at Mach 1.05 than at the static point, where the deck ratio is lower.
 
-The controller trims fuel when the probe EGT reaches its limit, so a thrust deck must be run twice: once without a limit and once with the limit applied. The data sheet allows 750 °C continuous (900 °C for 3 s during start) and the 2024 table quotes 480 to 720 °C [@JetCatTech2023; @JetCat2024]. The two documents disagree and the Monte-Carlo samples both (720 °C with probability 0.4, 750 °C with 0.6; source: propulsion/weight markdown). At M1.1 and 4 km each kelvin of EGT cap is worth {{j:prop:propulsion/rig/out/rig.json#egt_sens_N_per_K_4km|x|1}} N (about 0.3 lbf) of net thrust. The F.2 sensitivity run caps the probe at 695 °C and loses 85 N there; the rig package shows that 695 °C is the cap at which T/D falls to exactly 1.00 at 4 km, with the Rev E drag.
-
-::gen prop.egt | Left: net-thrust shortfall that takes T/D to 1.00 or 1.05 at M1.1. Right: the probe EGT cap that does the same. Both use the Rev E CFD drag in the rig package. | propulsion/rig/out/rig.json thresholds
-
-## 6.5 Results at the dash points
-
-| Altitude | Net thrust M1.1 | CFD drag M1.1 | T/D M1.02 | T/D M1.1 | T/D M1.2 |
-|---|---|---|---|---|---|
-| 9.8 kft (3 km) | {{f2.T.h3.m1p1}} | {{f2.D.h3.m1p1}} | {{f2.td.h3.m1p02}} | {{f2.td.h3.m1p1}} | {{f2.td.h3.m1p2}} |
-| 13.1 kft (4 km) | {{f2.T.h4.m1p1}} | {{f2.D.h4.m1p1}} | {{f2.td.h4.m1p02}} | {{f2.td.h4.m1p1}} | {{f2.td.h4.m1p2}} |
-| 16.4 kft (5 km) | {{f2.T.h5.m1p1}} | {{f2.D.h5.m1p1}} | {{f2.td.h5.m1p02}} | {{f2.td.h5.m1p1}} | {{f2.td.h5.m1p2}} |
-| 19.7 kft (6 km) | {{f2.T.h6.m1p1}} | {{f2.D.h6.m1p1}} | {{f2.td.h6.m1p02}} | {{f2.td.h6.m1p1}} | {{f2.td.h6.m1p2}} |
-
-Net thrust falls with altitude much more slowly than density, while drag falls with dynamic pressure and so with density: T/D therefore rises with altitude (this is why the best test altitude is 4 to 5 km in section 12). The F.2 thrust is installed and EGT-capped; the propulsion thread's bare deck thrust at M1.1 and 4 km is {{j:prop:propulsion/deck/rig_predictions.json#lim.4000_1.10.0|N|0}}, so the two lines differ by the installation and cap treatment.
-
-## 6.6 Thrust uncertainty: Monte-Carlo and tornado
-
-The propulsion thread samples 400 decks per condition from distributions it wrote down for the unmeasured parameters (source: propulsion/weight markdown, section 4): compressor flow exponent U(1.15, 1.6), compressor efficiency U(0.70, 0.78), static SFC U(0.131, 0.140) kg/N/h, probe EGT limit 720 or 750 °C, EGT offset N(0, 20) K, installation factor N(0.935, 0.025), unit-to-rated thrust N(0.975, 0.015) and CFD drag N(1, 0.06) [@Liljewall; @SobolSens]. The prior is deliberately wide, because nothing has been measured. The thrust model is the dominant uncertainty and the answer to "does the dash close" depends on it:
-
-| Condition | Installed thrust P50 | T/D P10 | T/D P50 | T/D P90 | P(T/D ≥ 1) |
-|---|---|---|---|---|---|
-| M1.02, 9.8 kft | {{j:prop:propulsion/weight/out/weight.json#mc.3000_1.02.F_inst_P50|N|0}} | {{j:prop:propulsion/weight/out/weight.json#mc.3000_1.02.TD_P10|x|2}} | {{j:prop:propulsion/weight/out/weight.json#mc.3000_1.02.TD_P50|x|2}} | {{j:prop:propulsion/weight/out/weight.json#mc.3000_1.02.TD_P90|x|2}} | {{j:prop:propulsion/weight/out/weight.json#mc.3000_1.02.P_TD_ge_1|pct|0}} |
-| M1.02, 13.1 kft | {{j:prop:propulsion/weight/out/weight.json#mc.4000_1.02.F_inst_P50|N|0}} | {{j:prop:propulsion/weight/out/weight.json#mc.4000_1.02.TD_P10|x|2}} | {{j:prop:propulsion/weight/out/weight.json#mc.4000_1.02.TD_P50|x|2}} | {{j:prop:propulsion/weight/out/weight.json#mc.4000_1.02.TD_P90|x|2}} | {{j:prop:propulsion/weight/out/weight.json#mc.4000_1.02.P_TD_ge_1|pct|0}} |
-| M1.1, 9.8 kft | {{j:prop:propulsion/weight/out/weight.json#mc.3000_1.1.F_inst_P50|N|0}} | {{j:prop:propulsion/weight/out/weight.json#mc.3000_1.1.TD_P10|x|2}} | {{j:prop:propulsion/weight/out/weight.json#mc.3000_1.1.TD_P50|x|2}} | {{j:prop:propulsion/weight/out/weight.json#mc.3000_1.1.TD_P90|x|2}} | {{j:prop:propulsion/weight/out/weight.json#mc.3000_1.1.P_TD_ge_1|pct|0}} |
-| M1.1, 13.1 kft | {{j:prop:propulsion/weight/out/weight.json#mc.4000_1.1.F_inst_P50|N|0}} | {{j:prop:propulsion/weight/out/weight.json#mc.4000_1.1.TD_P10|x|2}} | {{j:prop:propulsion/weight/out/weight.json#mc.4000_1.1.TD_P50|x|2}} | {{j:prop:propulsion/weight/out/weight.json#mc.4000_1.1.TD_P90|x|2}} | {{j:prop:propulsion/weight/out/weight.json#mc.4000_1.1.P_TD_ge_1|pct|0}} |
-| M1.1, 16.4 kft | {{j:prop:propulsion/weight/out/weight.json#mc.5000_1.1.F_inst_P50|N|0}} | {{j:prop:propulsion/weight/out/weight.json#mc.5000_1.1.TD_P10|x|2}} | {{j:prop:propulsion/weight/out/weight.json#mc.5000_1.1.TD_P50|x|2}} | {{j:prop:propulsion/weight/out/weight.json#mc.5000_1.1.TD_P90|x|2}} | {{j:prop:propulsion/weight/out/weight.json#mc.5000_1.1.P_TD_ge_1|pct|0}} |
-| M1.2, 13.1 kft | {{j:prop:propulsion/weight/out/weight.json#mc.4000_1.2.F_inst_P50|N|0}} | {{j:prop:propulsion/weight/out/weight.json#mc.4000_1.2.TD_P10|x|2}} | {{j:prop:propulsion/weight/out/weight.json#mc.4000_1.2.TD_P50|x|2}} | {{j:prop:propulsion/weight/out/weight.json#mc.4000_1.2.TD_P90|x|2}} | {{j:prop:propulsion/weight/out/weight.json#mc.4000_1.2.P_TD_ge_1|pct|0}} |
-
-::gen prop.mc | Left: median T/D with P10 to P90 bars against altitude for M1.02, 1.1 and 1.2. Right: P(T/D ≥ 1). Rev E drag, wide pre-rig prior. | propulsion/weight/out/weight.json (PR #82)
-::gen prop.tornado | One-at-a-time sensitivity of T/D at M1.1 and 4 km (propulsion thread; base is the deck with Rev E drag). | propulsion/weight/out/weight.json sens_TD
-
-The compressor flow exponent dominates the one-at-a-time sensitivity (T/D falls from the base to {{j:prop:propulsion/weight/out/weight.json#sens_TD.rows.0.hi|x|2}} at 1.6), followed by CFD drag, the installation factor and the EGT terms. The sampled thrust is 8 to 14 % below the bare deterministic deck, because the baseline sits at the optimistic end of the flow-exponent prior and the EGT limit and unit scatter only subtract. The median T/D of about 0.96 at M1.1 and 4 km is therefore a statement of what is unknown, not a forecast; the rig collapses it.
-
-::fig prop:propulsion/weight/figs/fig_w3_mc_td.png | The propulsion thread's own Monte-Carlo T/D distribution figure. | propulsion/weight (PR #82)
-
-::open Two different probabilities appear. The F.2 table gives P(T/D ≥ 1) = {{f2.pr.h4.m1p1}} at M1.1 and 4 km (analysis/revF2_perf.json: model-nominal thrust with CFD drag scatter only); the propulsion Monte-Carlo gives {{j:prop:propulsion/weight/out/weight.json#mc.4000_1.1.P_TD_ge_1|pct|0}} (wide thrust prior, Rev E drag). They measure different things; the rig is what separates them.
-::open The rig and propulsion Monte-Carlo use the Rev E CFD drag ({{j:prop:propulsion/rig/out/rig.json#thresholds.1.D_cfd_N|N|0}} at M1.1, 4 km); the F.2 table uses {{f2.D.h4.m1p1}}. The numbers happen to match at that point, but the rig thresholds must be regenerated with the F.2 drag table when the CFD updates.
-
-## 6.7 Thrust rig: prediction thresholds and go/no-go
-
-The rig package sizes a linear-guide carriage reacting on two 500 lbf load cells in parallel, with a natural frequency of {{j:prop:propulsion/rig/out/rig.json#stand.f_n_Hz|x|0}} Hz, a friction share of {{j:prop:propulsion/rig/out/rig.json#stand.friction_frac|pct|2}} and a root-sum-square thrust uncertainty of {{j:prop:propulsion/rig/out/rig.json#thrust_uncert_N.rss|x|1}} N ({{j:prop:propulsion/rig/out/rig.json#thrust_uncert_N.rss_frac|pct|2}} of full scale). The jet hazard zone behind the stand is {{j:prop:propulsion/rig/out/rig.json#hazard.recommended_blast_zone_m|m|0}} for a jet speed of {{j:prop:propulsion/rig/out/rig.json#hazard.V_jet_ms|ms|0}}. Phase A (sea-level static, about ${{j:prop:propulsion/rig/out/costs.json#phaseA|x|0}}) calibrates thrust, EGT offset and fuel flow; Phase B (face conditions that simulate flight, rented air, about ${{j:prop:propulsion/rig/out/costs.json#phaseB_ex_B06|x|0}} excluding the 130 kW high-speed point at an assumed ${{j:prop:propulsion/rig/out/costs.json#B06|x|0}}) reproduces the B-points below.
-
-| Point | Condition | Face total temperature | Predicted gross thrust | Probe EGT |
-|---|---|---|---|---|
-| B2 | M0.9, 13.1 kft | {{j:prop:propulsion/deck/rig_predictions.json#rig.0.Tt|x|0}} K | {{j:prop:propulsion/deck/rig_predictions.json#rig.0.F|N|0}} | {{j:prop:propulsion/deck/rig_predictions.json#rig.0.egt|x|0}} °C |
-| B3 | M1.02, 16.4 kft | {{j:prop:propulsion/deck/rig_predictions.json#rig.1.Tt|x|0}} K | {{j:prop:propulsion/deck/rig_predictions.json#rig.1.F|N|0}} | {{j:prop:propulsion/deck/rig_predictions.json#rig.1.egt|x|0}} °C |
-| B4 | M1.1, 16.4 kft | {{j:prop:propulsion/deck/rig_predictions.json#rig.2.Tt|x|0}} K | {{j:prop:propulsion/deck/rig_predictions.json#rig.2.F|N|0}} | {{j:prop:propulsion/deck/rig_predictions.json#rig.2.egt|x|0}} °C |
-| B5 | M1.1, 13.1 kft | {{j:prop:propulsion/deck/rig_predictions.json#rig.3.Tt|x|0}} K | {{j:prop:propulsion/deck/rig_predictions.json#rig.3.F|N|0}} | {{j:prop:propulsion/deck/rig_predictions.json#rig.3.egt|x|0}} °C |
-| B6 | M1.2, 13.1 kft | {{j:prop:propulsion/deck/rig_predictions.json#rig.4.Tt|x|0}} K | {{j:prop:propulsion/deck/rig_predictions.json#rig.4.F|N|0}} | {{j:prop:propulsion/deck/rig_predictions.json#rig.4.egt|x|0}} °C |
-| B7 | M1.2, 9.8 kft | {{j:prop:propulsion/deck/rig_predictions.json#rig.5.Tt|x|0}} K | {{j:prop:propulsion/deck/rig_predictions.json#rig.5.F|N|0}} | {{j:prop:propulsion/deck/rig_predictions.json#rig.5.egt|x|0}} °C |
-
-Each result is marked PASS (within 8 % thrust and 5 % flow), AMBER (8 to 12 %) or RED (above 12 %, or the controller trims rpm) (rule from propulsion/rig markdown section 6). Decisions that follow, from the threshold table in section 6.4: static thrust below 1,045 N (5 % under data sheet) means recalibrate the deck and rerun T/D; a gross-thrust shortfall beyond the tolerated percentage at the design altitude means raising the test altitude or a larger engine; a probe EGT limit that effectively sits under 695 °C at 13.1 kft means moving the dash above 16.4 kft or reducing drag; surge at B5 to B8 means a bleed or ramp inlet.
-
-::fig prop:propulsion/rig/figs/fig1_stand_elevation.png | Thrust stand elevation with load cells and shroud. | propulsion/rig (PR #82)
-::fig prop:propulsion/rig/figs/fig6_TD_thresholds.png | Decision thresholds: thrust shortfall and EGT cap against T/D. | propulsion/rig (PR #82)
-::fig prop:propulsion/rig/figs/fig3_daq_schematic.png | Data acquisition schematic. | propulsion/rig (PR #82)
-
-## 6.8 Dash-only afterburner (reheat) option
-
-Heat addition downstream of the turbine raises the total temperature from <i>T<sub>t5</sub></i> to <i>T<sub>t7</sub></i>. If the nozzle throat opens in proportion so that the turbine still sees the same back pressure (<i>p<sub>t7</sub>A<sub>8</sub>/√T<sub>t7</sub></i> = constant mass flow), the exit velocity scales as <i>√T<sub>t7</sub></i> and the thrust ratio follows
-
-$$ \frac{F_{ab}}{F_{dry}} \approx \sqrt{\frac{T_{t7}}{T_{t5}}}\ \frac{p_{t7}}{p_{t5}} \qquad \text{(gross thrust, nozzle opened to hold the turbine back pressure)} $$
-
-Heat addition in a constant-area duct at Mach <i>M</i> follows Rayleigh flow, which relates the total temperature and total pressure to their values at thermal choking (<i>M</i> = 1):
+Heat addition in the constant-area duct follows Rayleigh flow, which sets the total-pressure penalty of burning at the flameholder Mach number M:
 
 $$ \frac{T_t}{T_t^*} = \frac{(\gamma+1)M^2\left[2+(\gamma-1)M^2\right]}{(1+\gamma M^2)^2}, \qquad \frac{p_t}{p_t^*} = \frac{\gamma+1}{1+\gamma M^2}\left[\frac{2}{\gamma+1}\left(1+\frac{\gamma-1}{2}M^2\right)\right]^{\gamma/(\gamma-1)} $$
 
-The total-pressure ratio is the Rayleigh-flow loss plus a 6 % cold (friction and flameholder) loss [@Shapiro; @Mattingly]; at M1.1 and 13.1 kft and 1550 K the reheat thread gets p<sub>t7</sub>/p<sub>t5</sub> = {{j:prop:propulsion/reheat/out/reheat.json#cases.58.pt7_pt5|x|2}} at a duct Mach number of 0.35 at the flameholder. The extra fuel flow depends on burner efficiency <i>η<sub>b</sub></i> and the temperature rise. The reheat workstream models an 8-petal iris nozzle, a V-gutter flameholder and a 20 s heat-sink liner, with ceramic-board hot face and a 0.3 mm IN625 shell [@TJ90Reheat].
+[@Shapiro; @AndersonCF]. The sizing at 9 km has the flame holder at Mach {{j:ceng:customengine/out/p550.json#geo.9000.M1|x|2}} and the burner exit at {{j:ceng:customengine/out/p550.json#geo.9000.M2|x|2}}; burner entry total pressure p<sub>t5</sub> is {{j:ceng:customengine/out/p550.json#geo.9000.pt5_kPa|x|0}} kPa and exit p<sub>t7</sub> {{j:ceng:customengine/out/p550.json#geo.9000.pt7_kPa|x|0}} kPa (the burner pressure is about sea-level, 1.0 to 1.3 bar; the customengine report corrects its own earlier 0.85 bar estimate). The point of the Rayleigh curve is that the pressure loss is small as long as the duct Mach number is held near 0.35 and grows steeply as the flow approaches thermal choking.
 
-| Case: M1.1, 13.1 kft | Dry | T<sub>t7</sub> 1400 K | T<sub>t7</sub> 1550 K | T<sub>t7</sub> 1700 K |
-|---|---|---|---|---|
-| Net thrust (η<sub>b</sub> 0.8) | {{j:prop:propulsion/reheat/out/reheat.json#cases.55.F_dry|N|0}} | {{j:prop:propulsion/reheat/out/reheat.json#cases.55.F_wet|N|0}} | {{j:prop:propulsion/reheat/out/reheat.json#cases.58.F_wet|N|0}} | {{j:prop:propulsion/reheat/out/reheat.json#cases.61.F_wet|N|0}} |
-| Thrust ratio | 1.00 | {{j:prop:propulsion/reheat/out/reheat.json#cases.55.ratio|x|2}} | {{j:prop:propulsion/reheat/out/reheat.json#cases.58.ratio|x|2}} | {{j:prop:propulsion/reheat/out/reheat.json#cases.61.ratio|x|2}} |
-| T/D (Rev E drag) | {{j:prop:propulsion/reheat/out/reheat.json#cases.55.TD_dry|x|2}} | {{j:prop:propulsion/reheat/out/reheat.json#cases.55.TD_wet|x|2}} | {{j:prop:propulsion/reheat/out/reheat.json#cases.58.TD_wet|x|2}} | {{j:prop:propulsion/reheat/out/reheat.json#cases.61.TD_wet|x|2}} |
-| Reheat fuel flow, kg/s | 0 | {{j:prop:propulsion/reheat/out/reheat.json#cases.55.mf_ab|x|3}} | {{j:prop:propulsion/reheat/out/reheat.json#cases.58.mf_ab|x|3}} | {{j:prop:propulsion/reheat/out/reheat.json#cases.61.mf_ab|x|3}} |
+::gen p550.reheat_theory | Left: ideal gross-thrust trend √(T_t7/T_t5) against reheat temperature with the P550 deck's wet/dry ratios; right: Rayleigh heat addition with the flameholder and burner-exit Mach numbers of the 9 km design. | ceng:customengine/out/p550.json (geo), p550b.json
 
-::gen prop.reheat | Left: wet T/D and thrust ratio against reheat temperature at M1.1 and 13.1 kft for three burner efficiencies. Right: module hardware mass stack plus 20 s of fuel. | propulsion/reheat/out/reheat.json, mass.json (PR #82)
+| P550 reheat cycle point, M1.1, 2000 K (customengine sizing) | 8 km | 9 km | 10 km |
+|---|---:|---:|---:|
+| Core air flow, kg/s | {{j:ceng:customengine/out/p550.json#geo.8000.md|x|2}} | {{j:ceng:customengine/out/p550.json#geo.9000.md|x|2}} | {{j:ceng:customengine/out/p550.json#geo.10000.md|x|2}} |
+| T<sub>t5</sub>, K | {{j:ceng:customengine/out/p550.json#geo.8000.Tt5|x|0}} | {{j:ceng:customengine/out/p550.json#geo.9000.Tt5|x|0}} | {{j:ceng:customengine/out/p550.json#geo.10000.Tt5|x|0}} |
+| p<sub>t5</sub>, kPa | {{j:ceng:customengine/out/p550.json#geo.8000.pt5_kPa|x|0}} | {{j:ceng:customengine/out/p550.json#geo.9000.pt5_kPa|x|0}} | {{j:ceng:customengine/out/p550.json#geo.10000.pt5_kPa|x|0}} |
+| Nozzle pressure ratio | {{j:ceng:customengine/out/p550.json#geo.8000.NPR|x|2}} | {{j:ceng:customengine/out/p550.json#geo.9000.NPR|x|2}} | {{j:ceng:customengine/out/p550.json#geo.10000.NPR|x|2}} |
+| Wet/dry thrust ratio | {{j:ceng:customengine/out/p550.json#geo.8000.ratio|x|2}} | {{j:ceng:customengine/out/p550.json#geo.9000.ratio|x|2}} | {{j:ceng:customengine/out/p550.json#geo.10000.ratio|x|2}} |
+| Reheat fuel flow, kg/s | {{j:ceng:customengine/out/p550.json#geo.8000.mf_ab|x|4}} | {{j:ceng:customengine/out/p550.json#geo.9000.mf_ab|x|4}} | {{j:ceng:customengine/out/p550.json#geo.10000.mf_ab|x|4}} |
+| Reheat SFC, kg/N/h | {{j:ceng:customengine/out/p550.json#geo.8000.sfc_wet|x|3}} | {{j:ceng:customengine/out/p550.json#geo.9000.sfc_wet|x|3}} | {{j:ceng:customengine/out/p550.json#geo.10000.sfc_wet|x|3}} |
 
-Mass and cost, against the baseline: the module weighs {{j:prop:propulsion/reheat/out/mass.json#gross|kg|2}} gross and {{j:prop:propulsion/reheat/out/mass.json#net_vs_dry_shroud|kg|2}} net of the 0.50 kg dry shroud it replaces, plus {{j:prop:propulsion/reheat/out/mass.json#fuel_20s_kg|kg|2}} of fuel for 20 s, {{j:prop:propulsion/reheat/out/mass.json#total_with_fuel|kg|2}} in all; the parts list totals about $1,100 (source: propulsion/reheat markdown section 5). The F.2 Monte-Carlo puts P(T/D ≥ 1) at {{j:base:analysis/revF2_mc_sens.json#dash_dry_vs_reheat.reheat_P_TD_ge_1|pct|0}} with reheat against {{j:base:analysis/revF2_mc_sens.json#dash_dry_vs_reheat.dry_P_TD_ge_1|pct|0}} dry, for a {{j:base:analysis/revF2_mc_sens.json#dash_dry_vs_reheat.reheat_penalty_kg|kg|1}} mass penalty. Mass is already over the rule ({{f2.mass.total}} bill against 55 lb), so reheat buys dash margin and does not help the mass problem. Three numbers need the rig: burner efficiency, flameholder stability at a duct Mach number of 0.35 and liner life (reheat plan R0 to R6). The reheat thread treats a bare liner as non-viable (it reaches about 1,500 K in 10 s whatever its thickness); the ceramic hot face is what keeps the shell below its limit for 20 s.
+**Burner sizing.** The mean duct speed is {{j:ceng:customengine/out/p550.json#burner.u_mean|x|0}} m/s, so a 0.70 m burner gives a residence time of about 2.0 ms and the assumed burner efficiency of 0.80 is for that short stay; 3.5 ms would need 1.24 m (hand-typed from REPORT_P550_PRELIM.md section 4.2). The equivalence ratio is 0.89 at 2000 K, 0.77 at 1800 K and 0.62 at 1550 K, so lean blow-out margin falls as the burner runs cooler, one reason the design point stays at 2000 K (same source, section 0). The gutter blockage is {{j:ceng:customengine/out/p550.json#flameholder.blockage|pct|0}}; the reheat fuel is {{j:ceng:customengine/out/p550.json#fuel.flow_L_min|x|1}} L/min from its own pump (the engine's pump and controller are not rated for it).
 
-::fig prop:propulsion/reheat/figs/fig_r1_ratio.png | Reheat thrust ratio against reheat temperature and efficiency. | propulsion/reheat (PR #82)
-::fig prop:propulsion/reheat/figs/fig_r2_thermal.png | Liner wall transient for ceramic and bare shells. | propulsion/reheat (PR #82)
-::fig prop:propulsion/reheat/figs/fig_r3_section.png | Reheat module section. | propulsion/reheat (PR #82)
+**What the gain depends on.** The model's wet/dry gain is checked two ways in the customengine report. A closed-form fully expanded jet with the same flow and burner pressure loss gives 1.50 against 1.56 from the deck, which confirms the order but shares the 0.8 efficiency assumption; and published gains are above the model, J85-GE-5 1.44 measured against 1.22 to 1.45 modelled and the M-DOT TJ-90 dump afterburner 1.57 measured (that test also injected water-methanol) [@TJ90Reheat] (hand-typed from REPORT_P550_PRELIM.md section 3.2). The Monte-Carlo of section 12 samples a realisation factor (triangular 0.75, 0.92, 1.08) on the cycle gain because none of this is validated for this module.
 
-## 6.9 Propulsion mass
+## 6.5 Nozzle area scheduling
 
-The engine group is {{f2.mass.engine}} in the F.2 bill for an 11 kg engine that already includes ECU, pumps, solenoids, filter and starter (JetCat data sheet), so no accessory is double counted. The propulsion thread's bottom-up hot-section design is 1.19 kg against 1.80 kg of bill rows; the F.2 bill already carries the engine group at {{j:prop:propulsion/weight/out/weight.json#engine_group.new_group_kg|kg|2}} per that study. A weigh-on-receipt risk of 0.35 to 0.6 kg stays if the unit weighs 11.35 to 11.6 kg (2024 table). The fuel and tank are in section 15.
+The nozzle is choked when the pressure ratio exceeds the critical value ((γ+1)/2)<sup>γ/(γ−1)</sup>, about 1.85 for hot gas. The mass flow through the throat is then
 
-::fig prop:propulsion/weight/figs/fig_w1_tornado_td.png | Propulsion thread tornado of T/D. | propulsion/weight (PR #82)
-::fig prop:propulsion/weight/figs/fig_w4_tank.png | Tank volume options against the mission need (see section 15). | propulsion/weight (PR #82)
+$$ \dot m = \frac{p_{t}A_8}{\sqrt{T_{t}}}\sqrt{\frac{\gamma}{R}}\left(\frac{2}{\gamma+1}\right)^{\frac{\gamma+1}{2(\gamma-1)}} $$
 
-::open Engine length 0.444 m (JetCat 2024 table) against 0.55 m modelled; engine exit and shroud geometry must be measured on the real engine (rig step A0).
-::open The vendor envelope is M0.9; the dash is at M1.02 to M1.2. Inlet recovery, ECU behaviour at the higher face temperature and surge are untested (rig Q4, Q5, Q8).
-::open Rev E inlet and nozzle chapter below is flagged stale until rerun on the Rev F pod and fuselage.
+so with the turbine back pressure to be unchanged when the exhaust total temperature rises from T<sub>t5</sub> to T<sub>t7</sub>, the throat must open in proportion to the corrected flow:
+
+$$ \frac{A_8^{wet}}{A_8^{dry}} \approx \frac{\dot m_{wet}}{\dot m_{dry}}\sqrt{\frac{T_{t7}}{T_{t5}}}\,\frac{p_{t5}}{p_{t7}} $$
+
+At the 9 km design point the model sizes the throat at {{j:ceng:customengine/out/p550.json#geo.9000.A8_dry_cm2|x|1}} cm² dry (diameter {{j:ceng:customengine/out/p550.json#geo.9000.D8d_mm|x|1}} mm) and {{j:ceng:customengine/out/p550.json#geo.9000.A8_wet_cm2|x|1}} cm² wet ({{j:ceng:customengine/out/p550.json#geo.9000.D8w_mm|x|1}} mm), an area ratio of {{j:ceng:customengine/out/p550.json#geo.9000.area_ratio|x|2}}. The nozzle pressure ratio is {{j:ceng:customengine/out/p550.json#geo.9000.NPR|x|2}}, well above critical, so the nozzle stays choked in both states.
+
+::gen p550.nozzle | Dry and wet throat area (left) and nozzle pressure ratio with wet/dry thrust (right) at the 8, 9 and 10 km design points. | ceng:customengine/out/p550.json
+
+**Schedule options.** A throat sized for reheat but left fixed loses {{j:ceng:customengine/out/p550g.json#fixed_nozzle_dry_loss_M1p1_9km.loss|pct|0}} of dry net thrust at Mach 1.1 and 9 km, so the climb is slower and costs fuel; a two-position nozzle on a servo works but is heavy; the Rev G choice is a one-shot nozzle, a spring-loaded petal ring released by a servo latch before reheat and reset on the ground, which saves about 0.15 kg against the servo (REPORT_P550_G0.md section 1) and costs nothing in flight. The schedule is open before reheat and closes the chain of events in the controller: engine at dash rpm, igniter on, fuel valve to 25 %, light-off confirmed by duct pressure rise and a T<sub>t7</sub> thermocouple, ramp to full in 1.5 s, the nozzle following the fuel flow with 0.3 s of lag to avoid a surge. The total sequence to full thrust is {{j:ceng:customengine/decks/p550_transients.json#reheat_light_off_s.total_to_full_thrust|x|1}} s and the rpm spool-up for the rating is {{j:ceng:customengine/decks/p550_transients.json#rating_spool_up_s|x|1}} s (design values, ASSUMED, to be measured on the stand). A convergent-divergent nozzle was rejected: the ideal expansion from the choked state at NPR 3.28 (exit Mach {{j:ceng:customengine/out/p550g.json#cd_nozzle.Me|x|2}}) gains only {{j:ceng:customengine/out/p550g.json#cd_nozzle.gross_gain_pct|x|1}} % gross and {{j:ceng:customengine/out/p550g.json#cd_nozzle.net_gain_pct|x|1}} % net and needs length and mass.
+
+## 6.6 Rating uplift: the 6 % rpm rating
+
+A turbine engine's thrust rises with rotor speed roughly as F ∝ N<sup>k</sup>. The customengine study uses k of 2.6 to 3.5 (the deck: thrust × (1+n)<sup>3.0</sup>, fuel × (1+n)<sup>3.2</sup>, exponents ASSUMED), so a 6 % rating is worth about 1.17 to 1.22 in static thrust, and the Rev G chain uses a conservative ×1.12 (REV_G0.md). Rotor stress rises as N², and the turbine inlet temperature must rise to hold the cycle, so the price is burst margin and blade life.
+
+$$ \sigma_{hub} \propto \rho\,U_{tip}^2 \;\Rightarrow\; \frac{\sigma(N(1+n))}{\sigma(N)} = (1+n)^2, \qquad P = T\,(C+\log_{10} t) \ \text{(Larson-Miller)} $$
+
+[@LarsonMiller1952]. The assumed hub stress (0.4 ρU<sub>tip</sub>², tip speed 521 m/s from the first report's compressor sizing, 0.9 × UTS as the burst criterion) is a screening guess and the wheel material of the P550 is not in the published documents. The crude margins on speed at +6 % (hand-typed from REPORT_P550_DERISK.md TBL 3.1, the same values as <code>p550d.json</code>) are 1.26 for a titanium wheel, 1.10 for 2618 aluminium and 1.06 for an Inconel hot wheel, against 1.20 on speed for certified engines.
+
+::gen p550.rating | Left: thrust ratio against rating for the study's exponent range, with the deck's +6 % point and the Rev G chain value. Right: crude burst margin on speed against rating for three wheel materials. | ceng:customengine/out/p550d.json (burst), decks/p550_thrust_fuel.csv
+
+Life: with a 100 h blade life at 1200 K as the Larson-Miller reference (C = 20, ASSUMED) the +6 % rating with +85 K EGT gives about 3.5 h of blade life, about 630 dashes of 20 s, so the turbine is a consumable with a count limit (about 40 dashes plus an inspection) and burst margin, not creep, is the limiting evidence; +8 % would cost 115 K and about 1.2 h (hand-typed from REPORT_P550_PRELIM.md section 3.4 and REPORT_P550_DERISK.md section 3). If the wheel is aluminium the rating is capped at 4 % and the dash falls (6.8).
+
+**Own controller.** The stock controller is locked and may not be queried, so the rating needs an own controller of commercial parts: an engine board (rpm, EGT, pump, start sequence, limits) and a reheat board (fuel valve, spark, nozzle servo, bleed valve, burn-through sensor), sharing a watchdog and a hard overspeed trip wired outside the software (a comparator on the rpm pulse chain cuts the fuel valve). The rating schedule raises the rpm limit by 6 % and the EGT limit by 85 K only when reheat is armed above Mach 0.80 and for at most 45 s, then ramps back (REPORT_P550_DERISK.md section 3). The open risk is whether the P550's sensors, start sequence and pump can be driven by an aftermarket controller at all; a bench spin-up on the first sacrificial engine decides it.
+
+## 6.7 Altitude lapse: why 8 to 9 km
+
+At fixed Mach, dynamic pressure is q = ½ γ p M², so drag is proportional to static pressure p. Turbine thrust follows density to a power below one, F ∝ (ρ/ρ₀)<sup>n</sup> with n of 0.7 to 0.8 [@Mattingly; @WalshFletcher], and the reheat gain grows slightly with altitude because the burner entry state shifts. Because p falls faster with height than ρ<sup>0.75</sup> in the troposphere (the standard atmosphere is from [@USStdAtm1976]), T/D rises with altitude until the engine runs short of air or loses Reynolds index. The deck at Mach 1.05 shows the effect of that loss: the dry thrust falls with altitude along the full-loss column faster than along the no-loss one.
+
+::gen p550.alt_lapse | Thrust at Mach 1.05 relative to sea level against altitude (deck columns) with the textbook ρ^0.75 lapse and the static-pressure fall that drag follows. | ceng:customengine/decks/p550_thrust_fuel.csv, ISA
+
+::gen p550.lapse | P550 installed thrust against Mach at 8 and 9 km for the deck columns (dry, dry with full Reynolds loss, 6 % rating, reheat 2000 K without and with rating), with the Rev G.1 deterministic drag at Mach 1.02, 1.05 and 1.10. | ceng:customengine/decks/p550_thrust_fuel.csv; engine_survey/out/revG_mc.json
+
+| Rev G.1 deterministic point (engine_survey/out/revG_mc.json) | Thrust | Drag | T/D |
+|---|---:|---:|---:|
+| M1.05, 8 km | {{j:base:engine_survey/out/revG_mc.json#dash.1.05_8000.T_det|N|0}} | {{j:base:engine_survey/out/revG_mc.json#dash.1.05_8000.D_det|N|0}} | {{j:base:engine_survey/out/revG_mc.json#dash.1.05_8000.td_p50|x|2}} (sampled median) |
+| M1.05, 9 km | {{j:base:engine_survey/out/revG_mc.json#dash.1.05_9000.T_det|N|0}} | {{j:base:engine_survey/out/revG_mc.json#dash.1.05_9000.D_det|N|0}} | {{j:base:engine_survey/out/revG_mc.json#dash.1.05_9000.td_p50|x|2}} |
+| M1.05, 10 km | {{j:base:engine_survey/out/revG_mc.json#dash.1.05_10000.T_det|N|0}} | {{j:base:engine_survey/out/revG_mc.json#dash.1.05_10000.D_det|N|0}} | {{j:base:engine_survey/out/revG_mc.json#dash.1.05_10000.td_p50|x|2}} |
+
+The close-out report's reading is that, with the physical Reynolds loss, T/D is flat from 7 to 10 km (1.18 to 1.20 at n = 0.2) and the altitude has almost no dash benefit above 8 km, which is why it recommends flying 7 to 8 km; the Rev G.1 dash probability at 10 km ({{g.pdash.1p05.h10}}) is indeed no better than at 8 km ({{g.pdash.1p05.h8}}) at Mach 1.05 (section 12).
+
+## 6.8 Dash probability against temperature, rating and gain
+
+The customengine preliminary study maps P(dash) against reheat temperature and rating at Mach 1.1 (the earlier target) and 9 km. It is a Monte-Carlo with 400 engine draws; the points are 1300, 1400, 1550, 1800 and 2000 K.
+
+::gen p550.dash_vs_T | P(T/D ≥ 1) at Mach 1.1 and 9 km against reheat temperature for four ratings; 90 % dashed. | ceng:customengine/out/p550.json (grid)
+
+| Rating | 1550 K | 1800 K | 2000 K |
+|---|---:|---:|---:|
+| none | {{j:ceng:customengine/out/p550.json#grid.1550_0.0.p.9000|pct|0}} | {{j:ceng:customengine/out/p550.json#grid.1800_0.0.p.9000|pct|0}} | {{j:ceng:customengine/out/p550.json#grid.2000_0.0.p.9000|pct|0}} |
+| +4 % | {{j:ceng:customengine/out/p550.json#grid.1550_0.04.p.9000|pct|0}} | {{j:ceng:customengine/out/p550.json#grid.1800_0.04.p.9000|pct|0}} | {{j:ceng:customengine/out/p550.json#grid.2000_0.04.p.9000|pct|0}} |
+| +6 % | {{j:ceng:customengine/out/p550.json#grid.1550_0.06.p.9000|pct|0}} | {{j:ceng:customengine/out/p550.json#grid.1800_0.06.p.9000|pct|0}} | {{j:ceng:customengine/out/p550.json#grid.2000_0.06.p.9000|pct|0}} |
+| +8 % | {{j:ceng:customengine/out/p550.json#grid.1550_0.08.p.9000|pct|0}} | {{j:ceng:customengine/out/p550.json#grid.1800_0.08.p.9000|pct|0}} | {{j:ceng:customengine/out/p550.json#grid.2000_0.08.p.9000|pct|0}} |
+
+Reading: a cooler design point does not pay for a single P550; the range that matters is 1800 to 2000 K, and at 2000 K the answer is set by the rating. With a 6 % rating the coolest temperature that clears 90 % at 9 km is about 1950 K (interpolated), and with 8 % about 1800 K; the design stays at 2000 K, throttled back in flight, because 1950 K has no margin. The study's Mach 1.1 target was then replaced by Mach 1.05 (project-owner choice, supported by the measurement margin below).
+
+**Thrust margin options without vendor involvement.** The follow-up report (REPORT_P550_G0.md, 0.7 m hardware, Reynolds weights none/mid/full) compares an 8 % rating, a 2100 K reheat (gain × 1.10 with a 5 % efficiency loss, ASSUMED), a convergent-divergent nozzle (+3 % net, ASSUMED half the ideal; +1 % realistic) and a lower 4 % rating.
+
+::gen p550.options | P(T/D ≥ 1) at Mach 1.05 for each thrust-margin option at 8 and 9 km: bar from the full to the no Reynolds-loss weight, dot at mid. | ceng:customengine/out/p550g.json (thrust_options)
+
+| Option, M1.05 | 8 km none / mid / full | 9 km none / mid / full |
+|---|---|---|
+| 6 % rating, 2000 K (design) | {{j:ceng:customengine/out/p550g.json#thrust_options.6 % rating, 2000 K (G.0 design).0.0.8000|pct|0}} / {{j:ceng:customengine/out/p550g.json#thrust_options.6 % rating, 2000 K (G.0 design).0.5.8000|pct|0}} / {{j:ceng:customengine/out/p550g.json#thrust_options.6 % rating, 2000 K (G.0 design).1.0.8000|pct|0}} | {{j:ceng:customengine/out/p550g.json#thrust_options.6 % rating, 2000 K (G.0 design).0.0.9000|pct|0}} / {{j:ceng:customengine/out/p550g.json#thrust_options.6 % rating, 2000 K (G.0 design).0.5.9000|pct|0}} / {{j:ceng:customengine/out/p550g.json#thrust_options.6 % rating, 2000 K (G.0 design).1.0.9000|pct|0}} |
+| 8 % rating, 2000 K | {{j:ceng:customengine/out/p550g.json#thrust_options.8 % rating, 2000 K.0.0.8000|pct|0}} / {{j:ceng:customengine/out/p550g.json#thrust_options.8 % rating, 2000 K.0.5.8000|pct|0}} / {{j:ceng:customengine/out/p550g.json#thrust_options.8 % rating, 2000 K.1.0.8000|pct|0}} | {{j:ceng:customengine/out/p550g.json#thrust_options.8 % rating, 2000 K.0.0.9000|pct|0}} / {{j:ceng:customengine/out/p550g.json#thrust_options.8 % rating, 2000 K.0.5.9000|pct|0}} / {{j:ceng:customengine/out/p550g.json#thrust_options.8 % rating, 2000 K.1.0.9000|pct|0}} |
+| 4 % rating, 2000 K | {{j:ceng:customengine/out/p550g.json#thrust_options.4 %, 2000 K.0.0.8000|pct|0}} / {{j:ceng:customengine/out/p550g.json#thrust_options.4 %, 2000 K.0.5.8000|pct|0}} / {{j:ceng:customengine/out/p550g.json#thrust_options.4 %, 2000 K.1.0.8000|pct|0}} | {{j:ceng:customengine/out/p550g.json#thrust_options.4 %, 2000 K.0.0.9000|pct|0}} / {{j:ceng:customengine/out/p550g.json#thrust_options.4 %, 2000 K.0.5.9000|pct|0}} / {{j:ceng:customengine/out/p550g.json#thrust_options.4 %, 2000 K.1.0.9000|pct|0}} |
+
+The customengine "mid" figure of 96 to 98 % for the design row is not the package number: it uses the customengine drag and mass model. The Rev G.1 Monte-Carlo, with its own bill and drag, gives {{g.pdash.1p05.h8}} at 8 km and {{g.pdash.1p05.h9}} at 9 km averaged over the Reynolds weight (section 12). Both are reported, and the difference is listed as a conflict in 6.12.
+
+**Measurement margin.** The Boom rule requires Mach above 1.0 net of measurement uncertainty. The customengine target study (REPORT_P550_TARGETS.md section 3, all ASSUMED) budgets 1σ errors of 0.015 for the pitot-static system, 0.007 for air temperature, 0.030 for a single GNSS run against an 8 m/s wind forecast error, 0.007 for the mean of two reciprocal runs and 0.002 for GNSS speed. The combined 1σ values are {{j:ceng:customengine/out/p550c.json#meas.rss_pitot_run|x|3}} (pitot run), {{j:ceng:customengine/out/p550c.json#meas.rss_gnss_single|x|3}} (GNSS single run) and {{j:ceng:customengine/out/p550c.json#meas.rss_gnss_recip|x|3}} (GNSS mean of reciprocal runs), so a 2σ margin above 1.0 needs about 0.033, 0.061 and 0.021. A Mach 1.05 target clears every method; Mach 1.03 only the reciprocal-mean and pitot methods, and a five-second hold needs the whole window above the margin, so the engine must produce the target for 5 s, not 1 s. The report names a separate M&V protocol requiring indicated Mach of at least 1.02 as reported but not retrieved, so it is unverified.
+
+::gen p550.meas | Left: 1σ Mach error budget (assumed). Right: 2σ margin each measurement method needs above Mach 1.0, with the Mach 1.03 and 1.05 targets. | ceng:customengine/out/p550c.json
+
+## 6.9 De-risk plan: the two bench-test gates
+
+Everything rests on two numbers that are modelled and not measured: the reheat gain (burner efficiency and total-pressure loss at 1.0 to 1.3 bar) and the 6 % rating. The customengine de-risk study (REPORT_P550_DERISK.md) puts a value on each.
+
+::gen p550.derisk_map | Joint probability of dash and MTOW ≤ 25 kg at Mach 1.05 and 9 km against reheat-gain scale (burner efficiency / 0.80) and the rating actually realised, with the go and stop thresholds. | ceng:customengine/out/p550d.json (joint_M105_9km)
+
+| Gain scale | no rating | +2 % | +4 % | +6 % |
+|---|---:|---:|---:|---:|
+| 0.8 | {{j:ceng:customengine/out/p550d.json#joint_M105_9km.0.8.0.0|pct|0}} | {{j:ceng:customengine/out/p550d.json#joint_M105_9km.0.8.0.02|pct|0}} | {{j:ceng:customengine/out/p550d.json#joint_M105_9km.0.8.0.04|pct|0}} | {{j:ceng:customengine/out/p550d.json#joint_M105_9km.0.8.0.06|pct|0}} |
+| 0.9 | {{j:ceng:customengine/out/p550d.json#joint_M105_9km.0.9.0.0|pct|0}} | {{j:ceng:customengine/out/p550d.json#joint_M105_9km.0.9.0.02|pct|0}} | {{j:ceng:customengine/out/p550d.json#joint_M105_9km.0.9.0.04|pct|0}} | {{j:ceng:customengine/out/p550d.json#joint_M105_9km.0.9.0.06|pct|0}} |
+| 1.0 (model) | {{j:ceng:customengine/out/p550d.json#joint_M105_9km.1.0.0.0|pct|0}} | {{j:ceng:customengine/out/p550d.json#joint_M105_9km.1.0.0.02|pct|0}} | {{j:ceng:customengine/out/p550d.json#joint_M105_9km.1.0.0.04|pct|0}} | {{j:ceng:customengine/out/p550d.json#joint_M105_9km.1.0.0.06|pct|0}} |
+| 1.2 | {{j:ceng:customengine/out/p550d.json#joint_M105_9km.1.2.0.0|pct|0}} | {{j:ceng:customengine/out/p550d.json#joint_M105_9km.1.2.0.02|pct|0}} | {{j:ceng:customengine/out/p550d.json#joint_M105_9km.1.2.0.04|pct|0}} | {{j:ceng:customengine/out/p550d.json#joint_M105_9km.1.2.0.06|pct|0}} |
+
+The study's mass distribution is fixed at its own value (P(≤ 25 kg) {{j:ceng:customengine/out/p550d.json#p25_30s|pct|0}} with a 30 s reheat hardware budget), so only the shape of the table, not its absolute level, carries over to the Rev G.1 bill.
+
+**Thresholds** (hand-typed from REPORT_P550_DERISK.md section 1): go if gain scale ≥ 0.9 (burner efficiency ≥ 0.72) with +6 % realised; amber for 0.8 to 0.9 (efficiency 0.64 to 0.72), where every rating point is needed; stop below 0.8. A realised 4 % rating needs gain scale 1.0 to hold about 79 %; no rating needs a gain scale of 1.3, which no data in hand supports.
+
+**Gate A: burner test on a throttled-inlet static stand.** At 9 km and Mach 1.1 the engine inlet total temperature is about 285 K, close to a 288 K ground day, and burner pressure is 1.0 to 1.3 bar, about ambient. A sea-level static test with a throttled inlet (bellmouth and butterfly throttle, inlet total pressure about 0.64 bar, 0.45 bar for the Mach 0.8 light-off case) therefore puts the engine at the same corrected state and the burner at flight pressure, temperature, mass flow and velocity. It does not copy the nozzle pressure ratio (about 1.1 to 1.2 on the stand against 3.3 in flight), so it measures the burner, not flight thrust; the flight gain is recomputed from the measured efficiency and pressure loss. The predicted number to compare against is the model on the stand: dry {{j:ceng:customengine/out/p550d.json#ground_ratio.F_dry|N|0}}, wet {{j:ceng:customengine/out/p550d.json#ground_ratio.F_wet|N|0}}, a wet/dry ratio of {{j:ceng:customengine/out/p550d.json#ground_ratio.ratio|x|2}} against {{j:ceng:customengine/out/p550d.json#ground_ratio.flight_ratio_deck|x|2}} in flight (closed form, valid only to its assumptions). An unthrottled sea-level run has about twice the flight burner pressure and mass flow (the same wet throat is choked at sea level) and is a worse case for thermal load and a different case for blow-out.
+
+| Measurement (hand-typed from REPORT_P550_DERISK.md section 2) | Device | Range / accuracy |
+|---|---|---|
+| Thrust | load cell on flexure stand | 1,000 N, ±0.25 % |
+| Inlet total pressure | 4-probe rake | 0 to 150 kPa, ±0.25 % |
+| Burner p<sub>t5</sub>, p<sub>t7</sub> | wall taps and Kiel probes | 0 to 400 kPa, ±0.25 % |
+| T<sub>t5</sub> | 4 type-K thermocouples | to 1,250 K |
+| T<sub>t7</sub> | 4-point type B or S rake, radiation corrected | to 2,100 K, ±40 K |
+| Fuel flow, core and reheat | two turbine meters | ±1 % |
+| Wall temperatures | 12 thermocouples | to 1,400 K |
+| Dynamic pressure at flameholder | 5 kHz piezo | screech and rumble |
+| rpm, EGT, vibration | pick-up, 2 accelerometers, 150 kHz | blade-pass line |
+
+With T<sub>t7</sub> uncertain by ±40 K on a rise of about 870 K and fuel flow ±1 %, burner efficiency is good to about ±0.05, smaller than the go/amber band (0.72 against 0.64).
+
+| Test (REPORT_P550_DERISK.md section 2) | Points | Pass |
+|---|---|---|
+| Light-off | 20 lights at 0.45, 0.55, 0.65, 0.75 bar | 20 of 20, lit within 1 s |
+| Stability map | equivalence ratio 0.3 to 0.9, 0.55 and 0.64 bar | no blow-out above 0.45; screech < 3 % of p<sub>t7</sub> |
+| Gain | full reheat at 0.64 bar, 3 repeats | burner efficiency ≥ 0.72 (go), 0.64 to 0.72 (amber); p<sub>t7</sub>/p<sub>t5</sub> ≥ 0.87; wet/dry within 8 % of 1.21 |
+| Thermal | 3 runs of 45 s | liner < 1,250 K, no hot spot > 1,350 K, shell < 700 K |
+| Nozzle | 20 cycles under load | stays on schedule |
+| Duty | 20 reheat runs of 30 to 45 s | fade < 5 % |
+
+The same data re-fit the model's burner efficiency and pressure loss and are fed back into the dash probability. The result is available in about 3 to 4 months at roughly 15 to 20 thousand dollars of a 93 thousand dollar programme (the author's estimate, not a work-breakdown line), so it is the first gate. A back-to-back run at inlet pressure 0.64 bar against the unthrottled value at the same corrected speed measures the Reynolds-index penalty of 6.3 for this engine, and was added to gate A by the follow-up report. The same stand also tests relight at 0.64 bar, because the P550 relight envelope is not published (the P1000 start limit is 6,000 m and 150 m/s).
+
+**Gate B: stepped rating test.** On a sacrificial P550 behind a burst shield: 20 s dwells at +2, +4, +6 % and then 20 dwells at +6 %, stopping if casing vibration at the blade-pass line rises by more than 10 % or a new line appears, EGT exceeds the limit by more than 10 K, rpm overshoot exceeds 1 %, or the spool-down time changes; borescope after the first, fifth and twentieth dwells. Evidence needed before flight: the wheel material (weigh and measure the wheel, density 4.4 against 2.8 g/cm³), and ideally a spin test to 1.2 × rated speed in a containment pit, not available to a small team without a service.
+
+**Order of work** (hand-typed): month 0 to 3 buy one P550 for the stand plus one sacrificial, build the burner and throttled-inlet rig; month 3 to 5 burner gain test, gate A; month 4 to 9 own controller on the stand with stock sensors, wheel material, stepped rating test, gate B; month 9 to 15 duty cycle, flight hardware, integration. If gate A shows a gain scale below 0.8 the route is no longer the best; if the rating is capped at 4 % the options are M1.05 at about 65 % joint or M1.03; with no rating nothing in the commercial engine class closes (DERISK sections 4 and 5).
+
+::gen p550.variants | Rev G.1 dash and joint probability at Mach 1.05 and 8 km for the booked bill and the variants (down fins and hatches, the unproven short module M5, smaller tanks), for no, mid and full Reynolds weights. | engine_survey/out/revG_mc.json (variants)
+
+## 6.10 The reheat module: design, mass and failure cases
+
+**Layout.** The module sits in the aft fuselage inside the engine mount tube: a transition diffuser, a film-cooled Inconel 625 liner 97 mm inside diameter (flow area {{j:ceng:customengine/out/p550.json#geo.9000.A_duct_cm2|x|0}} cm²), two V-gutter rings of diameters {{j:ceng:customengine/out/p550.json#flameholder.ring_dias_mm.0|x|0}} mm and 78 mm, four radial spray bars of eight 0.45 mm holes (the injection pressure drop of {{j:ceng:customengine/out/p550.json#fuel.inj_dp_bar|x|2}} bar is low; the report advises 0.30 mm holes or a stepped pump pressure), a surface-discharge igniter with a pilot jet at the first gutter, and a one-shot nozzle.
+
+**Mass.** The customengine bottom-up module (M0, 0.7 m, 0.8 mm liner, two-position nozzle, relight 0.30 kg) is {{j:ceng:customengine/out/p550g.json#module.M0 preliminary design (L 0.70, 0.8 mm, film, 2-position, relight 0.30).gross_p50|kg|2}} gross and {{j:ceng:customengine/out/p550g.json#module.M0 preliminary design (L 0.70, 0.8 mm, film, 2-position, relight 0.30).net_p50|kg|2}} net of the stock nozzle credit (0.35 kg) and with the relight allowance. The follow-up study explores lighter modules for an 18 s burn:
+
+::gen p550.modules | Left: net module mass for options M0 to M7. Right: P(MTOW ≤ 25 kg) in the customengine model. The booked G.1 module is M6; the short-duct M5 is unproven. | ceng:customengine/out/p550g.json (module)
+
+| Option (REPORT_P550_G0.md TBL 1.1) | Duct, liner, nozzle | Net mass | MTOW P50 | P(≤ 25 kg) |
+|---|---|---:|---:|---:|
+| M1 heat-sink liner, 20 s, two-position | 0.7 m, 2.0 mm, servo | {{j:ceng:customengine/out/p550g.json#module.M1 heat-sink liner, 20 s duty, 2-position nozzle (relight 0.10).net_p50|kg|2}} | {{j:ceng:customengine/out/p550g.json#module.M1 heat-sink liner, 20 s duty, 2-position nozzle (relight 0.10).p50_MTOW|kg|2}} | {{j:ceng:customengine/out/p550g.json#module.M1 heat-sink liner, 20 s duty, 2-position nozzle (relight 0.10).p25|pct|0}} |
+| M5 short film-cooled | 0.5 m, 0.5 mm, one-shot | {{j:ceng:customengine/out/p550g.json#module.M5 L0.5 0.5mm film one-shot relight0.1.net_p50|kg|2}} | {{j:ceng:customengine/out/p550g.json#module.M5 L0.5 0.5mm film one-shot relight0.1.p50_MTOW|kg|2}} | {{j:ceng:customengine/out/p550g.json#module.M5 L0.5 0.5mm film one-shot relight0.1.p25|pct|0}} |
+| M6 film-cooled (booked in G.1) | 0.7 m, 0.5 mm, one-shot | {{j:ceng:customengine/out/p550g.json#module.M6 L0.7 0.5mm film one-shot.net_p50|kg|2}} | {{j:ceng:customengine/out/p550g.json#module.M6 L0.7 0.5mm film one-shot.p50_MTOW|kg|2}} | {{j:ceng:customengine/out/p550g.json#module.M6 L0.7 0.5mm film one-shot.p25|pct|0}} |
+| M7 film-cooled, thicker | 0.7 m, 0.8 mm, one-shot | {{j:ceng:customengine/out/p550g.json#module.M7 L0.7 0.8mm film one-shot.net_p50|kg|2}} | {{j:ceng:customengine/out/p550g.json#module.M7 L0.7 0.8mm film one-shot.p50_MTOW|kg|2}} | {{j:ceng:customengine/out/p550g.json#module.M7 L0.7 0.8mm film one-shot.p25|pct|0}} |
+
+The booked Rev G.1 module is M6 at 3.02 kg gross plus 0.30 kg relight and controller, 3.32 kg, against 3.70 kg for the Rev G.0 module (hand-typed from REV_G1.md). The customengine "net" figures subtract the stock nozzle credit and carry a 0.10 kg relight increment, which is why they differ from the bill. The shorter M5 duct saves 0.60 kg and is acceptable only if the bench gain test shows burner efficiency of at least 0.72, since residence time falls to 1.4 ms; at efficiency × 0.9 its dash at mid weight falls from 97 % to about 91 % at 9 km, and at × 0.8 to about 78 % (REPORT_P550_G0.md TBL 1.2).
+
+**Liner and cooling.** A bare heat-sink liner does not survive 2000 K gas: a lumped-wall model (h = 213 W/m²K, gas emissivity 0.2, all ASSUMED) puts a 0.3 mm liner at {{j:ceng:customengine/out/p550.json#liner.0.3 mm no film.T20|x|0}} K after 20 s, far above the Inconel 625 limit of 1250 K continuous (1300 K for a single burn accepted in the follow-up). Film cooling from compressor bleed (about 4 % of core flow at roughly 650 K, since the external ram pressure of about 66 kPa at 9 km is below the burner pressure) brings a 0.5 mm liner to {{j:ceng:customengine/out/p550.json#liner.0.5 mm + film.T20|x|0}} K and a 0.8 mm liner to {{j:ceng:customengine/out/p550.json#liner.0.8 mm + film.T20|x|0}} K at 20 s. The bleed costs 1 to 3 % of thrust (a 3 % loss keeps the earlier 9 km dash at 91 % against 94 %). At 2000 K a heat-sink liner for 20 s would need 2.0 mm of Inconel 625 for 1300 K, 3.6 kg, which breaks even with film cooling only near an 8 s burn; insulating fibre liners and ablative liners were rejected for lack of data.
+
+::gen p550.liner | Left: heat-sink liner wall temperature after the burn against thickness for 8 to 15 s burns with the Inconel 625 limits. Right: liner wall temperature against time with and without film cooling. | ceng:customengine/out/p550g.json (liner_short), p550.json (liner)
+
+**Failure cases** (hand-typed, condensed from REPORT_P550_PRELIM.md section 5):
+
+| Failure | Consequence | Mitigation |
+|---|---|---|
+| Reheat no-light | no dash, no hazard | double igniter, ground light-off count, abort if no gain in 2 s |
+| Blow-out in dash | thrust falls to dry, Mach decays | reduce fuel, one relight attempt, stability margin from bench |
+| Liner burn-through | hot gas on aft fuselage, possible fire and loss of aircraft | burn-through thermocouple, titanium heat shield, fuel shutoff and engine stop, liner life count |
+| Nozzle stuck closed in wet | pressure rise, EGT rise, surge, engine damage | pressure-limit abort, spring-open default |
+| Surge from pressure spike | core flame-out | ramp rate, nozzle follows fuel, relight |
+| Overspeed or hot-section failure from the rating | rotor burst, loss of aircraft | containment ring (0.5 kg, not booked), overspeed limit in own controller, limited run time |
+
+## 6.11 Superseded reference: JetCat P1000-PRO (Rev F.2)
+
+Rev F.2 flew a dry JetCat P1000-PRO of 1,100 N static thrust and 11 kg including accessories, calibrated in the propulsion deck [@JetCatDS; @JetCatTech2023; @JetCat2024] with an installation factor of {{j:prop:propulsion/deck/p1000_summary.json#calib.inst|x|3}}. Its F.2 thrust at Mach 1.1 and 4 km was {{f2.T.h4.m1p1}} against a drag of {{f2.D.h4.m1p1}} (T/D {{f2.td.h4.m1p1}}), the pre-rig Monte-Carlo put P(T/D ≥ 1) there at {{j:prop:propulsion/weight/out/weight.json#mc.4000_1.1.P_TD_ge_1|pct|0}}, and the F.2 engine group was {{f2.mass.engine}} for an airframe of {{f2.mass.total}}, above the 55 lb rule. The closure study and engine survey (section 11B and 25) found no commercial engine that closes 25 kg with a good dry dash probability at 4 km, which is why Rev G changed engine, altitude and thrust augmentation together. The P1000 deck, its EGT-cap analysis (each kelvin of cap worth {{j:prop:propulsion/rig/out/rig.json#egt_sens_N_per_K_4km|x|1}} N at Mach 1.1 and 4 km), the compressor-flow-exponent uncertainty and the thrust-rig plan are the template for the P550 bench tests; the P550 reheat design replaces the P1000 dash-only option (a Rev F.2 study with 1550 K reheat that gave P(T/D ≥ 1) of {{j:base:analysis/revF2_mc_sens.json#dash_dry_vs_reheat.reheat_P_TD_ge_1|pct|0}} against {{j:base:analysis/revF2_mc_sens.json#dash_dry_vs_reheat.dry_P_TD_ge_1|pct|0}} dry for a {{j:base:analysis/revF2_mc_sens.json#dash_dry_vs_reheat.reheat_penalty_kg|kg|1}} penalty). The two Rev F.2 figures below are labelled comparison.
+
+::gen prop.lapse | [Rev F.2 reference, P1000] Left: bare net thrust against Mach at four altitudes. Right: inlet recovery and ram pressure ratio against Mach. | propulsion/deck (PR #82)
+::gen prop.mc | [Rev F.2 reference, P1000] Median T/D with P10 to P90 bars against altitude and P(T/D ≥ 1) from the wide pre-rig thrust prior. | propulsion/weight/out/weight.json (PR #82)
+
+## 6.12 Open items and source conflicts
+
+::open Awaiting hardware. No P550 or reheat module has run. The P550 deck is a 0.5 scaling of the P1000 deck (customengine/decks/README.md), not vendor data; the P550 high-altitude envelope, relight limit and wheel material are not published (REPORT_P550_G0.md, REPORT_P550_DERISK.md). Gates A (burner efficiency ≥ 0.72, pt7/pt5 ≥ 0.87) and B (+6 % without vibration or EGT change) are the first two tests of the programme.
+::open Conflict, module mass: bill 3.32 kg (M6 plus controller, Rev G.1), 3.70 kg (Rev G.0), 3.41 kg net and 3.77 kg gross (customengine preliminary design), 2.36 kg for the unproven short module M5. The bill is the booked value; the others are options.
+::open Conflict, reheat duration: 30 s budget (targets and de-risk studies, 0.95 kg of fuel at 45 s), 18 s (follow-up G.0), 13 to 15 s flown in the six-DOF (section 16). The booked tank is {{fuel.tank}} for one dash; two reciprocal runs need two bursts (REV_G0.md disputes).
+::open Conflict, dash probability: 96 to 98 % mid weight in the customengine report against {{gd.bill.mid}} (8 km, mid) in the Rev G.1 Monte-Carlo and 77 % in the Rev G.0 close-out; the differences are the Reynolds weight, drag (customengine model against the Rev G chain with 6 % sigma) and the sampled gain realisation (see section 12). The customengine joint figure of 85 % also uses its own mass distribution (P(≤ 25 kg) 88 %), not the reconciled basis F.
+::open Conflict, target Mach: the customengine preliminary design sized at Mach 1.1; the project owner chose Mach 1.05 (REPORT_P550_TARGETS.md, REV_G0.md). Several tables above are still at Mach 1.1 and are labelled.
+::open Conflict, relight: 0.30 kg (G.0 freeze), 0.10 kg (follow-up, through the own controller), rejected in the invention thread's round 3 (no shutdown in the mission); the bill carries 0.30 kg within M6 plus controller.
+::open CFD of the P550 body, the reheat nozzle plume and the Rev G drag are not run (CFD still running on Rev G); the chain drag credit for the smaller casing is chain-only (REV_G0.md). Inlet and duct loss on the Rev G fuselage is awaiting that CFD; the Rev E inlet and nozzle chapter attached below is flagged stale.
+::open CAD of the reheat module, engine removal path and hot-section clearances is still running on Rev G; the reheat bay thermal analysis (section 15) is a lumped-wall model, not a CAD-based run.

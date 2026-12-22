@@ -28,3 +28,9 @@ The structure workstream reviewed each lever and part for processes available to
 ::md avi:avionics_f/WIRING.md | wiring (PR #78)
 
 ::open GAP: engine installation and hot-section procedure beyond the rig installation notes.
+
+## 23.3 Rev G changes to the build (summary, sources in 9.13, 13.6 and 14.8 to 14.9)
+
+The structure build instructions above are the F.2 text; the structure thread's Rev G.0 delta (section 10 of the same file) changes: fin attachment (24-ply patch and a load limiter in place of the 8-ply patch), a titanium spar frame at each of the two hot-module frames, a 2 mm aerogel blanket on the SS321 aft module shell, a pod cut-out corner radius of at least 10 mm with a 2-ply doubler, the slip doubler back to 4 plies, and the chute hardpoint on the x 1.85 m frame. The gear adds two external main blisters with doors (751 mm long each) and a nose-gear bay in the pod; the avionics add an engine controller, reheat pump, igniters and a nozzle actuator, and either a ventral pod or a body swell that CFD has not yet ranked. The ground-run and shutdown rules of structure section 9 (fan at 25 m/s, 60 s cool-down) apply to every run.
+
+::open Awaiting rerun: the layup schedules, moulds and part cards of 23.1a are the F.2 set (wing 0.25 m²); the 0.20 m² wing changes every layup area and the prepreg quantity, and the Rev G part cards are not yet issued. Engine installation and hot-section procedure remain a gap (see above).

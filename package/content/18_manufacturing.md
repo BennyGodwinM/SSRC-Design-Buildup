@@ -143,3 +143,11 @@ The costed plan below is Rev E.3 (baseline cost $74,089 cash with P80 $98,532; l
 ::open Rerun the part list and hours at the Rev F.2 areas (wing {{f2.geom.wing_area}}, canard {{f2.geom.canard}}); the compact airframe changes every layup area and the prepreg quantity.
 ::open Replace each ASSUMED knock-down and cloth weight with coupon data (X1) and quotes before the structural build rule "build-ready" is declared met.
 ::open Per-part proof-test loads and acceptance numbers in 18.7 need the structures owner's agreement.
+
+## 18.9 Rev G manufacturing changes
+
+Hand-typed from the structure, gear and avionics source notes (labelled; no new model): (a) the aft module shell is SS321 0.9 mm with a 2 mm aerogel blanket (+0.09 kg), welded and outsourced in the same way as the F.2 Ti and Inconel tubes (the hot shell, not the CFRP, sets the thermal rules); (b) two titanium wing-root spar frames (+0.04 kg each) replace 7075 at the hot module, which is waterjet blank plus hand finishing, outsourced; (c) the fin attachment patch grows from 8 to 24 plies, +0.052 kg per half, a larger layup and a longer cure cycle on the first articles; (d) the main-gear blisters are external 5:1 ogive fairings 751 mm long with leg-mounted doors (0.25 kg of doors against 0.15 booked), printed or laid up on a plug; (e) the avionics ventral pod or body swell is a bonded shell, with antennas flush under glass; (f) the pod cut-out gets a 10 mm corner radius and a 2-ply face doubler. The thin-ply, paint-free and lattice-bracket routes were tested and rejected by the structure thread (section 9.13.5), so the amateur add-back list of 18.6 is not reduced by them.
+
+The quantity of prepreg and the part list are for the 0.20 m² wing, not the 0.25 m² of F.2; the F.2 layup schedule in 18.4 is the starting point only.
+
+::open Awaiting rerun: build hours, cost and schedule in 18.8 are Rev E.3 (STALE); the part list and hours are not yet rerun on the 0.20 m² Rev G wing; the Rev G part cards (blisters, pod or swell, module shell) have no hours.

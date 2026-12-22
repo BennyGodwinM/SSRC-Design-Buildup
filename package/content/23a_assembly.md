@@ -142,6 +142,28 @@ The tolerance covers measurement scatter too: the scales resolve 0.01 lb, and a 
 
 **Why the dry mass matters.** At take-off the aircraft weighs the dry mass plus 5.2 kg fuel. One pound over budget is 1.6 percent of the 60.7 lb take-off weight, so thrust-to-weight and approach speed scale with it (section 12). The log feeds the performance model after each run.
 
+## 23A.6a Rev G.1 stage masses (comparison, replaces the F.2 targets when Rev G is frozen)
+
+The table above is the Rev F.2 bill. The active Rev G.1 baseline candidate (11B) has a total of {{mass.total}} with {{fuel.tank}} of fuel and a margin after the growth allowance of {{mass.margin}}; the F.2 bill was {{f2.mass.total}}. Stage masses by group, from the G.1 and G.0 bills (cumulative sums are to be re-derived when the bill is frozen; the checkpoint rule above is unchanged):
+
+| Stage | Bill group | Rev F.2 | Rev G.0 | Rev G.1 |
+|---|---|---:|---:|---:|
+| A2 Fuselage shells and bulkheads | Fuselage structure | {{j:base:analysis/revF2_budget.json#groups.2.kg|kg|2}} | {{j:base:analysis/revG_budget.json#groups.2.kg|kg|2}} | {{j:base:analysis/revG1_budget.json#groups.2.kg|kg|2}} |
+| A3 Engine mount, engine, hot section | Engine and installation (P550 and M6 reheat module in G) | {{j:base:analysis/revF2_budget.json#groups.0.kg|kg|2}} | {{j:base:analysis/revG_budget.json#groups.0.kg|kg|2}} | {{j:base:analysis/revG1_budget.json#groups.0.kg|kg|2}} |
+| A4 Fuel system and tank | Fuel system and fuel (fuel included) | {{j:base:analysis/revF2_budget.json#groups.1.kg|kg|2}} | {{j:base:analysis/revG_budget.json#groups.1.kg|kg|2}} | {{j:base:analysis/revG1_budget.json#groups.1.kg|kg|2}} |
+| A5 Wing, canard, tip fins | Wing, canard, tip fins | {{j:base:analysis/revF2_budget.json#groups.3.kg|kg|2}} | {{j:base:analysis/revG_budget.json#groups.3.kg|kg|2}} | {{j:base:analysis/revG1_budget.json#groups.3.kg|kg|2}} |
+| A6 Retractable gear and chute | Landing gear | {{j:base:analysis/revF2_budget.json#groups.4.kg|kg|2}} | {{j:base:analysis/revG_budget.json#groups.4.kg|kg|2}} | {{j:base:analysis/revG1_budget.json#groups.4.kg|kg|2}} |
+| A6 chute | Recovery parachute | {{j:base:analysis/revF2_budget.json#groups.6.kg|kg|2}} | {{j:base:analysis/revG_budget.json#groups.6.kg|kg|2}} | {{j:base:analysis/revG1_budget.json#groups.6.kg|kg|2}} |
+| A7 Avionics, servos, power, harness | Avionics group | {{j:base:analysis/revF2_budget.json#groups.5.kg|kg|2}} | {{j:base:analysis/revG_budget.json#groups.5.kg|kg|2}} | {{j:base:analysis/revG1_budget.json#groups.5.kg|kg|2}} |
+| A8 Joints, patches, paint, other | Joints, contingency, other | {{j:base:analysis/revF2_budget.json#groups.7.kg|kg|2}} + {{j:base:analysis/revF2_budget.json#groups.9.kg|kg|2}} | {{j:base:analysis/revG_budget.json#groups.7.kg|kg|2}} + {{j:base:analysis/revG_budget.json#groups.9.kg|kg|2}} | {{j:base:analysis/revG1_budget.json#groups.7.kg|kg|2}} + {{j:base:analysis/revG1_budget.json#groups.9.kg|kg|2}} |
+| Contingency | held back for the checkpoint rule | {{j:base:analysis/revF2_budget.json#groups.8.kg|kg|2}} | {{j:base:analysis/revG_budget.json#groups.8.kg|kg|2}} | {{j:base:analysis/revG1_budget.json#groups.8.kg|kg|2}} |
+
+CG moves with the new geometry: the G.1 evaluation chain has x<sub>cg</sub> {{geom.xcg}} (F.2: {{f2.geom.xcg}}); the gear workstream quotes 1.434 m full fuel and 1.574 m light fuel on G.0 (hand-typed from the gear report), so the three-scale CG measurement at H6 must cover the full-to-light range and its reference stations move with the wing leading edge (1.6745 m on G.1, hand-typed from REV_G1.md). The pitch and yaw inertia targets of the trifilar test are not recomputed for Rev G.
+
+Rev G assembly differences (from the subsystem sources, no new numbers): the A3 hot module (0.65 m reheat module, SS321 0.9 mm shell with a 2 mm aerogel blanket and titanium spar frames, section 9.13) is assembled and weighed with the engine; the main gear goes into external 5:1 blisters with doors (13.6); the avionics pod or swell and the nose-gear bay are fitted in A7 (14.9); the chute hardpoint moves to the cold x 1.85 m frame; the engine controller, reheat pump, igniters and nozzle actuator (14.8) are bench-tested before A10 (first bench spin-up).
+
+::open Awaiting rerun: the stage table, staircase figure (FIG 23.2) and the dry-mass tolerance bands above are F.2 numbers; the Rev G.1 staircase (stage-by-stage cumulative) is to be generated from the frozen bill.
+
 ## 23A.7 Mass properties measurement
 
 ::fig base:flighttest_f/figs/fig23_3_massprops.png | FIG 23.3 CG by three scales, pitch and yaw inertia by trifilar pendulum, roll inertia by swing | standard practice

@@ -320,3 +320,15 @@ Geometry from gear_f/gear_stow_cd_G2.json: pivot x 1.66 m, y 0.09 m, leg 0.33 m 
 - **Trough x 1.66–1.82 m (engine bay):** radial margin to the blanket is 1.5 mm, so the trough **cannot be recessed inward**. The leg must lie on the outside under a faired cover (≈ 14 mm half-round, 0.16 m long; drag to CFD). Cut-out in the Z4 skin for the leg exit slot only (25 × 40 mm): Kt 3 on a skin at ≈ 40 MPa, MS > +3 with a 2-ply rim. Leg and cover sit outside the skin (66 °C in flight), no heat issue. Forward of the wing LE (x 1.83–1.86 at y 0.09) the trough runs along the fuselage flank; from x 1.83 it enters the wing root underside.
 - **Wheel well at x 2.00, y 0.115:** unchanged from 10.12 (ramped 23.7 mm bulge, 24 mm 6-ply rim, bypass strap only if the 30 % spar is notched, well/servo conflict at y 0.14 remains). Skew-axis retract (101–118° single rotation) is a custom mechanism: its stowed loads are small, but its pivot bearing at the ring must resist the 87 + 77 N·m couples in the down-locked position: **specify a down-lock strut and a 7075 pivot clevis**, ≈ +0.04 kg.
 - Mass change vs 10.12: well/bulge/rim/strap/door as before +0.11 kg (pivot plate moves to the ring and grows, +0.04 kg), trough cover +0.02 kg, ring saddle unchanged: **+0.17 kg both sides** (net vs the old sponsons ≈ +0.05 kg).
+
+### 10.14 Shortened fin patch (y0 0.15) and 26.7 mm root, gear d2 (`mc_q28d.py` PY0=0.15, `g_gear_root_d3*.py`)
+28 kPa, up fin, arm ×0.80 (235 mm), caps 8. **Wide patch ending at y 0.15 fails** (ξ0 0.10: MS −0.67 to −0.86, step artefact) — keep the patch aft only (ξ0 0.34) and ply-drop it.
+
+| TBL 10.8 patch y0 0.15, ξ0 0.34 | MS fin | MS non-fin | P(MS<0) @ 17 % | patch kg/half |
+|---|---|---|---|---|
+| 12 plies, straight | +0.62 | +0.73 | 0.9 % | 0.036 |
+| 12 plies, swept 45° | +0.56 | | 1.5 % | 0.036 |
+| **16 plies, swept 45°** | **+0.61** | +0.73 | **0.9 %** | **0.044** |
+| 16 plies, y0 0.12 or no patch step (reference) | +0.61 | +0.73 | | 0.044 |
+This is lighter than the wide patch (0.119 kg/half) at the same <1 %: **book 16 plies, ξ0 0.34, y0 0.15: +0.000 kg vs the 8-ply baseline patch (0.045)**, and drop the wide patch.
+**26.7 mm root, FE not conclusive:** ramped (FE ramp ≈ 4:1, not the 20:1 stated in 10.12: 15.5 mm of rise needs 0.31 m for 20:1) bulge at 26.7 mm gives fin −0.03 with the wide patch and −0.78 (non-fin −0.67) with the y0 0.15 patch, while 23.7 mm gave +0.59: the shell model is too sensitive to the deep step, so the fin load path through the well region is **not demonstrated**. Needs a solid sub-model of the root with a 20:1 ramp (finfit with FF_PLUG-style bulge) before the wheel-well structure is accepted. Servo behind the spar: see message; no FE.

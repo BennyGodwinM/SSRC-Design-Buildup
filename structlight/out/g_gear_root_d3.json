@@ -1,0 +1,26 @@
+{
+ "bulge 23.7 mm ramped 20:1 26.7 mm, patch y0 0.15 xi0 0.34 16 plies": {
+  "MS_fin": -0.78,
+  "MS_non": -0.67,
+  "kg_half": 0.1889949173426773,
+  "freq": [
+   167.2367,
+   254.8219,
+   470.8511,
+   668.4022
+  ],
+  "ms": {
+   "LC1 +6g M0.29 SL (corner)": -0.67,
+   "LC2 +6g M1.1 SL, panel at servo-limited deflection": -0.63,
+   "LC3 -3g M0.50 SL": -0.39,
+   "LC4 dive M1.3 SL gust, panel servo-limited": -0.49,
+   "LC5 servo stall hinge moment, 1g": -0.32,
+   "LC8 roll: panel +5 deg, n=3, M1.1 4 km (52 kPa)": -0.38,
+   "LC6 landing inertia 3g": 22.81,
+   "LC7 tip strike (0.5W up, 0.25W*0.5 aft)": 2.79,
+   "FIN+LC2 +6g M1.1 SL, panel at servo-limited deflection": -0.73,
+   "FIN+LC3 -3g M0.50 SL": -0.75,
+   "FIN+LC8 roll: panel +5 deg, n=3, M1.1 4 km (52 kPa)": -0.78
+  }
+ }
+}

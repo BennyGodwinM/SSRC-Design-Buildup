@@ -12,3 +12,9 @@ Earlier first-pass numbers (superseded where above): gross -1.108 kg: L1 servos 
 - Wing thickness at the inboard elevon (y 0.15 m) is 16.5 mm; HV70 20 mm needs a 3.5 mm blister.
 ## Open
 HV70 backlash/stiffness/idle current (BT-01..05); pack sag at 11 A on an 8 A cell; Cube mini-carrier and BEC masses; L5 DLM rerun; pod CFD and pack thermal; connector dash numbers (micro-D, ELRS RX part availability); Boom M&V GNSS rate; thresholds in the FMEA are ASSUMED (HIL). Reports/chapters for deliver pipeline not wired (no chapter.json).
+
+## Rev F.2 update (baseline b0fae18)
+Run order: levers.py, fpv.py, f2.py, figs_f2.py, build.py, report.py, report_f2.py (all in avionics_f/src).
+Outputs: SSRC1_RevF2_Avionics_Update.html, PARTS_F2.md (~$4,063; ~$1,262 sourced from pages), RANGE_TESTS.md (RT-01..06), workbook sheets Parts_F2/F2_canard/F2_engine_pack/F2_mass_rows/F2_savings/Range_tests, figs fig4-fig7.
+Findings: canard 0.068 m2 -> two HV70 (one per panel, 12.7 N m, -0.104 kg vs one DA 26); engine supply option D (dedicated 4S1P P42A) preferred over shared 3S bus (E2 high risk, RT-06 decides); ER-200 needs 8 V buck (not chosen); harness 0.356 kg; F.2 avionics bill rows optimistic by +0.08 (E2) to +0.20 kg (D); further savings -0.194 kg low/med risk, -0.324 incl. high risk (A1-A9).
+Open: HV70 backlash/idle current, pack margin 1.04, DJI 40 C skin limit, pod drag CFD, ER-200 current, 8 V buck part.

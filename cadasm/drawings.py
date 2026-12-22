@@ -353,6 +353,6 @@ def build_all(c, parts, mc, inter, out):
     wr = PdfWriter()
     for no, title, path in sorted(files):
         n0 = len(wr.pages); wr.append(path); wr.add_outline_item("%s  %s" % (no, title), n0)
-    with open(os.path.join(out, "SSRC1_RevE_Drawing_Set.pdf"), "wb") as f: wr.write(f)
+    with open(os.path.join(out, ("SSRC1_RevG2_Drawing_Set.pdf" if os.environ.get("SSRC_REV", "").startswith("G2") else "SSRC1_RevE_Drawing_Set.pdf")), "wb") as f: wr.write(f)
     json.dump([dict(no=n, title=t) for n, t, _ in sorted(files)], open(os.path.join(out, "drawing_index.json"), "w"), indent=1)
     print("drawings", len(files), "sheets, %.0f s" % (time.time()-t0))

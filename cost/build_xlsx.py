@@ -1,4 +1,4 @@
-"""Rev G.0 workbook with live formulas (BOM, costs, labour, options). Called by build_cost.py."""
+"""Rev G.2 provisional workbook with live formulas (BOM, costs, labour, options). Called by build_cost.py."""
 import os
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment
@@ -132,20 +132,34 @@ def build(R):
     wa.append([]); wa.append(["Notes: modal-rate success matches flighttest_f/out/results.json (26/55/74 % for 1/2/3 airframes there; this run uses 4,000 draws). The uncertainty column samples loss rate x0.5-2, repeat rate x0.5-2, thrust factor 0.6-1, rebuild 4-16 weeks. Per-flight loss and repeat probabilities are ASSUMED."])
     wa.append(["Cost modal formula = core bill (modal prices, no overhead or events) adjusted by the marginal set cost on the BOM sheet; MC columns include overhead, events and contingency effects."])
     widths(wa, {"A": 18, "B": 24, "C": 20, "D": 14, "E": 16, "F": 18, "G": 14, "H": 14, "I": 18, "J": 18, "K": 18, "L": 12, "M": 10})
-    wsh = wb.create_sheet("F2_vs_G0"); F2 = R["f2"]; head(wsh, ["Metric", "Rev F.2 (P1000, 2 airframes, full test)", "Rev G.0 (P550 + dash reheat, 2 airframes, full test)", "Change"])
-    fo, go = F2["options"]["D-F"], R["options"]["G-F"]
-    def cmp_(lab, a_, g_, fmt=1.0): wsh.append([lab, a_, g_, "=C%d-B%d" % (wsh.max_row+1, wsh.max_row+1) if isinstance(a_, (int, float)) else ""])
-    cmp_("Cost P50, USD", round(fo["cost"]["p50"]), round(go["cost"]["p50"])); cmp_("Cost P80, USD", round(fo["cost"]["p80"]), round(go["cost"]["p80"])); cmp_("Cost P10, USD", round(fo["cost"]["p10"]), round(go["cost"]["p10"]))
-    wsh.append(["Program over, P50 date", fo["end"]["dates"]["p50"], go["end"]["dates"]["p50"], ""]); wsh.append(["Program over, P80 date", fo["end"]["dates"]["p80"], go["end"]["dates"]["p80"], ""])
-    cmp_("P(Boom attempt flown)", round(fo["p_success"], 3), round(go["p_success"], 3)); cmp_("P(program stops at gate A)", 0, round(go["p_stop"], 3)); cmp_("Person-hours P50", round(fo["hours"]["p50"]), round(go["hours"]["p50"]))
-    cmp_("Mean cost per successful attempt, USD", round(fo["cost_per_success"]), round(go["cost_per_success"]))
-    wsh.append([]); head(wsh, ["Airframes (full test)", "F.2 P(success) uncertainty", "G.0 P(success) uncertainty", "G.0 P(success) modal", "F.2 cost P50", "G.0 cost P50", "G.0 cost per success (mean)"], row=wsh.max_row+1)
+    wsh = wb.create_sheet("Compare_F2_G2"); F2 = R["f2"]; head(wsh, ["Metric", "Rev F.2 (P1000, 2 airframes, full test)", "Rev G.2 provisional (P550 + dash reheat, 2 airframes, full test)", "Change", "Rev G.0 (previous run, assumed gate odds)"])
+    fo, go, g0 = F2["options"]["D-F"], R["options"]["G-F"], R["g0"]["options"]["G-F"]
+    def cmp_(lab, a_, g_, g0_): wsh.append([lab, a_, g_, "=C%d-B%d" % (wsh.max_row+1, wsh.max_row+1), g0_])
+    cmp_("Cost P50, USD", round(fo["cost"]["p50"]), round(go["cost"]["p50"]), round(g0["cost"]["p50"])); cmp_("Cost P80, USD", round(fo["cost"]["p80"]), round(go["cost"]["p80"]), round(g0["cost"]["p80"])); cmp_("Cost P10, USD", round(fo["cost"]["p10"]), round(go["cost"]["p10"]), round(g0["cost"]["p10"]))
+    wsh.append(["Program over, P50 date", fo["end"]["dates"]["p50"], go["end"]["dates"]["p50"], "", g0["end"]["dates"]["p50"]]); wsh.append(["Program over, P80 date", fo["end"]["dates"]["p80"], go["end"]["dates"]["p80"], "", g0["end"]["dates"]["p80"]])
+    cmp_("P(Boom attempt flown)", round(fo["p_success"], 3), round(go["p_success"], 3), round(g0["p_success"], 3)); cmp_("P(program stops at gate A)", 0, round(go["p_stop"], 3), round(g0["p_stop"], 3)); cmp_("Person-hours P50", round(fo["hours"]["p50"]), round(go["hours"]["p50"]), round(g0["hours"]["p50"]))
+    cmp_("Mean cost per successful attempt, USD", round(fo["cost_per_success"]), round(go["cost_per_success"]), round(g0["cost_per_success"]))
+    wsh.append([]); head(wsh, ["Airframes (full test)", "F.2 P(success) uncertainty", "G.2 P(success) uncertainty", "G.2 P(success) modal", "F.2 cost P50", "G.2 cost P50", "G.2 cost per success (mean)"], row=wsh.max_row+1)
     f2a = {x["airframes"]: x for x in F2["airframe_trade"] if x["level"] == "F"}
     for x in [y for y in R["airframe_trade"] if y["level"] == "F"]: wsh.append([x["airframes"], round(f2a[x["airframes"]]["p_success"], 3), round(x["p_success"], 3), round(x["p_success_modal"], 3), round(f2a[x["airframes"]]["cost"]["p50"]), round(x["cost"]["p50"]), round(x["cost_per_success"])])
-    wsh.append([]); wsh.append(["Gate probabilities, dash multipliers and base dash chance are ASSUMED (engine thread, customengine/p550). Stop branch = gate A fails; cost is what was spent by then (fractions in data.STOP_FRAC)."])
+    wsh.append([]); wsh.append(["Gate A odds and the 83 % dash chance are from the afterburner and G.2 analyses; gate B odds and dash multipliers are ASSUMED. Stop branch = gate A fails; cost is what was spent by then (fractions in data.STOP_FRAC)."])
     widths(wsh, {"A": 44, "B": 30, "C": 34, "D": 22, "E": 16, "F": 16, "G": 24})
-    wg = wb.create_sheet("Gates"); head(wg, ["Gate / branch", "Probability (ASSUMED)", "Effect on dash chance", "Effect on program"])
-    for row_ in (["A go: burner efficiency >= 0.72", "0.45", "x1.0", "continue"], ["A amber: 0.64-0.72", EVENTS["g_amber"], "x%.2f" % AMBER_X, "8 week redesign loop (6-14), +50 % bench effort"], ["A stop: below 0.64", EVENTS["g_stop"], "n/a", "program ends at gate A"],
-                 ["B rating 6 %", round(1-EVENTS["g_r4"]-EVENTS["g_r0"], 2), "x1.0", "continue"], ["B rating 4 %", EVENTS["g_r4"], "x%.2f" % R4_X, "continue, 45 s fuel budget"], ["B rating 0 %", EVENTS["g_r0"], "x%.2f" % R0_X, "continue at flagged odds"], ["Controller will not run P550 sensors", EVENTS["p_ctrl"], "-", "6 weeks rework, +50 % controller effort"], ["Base dash chance (gate go, rating 6 %)", PDASH_G, "-", "engine_survey/revg_mc.py, M1.05 at 9 km, with Reynolds loss"]): wg.append(row_)
-    widths(wg, {"A": 44, "B": 22, "C": 24, "D": 52})
-    wb.save(os.path.join(HERE, "SSRC1_RevG_Cost_Schedule_Workbook.xlsx"))
+    wg = wb.create_sheet("Gates"); head(wg, ["Gate / branch", "Probability", "Basis", "Effect on dash chance", "Effect on program"])
+    for row_ in (["A: burner efficiency fails (pass 0.92)", EVENTS["g_eff"], "afterburner thread analysis (PR #92)", "-", "program ends at gate A"], ["A: flame holding fails (pass 0.94)", EVENTS["g_flame"], "afterburner thread analysis", "-", "program ends at gate A"], ["A: liner wall limit fails (pass 0.99)", EVENTS["g_wall"], "afterburner thread analysis", "-", "program ends at gate A"],
+                 ["A: all three pass", round((1-EVENTS["g_eff"])*(1-EVENTS["g_flame"])*(1-EVENTS["g_wall"]), 3), "product", "-", "airframe build released"], ["B rating 6 %", round(1-EVENTS["g_r4"]-EVENTS["g_r0"], 2), "ASSUMED", "x1.0", "continue"], ["B rating 4 %", EVENTS["g_r4"], "ASSUMED", "x%.2f" % R4_X, "continue, 45 s fuel budget"], ["B no rating", EVENTS["g_r0"], "ASSUMED", "x%.2f" % R0_X, "continue at flagged odds (no-go in the gate-order study)"],
+                 ["Own controller will not run P550 sensors", EVENTS["p_ctrl"], "ASSUMED", "-", "6 weeks rework"], ["Dash chance, mid Reynolds, M1.05 at 8 km", PDASH_G, "Rev G.2 provisional (86.5 / 82.9 / 73.3 % none / mid / full)", "-", "drawn once per campaign run"], ["Mass P(at or under 25 kg)", 0.55, "Rev G.2 provisional, basis F", "-", "compliance, not a program branch"]): wg.append(row_)
+    widths(wg, {"A": 44, "B": 14, "C": 48, "D": 22, "E": 52})
+    wsh = wb.create_sheet("Shortening"); head(wsh, ["Plan", "Name", "Test level", "Airframes", "What changes", "Cost P50", "Cost P80", "Done P10", "Done P50", "Done P80", "P(success)", "Mean cost / P(success)", "Person-h P50", "Bought or outsourced extras USD"])
+    for x in R["scenarios"]: wsh.append([x["id"], x["name"], x["level"], x["airframes"], x["notes"], round(x["cost"]["p50"]), round(x["cost"]["p80"]), x["end"]["d10"], x["end"]["d50"], x["end"]["d80"], round(x["p_success"], 3), round(x["cost_per_success"]), round(x["hours"]["p50"]), round(x["extra_total"])])
+    wsh.append([]); head(wsh, ["Plan", "Extra item", "USD"], row=wsh.max_row+1)
+    for x in R["scenarios"]:
+        for a_, b_ in x["extra"]: wsh.append([x["id"], a_, round(b_)])
+    wsh.append([]); head(wsh, ["Hours per person per week", "P0 done (modal)", "P0 cost", "P6 done (modal)", "P6 cost", "P7 done (modal)", "P7 cost"], row=wsh.max_row+1)
+    S_ = {x["id"]: x for x in R["scenarios"]}
+    for i in range(len(S_["P0"]["sweep"])): wsh.append([S_["P0"]["sweep"][i]["hrs_wk"], S_["P0"]["sweep"][i]["date"], round(S_["P0"]["sweep"][i]["cost"]), S_["P6"]["sweep"][i]["date"], round(S_["P6"]["sweep"][i]["cost"]), S_["P7"]["sweep"][i]["date"], round(S_["P7"]["sweep"][i]["cost"])])
+    widths(wsh, {"A": 8, "B": 60, "E": 60, "N": 24})
+    wgo = wb.create_sheet("Gate_Order"); head(wgo, ["Ordering", "Description", "P(no-go)", "Decision P50 (wk)", "Decision P50 date", "Decision P80 date", "No-go date P50", "Mean spend at decision, all runs USD", "Mean spend if no-go USD", "Mean spend if go USD", "Program cost P50 USD", "Program over P50 (wk)"])
+    for x in R["gate_orders"]: wgo.append([x["id"], x["name"], round(x["p_nogo"], 3), round(x["t_dec_p50"], 1), x["d_dec_p50"], x["d_dec_p80"], x["d_nogo_p50"], round(x["c_dec_mean"]), round(x["c_nogo_mean"] or 0), round(x["c_go_mean"]), round(x["cost_p50"]), round(x["end_p50"], 1)])
+    wgo.append([]); wgo.append(["No-go = gate A fails (any of efficiency, flame holding, wall) or the rating test gives 0 %. Spend = cash committed by the decision date (group floors raised by progress of the mapped tasks) plus overhead. Gate B odds are ASSUMED."])
+    widths(wgo, {"A": 10, "B": 60})
+    wb.save(os.path.join(HERE, "SSRC1_RevG2_Cost_Schedule_Workbook.xlsx"))

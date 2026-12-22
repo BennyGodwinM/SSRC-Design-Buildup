@@ -38,3 +38,12 @@ Replace CLASS/ASSUMED rows with quotes (engine, Volz DA 15, hot tubes, air suppl
 - Airframe trade (full): P(success) 10/22/31/38/41% for 1-5 sets (modal given gate A passed 15/34/44/52/56%); cost P50 $250k/$282k/$308k/$331k/$352k.
 - Shortening scenarios (scenarios.py) were NOT rerun for G.0; module is F.2-only. Rerun: python3 cost/build_cost.py 3000 (~6 min, background) then python3 cost/build_report.py.
 - Sourced share (all lines, full level): 19 of 98 lines, 10% of value SOURCED, 29% CLASS, 61% ASSUMED.
+
+## Update: Rev G.2 provisional rerun (2026-12-22, e540b34)
+- Deliverables renamed SSRC1_RevG2_Cost_Schedule.html / _Workbook.xlsx. Previous G.0 results kept in cost/out/results_G0.json (G.0 files remain in /mnt/project-files/cost/).
+- Gate A odds now analysed (afterburner thread, PR #92): efficiency pass .92, flame holding .94, wall .99 (events g_eff .08, g_flame .06, g_wall .01; any fail = program ends, 14.4%). Dash chance 0.83 (G.2 mid-Reynolds). Gate B (rating 6/4/0% = .45/.30/.25), dash multipliers x0.93 / x0.45 and controller incompatibility .25 are still ASSUMED. Mass P(<=25 kg) 55% is a compliance row (joint with success = success x 0.55).
+- Bill unchanged from G.0 (geometry quantities not updated for G.2). Afterburner module+bench+2 engines in this BOM vs the thread's $43k / 14 months (thread uses $6k engines, unsourced).
+- Results G-F (3000 runs): cost P50 $285k / P80 $316k, program over 2030-07 P50 / 2031-03 P80, P(attempt flown) 28%, P(stop at gate A) ~16%. Gate A P50 2028-02, gate B 2028-05. Airframes 1-5 (full): 12/27/38/45/52% uncertainty, 17/37/51/59/63% modal given gate A passed.
+- Shortening (scenarios.py rerun for G.2, includes early-airframe lever): P6 (lean, 2 airframes, COTS gear, outsourcing, early airframe) $325k P50, 2029-10, 30%; P7 (1 airframe) $279k, 2029-03, 11%. Starting airframe before gate A saves no time (crew-limited).
+- Gate order study (scenarios.gate_orders, no-go = gate A fail or rating 0%): Parallel decides soonest (P50 2028-03-22) and cheapest (mean spend $138k), B-first 2028-03-30, A-first 2028-05-09 ($144k). Differences small; rating odds assumed.
+- Rerun: python3 cost/build_cost.py 3000 (~12 min, background), python3 cost/build_report.py.

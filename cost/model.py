@@ -5,6 +5,7 @@ from data import *
 
 SCEN = {}
 def derive(p):
+    p["g_stop"] = 1-(1-p["g_eff"])*(1-p["g_flame"])*(1-p["g_wall"]); p.setdefault("g_amber", 0.0)
     p["g_rate"] = min(1.0, p["g_r4"]+p["g_r0"])
     p["pdash"] = PDASH_G*(1-(1-AMBER_X)*p["g_amber"])*(1-(1-R4_X)*p["g_r4"])*(1-(1-R0_X)*p["g_r0"])
     return p
@@ -15,7 +16,7 @@ def active(cfg):
     ids = {t["id"] for t in ts}; out = []
     for t in ts:
         d = dict(t); pr = []
-        for p in t["preds"]:
+        for p in [q for q in t["preds"] if q not in SCEN.get("pred_drop", {}).get(t["id"], ())]+list(SCEN.get("pred_add", {}).get(t["id"], ())):
             if p == "T25x":
                 if "T25" in ids: pr.append("T25")
             elif p in ids: pr.append(p)
@@ -103,8 +104,17 @@ def cost_eval(p, cfg, weeks, noise=None):
     ev["Programme overhead"] = p["ovh"]*weeks
     for k, v in ev.items(): g[k] = v; tot += v
     return tot, g
-def stop_cost(g, p, weeks):
-    return sum(STOP_FRAC.get(k, 0.0)*v for k, v in g.items())+p["ovh"]*weeks
+def spent_at(g, p, s, t):
+    """Cash spent by time t (weeks): group floors raised by the share of mapped task effort finished by t, plus overhead."""
+    tot = 0.0; fl = dict(STOP_FRAC)
+    if SCEN.get("early"): fl.update({"Materials": 0.6, "Outsourced": 0.5, "Avionics": 0.6, "Gear": 0.5, "Tooling": 1.0, "Test articles": 0.2})
+    for k, v in g.items():
+        f = fl.get(k, 0.0)
+        if k in GROUP_TASKS:
+            ids = [i for i in GROUP_TASKS[k] if i in s["effort"]]; den = sum(s["effort"][i] for i in ids)
+            if den > 0: f = max(f, sum(s["effort"][i] for i in ids if s["fin"].get(i, 1e9) <= t)/den)
+        tot += f*v
+    return tot+p["ovh"]*t
 
 # ---------------------------------------------------------------- schedule
 def wait_of(t, p):
@@ -178,7 +188,7 @@ def tri_q(lo, mo, hi, q, n=60000):
     if hi <= lo: return mo
     return float(np.quantile(rng.triangular(lo, mo, hi, n), q))
 def base_p(cfg):
-    p = {k: v[1] for k, v in DIST.items()}; p.update(EVENTS); p["g_stop"] = 0.0   # modal run is conditional on passing gate A; the stop branch is reported separately
+    p = {k: v[1] for k, v in DIST.items()}; p.update(EVENTS); p["g_eff"] = p["g_flame"] = p["g_wall"] = 0.0   # modal run is conditional on passing gate A; the stop branch is reported separately
     derive(p)
     p["camp"] = camp_det(p, cfg[2]); return p
 def evaluate(p, cfg):
@@ -186,9 +196,8 @@ def evaluate(p, cfg):
 def sample_p(rng, cfg):
     p = {k: (rng.triangular(v[0], v[1], v[2]) if v[2] > v[0] else v[1]) for k, v in DIST.items()}
     for k, v in EVENTS.items():
-        if k not in ("p_engloss", "g_stop", "g_amber", "g_r4", "g_r0"): p[k] = 1.0 if rng.random() < v else 0.0
+        if k not in ("p_engloss", "g_r4", "g_r0"): p[k] = 1.0 if rng.random() < v else 0.0
     p["p_engloss"] = EVENTS["p_engloss"]
-    u = rng.random(); p["g_stop"] = 1.0 if u < EVENTS["g_stop"] else 0.0; p["g_amber"] = 1.0 if EVENTS["g_stop"] <= u < EVENTS["g_stop"]+EVENTS["g_amber"] else 0.0
     u = rng.random(); p["g_r0"] = 1.0 if u < EVENTS["g_r0"] else 0.0; p["g_r4"] = 1.0 if EVENTS["g_r0"] <= u < EVENTS["g_r0"]+EVENTS["g_r4"] else 0.0; derive(p)
     for t in TASKS: p["_n_"+t["id"]] = rng.triangular(0.9, 1.0, 1.25)
     c = campaign(rng, p, cfg[2]); p["camp"] = camp_pack(c, p); return p
@@ -197,20 +206,24 @@ MILESTONES = {"Design release (drawings, BOM, POs)": ["T02"], "Engine on hand": 
               "Ground tests complete, aircraft ready": ["T43"], "Flight campaign through dash build-up (S0-S7)": ["T50"], "Boom attempt flown or program ended": ["T52"]}
 def run_mc(cfg, n=1500, seed=5):
     rng = np.random.default_rng(seed); keys = list(DIST)+list(EVENTS); X = np.zeros((n, len(keys)))
-    cost = np.zeros(n); end = np.zeros(n); hrs = np.zeros(n); ok = np.zeros(n); flights = np.zeros(n); losses = np.zeros(n); stop = np.zeros(n)
+    cost = np.zeros(n); end = np.zeros(n); hrs = np.zeros(n); ok = np.zeros(n); flights = np.zeros(n); losses = np.zeros(n); stop = np.zeros(n); dec_t = np.zeros(n); dec_c = np.zeros(n); nog = np.zeros(n)
     milestones = {m: np.zeros(n) for m in MILESTONES}; tf = {}; tready = {}; crit = {}; teff = {}; nb = len(bom_active(cfg[1]))
     for j in range(n):
         p = sample_p(rng, cfg); noise = rng.triangular(0.9, 1.0, 1.15, nb)
         s = simulate(p, cfg); c, g = cost_eval(p, cfg, s["end"], noise); stop[j] = p["g_stop"]
-        if p["g_stop"] > 0.5:
-            tstop = s["fin"]["T25"]; c = stop_cost(g, p, tstop); s = dict(s, end=tstop, effort={i: v for i, v in s["effort"].items() if s["fin"][i] <= tstop}); p["camp"] = dict(p["camp"], ok=0.0, flights=0, losses=0)
-            s["fin"] = {i: v for i, v in s["fin"].items() if v <= tstop}
+        gates = [i for i in ("T25", "T27") if i in s["fin"]]; fails = []
+        if p["g_stop"] > 0.5: fails.append(s["fin"]["T25"])
+        if SCEN.get("nogo_rating0") and p["g_r0"] > 0.5: fails.append(s["fin"]["T27"])
+        nogo = bool(fails); tstop = min(fails) if fails else max(s["fin"][i] for i in gates)
+        dec_t[j] = tstop; dec_c[j] = spent_at(g, p, s, tstop); nog[j] = 1.0 if nogo else 0.0
+        if nogo:
+            c = dec_c[j]; s = dict(s, end=tstop, effort={i: v for i, v in s["effort"].items() if s["fin"][i] <= tstop}, fin={i: v for i, v in s["fin"].items() if v <= tstop}); p["camp"] = dict(p["camp"], ok=0.0, flights=0, losses=0)
         X[j] = [p[k] for k in keys]; cost[j] = c; end[j] = s["end"]; hrs[j] = sum(s["effort"].values()); ok[j] = p["camp"]["ok"]; flights[j] = p["camp"]["flights"]; losses[j] = p["camp"]["losses"]
         for m, ids in MILESTONES.items(): milestones[m][j] = s["fin"][ids[0]] if ids[0] in s["fin"] else (s["end"] if ids[0] == "T52" else np.nan)
         for i, v in s["fin"].items(): tf.setdefault(i, []).append(v); tready.setdefault(i, []).append(s["ready"][i])
         for i, v in s["effort"].items(): teff.setdefault(i, []).append(v)
         for i in s["crit"]: crit[i] = crit.get(i, 0)+1
-    return dict(stop=stop, keys=keys, X=X, cost=cost, end=end, hours=hrs, ok=ok, flights=flights, losses=losses, ms=milestones, tf={k: np.array(v) for k, v in tf.items()}, tready={k: np.array(v) for k, v in tready.items()}, crit={k: v/n for k, v in crit.items()}, teff={k: np.array(v) for k, v in teff.items()}, n=n)
+    return dict(dec_t=dec_t, dec_c=dec_c, nogo=nog, stop=stop, keys=keys, X=X, cost=cost, end=end, hours=hrs, ok=ok, flights=flights, losses=losses, ms=milestones, tf={k: np.array(v) for k, v in tf.items()}, tready={k: np.array(v) for k, v in tready.items()}, crit={k: v/n for k, v in crit.items()}, teff={k: np.array(v) for k, v in teff.items()}, n=n)
 def spearman(x, y):
     rx = np.argsort(np.argsort(x)); ry = np.argsort(np.argsort(y))
     if rx.std() == 0 or ry.std() == 0: return 0.0
@@ -218,7 +231,7 @@ def spearman(x, y):
 def tornado(cfg):
     p0 = base_p(cfg); s0, c0, _, k0 = evaluate(p0, cfg); rows = []
     for k in list(DIST)+list(EVENTS):
-        if k == "g_stop": continue
+        if k in ("g_eff", "g_flame", "g_wall"): continue
         res = []
         for q in ((0.1, 0.9) if k in DIST else (0, 1)):
             p = dict(p0)

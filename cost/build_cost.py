@@ -1,4 +1,4 @@
-"""Rev G.0 program cost and schedule.  Run from repo root:  python3 cost/build_cost.py [n_mc]   then  python3 cost/build_report.py
+"""Rev G.2 provisional program cost and schedule.  Run from repo root:  python3 cost/build_cost.py [n_mc]   then  python3 cost/build_report.py
 Writes cost/out/results.json, cost/out/schedule.json, cost/SSRC1_RevF_Cost_Schedule_Workbook.xlsx (live formulas)."""
 import json, os, sys, datetime
 import numpy as np
@@ -71,7 +71,8 @@ for oid, o in R["options"].items():
         det_start=t["det_start_date"], det_finish=t["det_finish_date"], effort_h=round(t["effort_h"]), criticality=round(t["crit"], 3)) for t in o["tasks"]],
         milestones=[dict(name=m, p10=v["p10_date"], p50=v["p50_date"], p80=v["p80_date"]) for m, v in o["milestones"].items()], total_cost_usd=dict(p10=o["cost"]["p10"], p50=o["cost"]["p50"], p80=o["cost"]["p80"]))
 json.dump(dict(generated="2026-12-22", note="Dates from week 0 = %s. start = median ready date; finish = Monte-Carlo percentile; det_* = resource-levelled run at modal inputs. Flight campaign from flighttest_f/mc.py logic." % START, options=SCHED), open(os.path.join(OUT, "schedule.json"), "w"), indent=1)
-R["scenarios"] = []   # shortening plans not rerun for Rev G.0
+import scenarios; R["scenarios"] = scenarios.run(R, N); R["gate_orders"] = scenarios.gate_orders(N)
+R["g0"] = json.load(open(os.path.join(OUT, "results_G0.json")))
 R["f2"] = json.load(open(os.path.join(OUT, "results_F2.json")))
 json.dump(R, open(os.path.join(OUT, "results.json"), "w"), indent=1, default=float)
 import build_xlsx; build_xlsx.build(R)

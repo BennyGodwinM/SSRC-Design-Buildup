@@ -1,4 +1,4 @@
-"""SSRC-1 Rev G.0 (P550 + dash reheat) program cost and schedule: input tables.
+"""SSRC-1 Rev G.2 provisional (P550 + dash reheat) program cost and schedule: input tables.
 Every number carries a status: SOURCED (vendor page read, URL + date), CLASS (typical catalog class, quote needed), ASSUMED (placeholder or judgement).
 Option axes: test level L (lean) / F (full); engine D (dry) / AB (afterburner dash option).  USD, 2026-12 dollars."""
 import math
@@ -6,8 +6,8 @@ import math
 START = "2026-12-28"          # Monday, week 0 of the schedule
 LEVELS = ["L", "F"]
 # Rev G.0: one JetCat P550 with a custom dash reheat module is the baseline (reheat is no longer an option). Options differ in test level and airframe sets.
-OPTS = [("G-L", "A", "L", "Rev G.0, lean test, 1 airframe", 1), ("G-L2", "A", "L", "Rev G.0, lean test, 2 airframes", 2),
-        ("G-F", "A", "F", "Rev G.0, full test, 2 airframes", 2), ("G-F3", "A", "F", "Rev G.0, full test, 3 airframes", 3)]
+OPTS = [("G-L", "A", "L", "Rev G.2, lean test, 1 airframe", 1), ("G-L2", "A", "L", "Rev G.2, lean test, 2 airframes", 2),
+        ("G-F", "A", "F", "Rev G.2, full test, 2 airframes", 2), ("G-F3", "A", "F", "Rev G.2, full test, 3 airframes", 3)]
 REC = "G-F"
 AIRGROUPS = ("Materials", "Outsourced", "Avionics", "Gear")   # rows scaled by number of airframe sets: qty = qL + (A-1)*(qF-qL)
 AIRTASKS = ("T30", "T31", "T32", "T33", "T34")                 # hours scaled the same way
@@ -219,12 +219,13 @@ DIST = {
  "flightday": (0.8, 1.0, 1.6, "Flight-day cost multiplier"), "tax": (0.0, 0.08, 0.20, "Shipping and tax creep fraction"), "ovh": (30, 60, 120, "Overhead, $ per programme week"),
 }
 EVENTS = {  # name: probability  (Bernoulli in MC, expectation in deterministic runs)
- "p_cure": 0.30, "p_egt": 0.35, "p_proof": 0.20, "p_gvt": 0.25, "g_stop": 0.20, "g_amber": 0.35, "g_r4": 0.30, "g_r0": 0.25, "p_ctrl": 0.25, "p_engloss": 0.25, "p_abloss": 0.15,
+ "p_cure": 0.30, "p_egt": 0.35, "p_proof": 0.20, "p_gvt": 0.25, "g_eff": 0.08, "g_flame": 0.06, "g_wall": 0.01, "g_r4": 0.30, "g_r0": 0.25, "p_ctrl": 0.25, "p_engloss": 0.25, "p_abloss": 0.15,
 }
 EVENT_DOC = {"p_cure": "First prepreg cure scrapped (rework: +25 % prepreg, delay)", "p_egt": "Rig EGT above limit; installation redesign", "p_proof": "Proof-test failure; rebuild", "p_gvt": "GVT frequency finding; modification",
-             "g_stop": "Gate A: burner efficiency below 0.64 (stop; program ends)", "g_amber": "Gate A: burner efficiency 0.64-0.72 (amber; redesign loop, dash chance x0.9)", "g_r4": "Gate B: rating limited to 4 % (dash chance x0.93)", "g_r0": "Gate B: no rating, 0 % (dash chance x0.45)", "p_ctrl": "Own controller will not run the P550 sensors and pump; rework", "p_engloss": "Engine destroyed, given an airframe loss (per loss)", "p_abloss": "Reheat module lost"}
+             "g_eff": "Gate A: burner efficiency below 0.72 (pass 0.92, afterburner thread analysis; stop)", "g_flame": "Gate A: flame holding fails (pass 0.94, analysis; stop)", "g_wall": "Gate A: liner wall limit fails (pass 0.99, analysis; stop)", "g_r4": "Gate B: rating limited to 4 % (dash chance x0.93)", "g_r0": "Gate B: no rating, 0 % (dash chance x0.45)", "p_ctrl": "Own controller will not run the P550 sensors and pump; rework", "p_engloss": "Engine destroyed, given an airframe loss (per loss)", "p_abloss": "Reheat module lost"}
 STAGES = [("S0 Taxi and brake", 3, 0.015, 0.15), ("S1 First flight", 1, 0.08, 0.20), ("S2 Handling, gear cycle, SAS", 3, 0.05, 0.20), ("S3 Chute and landing data", 2, 0.06, 0.20), ("S4 Subsonic envelope to M0.8", 3, 0.04, 0.15),
           ("S5 Transonic M0.85-0.95", 3, 0.06, 0.20), ("S6 Supersonic M1.02 at 5 km", 2, 0.08, 0.25), ("S7 Dash M1.1 build-up", 2, 0.10, 0.30), ("S8 Boom attempt (M1.1, 4 km)", 1, 0.10, 0.0)]   # flighttest_f/mc.py (PR #89), all ASSUMED
-P_DASH = 0.925; PDASH_G = 0.76; AMBER_X = 0.90; R4_X = 0.93; R0_X = 0.45; STOP_FRAC = {"Propulsion": 1.0, "Afterburner": 0.9, "Thrust rig": 1.0, "Tooling": 0.8, "Avionics": 0.3, "Gear": 0.1, "Materials": 0.05, "Outsourced": 0.0, "Test articles": 0.1, "Flight ops": 0.15}; REVIEW_WK = 1.0; RETEST_FRAC = 0.5; REPAIR_PER_LOSS = 1500; FLIGHT_DAY_H = 30; REBUILD_H = 60
+P_DASH = 0.925; PDASH_G = 0.83; AMBER_X = 0.90; R4_X = 0.93; R0_X = 0.45; STOP_FRAC = {"Propulsion": 1.0, "Afterburner": 0.3, "Thrust rig": 1.0, "Tooling": 0.5, "Avionics": 0.3, "Gear": 0.1, "Materials": 0.05, "Outsourced": 0.0, "Test articles": 0.05, "Flight ops": 0.15}   # floors; progress of the mapped tasks raises them
+GROUP_TASKS = {"Afterburner": ("T24", "T25", "T26", "T27"), "Tooling": ("T10", "T11"), "Avionics": ("T36",), "Gear": ("T35",), "Materials": ("T30", "T31", "T32", "T33", "T34"), "Outsourced": ("T30", "T31", "T32", "T33", "T34"), "Test articles": ("T12", "T37")}; REVIEW_WK = 1.0; RETEST_FRAC = 0.5; REPAIR_PER_LOSS = 1500; FLIGHT_DAY_H = 30; REBUILD_H = 60
 CRASH_OLD = {"L": dict(cost_frac=0.45, rebuild_h=450, wait=(4, 6, 10)), "F": dict(cost_frac=0.12, rebuild_h=90, wait=(1, 2, 4))}   # lean: no spare set; full: spare airframe set
 SCRAP_FRAC = 0.25

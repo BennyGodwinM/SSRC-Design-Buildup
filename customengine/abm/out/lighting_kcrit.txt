@@ -1,0 +1,13 @@
+design state M1.05 9 km (rp 1): 0.38
+Z 8000 m M0.85: Tt5 1061 K pt5 rel 0.90 k_crit 0.53 P(hold at full fuel) 0.66
+Z 8000 m M0.9: Tt5 1077 K pt5 rel 0.94 k_crit 0.47 P(hold at full fuel) 0.70
+Z 8000 m M0.95: Tt5 1094 K pt5 rel 1.00 k_crit 0.42 P(hold at full fuel) 0.74
+Z 8000 m M1.05: Tt5 1131 K pt5 rel 1.12 k_crit 0.33 P(hold at full fuel) 0.83
+Z 9000 m M0.85: Tt5 1061 K pt5 rel 0.77 k_crit 0.61 P(hold at full fuel) 0.61
+Z 9000 m M0.9: Tt5 1077 K pt5 rel 0.82 k_crit 0.55 P(hold at full fuel) 0.65
+Z 9000 m M0.95: Tt5 1094 K pt5 rel 0.86 k_crit 0.49 P(hold at full fuel) 0.69
+Z 9000 m M1.05: Tt5 1131 K pt5 rel 0.97 k_crit 0.38 P(hold at full fuel) 0.78
+Z 10000 m M0.85: Tt5 1061 K pt5 rel 0.66 k_crit 0.71 P(hold at full fuel) 0.56
+Z 10000 m M0.9: Tt5 1077 K pt5 rel 0.70 k_crit 0.64 P(hold at full fuel) 0.60
+Z 10000 m M0.95: Tt5 1094 K pt5 rel 0.74 k_crit 0.57 P(hold at full fuel) 0.64
+Z 10000 m M1.05: Tt5 1131 K pt5 rel 0.83 k_crit 0.44 P(hold at full fuel) 0.72

@@ -151,3 +151,26 @@ So the untapered 127 mm burner at exit x 1.85 m fits the G.2 skin **if the diffu
 
 ## Addendum R3.4 (11:50Z)
 Drawings regenerated on the confirmed layout (diffuser 0.15, burner 0.40, nozzle 0.17, exit plane 1.85 m, ends 2.57 m) against the actual G.2 long OML table; zero clearance on the flat before CAD's +2 mm tolerance. Build pack in `buildpack/` (module build, rig build, Gate A, Gate B, controller, BOM $32.6k + 25 % contingency = $40.7k, up from $29.6k). Correction: the throttled-inlet stand has NPR about 1.15, so it cannot show the C-D benefit or the flight nozzle Cv; earlier statements that it could are withdrawn (fixed above).
+
+---
+# Addendum R3.5 (12:30Z): burn duration 15/20/25 s, rating hold, lighting envelope
+Files: `burn_time.py` -> `out/burn_time.json`, `out/lighting.json`, `out/lighting_kcrit.txt`.
+## A. Burn duration at 2000 K (outer layer unfuelled, w 0.7; 0.5 mm IN625 liner everywhere; outer side adiabatic = conservative)
+| Burn | Hot-case peak wall, 0.5 mm (nominal) | Liner gauge by station | Liner mass | Fuel at 17.4 g/s | Extra fuel vs 15 s |
+|---|---|---|---|---|---|
+| 15 s | 1292 K (1163 K) | 0.5 mm all stations | 0.67 kg | 0.26 kg | 0 |
+| 20 s | 1314 K (1197 K) | 0.5 mm all stations | 0.67 kg | 0.35 kg | +0.09 kg |
+| 25 s | 1321 K (1209 K) | 0.5 mm all stations | 0.67 kg | 0.44 kg | +0.17 kg |
+**The wall saturates: a longer burn costs no liner mass at 2000 K as long as the unfuelled outer layer works** (hot peak 1321 K at 25 s, 79 K under the 1400 K limit). The only cost is fuel, +0.09 kg (20 s) and +0.17 kg (25 s), plus the heat soak into the shield (blanket back face not recomputed; 4 mm fibre + 2 mm aerogel showed 705 K at 15 s, expect about +30 K at 25 s).
+Sensitivity to the outer layer, hot case, 0.5 mm / 0.8 mm: w 0.7: 1321 / 1298 K at 25 s; w 0.85: 1396 / 1379 K; w 1.0 (outer layer fuelled): 1471 / 1459 K, and even 1.5 mm gives 1357 K (+1.35 kg). So the long burn depends on the buffer layer and on w staying at or below about 0.85. The second method (radial diffusion) gave w at the exit of 0.40-0.84, so the 25 s case sits at the edge of the limit at its pessimistic end. The late-fuelling and 2100 K options of R3 and R3.1 are limited to short windows and are **not** compatible with a 20-25 s burn without thicker aft gauge (not recomputed here; the aft-end tapered liner would need roughly 0.7-0.8 mm at 25 s).
+## B. Holding the 8 % rating for the whole burn
+12 s per flight was my planning value for a 5 s dash. A 20-25 s burn at 8 % is 40-50 s per two-flight attempt, and the engine life would need a limit above the suggested 150 s (cumulative above 83,000 rpm); I did not compute creep or low-cycle life (wheel material unknown), so the cost in engine life is **unquantified**, bounded only by the Gate B test. Recommended schedule: **6 % rating from light-off (about M0.9) and 8 % only for the dash window** (7.5 s above Mach 1.02 plus ramps: about 10 s). That is 20-25 s at 6 % and 10 s at 8 % per flight: about 7 flights to 150 s above 83,000 rpm. Gate B step 4 changes to: 25 s at 6 % (three times), then 10 s at 8 % (twice); a full 25 s at 8 % is an extra step with its own inspection and is accepted only if the wheel identification and the proof test (doc 40) are clean.
+## C. Lighting envelope (light at M0.9)
+Burner state at M0.9 scales from the M1.05 state by the ram pressure ratio and total temperature (pt5 x0.82-0.94, Tt5 1077 K before rating); rating on first (C5) adds +85 to +113 K. Flame hold by the PSR (Longwell) model with the 26 mm gutter and staging, wake factor prior log-uniform 0.2-3.6, pressure effect on the wake time scaled by 1/pt5 (ASSUMED), full fuel (phi 0.80):
+| Condition | no rating | 6 % | 8 % | k needed at 6 % |
+|---|---|---|---|---|
+| M1.05, 9 km (design) | 0.78 | 0.90 | 0.94 | 0.26 |
+| M0.9, 8 km | 0.70 | 0.83 | 0.87 | 0.32 |
+| M0.9, 9 km | 0.65 | 0.78 | 0.82 | 0.38 |
+| M0.9, 10 km | 0.60 | not computed | not computed | - |
+(P(flame holds); the wake factor needed rises about 40 % from M1.05 to M0.9.) So **lighting at M0.9, 8 km is about 7-13 points worse than at the dash point; lighting at 9 km M0.9 is worse again**, and the flame must be lit at a **fuel level high enough to hold**: with staging, holding at M0.9, 8 km needs total phi at least 0.53-0.66 for k between 1.0 and 0.5 (about 40-70 % of full fuel), not 15 %. A 15 % light-off (phi 0.41) would not hold at M0.9 unless the wake factor is above about 3. So the controller sequence C5 changes to: rating on; nozzle release; spark with about 50 % fuel; confirm light; ramp to full in 1 s. The hard-light risk (pressure spike at 50 % fuel with a fuel-rich gutter pocket) is a Gate A item; at 1077 K the ignition delay is 2.7 ms against 1.18 ms at 1131 K, so volumetric autoignition no longer helps and spark ignition in the wake is needed. Altitude: pressure lowers hold probability by about 4-5 points per km above 8 km at M0.9; below 8 km it improves. Minimum: **M0.9 at 8 km is acceptable with the rating on (P about 0.83-0.87); M0.9 at 9-10 km is marginal (0.78-0.82)**. Gate A must therefore run its stability map at the M0.9 state (0.55 bar plate, inlet Tt as the engine gives it), already in the matrix (0.55 bar).

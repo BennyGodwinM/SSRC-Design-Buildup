@@ -32,12 +32,5 @@ Sheets: D-000 index, D-001 GA, D-002 three-view, D-003 inboard, D-004/5 station 
 - Sheet layout not yet reviewed visually after the F.2 changes (fonts are DejaVu, IBM Plex not installed).
 - OpenVSP model not regenerated (no binary): `python3 -m ssrc.master.build_all` where OpenVSP exists; it reads the same master.
 
-
-## Rev G.0 (thread "Model Rev G in CAD", 2026-12-22)
-Branch claude/project-thread-u0tt57 has PR #74's G.0 freeze merged in. `SSRC_REV=G python3 -m cadasm.build` builds G.0 (139 parts). Gear input is now G.0 (`inputs/gear_cad_input.json`, `xm_override` 1.67 in stations.json, `inputs/gear_fairings_G0.json`).
-- `p_g0.py`: ABM-1 reheat module (`RHT-1xx`, from `inputs/abm1_geometry.json` = customengine/abm/out/geometry.json: 127 mm liner, diffuser 0.20, burner 0.40, nozzle 0.12 m, from engine exit x 1.85), main gear ogive fairings (GER-501/502, 5:1 ramps), nose gear folding aft (GER-301/302/403/504, 55 x 280 mm belly door), avionics boxes in the swell annulus (`AVN-*`, azimuth placement), FPV blister at x 1.10, fit tables written to model.json key `g0` (fit, avionics_fit, fuel).
-- Swell (ctx.py, `inputs/g0_swell.json`): option B-prime +30 mm, plateau 0.45-0.80 m. The coordinator CANCELLED it at 09:19Z (area rule +69-84 N). `G0_SWELL_DR=0.02` sets another height (shape is still the old symmetric one). `G0_OPT=fwd` moves engine+module 0.07 m forward and fills the tail (see `out/tail_option_fwd.json`; inlet duct diffuser not re-cut).
-- `g0_alt/nofswell_layout.py` (+ .json): no-swell layout study (fuel volume vs swell height and tank length, gap table, area curve, nose smoothing).
-- `export_oml.py <dir>`: outer mould line with externals (fuselage OML, gear fairings, FPV blister, chute canister, lifting-surface skins) as STEP and STL.
-- checks.py interference is now serial in-process with a SIGALRM per pair (`INTF_TIMEOUT` s, default 25): the forked pool deadlocked in this container (all pairs timed out). Takes about 13 min.
-- Findings: docs in `cadasm/G0_FIT_REPORT.md`.
+## F.2 final build result (2026-12-22)
+`SSRC_REV=F2 python3 -m cadasm.build`: 133 parts, 104 sheets, 543 pairs tested, 1226 s. Interference check now runs serially in-process (forked OCC workers deadlocked). 128 pairs report overlap; 30 are >= 1 cm3, 2 are undecided (volume -1). Largest: FUS-102 vs FUL-102 (1.5 L, fuselage Z2 shell vs fuel bladder 2: check whether the shell is modelled solid there), INL-102 vs AVN-PKE 86 cm3, FUL-102/103 vs the battery packs ~40 cm3. These are the real F.2 fit conflicts. Not run on G.0 (successor "Model Rev G in CAD" does that). OpenVSP not regenerated (no binary). Sheet layouts not visually reviewed since the F.2 changes.

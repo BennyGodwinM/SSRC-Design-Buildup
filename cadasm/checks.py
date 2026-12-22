@@ -51,7 +51,7 @@ def _child(i, j, conn):
     except Exception: v = -1.0
     conn.send(v); conn.close()
 
-def interferences(parts, tol_m3=2e-9, timeout=float(__import__("os").environ.get("INTF_TIMEOUT", "25")), nproc=4):
+def interferences(parts, tol_m3=2e-9, timeout=6.0, nproc=4):
     """Pairwise solid intersections: bbox prefilter, one forked child per pair (4 at a time, no shared queues); a child stuck for `timeout` s is killed and the pair is reported with volume -2 (undecided)."""
     global _PARTS
     import multiprocessing as mp, time, os, signal
@@ -59,14 +59,8 @@ def interferences(parts, tol_m3=2e-9, timeout=float(__import__("os").environ.get
     def ov(a, b): return not (a[3] < b[0] or b[3] < a[0] or a[4] < b[1] or b[4] < a[1] or a[5] < b[2] or b[5] < a[2])
     for i, j in itertools.combinations(range(len(parts)), 2):
         if ov(bbs[i], bbs[j]) and not _laminate_pair(parts[i].pid, parts[j].pid): cand.append((i, j))
-    # in-process serial check with an alarm timeout per pair (forked children deadlocked in the G.0 container: OCC threads after fork)
-    res = {}
-    def _h(sig, frm): raise TimeoutError()
-    signal.signal(signal.SIGALRM, _h)
-    for k, (i_, j_) in enumerate(cand):
-        signal.setitimer(signal.ITIMER_REAL, timeout)
-        try: res[k] = float(parts[i_].solid().intersect(parts[j_].solid(), tol=2e-4).Volume())
-        except TimeoutError: res[k] = -2.0
+    res = {}   # serial in-process: forked OCC workers deadlock (OCC threads), so no pool; coincident-face pairs are exempt above
+    for k, (i, j) in enumerate(cand):
+        try: res[k] = parts[i].solid().intersect(parts[j].solid(), tol=2e-4).Volume()
         except Exception: res[k] = -1.0
-        finally: signal.setitimer(signal.ITIMER_REAL, 0)
     return [(parts[cand[k][0]].pid, parts[cand[k][1]].pid, float(v)) for k, v in res.items() if v > tol_m3 or v < 0], len(cand)

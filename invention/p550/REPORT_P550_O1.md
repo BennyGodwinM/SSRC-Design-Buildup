@@ -9,7 +9,7 @@ PR #91, branch claude/project-thread-4s2e0y. Code `invention/p550/mc/` (`o1.py`,
 
 ## 2. Fairing and body definition
 - O1 per side: 75 mm wide, protruding 12.8 mm (area-equivalent to 21 cm^2 frontal per pair; 18 mm at the flat crown), 0.68 m long, on the lower body flank (azimuth about 45 deg from the bottom, assumed), ramps 8:1 on 18 mm (0.144 m each), plateau 0.39 m, **axle at x 1.77 m (0.10 m aft of the gear thread's 1.67 m)**: plateau x 1.575-1.965, nose at 1.43 m, tail at 2.11 m. Protruding area of the pair peaks at 25 cm^2. Table `O1_fairing_pair_area_8to1_axle1p77.csv`.
-- Consequence for the gear thread: moving the axle 0.10 m aft changes tip-back and nose load (17.3 deg and 8-18 % at 1.67 m); they must recheck, and the rear ramp ends at 2.11 m, 0.3 m short of the fin roots (2.18 m).
+- Consequence for the gear thread: moving the axle 0.10 m aft changes tip-back and nose load (17.3 deg and 8-18 % at 1.67 m); they must recheck, and the rear ramp ends at 2.11 m, 65 mm ahead of the fin roots (2.175 m).
 - Body radius table (L 2.7 m, SM 25 optimum with O1, fuel 9.1 L geometric against 8.9 L needed, tail to reheat envelope E, engine casing floor): `radius_nose_L27_O1_sm25.csv` (SM 10 version also). x: r (mm): 0: 40.0, 0.135: 47.8, 0.270: 55.8, 0.405: 63.7, 0.540: 70.8, 0.675: 74.9, 0.810: 81.8, 0.945: 87.7, 1.080: 91.3, 1.215: 96.0, 1.350: 98.3, 1.485: 98.7, 1.620: 97.9, 1.755: 99.4, 1.890: 94.5, 2.025: 87.9, 2.160: 80.4, 2.295: 72.3, 2.430: 64.3, 2.565: 61.4, 2.700: 59.8.
 
 ## 3. Three 3-D Euler experiments (against the clean G.2 long aircraft at M 1.05, 9 km)

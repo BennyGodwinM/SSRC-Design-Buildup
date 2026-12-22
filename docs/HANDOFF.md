@@ -171,3 +171,6 @@ Built from the six-DOF, gear, propulsion and structure inputs relayed after F.1 
 
 ## Rev G.1 (2026-12-22 08:10Z, details docs/revG/REV_G1.md)
 `SSRC_REV=G1`: G.0 + M6 module 3.32 kg, gear 1.73 + chute 0.22, avionics -0.151, mains 1.67. Bill 24.66 kg; MC P50 25.62 (30 % <= 25); joint at M1.05, 8 km 43-52 % (closure-style mass), 22-27 % (reve_f_mc mass). Reconcile: the two mass-sampling bases differ by lever shortfall. Open items listed in REV_G1.md and WEIGHT_TRACKER.md (GP1 fuel volume, GX1 external drag).
+
+## Rev G.2 rc2 (2026-12-22 11:25Z, thread 'Integrate Rev G and close weight', PR #74 branch)
+See docs/revG/REV_G2_RC2.md, REV_G2F_PREP.md; run SSRC_REV=G2C PYTHONPATH=src python3 revG2/rc2.py (needs PR #82 propulsion/ checked out, untracked). Open: fitted-skin CFD, fin sweep/thickness deltas, fairing, rig priors, tank vs k. Context used ~70%; successor advised if more than two rounds remain.

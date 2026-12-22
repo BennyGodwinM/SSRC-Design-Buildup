@@ -3,7 +3,7 @@
  "title": "Avionics, servos and power",
  "owner": "Design avionics, servos and power",
  "status": "draft",
- "abstract": "Cube Orange+ with ArduPlane, dual GNSS, dual pitot-static air-data nodes, dual ExpressLRS links, an independent flight-termination board and two 7S P28A packs. Hinge moments at M1.1 (7.6 psi, 52 kPa) require 28 V actuators: Volz DA 26 on the canard, ServoMax20HD with aero-balanced hinges and lead mass balance on the elevons, two push-pull 70 kgf\u00b7cm HV servos on a 3:1 horn for the rudder (reconciled with the fin thread). Net mass +0.44 lb (+0.200 kg) against the Rev E allocation (0.302 kg margin left 0.102 kg); authority falls as 1/q so the SAS must schedule deflection limits.",
+ "abstract": "Cube Orange+ with ArduPlane, dual GNSS, dual pitot-static air-data nodes, dual ExpressLRS links, an independent flight-termination board and two 7S P28A packs. Rev E.5 baseline, no rudder: Volz DA 26 on the canard and on each inboard elevon panel, Volz DA 15-N-12 on each outboard panel (12 V rail). Pitch servo bandwidth must be at least 60 rad/s (150 rad/s target). Net mass +0.71 lb (+0.323 kg) against the Rev E allocation (0.302 kg margin left -0.021 kg); authority falls as 1/q so the SAS must schedule deflection limits.",
  "results": [
   {
    "name": "Canard worst hinge moment (3 deg, mission)",
@@ -19,31 +19,31 @@
   },
   {
    "name": "Actuator mass",
-   "us": "1.65 lb",
-   "si": "0.748 kg",
+   "us": "1.92 lb",
+   "si": "0.870 kg",
    "source": "datasheets"
   },
   {
    "name": "Avionics + power mass",
    "us": "2.56 lb",
-   "si": "1.159 kg",
+   "si": "1.160 kg",
    "source": "avionics/src/analysis.py BOM"
   },
   {
    "name": "Net mass vs Rev E allocation",
-   "us": "+0.44 lb",
-   "si": "+0.200 kg",
+   "us": "+0.71 lb",
+   "si": "+0.323 kg",
    "source": "avionics/src/analysis.py"
   },
   {
    "name": "Average / peak power",
-   "us": "33 W / 119 W",
+   "us": "37 W / 144 W",
    "si": "",
    "source": "avionics/src/analysis.py"
   },
   {
    "name": "Mission energy vs one pack",
-   "us": "20 Wh of 72 Wh",
+   "us": "21 Wh of 72 Wh",
    "si": "",
    "source": "avionics/src/analysis.py"
   },
@@ -61,7 +61,7 @@
   },
   {
    "name": "BOM cost estimate",
-   "us": "$7,752",
+   "us": "$9,472",
    "si": "",
    "source": "BOM (mostly ASSUMED)"
   }
@@ -87,28 +87,36 @@
      "1.30"
     ],
     [
-     "Elevon L",
-     "ServoMax20HD",
-     "1.5",
-     "13.3 lbf\u00b7in (1.50 N\u00b7m)",
-     "20.8 lbf\u00b7in (2.35 N\u00b7m)",
-     "1.57"
-    ],
-    [
-     "Elevon R",
-     "ServoMax20HD",
-     "1.5",
-     "13.3 lbf\u00b7in (1.50 N\u00b7m)",
-     "20.8 lbf\u00b7in (2.35 N\u00b7m)",
-     "1.57"
-    ],
-    [
-     "Rudder",
-     "2 x BLS-HV70KG, 3:1 horn",
+     "Elevon inboard L",
+     "Volz DA 26",
      "3.0",
-     "144.3 lbf\u00b7in (16.30 N\u00b7m)",
-     "366.4 lbf\u00b7in (41.40 N\u00b7m)",
-     "2.54"
+     "31.4 lbf\u00b7in (3.55 N\u00b7m)",
+     "44.3 lbf\u00b7in (5.00 N\u00b7m)",
+     "1.41"
+    ],
+    [
+     "Elevon inboard R",
+     "Volz DA 26",
+     "3.0",
+     "31.4 lbf\u00b7in (3.55 N\u00b7m)",
+     "44.3 lbf\u00b7in (5.00 N\u00b7m)",
+     "1.41"
+    ],
+    [
+     "Elevon outboard L",
+     "Volz DA 15-N-12",
+     "3.0",
+     "5.7 lbf\u00b7in (0.65 N\u00b7m)",
+     "5.3 lbf\u00b7in (0.60 N\u00b7m)",
+     "0.93"
+    ],
+    [
+     "Elevon outboard R",
+     "Volz DA 15-N-12",
+     "3.0",
+     "5.7 lbf\u00b7in (0.65 N\u00b7m)",
+     "5.3 lbf\u00b7in (0.60 N\u00b7m)",
+     "0.93"
     ]
    ]
   },
@@ -154,6 +162,16 @@
      "ASSUMED",
      "ASSUMED (custom board)",
      "TE MS5803-14BA"
+    ],
+    [
+     "IMUX",
+     "Independent MEMS gyro/accel on each air-data node (CAN rate feed for the gyro monitor; not the primary IMU)",
+     2,
+     "0.01 (0.006)",
+     "$50",
+     "ASSUMED",
+     "ASSUMED",
+     "SAS thread E.4"
     ],
     [
      "PROBE",
@@ -246,14 +264,24 @@
      "Volz DA 26 datasheet"
     ],
     [
-     "SRV-E",
-     "ControMax ServoMax20HD (elevons)",
+     "SRV-EI",
+     "Volz DA 26-30-5024 (inboard elevon panels)",
      2,
-     "0.69 (0.312)",
-     "$3,000",
+     "1.19 (0.540)",
+     "$3,600",
      "datasheet",
      "ASSUMED (quote)",
-     "ControMax ServoMax20HD page"
+     "Volz DA 26 datasheet"
+    ],
+    [
+     "SRV-EO",
+     "Volz DA 15-N-12 (outboard elevon panels, 12 V)",
+     2,
+     "0.13 (0.060)",
+     "$1,200",
+     "datasheet 30 g +/-10 %",
+     "ASSUMED (quote)",
+     "Volz DA 15-N datasheet"
     ],
     [
      "BAL",
@@ -266,24 +294,14 @@
      "PR #24"
     ],
     [
-     "SRV-R",
-     "9imod BLS-HV70KG 70 kgf-cm HV brushless servo, rudder, 2 off push-pull through 3:1 horn (fin thread PR #28)",
-     2,
-     "0.37 (0.166)",
-     "$120",
-     "fin thread: 83 g each",
-     "ASSUMED",
-     "PR #28 fin/build_chapter.py (listing)"
-    ],
-    [
      "DC12",
-     "28 V to 12 V DC-DC for rudder servos (HV hobby servo rail 10-15 V)",
+     "28 V to 12 V DC-DC for the two outboard DA 15-N-12 servos (rail 10-16 V, about 2 A burst)",
      1,
-     "0.04 (0.020)",
-     "$40",
+     "0.03 (0.015)",
+     "$30",
      "ASSUMED",
      "ASSUMED",
-     ""
+     "Volz DA 15-N datasheet"
     ],
     [
      "ANG",
@@ -333,37 +351,48 @@
      "1.1"
     ],
     [
-     "Elevon L",
-     "176.8",
-     "47.6",
-     "11.6",
-     "5.0",
-     "1.9",
-     "2.1",
-     "1.1",
-     "1.4"
+     "Elevon inboard L",
+     "141.1",
+     "38.2",
+     "9.6",
+     "4.3",
+     "3.2",
+     "3.7",
+     "2.0",
+     "1.7"
     ],
     [
-     "Elevon R",
-     "176.8",
-     "47.6",
-     "11.6",
-     "5.0",
-     "1.9",
-     "2.1",
-     "1.1",
-     "1.4"
+     "Elevon inboard R",
+     "141.1",
+     "38.2",
+     "9.6",
+     "4.3",
+     "3.2",
+     "3.7",
+     "2.0",
+     "1.7"
     ],
     [
-     "Rudder",
-     "5.0",
-     "5.0",
-     "5.0",
-     "3.0",
-     "3.0",
-     "3.0",
-     "3.0",
-     "3.0"
+     "Elevon outboard L",
+     "92.7",
+     "25.1",
+     "6.3",
+     "2.9",
+     "2.1",
+     "2.4",
+     "1.3",
+     "1.1"
+    ],
+    [
+     "Elevon outboard R",
+     "92.7",
+     "25.1",
+     "6.3",
+     "2.9",
+     "2.1",
+     "2.4",
+     "1.3",
+     "1.1"
     ]
    ]
   }
@@ -454,6 +483,11 @@
    "url": "https://ardupilot.org/plane/docs/common-pitot-considerations.html"
   },
   {
+   "key": "Volz DA 30",
+   "cite": "Volz Servos, DA 30 datasheet (16 N\u00b7m peak, 8 N\u00b7m rated, 640 g, 24-32 V, backlash \u2264 0.5\u00b0).",
+   "url": "https://www.unmannedsystemstechnology.com/wp-content/uploads/2016/01/DA-30-Datasheet.pdf"
+  },
+  {
    "key": "Harmonic Drive FHA-mini",
    "cite": "Harmonic Drive LLC, FHA-8C/14C mini actuators (zero backlash, 1.8 N\u00b7m max at ratio 30, 0.40 kg).",
    "url": "https://www.harmonicdrive.net/products/miniature-products/miniature-actuators/fha-mini"
@@ -513,12 +547,14 @@
   "Servo bandwidth bench test (no vendor publishes it)",
   "q-scheduled control deflection limits in the SAS",
   "Canard backlash: 0.5 deg accepted by the SAS thread (no limit cycle, PD law); preload spring (+0.020 kg, +12 W) is an option; measure ServoMax20HD backlash for a -0.114 kg swap",
+  "Elevon +/-5 deg at 85 kPa: needs ~0.10 c balance (all-moving outboard panel) + DA 26 (+0.228 kg); deflected-elevon CFD and feasibility on a 4 % wing",
+  "Gyro failure management: CAN-fed independent gyros, vote + bias monitor, HIL fault injection",
   "Hinge moments: CFD or tunnel (model +/-30 %)",
   "Air-data probe placement CFD and Rayleigh-Mach firmware",
   "Thermal environment of aft servos near tailpipe",
   "GNSS tracking above 300 m/s; ELRS Doppler tolerance",
   "JetCat starter/pump currents",
   "Range operator flight-termination rules",
-  "CG/mass-by-station update (+0.200 kg)"
+  "CG/mass-by-station update (+0.323 kg)"
  ]
 }

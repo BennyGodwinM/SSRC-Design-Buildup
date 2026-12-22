@@ -76,6 +76,25 @@ fig, ax = plt.subplots(figsize=(7.2, 4.0))
 for i, r in enumerate(bl): ax.plot([r["lead"][0], r["lead"][2]], [i, i], color=C["muted"], lw=2); ax.plot(r["lead"][1], i, "o", color=C["coral"] if r["st"] == "ASSUMED" else C["blue"])
 ax.set_yticks(range(len(bl))); ax.set_yticklabels([("%s %s" % (r["id"], r["item"]))[:56] for r in bl], fontsize=6.5); ax.set_xlabel("Lead time, weeks (min, mode, max)"); note(fig, "Coral dot = price status ASSUMED. Lead times are judgement; stock shown 'sold out' or 'last items' on sourced pages widens them."); fig.tight_layout(rect=(0, 0.03, 1, 1)); save(fig, "fig9_leadtimes")
 
+
+import html
+E = html.escape
+def tbl(h, rows, cls=""): return "<table%s><thead><tr>%s</tr></thead><tbody>%s</tbody></table>" % (cls, "".join("<th>%s</th>" % x for x in h), "".join("<tr>%s</tr>" % "".join("<td>%s</td>" % c for c in r) for r in rows))
+SC = R["scenarios"]
+fig, ax = plt.subplots(figsize=(7.6, 3.8))
+for i, sc_ in enumerate(SC[::-1]):
+    a = dt(sc_["end"]["p50"]); b = dt(sc_["end"]["p80"]); col = C["blue"] if sc_["id"] != "P5" else C["coral"]
+    ax.barh(i, (b-a).days, left=a.toordinal(), color=col, height=0.55); ax.plot([dt(sc_["end"]["p10"]).toordinal()], [i], "|", color=C["text"], ms=10)
+    ax.text(b.toordinal()+8, i, "%s P50 / %s P80" % (usd(sc_["cost"]["p50"]), usd(sc_["cost"]["p80"])), va="center", fontsize=7, color=C["muted"])
+ax.set_yticks(range(len(SC))); ax.set_yticklabels([x["id"]+" "+x["name"][:42] for x in SC[::-1]], fontsize=7)
+xt = [datetime.date(y, m_, 1) for y in (2028, 2029, 2030) for m_ in (1, 7)]; ax.set_xticks([x.toordinal() for x in xt]); ax.set_xticklabels([x.strftime("%b %y") for x in xt], fontsize=7); ax.set_xlim(datetime.date(2028, 1, 1).toordinal(), datetime.date(2030, 9, 1).toordinal())
+ax.set_xlabel("Boom attempt complete: tick = P10, bar = P50 to P80"); note(fig, "1,500 Monte-Carlo runs per plan, 3 people at 20 h/week. Plan costs from the bill plus bought assemblies and outsourced labour."); fig.tight_layout(rect=(0, 0.03, 1, 1)); save(fig, "fig10_shorten")
+b0 = SC[0]
+sc_tbl = tbl(["Plan", "What changes", "Cost P50 / P80", "Boom attempt complete P50 / P80", "Person-h P50", "Date vs baseline (P50)", "Cost vs baseline (P50)"], [[x["id"]+" "+E(x["name"]), E(x["notes"]), "%s / %s" % (usd(x["cost"]["p50"]), usd(x["cost"]["p80"])), "%s / %s" % (x["end"]["d50"], x["end"]["d80"]), format(round(x["hours"]["p50"]), ","),
+   "%+.0f wk" % (x["end"]["p50"]-b0["end"]["p50"]), "%+s" % usd(x["cost"]["p50"]-b0["cost"]["p50"])] for x in SC])
+ex_tbl = tbl(["Plan", "Bought assembly or outsourced item", "USD"], [[x["id"], E(a), usd(b)] for x in SC for a, b in x["extra"]])
+sw_tbl2 = tbl(["Hours per person per week", "Baseline P0 done", "Baseline cost", "Shortened P5 done", "P5 cost"], [[a["hrs_wk"], a["date"], usd(a["cost"]), b["date"], usd(b["cost"])] for a, b in zip(SC[0]["sweep"], SC[5]["sweep"])])
+
 # ------------------------------------------------------------------ HTML
 def tbl(h, rows, cls=""): return "<table%s><thead><tr>%s</tr></thead><tbody>%s</tbody></table>" % (cls, "".join("<th>%s</th>" % x for x in h), "".join("<tr>%s</tr>" % "".join("<td>%s</td>" % c for c in r) for r in rows))
 E = html.escape
@@ -173,14 +192,21 @@ H = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>SSRC-1 
 <ul><li><b>Dry versus reheat:</b> %(abc)s and %(abw)s weeks at the full level. Reheat hardware is COTS family parts plus an outsourced IN625 liner (about $%(abhw)s core hardware), but development needs 220 to 260 h, 20 s rig light-ups and a 50 %% rework probability. It also needs a 0.65 m tail gap and the mass change in PR #82.</li>
 <li><b>Lean versus full:</b> full costs %(fl)s more at P50 and finishes %(flw)s weeks later, but keeps a spare airframe set, tests at flight Mach on the rig, and runs 25 flights instead of 14. Lean cannot absorb a crash.</li>
 <li><b>M1.2 add-on:</b> the 130 kW air supply for M1.2 rig points is $32,000 (ASSUMED) and is not in any option.</li></ul>
-<h2><span class="tag">SECTION 10</span><br>Open items, risks and what would change these numbers</h2>
+<h2><span class="tag">SECTION 10</span><br>Shortening the schedule within the rules</h2>
+<p>All plans keep amateur-shop manufacture, COTS first, retractable gear and the 3-person, 20 h/week team. Levers: lean test programme; one airframe set instead of two; bought COTS assemblies (JP Hobby ER-200 full retract set with brakes at $899.99; pre-built harness and packs); outsourced labour-heavy packages at an assumed $90 per skilled hour (molds, fuselage shells, wing, fins, hot section). Outsourcing hours that would be saved by the shop are paid for, so it buys time with cash.</p>
+<figure><img src="figs/fig10_shorten.png"><figcaption>FIG 10.1 Completion window and cost for each plan.</figcaption></figure><div class="tag">TBL 10.1</div>%(sctbl)s
+<p><b>Best shortened plan (P5):</b> %(p5c)s P50 / %(p5c80)s P80, Boom attempt complete %(p5d)s P50 / %(p5d80)s P80, about %(p5w)s weeks earlier than baseline and %(p5s)s cheaper at P50. It gives up the ram-air rig phase and the spare airframe, so one crash ends the program, and the COTS gear set adds roughly 1.3 kg to a design already over the mass rule. <b>P6</b> keeps the full test programme and finishes %(p6d)s P50 for %(p6c)s. Outsourcing alone (P4) saves %(p4w)s weeks but costs %(p4c)s more.</p>
+<div class="tag">TBL 10.2</div>%(extbl)s
+<h3>Hours per week</h3><div class="tag">TBL 10.3</div>%(swtbl)s
+<p class="note">Outsourced rate, shop availability and lead time are ASSUMED; no shop quoted. Reducing crew-hours helps only until the external waits bind: airspace route (12 to 60 weeks) and the flight-test calendar.</p>
+<h2><span class="tag">SECTION 11</span><br>Open items, risks and what would change these numbers</h2>
 <ul><li>Quotes: engine, Volz DA 15, airspace counsel, hosting range, outsourced hot tubes, Phase B air supply. Replace rows in the workbook BOM and rerun <code>python3 cost/build_cost.py; python3 cost/build_report.py</code>.</li>
 <li>Rev F.1 mass is 2.31 kg over the cap after growth; any further redesign adds schedule not priced here.</li>
 <li>No authorization route exists today for supersonic flight at 4-5 km AGL. If the only route is a government range, cost and the transonic start date change and may exceed the P80 here. Boom funding rule: personal funds only.</li>
 <li>Crash and engine-loss probabilities, learning factor and the rate of usable flight days are judgements, not data.</li>
 <li>No US sales tax by state, no holiday calendar, no wage cost, no tool purchases the team already owns, no price escalation beyond 8 %% creep.</li>
 <li>The price pages were fetched through a cache: several carry a retrieval stamp one to two days old; confirm at order.</li></ul>
-<h2><span class="tag">SECTION 11</span><br>Sources</h2><ul>%(src)s</ul>
+<h2><span class="tag">SECTION 12</span><br>Sources</h2><ul>%(src)s</ul>
 <footer><span class="name">Benny</span> · 2026-12-22 · TBL/FIG numbering per section · DRAFT · cost/build_cost.py</footer></main></body></html>"""
 srcs = ["<li>Rock West Composites T700S prepreg: %s (fetched 2026-12-18)</li>" % link("rw", ""), "<li>Easy Composites Rohacell 71: %s</li>" % link("ec", "")]
 for k in ("jc", "jc3", "cube", "o4", "hv70", "p42", "sam", "er150", "erbc", "volz"): srcs.append("<li>%s</li>" % link(k, ""))
@@ -189,10 +215,10 @@ srcs += ["<li>docs/revF/REQUIREMENTS.md, MASS_BUDGET.md (PR #74); flighttest/ (R
 cp = ", ".join("%s" % t["id"] for t in oF["tasks"] if t["det_crit"])
 page = H % dict(css=CSS, f50=usd(oF["cost"]["p50"]), f80=usd(oF["cost"]["p80"]), f10=usd(oF["cost"]["p10"]), e50=oF["end"]["dates"]["p50"], e80=oF["end"]["dates"]["p80"], h50=format(int(round(oF["hours"]["p50"], -1)), ","),
   l50=usd(oL["cost"]["p50"]), l80=usd(oL["cost"]["p80"]), le50=oL["end"]["dates"]["p50"], le80=oL["end"]["dates"]["p80"], abc=usd(ab_dc["F"]), abw="%.0f" % ab_dw["F"], a50=usd(aF["cost"]["p50"]), ae50=aF["end"]["dates"]["p50"],
-  eng=oF["milestones"]["Engine on hand"]["p50_date"], rho="%+.2f" % [s for s in oF["spearman"] if s["key"] == "hrs_wk"][0]["rho_end"], d40=oF["sweep_hours"][4]["date"],
+  eng=oF["milestones"]["Engine on hand"]["p50_date"], rho="%+.2f" % [s for s in oF["spearman"] if s["key"] == "hrs_wk"][0]["rho_end"], d40=[x for x in oF["sweep_hours"] if x["hrs_wk"] == 40][0]["date"],
   opsp="%.0f %%" % (100*oF["det_groups"]["Flight ops"]/oF["det_cost"]), asp="%.0f %%" % (100*share["ASSUMED"]/tot_core), srp="%.0f %%" % (100*share["SOURCED"]/tot_core), shp=usd(sh(oF)), cots=cots_n, cust=cust_n, nb=len(BOM), engk=16,
   ns=cnt["SOURCED"], nc=cnt["CLASS"], na=cnt["ASSUMED"], bom=bom_html, wp=wp_tbl, start=START, nt=len(oF["tasks"]), mil=mil_tbl, milall=mil_all, crit=" > ".join(oF["crit_path"]), crit50=", ".join(t["id"] for t in crit_ids), tl=tl_tbl, sweep=sweep_tbl,
-  cont=usd(oF["cost"]["p80"]-oF["det_cost"]), dist=dist_tbl, ev=ev_tbl, tc=torn_c, te=torn_e, abhw=format(round(sum(r["qF"]*r["uF"] for r in BOM if r["opt"] == "AB")), ","), fl=usd(oF["cost"]["p50"]-oL["cost"]["p50"]), flw="%.0f" % (oF["end"]["p50"]-oL["end"]["p50"]), src="".join(srcs), opt=opt_tbl)
+  cont=usd(oF["cost"]["p80"]-oF["det_cost"]), dist=dist_tbl, ev=ev_tbl, tc=torn_c, te=torn_e, abhw=format(round(sum(r["qF"]*r["uF"] for r in BOM if r["opt"] == "AB")), ","), fl=usd(oF["cost"]["p50"]-oL["cost"]["p50"]), flw="%.0f" % (oF["end"]["p50"]-oL["end"]["p50"]), src="".join(srcs), opt=opt_tbl, sctbl=sc_tbl, extbl=ex_tbl, swtbl=sw_tbl2, p5c=usd(SC[5]["cost"]["p50"]), p5c80=usd(SC[5]["cost"]["p80"]), p5d=SC[5]["end"]["d50"], p5d80=SC[5]["end"]["d80"], p5w="%.0f" % (SC[0]["end"]["p50"]-SC[5]["end"]["p50"]), p5s=usd(SC[0]["cost"]["p50"]-SC[5]["cost"]["p50"]), p6d=SC[6]["end"]["d50"], p6c=usd(SC[6]["cost"]["p50"]), p4w="%.0f" % (SC[0]["end"]["p50"]-SC[4]["end"]["p50"]), p4c=usd(SC[4]["cost"]["p50"]-SC[0]["cost"]["p50"]))
 open(os.path.join(HERE, "SSRC1_RevF_Cost_Schedule.html"), "w").write(page)
 # chapter.json
 tc = sorted(oF["tornado"]["rows"], key=lambda r: -abs(r["cost_hi"]-r["cost_lo"]))[:5]; te = sorted(oF["tornado"]["rows"], key=lambda r: -abs(r["end_hi"]-r["end_lo"]))[:5]
@@ -203,7 +229,7 @@ ch = dict(id="cost_schedule", title="Program cost and schedule (team of three)",
    [dict(name="Person-hours P50 / P80 (D-F)", us="%s / %s h" % (format(round(oF["hours"]["p50"]), ","), format(round(oF["hours"]["p80"]), ",")), si="", source="Labour sheet"), dict(name="Top cost drivers (D-F)", us="; ".join(r["label"] for r in tc[:3]), si="", source="Sensitivity"), dict(name="Top date drivers (D-F)", us="; ".join(r["label"] for r in te[:3]), si="", source="Sensitivity")],
   tables=[dict(caption="Options", head=["", "D-L", "D-F", "A-L", "A-F"], rows=[["Cost P50"]+[usd(OP[o]["cost"]["p50"]) for o in O4], ["Cost P80"]+[usd(OP[o]["cost"]["p80"]) for o in O4], ["Done P50"]+[OP[o]["end"]["dates"]["p50"] for o in O4], ["Done P80"]+[OP[o]["end"]["dates"]["p80"] for o in O4]]),
           dict(caption="Milestones, D-F", head=["Milestone", "P10", "P50", "P80"], rows=mil_rows)],
-  figures=[dict(path="figs/%s.png" % f, caption=c, source="cost/build_report.py") for f, c in (("fig1_cost_stack", "Cost by category and option"), ("fig2_cost_cdf", "Cost distribution"), ("fig3_end_cdf", "Completion distribution"), ("fig4_tornado_cost", "Cost tornado"), ("fig5_tornado_end", "Completion tornado"), ("fig6_gantt", "Resource-levelled Gantt"), ("fig7_loading", "Crew loading"))],
+  figures=[dict(path="figs/%s.png" % f, caption=c, source="cost/build_report.py") for f, c in (("fig1_cost_stack", "Cost by category and option"), ("fig2_cost_cdf", "Cost distribution"), ("fig3_end_cdf", "Completion distribution"), ("fig4_tornado_cost", "Cost tornado"), ("fig5_tornado_end", "Completion tornado"), ("fig6_gantt", "Resource-levelled Gantt"), ("fig7_loading", "Crew loading"), ("fig10_shorten", "Schedule-shortening plans"))],
   animations=[], body_md="Full chapter: cost/SSRC1_RevF_Cost_Schedule.html; workbook cost/SSRC1_RevF_Cost_Schedule_Workbook.xlsx; machine-readable schedule cost/out/schedule.json.",
   sources=[dict(key="BOMsrc", cite="Vendor pages listed in TBL 3.1, fetched 2026-12-20 to 22", url="https://www.robotshop.com/products/cube-orange-standard-set")])
 json.dump(ch, open(os.path.join(HERE, "chapter.json"), "w"), indent=1)

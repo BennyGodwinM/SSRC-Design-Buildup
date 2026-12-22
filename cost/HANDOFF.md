@@ -7,11 +7,11 @@ Files: `data.py` (84-line BOM with vendor, part number, source URL, date, lead t
 Outputs: `SSRC1_RevF_Cost_Schedule.html`, `SSRC1_RevF_Cost_Schedule_Workbook.xlsx`, `chapter.json` (id `cost_schedule`), `figs/`, `out/results.json`, `out/schedule.json` (Gantt feed: per option tasks with start, finish P10/P50/P80, deterministic dates, dependencies, criticality; milestones), `out/mc_*.npz`.
 
 ## Results (option D-F, dry engine, full test, 3 people x 20 h/week)
-Cost P50 $209k, P80 $224k. Boom attempt complete P50 2029-06-16, P80 2029-12-24. Lean D-L $148k / $160k, done 2028-12-19 / 2029-06-01. Reheat adds about $9k and 8 weeks. Person-hours about 5,570 (P50). See report Sec. 1, 6, 8.
+Cost P50 $208k, P80 $223k (D-F). See report Sec. 10 for shortening plans (best: lean test, one airframe, COTS assemblies, outsourcing: about $180k P50, Aug 2028 P50). Sourced share of core bill by value 14 % (18 of 86 lines).
 Schedule is crew-limited (hours per week drives the date, rho -0.70); at 40 h/week each D-F finishes 2028-04. Cost drivers: CLASS price level, flight-day cost, range fee, legal fee, ASSUMED lines, engine.
 
 ## Caveats
-- Only 3 % of the core bill by value is SOURCED; 58 % ASSUMED (flight operations, engine, Volz servos, rig air supply, oven). Engine $16k is an anchor-scaled guess (P300-PRO engine only $6,842).
+- Only 14 % of the core bill by value is SOURCED; about 48 % ASSUMED (flight operations, engine, Volz servos, rig air supply, oven). Engine $16k is an anchor-scaled guess (P300-PRO engine only $6,842).
 - Prices fetched through a cache: some stamps are 1-2 days old; several sourced items showed sold out or last items.
 - Labour hours, learning factor, crash/engine-loss probabilities, usable flight days per week, lead times, and airspace/range cost are judgement. Distribution shapes are triangular.
 - Rev F.1 mass is 26.60 kg vs the 25.0 kg rule; redesign time is not in the schedule. No authorization route for supersonic flight at 4-5 km AGL; T08 models agreement lead 12-60 wk but cannot model a failed route.

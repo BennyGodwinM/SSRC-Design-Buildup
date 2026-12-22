@@ -2,6 +2,8 @@
 import math, numpy as np
 from data import *
 
+SCEN = {}
+def crash_lvl(level): return SCEN.get("crash_level") or level
 def active(level, ab):
     ts = []
     for t in TASKS:
@@ -14,18 +16,20 @@ def active(level, ab):
             if p == "T25x":
                 if "T25" in ids: pr.append("T25")
             elif p in ids: pr.append(p)
-        d["preds"] = pr; d["h"] = t["hL"] if level == "L" else t["hF"]
+        d["preds"] = pr; lv = SCEN.get("task_level", {}).get(t["id"], level); d["h"] = (t["hL"] if lv == "L" else t["hF"])*SCEN.get("task_mult", {}).get(t["id"], 1.0)
         out.append(d)
     return [d for d in out if d["h"] > 0 or d["post"]]
 
-def bom_active(ab): return [r for r in BOM if r["opt"] == "core" or ab]
+def bom_active(ab): return [r for r in BOM if (r["opt"] == "core" or ab) and r["id"] not in SCEN.get("bom_drop", ())]
 
 def qty(r, level):
+    level = SCEN.get("bom_level", {}).get(r["id"], level)
     if r["id"] == "M01":
         q = math.ceil(fab_yd()*(1.25 if level == "L" else 2.1)); return q
     if r["id"] == "M02": return foam_L()*(1.25 if level == "L" else 2.0)
     return r["qL"] if level == "L" else r["qF"]
 def unit(r, level):
+    level = SCEN.get("bom_level", {}).get(r["id"], level)
     if r["id"] == "M01": return 76.59 if qty(r, level) >= 5 else 81.79
     return r["uL"] if level == "L" else r["uF"]
 def mult(r, p):
@@ -45,7 +49,9 @@ def cost_eval(p, level, ab, weeks, noise=None):
         if r["grp"] in TAXED: c *= 1+p["tax"]
         g[r["grp"]] = g.get(r["grp"], 0)+c; tot += c
     air = sum(v for k, v in g.items() if k in ("Materials", "Outsourced", "Avionics", "Gear"))
-    cr = CRASH[level]; ev = {}
+    for nm, usd_, drv in SCEN.get("extra", []):
+        c_ = usd_*(p["m_S"] if drv == "S" else p["m_A"])*(1+p["tax"]); g["Scenario: bought assemblies and outsourced labour"] = g.get("Scenario: bought assemblies and outsourced labour", 0)+c_; tot += c_
+    cr = CRASH[crash_lvl(level)]; ev = {}
     ev["Airframe loss and rebuild"] = (p["p_crash50"]+p["p_crash51"])*cr["cost_frac"]*air
     eng = [r for r in bom_active(ab) if r["id"] == "P01"][0]
     ev["Engine loss"] = p["p_engloss"]*qty(eng, level)*unit(eng, level)*p["engine"]*(1+p["tax"])
@@ -78,7 +84,7 @@ def task_effort(t, p, level):
     h = t["h"]*p["eff"]*(p["learn"] if t["hands"] else 1.0)*p.get("_n_"+t["id"], 1.0)
     if t.get("rework"): h += p[t["rework"][0]]*t["rework"][2]*h
     if t.get("crash"):
-        for c in t["crash"]: h += p[c]*CRASH[level]["rebuild_h"]*p["learn"]
+        for c in t["crash"]: h += p[c]*CRASH[crash_lvl(level)]["rebuild_h"]*p["learn"]
     return h
 def mind_of(t, p, level):
     if t["id"] == "T52": return 1.0/p["rate"]+1.0
@@ -136,7 +142,7 @@ def tri_q(lo, mo, hi, q, n=60000):
 def base_p():
     p = {k: v[1] for k, v in DIST.items()}; p.update(EVENTS); p["crash_wait"] = 6.0; return p
 def det_p(level, ab):
-    p = base_p(); p["crash_wait"] = CRASH[level]["wait"][1]
+    p = base_p(); p["crash_wait"] = CRASH[crash_lvl(level)]["wait"][1]
     if not ab: p["p_abloss"] = 0.0
     return p
 def evaluate(p, level, ab):
@@ -145,7 +151,7 @@ def evaluate(p, level, ab):
 def sample_p(rng, level, ab):
     p = {k: rng.triangular(v[0], v[1], v[2]) for k, v in DIST.items()}
     for k, v in EVENTS.items(): p[k] = 1.0 if rng.random() < v else 0.0
-    w = CRASH[level]["wait"]; p["crash_wait"] = rng.triangular(*w)
+    w = CRASH[crash_lvl(level)]["wait"]; p["crash_wait"] = rng.triangular(*w)
     if not ab: p["p_abloss"] = 0.0
     for t in TASKS: p["_n_"+t["id"]] = rng.triangular(0.9, 1.0, 1.25)
     return p

@@ -31,7 +31,8 @@ U = {  # source URLs
  "labjack": "https://labjack.com (T7-Pro; per rig workbook A02)",
  "rig": "propulsion/rig/SSRC1_RevE_Rig_Workbook.xlsx (PR #82), Parts list sheet; price basis ESTIMATE in that workbook",
  "reheat": "propulsion/reheat/build_reheat.py COTS table (PR #82); all ESTIMATE", "mfg": "mfg/build_mfg.py (Rev E.3 plan, PR #33); CLASS", "av": "avionics_f/PARTS.md (PR #78)",
- "gear": "gear_f/HANDOFF.md concept H (PR #81)", "dfm": "structlight/DFM.md (PR #76)", "none": "no vendor page; judgement",
+ "gear": "gear_f/HANDOFF.md concept H (PR #81)", "walbro": "https://zoro.com/walbro-walbro-wfpgsl392-gsl-electric-fuel-pump-inline-255-lph-10-mm-x-1-female-inlet-outlet-gas-wfpgsl392/i/G904026936", "pololu": "https://www.pololu.com/product/2858", "n3": "https://www.dji.com/media-center/announcements/dji-release-goggles-n3-us", "es900": "https://www.racedayquads.com/products/happymodel-es900rx-receiver-for-expresslrs",
+ "gsa": "https://fedpayscale.org/per-diem/2027/california/bakersfield-ridgecrest/ (GSA FY2027, Bakersfield/Ridgecrest: lodging $164, M&IE $74 per person per day)", "er200": "https://fanjetsusa.com/product/jp-hobby-er-200-full-set-with-brakes-skymaster-pc-21-2-28m-controller", "dfm": "structlight/DFM.md (PR #76)", "none": "no vendor page; judgement",
 }
 D1, D2 = "2026-12-22", "2026-12-21"
 # lead time (lo, mode, hi) weeks
@@ -44,7 +45,7 @@ BOM = [
  R("P02", "Propulsion", "JetCat PRO-Interface V2 (EUR 153.51 excl. VAT)", "JetCat", "61168-0020", 1, 1, round(153.51*EUR), None, "SOURCED", "jc", D1, (2, 3, 6), "COTS", note="EUR price from JetCat page; FX 1.17 assumed."),
  R("P03", "Propulsion", "Engine externals: start battery, oil, relief valve, filters, wiring, service kit", "JetCat dealer / hobby", "assorted", 1, 2, 450, None, "CLASS", "mfg", D1, (2, 4, 8), "COTS"),
  # ---- afterburner option (COTS family, estimates from the reheat study)
- R("AB1", "Afterburner", "Fuel pump 12 V, 3-4 L/min (Walbro GSL392 class)", "Walbro / retail", "GSL392 class", 1, 2, 90, None, "CLASS", "reheat", D1, (1, 2, 4), "COTS", "AB"),
+ R("AB1", "Afterburner", "Fuel pump 12 V, 3-4 L/min (Walbro GSL392 class)", "Zoro (Walbro)", "WFPGSL392", 1, 2, 162.99, None, "SOURCED", "walbro", D1, (1, 2, 4), "COTS", "AB"),
  R("AB2", "Afterburner", "Solenoid valve NC 24 V (ASCO 8262 class)", "ASCO / Grainger", "8262 class", 1, 1, 160, None, "CLASS", "reheat", D1, (1, 2, 4), "COTS", "AB"),
  R("AB3", "Afterburner", "AN-4 PTFE fuel line and fittings", "Earls / Summit", "AN-4", 1, 1, 120, None, "CLASS", "reheat", D1, (1, 2, 3), "COTS", "AB"),
  R("AB4", "Afterburner", "316 SS 1/4 in spray tube, 6 ft", "McMaster-Carr", "316 SS tube", 1, 2, 40, None, "CLASS", "reheat", D1, (1, 1, 2), "COTS", "AB"),
@@ -87,16 +88,16 @@ BOM = [
  # ---- avionics and FPV (avionics_f/PARTS.md)
  R("AV01", "Avionics", "CubePilot Cube Orange+ Standard Set (autopilot, carrier)", "RobotShop", "Cube Orange+ Standard Set", 1, 2, 451.01, None, "SOURCED", "cube", "2026-12-21", (1, 2, 4), "COTS", note="PARTS.md lists the Mini Set; Standard Set price shown. Mass to be weighed."),
  R("AV02", "Avionics", "Matek SAM-M10Q-5883 GNSS + compass (sold out at read time)", "Race Day Quads", "MATE-SAM-M10Q", 2, 3, 40.99, None, "SOURCED", "sam", "2026-12-21", (2, 4, 8), "COTS"),
- R("AV03", "Avionics", "ELRS 900 MHz receiver Happymodel ES900RX", "Happymodel dealers", "ES900RX", 2, 3, 28, None, "CLASS", "av", D1, (1, 2, 4), "COTS"),
+ R("AV03", "Avionics", "ELRS 900 MHz receiver Happymodel ES900RX (sold out at read time)", "Race Day Quads", "ES900RX", 2, 3, 19.49, None, "SOURCED", "es900", D1, (1, 2, 4), "COTS"),
  R("AV04", "Avionics", "ELRS 2.4 GHz receiver Happymodel EP1", "Happymodel dealers", "EP1", 1, 2, 15, None, "CLASS", "av", D1, (1, 2, 4), "COTS"),
  R("AV05", "Avionics", "Servo 9imod BLS-HV70KG-180 (canard x2, inboard elevon x2; spares in full)", "HobbyKing", "SKU 1039750011", 4, 6, 57.99, None, "SOURCED", "hv70", D1, (1, 2, 4), "COTS", note="Backlash unpublished; bench BT-01 decides. Price shows promo code; list may differ."),
  R("AV06", "Avionics", "Servo Volz DA 15-N-12-BLDC-250 (outboard elevons)", "Volz via UST / dealers", "DA 15-N-12-BLDC-250", 2, 3, 900, None, "ASSUMED", "volz", D1, (4, 8, 14), "COTS", note="No public price; quote needed. Fallback Volz DA 26."),
  R("AV07", "Avionics", "Li-ion cell Molicel INR21700-P42A (7S packs, 2 + spare in full)", "18650 Battery Store", "INR-21700-P42A", 12, 24, 6.99, None, "SOURCED", "p42", "2026-12-21", (1, 3, 8), "COTS", note="Sold out at read time. HAZMAT shipping not in price."),
  R("AV08", "Avionics", "Pack assembly: nickel strip, BMS, wire, shrink, spot-weld hire", "assorted", "-", 1, 2, 120, None, "CLASS", "av", D1, (1, 2, 3), "COTS"),
- R("AV09", "Avionics", "Pololu D24V22F5 5.3 V regulator", "Pololu", "D24V22F5", 2, 3, 15, None, "CLASS", "av", D1, (1, 1, 3), "COTS"),
+ R("AV09", "Avionics", "Pololu D24V22F5 5.3 V regulator", "Pololu", "D24V22F5", 2, 3, 26.95, None, "SOURCED", "pololu", "2026-12-21", (1, 1, 3), "COTS"),
  R("AV10", "Avionics", "Custom PDB (LTC4359) and air-data node boards (MS5803-14BA x4): PCB fab + parts", "PCB fab + DigiKey", "LTC4359, MS580314BA01-00", 1, 2, 260, None, "CLASS", "av", D1, (2, 3, 6), "Custom"),
  R("AV11", "Avionics", "DJI O4 Air Unit Pro (FPV video + camera, with antennas)", "Race Day Quads", "SKU 22795", 1, 2, 289.00, None, "SOURCED", "o4", D1, (1, 2, 4), "COTS"),
- R("AV12", "Avionics", "DJI Goggles N3 (FPV ground display)", "DJI dealers", "Goggles N3", 1, 1, 399, None, "CLASS", "av", D1, (1, 2, 4), "COTS"),
+ R("AV12", "Avionics", "DJI Goggles N3 (FPV ground display)", "DJI store / dealers", "Goggles N3", 1, 1, 229, None, "SOURCED", "n3", D1, (1, 2, 4), "COTS"),
  R("AV13", "Avionics", "5.8 GHz patch + helical ground antenna set, SMA", "FPV retailers", "-", 1, 1, 90, None, "CLASS", "av", D1, (1, 1, 3), "COTS"),
  R("AV14", "Avionics", "Connectors: XT30U, JST-GH, Molex Micro-Fit, Glenair Micro-D MWDM2L-15", "DigiKey / Mouser", "see PARTS.md", 1, 2, 220, None, "CLASS", "av", D1, (1, 2, 6), "COTS"),
  R("AV15", "Avionics", "ETFE hookup wire M22759/32, 16-26 AWG", "wire supplier", "M22759/32", 1, 1, 150, None, "CLASS", "av", D1, (1, 1, 3), "COTS"),
@@ -126,8 +127,10 @@ BOM = [
  R("X08", "Test articles", "Gear drop and retraction cycling rig, brake test", "-", "-", 1, 1, 250, 600, "CLASS", "mfg", D1, (1, 2, 3), "Custom"),
  R("X10", "Test articles", "Weight and CG, pendulum for Iyy (uses cradle T10)", "-", "-", 1, 1, 100, 300, "CLASS", "mfg", D1, (1, 1, 2), "Custom"),
  # ---- operations
- R("F01", "Flight ops", "Flight-test day: travel, lodging for 3, range or field fee, vehicle (days)", "-", "-", 8, 14, 2200, None, "ASSUMED", "none", D1, (0, 0, 0), "-", drv="flightday", note="~2 flights per day; 14 flights lean (8 sub + 6 transonic), 25 full (PR flighttest ladder)."),
- R("F02", "Flight ops", "Boom attempt campaign day (remote range, 2 attempt + 2 reserve + 1 travel)", "-", "-", 5, 5, 2800, None, "ASSUMED", "none", D1, (0, 0, 0), "-", drv="flightday"),
+ R("F01a", "Flight ops", "Lodging and meals for 3 people, per test day (GSA FY2027 Ridgecrest: $164 + $74 per person)", "GSA per diem", "Bakersfield/Ridgecrest CA", 8, 14, 714, None, "SOURCED", "gsa", D1, (0, 0, 0), "-", note="Site is an example (China Lake area); real range not chosen."),
+ R("F01b", "Flight ops", "Flight-test day: range or field fee, vehicle, fuel to site, consumables (days)", "-", "-", 8, 14, 1486, None, "ASSUMED", "none", D1, (0, 0, 0), "-", drv="flightday", note="~2 flights per day; 14 flights lean (8 sub + 6 transonic), 25 full (flighttest ladder)."),
+ R("F02a", "Flight ops", "Boom attempt campaign: lodging and meals for 3, 5 days (GSA rate, same example site)", "GSA per diem", "Bakersfield/Ridgecrest CA", 5, 5, 714, None, "SOURCED", "gsa", D1, (0, 0, 0), "-"),
+ R("F02b", "Flight ops", "Boom attempt campaign: remote-range travel, vehicle, witnesses, reserve days", "-", "-", 5, 5, 2086, None, "ASSUMED", "none", D1, (0, 0, 0), "-", drv="flightday"),
  R("F03", "Flight ops", "Liability insurance, 3 club/AMA memberships, FCC/Remote ID, registration", "-", "-", 1, 1, 1800, None, "ASSUMED", "none", D1, (0, 0, 0), "-"),
  R("F04", "Flight ops", "Aviation counsel and airspace/waiver path (supersonic at 4-5 km AGL has no known authorization route)", "-", "-", 1, 1, 6000, None, "ASSUMED", "none", D1, (0, 0, 0), "-", drv="legal", note="Range 2k to 25k."),
  R("F05", "Flight ops", "Hosting-range fee for the supersonic ladder and attempt (restricted-area owner)", "-", "-", 1, 1, 5000, None, "ASSUMED", "none", D1, (0, 0, 0), "-", drv="range", note="Range 0 to 30k."),

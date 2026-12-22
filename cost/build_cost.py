@@ -35,7 +35,7 @@ for oid, eng, lev, name in OPTS:
     o["spearman"] = sp
     # hours per week sweep (deterministic, expected events)
     sw = []
-    for h in (10, 15, 20, 30, 40, 60):
+    for h in (5, 10, 15, 20, 30, 40, 60):
         p = dict(p0); p["hrs_wk"] = h; s, c, _ = M.evaluate(p, lev, ab); sw.append(dict(hrs_wk=h, end=s["end"], date=date(s["end"]), cost=c))
     o["sweep_hours"] = sw
     # tasks
@@ -71,5 +71,7 @@ for oid, o in R["options"].items():
         milestones=[dict(name=m, p10=v["p10_date"], p50=v["p50_date"], p80=v["p80_date"]) for m, v in o["milestones"].items()], total_cost_usd=dict(p10=o["cost"]["p10"], p50=o["cost"]["p50"], p80=o["cost"]["p80"]))
 json.dump(dict(generated="2026-12-22", note="Dates from week 0 = %s. start = median ready date; finish = Monte-Carlo percentile; det_* = resource-levelled expected run." % START, options=SCHED), open(os.path.join(OUT, "schedule.json"), "w"), indent=1)
 
+import scenarios; R['scenarios'] = scenarios.run(R, N)
+json.dump(R, open(os.path.join(OUT, 'results.json'), 'w'), indent=1, default=float)
 import build_xlsx; build_xlsx.build(R)
 print('saved')

@@ -1,8 +1,11 @@
 """LaTeX-subset -> HTML in IBM Plex Sans (brand: no TeX math fonts). Supports \\frac, \\sqrt, ^, _, greek, \\cdot, \\times, \\partial, sums, text units."""
 import re, html
-GREEK = {"alpha":"α","beta":"β","gamma":"γ","delta":"δ","epsilon":"ε","zeta":"ζ","eta":"η","theta":"θ","lambda":"λ","mu":"μ","nu":"ν","pi":"π","rho":"ρ","sigma":"σ","tau":"τ","phi":"φ","chi":"χ","psi":"ψ","omega":"ω","Delta":"Δ","Gamma":"Γ","Sigma":"Σ","Omega":"Ω","Phi":"Φ","Lambda":"Λ","Theta":"Θ"}
-SYM = {"mathbf":"","cdot":"·","times":"×","pm":"±","leq":"≤","geq":"≥","le":"≤","ge":"≥","approx":"≈","neq":"≠","infty":"∞","partial":"∂","sum":"∑","int":"∫","rightarrow":"→","to":"→","sqrt":"√","nabla":"∇","propto":"∝","ll":"≪","gg":"≫","degree":"°","circ":"°","sim":"∼","equiv":"≡"}
+GREEK = {"varepsilon":"ε","varphi":"φ","vartheta":"ϑ","kappa":"κ","xi":"ξ","iota":"ι","alpha":"α","beta":"β","gamma":"γ","delta":"δ","epsilon":"ε","zeta":"ζ","eta":"η","theta":"θ","lambda":"λ","mu":"μ","nu":"ν","pi":"π","rho":"ρ","sigma":"σ","tau":"τ","phi":"φ","chi":"χ","psi":"ψ","omega":"ω","Delta":"Δ","Gamma":"Γ","Sigma":"Σ","Omega":"Ω","Phi":"Φ","Lambda":"Λ","Theta":"Θ"}
+SYM = {"mathbf":"","Rightarrow":"⇒","Leftarrow":"⇐","leftrightarrow":"↔","propto":"∝","cdots":"⋯","cdot":"·","times":"×","pm":"±","leq":"≤","geq":"≥","le":"≤","ge":"≥","approx":"≈","neq":"≠","infty":"∞","partial":"∂","sum":"∑","int":"∫","rightarrow":"→","to":"→","sqrt":"√","nabla":"∇","propto":"∝","ll":"≪","gg":"≫","degree":"°","circ":"°","sim":"∼","equiv":"≡"}
 def _grp(s, i):
+    if i < len(s) and s[i] == "\\":
+        m = re.match(r"\\[A-Za-z]+", s[i:])
+        if m: return m.group(0), i + len(m.group(0))
     if i < len(s) and s[i] == "{":
         d = 0
         for j in range(i, len(s)):
@@ -18,6 +21,7 @@ def conv(s):
             if not m:
                 out.append(html.escape(s[i+1:i+2])); i += 2; continue
             n = m.group(1); i += len(m.group(0))
+            while i < len(s) and s[i] == " " and n not in ("quad", "qquad"): i += 1
             if n == "frac":
                 a, i = _grp(s, i); b, i = _grp(s, i)
                 out.append(f'<span class="fr"><span class="nu">{conv(a)}</span><span class="de">{conv(b)}</span></span>')
@@ -26,6 +30,9 @@ def conv(s):
             elif n in ("text", "mathrm", "mathbf", "mathit"):
                 a, i = _grp(s, i); out.append(f'<span class="{"up" if n!="mathit" else "var"}">{html.escape(a)}</span>' if n != "mathbf" else f"<b>{conv(a)}</b>")
             elif n in ("left", "right"): pass
+            elif n in ("bar", "dot", "ddot", "tilde", "vec"):
+                a, i = _grp(s, i) if s[i:i+1] == "{" or s[i:i+1] == "\\" else (s[i:i+1], i+1)
+                out.append(f"<i>{conv(a)}</i>" + {"bar": "&#772;", "dot": "&#775;", "ddot": "&#776;", "tilde": "&#771;", "vec": "&#8407;"}[n])
             elif n == "hat":
                 a, i = _grp(s, i) if s[i:i+1] == "{" else (s[i:i+1].strip() or s[i+1:i+2], i+1 if s[i:i+1].strip() else i+2)
                 out.append(f"<i>{a}</i>&#770;")

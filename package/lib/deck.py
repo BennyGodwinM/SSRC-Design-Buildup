@@ -57,7 +57,8 @@ def build_group(gname, secs, ctx, outdir, fname):
                 if png:
                     sl = F(f"{s.num} · equation ({b['n']})", cur_h or s.title)
                     if lead: txt(sl, .5, 1.4, 12.3, 1.6, lead, 15)
-                    sl.shapes.add_picture(png, Inches(.8), Inches(3.4), height=Inches(1.4)); txt(sl, .8, 5.6, 11, .5, f"Eq. {b['n']}", 11, MU, MONO)
+                    _im = Image.open(png); _w, _h = _im.size; png.seek(0); _hh = min(1.4, 11.8 * _h / _w)
+                    sl.shapes.add_picture(png, Inches(.8), Inches(3.4), height=Inches(_hh)); txt(sl, .8, 5.6, 11, .5, f"Eq. {b['n']}", 11, MU, MONO)
             elif t == "fig" and not b["missing"]:
                 lead = short(" ".join(pending), 380); pending = []; sl = F(f"{s.num} · FIG {b['n']}", cur_h or s.title)
                 if lead: txt(sl, .5, 1.25, 12.3, 1.0, lead, 13)

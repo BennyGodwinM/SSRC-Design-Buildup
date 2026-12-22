@@ -27,3 +27,7 @@ def make(which):
         fc = s["fuel_cases"]; fig, ax = plt.subplots(figsize=(6, 3)); ax.bar([f'{c["fuel_kg"]:.1f} kg' for c in fc], [c["mtow_kg"]*KG for c in fc], color=AM); ax.axhline(25*KG, color=TE, lw=2)
         for i, c in enumerate(fc): ax.text(i, c["mtow_kg"]*KG+.3, f'{c["mtow_kg"]*KG:.1f} lb', ha="center", fontsize=8)
         ax.set_ylim(50, 64); ax.set_ylabel("MTOW, lb"); ax.set_xlabel("fuel load"); return save(fig, "mass_fuel")
+    if which == "levers":
+        L = s["levers"]; fig, ax = plt.subplots(figsize=(7.2, 4.2)); col = {"L": TE, "M": AM, "H": CO}
+        ids = [x["id"] for x in L][::-1]; ax.barh(ids, [-x["kg"]*KG for x in L][::-1], color=[col.get(x["risk"], BL) for x in L][::-1])
+        ax.set_xlabel("weight saving, lb (teal low risk, amber medium, coral high; negative = adds mass)"); ax.grid(axis="y", visible=False); return save(fig, "mass_levers")

@@ -9,10 +9,17 @@ def js(ref):
         t = refs.read(ref); _cache[ref] = json.loads(t) if t else None
     return _cache[ref]
 def dig(d, p):
-    for k in p.split("."):
-        if d is None: return None
-        d = d[int(k)] if isinstance(d, list) else d.get(k)
-    return d
+    parts = p.split(".")
+    if not parts or parts == [""]: return d
+    if d is None: return None
+    if isinstance(d, list):
+        try: return dig(d[int(parts[0])], ".".join(parts[1:]))
+        except (ValueError, IndexError): return None
+    if isinstance(d, dict):
+        for i in range(len(parts), 0, -1):
+            k = ".".join(parts[:i])
+            if k in d: return dig(d[k], ".".join(parts[i:]))
+    return None
 # key: (file ref, dotted path, kind, digits)   kinds: kg lb N->lbf, kt, pct (fraction), x plain, m (m->ft), pctv (already %)
 F = {
  "mass.total":      ("base:analysis/revF_budget.json", "total_kg", "kg", 2),
@@ -88,7 +95,26 @@ def get(key):
     return dig(d, p) if d is not None else None
 def val(key): return get(key)
 def s(key): ref, p, kind, nd = F[key]; return fmt(kind, get(key), nd)
+_chs = None
+def chapter_result(cid, name):
+    global _chs
+    if _chs is None:
+        from . import chapters; _chs = chapters.load()
+    c = _chs.get(cid)
+    if not c: return None
+    for r in c.get("results", []):
+        if r["name"] == name: return r.get("us") or r.get("si")
 def resolve(text, missing):
+    def rc(m):
+        v = chapter_result(m.group(1), m.group(2).strip())
+        if v is None: missing.append(f"ch:{m.group(1)}:{m.group(2)}"); return f"[[?{m.group(2)}]]"
+        return str(v)
+    text = re.sub(r"\{\{ch:([a-z_0-9]+):([^}]+)\}\}", rc, text)
+    def rj(m):
+        ref, path, kind, nd = m.group(1), m.group(2), m.group(3), int(m.group(4)); d = js(ref); v = dig(d, path) if d is not None else None
+        if v is None: missing.append(f"j:{ref}#{path}"); return "[[?]]"
+        return fmt(kind, v, nd)
+    text = re.sub(r"\{\{j:([^#}]+)#([^|}]+)\|(\w+)\|(\d+)\}\}", rj, text)
     def r(m):
         k = m.group(1).strip()
         if k not in F: missing.append(k); return f"[[?{k}]]"

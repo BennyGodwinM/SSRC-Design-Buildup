@@ -12,7 +12,7 @@ reqs: [R3]
 ::key Boom pass probability, 3 km | {{mc.pboom3}}
 ::key Boom pass probability, 4 km | {{mc.pboom4}}
 ::key Boom pass probability, 5 km | {{mc.pboom5}}
-::status The M1.1 dash closes on thrust only with a thin margin at 3 km (T/D {{td.h3.m1p1}}) and moderate margin at 4 and 5 km ({{td.h4.m1p1}}, {{td.h5.m1p1}}). M1.2 does not close below 5 km (T/D {{td.h5.m1p2}} at 5 km, {{td.h4.m1p2}} at 4 km). The drag uncertainty alone moves T/D at M1.1 and 4 km from 1.02 to 1.30.
+::status The M1.1 dash closes on thrust only with a thin margin at 3 km (T/D {{td.h3.m1p1}}) and moderate margin at 4 and 5 km ({{td.h4.m1p1}}, {{td.h5.m1p1}}). The M1.2 stretch point has nominal T/D of {{td.h3.m1p2}}, {{td.h4.m1p2}} and {{td.h5.m1p2}} at 3, 4 and 5 km, inside the drag uncertainty, so it is not assured. The drag uncertainty alone moves T/D at M1.1 and 4 km from 1.02 to 1.30.
 
 ## 12.1 Governing relation
 
@@ -85,3 +85,4 @@ $$ V_s = \sqrt{\frac{2W}{\rho S C_{L,max}}}, \qquad V_{app} = 1.3\,V_s $$
 ::open Pod, fairing and gear-blister drag are not yet in the CFD table. The sensitivity run shows a 25 N pod-plus-fairing increment moves T/D by about 0.03; the gear bays add 54 N at M1.1, 3 km per the gear report.
 ::open Six-DOF says the mission needs 5.4 to 5.9 kg of fuel; the 4.5 kg tank in this table does not reach the end of the profile.
 ::open Thrust rig test not yet run; EGT and thrust at the dash are deck predictions.
+::open P(T/D at or above 1) at M1.1 and 4 km is {{pr.h4.m1p1}} in analysis/revF_perf.json, while the project coordinator quotes about 37 % for the dry engine from the thrust-uncertainty study. The two use different distributions; the owner must reconcile them before the rig result is used.

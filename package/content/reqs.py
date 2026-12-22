@@ -9,7 +9,7 @@ def REQS(F, exists):
     t = _td(F, "1p1"); out.append(dict(id="R3", text="M1.1 dash design point with T/D above 1 at 3 to 5 km", src="Project owner 2026-12-12", ev=["performance"],
         status="MET (THIN)" if min(t) >= 1 and min(t) < 1.1 else ("MET" if min(t) >= 1.1 else "NOT MET"), detail="T/D at M1.1 (CFD drag) " + " / ".join(f"{x:.2f}" for x in t) + " at 3/4/5 km; drag sigma moves T/D by about +/-0.14"))
     t2 = _td(F, "1p2"); out.append(dict(id="R3b", text="M1.2 stretch point", src="Project owner 2026-12-11", ev=["performance"],
-        status="NOT MET" if min(t2) < 1 else "MET", detail="T/D at M1.2 " + " / ".join(f"{x:.2f}" for x in t2) + " at 3/4/5 km"))
+        status="NOT MET" if min(t2) < 1 else ("MET (THIN)" if min(t2) < 1.1 else "MET"), detail="T/D at M1.2 (nominal, inside drag sigma) " + " / ".join(f"{x:.2f}" for x in t2) + " at 3/4/5 km"))
     out.append(dict(id="R4", text="Manufacturable in an amateur workshop", src="Project owner 2026-12-22", ev=["manufacturing", "structures"], status="PARTIAL", detail="structure DFM review done (structlight/DFM.md); no build trial, no autoclave assumed"))
     out.append(dict(id="R5", text="COTS parts first; custom only where no COTS part fits", src="Project owner 2026-12-22", ev=["gear", "avionics", "propulsion"], status="PARTIAL", detail="engine, servos, cells, brake wheels, retracts are COTS; legs, doors, bays, pod are custom"))
     out.append(dict(id="R6", text="Afterburner (reheat) option that can be manufactured", src="Project owner 2026-12-22", ev=["propulsion"], status="OPTION" if exists("prop:propulsion/reheat/HANDOFF.md") else "OPEN", detail="dash-only reheat designed as option, not in baseline mass (PR #82)"))

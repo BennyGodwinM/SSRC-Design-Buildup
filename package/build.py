@@ -22,11 +22,12 @@ def main(argv):
             c = chs[cid]
             h += f'<h2>Workstream results: {html.escape(c.get("title", cid))}</h2>' + chapters.render(c, cited, lambda p: "../" + site.copyfig(p, out, seen))
             hr += f'<h3>Workstream results: {html.escape(c.get("title", cid))}</h3>' + chapters.render(c, cited, lambda p: report.img64(p))
-            if c["_rev"] != "?" and c["_rev"] < "F": stale.append(("STALE", f"chapter {cid} ({c['_ref'][0]}:{c['_ref'][1]})", f"text refers to Rev {c['_rev']}, committed {c['_date']}; owner must rerun on Rev F.1"))
+            if (c["_rev"] != "?" and c["_rev"] < "F") or (c["_rev"] == "?" and c["_date"] < "2026-12-22"): stale.append(("STALE", f"chapter {cid} ({c['_ref'][0]}:{c['_ref'][1]})", f"text baseline Rev {c["_rev"]}, committed {c['_date']}; owner must rerun on Rev F.1"))
             for o in c.get("open_items", []): opens.append((s.id, f"[{cid}] {o}"))
         ws_site[s.id] = h; ws_rep[s.id] = hr
         for b in s.blocks:
             if b["t"] == "open": opens.append((s.id, b["text"]))
+    stale = list(dict.fromkeys(stale))
     for m in missing: stale.append(("MISSING", "asset or fact", m))
     F = facts.val; exists = lambda r: refs.path(r) is not None
     matrix = reqs.REQS(F, exists)
@@ -35,11 +36,11 @@ def main(argv):
     honest = [f"MTOW {facts.s('mass.total')} against the {facts.s('fuel.cap_rule')} rule; margin after growth {facts.s('mass.margin')}; Monte-Carlo P(meet rule) {facts.s('mass.p_le25')}.",
               f"Mission fuel: the 4.5 kg tank is short of the 5.4 to 5.9 kg the six-DOF mission needs (PR #80).",
               f"Takeoff: six-DOF liftoff near 160 to 170 kt; approach {facts.s('app.kt')}; no-chute landing roll {facts.s('gear.roll')}.",
-              f"M1.1 dash T/D is {facts.s('td.h3.m1p1')}, {facts.s('td.h4.m1p1')}, {facts.s('td.h5.m1p1')} at 3, 4, 5 km (thin); M1.2 does not close below 5 km.",
+              f"M1.1 dash T/D is {facts.s('td.h3.m1p1')}, {facts.s('td.h4.m1p1')}, {facts.s('td.h5.m1p1')} at 3, 4, 5 km (thin); M1.2 stretch point "+facts.s('td.h3.m1p2')+", "+facts.s('td.h4.m1p2')+", "+facts.s('td.h5.m1p2')+" is inside the drag uncertainty; P(T/D >= 1) about 37 % dry until the thrust rig runs.",
               "Pod, fairing and gear-blister drag are not yet in the CFD table; the thrust rig has not been run; many vendor masses are ASSUMED."]
     keys = [("MTOW bill", facts.s("mass.total")), ("Boom rule", facts.s("fuel.cap_rule")), ("T/D M1.1, 4 km", facts.s("td.h4.m1p1")), ("Approach speed", facts.s("app.kt")), ("Boom-speed pass, 4 km", facts.s("mc.pboom4")), ("Flutter ratio (min)", facts.s("flutter.min"))]
     date = datetime.date.today().isoformat()
-    ctx = dict(date=date, build=build, rev="Rev F.1", keys=keys, honest=honest, matrix=matrix, stale=stale, opens=opens, workstreams=ws_site, workstreams_report=ws_rep,
+    ctx = dict(date=date, build=build, rev=os.environ.get("SSRC_PKG_REV", "Rev F.1"), keys=keys, honest=honest, matrix=matrix, stale=stale, opens=opens, workstreams=ws_site, workstreams_report=ws_rep,
                abstract="This report documents the detailed design of SSRC-1 Rev F.1, a single-turbojet canard-delta radio-controlled aircraft for the Boom supersonic prize. Each section gives the governing theory, method, inputs, results with Monte-Carlo and sensitivity uncertainty, and the open items. The design meets its Mach 1.1 dash point on thrust with a thin margin but does not yet meet the 55 lb take-off mass rule, the mission fuel requirement, or a runway-friendly takeoff and landing speed. All numbers are regenerated from workstream outputs by one command.")
     site.build(secs, cited, ctx, out)
     rdir = os.path.join(out, "report"); hp = report.build(secs, cited, ctx, chs, rdir)
@@ -57,6 +58,7 @@ def main(argv):
     open(os.path.join(out, "decks.html"), "w", encoding="utf-8").write(site.page("Slide decks", f'<div class="hero"><div class="tag">SLIDE DECKS</div><h1>Section decks</h1><div class="rule"></div><p>One deck per section group; each section has a title slide with key numbers, theory and equation slides, figure and table slides, and an open-items slide.</p><table><tr><th>Group</th><th>File</th><th>Slides</th><th>Sections</th></tr>{rows}</table></div>', "decks.html"))
     json.dump({"facts": {k: facts.s(k) for k in facts.F}, "stale": stale, "build": build, "date": date}, open(os.path.join(out, "regen_manifest.json"), "w"), indent=1)
     print("sections", len(secs), "cited", len(cited), "stale/conflict", len(stale), "missing", missing)
+    if "--check" in argv and missing: sys.exit(f"CHECK FAILED: {len(missing)} missing facts/assets: {missing}")
     if "--publish" in argv:
         d = argv[argv.index("--publish") + 1]; shutil.rmtree(d, ignore_errors=True); shutil.copytree(out, d); print("published to", d)
 if __name__ == "__main__": main(sys.argv[1:])

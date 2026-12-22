@@ -48,12 +48,17 @@ def load_section(path, missing):
             if d in ("fig", "gen"):
                 n["fig"] += 1
                 p = refs.path(parts[0]) if d == "fig" else gen_fig(parts[0])
+                if p and p.lower().endswith(".pdf"):
+                    png = p[:-4] + "_p1.png"
+                    if not os.path.exists(png): refs.sh("pdftoppm", "-r", "90", "-png", "-singlefile", p, png[:-4])
+                    p = png
                 blocks.append({"t": "fig", "n": f'{sec.num}.{n["fig"]}', "path": p, "cap": parts[1] if len(parts) > 1 else "", "src": parts[2] if len(parts) > 2 else "", "missing": p is None or not os.path.exists(p or "")})
                 if blocks[-1]["missing"]: missing.append(parts[0])
             elif d == "key": blocks.append({"t": "key", "label": parts[0], "val": parts[1]})
             elif d == "open": blocks.append({"t": "open", "text": rest})
             elif d == "note": blocks.append({"t": "note", "text": rest})
             elif d == "status": blocks.append({"t": "status", "text": rest})
+            elif d == "refs": blocks.append({"t": "refs"})
         elif ln.strip().startswith("$$"):
             flush(); s = ln.strip()[2:]
             while not s.rstrip().endswith("$$"): i += 1; s += " " + lines[i].strip()
@@ -96,5 +101,6 @@ def block_html(b, cited, figsrc=lambda p: p, link_prefix=""):
     if t == "open": return f'<div class="open"><span class="tag am">OPEN</span> {inline(html.escape(b["text"]), cited)}</div>'
     if t == "note": return f'<div class="note">{inline(html.escape(b["text"]), cited)}</div>'
     if t == "status": return f'<div class="status">{inline(html.escape(b["text"]), cited)}</div>'
+    if t == "refs": return "<ol class='refs'>" + "".join(f'<li id="ref-{k}">{html.escape(CITES[k]["cite"])} {("<a href=" + CITES[k]["url"] + ">" + CITES[k]["url"] + "</a>") if CITES[k].get("url") else ""}</li>' for k in cited if k in CITES) + "</ol>"
     if t == "key": return ""
     return ""

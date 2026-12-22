@@ -10,12 +10,40 @@ chapters: [fuel_thermal, mission]
 links: [mass, propulsion, avionics, performance]
 reqs: [R8]
 ---
-::key Tank fuel in the Rev G.1 bill | {{fuel.tank}}
+::key Tank fuel booked, Rev G.2 rc2c (six-DOF 4.41 kg + 0.15 + 0.30, rounded) | {{g2c.tank}}
+::key Tank fuel in the Rev G.1 bill (history) | {{fuel.tank}}
 ::key Tank fuel in the Rev F.2 bill (comparison) | {{f2.fuel.tank}}
 ::key Volume needed for the bill fuel with 3 % ullage, Rev G.1 closure | {{j:base:analysis/revG1_closure.json#volume.required_L_with_3pct_ullage|x|2}} L
 ::key Annulus volume at 3 mm wall, Rev G.1 closure | {{j:base:analysis/revG1_closure.json#volume.annulus_L_wall_3mm|x|2}} L
 ::key Reheat fuel flow at 9 km (model) | {{j:ceng:customengine/out/p550.json#fuel.mf_ab_g_s|x|1}} g/s
-::status The Rev G.1 bill carries {{fuel.tank}} of fuel for one dash, and the tank does not fit: the closure study needs {{j:base:analysis/revG1_closure.json#volume.required_L_with_3pct_ullage|x|2}} L and the annulus between duct and skin holds {{j:base:analysis/revG1_closure.json#volume.annulus_L_wall_3mm|x|2}} L at a 3 mm wall, so it closes only with a shell bump of about 3.7 mm or a 24 mm swell (hand-typed from REV_G1.md; not in params). The mission fuel is itself disputed: the invention thread's point-mass mission burns {{j:inv:invention/p550/out/fuel_levers.json#baseline.burn|x|2}} kg, while the six-DOF racetrack flies the whole 5.5 kg tank and is not landed (section 16). The reheat adds a second fuel circuit with its own pump: {{j:ceng:customengine/out/p550.json#fuel.flow_L_min|x|1}} L/min for the reheat flow, about {{j:ceng:customengine/out/p550.json#fuel.flow_20s_kg|x|2}} kg for 20 s. Each 0.5 kg of fuel is 0.5 kg of MTOW on an aircraft whose margin after growth is {{mass.margin}}.
+::status Rev G.2 (rc4, mass side stands) books a {{g2c.tank}} tank (six-DOF 20 s-burn fuel 4.41 kg for the 6 % rating, 4.26 kg for R-lite at k 1.22, plus 0.15 kg ground idle and 0.30 kg reserve; 15.0). Its volume (about 6.3 L by the closure rule, 6.87 L sized in the packaging study with layout L) is supplied by a grown shell of 8.1 mm uniform equivalent on the 2.57 m body; the frozen master skin holds only 4.7 L. Everything from 15.1 on is theory plus Rev G.0/G.1 data (5.5 kg tank, 7.08 L need) kept as history; the F.2 tank (5.2 kg bill, 6.8 L closure) is the reference. The Rev G.1 bill carries {{fuel.tank}} of fuel for one dash, and the tank does not fit: the closure study needs {{j:base:analysis/revG1_closure.json#volume.required_L_with_3pct_ullage|x|2}} L and the annulus between duct and skin holds {{j:base:analysis/revG1_closure.json#volume.annulus_L_wall_3mm|x|2}} L at a 3 mm wall, so it closes only with a shell bump of about 3.7 mm or a 24 mm swell (hand-typed from REV_G1.md; not in params). The mission fuel is itself disputed: the invention thread's point-mass mission burns {{j:inv:invention/p550/out/fuel_levers.json#baseline.burn|x|2}} kg, while the six-DOF racetrack flies the whole 5.5 kg tank and is not landed (section 16). The reheat adds a second fuel circuit with its own pump: {{j:ceng:customengine/out/p550.json#fuel.flow_L_min|x|1}} L/min for the reheat flow, about {{j:ceng:customengine/out/p550.json#fuel.flow_20s_kg|x|2}} kg for 20 s. Each 0.5 kg of fuel is 0.5 kg of MTOW on an aircraft whose margin after growth is {{mass.margin}}.
+
+## 15.0 Rev G.2 rc4: tank {{g2c.tank}}, 20 s burn, shell growth
+
+**Booked.** The Rev G.2 rc4 bill carries a tank of {{g2c.tank}} (six-DOF fuel 4.49 kg at k 1.24 with the 6 % rating and the 20 s burn, +0.15 kg ground idle, +0.30 kg reserve; docs/revG/REV_G2_RC4.md; the k 1.24 fuel is a six-DOF value and the 100-run fuel Monte-Carlo is pending). The paragraph that follows is the rc2c derivation that rc4 replaced, kept for the trail: the rc2c bill carried a tank of **{{g2c.tank}}**, built from the six-DOF 20 s-burn fuel (REPORT_REVG_SIXDOF.md, sixdof_g, 2026-12-22): 4.41 kg for the 6 % rating and 4.26 kg for R-lite at a transonic drag factor k of 1.22, so the booked 4.43 kg is the k = 1.24 extrapolation (the tested range stops at 1.22); plus 0.15 kg ground idle and 0.30 kg reserve gives 4.88 kg, booked as {{g2c.tank}} (REV_G2_RC2.md, rc2b, 11:58Z). The six-DOF matrix with a 20 s burn and a 50 % light-off step, hand-typed from that report:
+
+| Case (20 s burn limit, light at Mach 0.9) | k 1.10 | k 1.14 | k 1.22 |
+|---|---:|---:|---:|
+| 6 % rating: time above Mach 1.02 | 10.0 s | 10.0 s | 9.5 s |
+| 6 % rating: reheat time | 12.9 s | 14.0 s | 17.5 s |
+| 6 % rating: fuel to end of dash | 2.88 kg | 2.92 kg | 3.05 kg |
+| 6 % rating: total burn | 4.23 kg | 4.27 kg | 4.41 kg |
+| R-lite: time above Mach 1.02 | 9.5 s | 9.5 s | 10.0 s |
+| R-lite: reheat time | 10.9 s | 11.5 s | 13.7 s |
+| R-lite: fuel to end of dash | 2.81 kg | 2.84 kg | 2.91 kg |
+| R-lite: total burn | 4.18 kg | 4.21 kg | 4.26 kg |
+
+*TBL 15.0 Six-DOF fuel on the Rev G.2 vehicle (sixdof_g/REPORT_REVG_SIXDOF.md).* The earlier 15 s burn limit at k 1.22 gave only 7 s above Mach 1.02 and 5.22 kg, which is what drove the 5.6 kg tank of REV_G2_RC2.md before rc2b; the 20 s limit removes that penalty. Lighting at Mach 0.95 instead of 0.90 costs +0.06 kg; unloaded acceleration (descend 60 or 120 m) gives no fuel gain and is rejected. The six-DOF dash criterion (at least 5 s above Mach 1.02) passes at k 1.10 to 1.22; k 1.24 is just outside the tested range. The 20 s burn itself costs +0.09 kg of reheat fuel and no liner mass (section 6.0). The old 5.5 kg G.1 tank and the 5.0 kg G.2 provisional tank (six-DOF P90 at k = 1 from the chain drag) are history; the 24-run Monte-Carlo behind the 5.0 kg (burn P50/P90/P99 4.24/4.52/4.62 kg, tank 4.7/5.0/5.1 kg) used the earlier guidance and 3 of its 24 runs did not land. The 100-run Monte-Carlo with corrected guidance and the k 1.24 to 1.34 runs are pending (REV_G2_RC2.md).
+
+**Volume.** The closure rule of 15.1 (0.8 kg/L, 3 % ullage) gives 6.44 L for 5.0 kg (REV_G2_SOURCE_CONFLICTS.md, resolved value) and, by the same rule, about 6.3 L for 4.9 kg (computed here: 4.9 / 0.80 × 1.03). The packaging study (cadasm/g2/REPORT_G2_PACKAGING.md, 2026-12-22) sizes the tank at **6.87 L usable** (geometric annulus 8.48 L, less 0.43 L of boards, 0.39 L dorsal cells and 0.27 L nose-gear pocket, times 0.93 usable); the 5.0 kg basis with layout L therefore needs 6.87 L, and the 4.9 kg booking leaves about 0.5 L of slack, which is not claimed here. The frozen master skin holds only 4.7 L between x 0.08 and 1.28 m even with zero walls, because the P550 duct is small and the 5.5 mm shell bump and the swell are gone, so the skin must grow: an optimised 3 to 15 mm, **uniform equivalent 8.1 mm (0.32 in)** with the engine at its master station and the fuselage lengthened to 2.57 m (about 2 mm of growth per litre, REV_G2F_PREP.md). The tank wall assumed is 2.0 mm outer (0.5 mm skin, 0.25 mm TPU bladder, 1.25 mm clearance), 0.6 mm duct and 0.5 mm inner wall (both ASSUMED); at 3 mm wall the annulus alone is 4.74 L, at 2 mm wall plus a 1.6 to 2.1 mm bump it reaches 6.9 to 7.3 L. A 4.9 kg tank needs about 0.1 L less than 5.0 kg, worth roughly 0.3 mm of growth by the same exchange rate (computed here). The CG moves 0.7 mm forward with the shell growth and tail (0.07 kg) and the nose-wheel load fraction is 17 %. The secondary option (engine 0.07 m forward, 2.50 m body) needs 10.4 mm equivalent and moves the CG 24.8 mm forward.
+
+::fig pf:cadasm/g2/figs/fig1_profile.png | Rev G.2 fuselage profile: frozen master skin against the grown skin that holds the 6.87 L tank (cad study, 2026-12-22). | Source: cadasm/g2/figs/fig1_profile.png (REPORT_G2_PACKAGING.md, draft PR #96; fit study, not a drawing)
+::fig pf:cadasm/g2/figs/fig5_growth.png | Shell growth over the frozen master skin against station for the long and forward variants. | Source: cadasm/g2/figs/fig5_growth.png (REPORT_G2_PACKAGING.md, draft PR #96)
+::fig pf:cadasm/g2/figs/fig2_sections.png | Radial stack at selected stations: duct, tank annulus, boards, cells and skin. | Source: cadasm/g2/figs/fig2_sections.png (REPORT_G2_PACKAGING.md, draft PR #96)
+
+**Reheat bay thermal load.** Module wall peak with a 20 s burn at 2000 K is 1,314 K in the hot case against the 1,400 K limit (REPORT_ABM_R3.md R3.5); the insulation stack is 4 mm ceramic fibre inside plus 2 mm aerogel outside with the cold face below 450 K for 15 s (outer surface about 705 K, hot case 787 K for fibre alone), carried by a 0.15 kg proposed firewall P06 (booked 0.228 kg) whose loads the CAD thread has not yet supplied. The blanketed outer radius of 75.2 mm sits 0.4 mm inside the 75.6 mm skin on the flat, which is why a build-up of insulation or a shrinking 5 mm gap costs radius directly (section 6.0).
+
+**Source conflicts on fuel.** Tank 4.9 kg booked against 4.8 kg (MASS_LIST_G2.md lever, six-DOF P50 plus reserve) and 5.0 kg (provisional); mission fuel 4.26 to 4.41 kg total six-DOF burn at k 1.22 (20 s limit) against 3.46 kg to the end of the dash at k 1.23 in the 15 s-limit run of the 11:30Z note in REV_G2F_PREP.md (a different quantity: to end of dash, not whole mission); tank volume need 6.44 L (5.0 kg) against 6.87 L (with layout L) against 7.08 L (G.1, 5.5 kg) against 4.74 L supply at 3 mm wall. The booked number follows REV_G2_RC2.md; the others are the sources of the conflict and are kept in the text above.
 
 ## 15.1 Theory: fuel flow, reheat fuel, mission fuel and tank volume
 
@@ -39,7 +67,7 @@ $$ V_{ann} \approx \frac{\pi}{4}\left[(D_s-2t_w)^2 - D_d^2\right] L\,\eta_{pack}
 
 The squared wall term is why the usable volume is so sensitive to wall thickness: a few millimetres of bag and shell take a large share of the gap (the avionics pod also shares it, section 14). The P550 casing diameter is 0.1786 m (REV_G0.md), smaller than the P1000's, and the closure below says the net effect does not give the volume.
 
-## 15.2 Mission fuel for the P550
+## 15.2 Mission fuel for the P550 (invention point-mass model, Rev G.1 basis; G.2 six-DOF fuel in 15.0)
 
 Two mission models disagree. The invention thread's point-mass model (energy-height climb, 8 km, Mach 1.05, 10 s dash, 40 s ground idle, 132 s idle descent) burns {{j:inv:invention/p550/out/fuel_levers.json#baseline.burn|x|2}} kg:
 
@@ -78,7 +106,7 @@ The customengine reheat-budget study sets the tank against the reheat duty (its 
 
 **The tank is the biggest mass lever.** The Rev G.1 joint probability (section 12.5, basis F) rises from {{gj.bill.mid}} (booked bill, mid Reynolds) to {{gj.tank50.mid}} with a 5.0 kg tank and {{gj.tank45.mid}} with 4.5 kg, the mass shifts being {{gj.tank50.shift}} and {{gj.tank45.shift}}. A fuel number 1 kg lower than the six-DOF's is worth more than any structural lever, so the mission fuel reconciliation on the 8 km profile is the single most valuable analysis item.
 
-## 15.3 Tank volume closure
+## 15.3 Tank volume closure (Rev G.1 closure, 5.5 kg; G.2 volume in 15.0)
 
 ::gen p550.tank | Rev G.1 annulus volume at 0, 3 and 6 mm wall against the volume needed for the booked fuel. | analysis/revG1_closure.json
 

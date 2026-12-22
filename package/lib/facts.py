@@ -83,7 +83,7 @@ PKG_REV = {"G": "G0"}.get(_raw, _raw)
 if PKG_REV not in ("F2", "G0", "G1", "G2"): raise SystemExit("SSRC_PKG_FACTS must be F2, G0, G1 or G2")
 IS_G = PKG_REV in ("G0", "G1", "G2")
 PFX = {"F2": "revF2", "G0": "revG", "G1": "revG1", "G2": "revG2"}[PKG_REV]; PARAMS = {"F2": "base:params/ssrc1_revF2.json", "G0": "base:params/ssrc1_revG.json", "G1": "base:params/ssrc1_revG1.json", "G2": "base:params/ssrc1_revG2.json"}[PKG_REV]
-REV_LABEL = {"F2": "Rev F.2", "G0": "Rev G.0", "G1": "Rev G.1", "G2": "Rev G.2 (provisional)"}[PKG_REV]
+REV_LABEL = {"F2": "Rev F.2", "G0": "Rev G.0", "G1": "Rev G.1", "G2": "Rev G.2 rc4"}[PKG_REV]
 def _exists(ref):
     a, _, p = ref.partition(":"); return a != "base" or os.path.exists(os.path.join(refs.ROOT, p))
 FALLBACK = []   # keys that fall back to the Rev G.1 file because the Rev G.2 file does not exist yet (G.2 active only)
@@ -134,6 +134,32 @@ if PKG_REV == "G2":
     for _k in [k for k in F if k.startswith("g2.") and k[3:] in ("mass.total", "mass.bill_exc01", "mass.growth", "mass.margin", "mass.mc_p10", "mass.mc_p50", "mass.mc_p80", "mass.mc_p90", "mass.p_le25", "mass.p_le26")]: F[_k[3:]] = F[_k]
     for _r in ("none", "mid", "full"): F[f"gd.bill.{_r}"] = F[f"g2.gd.{_r}"]; F[f"gj.bill.{_r}"] = F[f"g2.gj.{_r}"]
     F["fuel.tank"] = F["g2.tank"]
+
+# ---- Rev G.2 rc2c (CURRENT BASELINE): revG2/out/rc2.json (revG2/rc2.py), docs/revG/REV_G2_RC2.md. g2c.* always available in G2 mode; active keys (mass.*, fuel.tank) point here.
+# Two mass bases: policy F (growth mean 1.67 kg) and audited (1.09 kg). Dash: M1.05 at 8/9 km, config A = 6 % rating, B = R-lite (8 % for the dash seconds + nozzle Cv), Reynolds none/mid/full. Joint includes flame 0.85, wall 0.99, eff 0.92.
+_RC = "base:revG2/out/rc2.json"   # dash and joint: rc2c run, UNDER REVIEW (drag basis)
+_RC4 = "base:revG2/out/rc4.json"   # mass side (bill, growth, P50, tank): rc4 stands
+if PKG_REV == "G2":
+    F["g2c.bill"] = (_RC4, "bill_ex_C01", "kg", 2)
+    for _b, _n in (("pol", "policy_F"), ("aud", "audited")):
+        for _k, _p, _kind, _nd in (("growth", "growth", "kg", 2), ("p50", "p50", "kg", 2), ("p80", "p80", "kg", 2), ("p_le25", "p_le_25", "pct", 0)): F[f"g2c.{_b}.{_k}"] = (_RC4, f"mass.{_n}.{_p}", _kind, _nd)
+    F["g2c.D8"] = (_RC, "D.8000", "N", 0); F["g2c.D9"] = (_RC, "D.9000", "N", 0)
+    for _hi, _h in enumerate((8, 9)):
+        for _ci, _c in enumerate(("a", "b")):
+            for _ri, _r in enumerate(("none", "mid", "full")):
+                _i = _hi*6 + _ci*3 + _ri; F[f"g2c.dash.{_c}.h{_h}.{_r}"] = (_RC, f"dash.{_i}.dash", "pct", 0); F[f"g2c.td.{_c}.h{_h}.{_r}"] = (_RC, f"dash.{_i}.TD", "x", 2); F[f"g2c.F.{_c}.h{_h}.{_r}"] = (_RC, f"dash.{_i}.F_med", "N", 0)
+                for _bi, _b in enumerate(("pol", "aud")): F[f"g2c.joint.{_c}.h{_h}.{_r}.{_b}"] = (_RC, f"joint.{_hi*12 + _ci*6 + _ri*2 + _bi}.joint", "pct", 0)
+    for _ci, _c in enumerate(("a", "b", "b2")):
+        for _ri, _r in enumerate(("none", "mid", "full")):
+            F[f"rc4.dash.{_c}.{_r}"] = (_RC4, f"dash.{_ci*3+_ri}.dash", "pct", 0)
+            for _bi, _b in enumerate(("pol", "aud")): F[f"rc4.joint.{_c}.{_r}.{_b}"] = (_RC4, f"joint.{_ci*6+_ri*2+_bi}.joint", "pct", 0)
+    F["rc4.kBE"] = (_RC4, "dash.0.kBE", "x", 2)
+    for _k in ("drag8", "drag9", "dash.a.mid", "dash.b.mid", "joint.a.mid", "joint.b.mid", "kscale"): F["rc5." + _k] = ("slot:", "rc5", "slot", 0)
+    F["g2c.c01"] = ("lit:", "0.55", "kg", 2); F["g2c.tank"] = ("lit:", "4.95", "kg", 2); F["g2c.module"] = ("lit:", "2.96", "kg", 2); F["g2c.gear_chute"] = ("lit:", "1.94", "kg", 2)
+    F["g2c.bill_c01"] = ("calc+:", "g2c.bill+g2c.c01", "kg", 2); F["g2c.margin_pol"] = ("calc+:", "25-g2c.bill-g2c.pol.growth", "kg", 2); F["g2c.margin_aud"] = ("calc+:", "25-g2c.bill-g2c.aud.growth", "kg", 2)
+    F["g2c.k"] = ("lit:", "1.24", "x", 2); F["g2c.drag_g0"] = ("lit:", "440", "N", 0); F["g2c.drag_f2"] = ("lit:", "491", "N", 0); F["g2c.drag_oldchain"] = ("lit:", "357", "N", 0); F["g2c.drag_scale"] = ("lit:", "1.87", "x", 2)
+    for _k, _v in (("mass.total", "g2c.bill"), ("mass.growth", "g2c.pol.growth"), ("mass.margin", "g2c.margin_pol"), ("mass.mc_p50", "g2c.pol.p50"), ("mass.mc_p80", "g2c.pol.p80"), ("mass.p_le25", "g2c.pol.p_le25"), ("fuel.tank", "g2c.tank")): F[_k] = F[_v]
+    for _r in ("none", "mid", "full"): F[f"gd.bill.{_r}"] = F[f"g2c.dash.a.h8.{_r}"]; F[f"gj.bill.{_r}"] = F[f"g2c.joint.a.h8.{_r}.pol"]
 # Rev G dash Monte-Carlo (engine_survey/revg_mc.py): file holds the latest Rev G run (G.1 bill); g.* keys are always that file
 _G = "base:engine_survey/out/revG_mc.json"
 for _M in ("1.02", "1.05", "1.1"):
@@ -145,6 +171,7 @@ F["g.mc_noshort.p_le25"] = (_G, "p_le_25", "pct", 0); F["g.mc_noshort.p50"] = (_
 F["g.dry_p50"] = (f"base:analysis/{PFX if PKG_REV != 'G2' else 'revG1'}_mc_sens.json", "dash_dry_vs_reheat.dry_median", "x", 2)
 def fmt(kind, v, nd):
     if v is None: return "n/a"
+    if kind == "slot": return f"PENDING ({v})"
     if kind == "kg":  return f"{v*KG:.{nd-1 if nd>1 else 1}f} lb ({v:.{nd}f} kg)"
     if kind == "kpa": return f"{v:.{nd}f} kPa"
     if kind == "kt":  return f"{v:.0f} kt ({v*0.5144:.0f} m/s)"
@@ -166,6 +193,12 @@ if PKG_REV == "G2":   # gd.bill / gj.bill were remapped to Rev G.2 above; the G.
 def get(key):
     ref, p, kind, nd = F[key]
     if ref == "lit:": return float(p)
+    if ref == "slot:": return p
+    if ref == "calc+:":
+        e = p
+        for k in sorted(F, key=len, reverse=True):
+            if k in e and k.startswith("g2c."): e = e.replace(k, repr(get(k)))
+        return eval(e, {"__builtins__": {}})
     if ref == "calc:":
         a, b = [get(x) for x in p.split("*")]; return None if a is None or b is None else a * b
     d = js(ref)
@@ -211,10 +244,10 @@ def checks():
         if abs(a - b) > tol: out.append(("CONFLICT", name, f"{a:.3f} vs {b:.3f}: {note}"))
     rv = PFX
     if PKG_REV == "G2":
-        chk("MTOW bill (g2_mc) vs revG2_eval mass", get("mass.total"), get("mass.eval"), 0.01, "revG2/out/g2_mc.json vs analysis/revG2_eval.json")
-        out.append(("NOTE", "Rev G.2 is PROVISIONAL", "docs/revG/REV_G2_PROVISIONAL.md: placeholders (tail drag +10 N, tank 5.0 kg, flame 0.94, wall 0.99, efficiency 0.92, module 3.025 kg, Reynolds exponent, clean G.0 drag credit) are inputs, not results; the dash probability chain is still the G.1 run with a drag placeholder"))
-        if FALLBACK: out.append(("NOTE", "Keys on a Rev G.1 file", "no revG2 file yet for: " + ", ".join(sorted(k for k in FALLBACK if "revG2/out" not in F[k][0])) + " (awaiting G.2 budget, closure and mc_sens files); sections and numbers using them say so"))
-        out.append(("NOTE", "Basis F for Rev G.2", "mass probabilities are basis F (lumpy growth, mean = policy growth 1.67 kg); basis D and A shown as comparison; mass_basis.json joint_table is still the G.1 bill (24.66 kg)"))
+        out.append(("NOTE", "Mass source", "bill and growth read revG2/out/rc4.json (rc4, tank 4.95 kg); analysis/revG2_*.json is the G.2 provisional chain (bill 23.82 kg) and is used only for geometry and history; docs/revG/REV_G2_RC2.md quotes a bill ex-C01 of 24.03 kg at rc2 (tank 5.6 kg), which rc2b to rc4 superseded"))
+        out.append(("NOTE", "Drag, dash and joint UNDER REVIEW", "closed-base suction found in part of the 3-D Euler CFD behind the x1.87 recalibration (REV_G2_RC4.md 13:15Z and 13:25Z); rc2c and rc4 dash and joint tables are history; slots rc5.* take the corrected numbers"))
+        out.append(("NOTE", "Hand-typed values", "tank 4.95 kg, module 2.96 kg, gear plus chute 1.94 kg, C01 0.55 kg, drag 440/491/357 N, x1.87 are typed from docs/revG/REV_G2_RC2.md and REV_G2_RC4.md (g2c.* lit rows in facts.py)"))
+        if FALLBACK: out.append(("NOTE", "Keys on a Rev G.1 file", "no revG2 file for: " + ", ".join(sorted(k for k in FALLBACK if "revG2/out" not in F[k][0])) + "; sections using them say so"))
         return out
     chk("MTOW bill vs Monte-Carlo nominal", get("mass.total"), js(f"base:analysis/{rv}_mc_sens.json")["nominal_kg"], 0.01, f"{rv}_budget.json vs {rv}_mc_sens.json")
     chk(f"MTOW bill vs {rv}_eval mass", get("mass.total"), get("mass.eval"), 0.05, f"{rv}_eval.json vs the bill; owner must rerun reve_eval under SSRC_REV")

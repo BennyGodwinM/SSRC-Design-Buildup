@@ -4,16 +4,36 @@ num: 18
 title: Manufacturing and build procedures
 group: Program
 status: draft
-basis: F2
+basis: mixed
 blurb: Amateur-workshop process, composite process theory, layup schedules per part, tooling, cure cycle, DFM verdicts, COTS-first substitutions, inspection and the mass added back.
 chapters: [manufacturing]
 links: [cost, structures, cad]
 reqs: [R4]
 ---
-::key Bill mass, Rev F.2 | {{f2.mass.total}}
-::key Structure bill: fuselage | {{j:base:analysis/revF2_budget.json#groups.2.kg|kg|2}}
-::key Structure bill: wing, canard, fins | {{j:base:analysis/revF2_budget.json#groups.3.kg|kg|2}}
-::status The process plan is workable in a well-equipped amateur shop (vacuum bag, oven or hot box to 300 °F (150 °C), hobby CNC, freezer, outsourced waterjet and welding blanks) for every part except the thin titanium and Inconel aft tubes, the 0.6 mm titanium mount rings and the annular fuel bladders, which must be bought or machined elsewhere. The lean shell mass assumes a 120 g/m² cloth that has not been quoted. The recommended amateur-proof route adds about 0.3 kg (0.66 lb) against the structural lever totals, and 0.8 kg (1.8 lb) if everything goes wrong. The mass target is already missed (bill {{f2.mass.total}} against the 55 lb rule), so every addition here widens the gap. Layup schedules in 18.4 are the design intent; proof-test levels and inspection acceptance in 18.7 are proposals of this package and have not been reviewed by the structures owner.
+::key Bill mass, Rev G.2 rc2c (ex-C01) | {{g2c.bill}}
+::key Bill mass, Rev F.2 (reference design) | {{f2.mass.total}}
+::key Structure bill: fuselage, Rev F.2 | {{j:base:analysis/revF2_budget.json#groups.2.kg|kg|2}}
+::key Structure bill: wing, canard, fins, Rev F.2 | {{j:base:analysis/revF2_budget.json#groups.3.kg|kg|2}}
+::status Rev G.2 rc2c build changes are in 18.0 (ABM-1 R-lite module parts and outsourcing, 2 mm tail tolerance, 3-ply tank skin, 24-ply fin root, saddle doublers); the layup schedules, tooling, process theory and DFM verdicts of 18.1 to 18.7 are the Rev F.2 amateur-workshop plan and 18.8 hours and cost are Rev E.3. The process plan is workable in a well-equipped amateur shop (vacuum bag, oven or hot box to 300 °F (150 °C), hobby CNC, freezer, outsourced waterjet and welding blanks) for every part except the thin titanium and Inconel aft tubes, the 0.6 mm titanium mount rings and the annular fuel bladders, which must be bought or machined elsewhere. The lean shell mass assumes a 120 g/m² cloth that has not been quoted. The recommended amateur-proof route adds about 0.3 kg (0.66 lb) against the structural lever totals, and 0.8 kg (1.8 lb) if everything goes wrong. The F.2 bill of {{f2.mass.total}} missed the 55 lb rule; the Rev G.2 rc2c bill is {{g2c.bill}} ex-C01 (P(≤ 25 kg) {{g2c.pol.p_le25}} on policy growth), so each addition below still costs probability. Layup schedules in 18.4 are the design intent; proof-test levels and inspection acceptance in 18.7 are proposals of this package and have not been reviewed by the structures owner.
+
+## 18.0 Rev G.2 rc2c: what changes in the build
+
+Rev G.2 rc2c is built around bill {{g2c.bill}} (ex-C01) with a {{g2c.module}} reheat module, a {{g2c.tank}} tank and {{g2c.gear_chute}} of gear and chute. Hand-typed from the structure (<code>BUILD_STRUCTURE.md</code> 10.7 to 10.9), afterburner (<code>buildpack/10_MODULE_BUILD.md</code>, DRAFT 2026-12-22), CAD (<code>REPORT_G2_PACKAGING.md</code>) and avionics (<code>G2_AVIONICS_FIRM.md</code>) notes; no new model. The layup schedules, tooling and process theory of 18.1 to 18.7 are Rev F.2 and stay as the starting point.
+
+| Change | What it does to the build | Outsourced or workshop | Source |
+|---|---|---|---|
+| ABM-1 R-lite module (13 parts, net 2.96 kg): IN625 0.4 to 0.5 mm diffuser, liner and 8 nozzle petals, 1.0 mm gutter ring, 316 SS spray bars, 4 mm fibre plus 2 mm aerogel, Ti-6Al-4V 0.2 mm shield | rolled and TIG-welded cylinders with argon back-purge, dye-penetrant on every seam, orifice flow test of each bar at 5 bar, 20 bar leak test, throat gauge ± 2 % at Ø90 mm, release pin cycled 50 times | liner blanks and petals are job-shop laser or waterjet cut and welded; 0.20 mm and 0.28 mm spray-bar orifices laser-drilled by service; gutter flat patterns laser cut | buildpack 10 |
+| Tail skin | radius 75.6 mm over x 2.1 to 2.3 m with a 2 mm tolerance added by CAD over x 2.05 to 2.45 m; 0.0 mm clearance on the flat before that | mould-controlled outer surface; blanket seam and any added layer costs radius directly | 6.0; REPORT_ABM_R3.md R3.3 |
+| Tank skin | 3-ply 0.375 mm shell, 2 mm tank wall (0.5 mm skin, 0.25 mm TPU, 1.25 mm clearance); handling-dent risk of a solid 0.375 mm skin | workshop layup; bladder bought | 9.0; 15.0 |
+| Up-fin root | 24-ply patch (+0.104 kg total); above that a solid cured CFRP root plug over y 0.10 to 0.25 m | larger layup, longer cure cycle on first articles; plug is a cured block, not a patch | 9.0 |
+| Engine-bay recut to casing + 8 mm | ring frames replaced by external Ti-6Al-4V saddle doublers (0.8 mm, about 120° arc), bonded and bolted to the skin outer surface, 3 mm bump faired into the wing root | waterjet blank, hand finishing; outsourced | 9.0 |
+| Dorsal chute pack and buried X10 elevon servo | 120 × 60 mm 2-ply doubler on the spine; servo cut-out with radiused corners and 2-ply doubler at y 0.14 m (0.8 mm clearance) | workshop; clearance is tight | 9.0; 17.0 |
+| Avionics | five X10 servos, 0.346 kg bottom-up harness (NEPP M22759/32 wire), engine controller board | COTS plus own boards | 14.0 |
+
+*TBL 18.0 Build changes for Rev G.2.* Parts a workshop cannot make (G.0 fit report and COTS register): Inconel 625 liner, diffuser and petals, 310 SS gutter patterns, orifice drilling, Ti mount rings, 0.25 to 0.4 mm aft tubes. The afterburner build pack lists a rig and module bill of materials of $32.55 k ($40.7 k with 25 % contingency); only the load-cell and data-acquisition prices come from a published page, the rest are catalogue-class estimates. Hours and cost of the airframe parts are not rerun for Rev G.2 (18.8 is Rev E.3).
+
+::fig pf:customengine/abm/buildpack/figG2_details.png | Afterburner build pack drawing: flameholder and spray face (Ø127 mm bore, 26 mm gutter, six bars of five orifices) and the Cv 0.99 petal nozzle section (Ø90 mm wet throat). Dimensioned input, not CAD. | Source: customengine/abm/buildpack/figG2_details.png (PR #92 build pack, DRAFT 2026-12-22)
+::fig pf:customengine/abm/figs/figD4_mounts.png | ABM-1 mounts, concept: fixed mount at the engine flange (V-band 1) and a sliding rear mount allowing 8.7 mm of thermal growth, 15 mm clearance to the aft skin (CAD thread owns the frame). | Source: customengine/abm/figs/figD4_mounts.png (PR #92)
 
 ## 18.1 Reference shop and COTS-first rule
 
@@ -144,7 +164,7 @@ The costed plan below is Rev E.3 (baseline cost $74,089 cash with P80 $98,532; l
 ::open Replace each ASSUMED knock-down and cloth weight with coupon data (X1) and quotes before the structural build rule "build-ready" is declared met.
 ::open Per-part proof-test loads and acceptance numbers in 18.7 need the structures owner's agreement.
 
-## 18.9 Rev G manufacturing changes
+## 18.9 Rev G.0 manufacturing changes (superseded in part by 18.0)
 
 Hand-typed from the structure, gear and avionics source notes (labelled; no new model): (a) the aft module shell is SS321 0.9 mm with a 2 mm aerogel blanket (+0.09 kg), welded and outsourced in the same way as the F.2 Ti and Inconel tubes (the hot shell, not the CFRP, sets the thermal rules); (b) two titanium wing-root spar frames (+0.04 kg each) replace 7075 at the hot module, which is waterjet blank plus hand finishing, outsourced; (c) the fin attachment patch grows from 8 to 24 plies, +0.052 kg per half, a larger layup and a longer cure cycle on the first articles; (d) the main-gear blisters are external 5:1 ogive fairings 751 mm long with leg-mounted doors (0.25 kg of doors against 0.15 booked), printed or laid up on a plug; (e) the avionics ventral pod or body swell is a bonded shell, with antennas flush under glass; (f) the pod cut-out gets a 10 mm corner radius and a 2-ply face doubler. The thin-ply, paint-free and lattice-bracket routes were tested and rejected by the structure thread (section 9.13.5), so the amateur add-back list of 18.6 is not reduced by them.
 

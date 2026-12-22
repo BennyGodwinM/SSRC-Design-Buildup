@@ -24,6 +24,8 @@ def gen_fig(name):
     return mod.make(name.split(".")[1] if "." in name else None)
 def load_section(path, missing):
     meta, body = parse_front(open(path, encoding="utf-8").read())
+    if not re.search(r"^::status[^\n]*UNDER REVIEW", body, flags=re.M) and re.search(r"g2c\.(dash|joint|D8|D9|drag|k\b)|gd\.bill|gj\.bill|rc4\.(dash|joint)", body) or "x1.87" in body or "1.87" in body:
+        body = re.sub(r"^::status ", "::status DRAG BASIS UNDER REVIEW: the drag, dash-probability and joint numbers in this section (rc2c / rc4, including the x1.87 recalibration) are NOT headline numbers; a second CFD thread found that part of the 3-D Euler pressure drag was suction on closed blunt bases (a modelling artefact), and corrected numbers are expected as Rev G.2 rc5. Mass, subsystem and procedure content stands. ", body, count=1, flags=re.M)
     body = facts.resolve(body, missing, meta.get("basis")); blocks = []; buf = []; sec = Sec(meta, blocks, path); n = {"fig": 0, "tbl": 0, "eq": 0}
     def flush():
         t = "\n".join(buf).strip(); buf.clear()

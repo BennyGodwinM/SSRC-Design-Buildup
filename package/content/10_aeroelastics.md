@@ -4,18 +4,39 @@ num: 10
 title: Aeroelasticity and flutter
 group: Structures
 status: draft
-basis: F2
+basis: mixed
 blurb: Typical-section theory, Theodorsen and doublet-lattice methods, flutter speed margin, modal analysis, fin installation stiffness and the ground vibration test plan.
 chapters: [flutter, flutter_dlm]
 links: [structures, sas]
 reqs: [R10]
 ---
-::key Minimum flutter ratio, Rev F.2 screen | {{f2.flutter.min}}
-::key Wing screen ratio | {{j:base:analysis/revF2_eval.json#flutter.wing.ratio|x|2}}
-::key Canard screen ratio | {{j:base:analysis/revF2_eval.json#flutter.canard.ratio|x|2}}
-::status The Rev F.2 screen gives a wing flutter speed ratio of {{j:base:analysis/revF2_eval.json#flutter.wing.ratio|x|2}} and a canard ratio of {{j:base:analysis/revF2_eval.json#flutter.canard.ratio|x|2}}, above the 1.15 criterion (1.53 if the transonic dip is allowed for as 1.15/0.75). These are screens, not clearance: the doublet-lattice runs and structure modes are Rev E (wing 6 to 10 ply skins, no tip fins in the baseline) and have not been redone at the F.2 geometry; no ground vibration test (GVT) has been done. The thin item is the tip-fin installed first mode (needs at least 67 Hz installed, measured only by GVT).
+::key Minimum flutter ratio, Rev G.2 screen (wing area only; no rerun) | {{j:base:analysis/revG2_eval.json#flutter.min_ratio|x|2}}
+::key Minimum flutter ratio, Rev F.2 screen (reference) | {{f2.flutter.min}}
+::key Wing screen ratio, Rev F.2 | {{j:base:analysis/revF2_eval.json#flutter.wing.ratio|x|2}}
+::key Canard screen ratio, Rev F.2 | {{j:base:analysis/revF2_eval.json#flutter.canard.ratio|x|2}}
+::status Rev G.2 rc2c has no flutter rerun: only the TN 4197 screen on the 0.20 m² wing ({{j:base:analysis/revG2_eval.json#flutter.min_ratio|x|2}}, 10.0). The 28 kPa cap doubles the flutter q margin, the X10 servos and the swept-fin option add bench and DLM gates, and the DLM, modal and placard results below are Rev E results labelled as such. The Rev F.2 screen (reference design) gives a wing flutter speed ratio of {{j:base:analysis/revF2_eval.json#flutter.wing.ratio|x|2}} and a canard ratio of {{j:base:analysis/revF2_eval.json#flutter.canard.ratio|x|2}}, above the 1.15 criterion (1.53 if the transonic dip is allowed for as 1.15/0.75). These are screens, not clearance: the doublet-lattice runs and structure modes are Rev E (wing 6 to 10 ply skins, no tip fins in the baseline) and have not been redone at the F.2 geometry; no ground vibration test (GVT) has been done. The thin item is the tip-fin installed first mode (needs at least 67 Hz installed, measured only by GVT).
 
-## 10.1 Governing theory
+## 10.0 Rev G.2 rc2c: what changed for flutter, and what has not been rerun
+
+**No flutter, DLM or GVT run exists on Rev G.2.** The Rev G.0 freeze states "flutter ... still E.6/F.2 geometry" (REV_G0.md). The only G.2 number is the TN 4197 screen in <code>analysis/revG2_eval.json</code> (wing 0.20 m², canard-delta geometry): wing screen ratio {{j:base:analysis/revG2_eval.json#flutter.wing.ratio|x|2}}, canard {{j:base:analysis/revG2_eval.json#flutter.canard.ratio|x|2}}, minimum {{j:base:analysis/revG2_eval.json#flutter.min_ratio|x|2}}, against {{j:base:analysis/revF2_eval.json#flutter.wing.ratio|x|2}} for the Rev F.2 wing (0.25 m²). The G.0, G.1 and G.2 files all print the same 2.70, so this is a screen that responds to wing area, not a re-analysis; it is above the 1.15 criterion (1.53 with the transonic-dip allowance) and is quoted as a screen, not a clearance. The wing area falls from 0.25 m² (F.2) to 0.20 m² (G.0 onwards, rc2c unchanged).
+
+**What the Rev G.2 baseline changes for the flutter argument** (structure and avionics threads, 2026-12-22):
+
+| Change | Effect on flutter | Source |
+|---|---|---|
+| Dynamic-pressure cap 28 kPa (dash q 24 to 27 kPa at Mach 1.05, 8 to 9 km) against 59 kPa in the F-series fin case | flutter dynamic-pressure margin grows ×2 (flutter is a q-driven instability); the speed margin must still be shown at the transonic band | BUILD_STRUCTURE.md 10.5 |
+| Down tip fins deleted, up fin only | fewer fin masses on the tips; the remaining up fin carries the fin case alone | 9.0 |
+| Up-fin root: 24-ply patch, a solid root plug above that | stiffer root, which raises the installed fin first mode (requirement R1: ≥ 67 Hz); not computed | 9.0; BUILD_STRUCTURE.md 10.9 |
+| Swept fins (40 to 45°, option only) | aft tip mass shift of about 0.02 m on 0.25 kg per side; ASSUMED −3 to −5 % flutter speed; **rerun the wing flutter (DLM and GVT) before accepting sweep** | BUILD_STRUCTURE.md 10.9 |
+| Elevon and chute-door servos change to KST X10 (1.5:1 and 3:1 levers), canard X10 gated | servo stiffness is the actuator link in the flutter model: bench pass criteria BT-02 ≥ 35 N·m/rad per elevon panel (DLM F3) and ≥ 100 N·m/rad canard goal, backlash ≤ 0.5° at the surface (BT-01); the stiffness reflected through a lever scales with the ratio squared | G2_AVIONICS_FIRM.md, BENCH_TESTS.md |
+| Buried elevon servo in the 10.8 mm wing root at y 0.14 m | local cut-out with a 2-ply doubler; wing torsion stiffness effect not computed | BUILD_STRUCTURE.md 10.8 |
+| Fuselage 2.57 m, engine-bay skin recut to casing + 8 mm, external saddle doublers | fuselage 1B frequency (was 69 against 58.6 Hz in two sources) not recomputed; requirement R3 (≥ 60 Hz) stays the gate | 10.5, 9.0 |
+
+*TBL 10.0 Rev G.2 inputs to the aeroelastic argument.* Everything below (10.1 to 10.5) is theory valid for any revision, plus Rev E/F.2 data labelled as such. The doublet-lattice margins, mode tables, fin attachment stiffness and the placard are Rev E results on the Rev E wing (6 to 10 ply skins, no tip fins in the baseline); the 0.75 transonic-dip knock-down and the 1 % modal damping are assumptions that move the margin directly.
+
+**Pending (owner: structure and aeroelastics).** DLM rerun at 0.20 m² wing with the up fin only and the 24-ply root; FE-coupled run across the transonic band; GVT on the first article (installed fin f1, fuselage 1B, free-play of every surface). No picture in this section is Rev G.2; the aeroelastic figures are the Rev E workstream figures and are flagged where they appear.
+
+## 10.1 Governing theory (revision-independent)
 
 Flutter is a dynamic instability in which aerodynamic forces on a vibrating surface feed energy into the structure. Two ideas are needed: unsteady aerodynamics that lag the motion, and coalescence of two structural modes.
 

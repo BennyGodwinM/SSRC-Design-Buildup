@@ -141,9 +141,9 @@ def make(which):
         def arr(x0, y0, x1, y1, s="", c=MU):
             ax.add_patch(FancyArrowPatch((x0, y0), (x1, y1), arrowstyle="-|>", mutation_scale=9, color=c, lw=1.2))
             if s: ax.text((x0+x1)/2, (y0+y1)/2+.18, s, fontsize=7, color=MU, ha="center")
-        pa, pm = ev["g_stop"]["p"], ev["g_amber"]["p"]; b4, b0 = ev["g_r4"]["p"], ev["g_r0"]["p"]
+        pa = 1-(1-ev["g_eff"]["p"])*(1-ev["g_flame"]["p"])*(1-ev["g_wall"]["p"]); pm = 0.0; b4, b0 = ev["g_r4"]["p"], ev["g_r0"]["p"]
         box(.2, 3.8, 2.6, 1.4, "Gate A (T25)\nburner bench\nthrottled inlet", TE)
-        box(5.0, 7.0, 2.8, 1.2, f"STOP {pa*100:.0f} %\nprogram ends", CO); box(5.0, 3.9, 2.8, 1.2, f"AMBER {pm*100:.0f} %\nredesign loop\ndash x0.9", AM); box(5.0, .9, 2.8, 1.2, f"GO {(1-pa-pm)*100:.0f} %\n(by difference)", TE)
+        box(5.0, 7.0, 2.8, 1.2, f"STOP {pa*100:.0f} %\nprogram ends", CO); box(5.0, 3.9, 2.8, 1.2, f"(efficiency {ev["g_eff"]["p"]*100:.0f} %,\nflame {ev["g_flame"]["p"]*100:.0f} %,\nwall {ev["g_wall"]["p"]*100:.0f} %)", AM); box(5.0, .9, 2.8, 1.2, f"GO {(1-pa)*100:.0f} %\n(by difference)", TE)
         arr(2.8, 4.5, 5.0, 7.6, f"{pa*100:.0f} %"); arr(2.8, 4.5, 5.0, 4.5, f"{pm*100:.0f} %"); arr(2.8, 4.5, 5.0, 1.5)
         box(9.0, 3.8, 2.6, 1.4, "Gate B (T27)\nstepped rating\ntest, +2/+4/+6 %", TE); arr(7.8, 4.5, 9.0, 4.5); arr(7.8, 1.5, 9.4, 3.8)
         box(12.6, 6.6, 3.1, 1.2, f"0 % rating {b0*100:.0f} %\ndash chance x0.45", CO); box(12.6, 3.9, 3.1, 1.2, f"4 % rating {b4*100:.0f} %\ndash chance x0.93", AM); box(12.6, 1.2, 3.1, 1.2, f"6 % rating {(1-b4-b0)*100:.0f} %\n(by difference)", TE)

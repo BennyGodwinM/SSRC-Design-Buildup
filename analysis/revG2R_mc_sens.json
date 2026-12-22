@@ -1,0 +1,307 @@
+{
+ "n": 40000,
+ "nominal_kg": 24.073635022598403,
+ "bill_noise": {
+  "p50": 23.516303046272917,
+  "p80": 24.086928459010835,
+  "sigma": 0.6788418097103609
+ },
+ "mtow": {
+  "p10": 23.793905401054694,
+  "p50": 25.101210650639327,
+  "p80": 26.639486990766777,
+  "p90": 27.443082843374512,
+  "p_le_25": 0.466825,
+  "p_le_26": 0.7146
+ },
+ "growth_allowance_over_contingency_kg": 1.1347767236333262,
+ "levers": [
+  {
+   "id": "S1",
+   "risk": "L",
+   "text": "Tip-fin root patch starts at 34 % chord (FE-proven, structlight W1)",
+   "kg": -0.12399999999999878
+  },
+  {
+   "id": "S2",
+   "risk": "L",
+   "text": "Tip-fin wing doubler counted twice (fin mass vs wing S24)",
+   "kg": -0.120000000000001
+  },
+  {
+   "id": "S3",
+   "risk": "M",
+   "text": "Canard bottom-up vs 6 kg/m2 rule (S25 0.27 -> 0.16)",
+   "kg": -0.10999999999999943
+  },
+  {
+   "id": "S5",
+   "risk": "M",
+   "text": "Tip-fin hardware 0.060 -> 0.035 kg, rudder horns deleted",
+   "kg": -0.129999999999999
+  },
+  {
+   "id": "S7",
+   "risk": "M",
+   "text": "Mount-ring wall 0.6 mm, longeron caps 6x1.8",
+   "kg": -0.10000000000000142
+  },
+  {
+   "id": "S8",
+   "risk": "M",
+   "text": "Paint/fastener allowance 0.35 -> 0.25",
+   "kg": -0.10000000000000142
+  },
+  {
+   "id": "S9",
+   "risk": "M",
+   "text": "Up-fin skin 1.5 -> 1.2 mm (GVT needed)",
+   "kg": -0.05999999999999872
+  },
+  {
+   "id": "V1",
+   "risk": "M",
+   "text": "Packs to larger 21700 cells for FPV load (avionics PR #78 update: net avionics saving 0.54 kg; bench test BT-06)",
+   "kg": -0.1980000000000004
+  },
+  {
+   "id": "N2",
+   "risk": "M",
+   "text": "F.2: 0.4 m2 drag chute kept, 0.25 kg installation (six-DOF PR #80 landing MC; gear PR #81)",
+   "kg": -0.14999999999999858
+  },
+  {
+   "id": "N3",
+   "risk": "M",
+   "text": "F.2: belly-pod cut-out CFRP rim caps and end frames +0.12 kg (structlight/CANARD_F2.md)",
+   "kg": 0.11999999999999744
+  },
+  {
+   "id": "N4",
+   "risk": "M",
+   "text": "F.2: 5.5 mm fuel shell bump +0.01 kg structure",
+   "kg": 0.010000000000001563
+  },
+  {
+   "id": "V2",
+   "risk": "M",
+   "text": "Lighter GNSS pair",
+   "kg": -0.10099999999999909
+  },
+  {
+   "id": "V3",
+   "risk": "M",
+   "text": "Y05 hardware double-count with S30/S25",
+   "kg": -0.060000000000002274
+  },
+  {
+   "id": "V4",
+   "risk": "M",
+   "text": "BECs and carrier",
+   "kg": -0.03599999999999781
+  },
+  {
+   "id": "V5",
+   "risk": "H",
+   "text": "Servos to HV70 class, one per canard panel and inboard elevons (-0.478; avionics PR #78; fallback DA 26 +0.478)",
+   "kg": -0.47800000000000153
+  },
+  {
+   "id": "E1",
+   "risk": "M",
+   "text": "Engine at data-sheet 11.00 kg (bom 11.35)",
+   "kg": -0.34999999999999787
+  },
+  {
+   "id": "E2",
+   "risk": "M",
+   "text": "Share engine battery with avionics (P02 -> +0.20 kg on pack)",
+   "kg": -0.25
+  },
+  {
+   "id": "E3",
+   "risk": "M",
+   "text": "Oil premixed in fuel: delete P03 (vendor to confirm)",
+   "kg": -0.10000000000000142
+  },
+  {
+   "id": "G1",
+   "risk": "M",
+   "text": "COTS-first retractable gear planning value 1.60 kg (PR #81: 3x JP Hobby ER-150 retracts, COTS brake wheels; range 1.21-2.08)",
+   "kg": -0.09010115894023585
+  },
+  {
+   "id": "AM",
+   "risk": "M",
+   "text": "Amateur-workshop allowance: bought TPU bladders, outsourced welded aft tube blank, heavier face cloth (structlight/DFM.md nets +0.3 kg, worst +0.8)",
+   "kg": 0.3000000000000007
+  },
+  {
+   "id": "H1",
+   "risk": "M",
+   "text": "Hot section re-estimate: gas pipe + Ti/IN625 skin + 4 mm blanket (propulsion thread) net over bill rows (+0.75, range +0.6..+0.9)",
+   "kg": 0.75
+  },
+  {
+   "id": "N1",
+   "risk": "M",
+   "text": "F.2: hot section and mount rows 1.80 -> 1.19 kg (propulsion PR #82): H01 net +0.75 -> +0.14",
+   "kg": -0.610000000000003
+  },
+  {
+   "id": "N5",
+   "risk": "M",
+   "text": "F.2: gear PR #81 ER-200 retracts + 90 mm custom oleo struts + smaller brake rotor: gear 1.84 kg (gear plus chute 2.09 kg nominal, P50 2.15)",
+   "kg": 0.24026975717396581
+  },
+  {
+   "id": "G2",
+   "risk": "M",
+   "text": "Rev G: single JetCat P550-GH group 5.40 kg incl. ECU/pump/starter (table 4.90 + 0.5 ASSUMED), reheat module 3.4 kg + 0.3 kg relight/controller (customengine PR #92, replaces nozzle shell P07), install rows scaled by casing diameter 0.76",
+   "kg": -2.4899999999999984
+  },
+  {
+   "id": "G3",
+   "risk": "M",
+   "text": "Rev G: ER-150 retracts (landing mass about 18 kg): gear 1.60 -> 1.50 kg (gear thread must confirm loads)",
+   "kg": -0.1151292586458581
+  },
+  {
+   "id": "G4",
+   "risk": "M",
+   "text": "Rev G: 0.31 m2 drag chute (stop energy scales with mass)",
+   "kg": -0.05625000000000213
+  },
+  {
+   "id": "G5",
+   "risk": "M",
+   "text": "Rev G: booked deltas from tracker: avionics A1 +0.20 (dedicated engine pack) and A2 -0.104 (2x HV70 canard), structure S2 +0.097, high-altitude links +0.19",
+   "kg": 0.38300000000000267
+  },
+  {
+   "id": "G6",
+   "risk": "M",
+   "text": "Rev G.1: reheat module booked as M6 (0.7 m duct, 0.5 mm film-cooled liner, one-shot nozzle) gross 3.02 kg + 0.30 kg relight/controller (avionics G0: controller package 0.395, possible 0.2 kg pump overlap) = 3.32 kg; M5 0.5 m duct (2.61 + 0.10) stays an opportunity -0.6 kg pending burner efficiency >= 0.72 (customengine PR #92 REPORT_P550_G0)",
+   "kg": -0.38000000000000256
+  },
+  {
+   "id": "G7",
+   "risk": "M",
+   "text": "Rev G.1: gear PR #81 G.0 1.95 kg incl. chute: gear 1.73 kg (mains ER-200, nose ER-150) + chute 0.22 kg",
+   "kg": 0.2910472948854732
+  },
+  {
+   "id": "G8",
+   "risk": "M",
+   "text": "Rev G.1: avionics G0 net -0.151 kg against the G.0 bill (engine controller +0.095 vs 0.30 in P08, 15 km links -0.150, 4S1P P28A pack -0.096): booked deltas row 0.383 -> 0.232",
+   "kg": -0.1509999999999998
+  },
+  {
+   "id": "X1",
+   "risk": "H",
+   "text": "Delete recovery parachute (0.40 kg); Boom/FAA range requirement unresolved",
+   "kg": -0.21999999999999886
+  },
+  {
+   "id": "G9",
+   "risk": "M",
+   "text": "Rev G.2 PROVISIONAL: ABM-1 127 mm + O6 reheat module: 2.79 net (0.10 relight + 0.10 controller inside) + 0.075 ECU replacement + 0.12 O6 gutter/staged fuel + 0.04 fibre/aerogel = 3.025 kg (customengine abm 48c4286)",
+   "kg": -0.2950000000000017
+  },
+  {
+   "id": "G10",
+   "risk": "M",
+   "text": "Rev G.2 PROVISIONAL: structure net on G.0 at 28 kPa: hatches -0.17, down fins -0.15, Ti root frames +0.08, aerogel (in G9, not here), corner doubler +0.01, slip doubler -0.006, 24-ply up-fin patch +0.104, shell-as-structure -0.07 = -0.12 net per structure thread 08:46Z (aerogel +0.09 already counted in G9)",
+   "kg": -0.029999999999997584
+  },
+  {
+   "id": "G11",
+   "risk": "M",
+   "text": "Rev G.2 PLACEHOLDER: fuller tail / engine forward 0.07 m for ABM-1 (CAD fit 08:42Z), +0.05 kg, +10 N drag not in chain",
+   "kg": 0.05000000000000071
+  },
+  {
+   "id": "G12",
+   "risk": "M",
+   "text": "Rev G.2 rc1: structure net vs G.0 +0.115 kg (structure 09:52Z BUILD_STRUCTURE 10.8: tank skin 3-ply +0.07, tail +0.015, chute hardpoint +0.01, servo cut-out doublers +0.02, hatches/down fins/frames net) + 0.015 gear/chute blisters; tail length also in sL scaling (about 0.05 kg, possible 0.04 kg double count)",
+   "kg": 0.129999999999999
+  },
+  {
+   "id": "G13",
+   "risk": "M",
+   "text": "Rev G.2 rc1: avionics layout L (boards x 0.20-0.50, dorsal cells, servo buried): +0.066 kg (avionics thread 09:24Z)",
+   "kg": 0.06599999999999895
+  }
+ ],
+ "fuel_cases": [
+  {
+   "fuel_kg": 4.5,
+   "mtow_kg": 23.018092254949906
+  },
+  {
+   "fuel_kg": 5.0,
+   "mtow_kg": 23.518092254949906
+  },
+  {
+   "fuel_kg": 5.4,
+   "mtow_kg": 23.918092254949904
+  },
+  {
+   "fuel_kg": 5.9,
+   "mtow_kg": 24.418092254949904
+  }
+ ],
+ "sens_mtow": [
+  {
+   "driver": "Engine and installation +/-10 %",
+   "base_kg": 9.177508571428572,
+   "swing_mtow_kg": 1.8355017142857144
+  },
+  {
+   "driver": "Fuel load (U01) +/-10 %",
+   "base_kg": 5.0,
+   "swing_mtow_kg": 1.0
+  },
+  {
+   "driver": "Avionics/servos/power +/-10 %",
+   "base_kg": 2.523,
+   "swing_mtow_kg": 0.5046
+  },
+  {
+   "driver": "Fuselage structure +/-10 %",
+   "base_kg": 2.058828806549809,
+   "swing_mtow_kg": 0.4117657613099618
+  },
+  {
+   "driver": "Landing gear +/-10 %",
+   "base_kg": 1.731944499628994,
+   "swing_mtow_kg": 0.34638889992579885
+  },
+  {
+   "driver": "Wing, canard, fins +/-10 %",
+   "base_kg": 1.6553168198028487,
+   "swing_mtow_kg": 0.3310633639605698
+  },
+  {
+   "driver": "Fuel system +/-10 %",
+   "base_kg": 0.8011111111111112,
+   "swing_mtow_kg": 0.16022222222222227
+  },
+  {
+   "driver": "Joints + amateur allowance +/-10 %",
+   "base_kg": 0.5703824464285714,
+   "swing_mtow_kg": 0.11407648928571429
+  }
+ ],
+ "td_note": "chain outputs missing: [Errno 2] No such file or directory: '/home/user/repo/analysis/revG2R_perf.json'",
+ "dash_dry_vs_reheat": {
+  "sigma_ln_dry": 0.09191070454046064,
+  "dry_median": 0.97,
+  "dry_P_TD_ge_1": 0.37017118244684966,
+  "reheat_median": 1.261,
+  "reheat_sigma_ln": 0.10691070454046064,
+  "reheat_P_TD_ge_1": 0.9849642454451268,
+  "reheat_penalty_kg": 2.7,
+  "deterministic_dry_TD_4km": 1.09
+ }
+}

@@ -13,7 +13,33 @@ reqs: [R3]
 ::key Short-period damping, open loop, M1.1 | {{j:base:analysis/revF2_eval.json#stab.1.1.sp_zeta|x|2}}
 ::key Dutch-roll damping, open loop, M1.1 | {{j:base:analysis/revF2_eval.json#stab.1.1.dr_zeta|x|2}}
 ::key Worst pitch gain margin (landing point) | {{j:base:analysis/sas/linear_checks.json#points_150.2.A.plants.nom.GM_up_dB|x|1}} dB
-::status The airframe is unaugmented-unacceptable: at M1.1 the open-loop short-period damping is {{j:base:analysis/revF2_eval.json#stab.1.1.sp_zeta|x|2}} (Level 1 needs 0.35 or more) and the Dutch roll {{j:base:analysis/revF2_eval.json#stab.1.1.dr_zeta|x|2}} (needs 0.19). The Rev E.4 SAS closes pitch and lateral loops with positive margins in the linear model (pitch gain margin at least {{j:base:analysis/sas/linear_checks.json#points_150.2.A.plants.nom.GM_up_dB|x|1}} dB, phase margin at least 51° over 17 points), but that design predates Rev F. The six-DOF simulation on Rev F shows departures in every failure case run, an 8x discrepancy between the SAS plant and CFD canard moment, a destabilising yaw-rate term above M0.4 and a landing flare that does not close. Do not read the linear margins as flight clearance.
+::status <b>Rev F.2 reference text and numbers; Rev G.2 rc1 numbers and six-DOF findings are in 8.0.</b> The airframe is unaugmented-unacceptable: at M1.1 the open-loop short-period damping is {{j:base:analysis/revF2_eval.json#stab.1.1.sp_zeta|x|2}} (Level 1 needs 0.35 or more) and the Dutch roll {{j:base:analysis/revF2_eval.json#stab.1.1.dr_zeta|x|2}} (needs 0.19). The Rev E.4 SAS closes pitch and lateral loops with positive margins in the linear model (pitch gain margin at least {{j:base:analysis/sas/linear_checks.json#points_150.2.A.plants.nom.GM_up_dB|x|1}} dB, phase margin at least 51° over 17 points), but that design predates Rev F. The six-DOF simulation on Rev F shows departures in every failure case run, an 8x discrepancy between the SAS plant and CFD canard moment, a destabilising yaw-rate term above M0.4 and a landing flare that does not close. Do not read the linear margins as flight clearance.
+
+::key G.2 open-loop short-period ζ at takeoff / landing (rc1 chain) | {{j:base:analysis/revG2R_results.json#sas_long.0.open.zeta|x|2}} / {{j:base:analysis/revG2R_results.json#sas_long.1.open.zeta|x|2}}; closed loop {{j:base:analysis/revG2R_results.json#sas_long.0.closed.zeta|x|2}} / {{j:base:analysis/revG2R_results.json#sas_long.1.closed.zeta|x|2}}
+::key G.2 open-loop Dutch-roll ζ at landing / dash (3 km, M1.1) | {{j:base:analysis/revG2R_results.json#sas_lat.1.open.dr_zeta|x|3}} / {{j:base:analysis/revG2R_results.json#sas_lat.6.open.dr_zeta|x|3}} (rc1 chain); six-DOF dash 0.108 with four fins, 0.089 up fins only (REPORT_REVG_SIXDOF.md)
+::key G.2 six-DOF dash lateral loop margins | phase margin 29°, gain margin 4.0 dB: below the 45° and 6 dB targets (REPORT_REVG_SIXDOF.md, hand-typed)
+
+## 8.0 Rev G.2 rc2c: what applies and what has been rerun
+
+The control law, its theory and the loop-shaping method below are unchanged. What changed is the plant: wing 0.20 m&sup2;, fuselage 2.57 m, up fins only (down fins deleted), 8 to 12 degree alpha limiter, dash Mach 1.05 at 8 km with q capped at 28 kPa (six-DOF peak 28.0 kPa at k 1.23), and a 20 s burn. The newest linear S&C run is the Rev G.2 rc1 chain (<code>analysis/revG2R_*.json</code>, bill 24.07 kg); <b>no SAS rerun exists on rc2c</b>. The tables in 8.5 onward are the Rev F.2 runs (<code>analysis/revF2_sas_sim.json</code>) and the Rev E.4 17-point margin table, labelled below. Rev G.2 six-DOF findings (sixdof_g/REPORT_REVG_SIXDOF.md, interim, 2026-12-22, hand-typed; vehicle database is the G.0 one with G.2 takeoff runs):
+
+- <b>Alpha limiter and landing:</b> with the 12° limiter and approach 72 m/s, 96 runs gave 90 landed and 67 inside limits; touchdown P1/P50/P99 129/140/150 kt, sink P50 0.75 m/s, roll with brakes and the 0.31 m&sup2; chute P50 470 ft. A 14° limiter with a 62 m/s approach gives touchdown P50 120 kt, P99 133 kt (practical floor; the 117 kt used for gear sizing is not reachable at the 12° limiter). The limiter, which was 'designed but not verified' on F.2, is now exercised in the six-DOF.
+- <b>Stuck-open nozzle:</b> dry thrust ×0.44 to 0.73; with throttle gains ×2.2 landing is as good (34 of 48 inside limits); forced go-around at 14 m with the nozzle open reaches a minimum altitude P50 5.6 m (worst 1.2 m), so a decision height of 25 m or more is required (a reclosable nozzle is not required if so).
+- <b>Dash lateral loop:</b> phase margin 29° and gain margin 4.0 dB at the dash, already below the 45° and 6 dB targets in the baseline; down-fin deletion lowers dash Dutch-roll damping from 0.108 to 0.089 (nominal estimate) or 0.079 (pessimistic), 30° bank step sideslip 0.43 to 0.50°. Fin-load peak scatter is 16 to 18 % of the mean, and 8 % is not achievable with the SAS (no rudder: a gust sideslip cannot be controlled).
+- <b>Takeoff:</b> liftoff P50/P90/P99 119/127/129 kt, roll 318 to 359 ft, no tail strike in 16 runs (64 pending) with the canard capped at 10°.
+
+| Quantity | Rev G.2 rc1 chain | Rev F.2 chain (reference) |
+|---|---|---|
+| Open-loop short-period ζ, takeoff | {{j:base:analysis/revG2R_results.json#sas_long.0.open.zeta|x|2}} | {{j:base:analysis/revF2_results.json#sas_long.0.open.zeta|x|2}} |
+| Closed-loop short-period ζ, takeoff | {{j:base:analysis/revG2R_results.json#sas_long.0.closed.zeta|x|2}} | {{j:base:analysis/revF2_results.json#sas_long.0.closed.zeta|x|2}} |
+| Open-loop Dutch-roll ζ, landing | {{j:base:analysis/revG2R_results.json#sas_lat.1.open.dr_zeta|x|3}} | {{j:base:analysis/revF2_results.json#sas_lat.1.open.dr_zeta|x|3}} |
+| Closed-loop Dutch-roll ζ, landing | {{j:base:analysis/revG2R_results.json#sas_lat.1.closed.dr_zeta|x|2}} | {{j:base:analysis/revF2_results.json#sas_lat.1.closed.dr_zeta|x|2}} |
+| Open-loop Dutch-roll ζ, 3 km M1.1 | {{j:base:analysis/revG2R_results.json#sas_lat.6.open.dr_zeta|x|3}} | {{j:base:analysis/revF2_results.json#sas_lat.6.open.dr_zeta|x|3}} |
+| Closed-loop Dutch-roll ζ, 3 km M1.1 | {{j:base:analysis/revG2R_results.json#sas_lat.6.closed.dr_zeta|x|2}} | {{j:base:analysis/revF2_results.json#sas_lat.6.closed.dr_zeta|x|2}} |
+
+The rc1 chain's closed-loop Dutch-roll damping at M1.1 and M1.2 (3 km) is much higher than at the other points in the file; this is how the chain tuned those cases and is not a finding. The nonlinear six-DOF margins above (29°, 4.0 dB) are the better indicator and show the dash lateral loop is thin.
+
+::fig sixdof:sixdof/figs/resp.png | Six-DOF thread: dash and landing response of the controlled vehicle (Rev F.1 database; G.2 runs are tabulated above). | sixdof/ (PR #80)
 
 ## 8.1 Why augmentation is needed
 
@@ -64,7 +90,7 @@ Each pitch node is a **robust** design: one gain set that meets spec for a stati
 
 The worst gain-up margin is at the landing approach (M0.28) where the plant is closest to neutral stability; the 5th-percentile gain-up margin of the Monte-Carlo with perturbed derivatives falls to {{j:base:analysis/sas/linear_checks.json#mc.1.GMup_p5|x|1}} dB at that point (probability of meeting the full specification {{j:base:analysis/sas/linear_checks.json#mc.1.P_spec|pct|0}}, relaxed specification {{j:base:analysis/sas/linear_checks.json#mc.1.P_relaxed|pct|0}}). The approach is the thin margin.
 
-## 8.5 Actuator lag, rate limit and backlash
+## 8.5 Actuator lag, rate limit and backlash (rate-limit sim: Rev F.2)
 
 The servo is modelled as a second-order lag with a rate limit and a torque-limited authority (canard authority falls with dynamic pressure, canard 3.1° at 52 kPa and 1.9° at 86 kPa; hand-typed from the SAS chapter, Rev E.4). Non-servo latency is 7.7 ms (gyro filter 2.0, loop 2.5, PWM 3.0, wire 0.2). A fixed delay or lag τ costs phase at the crossover frequency ω<sub>c</sub>:
 
@@ -103,6 +129,6 @@ From the six-DOF thread (PR #80 handoff, hand-typed, Rev E.6/F.1 geometry; the r
 
 ::open Source conflict (servo bandwidth): the SAS chapter says about 10 Hz (60 rad/s) is enough with re-tuned gains and assumes 24 Hz; the six-DOF sim assumes 100 rad/s; the earlier text of this section required more than 100 rad/s at a 50 rad/s short period. No bench measurement exists; avionics bench test decides.
 ::open Source conflict (Dutch roll): F.2 evaluation open-loop dash Dutch-roll damping {{j:base:analysis/revF2_eval.json#stab.1.1.dr_zeta|x|2}} against 0.14 to 0.19 in the six-DOF sim and a 0.19 specification; different plant (tip-fin variant, CFD derivatives).
-::open Reconcile the SAS plant canard moment with CFD (8x low), then rerun margins on the Rev F.2 plant (the Rev E.4 17-point table is stale).
-::open Alpha limiter (8° to 12°) designed but not verified in the Rev F nonlinear simulation; flare law needs retuning on F.1 (7 m/s sink).
+::open Reconcile the SAS plant canard moment with CFD (8x low), then rerun margins on the rc2c plant (the Rev E.4 17-point table is stale; no SAS rerun exists on G.2 rc2c). The dash lateral loop (29°, 4.0 dB) is below target and needs a gain-schedule or sideslip-limiter decision.
+::open Alpha limiter: exercised in the G.2 six-DOF (8.0; 12° limiter touchdown P50 140 kt, a 14° limiter lowers it to about 120 kt) but the limiter value is not frozen; the flare law of the F.1 text (7 m/s sink) is superseded by the corrected flare of the G.2 runs (sink P50 0.75 m/s).
 ::open Sideslip held by split elevons at M0.9 to 1.3 is 0.5° to 0.9° (balanced-hinge option 1.1° to 1.4°) from the Rev E.4 CFD derivatives; supersonic Cl and Cn above M1.1 are assumed in the six-DOF.

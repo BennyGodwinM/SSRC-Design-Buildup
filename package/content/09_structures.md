@@ -4,7 +4,7 @@ num: 9
 title: Structures, joints and FEA
 group: Structures
 status: draft
-basis: F2
+basis: mixed
 blurb: Load cases and V-n, beam, shell and laminate theory, wing, canard, fuselage and tip-fin checks, joints, margins of safety with Monte-Carlo, weight levers.
 chapters: [structures_wing, fuselage_structure, joints_fittings, canard, fin, fin_baseline, fin_tips]
 links: [mass, aeroelastics, manufacturing]
@@ -14,7 +14,42 @@ reqs: [R4, R7]
 ::key Wing, canard, tip fins (bill) | {{j:base:analysis/revF2_budget.json#groups.3.kg|kg|2}}
 ::key Governing wing margin (tip-fin root, FE) | {{j:struct:structlight/out/wing_trials_F1.json#1.MS_fin_min|x|2}}
 ::key P(governing MS < 0), design basis | {{j:struct:structlight/out/mc_sens.json#S1_xi034.mc.P_MS_lt_0|pct|0}}
-::status The Rev F.1 wing passes every finite-element load case at ultimate. The governing margin is the tip-fin root patch under fin side load (FIN+LC2) at MS {{j:struct:structlight/out/wing_trials_F1.json#1.MS_fin_min|x|2}} against a knocked-down allowable; with the CFD-derived fin load carrying 20 % scatter the Monte-Carlo gives P(MS<0) = {{j:struct:structlight/out/mc_sens.json#S1_xi034.mc.P_MS_lt_0|pct|0}}, which is a statement about the design basis (knock-down 0.55 and ultimate factor 1.5 already inside the allowable), not a failure probability. The structure mass is real but unproven: finite-element reruns exist for the wing patch and the fuselage hot tube, everything else is a hand check, and the amateur-workshop review adds back about 0.3 kg (0.8 kg worst case). The fuselage finite-element model does not yet mesh the 8.2 ft (2.5 m) Rev F fuselage.
+::status Rev G.2 rc2c structure basis is in 9.0: 28 kPa cap, up-fin-only case with a 24-ply patch (+0.104 kg) and a SAS sideslip limiter, 2.57 m fuselage, G.2 geometry checks (+0.115 kg over G.0), and the fin attachment re-checked on 16 to 18 % load scatter. Results in 9.7 to 9.12 below are Rev F.1/F.2 finite-element and hand checks, kept as the reference design and not rerun on G.2; 9.13 is the Rev G.0 detail. The Rev F.1 wing passes every finite-element load case at ultimate. The governing margin is the tip-fin root patch under fin side load (FIN+LC2) at MS {{j:struct:structlight/out/wing_trials_F1.json#1.MS_fin_min|x|2}} against a knocked-down allowable; with the CFD-derived fin load carrying 20 % scatter the Monte-Carlo gives P(MS<0) = {{j:struct:structlight/out/mc_sens.json#S1_xi034.mc.P_MS_lt_0|pct|0}}, which is a statement about the design basis (knock-down 0.55 and ultimate factor 1.5 already inside the allowable), not a failure probability. The structure mass is real but unproven: finite-element reruns exist for the wing patch and the fuselage hot tube, everything else is a hand check, and the amateur-workshop review adds back about 0.3 kg (0.8 kg worst case). The fuselage finite-element model does not yet mesh the 8.2 ft (2.5 m) Rev F fuselage.
+
+## 9.0 Rev G.2 rc2c: structure basis
+
+Source: structure thread, branch of PR #76, <code>structbuild/BUILD_STRUCTURE.md</code> sections 10.1 to 10.9 (Rev G.0 delta, G.2 geometry checks 2026-12-22), <code>docs/revG/REV_G2_SOURCE_CONFLICTS.md</code>, <code>docs/revG/LEVER_TRACKER.md</code>. The sections 9.1 to 9.12 are the load-case, laminate, shell and joint theory with Rev F.1/F.2 results kept as the reference design (labelled where they appear); 9.13 holds the Rev G.0 delta in detail. What changed for Rev G.2 rc2c:
+
+| Item | Rev G.2 rc2c | History (revision) |
+|---|---|---|
+| Dynamic-pressure cap | 28 kPa (587 psf), held by SAS and flight plan; dash q is 24 to 27 kPa at Mach 1.05, 8 to 9 km | 59 kPa fin-load point at Mach 1.1, 3 km (F.2) |
+| Fin case | up fin only (down fins deleted), scaled by 28/59 = 0.475 | both fins, 8-ply patch, MS −0.55 (F.2 q) |
+| Up-fin root patch | **24 plies, +0.104 kg total** (MS +0.43), SAS sideslip or fin-load limiter required | 8 plies (G.0/G.1 bill); 16 plies (−0.04 kg) is the fallback if the G.0 sideslip CFD load is low |
+| Fin-load scatter | 16 to 18 % six-DOF scatter (σ(ln FI) 0.19 at 17 %) now replaces the 25 % CFD-scaled assumption | 25 % (BUILD_STRUCTURE.md 10.6, 10.7) |
+| Fuselage | 2.57 m; body radius ≤ 98.6 mm; tail 75.6 mm over x 2.1 to 2.3 m | 2.5 m (G.0/F.2) |
+| Aft module shell | module shell as structural aft body conditional (−0.07 kg net: deletes the 0.35 kg Ti tube, adds 0.28 kg) | Ti Z5 tube kept (F.2, G.0) |
+| Mass delta G.2 over G.0 structure | **+0.115 kg**: tank skin +0.07 (3-ply), tail length +0.015, doublers +0.03, saddles 0 | |
+
+*TBL 9.0 Structure basis for Rev G.2 rc2c.* The bill carries the tail change (+0.015 kg, REV_G2F_PREP.md item 8); whether the tank-skin and doubler rows (+0.10 kg) are in the rc2c bill is not stated in the sources read for this section and is open.
+
+**Fin attachment on the 17 % scatter (BUILD_STRUCTURE.md 10.9, no FE rerun).** For σ(ln FI) = 0.19 a failure probability under 1 % needs MS ≥ +0.57. Up fin only, 28 kPa:
+
+| Patch plies / spar-cap plies | MS base | P(MS < 0) | Mass vs 8-ply patch, both wings |
+|---|---:|---:|---:|
+| 24 / 8 (booked patch) | +0.45 | 3.1 % | +0.12 kg |
+| 32 / 8 | +0.55 | 1.5 % | +0.17 kg |
+| 40 / 8 | +0.67 | 0.5 % | +0.22 kg |
+| 40 / 12 | +0.69 | 0.4 % | +0.24 kg |
+
+*TBL 9.0b Patch size against load scatter (the 24-ply row is the booked case; the others are options, not booked).* Geometry limit: the wing is 7.6 mm deep at the fin, so 40 plies plus 6 skin plies (46 × 0.125 mm = 5.75 mm per face) exceed the depth; a patch above about 24 plies is physically a solid cured CFRP root plug between the skins over y 0.10 to 0.25 m (ξ 0.34 to 0.62), which doubles as the spar-backed hard point. The 24-ply booking is already at the depth limit. Swept fins (40 to 45°) add about 29 N·m of yaw moment (margin −0.06) and flutter is not rerun on G: an assumed 3 to 5 % loss of flutter speed, so the DLM and GVT rerun (section 10) must precede any sweep. The wing-load term is not wired into the fin cases in the structure thread's response surface, so these probabilities are lower bounds.
+
+::fig struct:structbuild/figs/fig3_4_finfit.png | Tip-fin root fitting and wing depth at the fin (structure thread; F.2 geometry, the G.2 plug limit is stated in the text). | Source: structbuild/figs/fig3_4_finfit.png (PR #76 branch)
+
+**G.2 geometry checks (hand, no FE rerun; BUILD_STRUCTURE.md 10.8).** (1) Tank wall: skin R ≈ 0.10 m, L 1.27 m, area 0.8 m²; a 4-ply 0.5 mm skin gives MS +2.1 but +0.23 kg; a 3-ply 0.375 mm skin has σ = 29 MPa against σ<sub>cr</sub> 51 MPa (MS +0.7) at +0.07 kg and is recommended; it leaves 0.125 mm of extra wall for the 2 mm tank-wall packaging of section 15 (and carries the handling-dent risk of a solid 0.375 mm skin). (2) Engine bay recut to casing + 8 mm (R 95.5 mm): the stack of casing 87.5 mm, 4 mm fibre, 2 mm aerogel and 0.5 mm skin is 94 mm, leaving 1.5 mm, so no ring frame fits inside the skin; the gear ring (x 1.67 m) and both wing-root frames become external Ti-6Al-4V saddle flange doublers (0.8 mm, about 120° arc, 3 mm local bump faired into the wing root), mass neutral. (3) Dorsal chute pack (x 1.04 to 1.24 m, 1.8 kN ultimate): section stress 7 MPa, bearing 450 N per bolt (MS > +2), pitch moment 180 N·m against the Z3 pull-up 342 N·m; +0.01 kg doubler, and the hot x 1.85 m hardpoint is no longer needed. (4) Buried elevon servo at y 0.14 m (wing 10.8 mm deep): unreinforced Kt ≈ 3 gives MS ≈ +0.1, a 2-ply doubler and radiused corners (Kt ≈ 2) give MS ≈ +0.7 at +0.01 kg per side; FE confirmation open. (5) Tail 75.6 mm (against 65 mm assumed for Z5): bending stress falls about 25 %, and the 0.4 mm Ti shell and 75.2 mm ABM blanket still fit with 0.4 to 1.6 mm margin.
+
+::fig struct:structbuild/figs/fig4_2_zones.png | Fuselage shell zones and layups (structure thread, Rev F.2 zone map; Rev G.2 changes above). | Source: structbuild/figs/fig4_2_zones.png (PR #76 branch)
+
+**What the 28 kPa cap does not release.** Wing skins, spars and fuselage stay set by the +6 g manoeuvre and the thermal rules; the cap releases the fin case, canard and elevon torque (now carried by the KST X10 servos of section 14.0, margins 1.17 to 4.7) and the flutter q margin (×2). Touchdown at 135 kt: tyre and spin-up loads follow sink rate and μN, not speed; the chute pull of 0.64 kN at 135 kt against 1.8 kN design leaves the gear and its ring unchanged (BUILD_STRUCTURE.md 10.9). Sideslip limiter, 28 kPa cap and the 16 to 18 % scatter are not yet requirements on the SAS (section 8).
 
 ## 9.1 What is being designed
 
@@ -111,7 +146,7 @@ Shell models are solved in CalculiX (CalculiX 2.21, S4 and S3 shell elements, me
 ::fig base:wingstruct/figs/fig3_fields.png | [Rev E] Upper-skin deflection and first-ply failure index in LC2 at ultimate. | wingstruct/ (stale)
 ::fig base:wingstruct/figs/fig6_modes.png | [Rev E] Wing structural modes from CalculiX. | wingstruct/ (stale)
 
-## 9.7 Wing results at Rev F.1
+## 9.7 Wing results at Rev F.1 (F.1/F.2 reference)
 
 The F.1 run (patch trim S1: tip-fin root patch of 8 extra 0° plies starting at 34 % chord instead of 10 %) gives these governing margins. Non-fin cases all exceed MS +1.3 (minimum {{j:struct:structlight/out/wing_trials_F1.json#1.MS_nonfin_min|x|2}}); the fin cases govern.
 
@@ -202,7 +237,7 @@ Total proven or probable saving is about 0.93 kg (0.85 kg on skid gear). Levers 
 
 ::open Awaiting rerun on Rev G: sections 9.1 to 9.12 are the Rev F.1/F.2 analysis (wing {{f2.geom.wing_area}}, F.1 finite-element set, bill {{f2.mass.total}}) and keep their f2 numbers. Only section 9.13 is Rev G; the wing and fuselage finite-element models, the V-n diagram on the 0.20 m² wing at the G.1 mass and the joints model have not been rerun, and their results are not scaled here.
 
-## 9.13 Rev G: the 28 kPa dynamic-pressure cap and the aft module
+## 9.13 Rev G.0/G.1: the 28 kPa dynamic-pressure cap and the aft module (detail behind 9.0)
 
 Source: structure thread, branch of PR #76, <code>structbuild/BUILD_STRUCTURE.md</code> section 10 (Rev G.0 delta), with the outputs <code>structlight/out/g_fin_q28.json</code>, <code>mc_q28.json</code>, <code>mc_q28b.json</code>, <code>mc_q28c.json</code>, <code>fus_sizing_G.json</code> and <code>structbuild/out/aft_thermal_G.json</code>. Rev G is a single P550 (engine x 1.434 to 1.85 m) with an afterburner module (x 1.85 to 2.5 m, SS321 0.9 mm outer shell) and a 0.20 m² wing at x<sub>le</sub> = 1.6745 m. The G.1 bill has {{j:base:analysis/revG1_budget.json#groups.2.kg|kg|2}} for the fuselage structure, {{j:base:analysis/revG1_budget.json#groups.3.kg|kg|2}} for wing, canard and fins and {{j:base:analysis/revG1_budget.json#groups.7.kg|kg|2}} for joints; the F.2 values are {{j:base:analysis/revF2_budget.json#groups.2.kg|kg|2}}, {{j:base:analysis/revF2_budget.json#groups.3.kg|kg|2}} and {{j:base:analysis/revF2_budget.json#groups.7.kg|kg|2}}.
 

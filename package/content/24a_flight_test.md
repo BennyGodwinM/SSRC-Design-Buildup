@@ -4,11 +4,33 @@ num: 24A
 title: Integrated test ladder, flight test plan and campaign risk
 group: Program
 status: draft
-basis: F2
-blurb: Component to Boom-attempt test ladder with go/no-go gates, flight cards, envelope expansion, wind limits, emergencies, data plan, risk register and Monte-Carlo of the campaign.
+basis: mixed
+blurb: Component to Boom-attempt test ladder with go/no-go gates (Rev G.2 rc2c insert: 8 km Mach 1.05 dash, 135 kt gear design, strip of about 2,100 ft with a failed chute, 25 m go-around decision height), flight cards, envelope expansion, wind limits, emergencies, data plan, risk register and Monte-Carlo of the campaign (F.2 model).
 links: [testplan, test, propulsion, avionics, gear, sixdof, cost]
 ---
-::status Rev F.2 ladder with a Rev G.0 insert (only the numbers and gates that changed are updated; the rest awaits a Rev G rerun). <b>Rev G.0 changes:</b> two engine gates come before airframe build, <b>gate A</b> (throttled-inlet afterburner bench) and <b>gate B</b> (stepped 6 % rating test), the Phase B ram-air plenum is dropped, the dash is Mach 1.05 at 8 to 9 km (the F.2 ladder points below are the F.2 values), and the Rev G.0 cost-model campaign gives P(Boom attempt flown) {{j:cost:cost/out/results.json#airframe_trade.6.p_success|pct|0}} with two airframes against 55 % for the F.2 campaign model of 24A.13 (see 24A.4.1a and 24A.13a). Gates and limits are proposals for review; every number that comes from another workstream names its source. Per-flight loss and repeat probabilities in 24A.13 are judgement (ASSUMED) and are the largest source of uncertainty in the campaign estimate. Nothing here involves contact with Boom or any outside party; range and airspace are covered in general terms only.
+::key Dash point, Rev G.2 rc2c | Mach 1.05 at 8 km, 20 s burn limit, dynamic pressure cap 28 kPa
+::key Strip requirement, failed chute | about 2,100 ft (test-site requirement, REV_G2_RC2.md rc2c)
+::key Go-around decision height | 25 m (82 ft) or more
+::key Gear touchdown design | 135 kt; roll-out with chute 694 to 745 ft
+::status Rev G.2 rc2c insert on top of the Rev F.2 ladder. The ladder structure (G0 to G10, bench, rig, GVT, taxi, envelope build-up, flight cards) is unchanged and its theory holds; the numbers that moved are in 24A.0: the dash is Mach 1.05 at 8 km (not Mach 1.1 at 3 to 5 km), the gear is designed for a 135 kt touchdown with a chute roll-out of 694 to 745 ft, **the test site needs a strip of about 2,100 ft for the failed-chute case**, and the six-DOF sets a **25 m go-around decision height**. P(T/D >= 1) at the rc2c dash point is {{g2c.dash.a.h8.mid}} with the 6 % rating and {{g2c.dash.b.h8.mid}} with R-lite (mid Reynolds), so the dash gates stay marginal. The Monte-Carlo of the campaign (24A.13) is the Rev F.2 model and is not rerun; the cost workstream's G.0 campaign figures (24A.13a) are history. Gates and limits are proposals for review; every number that comes from another workstream names its source. Per-flight loss and repeat probabilities in 24A.13 are judgement (ASSUMED) and are the largest source of uncertainty in the campaign estimate. Nothing here involves contact with Boom or any outside party; range and airspace are covered in general terms only.
+
+## 24A.0 Rev G.2 rc2c: what changed in the test plan
+
+| Item | Rev F.2 ladder (history) | Rev G.2 rc2c | Source |
+|---|---|---|---|
+| Airframe | P1000, 27.5 kg bill | P550 + 127 mm afterburner, bill {{mass.total}} ex-C01 (+{{g2c.c01}} held), P50 MTOW {{mass.mc_p50}} (policy), P(<= 25 kg) {{mass.p_le25}} | REV_G2_RC2.md |
+| Dash point | Mach 1.1, 3 to 5 km | Mach 1.05, 8 km; 20 s burn lit at Mach 0.9; 6 % rating, 8 % for about 10 s | REV_G2F_PREP.md 11:40Z |
+| Predicted T/D at the dash | 1.09 to 1.19 (F.1 model) | median {{g2c.td.a.h8.mid}} (6 %) and {{g2c.td.b.h8.mid}} (R-lite), chain drag {{g2c.D8}} at 8 km | revG2/out/rc2.json |
+| Liftoff | 119 kt P50 (F.2) | 119 / 127 kt (P50 / P90), roll 318 / 359 ft, G.2 six-DOF | sixdof_g report |
+| Touchdown | approach 125 kt (F.2) | gear design 135 kt; six-DOF 140 kt P50 (12 deg limiter), 120 kt P50 with a 14 deg limiter at 62 m/s approach | gear_f, six-DOF |
+| Roll-out with chute | 564 to 614 ft (F.1) | 694 to 745 ft | REV_G2_RC2.md |
+| Strip with a failed chute | 1,916 ft (F.2) | **about 2,100 ft** | REV_G2_RC2.md |
+| Go-around | no logic | decision height 25 m or more | six-DOF G.2 |
+| Main gear | forward fold, ER-200 + 90 mm oleo | aft-fold, over-centre spring assist, free-fall extension to a 150 kt gear-down limit | gear_f, REV_G2F_PREP.md 11:55Z |
+
+**Test-site requirements added by G.2.** (1) A paved strip of at least about 2,100 ft usable length with a clear overrun for the chute-failed landing (the 4,000 ft general requirement of 24A.7 covers it; the number matters for any shorter site and for the choice of landing direction); (2) a go-around decision height of 25 m (82 ft) on every approach, flown from a gate that is stabilised by then, with a callout from the safety pilot; (3) the gear-down limit speed of 150 kt and the retraction window (retraction complete at 170 to 185 kt at 35 % throttle, six-DOF) enter the cards for G4; (4) the stuck-open nozzle case (dry thrust x0.44 to 0.73) means no full-weight go-around: land from the first approach below 25 m only if the nozzle is confirmed closed.
+
+::fig pf:flighttest_f/figs/fig24_2_envelope.png | Planned expansion points against Mach and altitude with dynamic-pressure lines (Rev F.2 figure; the G.2 dash point is Mach 1.05 at 8 km, q about 27 kPa, under the 28 kPa cap). | flighttest_f/figs (Rev F.2, history)
 
 ## 24A.1 Strategy and theory of the ladder
 
@@ -76,13 +98,13 @@ The stand uses two Loadstar RAS1-500S cells (162 Hz, 0.16 % uncertainty, 1.8 N).
 Thrust-uncertainty Monte-Carlo from the propulsion thread gives a median T/D of 0.97 and P(T/D >= 1) = 37 % at M1.1 and 4 km before the rig; the rig result replaces this prior (see section 12). The campaign Monte-Carlo in 24A.13 shows what a thrust shortfall costs.
 
 ### 24A.4.1a Rev G gates A and B and the dash prior
-Rev G.0 replaces the dry-engine prior above (median T/D 0.97, 37 % at M1.1 and 4 km, F.2 P1000) by two measurements taken before any airframe is built: the burner efficiency of the custom M6 reheat module (gate A) and the realised rating of the P550 (gate B). The procedure, instrumentation, pass criteria and fallbacks are in section 20.2a. The Rev G dash is Mach 1.05 at 8 to 9 km, where the package gives P(T/D >= 1) of {{gd.bill.none}} / {{gd.bill.mid}} / {{gd.bill.full}} at 8 km (none / mid / full Reynolds-index loss) and a booked joint with the 25 kg rule of {{gj.bill.mid}} (mid). The Rev G.0 cost plan books gate A at stop {{j:cost:cost/out/results.json#events.g_stop.p|pct|0}} and amber {{j:cost:cost/out/results.json#events.g_amber.p|pct|0}}, and gate B at a 4 % rating {{j:cost:cost/out/results.json#events.g_r4.p|pct|0}} and no rating {{j:cost:cost/out/results.json#events.g_r0.p|pct|0}}, all ASSUMED. The static-thrust gate numbers of G1 (7.9 % shortfall, 695 C cap, M1.1 at 4 km) are Rev E drag values and must be recomputed for the dash point.
+Rev G.0 replaces the dry-engine prior above (median T/D 0.97, 37 % at M1.1 and 4 km, F.2 P1000) by two measurements taken before any airframe is built: the burner efficiency of the custom M6 reheat module (gate A) and the realised rating of the P550 (gate B). The procedure, instrumentation, pass criteria and fallbacks are in section 20.2a. The Rev G.2 rc2c dash is Mach 1.05 at 8 km, where the package gives P(T/D >= 1) of {{gd.bill.none}} / {{gd.bill.mid}} / {{gd.bill.full}} at 8 km with the 6 % rating (none / mid / full Reynolds-index loss; R-lite {{g2c.dash.b.h8.none}} / {{g2c.dash.b.h8.mid}} / {{g2c.dash.b.h8.full}}) and a booked joint with the 25 kg rule of {{gj.bill.mid}} (mid, policy growth; audited {{g2c.joint.a.h8.mid.aud}}). The cost plan (section 19, current cost-model events) books gate A failures as efficiency below 0.72 {{j:cost:cost/out/results.json#events.g_eff.p|pct|0}}, flame holding {{j:cost:cost/out/results.json#events.g_flame.p|pct|0}} and liner wall {{j:cost:cost/out/results.json#events.g_wall.p|pct|0}} (each stops the programme), and gate B at a 4 % rating {{j:cost:cost/out/results.json#events.g_r4.p|pct|0}} and no rating {{j:cost:cost/out/results.json#events.g_r0.p|pct|0}}, all ASSUMED. The static-thrust gate numbers of G1 (7.9 % shortfall, 695 C cap, M1.1 at 4 km) are Rev E drag values and must be recomputed for the dash point.
 
 ### 24A.4.2 Ground vibration test (G1)
 The GVT plan (aeroelastics/GVT_PLAN.md) applies unchanged; Rev F.2 differences: new canard (0.068 m²), tip fins variant b. Weights: dry and at two fuel states using water ballast. Accept per its table: fin f1 >= 67 Hz installed; canard pitch mode >= 78 Hz at hinge 50 N m/rad; fuselage f1 >= 60 Hz; flutter speed margin 1.15 x V_D after measurement. Abort and stiffen if fin f1 is between 63 and 67 Hz.
 
 ### 24A.4.3 Gear and chute (G2)
-Use T1 to T8 from the gear thread: T1 chute proof (1.7 kN, 30 s), T2 canister cycles (50 cycles at 3.5 and 7.4 V, 0 and 60 C), T3 tow test (25, 40, 55 mph; CdA >= 0.40 m²; opening shock <= 1.7; inflation < 1.5 s), T4 aircraft deployment (60, 80, 100 kt), T5 single-leg drop (0.115, 0.231, 0.474 m; peak <= 450 N, stroke <= 85 mm), T6 retract cycling (200 cycles plus 20 under airload), T7 brake and taxi (25 kJ; rotor < 850 K), T8 landing sequence. Rev F.2 changes: ER-200 retracts with 90 mm oleos and a 0.4 m² chute that is kept; the T5 drop mass uses the F.2 landing mass (check against 22.9 kg) and the main-leg position 1.72 m.
+Use T1 to T8 from the gear thread: T1 chute proof (1.7 kN, 30 s), T2 canister cycles (50 cycles at 3.5 and 7.4 V, 0 and 60 C), T3 tow test (25, 40, 55 mph; CdA >= 0.40 m²; opening shock <= 1.7; inflation < 1.5 s), T4 aircraft deployment (60, 80, 100 kt), T5 single-leg drop (0.115, 0.231, 0.474 m; peak <= 450 N, stroke <= 85 mm), T6 retract cycling (200 cycles plus 20 under airload), T7 brake and taxi (25 kJ; rotor < 850 K), T8 landing sequence. Rev F.2 changes (history): ER-200 retracts with 90 mm oleos and a 0.4 m² chute that is kept; the T5 drop mass uses the F.2 landing mass (check against 22.9 kg) and the main-leg position 1.72 m. <b>Rev G.2 rc2c changes:</b> the drop mass is the 20 kg landing mass with the 135 kt design (energy and roll-out in 13.4), the legs are the aft-fold mix (ER-200 mains, ER-150 nose) with test T9 for any all-ER-150 set (static 589 N per leg, 12.5 kg drop from 0.28 m, 50 cycles under 1.25 x airload, bench retract and extend under a 3,220 Pa wind load), the riser is 1,000 lb, and the chute CdA used for the roll-out is 0.31 m² against the 0.40 m² of the T3 acceptance (to be reconciled). Retract cycling T6 adds an air-load case: extension of the aft-fold mains must work to 150 kt, and after a dead-stick event.
 
 **Abort criteria for the gear series:** any retract failure in the cycle test, any stroke bottoming at limit drop, rotor above 850 K, chute canopy damage on T4, or yaw above 5 deg.
 
@@ -94,7 +116,7 @@ Use T1 to T8 from the gear thread: T1 chute proof (1.7 kN, 30 s), T2 canister cy
 3. **Fast taxi with nose lift.** Hold the nose wheel off the ground at 100 kt for 3 s; accept: pitch response within 20 % of sim. Abort: porpoising or pitch divergence.
 
 ### 24A.5.2 First flight (G4)
-- **Objective.** Get airborne, fly the pattern with gear down at a speed of about 125 kt approach (F.2 design; sixdof gives 138 kt with a 20 deg low-q canard limit and 125 kt with the larger canard), retract gear, cycle gear and land.
+- **Objective.** Get airborne, fly the pattern with gear down at a speed of about 125 kt approach (F.2 design, history; sixdof gave 138 kt with a 20 deg low-q canard limit and 125 kt with the larger canard). On Rev G.2 the six-DOF touchdown is 140 kt P50 with the 12 deg limiter and the gear is designed for 135 kt; first-flight landings are flown at light fuel (lower landing mass) with a go-around decision height of 25 m and the failed-chute strip of about 2,100 ft available, retract gear, cycle gear and land.
 - **Weather.** Wind <= 8 kt steady, crosswind <= 5 kt, no gusts above 5 kt, light or no turbulence (24A.6).
 - **Mass and fuel.** Fuel for 6 min at lowest tank weight (about 3 kg) so mass stays lower and the airframe lighter; landing mass about 22.9 kg or lower. Higher mass raises speeds.
 - **Procedure (card C-5).** Brief; walk-around; start; check; taxi; take-off roll with full-up canard authority check; rotate at the speed from the sim for the weight; lift off; climb at 40 deg of climb angle at most; gear up at a safe altitude and speed; level; trim; one gentle bank; gear down; pattern; approach at 125 kt; touchdown; chute; brake. Time in the air is 4 to 6 minutes.
@@ -149,7 +171,9 @@ These limits are first-pass; the F.2 landing MC with the new canard must replace
 | 9 | 1.10 | 16.4 | dash at higher T/D | T/D 1.19 | | |
 | 10 | 1.10 | 9.8 | dash at 3 km | T/D 1.09; marginal | only after 8 and 9 | |
 
-T/D values at M1.1 are model values for Rev F.1 (section 12); they are marginal and depend on the rig result. Boom-attempt altitude is therefore chosen from the measured dash data, not before.
+T/D values at M1.1 are model values for Rev F.1 (section 12, history); they are marginal and depend on the rig result. Boom-attempt altitude is therefore chosen from the measured dash data, not before.
+
+**Rev G.2 rc2c build-up toward the dash.** The last steps change to the rc2c point: after the M1.02 step, the next steps are Mach 1.05 at 5 km (low q, T/D measured by acceleration), then Mach 1.05 at 8 km with the afterburner lit at Mach 0.9 (light-off at 8 km works with flame-hold 0.83 to 0.87, marginal at 9 to 10 km; spark ignition and about 50 % fuel at light-off, REV_G2F_PREP.md 11:40Z), 20 s burn limit, 6 % rating from light-off and 8 % for about 10 s, peak q below 28 kPa (six-DOF peak 27.9 kPa at k 1.22). Predict: time above Mach 1.02 of 9.5 to 10 s at k 1.10 to 1.22 (six-DOF, 16.0) and T/D median {{g2c.td.a.h8.mid}} (6 %) or {{g2c.td.b.h8.mid}} (R-lite); accept band +/-8 % on T/D; next if fail: repeat at 5 km with measured drag. These are proposals, not a Rev G.2 flight-test result.
 
 **Step increments.** Mach steps are 0.05 to 0.10 and never more than 0.05 for the last step before an unmodelled region (M0.95 to M1.02); altitude moves in 2,000 ft steps. Each flight explores at most two steps. A buffet, pitch-up or rate-limit saturation stops the progression and repeats the previous step.
 
@@ -227,16 +251,16 @@ The six-DOF failure cases (pitch gyro loss, frozen alpha vane at approach, flame
 | R04 | Hot start / fire at ground start | 2 | 4 | 8 | G1 | Start crew with CO2, 25 ft exclusion, rig start procedure A2 repeated before airframe start. |
 | R05 | Gear fails to extend or lock | 2 | 4 | 8 | G2 | 200-cycle retract test (T6); manual blow-down not available: plan belly-landing on grass at lowest weight. |
 | R06 | Brake fade or overheat on landing | 3 | 3 | 9 | G2 | T7 25 kJ stop test; chute used every landing; rotor temp <850 K. |
-| R07 | Drag chute fails to deploy or burns through | 3 | 3 | 9 | G2 | T1-T4; riser heat check; backup: brakes plus long runway (2,590 ft P90 no-chute roll). |
+| R07 | Drag chute fails to deploy or burns through | 3 | 3 | 9 | G2 | T1-T4; riser heat check (aramid section near the exhaust); backup: brakes plus a strip of about 2,100 ft (G.2, chute failed at the 135 kt design; F.2 history: 2,590 ft P90 no-chute roll). |
 | R08 | Liftoff speed too high or pitch authority limit | 3 | 4 | 12 | G3 | Taxi to 80 kt then 100 kt hops; abort-by-speed decision card; canard travel check; runway at least 4,000 ft. |
 | R09 | Landing outside limits in wind or turbulence | 3 | 4 | 12 | G5 | Wind and turbulence limits (section 24.6); 29 % no-turbulence MC bound; diversions. |
 | R10 | Flutter or structural resonance during dash | 2 | 5 | 10 | G1 | GVT; flutter margin 1.15 x V_D; step buildup with telemetry accelerometers; abort on divergent signal. |
 | R11 | Canard hinge backlash or servo failure (HV70 vs DA26) | 3 | 4 | 12 | G0 | BT-01 to BT-05 before install; fallback DA 26 (+0.478 kg). |
 | R12 | SAS gain error causes pitch or Dutch-roll departure | 3 | 5 | 15 | G5 | Gain schedule sweep in sim; tethered ground checks; gain-adjust at altitude with return switch; pilot override. |
-| R13 | Fuel quantity short of mission (5.2 kg tank vs 5.4-5.9 kg need) | 4 | 3 | 12 | G4 | Weigh fuel, fly with 1 kg reserve at every landing; accept only if flameout margin; tank bump (shell 5 mm). |
+| R13 | Fuel quantity short of mission (F.2 history: 5.2 kg tank vs 5.4-5.9 kg need; G.2 rc2c tank {{fuel.tank}} against a six-DOF need of 4.2 to 4.4 kg burned plus 0.15 and 0.30 kg) | 4 | 3 | 12 | G4 | Weigh fuel, fly with 1 kg reserve at every landing; accept only if flameout margin; tank bump (shell 5 mm). |
 | R14 | C-band/FPV link loss | 3 | 3 | 9 | G0 | BT-10; ELRS 900 backup; failsafe = idle, hold last heading, gear down on timeout. |
 | R15 | GNSS jamming by video TX | 2 | 3 | 6 | G0 | BT-10 C/N0 test; antenna separation. |
-| R16 | Weight above 25 kg rule at flight tests | 5 | 2 | 10 | G3 | Known: bill 27.52 kg (F.2). Do not enter any contest class until rule outcome; weigh-as-built log. |
+| R16 | Weight above 25 kg rule at flight tests | 3 | 2 | 6 | G3 | Rev G.2 rc2c bill {{mass.total}} (F.2 history: 27.52 kg); P(MTOW <= 25 kg) {{mass.p_le25}} on policy growth. Weigh-as-built log (L re-scored from 5 to 3, judgement, ASSUMED). |
 | R17 | Airspace or site approval delay | 4 | 3 | 12 | G3 | Programme-level; general-terms range need only (section 24.7); no outside contact in this plan. |
 | R18 | Sonic-boom or noise complaint | 2 | 3 | 6 | G8 | Fly M>1 only away from structures; altitude 4-5 km; see Rev E boom estimate. |
 | R19 | Crew injury from jet blast, inlet ingestion, shrapnel | 2 | 5 | 10 | G1 | Exclusion zones, inlet screen, no one in front, ear and eye protection. |
@@ -244,7 +268,13 @@ The six-DOF failure cases (pitch gyro loss, frozen alpha vane at approach, flame
 | R21 | Rebuild time after a loss exceeds plan | 3 | 3 | 9 | all | Spare structural kits and jig kept; section 23 holds repeat-build hours; campaign MC shows effect. |
 | R22 | Data loss (no logger redundancy) | 2 | 3 | 6 | G4 | Dual logger plus telemetry; check data before next flight. |
 
-L is likelihood and C is consequence on 1 to 5 scales; the scores are team judgement (ASSUMED). Risks with a score of 12 or more are reviewed at every gate.
+| R23 | Chute-failed landing overruns a short strip | 2 | 4 | 8 | G2 | Strip of about 2,100 ft or longer (G.2); chute pack checks T1 to T4; brakes sized to 12.5 kJ at 154 kt. |
+| R24 | Aft-fold main gear does not extend (air load, dead-stick) | 2 | 5 | 10 | G2 | T6 with wind load, spring assist and free-fall; 150 kt gear-down limit; failure stuck-up is a belly landing (REV_G2F_PREP.md risk list). |
+| R25 | Go-around below 25 m with a stuck-open nozzle | 2 | 5 | 10 | G4 | Decision height of 25 m or more; open-nozzle go-around has minimum altitude P50 5.6 m (worst 1.2 m, six-DOF); reclosable nozzle +0.10 to 0.15 kg is the fallback. |
+| R26 | Afterburner hard light at 8 km (Mach 0.9 light-off) | 3 | 3 | 9 | G1a | Gate A bench with spark ignition and 50 % fuel at light-off; flame-hold margin 0.83 to 0.87 at 8 km. |
+| R27 | Touchdown faster than the 135 kt gear design (143 to 154 kt with the 12 deg limiter) | 3 | 4 | 12 | G4 | 14 deg limiter test in six-DOF; gear accepts 154 kt; brake energy x1.49 against 117 kt. |
+
+L is likelihood and C is consequence on 1 to 5 scales; scores of R23 to R27 are new in G.2 and are judgement (ASSUMED); the scores are team judgement (ASSUMED). Risks with a score of 12 or more are reviewed at every gate.
 
 ## 24A.13 Monte-Carlo of the test campaign
 
@@ -301,7 +331,8 @@ Loss probabilities are not independent in reality (a bad gain table can affect a
 
 1. All gate limits are proposals; Benny to review.
 2. The six-DOF F.2 rerun (landing MC, takeoff study with canard 0.068 m²) is needed for G4 limits; this section uses F.1 numbers and says so.
-3. The rig result (G1) and gates A and B (G1a, G1b) replace the thrust prior; the dash probability in the campaign model must then be rerun. The ladder points of 24A.8 (Mach 1.02 at 5 km, M1.1 at 3 to 5 km) are F.2 and awaiting a rerun for the Mach 1.05 dash at 8 to 9 km with a 28 kPa dynamic-pressure cap (section 11B).
+3. The rig result (G1) and gates A and B (G1a, G1b) replace the thrust prior; the dash probability in the campaign model must then be rerun. The F.2 ladder points of 24A.8 (Mach 1.02 at 5 km, M1.1 at 3 to 5 km) remain as the table, with the rc2c build-up paragraph below it; the campaign Monte-Carlo (24A.13) was not rerun for Mach 1.05 at 8 km with a 28 kPa dynamic-pressure cap (section 11B) and a P(T/D >= 1) of {{g2c.dash.a.h8.mid}} to {{g2c.dash.b.h8.mid}}.
+3a. Strip: confirm a test site with about 2,100 ft usable for the failed-chute case; gear thread's earlier 2,800 to 3,000 ft figure at 154 kt is the upper case if the limiter does not hold (REV_G2F_PREP.md 11:55Z).
 4. Range and airspace: general terms only; the earlier Rev E workstream found no authorisation path for supersonic flight at those altitudes. This is a programme-level risk for Benny.
 5. Fault detection and isolation is not designed; the emergency table is procedural.
 6. Sound level and boom estimate: see Rev E flight-test chapter.

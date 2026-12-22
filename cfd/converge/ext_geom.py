@@ -80,7 +80,7 @@ def _mod_S(d, S, mods):
     return S
 
 
-CADDIR = "/mnt/project-files/cadasm/g2/oml3d/long"
+CADDIR = "/mnt/project-files/cadasm/g2/oml3d/long"; CADDIR_GEAR = {"cad_gear_d": ("/mnt/project-files/cadasm/g2/oml3d/gear_d", ("MAINGEAR_FAIRING_R", "MAINGEAR_FAIRING_L")), "cad_gear_c": ("/mnt/project-files/cadasm/g2/oml3d/gear_c", ("MAINGEAR_FAIRING_C",))}
 CADPART = dict(cad_wing=("WING_R", "WING_L"), cad_canard=("CANARD_R", "CANARD_L"), cad_fin=("UPFIN_R", "UPFIN_L"), cad_spine=("SPINE",), cad_nose=("NOSEGEAR_POCKET",),
                cad_gear=("MAINGEAR_FAIRING_R", "MAINGEAR_FAIRING_L"), cad_chute=("CHUTE_BLISTER_OPTION_A",))
 
@@ -126,6 +126,8 @@ def build_cad(params_path, out, items, body_csv, **kw):
         if base_it in CADPART:
             ts = float(opt[1:]) if opt.startswith("t") else 1.0
             for nm in CADPART[base_it]: u = u.union(_cad(nm, ts, 0.198 * (1 if nm.endswith("_R") else -1)), clean=False)
+        elif base_it in CADDIR_GEAR:      # drag-cut: candidate gear stowage fairings from the gear_c / gear_d CAD variants (STEP in mm)
+            for nm in CADDIR_GEAR[base_it][1]: u = u.union(cq.Workplane("XY").add(cq.importers.importStep(os.path.join(CADDIR_GEAR[base_it][0], nm + ".step")).val().scale(0.001).translate(cq.Vector(0.0003, 0, 0.0004))), clean=False)
         elif base_it == "swfin":
             u = u.union(_swfin(float(opt)), clean=False)
         elif it == "gearJ":

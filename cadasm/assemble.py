@@ -25,6 +25,14 @@ def all_parts(c, timing=None):
         if p.pid.startswith(("WNG-141", "WNG-241", "WNG-180", "WNG-280")):
             for sv in servos:
                 if (p.pid[4] == "1") == (sv.pid[-1] == "R"): p.shape = p.shape.cut(sv.shape)
+    if c.isG2:   # wing-root wheel well (gear_d3): 56 mm round hole in the lower skin, pocket in the foam, notch in the ribs at y 0.12 and 0.132 (G2_RIB_MODE=notch) -- or ribs moved (see REPORT_RIB_WELL.md)
+        import cadquery as cq
+        for sg, h in ((1, "1"), (-1, "2")):
+            well = cq.Workplane("XY").circle(0.028).extrude(0.030).translate((2.085, sg*0.115, -0.030))   # round 56 mm: a 56 x 56 square corner clips the 30 % spar web (0.15 cm3), the round hole clears it by 2.3 mm
+            for p in parts:
+                if p.pid.startswith("WNG-%s11" % h) or p.pid.startswith("WNG-%s41" % h) or (p.pid.startswith("WNG-%s3" % h) and p.pid[-1] in "12"):
+                    tgt = well if not p.pid.startswith("WNG-%s3" % h) else well.translate((0, 0, 0.030))   # ribs: notch full height
+                    p.shape = p.shape.cut(tgt)
     shafts = {p.pid[4]: p for p in parts if p.pid.startswith("CAN-") and p.pid.endswith("03")}
     for p in parts:
         if p.pid.startswith("CAN-") and p.pid.endswith("02") and p.pid[4] in shafts: p.shape = p.shape.cut(shafts[p.pid[4]].shape)

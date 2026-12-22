@@ -11,9 +11,9 @@ Design of a 25 kg (55 lb) air-breathing RC aircraft for the Boom Supersonic priz
 ## Status snapshot
 
 <!-- BEGIN GENERATED:status -->
-Status date **2026-12-22** (data updated 2026-12-22T04:30Z). Baseline: SSRC-1 Rev E.6 (Rev F integration now closing mass; was Rev E.4) (canard-delta, layout C, up/down tip fin pairs, 5 km / ~50 kPa dash limit): single JetCat P1000-class turbojet (1100 N / 247 lbf static), L 2.8 m (9.2 ft), mass 28.46 kg Rev E.6 baseline (25.72 kg best case with rail launch and levers L3-L5, 25.92 kg with dolly + skid) vs the 25.0 kg Boom rule and our 24.9 kg target, design point M1.1, test altitude 4-5 km (13-16 kft).
+Status date **2026-12-22** (data updated 2026-12-22T04:55Z). Baseline: SSRC-1 Rev E.6 (Rev F integration now closing mass; was Rev E.4) (canard-delta, layout C, up/down tip fin pairs, 5 km / ~50 kPa dash limit): single JetCat P1000-class turbojet (1100 N / 247 lbf static), L 2.8 m (9.2 ft), mass 28.46 kg Rev E.6 baseline (25.72 kg best case with rail launch and levers L3-L5, 25.92 kg with dolly + skid) vs the 25.0 kg Boom rule and our 24.9 kg target, design point M1.1, test altitude 4-5 km (13-16 kft).
 
-- Tasks: **33 of 77 done**, 10 in progress, 16 on hold, 17 planned, 1 cancelled. Mean completion 59 %.
+- Tasks: **34 of 77 done**, 9 in progress, 16 on hold, 17 planned, 1 cancelled. Mean completion 63 %.
 - Next milestone: **2026-12-30 Rev F baseline frozen: MTOW under 55 lb with margin (estimate)**.
 
 **Active now**
@@ -37,20 +37,20 @@ Status date **2026-12-22** (data updated 2026-12-22T04:30Z). Baseline: SSRC-1 Re
 | W19 | Deliverables: Rev E report, deck, workbook, HTML review | on-hold | 95 | Claude (docs) |
 | W25 | Outboard tip fins vs centre fin: roll authority trade | on-hold | 95 | Claude (fin) |
 | W26 | Rev E.4 integration: tip-fin baseline, dash limit, chapter rebuild | on-hold | 85 | Claude (Rev E integration) |
-| F01 | Close mass under 55 lb as Rev F integration | in-progress | 5 | Claude (Rev F integration) |
-| F02 | Merge workstreams into one baseline | in-progress | 5 | Claude (integration) |
-| F03 | Lighten wing, fuselage and joints | in-progress | 5 | Claude (structures) |
-| F04 | Lighten avionics, servos and power | in-progress | 5 | Claude (systems) |
-| F05 | Choose lightest compliant gear and launch | in-progress | 5 | Claude (gear) |
-| F06 | Converge transonic and low-speed CFD | in-progress | 5 | Claude (CFD) |
-| F07 | Build six-DOF flight simulation | in-progress | 5 | Claude (flight dynamics) |
-| F08 | Build CAD assembly and drawing set | in-progress | 5 | Claude (CAD) |
+| F01 | Close mass under 55 lb as Rev F integration | in-progress | 25 | Claude (Rev F integration) |
+| F03 | Lighten wing, fuselage and joints | in-progress | 40 | Claude (structures) |
+| F04 | Lighten avionics, servos and power | in-progress | 80 | Claude (systems) |
+| F05 | Design lightest retractable landing gear | in-progress | 5 | Claude (gear) |
+| F06 | Converge transonic and low-speed CFD | in-progress | 20 | Claude (CFD) |
+| F07 | Build six-DOF flight simulation | in-progress | 15 | Claude (flight dynamics) |
+| F08 | Build CAD assembly and drawing set | in-progress | 45 | Claude (CAD) |
 | F09 | Design thrust rig and engine tests | in-progress | 5 | Claude (propulsion) |
 
 **Decisions** (latest first)
 
 - 2026-12-22: Benny: finish line is build-ready (answer "yes"); find a way under 55 lb with plenty of margin rather than carry a pending waiver; hourly updates. (Benny)
 - 2026-12-21: Pause lifted early by Benny: full speed, as many threads as needed; new threads only (old ones stay closed). Goal: full detailed, build-ready design package. (Benny)
+- 2026-12-21: Benny: landing gear must be retractable. Rail, dolly and skid launch options dropped; gear task is now lightest retractable gear. (Benny)
 - 2026-12-18: Pause lifted ('Restart at full swing'): 20 parallel Rev E workstreams launched. Gantt and README updated hourly. (Benny)
 - 2026-12-18: WITHDRAWN 2026-12-18: launch method alone cannot close the mass cap (replaced by D14). (Claude (withdrawn))
 - 2026-12-18: Open for Benny: manufacturing budget option (recommended Baseline, $74.1k cash / $99k P80, 36 weeks). Needs: engine quote, whether you own an oven, CNC and printer, and which test range. (Claude (pending Benny))
@@ -237,14 +237,14 @@ Interactive version: [Gantt chart](https://bennygodwinm.github.io/SSRC-Design-Bu
 
 | ID | Task | Start | End | Progress | Status | Depends on | PRs |
 |---|---|---|---|---|---|---|---|
-| F01 | Close mass under 55 lb as Rev F integration | 2026-12-21 | 2026-12-26 | `░░░░░░░░░░` 5 % | in-progress | - | - |
-| F02 | Merge workstreams into one baseline | 2026-12-21 | 2026-12-24 | `░░░░░░░░░░` 5 % | in-progress | - | - |
-| F03 | Lighten wing, fuselage and joints | 2026-12-21 | 2026-12-26 | `░░░░░░░░░░` 5 % | in-progress | F01 | - |
-| F04 | Lighten avionics, servos and power | 2026-12-21 | 2026-12-26 | `░░░░░░░░░░` 5 % | in-progress | F01 | - |
-| F05 | Choose lightest compliant gear and launch | 2026-12-21 | 2026-12-26 | `░░░░░░░░░░` 5 % | in-progress | F01 | - |
-| F06 | Converge transonic and low-speed CFD | 2026-12-21 | 2026-12-30 | `░░░░░░░░░░` 5 % | in-progress | - | - |
-| F07 | Build six-DOF flight simulation | 2026-12-21 | 2026-12-31 | `░░░░░░░░░░` 5 % | in-progress | F06 | - |
-| F08 | Build CAD assembly and drawing set | 2026-12-21 | 2027-01-02 | `░░░░░░░░░░` 5 % | in-progress | F02 | - |
+| F01 | Close mass under 55 lb as Rev F integration | 2026-12-21 | 2026-12-26 | `██░░░░░░░░` 25 % | in-progress | - | #74 |
+| F02 | Merge workstreams into one baseline | 2026-12-21 | 2026-12-24 | `██████████` 100 % | done | - | #75 |
+| F03 | Lighten wing, fuselage and joints | 2026-12-21 | 2026-12-26 | `████░░░░░░` 40 % | in-progress | F01 | #76 |
+| F04 | Lighten avionics, servos and power | 2026-12-21 | 2026-12-26 | `████████░░` 80 % | in-progress | F01 | #78 |
+| F05 | Design lightest retractable landing gear | 2026-12-21 | 2026-12-26 | `░░░░░░░░░░` 5 % | in-progress | F01 | - |
+| F06 | Converge transonic and low-speed CFD | 2026-12-21 | 2026-12-30 | `██░░░░░░░░` 20 % | in-progress | - | - |
+| F07 | Build six-DOF flight simulation | 2026-12-21 | 2026-12-31 | `██░░░░░░░░` 15 % | in-progress | F06 | - |
+| F08 | Build CAD assembly and drawing set | 2026-12-21 | 2027-01-02 | `████░░░░░░` 45 % | in-progress | F02 | #77 |
 | F09 | Design thrust rig and engine tests | 2026-12-21 | 2026-12-28 | `░░░░░░░░░░` 5 % | in-progress | - | - |
 | F10 | Chapter reruns on the frozen Rev F | 2026-12-31 | 2027-01-06 | `░░░░░░░░░░` 0 % | planned | F01, F02, F03, F04, F05, F06 | - |
 | F11 | Manufacturing and build procedures | 2027-01-02 | 2027-01-09 | `░░░░░░░░░░` 0 % | planned | F08, F10 | - |
@@ -275,6 +275,7 @@ Interactive version: [Gantt chart](https://bennygodwinm.github.io/SSRC-Design-Bu
 | R16 | Canard lift at dash far below the model | medium / medium | Canard run on the winner geometry, re-calibrate aero model, re-run trim and roll. |
 | R17 | Landing static margin: model vs CFD (now believed about +42%) | medium / medium | Low-Mach CFD (M0.6, M0.3) alpha sweep on the winner geometry; then re-calibrate and consider moving the wing aft or shrinking the canard. |
 | R18 | Landing approach speed about 144 kt at +42% static margin | high / medium | Wing-forward trade (case A1, planform translated forward, fins move with it) is in work to cut the margin; check Cn_beta/SAS closure and wave drag on the shifted geometry before adopting. |
+| R19 | Concurrent-environment limit (about six) paces wave 1 | high / medium | Sequence by critical path (mass closure first), free slots as threads finish. |
 <!-- END GENERATED:schedule -->
 
 ## Pull requests

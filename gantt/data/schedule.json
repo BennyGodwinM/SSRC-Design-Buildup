@@ -2,7 +2,7 @@
  "meta": {
   "title": "SSRC-1 Program Gantt",
   "subtitle": "RESTARTED 2026-12-21 20:00 PT (pause lifted early). Goal: full build-ready detailed design package, MTOW under 55 lb (25 kg) with plenty of margin. Supersonic RC plane for the Boom Supersonic prize (M>=1.0 for 5 s, two flights same day)",
-  "updated": "2026-12-22T07:05Z",
+  "updated": "2026-12-22T08:00Z",
   "status_date": "2026-12-22",
   "repo": "https://github.com/BennyGodwinM/SSRC-Design-Buildup",
   "chief_engineer": "Benny",
@@ -1575,15 +1575,16 @@
    "name": "Converge transonic and low-speed CFD",
    "start": "2026-12-21",
    "end": "2026-12-30",
-   "percent": 30,
+   "percent": 40,
    "status": "in-progress",
    "owner": "Claude (CFD)",
    "deps": [],
    "pr": [],
    "deliverables": [],
-   "notes": "Wave 1, launched 2026-12-21 20:00 PT. Second-order converged runs; low-speed RANS showed pitch-up above alpha ~9 deg. Percent is a launch estimate, not measured. Dates are planning estimates. | 2026-12-21 20:50 PT: In progress. | 2026-12-21 22:03 PT: About 3 h per run; moving to F.1 with pod, fairing and gear blisters.",
+   "notes": "Wave 1, launched 2026-12-21 20:00 PT. Second-order converged runs; low-speed RANS showed pitch-up above alpha ~9 deg. Percent is a launch estimate, not measured. Dates are planning estimates. | 2026-12-21 20:50 PT: In progress. | 2026-12-21 22:03 PT: About 3 h per run; moving to F.1 with pod, fairing and gear blisters. | 2026-12-21 23:56 PT: Re-prioritised to the Rev G geometry at M1.05.",
    "risks": [
-    "R01"
+    "R01",
+    "R30"
    ]
   },
   {
@@ -1592,7 +1593,7 @@
    "name": "Build six-DOF flight simulation",
    "start": "2026-12-21",
    "end": "2026-12-31",
-   "percent": 55,
+   "percent": 70,
    "status": "in-progress",
    "owner": "Claude (flight dynamics)",
    "deps": [
@@ -1602,7 +1603,7 @@
     80
    ],
    "deliverables": [],
-   "notes": "Wave 1, launched 2026-12-21 20:00 PT. Full six-DOF with SAS and Monte-Carlo on the Rev F baseline. Percent is a launch estimate, not measured. Dates are planning estimates. | 2026-12-21 20:50 PT: In progress. | 2026-12-21 22:03 PT: First pass done (PR #80); now on takeoff study. | 2026-12-21 23:00 PT: Six-DOF on F.2: early rotation gives liftoff 113-116 kt. Canard size to be revisited in Rev F.3.",
+   "notes": "Wave 1, launched 2026-12-21 20:00 PT. Full six-DOF with SAS and Monte-Carlo on the Rev F baseline. Percent is a launch estimate, not measured. Dates are planning estimates. | 2026-12-21 20:50 PT: In progress. | 2026-12-21 22:03 PT: First pass done (PR #80); now on takeoff study. | 2026-12-21 23:00 PT: Six-DOF on F.2: early rotation gives liftoff 113-116 kt. Canard size to be revisited in Rev F.3. | 2026-12-21 23:56 PT: Six-DOF confirmed P1000 dash 98-100 % at 7-9 km and flew OPT-C to M1.05 at 9 km. Successor thread F23 started 07:46Z.",
    "risks": [
     "R01"
    ]
@@ -1692,7 +1693,7 @@
    "name": "Flight test plan",
    "start": "2027-01-02",
    "end": "2027-01-09",
-   "percent": 50,
+   "percent": 60,
    "status": "in-progress",
    "owner": "Claude (flight test)",
    "deps": [
@@ -1704,7 +1705,7 @@
     89
    ],
    "deliverables": [],
-   "notes": "Wave 2, planned. Envelope expansion at 4-5 km, range and FAA path, flight cards. Dates are planning estimates. | 2026-12-21 22:40 PT: Owned by successor thread \"Write flight test plan and assembly sequence\". | 2026-12-21 23:00 PT: Flight test plan and assembly sequence drafted (PR #89).",
+   "notes": "Wave 2, planned. Envelope expansion at 4-5 km, range and FAA path, flight cards. Dates are planning estimates. | 2026-12-21 22:40 PT: Owned by successor thread \"Write flight test plan and assembly sequence\". | 2026-12-21 23:00 PT: Flight test plan and assembly sequence drafted (PR #89). | 2026-12-21 23:56 PT: PR #89 merged.",
    "risks": []
   },
   {
@@ -2043,16 +2044,18 @@
    "name": "Design custom lightweight engine",
    "start": "2026-12-21",
    "end": "2027-01-09",
-   "percent": 5,
+   "percent": 35,
    "status": "in-progress",
    "owner": "Claude (concept)",
    "deps": [
     "F01",
     "F09"
    ],
-   "pr": [],
+   "pr": [
+    92
+   ],
    "deliverables": [],
-   "notes": "2026-12-21 23:00 PT: Benny: \"get innovative, even if it means a custom engine design; verify and validate analytically\". Started 06:51Z. Engine survey (PR #74, 4c45764): no catalogue engine or cluster closes 25 kg with dash probability above 80 %. Percent and end date are estimates.",
+   "notes": "2026-12-21 23:00 PT: Benny: \"get innovative, even if it means a custom engine design; verify and validate analytically\". Started 06:51Z. Engine survey (PR #74, 4c45764): no catalogue engine or cluster closes 25 kg with dash probability above 80 %. Percent and end date are estimates. | 2026-12-21 23:56 PT: Draft PR #92 (customengine/): P550 preliminary design with de-risk plan: Gate A burner bench test, Gate B rating test. Altitude engine survey in PR #74.",
    "risks": [
     "R25",
     "R23"
@@ -2064,17 +2067,63 @@
    "name": "Invent ways to hit 55 lb (Rev G concept)",
    "start": "2026-12-21",
    "end": "2027-01-09",
-   "percent": 5,
+   "percent": 50,
    "status": "in-progress",
    "owner": "Claude (concept)",
    "deps": [
     "F01"
    ],
+   "pr": [
+    91
+   ],
+   "deliverables": [],
+   "notes": "2026-12-21 23:00 PT: Rev G concept thread started 06:51Z. Verify and validate analytically. Percent and end date are estimates. | 2026-12-21 23:56 PT: Draft PR #91 (invention/). Rev G baseline candidate OPT-C: one JetCat P550 with 2000 K dash reheat and 6 % rpm rating, dash at 8-9 km, wing 0.20 m2, MTOW about 23.7 kg P50, tank about 5.5 kg. Joint probability of mass and dash about 77 % at 8 km if the resize drag saving holds (CFD to confirm), about 30 % if not.",
+   "risks": [
+    "R23",
+    "R28",
+    "R29",
+    "R30"
+   ]
+  },
+  {
+   "id": "F22",
+   "group": "g-revf",
+   "name": "Rev G.0 parameters and analysis chain",
+   "start": "2026-12-22",
+   "end": "2027-01-09",
+   "percent": 5,
+   "status": "in-progress",
+   "owner": "Claude (Rev G)",
+   "deps": [
+    "F21"
+   ],
    "pr": [],
    "deliverables": [],
-   "notes": "2026-12-21 23:00 PT: Rev G concept thread started 06:51Z. Verify and validate analytically. Percent and end date are estimates.",
+   "notes": "2026-12-21 23:56 PT: Rev F owner builds Rev G.0 params (OPT-C: P550, wing 0.20 m2, dash M1.05 at 8-9 km) and reruns the chain. Percent and end date are estimates.",
    "risks": [
-    "R23"
+    "R23",
+    "R25"
+   ]
+  },
+  {
+   "id": "F23",
+   "group": "g-revf",
+   "name": "Fly high-altitude dash and return",
+   "start": "2026-12-22",
+   "end": "2027-01-09",
+   "percent": 5,
+   "status": "in-progress",
+   "owner": "Claude (Rev G)",
+   "deps": [
+    "F07",
+    "F21"
+   ],
+   "pr": [],
+   "deliverables": [],
+   "notes": "2026-12-21 23:56 PT: Successor to the six-DOF thread, started 07:46Z. Dash and return profile, landing from altitude. Percent and end date are estimates.",
+   "risks": [
+    "R31",
+    "R32"
    ]
   }
  ],
@@ -2578,6 +2627,17 @@
     "F20",
     "F21"
    ]
+  },
+  {
+   "id": "D33",
+   "date": "2026-12-21",
+   "text": "Dash target is Mach 1.05 (replaces M1.1) for the small-engine high-altitude design. Rev G baseline candidate is OPT-C (one JetCat P550, 2000 K dash reheat, 6 % rpm rating, dash at 8-9 km, wing 0.20 m2, MTOW about 23.7 kg P50).",
+   "by": "Benny",
+   "tasks": [
+    "F21",
+    "F22",
+    "F06"
+   ]
   }
  ],
  "risks": [
@@ -2796,6 +2856,46 @@
    "impact": "high",
    "detail": "Open thin margins from the structure build content (PR #76).",
    "mitigation": "Finish structure checks (F03); proof tests."
+  },
+  {
+   "id": "R28",
+   "name": "Reheat gain and 6 % rpm rating unmeasured",
+   "likelihood": "high",
+   "impact": "high",
+   "detail": "OPT-C relies on a 2000 K dash reheat and 6 % rpm rating that no one has measured.",
+   "mitigation": "Gate A burner bench test and Gate B rating test (PR #92)."
+  },
+  {
+   "id": "R29",
+   "name": "P550 wheel burst margin unknown",
+   "likelihood": "medium",
+   "impact": "high",
+   "detail": "Overspeed rating raises compressor wheel stress; burst margin not known.",
+   "mitigation": "Gate B rating test; vendor consultation; containment."
+  },
+  {
+   "id": "R30",
+   "name": "Rev G resize drag saving unconfirmed",
+   "likelihood": "medium",
+   "impact": "high",
+   "detail": "Joint probability of mass and dash is about 77 % at 8 km if the resize drag saving holds, about 30 % if not.",
+   "mitigation": "CFD at Rev G geometry, M1.05 (F06)."
+  },
+  {
+   "id": "R31",
+   "name": "Landing from high altitude not reliable in the sim",
+   "likelihood": "medium",
+   "impact": "high",
+   "detail": "Six-DOF landing from a 9 km dash is not yet reliable.",
+   "mitigation": "Dash-and-return study (F23)."
+  },
+  {
+   "id": "R32",
+   "name": "Flight above 18,000 ft needs a range and 20 km links",
+   "likelihood": "high",
+   "impact": "high",
+   "detail": "Operating above 18,000 ft needs airspace access and communication links to 20 km.",
+   "mitigation": "Range access and FAA path (T45); link design in avionics."
   }
  ]
 }

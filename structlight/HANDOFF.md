@@ -11,3 +11,11 @@ Merged Rev F.1 (PR #74 branch). Wing FE on F.1 via `SSRC_REV=F PYTHONPATH=src:. 
 
 ## F.1 follow-ups (2026-12-22 late)
 `fus_fea.py` edited: sliver-station filter in `Mesh`, `M.pod` cut-out and `M.rim` caps in `write_deck`, AL7075 material. `structlight/fus_f1.py` runs the F.1 fuselage set (`WING_FRAME=3x20 PYTHONPATH=src:. python3 -m structlight.fus_f1 rim=16x4`; then `git checkout fuselage`). Patch sizing and reliability in MC_SENSITIVITY.md. Canard F.2: CANARD_F2.md. Not done: joints FE on F.1 (joints/ code not rerun), solid fin-fitting model, pod rim sizing with the pod thread.
+
+## Next work for a fresh thread (coordinator decisions 2026-12-22 06:23Z)
+Decisions: keep 8 patch plies and fix the fin load; rim caps (16x4 mm CFRP plus end frames) for the pod cut-out; deflection-limited single DA 26 for the 0.068 m2 canard (about 4.4 deg above 50 kPa).
+To do, in order:
+1. Solid-element fin fitting model (tip fin root on the wing slot: 4 M3 per slot edge, 7075 angles, patch) to replace the single-node fin load introduction in `wingstruct/fem.py fin_loads`; then re-evaluate FIN+LC2/LC3/LC8 and the P(MS<0) study (`structlight/mc_sens.py`). F.1 sideslip CFD from the CFD thread gives the fin load.
+2. Rerun joints FE on F.1 (`joints/` per joints/HANDOFF.md: hatch, slip, unit, hinge, build_docs; the hot joint moves to x about 2.2 m, wing lug and fin fitting positions follow the wing LE 1.64 m; mains now on the wing-root frames).
+3. Build-ready structural content for the package thread: layup schedules per part (wing 6-ply [45,-45,0,0,-45,45] + patch, fins, canard, fuselage sandwich zones, duct, frames), tooling and mould approach for amateur workshops (see structlight/DFM.md), bonding and fastener callouts, proof-test and inspection steps per part, with figures (benny-brand skill; units US customary with SI in parentheses).
+Context note: this thread is near its 300k budget; start a fresh thread from this file and PR #76.

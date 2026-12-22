@@ -7,6 +7,7 @@ import markdown as MD
 from . import facts, refs, tex
 PKG = refs.PKG
 CITES = json.load(open(os.path.join(PKG, "content", "citations.json")))
+for _f in sorted(glob.glob(os.path.join(PKG, "content", "citations_*.json"))): CITES.update(json.load(open(_f)))
 def md(t): return MD.markdown(t, extensions=["tables", "sane_lists"])
 class Sec:
     def __init__(s, meta, blocks, path): s.meta = meta; s.blocks = blocks; s.path = path; s.id = meta["id"]; s.num = meta["num"]; s.title = meta["title"]; s.cited = []

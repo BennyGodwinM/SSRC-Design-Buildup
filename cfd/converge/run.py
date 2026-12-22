@@ -1,0 +1,66 @@
+"""Convergence-study driver.  python3 run.py [--params P] [--tag T] <stage> [args]
+stages:  geom | mesh <coarse|medium|fine> | base <M> <level> [t_end] | all (transonic study) """
+import sys, os, json, argparse
+from common import *
+ap = argparse.ArgumentParser(); ap.add_argument("--params", default=os.path.join(ROOT, "params", "ssrc1_revE.json")); ap.add_argument("--tag", default="e6")
+ap.add_argument("stage"); ap.add_argument("rest", nargs="*"); a = ap.parse_args()
+tag = a.tag
+def done(nm): return os.path.exists(S.DB) and any(json.loads(l)["name"] == nm for l in open(S.DB))
+def mesh_dir(lv): return os.path.join(S.CASES, f"cv_{tag}_{lv}")
+def mesh(lv):
+    stl = os.path.join(ROOT, "cad", "revE", f"cfd_cv_{tag}.stl")
+    if not os.path.exists(stl): build_geometry(a.params, tag)
+    if os.path.exists(os.path.join(mesh_dir(lv), "constant", "polyMesh", "points")): return mesh_dir(lv)
+    return S.make_mesh(f"cv_{tag}_{lv}", stl, dx0=DX0[lv])
+def base(M, lv, t_end=0.056):
+    nm = f"cv_{tag}_{lv}_M{int(round(M*100)):03d}_a0"
+    if done(nm): return
+    mc = mesh(lv); case, t = S.run_baseline(mc, nm + "_base", M)
+    S.set_ctl(case, t_end, 0.004, start="latestTime", maxco=0.4); S.sh("sed -i 's/purgeWrite [0-9]*;/purgeWrite 6;/' system/controlDict", case); S.mpirun(case)
+    r = S.post(case, nm, M, 0, 0, wall_s=t, extra=dict(level=lv, cells=S.cells(mesh_dir(lv)), dx0=DX0[lv], tag=tag), ntimes=5)
+    print(nm, "CD %.5f spread %.5f cells %d" % (r["CD"], r["CD_spread"], r["cells"]), flush=True)
+# ---------------- F.1 configurations (clean airframe + external items) at the medium mesh
+CFG = {"clean": (), "all": ("pod", "fpv", "gear", "nose"), "pod": ("pod",), "fpv": ("fpv",), "gear": ("gear",), "nose": ("nose",)}
+def cfg_stl(cfg, **kw):
+    import ext_geom
+    ex = "_".join(f"{k}{v:g}" for k, v in sorted(kw.items()))
+    out = os.path.join(ROOT, "cad", "revE", f"cfd_cv_{tag}_{cfg}{('_'+ex) if ex else ''}.stl")
+    if not os.path.exists(out): ext_geom.build(a.params, out, CFG[cfg], **kw)
+    return out
+def fbase(M):                 # clean-airframe baseline (mesh from the clean geometry)
+    nm = f"cv_{tag}_clean_M{int(round(M*100)):03d}_a0"
+    if done(nm): return
+    mc = S.make_mesh(f"cv_{tag}_clean_mesh", cfg_stl("clean")) if not os.path.exists(os.path.join(S.CASES, f"cv_{tag}_clean_mesh", "constant", "polyMesh", "points")) else os.path.join(S.CASES, f"cv_{tag}_clean_mesh")
+    case, t = S.run_baseline(mc, nm + "_base", M)
+    S.set_ctl(case, 0.056, 0.004, start="latestTime", maxco=0.4); S.sh("sed -i 's/purgeWrite [0-9]*;/purgeWrite 6;/' system/controlDict", case); S.mpirun(case)
+    r = S.post(case, nm, M, 0, 0, wall_s=t, extra=dict(cfg="clean", tag=tag, cells=S.cells(mc)), ntimes=5); print(nm, "CD %.5f" % r["CD"], flush=True)
+def fmap(cfg, M, alpha=0.0, **kw):   # mapped run of a configuration from the clean baseline (36 ms); kw = geometry kwargs, e.g. canard=-10
+    ex = "".join(f"_{k}{v:g}" for k, v in sorted(kw.items())); nm = f"cv_{tag}_{cfg}{ex}_M{int(round(M*100)):03d}_a{alpha:g}"
+    if done(nm): return
+    stl = cfg_stl(cfg, **kw); mc = S.make_mesh(nm + "_mesh", stl)
+    base_case = os.path.join(S.CASES, f"cv_{tag}_clean_M{int(round(M*100)):03d}_a0_base")
+    case = S.clone(mc, nm); S.shutil.copytree(os.path.join(mc, "constant", "polyMesh"), os.path.join(case, "constant", "polyMesh"), dirs_exist_ok=True)
+    t_b = S.latest(base_case); tt = f"{t_b:g}"
+    if not os.path.exists(os.path.join(base_case, tt, ".ascii")): S.ascii_state(base_case, t_b); open(os.path.join(base_case, tt, ".ascii"), "w").write("1")
+    S.write_fields(case, M, alpha, 0.0)
+    S.xo.w(f"{case}/system/mapFieldsDict", "dictionary", "mapFieldsDict", "patchMap ( inlet inlet outlet outlet sides sides aircraft aircraft ); cuttingPatches ();")
+    import time; t0 = time.time()
+    S.sh(f"mapFields {base_case} -sourceTime {tt} > log.map 2>&1; decomposePar -force > log.decompose 2>&1", case)
+    S.set_ctl(case, 0.036, 0.004, start="startTime", scheme="vanLeer", maxco=0.4); S.sh("sed -i 's/purgeWrite [0-9]*;/purgeWrite 6;/' system/controlDict", case); S.mpirun(case)
+    r = S.post(case, nm, M, alpha, 0, wall_s=time.time() - t0, extra=dict(cfg=cfg, tag=tag, kw=kw, mapped=True, cells=S.cells(mc)), ntimes=5)
+    print(nm, "CD %.5f CL %.4f Cm %.4f" % (r["CD"], r["CL"], r["Cm"]), flush=True)
+    S.shutil.rmtree(mc, ignore_errors=True); S.shutil.rmtree(os.path.join(case, "VTK"), ignore_errors=True)
+def fatt(cfg, M, alpha, beta=0.0):   # alpha/beta restart from the mapped a0 case of the configuration
+    nm = f"cv_{tag}_{cfg}_M{int(round(M*100)):03d}_a{alpha:g}_b{beta:g}"
+    if done(nm): return
+    src = os.path.join(S.CASES, f"cv_{tag}_{cfg}_M{int(round(M*100)):03d}_a0"); mc = S.make_mesh(nm + "_mesh", cfg_stl(cfg))
+    case, t = S.run_restart(src, mc, nm, M, alpha, beta, dt=0.036)
+    r = S.post(case, nm, M, alpha, beta, wall_s=t, extra=dict(cfg=cfg, tag=tag, restart=True), ntimes=5)
+    print(nm, "CD %.5f CL %.4f Cm %.4f" % (r["CD"], r["CL"], r["Cm"]), flush=True)
+    S.shutil.rmtree(mc, ignore_errors=True); S.shutil.rmtree(os.path.join(case, "VTK"), ignore_errors=True)
+if a.stage == "fbase": fbase(float(a.rest[0]))
+elif a.stage == "fmap": fmap(a.rest[0], float(a.rest[1]), float(a.rest[2]) if len(a.rest) > 2 else 0.0, **{k: float(v) for k, v in (x.split("=") for x in a.rest[3:])})
+elif a.stage == "fatt": fatt(a.rest[0], float(a.rest[1]), float(a.rest[2]), float(a.rest[3]) if len(a.rest) > 3 else 0.0)
+elif a.stage == "geom": print(build_geometry(a.params, tag))
+elif a.stage == "mesh": mesh(a.rest[0])
+elif a.stage == "base": base(float(a.rest[0]), a.rest[1], float(a.rest[2]) if len(a.rest) > 2 else 0.056)

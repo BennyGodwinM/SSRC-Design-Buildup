@@ -68,13 +68,14 @@ LEV = [
  ("G21", "M", "Rev G.2 rc6: up-fin patch aft-only 16-ply with 235 mm fin (0.9 % P(fail), BUILD_STRUCTURE 10.14) at the mass of the old 8-ply patch: removes the 24-ply patch +0.104 (in G10) and the 40-ply plug +0.12 (G17) = -0.224 kg; elevon servo foil heat shield +0.01", lambda r: add(add(r, "S49", "Up-fin patch: remove 24-ply (+0.104) and 40-ply plug (+0.12), rc6 aft-only 16-ply (BUILD_STRUCTURE 10.14)", -0.224, 2.25, "EST"), "S50", "Elevon servo foil heat shield (BUILD_STRUCTURE 10.14)", 0.01, 2.2, "EST")),
  ("G22", "M", "Rev G.2 rc6.1: avionics firm set (avionics_f/G2_RC6_AVIONICS.md): net +0.079 kg vs the G.0 set (rudder servos +0.080, three separate 8 V rails +0.055); replaces G15's -0.056 (so +0.135 vs rc5); credible after bench -0.106 kg, dual canard servos (+0.060) and rudder blister not booked", lambda r: setkg(r, "Y97", 0.079)),
  ("G23", "M", "Rev G.2 rc7: verified accounting recoveries (docs/revG/REV_G2_RC7.md): P01 5.40 -> 5.00 (JetCat P550-PRO-GH published 4.90 kg incl. ECU, pump, solenoids, filter, spark, EGT; the +0.5 was ASSUMED), T91 sleeve for the removed 0.5 m tailpipe -0.081 and H01 P1000-era hot-section increment -0.106 (ABM-1 module P08 carries liner, shield, insulation, tail pipe credit -0.354 and CAD aft skin is booked in S slices), Y94 pod cut-out rim -0.12 (no pod in layout L). S41 fuller-tail placeholder 0.05 -> 0.015 (grown-tail OML peak +5.3 mm over skin_G2_long; the +18.4 mm was against the G.0 tail)", lambda r: setkg(setkg(setkg(setkg(setkg(r, "P01", 5.00), "T91", 0.0), "H01", 0.0), "Y94", 0.0), "S41", 0.015)),
+ ("G24", "M", "Rev G.2 rc7: gear pivot saddle (Ti 1.5 mm feathered, 100 x 80), pedestal, band 1.2 x 25 mm, hinge lug plates: +0.16 kg per airframe vs booked (structure FIN_PIVOT_REPORT, PR #117); well doubler 12-ply + rim 0.049 replaces the 0.075 planning midpoint in S48; optional 18-ply +0.039 NOT booked (back-drive holding-torque bench test)", lambda r: setkg(add(r, "S52", "Gear pivot saddle/pedestal/band/lug plates over booked (PR #117)", 0.16, 1.74, "EST"), "S48", 0.049)),
 ]
 def harness(r): return add(r, "Y92", "Wiring harness (avionics PR #78: 0.361 kg excludes engine power and gear wiring; ~0.015 overlap)", 0.34, 1.2, "EST")
 
 def apply(rows, rf):
     """rf = P["revF"]: dict(levers=[ids] or None for all, sL, sS, fuel_kg)."""
     rows = harness(rows); want = rf.get("levers")
-    NEW = ("N1", "N2", "N3", "N4", "N5", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9", "G10", "G11", "G12", "G13", "G14", "G15", "G16", "G17", "G18", "G19", "G20", "G21", "G22", "G23")   # F.2 levers: only when listed explicitly (keeps F.1 reproducible)
+    NEW = ("N1", "N2", "N3", "N4", "N5", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9", "G10", "G11", "G12", "G13", "G14", "G15", "G16", "G17", "G18", "G19", "G20", "G21", "G22", "G23", "G24")   # F.2 levers: only when listed explicitly (keeps F.1 reproducible)
     for lid, risk, nm, fn in LEV:
         if (want is None and lid not in NEW) or (want is not None and lid in want): rows = fn(rows)
     sL, sS = rf.get("sL", 1.0), rf.get("sS", 1.0); m0 = sum(r["kg"] for r in rows)

@@ -2,10 +2,10 @@
  "generated": "2026-12-22",
  "note": "Dates from week 0 = 2026-12-28. start = median ready date; finish = Monte-Carlo percentile; det_* = resource-levelled run at modal inputs. Flight campaign from flighttest_f/mc.py logic.",
  "options": {
-  "D-L": {
-   "name": "Dry engine, lean test, 1 airframe",
+  "G-L": {
+   "name": "Rev G.0, lean test, 1 airframe",
    "start": "2026-12-28",
-   "p_success": 0.17833333333333334,
+   "p_success": 0.10133333333333333,
    "tasks": [
     {
      "id": "T01",
@@ -31,11 +31,11 @@
       "T01"
      ],
      "start": "2027-01-11",
-     "finish_p10": "2027-02-12",
-     "finish_p50": "2027-02-23",
-     "finish_p80": "2027-03-09",
+     "finish_p10": "2027-02-15",
+     "finish_p50": "2027-02-28",
+     "finish_p80": "2027-03-15",
      "det_start": "2027-01-11",
-     "det_finish": "2027-02-16",
+     "det_finish": "2027-02-21",
      "effort_h": 60,
      "criticality": 1.0
     },
@@ -47,14 +47,14 @@
      "depends_on": [
       "T02"
      ],
-     "start": "2027-02-26",
-     "finish_p10": "2027-05-14",
-     "finish_p50": "2027-06-18",
-     "finish_p80": "2027-07-17",
-     "det_start": "2027-02-18",
-     "det_finish": "2027-05-16",
+     "start": "2027-03-01",
+     "finish_p10": "2027-05-17",
+     "finish_p50": "2027-06-21",
+     "finish_p80": "2027-07-20",
+     "det_start": "2027-02-22",
+     "det_finish": "2027-05-20",
      "effort_h": 8,
-     "criticality": 0.017
+     "criticality": 0.408
     },
     {
      "id": "T04",
@@ -64,14 +64,14 @@
      "depends_on": [
       "T02"
      ],
-     "start": "2027-02-26",
-     "finish_p10": "2027-03-14",
-     "finish_p50": "2027-03-30",
-     "finish_p80": "2027-04-14",
-     "det_start": "2027-02-18",
-     "det_finish": "2027-03-17",
+     "start": "2027-03-01",
+     "finish_p10": "2027-03-18",
+     "finish_p50": "2027-04-04",
+     "finish_p80": "2027-04-21",
+     "det_start": "2027-02-22",
+     "det_finish": "2027-03-24",
      "effort_h": 6,
-     "criticality": 0.062
+     "criticality": 0.042
     },
     {
      "id": "T05",
@@ -81,12 +81,12 @@
      "depends_on": [
       "T02"
      ],
-     "start": "2027-02-26",
-     "finish_p10": "2027-04-08",
-     "finish_p50": "2027-04-30",
-     "finish_p80": "2027-05-18",
-     "det_start": "2027-02-18",
-     "det_finish": "2027-04-15",
+     "start": "2027-03-01",
+     "finish_p10": "2027-04-13",
+     "finish_p50": "2027-05-05",
+     "finish_p80": "2027-05-24",
+     "det_start": "2027-02-22",
+     "det_finish": "2027-04-19",
      "effort_h": 30,
      "criticality": 0.0
     },
@@ -98,12 +98,12 @@
      "depends_on": [
       "T02"
      ],
-     "start": "2027-02-26",
-     "finish_p10": "2027-03-27",
-     "finish_p50": "2027-04-19",
-     "finish_p80": "2027-05-07",
-     "det_start": "2027-02-18",
-     "det_finish": "2027-03-30",
+     "start": "2027-03-01",
+     "finish_p10": "2027-03-31",
+     "finish_p50": "2027-04-24",
+     "finish_p80": "2027-05-13",
+     "det_start": "2027-02-22",
+     "det_finish": "2027-04-06",
      "effort_h": 12,
      "criticality": 0.0
     },
@@ -115,14 +115,14 @@
      "depends_on": [
       "T02"
      ],
-     "start": "2027-02-26",
-     "finish_p10": "2027-03-20",
-     "finish_p50": "2027-04-07",
-     "finish_p80": "2027-04-24",
-     "det_start": "2027-02-18",
+     "start": "2027-03-01",
+     "finish_p10": "2027-03-21",
+     "finish_p50": "2027-04-09",
+     "finish_p80": "2027-04-26",
+     "det_start": "2027-02-22",
      "det_finish": "2027-03-26",
      "effort_h": 10,
-     "criticality": 0.641
+     "criticality": 0.123
     },
     {
      "id": "T08",
@@ -133,12 +133,12 @@
       "T01"
      ],
      "start": "2027-01-11",
-     "finish_p10": "2027-07-09",
-     "finish_p50": "2027-09-28",
-     "finish_p80": "2027-12-08",
+     "finish_p10": "2027-07-16",
+     "finish_p50": "2027-10-03",
+     "finish_p80": "2027-12-14",
      "det_start": "2027-01-11",
-     "det_finish": "2027-08-21",
-     "effort_h": 120,
+     "det_finish": "2027-08-28",
+     "effort_h": 150,
      "criticality": 0.0
     },
     {
@@ -150,9 +150,9 @@
       "T01"
      ],
      "start": "2027-01-11",
-     "finish_p10": "2027-03-12",
+     "finish_p10": "2027-03-13",
      "finish_p50": "2027-03-27",
-     "finish_p80": "2027-04-07",
+     "finish_p80": "2027-04-08",
      "det_start": "2027-01-11",
      "det_finish": "2027-03-17",
      "effort_h": 40,
@@ -166,14 +166,14 @@
      "depends_on": [
       "T02"
      ],
-     "start": "2027-02-26",
-     "finish_p10": "2027-03-14",
-     "finish_p50": "2027-04-05",
-     "finish_p80": "2027-04-30",
-     "det_start": "2027-02-18",
-     "det_finish": "2027-03-22",
+     "start": "2027-03-01",
+     "finish_p10": "2027-03-19",
+     "finish_p50": "2027-04-17",
+     "finish_p80": "2027-05-22",
+     "det_start": "2027-02-22",
+     "det_finish": "2027-03-28",
      "effort_h": 117,
-     "criticality": 0.28
+     "criticality": 0.426
     },
     {
      "id": "T11",
@@ -183,14 +183,14 @@
      "depends_on": [
       "T10"
      ],
-     "start": "2027-04-09",
-     "finish_p10": "2027-05-06",
-     "finish_p50": "2027-06-20",
-     "finish_p80": "2027-08-02",
-     "det_start": "2027-03-22",
-     "det_finish": "2027-05-09",
+     "start": "2027-04-19",
+     "finish_p10": "2027-06-07",
+     "finish_p50": "2027-10-27",
+     "finish_p80": "2028-03-02",
+     "det_start": "2027-03-29",
+     "det_finish": "2027-10-17",
      "effort_h": 299,
-     "criticality": 0.088
+     "criticality": 0.084
     },
     {
      "id": "T12",
@@ -201,14 +201,14 @@
       "T04",
       "T10"
      ],
-     "start": "2027-04-09",
-     "finish_p10": "2027-05-11",
-     "finish_p50": "2027-07-03",
-     "finish_p80": "2027-08-31",
-     "det_start": "2027-03-22",
-     "det_finish": "2027-05-28",
+     "start": "2027-04-19",
+     "finish_p10": "2027-06-04",
+     "finish_p50": "2027-10-31",
+     "finish_p80": "2028-03-26",
+     "det_start": "2027-03-29",
+     "det_finish": "2027-11-19",
      "effort_h": 71,
-     "criticality": 0.254
+     "criticality": 0.384
     },
     {
      "id": "T20",
@@ -218,14 +218,14 @@
      "depends_on": [
       "T07"
      ],
-     "start": "2027-04-09",
-     "finish_p10": "2027-05-22",
-     "finish_p50": "2027-09-03",
-     "finish_p80": "2027-11-29",
+     "start": "2027-04-12",
+     "finish_p10": "2027-05-05",
+     "finish_p50": "2027-06-07",
+     "finish_p80": "2027-07-08",
      "det_start": "2027-03-26",
-     "det_finish": "2027-06-30",
+     "det_finish": "2027-05-10",
      "effort_h": 208,
-     "criticality": 0.641
+     "criticality": 0.123
     },
     {
      "id": "T21",
@@ -236,14 +236,84 @@
       "T20",
       "T03"
      ],
-     "start": "2027-09-06",
-     "finish_p10": "2027-09-04",
-     "finish_p50": "2028-01-29",
-     "finish_p80": "2028-05-29",
-     "det_start": "2027-07-02",
-     "det_finish": "2027-12-11",
+     "start": "2027-07-02",
+     "finish_p10": "2027-06-12",
+     "finish_p50": "2027-07-27",
+     "finish_p80": "2027-09-02",
+     "det_start": "2027-05-21",
+     "det_finish": "2027-06-10",
      "effort_h": 66,
-     "criticality": 0.658
+     "criticality": 0.531
+    },
+    {
+     "id": "T24",
+     "name": "Dash reheat module design and build: film-cooled liner, flameholders, two-position nozzle, bench plumbing",
+     "group": "WP6 P550 dash reheat",
+     "skill": "P",
+     "depends_on": [
+      "T21"
+     ],
+     "start": "2027-07-30",
+     "finish_p10": "2027-09-16",
+     "finish_p50": "2027-11-24",
+     "finish_p80": "2028-01-23",
+     "det_start": "2027-06-10",
+     "det_finish": "2027-09-10",
+     "effort_h": 416,
+     "criticality": 0.529
+    },
+    {
+     "id": "T25",
+     "name": "GATE A: throttled-inlet burner bench tests (light-off, stability map, gain, thermal, duty); go / amber / stop",
+     "group": "WP6 P550 dash reheat",
+     "skill": "P",
+     "depends_on": [
+      "T24"
+     ],
+     "start": "2027-11-25",
+     "finish_p10": "2027-10-23",
+     "finish_p50": "2028-01-21",
+     "finish_p80": "2028-04-09",
+     "det_start": "2027-09-10",
+     "det_finish": "2027-10-25",
+     "effort_h": 164,
+     "criticality": 0.529
+    },
+    {
+     "id": "T26",
+     "name": "Own engine controller: two boards, firmware, bench with stock sensors on the stand engine",
+     "group": "WP6 P550 dash reheat",
+     "skill": "E",
+     "depends_on": [
+      "T21"
+     ],
+     "start": "2027-07-30",
+     "finish_p10": "2027-09-01",
+     "finish_p50": "2027-11-10",
+     "finish_p80": "2028-01-15",
+     "det_start": "2027-06-10",
+     "det_finish": "2027-09-16",
+     "effort_h": 248,
+     "criticality": 0.002
+    },
+    {
+     "id": "T27",
+     "name": "GATE B: stepped rating test on the sacrificial engine (+2/+4/+6 %), wheel check, borescope",
+     "group": "WP6 P550 dash reheat",
+     "skill": "P",
+     "depends_on": [
+      "T26",
+      "T25",
+      "T03"
+     ],
+     "start": "2028-01-31",
+     "finish_p10": "2028-01-26",
+     "finish_p50": "2028-05-06",
+     "finish_p80": "2028-07-28",
+     "det_start": "2027-10-28",
+     "det_finish": "2028-01-18",
+     "effort_h": 89,
+     "criticality": 0.031
     },
     {
      "id": "T30",
@@ -253,14 +323,15 @@
      "depends_on": [
       "T11",
       "T12",
-      "T05"
+      "T05",
+      "T25"
      ],
-     "start": "2027-07-16",
-     "finish_p10": "2027-08-13",
-     "finish_p50": "2027-11-17",
-     "finish_p80": "2028-02-08",
-     "det_start": "2027-05-31",
-     "det_finish": "2027-10-04",
+     "start": "2028-02-17",
+     "finish_p10": "2028-01-25",
+     "finish_p50": "2028-05-25",
+     "finish_p80": "2028-09-17",
+     "det_start": "2027-11-22",
+     "det_finish": "2028-02-28",
      "effort_h": 195,
      "criticality": 0.0
     },
@@ -271,16 +342,17 @@
      "skill": "S",
      "depends_on": [
       "T11",
-      "T12"
+      "T12",
+      "T25"
      ],
-     "start": "2027-07-16",
-     "finish_p10": "2027-09-07",
-     "finish_p50": "2027-12-26",
-     "finish_p80": "2028-04-02",
-     "det_start": "2027-05-31",
-     "det_finish": "2027-10-12",
+     "start": "2028-02-17",
+     "finish_p10": "2028-02-15",
+     "finish_p50": "2028-06-24",
+     "finish_p80": "2028-10-31",
+     "det_start": "2027-11-22",
+     "det_finish": "2028-03-07",
      "effort_h": 52,
-     "criticality": 0.089
+     "criticality": 0.307
     },
     {
      "id": "T32",
@@ -290,16 +362,17 @@
      "depends_on": [
       "T11",
       "T12",
-      "T05"
+      "T05",
+      "T25"
      ],
-     "start": "2027-07-16",
-     "finish_p10": "2027-07-25",
-     "finish_p50": "2027-10-18",
-     "finish_p80": "2028-01-04",
-     "det_start": "2027-05-31",
-     "det_finish": "2027-09-03",
+     "start": "2028-02-17",
+     "finish_p10": "2028-01-07",
+     "finish_p50": "2028-04-30",
+     "finish_p80": "2028-08-17",
+     "det_start": "2027-11-22",
+     "det_finish": "2028-01-30",
      "effort_h": 212,
-     "criticality": 0.253
+     "criticality": 0.662
     },
     {
      "id": "T33",
@@ -310,14 +383,14 @@
       "T32",
       "T05"
      ],
-     "start": "2027-10-18",
-     "finish_p10": "2027-11-03",
-     "finish_p50": "2028-02-22",
-     "finish_p80": "2028-06-13",
-     "det_start": "2027-09-06",
-     "det_finish": "2027-12-16",
+     "start": "2028-05-01",
+     "finish_p10": "2028-03-21",
+     "finish_p50": "2028-08-13",
+     "finish_p80": "2029-01-06",
+     "det_start": "2028-01-31",
+     "det_finish": "2028-04-29",
      "effort_h": 78,
-     "criticality": 0.122
+     "criticality": 0.338
     },
     {
      "id": "T34",
@@ -328,14 +401,14 @@
       "T32",
       "T05"
      ],
-     "start": "2027-10-18",
-     "finish_p10": "2027-11-03",
-     "finish_p50": "2028-02-24",
-     "finish_p80": "2028-06-15",
-     "det_start": "2027-09-06",
-     "det_finish": "2027-12-25",
+     "start": "2028-05-01",
+     "finish_p10": "2028-03-21",
+     "finish_p50": "2028-08-13",
+     "finish_p80": "2029-01-08",
+     "det_start": "2028-01-31",
+     "det_finish": "2028-05-09",
      "effort_h": 78,
-     "criticality": 0.131
+     "criticality": 0.324
     },
     {
      "id": "T35",
@@ -346,12 +419,12 @@
       "T06",
       "T05"
      ],
-     "start": "2027-05-03",
-     "finish_p10": "2027-10-13",
-     "finish_p50": "2028-01-21",
-     "finish_p80": "2028-05-01",
-     "det_start": "2027-04-15",
-     "det_finish": "2027-11-13",
+     "start": "2027-05-10",
+     "finish_p10": "2027-12-08",
+     "finish_p50": "2028-06-26",
+     "finish_p80": "2028-11-24",
+     "det_start": "2027-04-23",
+     "det_finish": "2028-04-01",
      "effort_h": 169,
      "criticality": 0.0
     },
@@ -363,12 +436,12 @@
      "depends_on": [
       "T06"
      ],
-     "start": "2027-04-19",
-     "finish_p10": "2027-07-16",
-     "finish_p50": "2027-10-01",
-     "finish_p80": "2027-12-21",
-     "det_start": "2027-04-01",
-     "det_finish": "2027-08-13",
+     "start": "2027-04-26",
+     "finish_p10": "2027-11-03",
+     "finish_p50": "2028-03-31",
+     "finish_p80": "2028-08-08",
+     "det_start": "2027-04-09",
+     "det_finish": "2028-01-12",
      "effort_h": 320,
      "criticality": 0.0
     },
@@ -382,14 +455,14 @@
       "T31",
       "T32"
      ],
-     "start": "2027-12-27",
-     "finish_p10": "2027-10-19",
-     "finish_p50": "2028-02-11",
-     "finish_p80": "2028-05-30",
-     "det_start": "2027-10-14",
-     "det_finish": "2027-11-29",
+     "start": "2028-06-26",
+     "finish_p10": "2028-03-19",
+     "finish_p50": "2028-08-08",
+     "finish_p80": "2028-12-29",
+     "det_start": "2028-03-10",
+     "det_finish": "2028-04-19",
      "effort_h": 124,
-     "criticality": 0.089
+     "criticality": 0.307
     },
     {
      "id": "T40",
@@ -402,14 +475,15 @@
       "T34",
       "T35",
       "T36",
-      "T21"
+      "T21",
+      "T27"
      ],
-     "start": "2028-03-13",
-     "finish_p10": "2028-01-03",
-     "finish_p50": "2028-05-15",
-     "finish_p80": "2028-09-24",
-     "det_start": "2027-12-27",
-     "det_finish": "2028-02-15",
+     "start": "2028-08-31",
+     "finish_p10": "2028-05-20",
+     "finish_p50": "2028-10-30",
+     "finish_p80": "2029-04-15",
+     "det_start": "2028-05-11",
+     "det_finish": "2028-06-30",
      "effort_h": 312,
      "criticality": 1.0
     },
@@ -421,12 +495,12 @@
      "depends_on": [
       "T40"
      ],
-     "start": "2028-05-17",
-     "finish_p10": "2028-01-30",
-     "finish_p50": "2028-06-20",
-     "finish_p80": "2028-11-06",
-     "det_start": "2028-02-17",
-     "det_finish": "2028-03-16",
+     "start": "2028-10-30",
+     "finish_p10": "2028-06-19",
+     "finish_p50": "2028-12-02",
+     "finish_p80": "2029-06-01",
+     "det_start": "2028-07-03",
+     "det_finish": "2028-07-30",
      "effort_h": 140,
      "criticality": 1.0
     },
@@ -438,12 +512,12 @@
      "depends_on": [
       "T41"
      ],
-     "start": "2028-06-22",
-     "finish_p10": "2028-02-11",
-     "finish_p50": "2028-07-07",
-     "finish_p80": "2028-11-28",
-     "det_start": "2028-03-16",
-     "det_finish": "2028-03-29",
+     "start": "2028-12-04",
+     "finish_p10": "2028-07-01",
+     "finish_p50": "2028-12-20",
+     "finish_p80": "2029-06-22",
+     "det_start": "2028-07-31",
+     "det_finish": "2028-08-12",
      "effort_h": 78,
      "criticality": 1.0
     },
@@ -456,12 +530,12 @@
       "T42",
       "T08a"
      ],
-     "start": "2028-07-10",
-     "finish_p10": "2028-02-20",
-     "finish_p50": "2028-07-16",
-     "finish_p80": "2028-12-08",
-     "det_start": "2028-03-30",
-     "det_finish": "2028-04-06",
+     "start": "2028-12-21",
+     "finish_p10": "2028-07-09",
+     "finish_p50": "2028-12-29",
+     "finish_p80": "2029-07-04",
+     "det_start": "2028-08-14",
+     "det_finish": "2028-08-20",
      "effort_h": 40,
      "criticality": 1.0
     },
@@ -473,13 +547,13 @@
      "depends_on": [
       "T43"
      ],
-     "start": "2028-07-17",
-     "finish_p10": "2028-07-08",
-     "finish_p50": "2029-02-23",
-     "finish_p80": "2029-08-20",
-     "det_start": "2028-04-07",
-     "det_finish": "2028-12-11",
-     "effort_h": 380,
+     "start": "2029-01-01",
+     "finish_p10": "2028-12-07",
+     "finish_p50": "2029-08-07",
+     "finish_p80": "2030-03-03",
+     "det_start": "2028-08-21",
+     "det_finish": "2029-04-26",
+     "effort_h": 378,
      "criticality": 1.0
     },
     {
@@ -490,12 +564,12 @@
      "depends_on": [
       "T50"
      ],
-     "start": "2029-02-26",
-     "finish_p10": "2028-08-20",
-     "finish_p50": "2029-04-09",
-     "finish_p80": "2029-10-04",
-     "det_start": "2028-12-11",
-     "det_finish": "2029-01-17",
+     "start": "2029-08-10",
+     "finish_p10": "2029-01-21",
+     "finish_p50": "2029-09-19",
+     "finish_p80": "2030-04-18",
+     "det_start": "2029-04-26",
+     "det_finish": "2029-06-03",
      "effort_h": 6,
      "criticality": 1.0
     },
@@ -508,12 +582,12 @@
       "T50",
       "T51n"
      ],
-     "start": "2029-04-12",
-     "finish_p10": "2028-08-28",
-     "finish_p50": "2029-04-20",
-     "finish_p80": "2029-10-19",
-     "det_start": "2029-01-18",
-     "det_finish": "2029-01-26",
+     "start": "2029-09-21",
+     "finish_p10": "2029-01-29",
+     "finish_p50": "2029-09-30",
+     "finish_p80": "2030-04-29",
+     "det_start": "2029-06-04",
+     "det_finish": "2029-06-11",
      "effort_h": 0,
      "criticality": 1.0
     }
@@ -521,57 +595,69 @@
    "milestones": [
     {
      "name": "Design release (drawings, BOM, POs)",
-     "p10": "2027-02-12",
-     "p50": "2027-02-23",
-     "p80": "2027-03-09"
+     "p10": "2027-02-15",
+     "p50": "2027-02-28",
+     "p80": "2027-03-15"
     },
     {
      "name": "Engine on hand",
-     "p10": "2027-05-14",
-     "p50": "2027-06-18",
-     "p80": "2027-07-17"
+     "p10": "2027-05-17",
+     "p50": "2027-06-21",
+     "p80": "2027-07-20"
     },
     {
      "name": "Rig Phase A complete, engine accepted",
-     "p10": "2027-09-04",
-     "p50": "2028-01-29",
-     "p80": "2028-05-29"
+     "p10": "2027-06-12",
+     "p50": "2027-07-27",
+     "p80": "2027-09-02"
+    },
+    {
+     "name": "Gate A: burner bench decision",
+     "p10": "2027-10-23",
+     "p50": "2028-01-21",
+     "p80": "2028-04-09"
+    },
+    {
+     "name": "Gate B: rating test decision",
+     "p10": "2028-01-26",
+     "p50": "2028-05-06",
+     "p80": "2028-07-28"
     },
     {
      "name": "Airframe structures proof-tested",
-     "p10": "2027-10-19",
-     "p50": "2028-02-11",
-     "p80": "2028-05-30"
+     "p10": "2028-03-19",
+     "p50": "2028-08-08",
+     "p80": "2028-12-29"
     },
     {
      "name": "Ground tests complete, aircraft ready",
-     "p10": "2028-02-20",
-     "p50": "2028-07-16",
-     "p80": "2028-12-08"
+     "p10": "2028-07-09",
+     "p50": "2028-12-29",
+     "p80": "2029-07-04"
     },
     {
      "name": "Flight campaign through dash build-up (S0-S7)",
-     "p10": "2028-07-08",
-     "p50": "2029-02-23",
-     "p80": "2029-08-20"
+     "p10": "2028-12-07",
+     "p50": "2029-08-07",
+     "p80": "2030-03-03"
     },
     {
      "name": "Boom attempt flown or program ended",
-     "p10": "2028-08-28",
-     "p50": "2029-04-20",
-     "p80": "2029-10-19"
+     "p10": "2027-12-26",
+     "p50": "2029-07-30",
+     "p80": "2030-03-22"
     }
    ],
    "total_cost_usd": {
-    "p10": 129719.3471974487,
-    "p50": 154518.30921355094,
-    "p80": 172459.9904276882
+    "p10": 117759.68948583424,
+    "p50": 230523.1060727312,
+    "p80": 256511.13206610997
    }
   },
-  "D-F": {
-   "name": "Dry engine, full test, 2 airframes",
+  "G-L2": {
+   "name": "Rev G.0, lean test, 2 airframes",
    "start": "2026-12-28",
-   "p_success": 0.4746666666666667,
+   "p_success": 0.237,
    "tasks": [
     {
      "id": "T01",
@@ -597,11 +683,11 @@
       "T01"
      ],
      "start": "2027-01-11",
-     "finish_p10": "2027-02-19",
-     "finish_p50": "2027-03-05",
-     "finish_p80": "2027-03-21",
+     "finish_p10": "2027-02-15",
+     "finish_p50": "2027-02-28",
+     "finish_p80": "2027-03-14",
      "det_start": "2027-01-11",
-     "det_finish": "2027-02-25",
+     "det_finish": "2027-02-21",
      "effort_h": 60,
      "criticality": 1.0
     },
@@ -613,14 +699,14 @@
      "depends_on": [
       "T02"
      ],
-     "start": "2027-03-08",
-     "finish_p10": "2027-05-23",
-     "finish_p50": "2027-06-28",
-     "finish_p80": "2027-07-29",
-     "det_start": "2027-02-26",
-     "det_finish": "2027-05-25",
+     "start": "2027-03-01",
+     "finish_p10": "2027-05-16",
+     "finish_p50": "2027-06-20",
+     "finish_p80": "2027-07-20",
+     "det_start": "2027-02-22",
+     "det_finish": "2027-05-20",
      "effort_h": 8,
-     "criticality": 0.0
+     "criticality": 0.465
     },
     {
      "id": "T04",
@@ -630,14 +716,14 @@
      "depends_on": [
       "T02"
      ],
-     "start": "2027-03-08",
-     "finish_p10": "2027-03-22",
-     "finish_p50": "2027-04-09",
-     "finish_p80": "2027-04-28",
-     "det_start": "2027-02-26",
-     "det_finish": "2027-03-27",
-     "effort_h": 10,
-     "criticality": 0.054
+     "start": "2027-03-01",
+     "finish_p10": "2027-03-18",
+     "finish_p50": "2027-04-04",
+     "finish_p80": "2027-04-20",
+     "det_start": "2027-02-22",
+     "det_finish": "2027-03-22",
+     "effort_h": 6,
+     "criticality": 0.028
     },
     {
      "id": "T05",
@@ -647,13 +733,13 @@
      "depends_on": [
       "T02"
      ],
-     "start": "2027-03-08",
-     "finish_p10": "2027-04-18",
-     "finish_p50": "2027-05-12",
-     "finish_p80": "2027-06-01",
-     "det_start": "2027-02-26",
-     "det_finish": "2027-04-24",
-     "effort_h": 40,
+     "start": "2027-03-01",
+     "finish_p10": "2027-04-12",
+     "finish_p50": "2027-05-06",
+     "finish_p80": "2027-05-23",
+     "det_start": "2027-02-22",
+     "det_finish": "2027-04-19",
+     "effort_h": 30,
      "criticality": 0.0
     },
     {
@@ -664,13 +750,13 @@
      "depends_on": [
       "T02"
      ],
-     "start": "2027-03-08",
-     "finish_p10": "2027-04-05",
-     "finish_p50": "2027-05-02",
-     "finish_p80": "2027-05-23",
-     "det_start": "2027-02-26",
-     "det_finish": "2027-04-14",
-     "effort_h": 16,
+     "start": "2027-03-01",
+     "finish_p10": "2027-04-01",
+     "finish_p50": "2027-04-27",
+     "finish_p80": "2027-05-16",
+     "det_start": "2027-02-22",
+     "det_finish": "2027-04-09",
+     "effort_h": 12,
      "criticality": 0.0
     },
     {
@@ -681,31 +767,14 @@
      "depends_on": [
       "T02"
      ],
-     "start": "2027-03-08",
-     "finish_p10": "2027-03-29",
-     "finish_p50": "2027-04-20",
-     "finish_p80": "2027-05-10",
-     "det_start": "2027-02-26",
-     "det_finish": "2027-04-05",
+     "start": "2027-03-01",
+     "finish_p10": "2027-03-21",
+     "finish_p50": "2027-04-09",
+     "finish_p80": "2027-04-26",
+     "det_start": "2027-02-22",
+     "det_finish": "2027-03-26",
      "effort_h": 10,
-     "criticality": 0.624
-    },
-    {
-     "id": "T07b",
-     "name": "Phase B air-supply booking and plenum parts",
-     "group": "WP2 Procurement",
-     "skill": "P",
-     "depends_on": [
-      "T02"
-     ],
-     "start": "2027-03-08",
-     "finish_p10": "2027-04-15",
-     "finish_p50": "2027-05-07",
-     "finish_p80": "2027-05-28",
-     "det_start": "2027-02-26",
-     "det_finish": "2027-04-20",
-     "effort_h": 10,
-     "criticality": 0.0
+     "criticality": 0.158
     },
     {
      "id": "T08",
@@ -716,12 +785,12 @@
       "T01"
      ],
      "start": "2027-01-11",
-     "finish_p10": "2027-07-24",
-     "finish_p50": "2027-10-13",
-     "finish_p80": "2027-12-22",
+     "finish_p10": "2027-07-15",
+     "finish_p50": "2027-09-28",
+     "finish_p80": "2027-12-07",
      "det_start": "2027-01-11",
-     "det_finish": "2027-09-03",
-     "effort_h": 180,
+     "det_finish": "2027-08-28",
+     "effort_h": 150,
      "criticality": 0.0
     },
     {
@@ -749,14 +818,14 @@
      "depends_on": [
       "T02"
      ],
-     "start": "2027-03-08",
-     "finish_p10": "2027-03-25",
-     "finish_p50": "2027-04-19",
-     "finish_p80": "2027-05-16",
-     "det_start": "2027-02-26",
-     "det_finish": "2027-04-03",
+     "start": "2027-03-01",
+     "finish_p10": "2027-03-19",
+     "finish_p50": "2027-04-17",
+     "finish_p80": "2027-05-23",
+     "det_start": "2027-02-22",
+     "det_finish": "2027-03-28",
      "effort_h": 117,
-     "criticality": 0.322
+     "criticality": 0.35
     },
     {
      "id": "T11",
@@ -767,11 +836,663 @@
       "T10"
      ],
      "start": "2027-04-19",
-     "finish_p10": "2027-05-16",
-     "finish_p50": "2027-07-02",
-     "finish_p80": "2027-08-13",
-     "det_start": "2027-04-05",
-     "det_finish": "2027-05-23",
+     "finish_p10": "2027-06-06",
+     "finish_p50": "2027-10-25",
+     "finish_p80": "2028-02-19",
+     "det_start": "2027-03-29",
+     "det_finish": "2027-10-17",
+     "effort_h": 299,
+     "criticality": 0.066
+    },
+    {
+     "id": "T12",
+     "name": "Coupon build and test (skin allowables)",
+     "group": "WP4 Tooling",
+     "skill": "S",
+     "depends_on": [
+      "T04",
+      "T10"
+     ],
+     "start": "2027-04-19",
+     "finish_p10": "2027-06-01",
+     "finish_p50": "2027-10-05",
+     "finish_p80": "2028-03-07",
+     "det_start": "2027-03-29",
+     "det_finish": "2027-11-19",
+     "effort_h": 71,
+     "criticality": 0.311
+    },
+    {
+     "id": "T20",
+     "name": "Thrust rig Phase A build (pad, stand, DAQ, safety)",
+     "group": "WP5 Thrust rig",
+     "skill": "P",
+     "depends_on": [
+      "T07"
+     ],
+     "start": "2027-04-12",
+     "finish_p10": "2027-05-05",
+     "finish_p50": "2027-06-06",
+     "finish_p80": "2027-07-06",
+     "det_start": "2027-03-26",
+     "det_finish": "2027-05-10",
+     "effort_h": 208,
+     "criticality": 0.158
+    },
+    {
+     "id": "T21",
+     "name": "Rig Phase A engine runs, EGT offset, acceptance",
+     "group": "WP5 Thrust rig",
+     "skill": "P",
+     "depends_on": [
+      "T20",
+      "T03"
+     ],
+     "start": "2027-07-02",
+     "finish_p10": "2027-06-11",
+     "finish_p50": "2027-07-26",
+     "finish_p80": "2027-08-30",
+     "det_start": "2027-05-21",
+     "det_finish": "2027-06-10",
+     "effort_h": 66,
+     "criticality": 0.623
+    },
+    {
+     "id": "T24",
+     "name": "Dash reheat module design and build: film-cooled liner, flameholders, two-position nozzle, bench plumbing",
+     "group": "WP6 P550 dash reheat",
+     "skill": "P",
+     "depends_on": [
+      "T21"
+     ],
+     "start": "2027-07-30",
+     "finish_p10": "2027-09-15",
+     "finish_p50": "2027-11-23",
+     "finish_p80": "2028-01-20",
+     "det_start": "2027-06-10",
+     "det_finish": "2027-09-10",
+     "effort_h": 416,
+     "criticality": 0.622
+    },
+    {
+     "id": "T25",
+     "name": "GATE A: throttled-inlet burner bench tests (light-off, stability map, gain, thermal, duty); go / amber / stop",
+     "group": "WP6 P550 dash reheat",
+     "skill": "P",
+     "depends_on": [
+      "T24"
+     ],
+     "start": "2027-11-25",
+     "finish_p10": "2027-10-22",
+     "finish_p50": "2028-01-24",
+     "finish_p80": "2028-04-04",
+     "det_start": "2027-09-10",
+     "det_finish": "2027-10-25",
+     "effort_h": 164,
+     "criticality": 0.622
+    },
+    {
+     "id": "T26",
+     "name": "Own engine controller: two boards, firmware, bench with stock sensors on the stand engine",
+     "group": "WP6 P550 dash reheat",
+     "skill": "E",
+     "depends_on": [
+      "T21"
+     ],
+     "start": "2027-07-30",
+     "finish_p10": "2027-09-03",
+     "finish_p50": "2027-11-15",
+     "finish_p80": "2028-01-26",
+     "det_start": "2027-06-10",
+     "det_finish": "2027-09-16",
+     "effort_h": 248,
+     "criticality": 0.0
+    },
+    {
+     "id": "T27",
+     "name": "GATE B: stepped rating test on the sacrificial engine (+2/+4/+6 %), wheel check, borescope",
+     "group": "WP6 P550 dash reheat",
+     "skill": "P",
+     "depends_on": [
+      "T26",
+      "T25",
+      "T03"
+     ],
+     "start": "2028-01-31",
+     "finish_p10": "2028-01-28",
+     "finish_p50": "2028-05-07",
+     "finish_p80": "2028-07-24",
+     "det_start": "2027-10-28",
+     "det_finish": "2028-01-18",
+     "effort_h": 89,
+     "criticality": 0.002
+    },
+    {
+     "id": "T30",
+     "name": "Wing and canard build",
+     "group": "WP7 Airframe build",
+     "skill": "S",
+     "depends_on": [
+      "T11",
+      "T12",
+      "T05",
+      "T25"
+     ],
+     "start": "2028-02-11",
+     "finish_p10": "2028-03-04",
+     "finish_p50": "2028-07-12",
+     "finish_p80": "2028-11-05",
+     "det_start": "2027-11-22",
+     "det_finish": "2028-03-10",
+     "effort_h": 332,
+     "criticality": 0.0
+    },
+    {
+     "id": "T31",
+     "name": "Fin and tip-fin build",
+     "group": "WP7 Airframe build",
+     "skill": "S",
+     "depends_on": [
+      "T11",
+      "T12",
+      "T25"
+     ],
+     "start": "2028-02-11",
+     "finish_p10": "2028-04-05",
+     "finish_p50": "2028-08-24",
+     "finish_p80": "2029-01-10",
+     "det_start": "2027-11-22",
+     "det_finish": "2028-04-28",
+     "effort_h": 88,
+     "criticality": 0.776
+    },
+    {
+     "id": "T32",
+     "name": "Fuselage zones, duct liner, frames",
+     "group": "WP7 Airframe build",
+     "skill": "S",
+     "depends_on": [
+      "T11",
+      "T12",
+      "T05",
+      "T25"
+     ],
+     "start": "2028-02-11",
+     "finish_p10": "2028-01-21",
+     "finish_p50": "2028-05-11",
+     "finish_p80": "2028-08-16",
+     "det_start": "2027-11-22",
+     "det_finish": "2028-01-18",
+     "effort_h": 360,
+     "criticality": 0.223
+    },
+    {
+     "id": "T33",
+     "name": "Hot section: aft tube, mounts, firewall, blankets",
+     "group": "WP7 Airframe build",
+     "skill": "P",
+     "depends_on": [
+      "T32",
+      "T05"
+     ],
+     "start": "2028-05-11",
+     "finish_p10": "2028-05-03",
+     "finish_p50": "2028-10-04",
+     "finish_p80": "2029-03-09",
+     "det_start": "2028-01-20",
+     "det_finish": "2028-06-26",
+     "effort_h": 104,
+     "criticality": 0.016
+    },
+    {
+     "id": "T34",
+     "name": "Fuel system: bladders, plumbing, leak test",
+     "group": "WP8 Systems",
+     "skill": "P",
+     "depends_on": [
+      "T32",
+      "T05"
+     ],
+     "start": "2028-05-11",
+     "finish_p10": "2028-05-13",
+     "finish_p50": "2028-10-18",
+     "finish_p80": "2029-03-26",
+     "det_start": "2028-01-20",
+     "det_finish": "2028-07-08",
+     "effort_h": 91,
+     "criticality": 0.206
+    },
+    {
+     "id": "T35",
+     "name": "Retractable gear bench build, cycling, drop test",
+     "group": "WP8 Systems",
+     "skill": "P",
+     "depends_on": [
+      "T06",
+      "T05"
+     ],
+     "start": "2027-05-10",
+     "finish_p10": "2027-11-30",
+     "finish_p50": "2028-08-18",
+     "finish_p80": "2029-01-29",
+     "det_start": "2027-04-23",
+     "det_finish": "2028-05-28",
+     "effort_h": 169,
+     "criticality": 0.0
+    },
+    {
+     "id": "T36",
+     "name": "Avionics: harness, flight-control firmware, SAS gains, FPV, HIL",
+     "group": "WP8 Systems",
+     "skill": "E",
+     "depends_on": [
+      "T06"
+     ],
+     "start": "2027-04-28",
+     "finish_p10": "2027-11-17",
+     "finish_p50": "2028-06-21",
+     "finish_p80": "2028-12-04",
+     "det_start": "2027-04-12",
+     "det_finish": "2028-04-29",
+     "effort_h": 320,
+     "criticality": 0.0
+    },
+    {
+     "id": "T37",
+     "name": "Structural proof tests (wing, fin, aft tube)",
+     "group": "WP9 Ground test",
+     "skill": "S",
+     "depends_on": [
+      "T30",
+      "T31",
+      "T32"
+     ],
+     "start": "2028-08-25",
+     "finish_p10": "2028-05-21",
+     "finish_p50": "2028-10-25",
+     "finish_p80": "2029-04-02",
+     "det_start": "2028-05-01",
+     "det_finish": "2028-06-13",
+     "effort_h": 124,
+     "criticality": 0.776
+    },
+    {
+     "id": "T40",
+     "name": "Integration: engine, fuel, avionics, gear, thermal, rigging",
+     "group": "WP9 Ground test",
+     "skill": "P",
+     "depends_on": [
+      "T37",
+      "T33",
+      "T34",
+      "T35",
+      "T36",
+      "T21",
+      "T27"
+     ],
+     "start": "2028-11-06",
+     "finish_p10": "2028-07-11",
+     "finish_p50": "2029-01-05",
+     "finish_p80": "2029-07-02",
+     "det_start": "2028-07-10",
+     "det_finish": "2028-08-29",
+     "effort_h": 312,
+     "criticality": 1.0
+    },
+    {
+     "id": "T41",
+     "name": "Weigh, CG, GVT, servo frequency response",
+     "group": "WP9 Ground test",
+     "skill": "E",
+     "depends_on": [
+      "T40"
+     ],
+     "start": "2029-01-08",
+     "finish_p10": "2028-08-07",
+     "finish_p50": "2029-02-10",
+     "finish_p80": "2029-08-13",
+     "det_start": "2028-08-31",
+     "det_finish": "2028-09-28",
+     "effort_h": 140,
+     "criticality": 1.0
+    },
+    {
+     "id": "T42",
+     "name": "Taxi, brake, retract, engine-in-airframe ground runs",
+     "group": "WP9 Ground test",
+     "skill": "P",
+     "depends_on": [
+      "T41"
+     ],
+     "start": "2029-02-12",
+     "finish_p10": "2028-08-22",
+     "finish_p50": "2029-02-27",
+     "finish_p80": "2029-09-03",
+     "det_start": "2028-09-28",
+     "det_finish": "2028-10-11",
+     "effort_h": 78,
+     "criticality": 1.0
+    },
+    {
+     "id": "T43",
+     "name": "Flight readiness and range safety review",
+     "group": "WP9 Ground test",
+     "skill": "E",
+     "depends_on": [
+      "T42",
+      "T08a"
+     ],
+     "start": "2029-03-01",
+     "finish_p10": "2028-08-30",
+     "finish_p50": "2029-03-08",
+     "finish_p80": "2029-09-14",
+     "det_start": "2028-10-12",
+     "det_finish": "2028-10-19",
+     "effort_h": 40,
+     "criticality": 1.0
+    },
+    {
+     "id": "T50",
+     "name": "Flight test campaign S0-S7: taxi to dash build-up (campaign Monte-Carlo)",
+     "group": "WP10 Flight test",
+     "skill": "P",
+     "depends_on": [
+      "T43"
+     ],
+     "start": "2029-03-09",
+     "finish_p10": "2029-07-07",
+     "finish_p50": "2030-03-27",
+     "finish_p80": "2030-11-10",
+     "det_start": "2028-10-20",
+     "det_finish": "2029-10-31",
+     "effort_h": 537,
+     "criticality": 1.0
+    },
+    {
+     "id": "T51n",
+     "name": "Give Boom the 30-day notice; schedule witnesses and range",
+     "group": "WP10 Flight test",
+     "skill": "E",
+     "depends_on": [
+      "T50"
+     ],
+     "start": "2030-03-28",
+     "finish_p10": "2029-08-20",
+     "finish_p50": "2030-05-11",
+     "finish_p80": "2030-12-24",
+     "det_start": "2029-11-02",
+     "det_finish": "2029-12-09",
+     "effort_h": 6,
+     "criticality": 1.0
+    },
+    {
+     "id": "T52",
+     "name": "Boom attempt S8: two qualifying flights in one day, reserve days",
+     "group": "WP10 Flight test",
+     "skill": "P",
+     "depends_on": [
+      "T50",
+      "T51n"
+     ],
+     "start": "2030-05-13",
+     "finish_p10": "2029-09-03",
+     "finish_p50": "2030-05-27",
+     "finish_p80": "2031-01-10",
+     "det_start": "2029-12-10",
+     "det_finish": "2029-12-17",
+     "effort_h": 0,
+     "criticality": 1.0
+    }
+   ],
+   "milestones": [
+    {
+     "name": "Design release (drawings, BOM, POs)",
+     "p10": "2027-02-15",
+     "p50": "2027-02-28",
+     "p80": "2027-03-14"
+    },
+    {
+     "name": "Engine on hand",
+     "p10": "2027-05-16",
+     "p50": "2027-06-20",
+     "p80": "2027-07-20"
+    },
+    {
+     "name": "Rig Phase A complete, engine accepted",
+     "p10": "2027-06-11",
+     "p50": "2027-07-26",
+     "p80": "2027-08-30"
+    },
+    {
+     "name": "Gate A: burner bench decision",
+     "p10": "2027-10-22",
+     "p50": "2028-01-24",
+     "p80": "2028-04-04"
+    },
+    {
+     "name": "Gate B: rating test decision",
+     "p10": "2028-01-28",
+     "p50": "2028-05-07",
+     "p80": "2028-07-24"
+    },
+    {
+     "name": "Airframe structures proof-tested",
+     "p10": "2028-05-21",
+     "p50": "2028-10-25",
+     "p80": "2029-04-02"
+    },
+    {
+     "name": "Ground tests complete, aircraft ready",
+     "p10": "2028-08-30",
+     "p50": "2029-03-08",
+     "p80": "2029-09-14"
+    },
+    {
+     "name": "Flight campaign through dash build-up (S0-S7)",
+     "p10": "2029-07-07",
+     "p50": "2030-03-27",
+     "p80": "2030-11-10"
+    },
+    {
+     "name": "Boom attempt flown or program ended",
+     "p10": "2027-12-27",
+     "p50": "2030-03-12",
+     "p80": "2030-11-18"
+    }
+   ],
+   "total_cost_usd": {
+    "p10": 120379.45750991028,
+    "p50": 261978.156767467,
+    "p80": 291979.60086655983
+   }
+  },
+  "G-F": {
+   "name": "Rev G.0, full test, 2 airframes",
+   "start": "2026-12-28",
+   "p_success": 0.234,
+   "tasks": [
+    {
+     "id": "T01",
+     "name": "Rev F freeze, design-package review, mass decision",
+     "group": "WP1 Design release",
+     "skill": "E",
+     "depends_on": [],
+     "start": "2026-12-28",
+     "finish_p10": "2027-01-11",
+     "finish_p50": "2027-01-11",
+     "finish_p80": "2027-01-13",
+     "det_start": "2026-12-28",
+     "det_finish": "2027-01-11",
+     "effort_h": 70,
+     "criticality": 1.0
+    },
+    {
+     "id": "T02",
+     "name": "Release drawings, BOM, vendor quote loop, purchase orders",
+     "group": "WP1 Design release",
+     "skill": "E",
+     "depends_on": [
+      "T01"
+     ],
+     "start": "2027-01-11",
+     "finish_p10": "2027-02-25",
+     "finish_p50": "2027-03-14",
+     "finish_p80": "2027-04-01",
+     "det_start": "2027-01-11",
+     "det_finish": "2027-03-06",
+     "effort_h": 60,
+     "criticality": 1.0
+    },
+    {
+     "id": "T03",
+     "name": "Engine order and delivery",
+     "group": "WP2 Procurement",
+     "skill": "P",
+     "depends_on": [
+      "T02"
+     ],
+     "start": "2027-03-15",
+     "finish_p10": "2027-05-28",
+     "finish_p50": "2027-07-05",
+     "finish_p80": "2027-08-05",
+     "det_start": "2027-03-08",
+     "det_finish": "2027-06-03",
+     "effort_h": 8,
+     "criticality": 0.418
+    },
+    {
+     "id": "T04",
+     "name": "Composite and metal stock order and delivery",
+     "group": "WP2 Procurement",
+     "skill": "S",
+     "depends_on": [
+      "T02"
+     ],
+     "start": "2027-03-15",
+     "finish_p10": "2027-03-30",
+     "finish_p50": "2027-04-20",
+     "finish_p80": "2027-05-11",
+     "det_start": "2027-03-08",
+     "det_finish": "2027-04-06",
+     "effort_h": 10,
+     "criticality": 0.031
+    },
+    {
+     "id": "T05",
+     "name": "Outsourced parts (Ti/IN625 blanks, mount rings, waterjet, bladders, CNC fittings)",
+     "group": "WP2 Procurement",
+     "skill": "P",
+     "depends_on": [
+      "T02"
+     ],
+     "start": "2027-03-15",
+     "finish_p10": "2027-04-27",
+     "finish_p50": "2027-05-22",
+     "finish_p80": "2027-06-15",
+     "det_start": "2027-03-08",
+     "det_finish": "2027-05-06",
+     "effort_h": 40,
+     "criticality": 0.0
+    },
+    {
+     "id": "T06",
+     "name": "COTS avionics, FPV, servos, gear order and delivery",
+     "group": "WP2 Procurement",
+     "skill": "E",
+     "depends_on": [
+      "T02"
+     ],
+     "start": "2027-03-15",
+     "finish_p10": "2027-04-15",
+     "finish_p50": "2027-05-12",
+     "finish_p80": "2027-06-04",
+     "det_start": "2027-03-08",
+     "det_finish": "2027-04-25",
+     "effort_h": 16,
+     "criticality": 0.0
+    },
+    {
+     "id": "T07",
+     "name": "Rig Phase A materials order and delivery",
+     "group": "WP2 Procurement",
+     "skill": "P",
+     "depends_on": [
+      "T02"
+     ],
+     "start": "2027-03-15",
+     "finish_p10": "2027-04-01",
+     "finish_p50": "2027-04-23",
+     "finish_p80": "2027-05-14",
+     "det_start": "2027-03-08",
+     "det_finish": "2027-04-09",
+     "effort_h": 10,
+     "criticality": 0.154
+    },
+    {
+     "id": "T08",
+     "name": "Supersonic airspace route and hosting-range agreement, legal opinion",
+     "group": "WP3 Regulatory",
+     "skill": "E",
+     "depends_on": [
+      "T01"
+     ],
+     "start": "2027-01-11",
+     "finish_p10": "2027-08-06",
+     "finish_p50": "2027-10-27",
+     "finish_p80": "2028-01-04",
+     "det_start": "2027-01-11",
+     "det_finish": "2027-09-16",
+     "effort_h": 240,
+     "criticality": 0.0
+    },
+    {
+     "id": "T08a",
+     "name": "Local turbine test site, insurance, subsonic flight approvals",
+     "group": "WP3 Regulatory",
+     "skill": "E",
+     "depends_on": [
+      "T01"
+     ],
+     "start": "2027-01-11",
+     "finish_p10": "2027-03-13",
+     "finish_p50": "2027-03-27",
+     "finish_p80": "2027-04-08",
+     "det_start": "2027-01-11",
+     "det_finish": "2027-03-17",
+     "effort_h": 40,
+     "criticality": 0.0
+    },
+    {
+     "id": "T10",
+     "name": "Shop set-up: oven, vacuum, freezer, thermocouple map",
+     "group": "WP4 Tooling",
+     "skill": "S",
+     "depends_on": [
+      "T02"
+     ],
+     "start": "2027-03-15",
+     "finish_p10": "2027-03-31",
+     "finish_p50": "2027-05-08",
+     "finish_p80": "2027-06-21",
+     "det_start": "2027-03-08",
+     "det_finish": "2027-04-17",
+     "effort_h": 117,
+     "criticality": 0.397
+    },
+    {
+     "id": "T11",
+     "name": "Molds and jigs: wing, canard, fins, fuselage zones, duct mandrel",
+     "group": "WP4 Tooling",
+     "skill": "S",
+     "depends_on": [
+      "T10"
+     ],
+     "start": "2027-05-10",
+     "finish_p10": "2027-06-22",
+     "finish_p50": "2027-12-28",
+     "finish_p80": "2028-05-01",
+     "det_start": "2027-04-19",
+     "det_finish": "2027-11-24",
      "effort_h": 299,
      "criticality": 0.116
     },
@@ -784,14 +1505,14 @@
       "T04",
       "T10"
      ],
-     "start": "2027-04-19",
-     "finish_p10": "2027-05-29",
-     "finish_p50": "2027-07-18",
-     "finish_p80": "2027-09-04",
-     "det_start": "2027-04-05",
-     "det_finish": "2027-06-24",
+     "start": "2027-05-10",
+     "finish_p10": "2027-07-06",
+     "finish_p50": "2027-12-29",
+     "finish_p80": "2028-05-24",
+     "det_start": "2027-04-19",
+     "det_finish": "2028-01-13",
      "effort_h": 128,
-     "criticality": 0.26
+     "criticality": 0.312
     },
     {
      "id": "T20",
@@ -801,14 +1522,14 @@
      "depends_on": [
       "T07"
      ],
-     "start": "2027-04-23",
-     "finish_p10": "2027-06-25",
-     "finish_p50": "2028-01-24",
-     "finish_p80": "2028-06-01",
-     "det_start": "2027-04-05",
-     "det_finish": "2027-12-10",
+     "start": "2027-04-26",
+     "finish_p10": "2027-05-16",
+     "finish_p50": "2027-06-21",
+     "finish_p80": "2027-07-26",
+     "det_start": "2027-04-09",
+     "det_finish": "2027-05-24",
      "effort_h": 208,
-     "criticality": 0.624
+     "criticality": 0.154
     },
     {
      "id": "T21",
@@ -819,49 +1540,84 @@
       "T20",
       "T03"
      ],
-     "start": "2028-01-24",
-     "finish_p10": "2027-11-10",
-     "finish_p50": "2028-06-09",
-     "finish_p80": "2028-11-04",
-     "det_start": "2027-12-13",
-     "det_finish": "2028-03-11",
+     "start": "2027-07-16",
+     "finish_p10": "2027-06-23",
+     "finish_p50": "2027-08-11",
+     "finish_p80": "2027-09-19",
+     "det_start": "2027-06-04",
+     "det_finish": "2027-06-24",
      "effort_h": 66,
-     "criticality": 0.624
+     "criticality": 0.572
     },
     {
-     "id": "T22",
-     "name": "Rig Phase B plenum build",
-     "group": "WP5 Thrust rig",
+     "id": "T24",
+     "name": "Dash reheat module design and build: film-cooled liner, flameholders, two-position nozzle, bench plumbing",
+     "group": "WP6 P550 dash reheat",
      "skill": "P",
      "depends_on": [
-      "T21",
-      "T07b"
+      "T21"
      ],
-     "start": "2028-06-12",
-     "finish_p10": "2028-08-04",
-     "finish_p50": "2029-03-25",
-     "finish_p80": "2029-10-14",
-     "det_start": "2028-03-13",
-     "det_finish": "2028-10-31",
-     "effort_h": 182,
+     "start": "2027-08-13",
+     "finish_p10": "2027-10-12",
+     "finish_p50": "2027-12-31",
+     "finish_p80": "2028-03-09",
+     "det_start": "2027-06-24",
+     "det_finish": "2027-10-11",
+     "effort_h": 494,
+     "criticality": 0.572
+    },
+    {
+     "id": "T25",
+     "name": "GATE A: throttled-inlet burner bench tests (light-off, stability map, gain, thermal, duty); go / amber / stop",
+     "group": "WP6 P550 dash reheat",
+     "skill": "P",
+     "depends_on": [
+      "T24"
+     ],
+     "start": "2028-01-03",
+     "finish_p10": "2027-11-28",
+     "finish_p50": "2028-03-12",
+     "finish_p80": "2028-06-06",
+     "det_start": "2027-10-11",
+     "det_finish": "2027-12-03",
+     "effort_h": 212,
+     "criticality": 0.572
+    },
+    {
+     "id": "T26",
+     "name": "Own engine controller: two boards, firmware, bench with stock sensors on the stand engine",
+     "group": "WP6 P550 dash reheat",
+     "skill": "E",
+     "depends_on": [
+      "T21"
+     ],
+     "start": "2027-08-13",
+     "finish_p10": "2027-09-28",
+     "finish_p50": "2027-12-19",
+     "finish_p80": "2028-03-11",
+     "det_start": "2027-06-24",
+     "det_finish": "2027-10-15",
+     "effort_h": 292,
      "criticality": 0.0
     },
     {
-     "id": "T23",
-     "name": "Rig Phase B ram-air runs (M1.1 points)",
-     "group": "WP5 Thrust rig",
+     "id": "T27",
+     "name": "GATE B: stepped rating test on the sacrificial engine (+2/+4/+6 %), wheel check, borescope",
+     "group": "WP6 P550 dash reheat",
      "skill": "P",
      "depends_on": [
-      "T22"
+      "T26",
+      "T25",
+      "T03"
      ],
-     "start": "2029-03-26",
-     "finish_p10": "2028-08-25",
-     "finish_p50": "2029-04-11",
-     "finish_p80": "2029-10-29",
-     "det_start": "2028-11-03",
-     "det_finish": "2028-11-12",
-     "effort_h": 60,
-     "criticality": 0.0
+     "start": "2028-03-24",
+     "finish_p10": "2028-03-09",
+     "finish_p50": "2028-07-04",
+     "finish_p80": "2028-10-03",
+     "det_start": "2027-12-06",
+     "det_finish": "2028-02-29",
+     "effort_h": 111,
+     "criticality": 0.001
     },
     {
      "id": "T30",
@@ -871,14 +1627,15 @@
      "depends_on": [
       "T11",
       "T12",
-      "T05"
+      "T05",
+      "T25"
      ],
-     "start": "2027-07-26",
-     "finish_p10": "2027-09-23",
-     "finish_p50": "2028-01-02",
-     "finish_p80": "2028-04-03",
-     "det_start": "2027-06-24",
-     "det_finish": "2027-10-11",
+     "start": "2028-04-10",
+     "finish_p10": "2028-04-15",
+     "finish_p50": "2028-09-12",
+     "finish_p80": "2029-02-01",
+     "det_start": "2028-01-14",
+     "det_finish": "2028-05-01",
      "effort_h": 332,
      "criticality": 0.0
     },
@@ -889,16 +1646,17 @@
      "skill": "S",
      "depends_on": [
       "T11",
-      "T12"
+      "T12",
+      "T25"
      ],
-     "start": "2027-07-26",
-     "finish_p10": "2027-11-25",
-     "finish_p50": "2028-04-07",
-     "finish_p80": "2028-08-10",
-     "det_start": "2027-06-24",
-     "det_finish": "2027-12-28",
+     "start": "2028-04-10",
+     "finish_p10": "2028-05-29",
+     "finish_p50": "2028-11-17",
+     "finish_p80": "2029-05-02",
+     "det_start": "2028-01-14",
+     "det_finish": "2028-06-22",
      "effort_h": 88,
-     "criticality": 0.004
+     "criticality": 0.028
     },
     {
      "id": "T32",
@@ -908,16 +1666,17 @@
      "depends_on": [
       "T11",
       "T12",
-      "T05"
+      "T05",
+      "T25"
      ],
-     "start": "2027-07-26",
-     "finish_p10": "2027-08-22",
-     "finish_p50": "2027-11-16",
-     "finish_p80": "2028-02-06",
-     "det_start": "2027-06-24",
-     "det_finish": "2027-08-21",
+     "start": "2028-04-10",
+     "finish_p10": "2028-03-18",
+     "finish_p50": "2028-08-02",
+     "finish_p80": "2028-12-07",
+     "det_start": "2028-01-14",
+     "det_finish": "2028-03-11",
      "effort_h": 360,
-     "criticality": 0.372
+     "criticality": 0.97
     },
     {
      "id": "T33",
@@ -928,14 +1687,14 @@
       "T32",
       "T05"
      ],
-     "start": "2027-11-19",
-     "finish_p10": "2028-02-04",
-     "finish_p50": "2028-06-27",
-     "finish_p80": "2028-11-12",
-     "det_start": "2027-08-23",
-     "det_finish": "2028-03-22",
+     "start": "2028-08-03",
+     "finish_p10": "2028-07-12",
+     "finish_p50": "2029-01-26",
+     "finish_p80": "2029-08-05",
+     "det_start": "2028-03-13",
+     "det_finish": "2028-09-09",
      "effort_h": 104,
-     "criticality": 0.035
+     "criticality": 0.095
     },
     {
      "id": "T34",
@@ -946,14 +1705,14 @@
       "T32",
       "T05"
      ],
-     "start": "2027-11-19",
-     "finish_p10": "2028-02-14",
-     "finish_p50": "2028-07-13",
-     "finish_p80": "2028-12-03",
-     "det_start": "2027-08-23",
-     "det_finish": "2028-04-01",
+     "start": "2028-08-03",
+     "finish_p10": "2028-07-23",
+     "finish_p50": "2029-02-11",
+     "finish_p80": "2029-08-27",
+     "det_start": "2028-03-13",
+     "det_finish": "2028-09-20",
      "effort_h": 91,
-     "criticality": 0.337
+     "criticality": 0.875
     },
     {
      "id": "T35",
@@ -964,12 +1723,12 @@
       "T06",
       "T05"
      ],
-     "start": "2027-05-17",
-     "finish_p10": "2027-12-28",
-     "finish_p50": "2028-05-08",
-     "finish_p80": "2028-09-04",
-     "det_start": "2027-04-26",
-     "det_finish": "2028-02-07",
+     "start": "2027-05-27",
+     "finish_p10": "2028-03-23",
+     "finish_p50": "2028-12-01",
+     "finish_p80": "2029-05-29",
+     "det_start": "2027-05-07",
+     "det_finish": "2028-08-02",
      "effort_h": 221,
      "criticality": 0.0
     },
@@ -981,12 +1740,12 @@
      "depends_on": [
       "T06"
      ],
-     "start": "2027-05-03",
-     "finish_p10": "2027-08-29",
-     "finish_p50": "2028-01-14",
-     "finish_p80": "2028-05-16",
-     "det_start": "2027-04-15",
-     "det_finish": "2027-12-07",
+     "start": "2027-05-13",
+     "finish_p10": "2028-01-23",
+     "finish_p50": "2028-08-30",
+     "finish_p80": "2029-03-01",
+     "det_start": "2027-04-26",
+     "det_finish": "2028-06-27",
      "effort_h": 380,
      "criticality": 0.0
     },
@@ -1000,14 +1759,14 @@
       "T31",
       "T32"
      ],
-     "start": "2028-04-10",
-     "finish_p10": "2028-01-15",
-     "finish_p50": "2028-06-01",
-     "finish_p80": "2028-10-11",
-     "det_start": "2027-12-31",
-     "det_finish": "2028-02-28",
+     "start": "2028-11-20",
+     "finish_p10": "2028-07-06",
+     "finish_p50": "2029-01-08",
+     "finish_p80": "2029-07-09",
+     "det_start": "2028-06-22",
+     "det_finish": "2028-08-25",
      "effort_h": 179,
-     "criticality": 0.004
+     "criticality": 0.028
     },
     {
      "id": "T40",
@@ -1020,14 +1779,15 @@
       "T34",
       "T35",
       "T36",
-      "T21"
+      "T21",
+      "T27"
      ],
-     "start": "2028-07-20",
-     "finish_p10": "2028-04-04",
-     "finish_p50": "2028-09-19",
-     "finish_p80": "2029-02-27",
-     "det_start": "2028-04-03",
-     "det_finish": "2028-05-23",
+     "start": "2029-02-15",
+     "finish_p10": "2028-09-12",
+     "finish_p50": "2029-04-20",
+     "finish_p80": "2029-11-19",
+     "det_start": "2028-09-22",
+     "det_finish": "2028-11-10",
      "effort_h": 312,
      "criticality": 1.0
     },
@@ -1039,12 +1799,12 @@
      "depends_on": [
       "T40"
      ],
-     "start": "2028-09-22",
-     "finish_p10": "2028-05-09",
-     "finish_p50": "2028-11-08",
-     "finish_p80": "2029-04-23",
-     "det_start": "2028-05-25",
-     "det_finish": "2028-07-01",
+     "start": "2029-04-23",
+     "finish_p10": "2028-10-16",
+     "finish_p50": "2029-06-07",
+     "finish_p80": "2030-01-13",
+     "det_start": "2028-11-13",
+     "det_finish": "2028-12-19",
      "effort_h": 196,
      "criticality": 1.0
     },
@@ -1056,12 +1816,12 @@
      "depends_on": [
       "T41"
      ],
-     "start": "2028-11-09",
-     "finish_p10": "2028-05-26",
-     "finish_p50": "2028-11-30",
-     "finish_p80": "2029-05-20",
-     "det_start": "2028-07-03",
-     "det_finish": "2028-07-20",
+     "start": "2029-06-07",
+     "finish_p10": "2028-11-03",
+     "finish_p50": "2029-06-30",
+     "finish_p80": "2030-02-11",
+     "det_start": "2028-12-21",
+     "det_finish": "2029-01-07",
      "effort_h": 104,
      "criticality": 1.0
     },
@@ -1074,12 +1834,12 @@
       "T42",
       "T08a"
      ],
-     "start": "2028-12-01",
-     "finish_p10": "2028-06-04",
-     "finish_p50": "2028-12-11",
-     "finish_p80": "2029-06-02",
-     "det_start": "2028-07-20",
-     "det_finish": "2028-07-28",
+     "start": "2029-07-02",
+     "finish_p10": "2028-11-12",
+     "finish_p50": "2029-07-11",
+     "finish_p80": "2030-02-25",
+     "det_start": "2029-01-08",
+     "det_finish": "2029-01-16",
      "effort_h": 50,
      "criticality": 1.0
     },
@@ -1091,630 +1851,29 @@
      "depends_on": [
       "T43"
      ],
-     "start": "2028-12-11",
-     "finish_p10": "2029-04-19",
-     "finish_p50": "2029-12-27",
-     "finish_p80": "2030-07-28",
-     "det_start": "2028-07-31",
-     "det_finish": "2029-08-08",
-     "effort_h": 513,
-     "criticality": 1.0
-    },
-    {
-     "id": "T51n",
-     "name": "Give Boom the 30-day notice; schedule witnesses and range",
-     "group": "WP10 Flight test",
-     "skill": "E",
-     "depends_on": [
-      "T50"
-     ],
-     "start": "2029-12-28",
-     "finish_p10": "2029-06-02",
-     "finish_p50": "2030-02-10",
-     "finish_p80": "2030-09-10",
-     "det_start": "2029-08-10",
-     "det_finish": "2029-09-16",
-     "effort_h": 6,
-     "criticality": 1.0
-    },
-    {
-     "id": "T52",
-     "name": "Boom attempt S8: two qualifying flights in one day, reserve days",
-     "group": "WP10 Flight test",
-     "skill": "P",
-     "depends_on": [
-      "T50",
-      "T51n"
-     ],
-     "start": "2030-02-11",
-     "finish_p10": "2029-06-15",
-     "finish_p50": "2030-03-04",
-     "finish_p80": "2030-10-07",
-     "det_start": "2029-09-17",
-     "det_finish": "2029-10-07",
-     "effort_h": 20,
-     "criticality": 1.0
-    }
-   ],
-   "milestones": [
-    {
-     "name": "Design release (drawings, BOM, POs)",
-     "p10": "2027-02-19",
-     "p50": "2027-03-05",
-     "p80": "2027-03-21"
-    },
-    {
-     "name": "Engine on hand",
-     "p10": "2027-05-23",
-     "p50": "2027-06-28",
-     "p80": "2027-07-29"
-    },
-    {
-     "name": "Rig Phase A complete, engine accepted",
-     "p10": "2027-11-10",
-     "p50": "2028-06-09",
-     "p80": "2028-11-04"
-    },
-    {
-     "name": "Airframe structures proof-tested",
-     "p10": "2028-01-15",
-     "p50": "2028-06-01",
-     "p80": "2028-10-11"
-    },
-    {
-     "name": "Ground tests complete, aircraft ready",
-     "p10": "2028-06-04",
-     "p50": "2028-12-11",
-     "p80": "2029-06-02"
-    },
-    {
-     "name": "Flight campaign through dash build-up (S0-S7)",
-     "p10": "2029-04-19",
-     "p50": "2029-12-27",
-     "p80": "2030-07-28"
-    },
-    {
-     "name": "Boom attempt flown or program ended",
-     "p10": "2029-06-15",
-     "p50": "2030-03-04",
-     "p80": "2030-10-07"
-    }
-   ],
-   "total_cost_usd": {
-    "p10": 191074.04281061722,
-    "p50": 218470.7004278237,
-    "p80": 239698.10408278156
-   }
-  },
-  "A-L": {
-   "name": "Afterburner, lean test, 1 airframe",
-   "start": "2026-12-28",
-   "p_success": 0.184,
-   "tasks": [
-    {
-     "id": "T01",
-     "name": "Rev F freeze, design-package review, mass decision",
-     "group": "WP1 Design release",
-     "skill": "E",
-     "depends_on": [],
-     "start": "2026-12-28",
-     "finish_p10": "2027-01-11",
-     "finish_p50": "2027-01-11",
-     "finish_p80": "2027-01-13",
-     "det_start": "2026-12-28",
-     "det_finish": "2027-01-11",
-     "effort_h": 70,
-     "criticality": 1.0
-    },
-    {
-     "id": "T02",
-     "name": "Release drawings, BOM, vendor quote loop, purchase orders",
-     "group": "WP1 Design release",
-     "skill": "E",
-     "depends_on": [
-      "T01"
-     ],
-     "start": "2027-01-11",
-     "finish_p10": "2027-02-11",
-     "finish_p50": "2027-02-23",
-     "finish_p80": "2027-03-10",
-     "det_start": "2027-01-11",
-     "det_finish": "2027-02-16",
-     "effort_h": 60,
-     "criticality": 1.0
-    },
-    {
-     "id": "T03",
-     "name": "Engine order and delivery",
-     "group": "WP2 Procurement",
-     "skill": "P",
-     "depends_on": [
-      "T02"
-     ],
-     "start": "2027-02-26",
-     "finish_p10": "2027-05-13",
-     "finish_p50": "2027-06-17",
-     "finish_p80": "2027-07-17",
-     "det_start": "2027-02-18",
-     "det_finish": "2027-05-16",
-     "effort_h": 8,
-     "criticality": 0.014
-    },
-    {
-     "id": "T04",
-     "name": "Composite and metal stock order and delivery",
-     "group": "WP2 Procurement",
-     "skill": "S",
-     "depends_on": [
-      "T02"
-     ],
-     "start": "2027-02-26",
-     "finish_p10": "2027-03-13",
-     "finish_p50": "2027-03-30",
-     "finish_p80": "2027-04-15",
-     "det_start": "2027-02-18",
-     "det_finish": "2027-03-17",
-     "effort_h": 6,
-     "criticality": 0.106
-    },
-    {
-     "id": "T05",
-     "name": "Outsourced parts (Ti/IN625 blanks, mount rings, waterjet, bladders, CNC fittings)",
-     "group": "WP2 Procurement",
-     "skill": "P",
-     "depends_on": [
-      "T02"
-     ],
-     "start": "2027-02-26",
-     "finish_p10": "2027-04-08",
-     "finish_p50": "2027-04-30",
-     "finish_p80": "2027-05-18",
-     "det_start": "2027-02-18",
-     "det_finish": "2027-04-15",
-     "effort_h": 30,
-     "criticality": 0.001
-    },
-    {
-     "id": "T06",
-     "name": "COTS avionics, FPV, servos, gear order and delivery",
-     "group": "WP2 Procurement",
-     "skill": "E",
-     "depends_on": [
-      "T02"
-     ],
-     "start": "2027-02-26",
-     "finish_p10": "2027-03-27",
-     "finish_p50": "2027-04-19",
-     "finish_p80": "2027-05-08",
-     "det_start": "2027-02-18",
-     "det_finish": "2027-03-30",
-     "effort_h": 12,
-     "criticality": 0.0
-    },
-    {
-     "id": "T07",
-     "name": "Rig Phase A materials order and delivery",
-     "group": "WP2 Procurement",
-     "skill": "P",
-     "depends_on": [
-      "T02"
-     ],
-     "start": "2027-02-26",
-     "finish_p10": "2027-03-19",
-     "finish_p50": "2027-04-07",
-     "finish_p80": "2027-04-23",
-     "det_start": "2027-02-18",
-     "det_finish": "2027-03-26",
-     "effort_h": 10,
-     "criticality": 0.372
-    },
-    {
-     "id": "T08",
-     "name": "Supersonic airspace route and hosting-range agreement, legal opinion",
-     "group": "WP3 Regulatory",
-     "skill": "E",
-     "depends_on": [
-      "T01"
-     ],
-     "start": "2027-01-11",
-     "finish_p10": "2027-07-09",
-     "finish_p50": "2027-09-27",
-     "finish_p80": "2027-12-08",
-     "det_start": "2027-01-11",
-     "det_finish": "2027-08-21",
-     "effort_h": 120,
-     "criticality": 0.0
-    },
-    {
-     "id": "T08a",
-     "name": "Local turbine test site, insurance, subsonic flight approvals",
-     "group": "WP3 Regulatory",
-     "skill": "E",
-     "depends_on": [
-      "T01"
-     ],
-     "start": "2027-01-11",
-     "finish_p10": "2027-03-12",
-     "finish_p50": "2027-03-27",
-     "finish_p80": "2027-04-08",
-     "det_start": "2027-01-11",
-     "det_finish": "2027-03-17",
-     "effort_h": 40,
-     "criticality": 0.0
-    },
-    {
-     "id": "T10",
-     "name": "Shop set-up: oven, vacuum, freezer, thermocouple map",
-     "group": "WP4 Tooling",
-     "skill": "S",
-     "depends_on": [
-      "T02"
-     ],
-     "start": "2027-02-26",
-     "finish_p10": "2027-03-14",
-     "finish_p50": "2027-04-07",
-     "finish_p80": "2027-05-02",
-     "det_start": "2027-02-18",
-     "det_finish": "2027-03-22",
-     "effort_h": 117,
-     "criticality": 0.506
-    },
-    {
-     "id": "T11",
-     "name": "Molds and jigs: wing, canard, fins, fuselage zones, duct mandrel",
-     "group": "WP4 Tooling",
-     "skill": "S",
-     "depends_on": [
-      "T10"
-     ],
-     "start": "2027-04-09",
-     "finish_p10": "2027-05-10",
-     "finish_p50": "2027-06-28",
-     "finish_p80": "2027-08-07",
-     "det_start": "2027-03-22",
-     "det_finish": "2027-05-09",
-     "effort_h": 299,
-     "criticality": 0.155
-    },
-    {
-     "id": "T12",
-     "name": "Coupon build and test (skin allowables)",
-     "group": "WP4 Tooling",
-     "skill": "S",
-     "depends_on": [
-      "T04",
-      "T10"
-     ],
-     "start": "2027-04-09",
-     "finish_p10": "2027-05-13",
-     "finish_p50": "2027-07-17",
-     "finish_p80": "2027-09-18",
-     "det_start": "2027-03-22",
-     "det_finish": "2027-05-28",
-     "effort_h": 71,
-     "criticality": 0.457
-    },
-    {
-     "id": "T20",
-     "name": "Thrust rig Phase A build (pad, stand, DAQ, safety)",
-     "group": "WP5 Thrust rig",
-     "skill": "P",
-     "depends_on": [
-      "T07"
-     ],
-     "start": "2027-04-09",
-     "finish_p10": "2027-05-13",
-     "finish_p50": "2027-08-07",
-     "finish_p80": "2027-11-09",
-     "det_start": "2027-03-26",
-     "det_finish": "2027-06-30",
-     "effort_h": 208,
-     "criticality": 0.372
-    },
-    {
-     "id": "T21",
-     "name": "Rig Phase A engine runs, EGT offset, acceptance",
-     "group": "WP5 Thrust rig",
-     "skill": "P",
-     "depends_on": [
-      "T20",
-      "T03"
-     ],
-     "start": "2027-08-13",
-     "finish_p10": "2027-07-29",
-     "finish_p50": "2027-12-14",
-     "finish_p80": "2028-04-30",
-     "det_start": "2027-07-02",
-     "det_finish": "2027-11-23",
-     "effort_h": 66,
-     "criticality": 0.386
-    },
-    {
-     "id": "T24",
-     "name": "Afterburner module build and bench (hot flow, controls)",
-     "group": "WP6 Afterburner",
-     "skill": "P",
-     "depends_on": [
-      "T21"
-     ],
-     "start": "2027-12-17",
-     "finish_p10": "2027-11-17",
-     "finish_p50": "2028-06-08",
-     "finish_p80": "2028-11-07",
-     "det_start": "2027-11-25",
-     "det_finish": "2028-02-20",
-     "effort_h": 286,
-     "criticality": 0.024
-    },
-    {
-     "id": "T25",
-     "name": "Afterburner rig tests (20 s light-ups)",
-     "group": "WP6 Afterburner",
-     "skill": "P",
-     "depends_on": [
-      "T24"
-     ],
-     "start": "2028-06-08",
-     "finish_p10": "2028-03-07",
-     "finish_p50": "2028-08-29",
-     "finish_p80": "2029-01-29",
-     "det_start": "2028-02-21",
-     "det_finish": "2028-05-11",
-     "effort_h": 84,
-     "criticality": 0.024
-    },
-    {
-     "id": "T30",
-     "name": "Wing and canard build",
-     "group": "WP7 Airframe build",
-     "skill": "S",
-     "depends_on": [
-      "T11",
-      "T12",
-      "T05"
-     ],
-     "start": "2027-07-26",
-     "finish_p10": "2027-08-16",
-     "finish_p50": "2027-11-25",
-     "finish_p80": "2028-02-19",
-     "det_start": "2027-05-31",
-     "det_finish": "2027-10-04",
-     "effort_h": 195,
-     "criticality": 0.0
-    },
-    {
-     "id": "T31",
-     "name": "Fin and tip-fin build",
-     "group": "WP7 Airframe build",
-     "skill": "S",
-     "depends_on": [
-      "T11",
-      "T12"
-     ],
-     "start": "2027-07-26",
-     "finish_p10": "2027-09-12",
-     "finish_p50": "2028-01-10",
-     "finish_p80": "2028-04-22",
-     "det_start": "2027-05-31",
-     "det_finish": "2027-10-12",
-     "effort_h": 52,
-     "criticality": 0.156
-    },
-    {
-     "id": "T32",
-     "name": "Fuselage zones, duct liner, frames",
-     "group": "WP7 Airframe build",
-     "skill": "S",
-     "depends_on": [
-      "T11",
-      "T12",
-      "T05"
-     ],
-     "start": "2027-07-26",
-     "finish_p10": "2027-07-28",
-     "finish_p50": "2027-10-28",
-     "finish_p80": "2028-01-13",
-     "det_start": "2027-05-31",
-     "det_finish": "2027-09-03",
-     "effort_h": 212,
-     "criticality": 0.458
-    },
-    {
-     "id": "T33",
-     "name": "Hot section: aft tube, mounts, firewall, blankets",
-     "group": "WP7 Airframe build",
-     "skill": "P",
-     "depends_on": [
-      "T32",
-      "T05"
-     ],
-     "start": "2027-10-28",
-     "finish_p10": "2027-11-18",
-     "finish_p50": "2028-03-20",
-     "finish_p80": "2028-07-12",
-     "det_start": "2027-09-06",
-     "det_finish": "2027-12-16",
-     "effort_h": 78,
-     "criticality": 0.23
-    },
-    {
-     "id": "T34",
-     "name": "Fuel system: bladders, plumbing, leak test",
-     "group": "WP8 Systems",
-     "skill": "P",
-     "depends_on": [
-      "T32",
-      "T05"
-     ],
-     "start": "2027-10-28",
-     "finish_p10": "2027-11-18",
-     "finish_p50": "2028-03-20",
-     "finish_p80": "2028-07-15",
-     "det_start": "2027-09-06",
-     "det_finish": "2027-12-25",
-     "effort_h": 78,
-     "criticality": 0.228
-    },
-    {
-     "id": "T35",
-     "name": "Retractable gear bench build, cycling, drop test",
-     "group": "WP8 Systems",
-     "skill": "P",
-     "depends_on": [
-      "T06",
-      "T05"
-     ],
-     "start": "2027-05-03",
-     "finish_p10": "2027-10-25",
-     "finish_p50": "2028-02-11",
-     "finish_p80": "2028-05-17",
-     "det_start": "2027-04-15",
-     "det_finish": "2027-11-13",
-     "effort_h": 169,
-     "criticality": 0.0
-    },
-    {
-     "id": "T36",
-     "name": "Avionics: harness, flight-control firmware, SAS gains, FPV, HIL",
-     "group": "WP8 Systems",
-     "skill": "E",
-     "depends_on": [
-      "T06"
-     ],
-     "start": "2027-04-23",
-     "finish_p10": "2027-07-26",
-     "finish_p50": "2027-10-18",
-     "finish_p80": "2028-01-12",
-     "det_start": "2027-04-01",
-     "det_finish": "2027-08-13",
-     "effort_h": 320,
-     "criticality": 0.0
-    },
-    {
-     "id": "T37",
-     "name": "Structural proof tests (wing, fin, aft tube)",
-     "group": "WP9 Ground test",
-     "skill": "S",
-     "depends_on": [
-      "T30",
-      "T31",
-      "T32"
-     ],
-     "start": "2028-01-10",
-     "finish_p10": "2027-10-30",
-     "finish_p50": "2028-03-01",
-     "finish_p80": "2028-06-30",
-     "det_start": "2027-10-14",
-     "det_finish": "2027-12-07",
-     "effort_h": 124,
-     "criticality": 0.156
-    },
-    {
-     "id": "T40",
-     "name": "Integration: engine, fuel, avionics, gear, thermal, rigging",
-     "group": "WP9 Ground test",
-     "skill": "P",
-     "depends_on": [
-      "T37",
-      "T33",
-      "T34",
-      "T35",
-      "T36",
-      "T21"
-     ],
-     "start": "2028-04-07",
-     "finish_p10": "2028-01-19",
-     "finish_p50": "2028-06-14",
-     "finish_p80": "2028-11-02",
-     "det_start": "2027-12-27",
-     "det_finish": "2028-03-24",
-     "effort_h": 312,
-     "criticality": 0.976
-    },
-    {
-     "id": "T41",
-     "name": "Weigh, CG, GVT, servo frequency response",
-     "group": "WP9 Ground test",
-     "skill": "E",
-     "depends_on": [
-      "T40"
-     ],
-     "start": "2028-06-16",
-     "finish_p10": "2028-02-26",
-     "finish_p50": "2028-08-07",
-     "finish_p80": "2029-01-02",
-     "det_start": "2028-03-27",
-     "det_finish": "2028-04-23",
-     "effort_h": 140,
-     "criticality": 0.976
-    },
-    {
-     "id": "T42",
-     "name": "Taxi, brake, retract, engine-in-airframe ground runs",
-     "group": "WP9 Ground test",
-     "skill": "P",
-     "depends_on": [
-      "T41"
-     ],
-     "start": "2028-08-07",
-     "finish_p10": "2028-03-14",
-     "finish_p50": "2028-08-28",
-     "finish_p80": "2029-01-29",
-     "det_start": "2028-04-24",
-     "det_finish": "2028-05-06",
-     "effort_h": 78,
-     "criticality": 0.976
-    },
-    {
-     "id": "T43",
-     "name": "Flight readiness and range safety review",
-     "group": "WP9 Ground test",
-     "skill": "E",
-     "depends_on": [
-      "T42",
-      "T08a"
-     ],
-     "start": "2028-08-31",
-     "finish_p10": "2028-03-23",
-     "finish_p50": "2028-09-11",
-     "finish_p80": "2029-02-13",
-     "det_start": "2028-05-08",
-     "det_finish": "2028-05-14",
-     "effort_h": 40,
-     "criticality": 0.976
-    },
-    {
-     "id": "T50",
-     "name": "Flight test campaign S0-S7: taxi to dash build-up (campaign Monte-Carlo)",
-     "group": "WP10 Flight test",
-     "skill": "P",
-     "depends_on": [
-      "T43",
-      "T25"
-     ],
-     "start": "2028-09-11",
-     "finish_p10": "2028-08-13",
-     "finish_p50": "2029-04-21",
-     "finish_p80": "2029-10-25",
-     "det_start": "2028-05-15",
-     "det_finish": "2029-01-18",
-     "effort_h": 380,
-     "criticality": 1.0
-    },
-    {
-     "id": "T51n",
-     "name": "Give Boom the 30-day notice; schedule witnesses and range",
-     "group": "WP10 Flight test",
-     "skill": "E",
-     "depends_on": [
-      "T50"
-     ],
-     "start": "2029-04-23",
-     "finish_p10": "2028-09-25",
-     "finish_p50": "2029-06-04",
-     "finish_p80": "2029-12-10",
+     "start": "2029-07-13",
+     "finish_p10": "2029-10-03",
+     "finish_p50": "2030-07-19",
+     "finish_p80": "2031-03-26",
      "det_start": "2029-01-18",
-     "det_finish": "2029-02-25",
+     "det_finish": "2030-01-29",
+     "effort_h": 537,
+     "criticality": 1.0
+    },
+    {
+     "id": "T51n",
+     "name": "Give Boom the 30-day notice; schedule witnesses and range",
+     "group": "WP10 Flight test",
+     "skill": "E",
+     "depends_on": [
+      "T50"
+     ],
+     "start": "2030-07-22",
+     "finish_p10": "2029-11-16",
+     "finish_p50": "2030-09-01",
+     "finish_p80": "2031-05-11",
+     "det_start": "2030-01-31",
+     "det_finish": "2030-03-10",
      "effort_h": 6,
      "criticality": 1.0
     },
@@ -1727,12 +1886,12 @@
       "T50",
       "T51n"
      ],
-     "start": "2029-06-04",
-     "finish_p10": "2028-10-05",
-     "finish_p50": "2029-06-15",
-     "finish_p80": "2029-12-24",
-     "det_start": "2029-02-26",
-     "det_finish": "2029-03-05",
+     "start": "2030-09-02",
+     "finish_p10": "2029-11-30",
+     "finish_p50": "2030-09-20",
+     "finish_p80": "2031-05-30",
+     "det_start": "2030-03-11",
+     "det_finish": "2030-03-18",
      "effort_h": 0,
      "criticality": 1.0
     }
@@ -1740,57 +1899,69 @@
    "milestones": [
     {
      "name": "Design release (drawings, BOM, POs)",
-     "p10": "2027-02-11",
-     "p50": "2027-02-23",
-     "p80": "2027-03-10"
+     "p10": "2027-02-25",
+     "p50": "2027-03-14",
+     "p80": "2027-04-01"
     },
     {
      "name": "Engine on hand",
-     "p10": "2027-05-13",
-     "p50": "2027-06-17",
-     "p80": "2027-07-17"
+     "p10": "2027-05-28",
+     "p50": "2027-07-05",
+     "p80": "2027-08-05"
     },
     {
      "name": "Rig Phase A complete, engine accepted",
-     "p10": "2027-07-29",
-     "p50": "2027-12-14",
-     "p80": "2028-04-30"
+     "p10": "2027-06-23",
+     "p50": "2027-08-11",
+     "p80": "2027-09-19"
+    },
+    {
+     "name": "Gate A: burner bench decision",
+     "p10": "2027-11-28",
+     "p50": "2028-03-12",
+     "p80": "2028-06-06"
+    },
+    {
+     "name": "Gate B: rating test decision",
+     "p10": "2028-03-09",
+     "p50": "2028-07-04",
+     "p80": "2028-10-03"
     },
     {
      "name": "Airframe structures proof-tested",
-     "p10": "2027-10-30",
-     "p50": "2028-03-01",
-     "p80": "2028-06-30"
+     "p10": "2028-07-06",
+     "p50": "2029-01-08",
+     "p80": "2029-07-09"
     },
     {
      "name": "Ground tests complete, aircraft ready",
-     "p10": "2028-03-23",
-     "p50": "2028-09-11",
-     "p80": "2029-02-13"
+     "p10": "2028-11-12",
+     "p50": "2029-07-11",
+     "p80": "2030-02-25"
     },
     {
      "name": "Flight campaign through dash build-up (S0-S7)",
-     "p10": "2028-08-13",
-     "p50": "2029-04-21",
-     "p80": "2029-10-25"
+     "p10": "2029-10-03",
+     "p50": "2030-07-19",
+     "p80": "2031-03-26"
     },
     {
      "name": "Boom attempt flown or program ended",
-     "p10": "2028-10-05",
-     "p50": "2029-06-15",
-     "p80": "2029-12-24"
+     "p10": "2028-02-10",
+     "p50": "2030-07-01",
+     "p80": "2031-04-07"
     }
    ],
    "total_cost_usd": {
-    "p10": 134568.74025580016,
-    "p50": 158846.6314960329,
-    "p80": 176970.62584233307
+    "p10": 129238.8612795547,
+    "p50": 281935.68488803576,
+    "p80": 316348.189890293
    }
   },
-  "A-F": {
-   "name": "Afterburner, full test, 2 airframes",
+  "G-F3": {
+   "name": "Rev G.0, full test, 3 airframes",
    "start": "2026-12-28",
-   "p_success": 0.4603333333333333,
+   "p_success": 0.305,
    "tasks": [
     {
      "id": "T01",
@@ -1816,11 +1987,11 @@
       "T01"
      ],
      "start": "2027-01-11",
-     "finish_p10": "2027-02-19",
-     "finish_p50": "2027-03-05",
-     "finish_p80": "2027-03-21",
+     "finish_p10": "2027-02-25",
+     "finish_p50": "2027-03-14",
+     "finish_p80": "2027-04-01",
      "det_start": "2027-01-11",
-     "det_finish": "2027-02-25",
+     "det_finish": "2027-03-06",
      "effort_h": 60,
      "criticality": 1.0
     },
@@ -1832,14 +2003,14 @@
      "depends_on": [
       "T02"
      ],
-     "start": "2027-03-08",
-     "finish_p10": "2027-05-23",
-     "finish_p50": "2027-06-28",
-     "finish_p80": "2027-07-30",
-     "det_start": "2027-02-26",
-     "det_finish": "2027-05-23",
+     "start": "2027-03-15",
+     "finish_p10": "2027-05-29",
+     "finish_p50": "2027-07-06",
+     "finish_p80": "2027-08-05",
+     "det_start": "2027-03-08",
+     "det_finish": "2027-06-03",
      "effort_h": 8,
-     "criticality": 0.002
+     "criticality": 0.484
     },
     {
      "id": "T04",
@@ -1849,14 +2020,14 @@
      "depends_on": [
       "T02"
      ],
-     "start": "2027-03-08",
-     "finish_p10": "2027-03-23",
-     "finish_p50": "2027-04-10",
-     "finish_p80": "2027-04-28",
-     "det_start": "2027-02-26",
-     "det_finish": "2027-03-24",
+     "start": "2027-03-15",
+     "finish_p10": "2027-03-30",
+     "finish_p50": "2027-04-19",
+     "finish_p80": "2027-05-09",
+     "det_start": "2027-03-08",
+     "det_finish": "2027-04-06",
      "effort_h": 10,
-     "criticality": 0.085
+     "criticality": 0.021
     },
     {
      "id": "T05",
@@ -1866,12 +2037,12 @@
      "depends_on": [
       "T02"
      ],
-     "start": "2027-03-08",
-     "finish_p10": "2027-04-18",
-     "finish_p50": "2027-05-13",
-     "finish_p80": "2027-06-01",
-     "det_start": "2027-02-26",
-     "det_finish": "2027-04-24",
+     "start": "2027-03-15",
+     "finish_p10": "2027-04-26",
+     "finish_p50": "2027-05-22",
+     "finish_p80": "2027-06-13",
+     "det_start": "2027-03-08",
+     "det_finish": "2027-05-06",
      "effort_h": 40,
      "criticality": 0.0
     },
@@ -1883,12 +2054,12 @@
      "depends_on": [
       "T02"
      ],
-     "start": "2027-03-08",
-     "finish_p10": "2027-04-08",
-     "finish_p50": "2027-05-03",
-     "finish_p80": "2027-05-24",
-     "det_start": "2027-02-26",
-     "det_finish": "2027-04-11",
+     "start": "2027-03-15",
+     "finish_p10": "2027-04-14",
+     "finish_p50": "2027-05-12",
+     "finish_p80": "2027-06-05",
+     "det_start": "2027-03-08",
+     "det_finish": "2027-04-25",
      "effort_h": 16,
      "criticality": 0.0
     },
@@ -1900,31 +2071,14 @@
      "depends_on": [
       "T02"
      ],
-     "start": "2027-03-08",
-     "finish_p10": "2027-03-28",
-     "finish_p50": "2027-04-19",
-     "finish_p80": "2027-05-09",
-     "det_start": "2027-02-26",
-     "det_finish": "2027-04-05",
+     "start": "2027-03-15",
+     "finish_p10": "2027-03-31",
+     "finish_p50": "2027-04-23",
+     "finish_p80": "2027-05-13",
+     "det_start": "2027-03-08",
+     "det_finish": "2027-04-09",
      "effort_h": 10,
-     "criticality": 0.382
-    },
-    {
-     "id": "T07b",
-     "name": "Phase B air-supply booking and plenum parts",
-     "group": "WP2 Procurement",
-     "skill": "P",
-     "depends_on": [
-      "T02"
-     ],
-     "start": "2027-03-08",
-     "finish_p10": "2027-04-15",
-     "finish_p50": "2027-05-07",
-     "finish_p80": "2027-05-29",
-     "det_start": "2027-02-26",
-     "det_finish": "2027-04-20",
-     "effort_h": 10,
-     "criticality": 0.0
+     "criticality": 0.194
     },
     {
      "id": "T08",
@@ -1935,12 +2089,12 @@
       "T01"
      ],
      "start": "2027-01-11",
-     "finish_p10": "2027-07-25",
-     "finish_p50": "2027-10-14",
-     "finish_p80": "2027-12-26",
+     "finish_p10": "2027-08-08",
+     "finish_p50": "2027-10-28",
+     "finish_p80": "2028-01-09",
      "det_start": "2027-01-11",
-     "det_finish": "2027-09-03",
-     "effort_h": 180,
+     "det_finish": "2027-09-16",
+     "effort_h": 240,
      "criticality": 0.0
     },
     {
@@ -1952,7 +2106,7 @@
       "T01"
      ],
      "start": "2027-01-11",
-     "finish_p10": "2027-03-12",
+     "finish_p10": "2027-03-13",
      "finish_p50": "2027-03-27",
      "finish_p80": "2027-04-08",
      "det_start": "2027-01-11",
@@ -1968,14 +2122,14 @@
      "depends_on": [
       "T02"
      ],
-     "start": "2027-03-08",
-     "finish_p10": "2027-03-25",
-     "finish_p50": "2027-04-20",
-     "finish_p80": "2027-05-18",
-     "det_start": "2027-02-26",
-     "det_finish": "2027-04-01",
+     "start": "2027-03-15",
+     "finish_p10": "2027-04-01",
+     "finish_p50": "2027-05-06",
+     "finish_p80": "2027-06-21",
+     "det_start": "2027-03-08",
+     "det_finish": "2027-04-17",
      "effort_h": 117,
-     "criticality": 0.531
+     "criticality": 0.301
     },
     {
      "id": "T11",
@@ -1985,14 +2139,14 @@
      "depends_on": [
       "T10"
      ],
-     "start": "2027-04-23",
-     "finish_p10": "2027-05-19",
-     "finish_p50": "2027-07-08",
-     "finish_p80": "2027-08-23",
-     "det_start": "2027-04-01",
-     "det_finish": "2027-05-19",
+     "start": "2027-05-10",
+     "finish_p10": "2027-06-23",
+     "finish_p50": "2027-12-12",
+     "finish_p80": "2028-04-14",
+     "det_start": "2027-04-19",
+     "det_finish": "2027-11-24",
      "effort_h": 299,
-     "criticality": 0.182
+     "criticality": 0.076
     },
     {
      "id": "T12",
@@ -2003,14 +2157,14 @@
       "T04",
       "T10"
      ],
-     "start": "2027-04-23",
-     "finish_p10": "2027-06-02",
-     "finish_p50": "2027-07-23",
-     "finish_p80": "2027-09-11",
-     "det_start": "2027-04-01",
-     "det_finish": "2027-06-20",
+     "start": "2027-05-07",
+     "finish_p10": "2027-07-04",
+     "finish_p50": "2027-12-20",
+     "finish_p80": "2028-05-04",
+     "det_start": "2027-04-19",
+     "det_finish": "2028-01-13",
      "effort_h": 128,
-     "criticality": 0.434
+     "criticality": 0.246
     },
     {
      "id": "T20",
@@ -2020,14 +2174,14 @@
      "depends_on": [
       "T07"
      ],
-     "start": "2027-04-23",
-     "finish_p10": "2027-06-04",
-     "finish_p50": "2027-11-23",
-     "finish_p80": "2028-04-20",
-     "det_start": "2027-04-05",
-     "det_finish": "2027-11-02",
+     "start": "2027-04-26",
+     "finish_p10": "2027-05-16",
+     "finish_p50": "2027-06-20",
+     "finish_p80": "2027-07-24",
+     "det_start": "2027-04-09",
+     "det_finish": "2027-05-24",
      "effort_h": 208,
-     "criticality": 0.382
+     "criticality": 0.194
     },
     {
      "id": "T21",
@@ -2038,83 +2192,84 @@
       "T20",
       "T03"
      ],
-     "start": "2027-11-25",
-     "finish_p10": "2027-09-14",
-     "finish_p50": "2028-04-26",
-     "finish_p80": "2028-10-03",
-     "det_start": "2027-11-05",
-     "det_finish": "2028-02-17",
+     "start": "2027-07-16",
+     "finish_p10": "2027-06-22",
+     "finish_p50": "2027-08-10",
+     "finish_p80": "2027-09-17",
+     "det_start": "2027-06-04",
+     "det_finish": "2027-06-24",
      "effort_h": 66,
-     "criticality": 0.384
-    },
-    {
-     "id": "T22",
-     "name": "Rig Phase B plenum build",
-     "group": "WP5 Thrust rig",
-     "skill": "P",
-     "depends_on": [
-      "T21",
-      "T07b"
-     ],
-     "start": "2028-04-27",
-     "finish_p10": "2028-10-28",
-     "finish_p50": "2029-06-19",
-     "finish_p80": "2030-01-27",
-     "det_start": "2028-02-17",
-     "det_finish": "2029-01-15",
-     "effort_h": 182,
-     "criticality": 0.0
-    },
-    {
-     "id": "T23",
-     "name": "Rig Phase B ram-air runs (M1.1 points)",
-     "group": "WP5 Thrust rig",
-     "skill": "P",
-     "depends_on": [
-      "T22"
-     ],
-     "start": "2029-06-21",
-     "finish_p10": "2028-11-07",
-     "finish_p50": "2029-07-03",
-     "finish_p80": "2030-02-11",
-     "det_start": "2029-01-15",
-     "det_finish": "2029-01-25",
-     "effort_h": 60,
-     "criticality": 0.0
+     "criticality": 0.678
     },
     {
      "id": "T24",
-     "name": "Afterburner module build and bench (hot flow, controls)",
-     "group": "WP6 Afterburner",
+     "name": "Dash reheat module design and build: film-cooled liner, flameholders, two-position nozzle, bench plumbing",
+     "group": "WP6 P550 dash reheat",
      "skill": "P",
      "depends_on": [
       "T21"
      ],
-     "start": "2028-04-27",
-     "finish_p10": "2028-03-26",
-     "finish_p50": "2028-10-21",
-     "finish_p80": "2029-05-11",
-     "det_start": "2028-02-17",
-     "det_finish": "2028-06-16",
-     "effort_h": 338,
-     "criticality": 0.015
+     "start": "2027-08-13",
+     "finish_p10": "2027-10-14",
+     "finish_p50": "2027-12-30",
+     "finish_p80": "2028-03-04",
+     "det_start": "2027-06-24",
+     "det_finish": "2027-10-11",
+     "effort_h": 494,
+     "criticality": 0.678
     },
     {
      "id": "T25",
-     "name": "Afterburner rig tests (20 s light-ups)",
-     "group": "WP6 Afterburner",
+     "name": "GATE A: throttled-inlet burner bench tests (light-off, stability map, gain, thermal, duty); go / amber / stop",
+     "group": "WP6 P550 dash reheat",
      "skill": "P",
      "depends_on": [
       "T24"
      ],
-     "start": "2028-10-23",
-     "finish_p10": "2028-07-11",
-     "finish_p50": "2029-02-01",
-     "finish_p80": "2029-08-13",
-     "det_start": "2028-06-16",
-     "det_finish": "2028-09-14",
-     "effort_h": 108,
-     "criticality": 0.015
+     "start": "2027-12-31",
+     "finish_p10": "2027-11-30",
+     "finish_p50": "2028-03-14",
+     "finish_p80": "2028-06-09",
+     "det_start": "2027-10-11",
+     "det_finish": "2027-12-03",
+     "effort_h": 212,
+     "criticality": 0.678
+    },
+    {
+     "id": "T26",
+     "name": "Own engine controller: two boards, firmware, bench with stock sensors on the stand engine",
+     "group": "WP6 P550 dash reheat",
+     "skill": "E",
+     "depends_on": [
+      "T21"
+     ],
+     "start": "2027-08-13",
+     "finish_p10": "2027-09-30",
+     "finish_p50": "2027-12-27",
+     "finish_p80": "2028-04-13",
+     "det_start": "2027-06-24",
+     "det_finish": "2027-10-15",
+     "effort_h": 292,
+     "criticality": 0.0
+    },
+    {
+     "id": "T27",
+     "name": "GATE B: stepped rating test on the sacrificial engine (+2/+4/+6 %), wheel check, borescope",
+     "group": "WP6 P550 dash reheat",
+     "skill": "P",
+     "depends_on": [
+      "T26",
+      "T25",
+      "T03"
+     ],
+     "start": "2028-03-27",
+     "finish_p10": "2028-03-12",
+     "finish_p50": "2028-07-07",
+     "finish_p80": "2028-10-15",
+     "det_start": "2027-12-06",
+     "det_finish": "2028-02-29",
+     "effort_h": 111,
+     "criticality": 0.0
     },
     {
      "id": "T30",
@@ -2124,15 +2279,16 @@
      "depends_on": [
       "T11",
       "T12",
-      "T05"
+      "T05",
+      "T25"
      ],
-     "start": "2027-08-02",
-     "finish_p10": "2027-10-01",
-     "finish_p50": "2028-01-16",
-     "finish_p80": "2028-04-19",
-     "det_start": "2027-06-21",
-     "det_finish": "2027-10-08",
-     "effort_h": 332,
+     "start": "2028-04-07",
+     "finish_p10": "2028-05-17",
+     "finish_p50": "2028-10-21",
+     "finish_p80": "2029-03-18",
+     "det_start": "2028-01-14",
+     "det_finish": "2028-06-16",
+     "effort_h": 468,
      "criticality": 0.0
     },
     {
@@ -2142,16 +2298,17 @@
      "skill": "S",
      "depends_on": [
       "T11",
-      "T12"
+      "T12",
+      "T25"
      ],
-     "start": "2027-08-02",
-     "finish_p10": "2027-12-04",
-     "finish_p50": "2028-04-25",
-     "finish_p80": "2028-08-24",
-     "det_start": "2027-06-21",
-     "det_finish": "2027-12-23",
-     "effort_h": 88,
-     "criticality": 0.005
+     "start": "2028-04-07",
+     "finish_p10": "2028-07-06",
+     "finish_p50": "2029-01-01",
+     "finish_p80": "2029-06-24",
+     "det_start": "2028-01-14",
+     "det_finish": "2028-08-17",
+     "effort_h": 125,
+     "criticality": 0.183
     },
     {
      "id": "T32",
@@ -2161,16 +2318,17 @@
      "depends_on": [
       "T11",
       "T12",
-      "T05"
+      "T05",
+      "T25"
      ],
-     "start": "2027-08-02",
-     "finish_p10": "2027-08-30",
-     "finish_p50": "2027-12-01",
-     "finish_p80": "2028-02-22",
-     "det_start": "2027-06-21",
-     "det_finish": "2027-08-17",
-     "effort_h": 360,
-     "criticality": 0.612
+     "start": "2028-04-07",
+     "finish_p10": "2028-03-22",
+     "finish_p50": "2028-08-11",
+     "finish_p80": "2028-12-16",
+     "det_start": "2028-01-14",
+     "det_finish": "2028-04-03",
+     "effort_h": 508,
+     "criticality": 0.817
     },
     {
      "id": "T33",
@@ -2181,14 +2339,14 @@
       "T32",
       "T05"
      ],
-     "start": "2027-12-03",
-     "finish_p10": "2028-02-23",
-     "finish_p50": "2028-07-27",
-     "finish_p80": "2028-12-16",
-     "det_start": "2027-08-19",
-     "det_finish": "2028-03-29",
-     "effort_h": 104,
-     "criticality": 0.055
+     "start": "2028-08-14",
+     "finish_p10": "2028-08-17",
+     "finish_p50": "2029-03-13",
+     "finish_p80": "2029-09-30",
+     "det_start": "2028-04-07",
+     "det_finish": "2028-11-05",
+     "effort_h": 130,
+     "criticality": 0.004
     },
     {
      "id": "T34",
@@ -2199,14 +2357,14 @@
       "T32",
       "T05"
      ],
-     "start": "2027-12-03",
-     "finish_p10": "2028-03-07",
-     "finish_p50": "2028-08-16",
-     "finish_p80": "2029-01-08",
-     "det_start": "2027-08-19",
-     "det_finish": "2028-04-08",
-     "effort_h": 91,
-     "criticality": 0.557
+     "start": "2028-08-14",
+     "finish_p10": "2028-09-14",
+     "finish_p50": "2029-04-17",
+     "finish_p80": "2029-11-21",
+     "det_start": "2028-04-07",
+     "det_finish": "2028-11-16",
+     "effort_h": 104,
+     "criticality": 0.813
     },
     {
      "id": "T35",
@@ -2217,12 +2375,12 @@
       "T06",
       "T05"
      ],
-     "start": "2027-05-17",
-     "finish_p10": "2028-01-13",
-     "finish_p50": "2028-05-24",
-     "finish_p80": "2028-09-23",
-     "det_start": "2027-04-26",
-     "det_finish": "2028-02-10",
+     "start": "2027-05-27",
+     "finish_p10": "2028-04-09",
+     "finish_p50": "2029-02-06",
+     "finish_p80": "2029-08-29",
+     "det_start": "2027-05-07",
+     "det_finish": "2028-09-23",
      "effort_h": 221,
      "criticality": 0.0
     },
@@ -2234,12 +2392,12 @@
      "depends_on": [
       "T06"
      ],
-     "start": "2027-05-03",
-     "finish_p10": "2027-09-11",
-     "finish_p50": "2028-01-24",
-     "finish_p80": "2028-06-03",
-     "det_start": "2027-04-12",
-     "det_finish": "2028-01-01",
+     "start": "2027-05-13",
+     "finish_p10": "2028-02-18",
+     "finish_p50": "2028-12-08",
+     "finish_p80": "2029-06-19",
+     "det_start": "2027-04-26",
+     "det_finish": "2028-08-12",
      "effort_h": 380,
      "criticality": 0.0
     },
@@ -2253,14 +2411,14 @@
       "T31",
       "T32"
      ],
-     "start": "2028-04-27",
-     "finish_p10": "2028-01-27",
-     "finish_p50": "2028-06-24",
-     "finish_p80": "2028-11-12",
-     "det_start": "2027-12-23",
-     "det_finish": "2028-03-12",
+     "start": "2029-01-01",
+     "finish_p10": "2028-08-29",
+     "finish_p50": "2029-03-21",
+     "finish_p80": "2029-10-16",
+     "det_start": "2028-08-17",
+     "det_finish": "2028-10-16",
      "effort_h": 179,
-     "criticality": 0.005
+     "criticality": 0.183
     },
     {
      "id": "T40",
@@ -2273,16 +2431,17 @@
       "T34",
       "T35",
       "T36",
-      "T21"
+      "T21",
+      "T27"
      ],
-     "start": "2028-08-21",
-     "finish_p10": "2028-04-29",
-     "finish_p50": "2028-10-29",
-     "finish_p80": "2029-04-13",
-     "det_start": "2028-04-10",
-     "det_finish": "2028-07-17",
+     "start": "2029-04-23",
+     "finish_p10": "2028-11-03",
+     "finish_p50": "2029-06-24",
+     "finish_p80": "2030-02-14",
+     "det_start": "2028-11-17",
+     "det_finish": "2029-01-05",
      "effort_h": 312,
-     "criticality": 0.985
+     "criticality": 1.0
     },
     {
      "id": "T41",
@@ -2292,14 +2451,14 @@
      "depends_on": [
       "T40"
      ],
-     "start": "2028-10-30",
-     "finish_p10": "2028-06-25",
-     "finish_p50": "2029-01-03",
-     "finish_p80": "2029-07-09",
-     "det_start": "2028-07-17",
-     "det_finish": "2028-08-22",
+     "start": "2029-06-25",
+     "finish_p10": "2028-12-07",
+     "finish_p50": "2029-08-14",
+     "finish_p80": "2030-04-12",
+     "det_start": "2029-01-08",
+     "det_finish": "2029-02-13",
      "effort_h": 196,
-     "criticality": 0.985
+     "criticality": 1.0
     },
     {
      "id": "T42",
@@ -2309,14 +2468,14 @@
      "depends_on": [
       "T41"
      ],
-     "start": "2029-01-04",
-     "finish_p10": "2028-07-13",
-     "finish_p50": "2029-02-02",
-     "finish_p80": "2029-08-14",
-     "det_start": "2028-08-25",
-     "det_finish": "2028-09-14",
+     "start": "2029-08-16",
+     "finish_p10": "2028-12-25",
+     "finish_p50": "2029-09-06",
+     "finish_p80": "2030-05-10",
+     "det_start": "2029-02-15",
+     "det_finish": "2029-03-04",
      "effort_h": 104,
-     "criticality": 0.985
+     "criticality": 1.0
     },
     {
      "id": "T43",
@@ -2327,14 +2486,14 @@
       "T42",
       "T08a"
      ],
-     "start": "2029-02-03",
-     "finish_p10": "2028-07-28",
-     "finish_p50": "2029-02-19",
-     "finish_p80": "2029-08-31",
-     "det_start": "2028-09-14",
-     "det_finish": "2028-09-22",
+     "start": "2029-09-07",
+     "finish_p10": "2029-01-01",
+     "finish_p50": "2029-09-17",
+     "finish_p80": "2030-05-23",
+     "det_start": "2029-03-05",
+     "det_finish": "2029-03-13",
      "effort_h": 50,
-     "criticality": 0.985
+     "criticality": 1.0
     },
     {
      "id": "T50",
@@ -2342,16 +2501,15 @@
      "group": "WP10 Flight test",
      "skill": "P",
      "depends_on": [
-      "T43",
-      "T25"
+      "T43"
      ],
-     "start": "2029-02-23",
-     "finish_p10": "2029-06-10",
-     "finish_p50": "2030-03-06",
-     "finish_p80": "2030-10-17",
-     "det_start": "2028-09-25",
-     "det_finish": "2029-10-03",
-     "effort_h": 513,
+     "start": "2029-09-19",
+     "finish_p10": "2030-02-15",
+     "finish_p50": "2031-01-06",
+     "finish_p80": "2031-11-05",
+     "det_start": "2029-03-15",
+     "det_finish": "2030-06-12",
+     "effort_h": 594,
      "criticality": 1.0
     },
     {
@@ -2362,12 +2520,12 @@
      "depends_on": [
       "T50"
      ],
-     "start": "2030-03-08",
-     "finish_p10": "2029-07-24",
-     "finish_p50": "2030-04-19",
-     "finish_p80": "2030-11-30",
-     "det_start": "2029-10-05",
-     "det_finish": "2029-11-11",
+     "start": "2031-01-08",
+     "finish_p10": "2030-03-31",
+     "finish_p50": "2031-02-19",
+     "finish_p80": "2031-12-22",
+     "det_start": "2030-06-14",
+     "det_finish": "2030-07-21",
      "effort_h": 6,
      "criticality": 1.0
     },
@@ -2380,12 +2538,12 @@
       "T50",
       "T51n"
      ],
-     "start": "2030-04-22",
-     "finish_p10": "2029-08-10",
-     "finish_p50": "2030-05-10",
-     "finish_p80": "2030-12-23",
-     "det_start": "2029-11-12",
-     "det_finish": "2029-12-02",
+     "start": "2031-02-21",
+     "finish_p10": "2030-04-19",
+     "finish_p50": "2031-03-13",
+     "finish_p80": "2032-01-15",
+     "det_start": "2030-07-22",
+     "det_finish": "2030-08-11",
      "effort_h": 20,
      "criticality": 1.0
     }
@@ -2393,51 +2551,63 @@
    "milestones": [
     {
      "name": "Design release (drawings, BOM, POs)",
-     "p10": "2027-02-19",
-     "p50": "2027-03-05",
-     "p80": "2027-03-21"
+     "p10": "2027-02-25",
+     "p50": "2027-03-14",
+     "p80": "2027-04-01"
     },
     {
      "name": "Engine on hand",
-     "p10": "2027-05-23",
-     "p50": "2027-06-28",
-     "p80": "2027-07-30"
+     "p10": "2027-05-29",
+     "p50": "2027-07-06",
+     "p80": "2027-08-05"
     },
     {
      "name": "Rig Phase A complete, engine accepted",
-     "p10": "2027-09-14",
-     "p50": "2028-04-26",
-     "p80": "2028-10-03"
+     "p10": "2027-06-22",
+     "p50": "2027-08-10",
+     "p80": "2027-09-17"
+    },
+    {
+     "name": "Gate A: burner bench decision",
+     "p10": "2027-11-30",
+     "p50": "2028-03-14",
+     "p80": "2028-06-09"
+    },
+    {
+     "name": "Gate B: rating test decision",
+     "p10": "2028-03-12",
+     "p50": "2028-07-07",
+     "p80": "2028-10-15"
     },
     {
      "name": "Airframe structures proof-tested",
-     "p10": "2028-01-27",
-     "p50": "2028-06-24",
-     "p80": "2028-11-12"
+     "p10": "2028-08-29",
+     "p50": "2029-03-21",
+     "p80": "2029-10-16"
     },
     {
      "name": "Ground tests complete, aircraft ready",
-     "p10": "2028-07-28",
-     "p50": "2029-02-19",
-     "p80": "2029-08-31"
+     "p10": "2029-01-01",
+     "p50": "2029-09-17",
+     "p80": "2030-05-23"
     },
     {
      "name": "Flight campaign through dash build-up (S0-S7)",
-     "p10": "2029-06-10",
-     "p50": "2030-03-06",
-     "p80": "2030-10-17"
+     "p10": "2030-02-15",
+     "p50": "2031-01-06",
+     "p80": "2031-11-05"
     },
     {
      "name": "Boom attempt flown or program ended",
-     "p10": "2029-08-10",
-     "p50": "2030-05-10",
-     "p80": "2030-12-23"
+     "p10": "2028-02-12",
+     "p50": "2030-12-13",
+     "p80": "2031-11-17"
     }
    ],
    "total_cost_usd": {
-    "p10": 198252.40896145473,
-    "p50": 227343.81608312976,
-    "p80": 249894.46476527845
+    "p10": 131069.88617306712,
+    "p50": 310094.1608398113,
+    "p80": 347636.2304219917
    }
   }
  }

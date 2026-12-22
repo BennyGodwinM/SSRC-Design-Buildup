@@ -1,9 +1,13 @@
-"""Cost and schedule model: deterministic evaluator + Monte-Carlo (incl. flight-test campaign) + sensitivity.  Used by build_cost.py.
+"""Rev G.0 (P550 + dash reheat, gates A and B as probabilistic branches).  Cost and schedule model: deterministic evaluator + Monte-Carlo (incl. flight-test campaign) + sensitivity.  Used by build_cost.py.
 Configuration cfg = (T, ab, A): test level 'L'/'F', afterburner flag, number of airframe sets built up front."""
 import math, numpy as np
 from data import *
 
 SCEN = {}
+def derive(p):
+    p["g_rate"] = min(1.0, p["g_r4"]+p["g_r0"])
+    p["pdash"] = PDASH_G*(1-(1-AMBER_X)*p["g_amber"])*(1-(1-R4_X)*p["g_r4"])*(1-(1-R0_X)*p["g_r0"])
+    return p
 def active(cfg):
     T, ab, A = cfg; ts = []
     for t in TASKS:
@@ -40,6 +44,7 @@ def nominal_cost(cfg, ab=None):
 
 # ---------------------------------------------------------------- flight-test campaign (port of flighttest_f/mc.py, PR #89)
 def campaign(rng, p, A):
+    derive(p); capable = rng.random() < p["pdash"]; fails7 = 0
     flights = 0; losses = 0; weeks = 0.0; af = A; stage = 0; need = [s[1] for s in STAGES]; cur = list(need); t_s8 = None; f_s8 = None; eng = 0
     wk_per_flight = 1.0/(p["rate"]*p["fpd"])
     while True:
@@ -54,7 +59,12 @@ def campaign(rng, p, A):
                 if af <= 0:
                     return dict(flights=flights, losses=losses, weeks=weeks, ok=False, pre_weeks=weeks if t_s8 is None else t_s8, pre_flights=flights if f_s8 is None else f_s8, eng=eng)
                 weeks += p["rebuild_wk"]; cur = [max(1, int(math.ceil(n*RETEST_FRAC))) for n in need]; stage = 0 if stage == 0 else 1; broke = True; break
-            ok = (rng.random() < min(1.0, P_DASH*p["thrust_f"])) if stage >= 7 else (rng.random() > min(0.9, pr*p["repeat_mult"]))
+            if stage >= 7:
+                ok = capable and rng.random() < P_DASH
+                if not capable:
+                    fails7 += 1
+                    if fails7 >= 3: return dict(flights=flights, losses=losses, weeks=weeks, ok=False, pre_weeks=weeks, pre_flights=flights, eng=eng)
+            else: ok = rng.random() > min(0.9, pr*p["repeat_mult"])
             if ok: succ += 1
         if broke: continue
         weeks += REVIEW_WK
@@ -67,7 +77,7 @@ def camp_pack(c, p):
     return dict(pre_weeks=c["pre_weeks"], s8_weeks=max(0.0, c["weeks"]-c["pre_weeks"]), pre_days=pre_days, s8_days=s8_days, losses=c["losses"], eng=c["eng"], ok=1.0 if c["ok"] else 0.0, flights=c["flights"], weeks=c["weeks"])
 _CAMP_CACHE = {}
 def camp_det(p, A, n=500):
-    key = (A, round(p["rate"], 4), round(p["fpd"], 4), round(p["loss_mult"], 4), round(p["repeat_mult"], 4), round(p["rebuild_wk"], 3), round(p["thrust_f"], 4), round(p["p_engloss"], 4))
+    key = (A, round(p["rate"], 4), round(p["fpd"], 4), round(p["loss_mult"], 4), round(p["repeat_mult"], 4), round(p["rebuild_wk"], 3), round(p["thrust_f"], 4), round(p["p_engloss"], 4), round(derive(p)["pdash"], 4))
     if key in _CAMP_CACHE: return _CAMP_CACHE[key]
     rng = np.random.default_rng(99); cs = [camp_pack(campaign(rng, p, A), p) for _ in range(n)]
     out = {k: float(np.median([c[k] for c in cs])) for k in cs[0]}
@@ -93,6 +103,8 @@ def cost_eval(p, cfg, weeks, noise=None):
     ev["Programme overhead"] = p["ovh"]*weeks
     for k, v in ev.items(): g[k] = v; tot += v
     return tot, g
+def stop_cost(g, p, weeks):
+    return sum(STOP_FRAC.get(k, 0.0)*v for k, v in g.items())+p["ovh"]*weeks
 
 # ---------------------------------------------------------------- schedule
 def wait_of(t, p):
@@ -122,6 +134,7 @@ def priorities(tasks, p):
     return pr
 
 def simulate(p, cfg, dt=0.5):
+    derive(p)
     tasks = active(cfg); byid = {t["id"]: t for t in tasks}
     pr = priorities(tasks, p); order = sorted(tasks, key=lambda t: (-(1 if t.get("post") else 0), -pr[t["id"]]))
     rem = {t["id"]: task_effort(t, p) for t in tasks}; wait = {t["id"]: wait_of(t, p) for t in tasks}
@@ -161,37 +174,43 @@ def simulate(p, cfg, dt=0.5):
 
 # ---------------------------------------------------------------- parameters
 def tri_q(lo, mo, hi, q, n=60000):
-    rng = np.random.default_rng(11); return float(np.quantile(rng.triangular(lo, mo, hi, n), q))
+    rng = np.random.default_rng(11)
+    if hi <= lo: return mo
+    return float(np.quantile(rng.triangular(lo, mo, hi, n), q))
 def base_p(cfg):
-    p = {k: v[1] for k, v in DIST.items()}; p.update(EVENTS)
-    if not cfg[1]: p["p_abloss"] = 0.0
+    p = {k: v[1] for k, v in DIST.items()}; p.update(EVENTS); p["g_stop"] = 0.0   # modal run is conditional on passing gate A; the stop branch is reported separately
+    derive(p)
     p["camp"] = camp_det(p, cfg[2]); return p
 def evaluate(p, cfg):
-    p = dict(p); p["camp"] = camp_det(p, cfg[2]); s = simulate(p, cfg); c, g = cost_eval(p, cfg, s["end"]); return s, c, g, p["camp"]
+    p = derive(dict(p)); p["camp"] = camp_det(p, cfg[2]); s = simulate(p, cfg); c, g = cost_eval(p, cfg, s["end"]); return s, c, g, p["camp"]
 def sample_p(rng, cfg):
-    p = {k: rng.triangular(v[0], v[1], v[2]) for k, v in DIST.items()}
+    p = {k: (rng.triangular(v[0], v[1], v[2]) if v[2] > v[0] else v[1]) for k, v in DIST.items()}
     for k, v in EVENTS.items():
-        if k != "p_engloss": p[k] = 1.0 if rng.random() < v else 0.0
+        if k not in ("p_engloss", "g_stop", "g_amber", "g_r4", "g_r0"): p[k] = 1.0 if rng.random() < v else 0.0
     p["p_engloss"] = EVENTS["p_engloss"]
-    if not cfg[1]: p["p_abloss"] = 0.0
+    u = rng.random(); p["g_stop"] = 1.0 if u < EVENTS["g_stop"] else 0.0; p["g_amber"] = 1.0 if EVENTS["g_stop"] <= u < EVENTS["g_stop"]+EVENTS["g_amber"] else 0.0
+    u = rng.random(); p["g_r0"] = 1.0 if u < EVENTS["g_r0"] else 0.0; p["g_r4"] = 1.0 if EVENTS["g_r0"] <= u < EVENTS["g_r0"]+EVENTS["g_r4"] else 0.0; derive(p)
     for t in TASKS: p["_n_"+t["id"]] = rng.triangular(0.9, 1.0, 1.25)
     c = campaign(rng, p, cfg[2]); p["camp"] = camp_pack(c, p); return p
 
-MILESTONES = {"Design release (drawings, BOM, POs)": ["T02"], "Engine on hand": ["T03"], "Rig Phase A complete, engine accepted": ["T21"], "Airframe structures proof-tested": ["T37"],
+MILESTONES = {"Design release (drawings, BOM, POs)": ["T02"], "Engine on hand": ["T03"], "Rig Phase A complete, engine accepted": ["T21"], "Gate A: burner bench decision": ["T25"], "Gate B: rating test decision": ["T27"], "Airframe structures proof-tested": ["T37"],
               "Ground tests complete, aircraft ready": ["T43"], "Flight campaign through dash build-up (S0-S7)": ["T50"], "Boom attempt flown or program ended": ["T52"]}
 def run_mc(cfg, n=1500, seed=5):
     rng = np.random.default_rng(seed); keys = list(DIST)+list(EVENTS); X = np.zeros((n, len(keys)))
-    cost = np.zeros(n); end = np.zeros(n); hrs = np.zeros(n); ok = np.zeros(n); flights = np.zeros(n); losses = np.zeros(n)
+    cost = np.zeros(n); end = np.zeros(n); hrs = np.zeros(n); ok = np.zeros(n); flights = np.zeros(n); losses = np.zeros(n); stop = np.zeros(n)
     milestones = {m: np.zeros(n) for m in MILESTONES}; tf = {}; tready = {}; crit = {}; teff = {}; nb = len(bom_active(cfg[1]))
     for j in range(n):
         p = sample_p(rng, cfg); noise = rng.triangular(0.9, 1.0, 1.15, nb)
-        s = simulate(p, cfg); c, g = cost_eval(p, cfg, s["end"], noise)
+        s = simulate(p, cfg); c, g = cost_eval(p, cfg, s["end"], noise); stop[j] = p["g_stop"]
+        if p["g_stop"] > 0.5:
+            tstop = s["fin"]["T25"]; c = stop_cost(g, p, tstop); s = dict(s, end=tstop, effort={i: v for i, v in s["effort"].items() if s["fin"][i] <= tstop}); p["camp"] = dict(p["camp"], ok=0.0, flights=0, losses=0)
+            s["fin"] = {i: v for i, v in s["fin"].items() if v <= tstop}
         X[j] = [p[k] for k in keys]; cost[j] = c; end[j] = s["end"]; hrs[j] = sum(s["effort"].values()); ok[j] = p["camp"]["ok"]; flights[j] = p["camp"]["flights"]; losses[j] = p["camp"]["losses"]
-        for m, ids in MILESTONES.items(): milestones[m][j] = s["fin"][ids[0]] if ids[0] in s["fin"] else np.nan
+        for m, ids in MILESTONES.items(): milestones[m][j] = s["fin"][ids[0]] if ids[0] in s["fin"] else (s["end"] if ids[0] == "T52" else np.nan)
         for i, v in s["fin"].items(): tf.setdefault(i, []).append(v); tready.setdefault(i, []).append(s["ready"][i])
         for i, v in s["effort"].items(): teff.setdefault(i, []).append(v)
         for i in s["crit"]: crit[i] = crit.get(i, 0)+1
-    return dict(keys=keys, X=X, cost=cost, end=end, hours=hrs, ok=ok, flights=flights, losses=losses, ms=milestones, tf={k: np.array(v) for k, v in tf.items()}, tready={k: np.array(v) for k, v in tready.items()}, crit={k: v/n for k, v in crit.items()}, teff={k: np.array(v) for k, v in teff.items()}, n=n)
+    return dict(stop=stop, keys=keys, X=X, cost=cost, end=end, hours=hrs, ok=ok, flights=flights, losses=losses, ms=milestones, tf={k: np.array(v) for k, v in tf.items()}, tready={k: np.array(v) for k, v in tready.items()}, crit={k: v/n for k, v in crit.items()}, teff={k: np.array(v) for k, v in teff.items()}, n=n)
 def spearman(x, y):
     rx = np.argsort(np.argsort(x)); ry = np.argsort(np.argsort(y))
     if rx.std() == 0 or ry.std() == 0: return 0.0
@@ -199,12 +218,12 @@ def spearman(x, y):
 def tornado(cfg):
     p0 = base_p(cfg); s0, c0, _, k0 = evaluate(p0, cfg); rows = []
     for k in list(DIST)+list(EVENTS):
-        if k == "p_abloss" and not cfg[1]: continue
+        if k == "g_stop": continue
         res = []
         for q in ((0.1, 0.9) if k in DIST else (0, 1)):
             p = dict(p0)
             if k in DIST: p[k] = tri_q(*DIST[k][:3], q)
-            else: p[k] = min(1.0, p0[k]*(0.5 if q == 0 else 1.5))
+            else: p[k] = min(1.0, p0[k]*(0.5 if q == 0 else 1.5)); derive(p)
             s, c, _, kk = evaluate(p, cfg); res.append((p[k], c, s["end"], kk["ok"]))
         label = DIST[k][3] if k in DIST else "Probability: "+EVENT_DOC[k]
         rows.append(dict(key=k, label=label, lo_val=res[0][0], hi_val=res[1][0], cost_lo=res[0][1], cost_hi=res[1][1], end_lo=res[0][2], end_hi=res[1][2], ok_lo=res[0][3], ok_hi=res[1][3]))

@@ -27,3 +27,14 @@ Replace CLASS/ASSUMED rows with quotes (engine, Volz DA 15, hot tubes, air suppl
 - P(attempt flown) modal 24/54/73% for A=1/2/3 (matches PR #89); with rate uncertainty 19/44/63%. All per-flight rates ASSUMED. No common-cause failures modelled.
 - Sourced share (core, full level): 18 of 77 lines, 13.2% of value SOURCED; 38.1% CLASS; 48.7% ASSUMED (engine, flight ops, Volz, rig air supply).
 - Rebuild: `python3 cost/build_cost.py 3000` (~3.5 min, run in background) then `python3 cost/build_report.py`. results.json currently has modal_success injected by a one-off; a full rerun makes it native.
+
+## Update: Rev G.0 rebuild (2026-12-22)
+- Baseline is now Rev G.0 (6e808b9): one JetCat P550 + custom dash reheat, M1.05 at 8-9 km, wing 0.20 m2, ER-150 gear. Deliverables renamed SSRC1_RevG_Cost_Schedule.html / _Workbook.xlsx. Rev F.2 results kept in cost/out/results_F2.json (used for the comparison); the F.2 HTML/xlsx stay in /mnt/project-files/cost/.
+- Options now G-L (lean, 1 airframe), G-L2, G-F (full, 2 airframes, baseline), G-F3. Reheat is baseline (AB lines are core). Phase B ram-air rig dropped (throttled-inlet bench AB12 replaces it).
+- New BOM lines: P01b bench P550, P01c sacrificial P550 (used), AB12-AB15 (bench, burst shield, controller, bleed/nozzle), AV21-23 (long-range link, antenna tracker, beacons), F08 high-altitude ops, F04/F05 raised for 30,000 ft. P550 price $14k ASSUMED (dealer pages say price on request; P400-PRO-LN EUR 10,748 anchor).
+- New tasks: T24 reheat module build, T25 GATE A (burner bench), T26 own controller, T27 GATE B (rating test). Airframe build T30-T32 wait for T25; T40 waits for T27.
+- Gates are Bernoulli branches in model.sample_p / derive(): A go .45 / amber .35 / stop .20; B 6% .45 / 4% .30 / 0% .25; controller incompatibility .25. Base dash chance 0.76 (revg_mc), x0.9 amber, x0.93 4%, x0.45 0%. Dash capability is drawn once per campaign run (3 failed dash flights end it). Stop branch: program ends at T25 finish, cost = STOP_FRAC of group spend + overhead. ALL gate odds ASSUMED.
+- Results (G-F, 3000 runs): cost P50 $282k / P80 $316k; program over 2030-07 P50 / 2031-04 P80; P(attempt flown) 23%; P(stop at gate A) 20%. F.2 same model: $218k/$240k, 2030-03, 47%. Gate A P50 2028-03, gate B 2028-07.
+- Airframe trade (full): P(success) 10/22/31/38/41% for 1-5 sets (modal given gate A passed 15/34/44/52/56%); cost P50 $250k/$282k/$308k/$331k/$352k.
+- Shortening scenarios (scenarios.py) were NOT rerun for G.0; module is F.2-only. Rerun: python3 cost/build_cost.py 3000 (~6 min, background) then python3 cost/build_report.py.
+- Sourced share (all lines, full level): 19 of 98 lines, 10% of value SOURCED, 29% CLASS, 61% ASSUMED.

@@ -1,4 +1,4 @@
-"""Rev F program cost and schedule.  Run from repo root:  python3 cost/build_cost.py [n_mc]   then  python3 cost/build_report.py
+"""Rev G.0 program cost and schedule.  Run from repo root:  python3 cost/build_cost.py [n_mc]   then  python3 cost/build_report.py
 Writes cost/out/results.json, cost/out/schedule.json, cost/SSRC1_RevF_Cost_Schedule_Workbook.xlsx (live formulas)."""
 import json, os, sys, datetime
 import numpy as np
@@ -14,7 +14,7 @@ R = dict(start=START, n_mc=N, options={}, dist={k: dict(lo=v[0], mode=v[1], hi=v
 SCHED = {}
 def summarize(cfg, mc):
     ok = mc["ok"] > 0.5
-    o = dict(p_success=float(mc["ok"].mean()), flights_p50=pc(mc["flights"], 50), losses_mean=float(mc["losses"].mean()),
+    o = dict(p_stop=float(mc["stop"].mean()), p_success=float(mc["ok"].mean()), flights_p50=pc(mc["flights"], 50), losses_mean=float(mc["losses"].mean()),
         cost=dict(mean=float(mc["cost"].mean()), **{"p%d" % q: pc(mc["cost"], q) for q in (5, 10, 20, 50, 80, 90, 95)}),
         end=dict(mean=float(mc["end"].mean()), **{"p%d" % q: pc(mc["end"], q) for q in (5, 10, 20, 50, 80, 90, 95)}),
         hours=dict(**{"p%d" % q: pc(mc["hours"], q) for q in (10, 50, 80)}))
@@ -23,17 +23,16 @@ def summarize(cfg, mc):
     if ok.sum() > 10: o["end_given_success"] = dict(p50=pc(mc["end"][ok], 50), p80=pc(mc["end"][ok], 80), d50=date(pc(mc["end"][ok], 50)), d80=date(pc(mc["end"][ok], 80)))
     return o
 for oid, eng, lev, name, A in OPTS:
-    ab = eng == "A"; cfg = (lev, ab, A); p0 = M.base_p(cfg); s0, c0, g0, k0 = M.evaluate(p0, cfg)
+    ab = True; cfg = (lev, ab, A); p0 = M.base_p(cfg); s0, c0, g0, k0 = M.evaluate(p0, cfg)
     mc = M.run_mc(cfg, N, seed=5+len(R["options"])); bom_nom = sum(r[3] for r in M.nominal_cost(cfg))
     o = dict(name=name, engine=eng, level=lev, ab=ab, airframes=A, bom_nominal=bom_nom, det_cost=c0, det_end=s0["end"], det_groups=g0, camp_det=k0, **summarize(cfg, mc))
     o["hours"]["det"] = sum(s0["effort"].values()); o["hours"]["crew_det"] = sum(s0["hours"].values())
-    o["milestones"] = {m: {"det": s0["fin"][ids[0]], **{"p%d" % q: pc(mc["ms"][m], q) for q in (10, 50, 80)}} for m, ids in M.MILESTONES.items()}
+    o["milestones"] = {m: {"det": s0["fin"][ids[0]], **{"p%d" % q: float(np.nanpercentile(mc["ms"][m], q)) for q in (10, 50, 80)}} for m, ids in M.MILESTONES.items()}
     for m in o["milestones"]:
         for k in ("det", "p10", "p50", "p80"): o["milestones"][m][k+"_date"] = date(o["milestones"][m][k])
     o["crit_path"] = s0["crit"]; o["crit_index"] = mc["crit"]
     tn = M.tornado(cfg); o["tornado"] = tn; sp = []
     for j, k in enumerate(mc["keys"]):
-        if k == "p_abloss" and not ab: continue
         label = DIST[k][3] if k in DIST else "Event: "+EVENT_DOC[k]
         sp.append(dict(key=k, label=label, rho_cost=M.spearman(mc["X"][:, j], mc["cost"]), rho_end=M.spearman(mc["X"][:, j], mc["end"]), rho_ok=M.spearman(mc["X"][:, j], mc["ok"])))
     o["spearman"] = sp; sw = []
@@ -59,20 +58,21 @@ for oid, eng, lev, name, A in OPTS:
 R["airframe_trade"] = []
 for lev in LEVELS:
     for A in range(1, 6):
-        cfg = (lev, False, A); mc = M.run_mc(cfg, min(N, 2000), seed=40+A); o = summarize(cfg, mc); o.update(level=lev, airframes=A, det_cost=M.evaluate(M.base_p(cfg), cfg)[1])
+        cfg = (lev, True, A); mc = M.run_mc(cfg, min(N, 2000), seed=40+A); o = summarize(cfg, mc); o.update(level=lev, airframes=A, det_cost=M.evaluate(M.base_p(cfg), cfg)[1])
         R["airframe_trade"].append(o); print("trade", lev, A, "P(success) %.2f cost P50 %.0f cost/success %.0f end P50 %s" % (o["p_success"], o["cost"]["p50"], o["cost_per_success"], o["end"]["dates"]["p50"]), flush=True)
 def modal_success(A, n=4000):
-    p = M.base_p(("F", False, A)); rng = np.random.default_rng(3); cs = [M.campaign(rng, p, A) for _ in range(n)]
+    p = M.base_p(("F", True, A)); rng = np.random.default_rng(3); cs = [M.campaign(rng, p, A) for _ in range(n)]
     return float(np.mean([c["ok"] for c in cs])), float(np.median([c["flights"] for c in cs])), float(np.median([c["weeks"] for c in cs]))
 for o in R["airframe_trade"]: o["p_success_modal"], o["flights_modal"], o["weeks_modal"] = modal_success(o["airframes"])
-R["extras"] = dict(m12_rig=32000, labour_rate_shadow=35, ab_delta_cost={l: R["options"]["A-"+l]["cost"]["p50"]-R["options"]["D-"+l]["cost"]["p50"] for l in LEVELS}, ab_delta_wk={l: R["options"]["A-"+l]["end"]["p50"]-R["options"]["D-"+l]["end"]["p50"] for l in LEVELS})
-R["recommended"] = "D-F"
+R["extras"] = dict(m12_rig=32000, labour_rate_shadow=35)
+R["recommended"] = REC
 for oid, o in R["options"].items():
     SCHED[oid] = dict(name=o["name"], start=START, p_success=o["p_success"], tasks=[dict(id=t["id"], name=t["name"], group=t["wp"], skill=t["skill"], depends_on=t["preds"], start=date(t["s50"]), finish_p10=t["f10_date"], finish_p50=t["f50_date"], finish_p80=t["f80_date"],
         det_start=t["det_start_date"], det_finish=t["det_finish_date"], effort_h=round(t["effort_h"]), criticality=round(t["crit"], 3)) for t in o["tasks"]],
         milestones=[dict(name=m, p10=v["p10_date"], p50=v["p50_date"], p80=v["p80_date"]) for m, v in o["milestones"].items()], total_cost_usd=dict(p10=o["cost"]["p10"], p50=o["cost"]["p50"], p80=o["cost"]["p80"]))
 json.dump(dict(generated="2026-12-22", note="Dates from week 0 = %s. start = median ready date; finish = Monte-Carlo percentile; det_* = resource-levelled run at modal inputs. Flight campaign from flighttest_f/mc.py logic." % START, options=SCHED), open(os.path.join(OUT, "schedule.json"), "w"), indent=1)
-import scenarios; R["scenarios"] = scenarios.run(R, N)
+R["scenarios"] = []   # shortening plans not rerun for Rev G.0
+R["f2"] = json.load(open(os.path.join(OUT, "results_F2.json")))
 json.dump(R, open(os.path.join(OUT, "results.json"), "w"), indent=1, default=float)
 import build_xlsx; build_xlsx.build(R)
 print("saved")

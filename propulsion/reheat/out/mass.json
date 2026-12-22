@@ -1,0 +1,17 @@
+{
+ "items": {
+  "IN625 liner shell 0.3 mm, 0.65 m (replaces 0.50 kg dry shroud)": 0.7600536788238779,
+  "Ceramic fibre hot face 3 mm x 0.5 m (400 kg/m3, ASSUMED)": 0.26954864967800424,
+  "Flameholder (2 V-gutter rings, IN625 0.6 mm) + 3 struts": 0.1,
+  "Spray bar: 2 rings 1/4 in SS tube, 24 jets, feed tube": 0.1,
+  "Variable nozzle: 8 IN625 petals 0.4 mm, unison ring, hinges": 0.3,
+  "Linear actuator (Actuonix P16 class) + linkage": 0.14,
+  "Fuel pump + solenoid + 1.5 m AN-4 line + fittings": 0.45,
+  "Controller (Teensy-class), thermocouple amps, wiring": 0.08,
+  "Aft body +0.15 m: Ti skin 0.4 mm, frame, blanket, foil": 0.22
+ },
+ "gross": 2.419602328501882,
+ "net_vs_dry_shroud": 1.919602328501882,
+ "fuel_20s_kg": 0.7801053477123393,
+ "total_with_fuel": 2.699707676214221
+}

@@ -52,3 +52,5 @@ Rows are bill rows or levers. kg = saving against the E.6 bill (negative = adds 
 Net booked vs F.2 bill: +0.20 - 0.104 = +0.096 kg (about 27.62 kg nominal). Benny 2026-12-22: keep all requirements; flag over-weight, cut as parts are weighed.
 | O1 | Canard back to 0.045 m2 if six-DOF liftoff MC (rotation from ~50 kt, 113-116 kt liftoff, PR #80) and low-speed CFD confirm; also removes the added dash drag | -0.14 (bom rule) | structure/SAS/sixdof | OPPORTUNITY for Rev F.3; F.2 unchanged until both threads report |
 F.3 collect list: CFD drag totals, ER-150 confirmation, avionics A1-A3, structure deltas, O1, then re-run Monte-Carlo and sensitivity.
+| S2 | Structure deltas (PR #76 c96bb24): canard bearings/housings +0.068 (2x SKF 6000 per panel), fin angle channel + wrap strap +0.023, slip-joint 5-ply doubler +0.006 | +0.097 | structure | BOOKED for F.3 |
+Operating requirement (structure/propulsion): ground-run fan >= 25 m/s and 60 s starter cool-down are mandatory. Net booked vs F.2 bill now +0.096 + 0.097 = +0.193 kg (about 27.71 kg, 61.1 lb) before opportunity O1 (-0.14) and A3 (-0.194).

@@ -17,7 +17,7 @@ The CFD thread ran my first 2.7 m body in axisymmetric Euler at M 1.05, 9 km: 96
 | A6 nose ramp lengthened to start at 1.11 | +27 | +10 (no gain: it worsens SM 10 by 250 N) |
 | A7 thin wheel (21 cm^2), as A0 | +15 | +6 |
 | A8 thin wheel, axle +0.05, rear ramp 10:1 | +7 | +2.5 |
-Findings: the rear ramp is free to lengthen (nothing stows there) and is worth −4 N on the Euler basis at 10:1 and −6 N at 20:1; moving the plateau aft helps by another −2 to −3 N per 0.05 m; the front ramp must not start earlier.
+Findings: the rear ramp is free to lengthen (nothing stows there) and is worth −2 N on the Euler basis at 10:1 and −7 N at 20:1; moving the plateau aft helps by another −2 to −3 N per 0.05 m; the front ramp must not start earlier.
 
 **Axle shift against nose load and scrape.** Nose load = (x_axle − x_CG)/(x_axle − 0.45). With the gear thread's worst CG (nose load 18 % at 1.67 m, CG 1.45 m) the 20 % limit allows only +0.03 m; with the bill CG (full fuel 1.494 m) it allows +0.085 m (14.4 % at 1.67, 17.7 % at +0.05, 19.9 % at +0.085, 20.9 % at +0.10). Tail scrape improves with an aft axle: the fin-tip scrape angle goes from 14.9 to 16.0 deg at +0.05 m (clearance 0.19 m fixed), and the body scrape from 18.7 to 19.7 deg. So: **take +0.03 m for certain, +0.05 m if the stability thread confirms CG is not forward of about 1.46 m; otherwise use the A2 20:1 rear ramp with the axle at 1.67 m.** I did not recompute the tip-back angle (definition not in the gear files).
 

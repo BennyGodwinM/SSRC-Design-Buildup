@@ -1,6 +1,6 @@
 # SSRC-1: supersonic RC plane design buildup
 
-> **PROJECT PAUSED** by Benny on 2026-12-18 (21:09 PT) until Wednesday 2026-12-23. On Wednesday work resumes with new threads only; the old ones are not restarted. Hourly status refresh is stopped until then.
+> **RESTARTED** 2026-12-21 (20:00 PT) after the 2026-12-18 pause. New goal: a full, build-ready detailed design package with MTOW under 55 lb (25 kg) and plenty of margin. Wave 1 (nine workstreams, group "Rev F") is running; wave 2 (chapter reruns, manufacturing, flight test plan, report, deck, workbook, review site) is planned. Old threads stay closed; their open tasks are shown on hold. Status refreshed hourly.
 
 Design of a 25 kg (55 lb) air-breathing RC aircraft for the Boom Supersonic prize, taken from conceptual design to per-component design, test and flight. Chief engineer: Benny. Units: US customary with SI in parentheses in text; model code is SI.
 
@@ -11,35 +11,46 @@ Design of a 25 kg (55 lb) air-breathing RC aircraft for the Boom Supersonic priz
 ## Status snapshot
 
 <!-- BEGIN GENERATED:status -->
-Status date **2026-12-19** (data updated 2026-12-19T05:15Z). Baseline: SSRC-1 Rev E.4 (canard-delta, layout C, up/down tip fin pairs, 5 km / ~50 kPa dash limit): single JetCat P1000-class turbojet (1100 N / 247 lbf static), L 2.8 m (9.2 ft), mass 28.46 kg Rev E.6 baseline (25.72 kg best case with rail launch and levers L3-L5, 25.92 kg with dolly + skid) vs the 25.0 kg Boom rule and our 24.9 kg target, design point M1.1, test altitude 4-5 km (13-16 kft).
+Status date **2026-12-22** (data updated 2026-12-22T04:30Z). Baseline: SSRC-1 Rev E.6 (Rev F integration now closing mass; was Rev E.4) (canard-delta, layout C, up/down tip fin pairs, 5 km / ~50 kPa dash limit): single JetCat P1000-class turbojet (1100 N / 247 lbf static), L 2.8 m (9.2 ft), mass 28.46 kg Rev E.6 baseline (25.72 kg best case with rail launch and levers L3-L5, 25.92 kg with dolly + skid) vs the 25.0 kg Boom rule and our 24.9 kg target, design point M1.1, test altitude 4-5 km (13-16 kft).
 
-- Tasks: **33 of 62 done**, 16 in progress, 1 on hold, 11 planned, 1 cancelled. Mean completion 72 %.
-- Next milestone: **2027-01-16 Configuration frozen, models verified**.
+- Tasks: **33 of 77 done**, 10 in progress, 16 on hold, 17 planned, 1 cancelled. Mean completion 59 %.
+- Next milestone: **2026-12-30 Rev F baseline frozen: MTOW under 55 lb with margin (estimate)**.
 
 **Active now**
 
 | ID | Task | Status | % | Owner |
 |---|---|---|---|---|
 | T14 | Rev D: body-fitted aft-body CFD, aft-body and fin redesign, engine study | on-hold | 90 | Claude (thread: Cut aft-body drag and study engine thrust) |
-| T31 | Refined full-aircraft 3-D CFD (second order, trimmed fin) | in-progress | 50 | Claude |
-| T32 | S&C model: derivatives, trim, SAS design inputs | in-progress | 60 | Claude |
-| T33 | FEA rerun for all structures (wing moved, new loads) | in-progress | 45 | Claude |
-| T34 | Flutter: unsteady analysis and GVT plan | in-progress | 10 | Claude |
-| T38 | Six-DOF simulation and Monte-Carlo (current design) | in-progress | 30 | Claude |
+| T31 | Refined full-aircraft 3-D CFD (second order, trimmed fin) | on-hold | 50 | Claude |
+| T32 | S&C model: derivatives, trim, SAS design inputs | on-hold | 60 | Claude |
+| T33 | FEA rerun for all structures (wing moved, new loads) | on-hold | 45 | Claude |
+| T34 | Flutter: unsteady analysis and GVT plan | on-hold | 10 | Claude |
+| T38 | Six-DOF simulation and Monte-Carlo (current design) | on-hold | 30 | Claude |
 | T51 | Hourly status updates to Benny | in-progress | 10 | Claude (coordinator) |
-| T15 | Rev E: canard-delta configuration, wake, S&C, SAS, report | in-progress | 85 | Claude (thread: Develop canard-delta Rev E overnight) |
-| W03 | 3-D CFD of Rev E (canard-delta), second order | in-progress | 97 | Claude (CFD) |
-| W05 | Parametric aero model: drag polar, lift curve, wake (fast) | in-progress | 85 | Claude (aero) |
-| W07 | Inlet and nozzle: pitot inlet, duct, tail-cone envelope | in-progress | 80 | Claude (propulsion) |
-| W09 | Wing structure: FEA, skins, spars, loads | in-progress | 90 | Claude (structures) |
-| W15 | Avionics: flight computer, air data redundancy, telemetry, failsafe | in-progress | 90 | Claude (systems) |
-| W17 | OpenVSP master model and cross-linked parametric source | in-progress | 95 | Claude (CAD) |
-| W19 | Deliverables: Rev E report, deck, workbook, HTML review | in-progress | 95 | Claude (docs) |
-| W25 | Outboard tip fins vs centre fin: roll authority trade | in-progress | 95 | Claude (fin) |
-| W26 | Rev E.4 integration: tip-fin baseline, dash limit, chapter rebuild | in-progress | 85 | Claude (Rev E integration) |
+| T15 | Rev E: canard-delta configuration, wake, S&C, SAS, report | on-hold | 85 | Claude (thread: Develop canard-delta Rev E overnight) |
+| W03 | 3-D CFD of Rev E (canard-delta), second order | on-hold | 97 | Claude (CFD) |
+| W05 | Parametric aero model: drag polar, lift curve, wake (fast) | on-hold | 85 | Claude (aero) |
+| W07 | Inlet and nozzle: pitot inlet, duct, tail-cone envelope | on-hold | 80 | Claude (propulsion) |
+| W09 | Wing structure: FEA, skins, spars, loads | on-hold | 90 | Claude (structures) |
+| W15 | Avionics: flight computer, air data redundancy, telemetry, failsafe | on-hold | 90 | Claude (systems) |
+| W17 | OpenVSP master model and cross-linked parametric source | on-hold | 95 | Claude (CAD) |
+| W19 | Deliverables: Rev E report, deck, workbook, HTML review | on-hold | 95 | Claude (docs) |
+| W25 | Outboard tip fins vs centre fin: roll authority trade | on-hold | 95 | Claude (fin) |
+| W26 | Rev E.4 integration: tip-fin baseline, dash limit, chapter rebuild | on-hold | 85 | Claude (Rev E integration) |
+| F01 | Close mass under 55 lb as Rev F integration | in-progress | 5 | Claude (Rev F integration) |
+| F02 | Merge workstreams into one baseline | in-progress | 5 | Claude (integration) |
+| F03 | Lighten wing, fuselage and joints | in-progress | 5 | Claude (structures) |
+| F04 | Lighten avionics, servos and power | in-progress | 5 | Claude (systems) |
+| F05 | Choose lightest compliant gear and launch | in-progress | 5 | Claude (gear) |
+| F06 | Converge transonic and low-speed CFD | in-progress | 5 | Claude (CFD) |
+| F07 | Build six-DOF flight simulation | in-progress | 5 | Claude (flight dynamics) |
+| F08 | Build CAD assembly and drawing set | in-progress | 5 | Claude (CAD) |
+| F09 | Design thrust rig and engine tests | in-progress | 5 | Claude (propulsion) |
 
 **Decisions** (latest first)
 
+- 2026-12-22: Benny: finish line is build-ready (answer "yes"); find a way under 55 lb with plenty of margin rather than carry a pending waiver; hourly updates. (Benny)
+- 2026-12-21: Pause lifted early by Benny: full speed, as many threads as needed; new threads only (old ones stay closed). Goal: full detailed, build-ready design package. (Benny)
 - 2026-12-18: Pause lifted ('Restart at full swing'): 20 parallel Rev E workstreams launched. Gantt and README updated hourly. (Benny)
 - 2026-12-18: WITHDRAWN 2026-12-18: launch method alone cannot close the mass cap (replaced by D14). (Claude (withdrawn))
 - 2026-12-18: Open for Benny: manufacturing budget option (recommended Baseline, $74.1k cash / $99k P80, 36 weeks). Needs: engine quote, whether you own an oven, CNC and printer, and which test range. (Claude (pending Benny))
@@ -116,12 +127,14 @@ Interactive version: [Gantt chart](https://bennygodwinm.github.io/SSRC-Design-Bu
 | 2026-12-12 | Rev B: cap met, area-rule error found | done |
 | 2026-12-13 | Rev C fin accepted (PR #4 merged) | done |
 | 2026-12-13 | Layout C adopted for Rev E (Benny to confirm) | done |
+| 2026-12-13 | Rev E configuration frozen (canard-delta) | done |
+| 2026-12-30 | Rev F baseline frozen: MTOW under 55 lb with margin (estimate) | planned |
 | 2027-01-16 | Configuration frozen, models verified | planned |
+| 2027-01-16 | Rev E package complete (superseded by Rev F package, M12) | planned |
+| 2027-01-16 | Rev F build-ready package complete (estimate) | planned |
 | 2027-03-13 | Engine tests done: thrust margin confirmed or redesign | planned |
 | 2027-05-15 | Airframe ready for flight | planned |
 | 2027-06-30 | Supersonic flight attempt window closes (estimate) | planned |
-| 2026-12-13 | Rev E configuration frozen (canard-delta) | done |
-| 2027-01-16 | Rev E package complete (20 workstreams reviewed) | planned |
 
 **Requirements and research**
 
@@ -140,7 +153,7 @@ Interactive version: [Gantt chart](https://bennygodwinm.github.io/SSRC-Design-Bu
 | T12 | 3-D CFD and Monte-Carlo refresh | 2026-12-12 | 2026-12-12 | `██████████` 100 % | done | T11 | #3 |
 | T13 | Rev C: thin unswept fin, fin CFD scan, US units | 2026-12-12 | 2026-12-13 | `██████████` 100 % | done | T12 | #4 |
 | T14 | Rev D: body-fitted aft-body CFD, aft-body and fin redesign, engine study | 2026-12-13 | 2026-12-13 | `█████████░` 90 % | on-hold | T13 | #5 |
-| T15 | Rev E: canard-delta configuration, wake, S&C, SAS, report | 2026-12-13 | 2026-12-14 | `████████░░` 85 % | in-progress | T23 | - |
+| T15 | Rev E: canard-delta configuration, wake, S&C, SAS, report | 2026-12-13 | 2026-12-14 | `████████░░` 85 % | on-hold | T23 | - |
 
 **Configuration trade study**
 
@@ -156,14 +169,14 @@ Interactive version: [Gantt chart](https://bennygodwinm.github.io/SSRC-Design-Bu
 | ID | Task | Start | End | Progress | Status | Depends on | PRs |
 |---|---|---|---|---|---|---|---|
 | T30 | Rev E: freeze configuration, rebuild parametric models | 2026-12-13 | 2026-12-13 | `██████████` 100 % | done | T23 | - |
-| T31 | Refined full-aircraft 3-D CFD (second order, trimmed fin) | 2026-12-13 | 2026-12-30 | `█████░░░░░` 50 % | in-progress | T23 | - |
-| T32 | S&C model: derivatives, trim, SAS design inputs | 2026-12-13 | 2027-01-09 | `██████░░░░` 60 % | in-progress | T30 | - |
-| T33 | FEA rerun for all structures (wing moved, new loads) | 2026-12-13 | 2027-01-09 | `████░░░░░░` 45 % | in-progress | T30 | - |
-| T34 | Flutter: unsteady analysis and GVT plan | 2026-12-13 | 2027-01-23 | `█░░░░░░░░░` 10 % | in-progress | T33 | - |
+| T31 | Refined full-aircraft 3-D CFD (second order, trimmed fin) | 2026-12-13 | 2026-12-30 | `█████░░░░░` 50 % | on-hold | T23 | - |
+| T32 | S&C model: derivatives, trim, SAS design inputs | 2026-12-13 | 2027-01-09 | `██████░░░░` 60 % | on-hold | T30 | - |
+| T33 | FEA rerun for all structures (wing moved, new loads) | 2026-12-13 | 2027-01-09 | `████░░░░░░` 45 % | on-hold | T30 | - |
+| T34 | Flutter: unsteady analysis and GVT plan | 2026-12-13 | 2027-01-23 | `█░░░░░░░░░` 10 % | on-hold | T33 | - |
 | T35 | Engine installation: tail-cone envelope, heat shield, hot tailpipe | 2026-12-20 | 2027-01-16 | `░░░░░░░░░░` 0 % | planned | T23 | - |
 | T36 | Per-component drawings, interfaces and BOM | 2027-01-09 | 2027-02-20 | `░░░░░░░░░░` 0 % | planned | T32, T33, T35 | - |
 | T37 | Systems: avionics, SAS, air-data redundancy, failsafe, telemetry | 2027-01-16 | 2027-02-27 | `░░░░░░░░░░` 0 % | planned | T32 | - |
-| T38 | Six-DOF simulation and Monte-Carlo (current design) | 2026-12-13 | 2027-02-13 | `███░░░░░░░` 30 % | in-progress | T32, T31 | - |
+| T38 | Six-DOF simulation and Monte-Carlo (current design) | 2026-12-13 | 2027-02-13 | `███░░░░░░░` 30 % | on-hold | T32, T31 | - |
 | T39 | Verify FreeCAD, XFLR5 and OpenVSP model imports | 2026-12-26 | 2027-01-05 | `░░░░░░░░░░` 0 % | planned | T30 | - |
 
 **Test, build and flight**
@@ -183,7 +196,7 @@ Interactive version: [Gantt chart](https://bennygodwinm.github.io/SSRC-Design-Bu
 | ID | Task | Start | End | Progress | Status | Depends on | PRs |
 |---|---|---|---|---|---|---|---|
 | T50 | NASA NTRS-style report, deck, HTML review, workbook (per revision) | 2026-12-11 | 2026-12-13 | `██████████` 100 % | done | - | #1, #3, #4, #5 |
-| T51 | Hourly status updates to Benny | 2026-12-13 | 2026-12-20 | `█░░░░░░░░░` 10 % | in-progress | - | - |
+| T51 | Hourly status updates to Benny | 2026-12-13 | 2027-06-30 | `█░░░░░░░░░` 10 % | in-progress | - | - |
 | T52 | Gantt chart on GitHub Pages | 2026-12-13 | 2026-12-13 | `██████████` 100 % | done | - | - |
 | T53 | Final design report, deck and models (Rev E package) | 2027-02-20 | 2027-03-13 | `░░░░░░░░░░` 0 % | planned | T36, T38 | - |
 | T54 | README: project status and schedule (generated from schedule.json) | 2026-12-13 | 2026-12-13 | `██████████` 100 % | done | T52 | - |
@@ -194,31 +207,51 @@ Interactive version: [Gantt chart](https://bennygodwinm.github.io/SSRC-Design-Bu
 |---|---|---|---|---|---|---|---|
 | W01 | Stability and control: derivatives, trim, static margin vs Mach | 2026-12-18 | 2027-01-09 | `██████████` 100 % | done | T30 | #12 |
 | W02 | SAS: pitch SAS and yaw damper design, servo bandwidth | 2026-12-18 | 2027-01-16 | `██████████` 100 % | done | W01 | #38 |
-| W03 | 3-D CFD of Rev E (canard-delta), second order | 2026-12-18 | 2027-01-02 | `██████████` 97 % | in-progress | T30 | #34 |
+| W03 | 3-D CFD of Rev E (canard-delta), second order | 2026-12-18 | 2027-01-02 | `██████████` 97 % | on-hold | T30 | #34 |
 | W04 | DUST vortex-particle model and results | 2026-12-18 | 2027-01-09 | `██████████` 100 % | done | T30 | #20 |
-| W05 | Parametric aero model: drag polar, lift curve, wake (fast) | 2026-12-18 | 2027-01-02 | `████████░░` 85 % | in-progress | T30 | #30, #45 |
+| W05 | Parametric aero model: drag polar, lift curve, wake (fast) | 2026-12-18 | 2027-01-02 | `████████░░` 85 % | on-hold | T30 | #30, #45 |
 | W06 | Propulsion: engine model, thrust vs Mach and altitude | 2026-12-18 | 2027-01-09 | `██████████` 100 % | done | T30 | #18 |
-| W07 | Inlet and nozzle: pitot inlet, duct, tail-cone envelope | 2026-12-18 | 2027-01-16 | `████████░░` 80 % | in-progress | T30, W06 | #27 |
+| W07 | Inlet and nozzle: pitot inlet, duct, tail-cone envelope | 2026-12-18 | 2027-01-16 | `████████░░` 80 % | on-hold | T30, W06 | #27 |
 | W08 | Mass and CG: roll-up, margin recovery | 2026-12-18 | 2027-01-02 | `██████████` 100 % | done | T30 | #17 |
-| W09 | Wing structure: FEA, skins, spars, loads | 2026-12-18 | 2027-01-09 | `█████████░` 90 % | in-progress | T30 | #26, #43 |
+| W09 | Wing structure: FEA, skins, spars, loads | 2026-12-18 | 2027-01-09 | `█████████░` 90 % | on-hold | T30 | #26, #43 |
 | W10 | Canard structure: FEA, hinge moments, actuator loads | 2026-12-18 | 2027-01-09 | `██████████` 100 % | done | T30 | #35 |
 | W11 | Fuselage structure: FEA, inlet and engine mounts | 2026-12-18 | 2027-01-16 | `██████████` 100 % | done | T30, W07 | #23 |
 | W12 | Fin structure: FEA and flutter screen | 2026-12-18 | 2027-01-09 | `██████████` 100 % | done | T30 | #28 |
 | W13 | Flutter: unsteady analysis for wing, canard, fin | 2026-12-18 | 2027-01-23 | `██████████` 100 % | done | W09, W10, W12 | #24 |
 | W14 | Landing gear and launch: gear/skid, rail or cradle | 2026-12-18 | 2027-01-23 | `██████████` 100 % | done | T30 | #22 |
-| W15 | Avionics: flight computer, air data redundancy, telemetry, failsafe | 2026-12-18 | 2027-02-06 | `█████████░` 90 % | in-progress | W02 | #21, #39 |
+| W15 | Avionics: flight computer, air data redundancy, telemetry, failsafe | 2026-12-18 | 2027-02-06 | `█████████░` 90 % | on-hold | W02 | #21, #39 |
 | W16 | Fuel system: tanks, transfer for CG, feed to engine | 2026-12-18 | 2027-01-23 | `██████████` 100 % | done | W01, W06 | #25 |
-| W17 | OpenVSP master model and cross-linked parametric source | 2026-12-18 | 2027-01-09 | `██████████` 95 % | in-progress | T30 | #14, #32 |
+| W17 | OpenVSP master model and cross-linked parametric source | 2026-12-18 | 2027-01-09 | `██████████` 95 % | on-hold | T30 | #14, #32 |
 | W18 | Test plan: thrust rig, ground tests, flight cards | 2026-12-18 | 2027-01-30 | `██████████` 100 % | done | T30 | #19 |
-| W19 | Deliverables: Rev E report, deck, workbook, HTML review | 2026-12-18 | 2027-01-16 | `██████████` 95 % | in-progress | T30 | #15, #31 |
+| W19 | Deliverables: Rev E report, deck, workbook, HTML review | 2026-12-18 | 2027-01-16 | `██████████` 95 % | on-hold | T30 | #15, #31 |
 | W20 | Boom compliance: matrix, M&V protocol, 14 CFR path | 2026-12-18 | 2027-01-23 | `██████████` 100 % | done | T30 | #19 |
 | W21 | Mission fuel and performance | 2026-12-18 | 2027-01-09 | `██████████` 100 % | done | W06, W08 | #37 |
 | W22 | Flutter verification with doublet-lattice | 2026-12-18 | 2027-01-09 | `██████████` 100 % | done | W13 | #46 |
 | W23 | Structural joints and hot-zone fittings | 2026-12-18 | 2027-01-16 | `██████████` 100 % | done | W11, W09, W10, W12 | #41 |
 | W24 | Manufacturing plan, costed BOM and schedule | 2026-12-18 | 2026-12-18 | `██████████` 100 % | done | W17 | #33 |
-| W25 | Outboard tip fins vs centre fin: roll authority trade | 2026-12-18 | 2027-01-09 | `██████████` 95 % | in-progress | W12, W02 | #40 |
-| W26 | Rev E.4 integration: tip-fin baseline, dash limit, chapter rebuild | 2026-12-18 | 2026-12-20 | `████████░░` 85 % | in-progress | W25, W15, W09 | #12 |
+| W25 | Outboard tip fins vs centre fin: roll authority trade | 2026-12-18 | 2027-01-09 | `██████████` 95 % | on-hold | W12, W02 | #40 |
+| W26 | Rev E.4 integration: tip-fin baseline, dash limit, chapter rebuild | 2026-12-18 | 2026-12-20 | `████████░░` 85 % | on-hold | W25, W15, W09 | #12 |
 | W27 | Boom mass-cap clarification memo and draft waiver request | 2026-12-18 | 2026-12-18 | `██████████` 100 % | done | W20, W08 | #57 |
+
+**Rev F: build-ready package (restart 2026-12-21)**
+
+| ID | Task | Start | End | Progress | Status | Depends on | PRs |
+|---|---|---|---|---|---|---|---|
+| F01 | Close mass under 55 lb as Rev F integration | 2026-12-21 | 2026-12-26 | `░░░░░░░░░░` 5 % | in-progress | - | - |
+| F02 | Merge workstreams into one baseline | 2026-12-21 | 2026-12-24 | `░░░░░░░░░░` 5 % | in-progress | - | - |
+| F03 | Lighten wing, fuselage and joints | 2026-12-21 | 2026-12-26 | `░░░░░░░░░░` 5 % | in-progress | F01 | - |
+| F04 | Lighten avionics, servos and power | 2026-12-21 | 2026-12-26 | `░░░░░░░░░░` 5 % | in-progress | F01 | - |
+| F05 | Choose lightest compliant gear and launch | 2026-12-21 | 2026-12-26 | `░░░░░░░░░░` 5 % | in-progress | F01 | - |
+| F06 | Converge transonic and low-speed CFD | 2026-12-21 | 2026-12-30 | `░░░░░░░░░░` 5 % | in-progress | - | - |
+| F07 | Build six-DOF flight simulation | 2026-12-21 | 2026-12-31 | `░░░░░░░░░░` 5 % | in-progress | F06 | - |
+| F08 | Build CAD assembly and drawing set | 2026-12-21 | 2027-01-02 | `░░░░░░░░░░` 5 % | in-progress | F02 | - |
+| F09 | Design thrust rig and engine tests | 2026-12-21 | 2026-12-28 | `░░░░░░░░░░` 5 % | in-progress | - | - |
+| F10 | Chapter reruns on the frozen Rev F | 2026-12-31 | 2027-01-06 | `░░░░░░░░░░` 0 % | planned | F01, F02, F03, F04, F05, F06 | - |
+| F11 | Manufacturing and build procedures | 2027-01-02 | 2027-01-09 | `░░░░░░░░░░` 0 % | planned | F08, F10 | - |
+| F12 | Flight test plan | 2027-01-02 | 2027-01-09 | `░░░░░░░░░░` 0 % | planned | F07, F09, F10 | - |
+| F13 | Integrated report (NTRS style) | 2027-01-06 | 2027-01-13 | `░░░░░░░░░░` 0 % | planned | F10 | - |
+| F14 | Design review deck | 2027-01-09 | 2027-01-14 | `░░░░░░░░░░` 0 % | planned | F13 | - |
+| F15 | Workbook and interactive review site | 2027-01-09 | 2027-01-16 | `░░░░░░░░░░` 0 % | planned | F13, F11, F12 | - |
 
 **Risks**
 

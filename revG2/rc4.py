@@ -20,7 +20,7 @@ for i in ("Y06", "Y92", "Y95", "Y90", "Y20", "Y10"): aud[i] = (0.05, 0.05)
 MB = {"policy_F": mass({}), "audited": mass(aud)}
 out = dict(bill_ex_C01=float(m.sum()), mass={k: dict(growth=v[1], p50=float(np.median(v[0])), p80=float(np.percentile(v[0], 80)), p_le_25=float((v[0] <= 25).mean())) for k, v in MB.items()}, dash=[], joint=[])
 rey = {8000: .07, 9000: .12}; M = 1.05; mq = pf.m0-0.5*pf.fuel0
-CFG = [("A 6% rating", 0.06, 0.0, 0.0, 1.31), ("B R-lite 8%+Cv, k_BE 1.40", 0.08, 8.0, -0.15, 1.40), ("B2 R-lite, k_BE 1.34", 0.08, 8.0, -0.15, 1.34)]; KN = 1.24
+CFG = [("A 6% rating", 0.06, 0.0, 0.0, 1.31), ("B R-lite 8%+Cv, k_BE 1.40", 0.08, 8.0, -0.15, 1.40), ("B2 R-lite, k_BE 1.34", 0.08, 8.0, -0.15, 1.34)]; KN = float(os.environ.get('KN', 1.24)); DM0 = float(os.environ.get('DM0', 0.0)); TAG = os.environ.get('TAG', '')
 for h in (8000,):
     T, p, rho, a, mu = __import__("ssrc.aero", fromlist=["isa"]).isa(float(h)); A.h = float(h); D, c, q, CL = A.drag(M, mq*9.80665, float(h)); out.setdefault("D", {})[h] = float(D)
     F1 = np.array([f(M, h)["F"] for f in S["eng"]])*S["inst"]; ok = np.isfinite(F1)
@@ -33,8 +33,8 @@ for h in (8000,):
             F = Fb*(1-uu*rey[h]*1.3*rs)+dT; g = np.clip(np.random.default_rng(4).normal(1, .06, N), .5, None); dash = float((((F/Fref)/g)[ok] >= KN/kbe).mean())
             row = dict(h=h, cfg=nm, reynolds=case, D=float(D), F_med=float(np.median(F[ok])), TD=float(np.median(F[ok])/D), kBE=kbe, dash=dash); out["dash"].append(row)
             for mb, (x, G) in MB.items():
-                pm = float(((x+dm) <= 25).mean()); out["joint"].append(dict(h=h, cfg=nm, reynolds=case, basis=mb, p_mass=pm, dash=dash, joint=pm*dash*0.85*0.99*0.92))
-json.dump(out, open(os.path.join(R, "revG2", "out", "rc4.json"), "w"), indent=1)
+                pm = float(((x+dm+DM0) <= 25).mean()); out["joint"].append(dict(h=h, cfg=nm, reynolds=case, basis=mb, p_mass=pm, dash=dash, joint=pm*dash*0.85*0.99*0.92))
+json.dump(out, open(os.path.join(R, "revG2", "out", "rc4%s.json" % TAG), "w"), indent=1)
 print(out["mass"], out["D"])
 for j in out["joint"]:
     if j["reynolds"] == "mid": print(j["h"], j["cfg"], j["basis"], round(j["p_mass"], 2), round(j["dash"], 2), round(j["joint"], 2))

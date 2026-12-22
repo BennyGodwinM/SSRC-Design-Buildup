@@ -18,3 +18,18 @@ k_BE for R-lite beyond 1.34; F_ref = six-DOF deck; 9 km not rerun; the 4.49 kg f
 
 ## Dorsal fin comparison, rudder and approach damping
 Six-DOF: with the down fins out the elevons cannot restore dutch-roll damping; rudders on the up fins (30% chord) give damping 0.30 at dash but 0.04-0.07 on approach. A tip-fin system needs two rudder servos (already 0.166 kg in the fin system) and a dorsal fin one rudder and one servo (0.08 kg, in my 0.70 kg estimate). Approach damping: MIL-F-8785C (from memory, verify) Class I Cat C Level 1 wants zeta >= 0.08 and zeta*wn >= 0.15 rad/s; Level 2 zeta >= 0.02. 0.04-0.07 is Level 2 only; with a SAS and a pilot-in-the-loop on FPV, Level 2 is acceptable but Level 1 (0.08) should be the target. A dorsal fin of 0.07 m2 holds about equal Cn_r (dutch-roll damping at equal Cn_b), and its rudder works on the centreline with no tip-fin aeroelastic loss, so it does not make approach damping worse; it should be checked in six-DOF with the same SAS.
+
+## Correction (12:55Z): externals are OUTSIDE the 444 N / 510 N chain values
+The chain's 443.7 N (9 km) and 510.2 N (8 km) are clean-airframe values (calibrated to the clean CFD 440 N). Inside: body table, increment x1.87 (wing, canard, fins incl. the two down fins, junction), friction, base. Outside: fuel/shell growth +10 N, layout-L spine +15 N, main-gear fairing +15 N (Euler +4 N), tail +3-5 N, chute +0.5 N; the down-fin deletion (-9 N) is booked in mass (G10) but not in the chain drag. So k_now 1.24 in the table above was too low; rc4's k_now 1.24 case is the clean-airframe bound.
+| Case | Drag 9 km | k_now | Mass tank |
+|---|---|---|---|
+| Clean chain (rc4 table above) | 444 | 1.24 | 4.95 kg |
+| Optimistic: fairing +4, spine +5, tail +3, fuel growth +10, chute +0.5, down fins -9 | 457.5 | 1.28 | 5.0 kg |
+| Pessimistic: externals +45, down fins -9 | 480 (476-480) | 1.33 | 5.07 kg (6%), R-lite 4.91 |
+Joint, 8 km, mid Reynolds, policy / audited (dash in brackets):
+| Case | Optimistic k 1.28 | Pessimistic k 1.33 |
+|---|---|---|
+| 6% rating (k_BE 1.31) | 23 / 36% (dash 61%) | 15 / 23% (41%) |
+| R-lite, k_BE 1.40 | 36 / 53% (86%) | 30 / 45% (74%) |
+| R-lite, k_BE 1.34 | 30 / 45% (72%) | 21 / 32% (52%) |
+Reading: the 6% rating is past its break-even at k 1.33 (1.31) and the joint falls to 15-23%; R-lite keeps it at 30-45% only if its break-even is 1.40 (21-32% if 1.34). The R-lite break-even and the drag recovery levers (shaping, fin sweep, fairing) decide the answer. Use the pessimistic row as the booked case until the 3-D CFD of the fairing and spine lands.

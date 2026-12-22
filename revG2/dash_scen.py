@@ -10,8 +10,8 @@ from ssrc.performance import Perf
 from ssrc.engine import ENGINES, Engine
 P = load_E(); d = Design(P); pf = Perf(d); eng = d.engine; N = 400; S = draw(N, 11); p1000 = ENGINES["P1000"]; dry = Engine("d", 550, 0.93, 5.4, .1786, .416, .144, pr0=3.8)
 rey = {8000: .07, 9000: .12}; M = 1.05; m = pf.m0-0.5*pf.fuel0
-SC = [("CFD clean G.0", 440.0), ("+ placeholders: growth 10, chute 0.5, tail friction 3, layout L 15, main gear fairings 16 (nose blister 0) = +44.5", 484.5), ("+ down fins out -9", 475.5),
-      ("+ shaping -40 (drag study free items: area distribution, nose bevel, duct ramp)", 435.5), ("+ shaping -70 (incl. waisting, small items)", 405.5), ("+ thin-surface -20 % (-15)", 390.5), ("+ reheat 2100 K (+15 N thrust equiv, -15 N)", 375.5), ("+ reheat 2200 K (+32 N equiv, -32 N) instead", 358.5)]
+SC = [("CFD clean G.0", 440.0), ("+ placeholders: growth 10, chute 0.5, tail friction 3, layout L 15, main gear fairings O1 10 (nose blister 0) = +38.5", 478.5), ("+ down fins out -9", 469.5),
+      ("+ shaping -40 (drag study free items: area distribution, nose bevel, duct ramp)", 429.5), ("+ shaping -70 (incl. waisting, small items)", 399.5), ("+ thin-surface -20 % (-15)", 384.5), ("+ reheat 2100 K (+15 N thrust equiv, -15 N)", 369.5), ("+ reheat 2200 K (+32 N equiv, -32 N) instead", 352.5)]
 out = []
 for nm, D9 in SC:
     row = dict(case=nm, D9=D9)

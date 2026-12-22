@@ -51,21 +51,23 @@ for M, h in CONDS:
 def gen(F, m, pr0, d, L): return Engine("x", F, 1.65e-3*F, m, d, L, 0.14, pr0=pr0)
 base_cyc = {k: gen(1100, 12.5, 4.0, .234, .55).perf(k[0], k[1], install=1.0)[0] for k in CONDS}
 rng = np.random.default_rng(3); out = {"cands": [], "assump": dict(F2_MTOW=F2_MTOW, spiral=SPIRAL, fuel_f2=FUEL_F2, reheat_mass_net=1.92, reheat_fuel_20s=0.78)}
-def evaluate(c, reheat=False):
+def evaluate(c, reheat=False, rh_ratio=None, rh_mass=None, rh_fuel=None, rating=1.0, credit=True, tag=''):
     cid, lab, nn, Fe, me, acc, L, d, sfc, pr0, xs, av, src = c
     e = gen(Fe, me, pr0, d, L); mtot = nn*(me+acc)
     inst_g = INST_P1000*nn*(d/0.234)*0.9 if nn > 1 or d != 0.234 else INST_P1000
     fuel = FUEL_F2*sfc/SFC_REF if not ALT else FUEL_F2*(0.43*(nn*Fe/1100)*(1.0 if cid == 'P1000' else 1.1)+0.57*sfc/SFC_REF); dm = (mtot-11.0)+(inst_g-INST_P1000)
-    if reheat: dm += 1.92*(nn*Fe/1100)*(1+0.15*(nn-1)); fuel += 0.78*(nn*Fe/1100)
+    if reheat:
+        dm += rh_mass if rh_mass is not None else 1.92*(nn*Fe/1100)*(1+0.15*(nn-1)); fuel += rh_fuel if rh_fuel is not None else 0.78*(nn*Fe/1100)
     mtow = F2_MTOW+SPIRAL*(dm+(fuel-FUEL_F2))
     pack = {1: 1.0, 2: 0.82, 3: 0.78, 4: 0.76, 5: 0.74}.get(nn, 0.72); rb = np.sqrt(nn*np.pi*d*d/4/pack/np.pi)+0.045; rscale = max((rb/R0)**2, 0.85); dfac = 1.0 if os.environ.get("NO_BODY_PENALTY") else 1+0.55*(rscale-1)   # equivalent-area radius (area rule), ASSUMED packing
-    row = dict(id=cid+("+RH" if reheat else ""), label=lab+(" + dash reheat" if reheat else ""), n=nn, F_static=nn*Fe, m_engines=mtot, install_group=inst_g, fuel_kg=fuel, mtow=mtow, margin_25=25.0-mtow, TW=nn*Fe/mtot,
+    if not credit: dfac = max(dfac, 1.0)
+    row = dict(id=cid+("+RH" if reheat else "")+tag, label=lab+(" + dash reheat" if reheat else ""), n=nn, F_static=nn*Fe, m_engines=mtot, install_group=inst_g, fuel_kg=fuel, mtow=mtow, margin_25=25.0-mtow, TW=nn*Fe/mtot,
                L=L, d=d, sfc=sfc, bay_radius_scale=rscale, drag_factor=dfac, avail=av, source=src, td={}, p={})
     xr = rng.normal(1.0, 0.04 if xs == 0 else xs, n) if cid != "P1000" else np.ones(n)
     xr = np.clip(xr, 0.8, 1.2)
     for k in CONDS:
         r = nn*e.perf(k[0], k[1], install=1.0)[0]/base_cyc[k]    # n x thrust ratio vs P1000 generic cycle (each cycle is calibrated to its own static thrust)
-        F = F1000[k]*r*xr*0.99**(nn-1)*(RH.get(k, 1.3) if reheat else 1.0)
+        F = F1000[k]*r*xr*0.99**(nn-1)*((rh_ratio if rh_ratio else RH.get(k, 1.3)) if reheat else 1.0)*rating
         td = F/(D[k]*np.clip(rng.normal(1, 0.06, n), 0.5, None)*dfac); td = td[np.isfinite(td)]
         row["td"][f"{k[0]}_{k[1]}"] = [float(np.percentile(td, q)) for q in (10, 50, 90)]; row["p"][f"{k[0]}_{k[1]}"] = float((td >= 1).mean())
     return row
@@ -74,6 +76,12 @@ for c in C:
 RHC = {"P1000", "P550x2", "TJ40x3", "P400x3", "NIKE2", "P550x1"}
 for c in C:
     if c[0] in RHC: out["cands"].append(evaluate(c, reheat=True))
+if ALT:
+    P550 = [c for c in C if c[0] == "P550x1"][0]
+    for nm, rr, mass, fuel_, rat in (("A_theirs", 1.55, 1.25, 0.035*20, 1.10), ("B_45s", 1.55, 1.25, 0.035*45, 1.10), ("C_45s_x2dashes", 1.55, 1.25, 0.035*90, 1.10), ("D_45s_norating", 1.55, 1.25, 0.035*45, 1.0), ("E_45s_gain1.3", 1.30, 1.25, 0.035*45, 1.10)):
+        for cr in (False, True):
+            r = evaluate(P550, reheat=True, rh_ratio=rr, rh_mass=mass, rh_fuel=fuel_, rating=rat, credit=cr, tag=f"_{nm}_{'credit' if cr else 'nocredit'}"); out["cands"].append(r)
+            print(f"{r['id']:34s} MTOW={r['mtow']:5.2f} fuel={r['fuel_kg']:.2f} dash 6-10km:" + "/".join(f"{r['p'][f'1.1_{h}']:.2f}" for h in (6000,7000,8000,9000,10000)))
 # bounding case: how much thrust is needed for P(T/D>=1)=0.8 at M1.1, 4 km dry, and what would the engine weigh at the best T/W seen
 ks = np.linspace(0.5, 2.0, 91); k4 = (1.1, 8000) if ALT else (1.1, 4000)
 pk = [float(((lambda t: t[np.isfinite(t)])(F1000[k4]*k/(D[k4]*np.clip(rng.normal(1, .06, n), .5, None)))>=1).mean()) for k in ks]

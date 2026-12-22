@@ -26,3 +26,17 @@ Bill after G14 update: 23.92 kg. Basis F: policy growth 1.67 kg P50 24.94 P(<=25
 
 ## 11:25Z: R-lite credit caveat (afterburner thread)
 The static stand runs at nozzle pressure ratio about 1.15 against 3.3-3.9 in flight, so the nozzle Cv 0.99 (about +8 N of R-lite's +24 N) cannot be proven at Gate A; it stays unproven until a cold-flow nozzle test. R-lite credit in the dash tables therefore splits: rating 8 % +17 N (Gate B), nozzle Cv +8 N (unproven until cold-flow test). Without Cv the R-lite thrust gain is about +17 N; without the 8 % rating about +8 N; without both nothing. Risk 14 added to the G.2 list. Afterburner build pack and BOM: customengine/abm/buildpack ($32.6k, $40.7k with contingency; to enter the cost model).
+
+## 11:30Z: six-DOF dash criterion, fuel at CFD drag, expected k (six-DOF 10:34Z, G.0)
+Six-DOF time-domain result (reheat 446 N at 9 km, +10 % in the last 5 s, 15 s burn limit, cut at M1.06; k = transonic drag factor on the chain): k 1.00 closes with 8-10 s above M1.02; k 1.23 (CFD clean, 440/357) dry acceleration stalls at M0.97, reheat from about M0.9, 7.5 s above M1.02 at 8 km using the full 15 s (5.5 s at 9 km), fuel to end of dash 3.46 kg (+0.6 kg), peak q 27.9 kPa; k 1.34 does not close (max M 1.026); break-even at 8 km k about 1.25.
+**G.2 dash criterion: time above M1.02 >= 5 s within the 15 s burn limit from the six-DOF, alongside the static T/D >= 1 at M1.05.** The two are the same boundary at P50 thrust: 446 N / (1.25 x 357 N) = 1.0, so my static tables (drag in N at 9 km, T/D >= 1) already sit at the six-DOF break-even k = 1.25; the six-DOF adds (a) the 15 s limit and acceleration from M0.9 (the first-stall point), (b) a fuel penalty of about 2.6 kg per unit of k above 1.0 (0.6 kg at k 1.23, linear: ASSUMED), (c) a peak q check (27.9 kPa vs the 28 kPa cap).
+Expected k of the G.2 geometry (chain 357 N at 9 km): CFD clean 440 N k 1.23; + externals +45 N, down fins -9 N: 476 N, **k 1.33 (does not close)**; + shaping -40 N (area distribution, nose bevel, duct ramp): 436 N, k 1.22; shaping -70 N: 406 N, k 1.14; + thin-surface -15 N: 391 N, k 1.10.
+Tank growth with k (tank = burn + reserve; 5.0 kg was sized at the chain-drag P90): +0.86 kg at k 1.33, +0.57 at 1.22, +0.36 at 1.14, +0.26 at 1.10; MTOW rises by the same (bladder/skin +0.03-0.05), and 0.57 kg more fuel needs about 0.7 L, i.e. 1.4 mm more shell growth (+2-3 N): a circular penalty.
+| Scenario | D9 N | k | tank +kg | P(<=25 kg), policy / audited | dash 6 % rating / R-lite (mid, 9 km) | joint 6 % / R-lite, audited |
+|---|---:|---:|---:|---|---|---|
+| externals, fins out | 476 | 1.33 | 0.86 | 19 % / 35 % | 17 % / 42 % | 5 % / 13 % |
+| shaping -40 N | 436 | 1.22 | 0.57 | 29 % / 52 % | 49 % / 81 % | 22 % / 36 % |
+| shaping -70 N | 406 | 1.14 | 0.36 | 37 % / 63 % | 78 % / 96 % | 42 % / 52 % |
+| + thin-surface -15 N | 391 | 1.10 | 0.26 | 42 % / 68 % | 90 % / 99 % | 53 % / 58 % |
+| chain drag (reference) | 357 | 1.00 | 0 | 52 % / 78 % | | |
+(Joint = audited mass x dash x rig priors 0.86; dash from thrust_fix.json interpolated between its drag rows; R-lite counts +8 N nozzle Cv which is unproven; policy-growth joints are about 0.6 of the audited ones. Files revG2/out/k_fuel.json, thrust_fix.json.) **The fuel-at-CFD-drag penalty reduces every joint by 5-10 points compared with the tables that held the tank at 5.0 kg.**

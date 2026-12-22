@@ -83,7 +83,7 @@ PKG_REV = {"G": "G0"}.get(_raw, _raw)
 if PKG_REV not in ("F2", "G0", "G1", "G2"): raise SystemExit("SSRC_PKG_FACTS must be F2, G0, G1 or G2")
 IS_G = PKG_REV in ("G0", "G1", "G2")
 PFX = {"F2": "revF2", "G0": "revG", "G1": "revG1", "G2": "revG2"}[PKG_REV]; PARAMS = {"F2": "base:params/ssrc1_revF2.json", "G0": "base:params/ssrc1_revG.json", "G1": "base:params/ssrc1_revG1.json", "G2": "base:params/ssrc1_revG2.json"}[PKG_REV]
-REV_LABEL = {"F2": "Rev F.2", "G0": "Rev G.0", "G1": "Rev G.1", "G2": "Rev G.2 (provisional)"}[PKG_REV]
+REV_LABEL = {"F2": "Rev F.2", "G0": "Rev G.0", "G1": "Rev G.1", "G2": "Rev G.2 rc2c"}[PKG_REV]
 def _exists(ref):
     a, _, p = ref.partition(":"); return a != "base" or os.path.exists(os.path.join(refs.ROOT, p))
 FALLBACK = []   # keys that fall back to the Rev G.1 file because the Rev G.2 file does not exist yet (G.2 active only)
@@ -134,6 +134,25 @@ if PKG_REV == "G2":
     for _k in [k for k in F if k.startswith("g2.") and k[3:] in ("mass.total", "mass.bill_exc01", "mass.growth", "mass.margin", "mass.mc_p10", "mass.mc_p50", "mass.mc_p80", "mass.mc_p90", "mass.p_le25", "mass.p_le26")]: F[_k[3:]] = F[_k]
     for _r in ("none", "mid", "full"): F[f"gd.bill.{_r}"] = F[f"g2.gd.{_r}"]; F[f"gj.bill.{_r}"] = F[f"g2.gj.{_r}"]
     F["fuel.tank"] = F["g2.tank"]
+
+# ---- Rev G.2 rc2c (CURRENT BASELINE): revG2/out/rc2.json (revG2/rc2.py), docs/revG/REV_G2_RC2.md. g2c.* always available in G2 mode; active keys (mass.*, fuel.tank) point here.
+# Two mass bases: policy F (growth mean 1.67 kg) and audited (1.09 kg). Dash: M1.05 at 8/9 km, config A = 6 % rating, B = R-lite (8 % for the dash seconds + nozzle Cv), Reynolds none/mid/full. Joint includes flame 0.85, wall 0.99, eff 0.92.
+_RC = "base:revG2/out/rc2.json"
+if PKG_REV == "G2":
+    F["g2c.bill"] = (_RC, "bill_ex_C01", "kg", 2)
+    for _b, _n in (("pol", "policy_F"), ("aud", "audited")):
+        for _k, _p, _kind, _nd in (("growth", "growth", "kg", 2), ("p50", "p50", "kg", 2), ("p80", "p80", "kg", 2), ("p_le25", "p_le_25", "pct", 0)): F[f"g2c.{_b}.{_k}"] = (_RC, f"mass.{_n}.{_p}", _kind, _nd)
+    F["g2c.D8"] = (_RC, "D.8000", "N", 0); F["g2c.D9"] = (_RC, "D.9000", "N", 0)
+    for _hi, _h in enumerate((8, 9)):
+        for _ci, _c in enumerate(("a", "b")):
+            for _ri, _r in enumerate(("none", "mid", "full")):
+                _i = _hi*6 + _ci*3 + _ri; F[f"g2c.dash.{_c}.h{_h}.{_r}"] = (_RC, f"dash.{_i}.dash", "pct", 0); F[f"g2c.td.{_c}.h{_h}.{_r}"] = (_RC, f"dash.{_i}.TD", "x", 2); F[f"g2c.F.{_c}.h{_h}.{_r}"] = (_RC, f"dash.{_i}.F_med", "N", 0)
+                for _bi, _b in enumerate(("pol", "aud")): F[f"g2c.joint.{_c}.h{_h}.{_r}.{_b}"] = (_RC, f"joint.{_hi*12 + _ci*6 + _ri*2 + _bi}.joint", "pct", 0)
+    F["g2c.c01"] = ("lit:", "0.55", "kg", 2); F["g2c.tank"] = ("lit:", "4.9", "kg", 1); F["g2c.module"] = ("lit:", "2.96", "kg", 2); F["g2c.gear_chute"] = ("lit:", "1.94", "kg", 2)
+    F["g2c.bill_c01"] = ("calc+:", "g2c.bill+g2c.c01", "kg", 2); F["g2c.margin_pol"] = ("calc+:", "25-g2c.bill-g2c.pol.growth", "kg", 2); F["g2c.margin_aud"] = ("calc+:", "25-g2c.bill-g2c.aud.growth", "kg", 2)
+    F["g2c.k"] = ("lit:", "1.24", "x", 2); F["g2c.drag_g0"] = ("lit:", "440", "N", 0); F["g2c.drag_f2"] = ("lit:", "491", "N", 0); F["g2c.drag_oldchain"] = ("lit:", "357", "N", 0); F["g2c.drag_scale"] = ("lit:", "1.87", "x", 2)
+    for _k, _v in (("mass.total", "g2c.bill"), ("mass.growth", "g2c.pol.growth"), ("mass.margin", "g2c.margin_pol"), ("mass.mc_p50", "g2c.pol.p50"), ("mass.mc_p80", "g2c.pol.p80"), ("mass.p_le25", "g2c.pol.p_le25"), ("fuel.tank", "g2c.tank")): F[_k] = F[_v]
+    for _r in ("none", "mid", "full"): F[f"gd.bill.{_r}"] = F[f"g2c.dash.a.h8.{_r}"]; F[f"gj.bill.{_r}"] = F[f"g2c.joint.a.h8.{_r}.pol"]
 # Rev G dash Monte-Carlo (engine_survey/revg_mc.py): file holds the latest Rev G run (G.1 bill); g.* keys are always that file
 _G = "base:engine_survey/out/revG_mc.json"
 for _M in ("1.02", "1.05", "1.1"):
@@ -166,6 +185,11 @@ if PKG_REV == "G2":   # gd.bill / gj.bill were remapped to Rev G.2 above; the G.
 def get(key):
     ref, p, kind, nd = F[key]
     if ref == "lit:": return float(p)
+    if ref == "calc+:":
+        e = p
+        for k in sorted(F, key=len, reverse=True):
+            if k in e and k.startswith("g2c."): e = e.replace(k, repr(get(k)))
+        return eval(e, {"__builtins__": {}})
     if ref == "calc:":
         a, b = [get(x) for x in p.split("*")]; return None if a is None or b is None else a * b
     d = js(ref)

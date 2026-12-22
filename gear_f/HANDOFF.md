@@ -38,3 +38,4 @@ Weigh parts; CFD nose blister + pod; FEA hardpoints; rotor thermal/reflight; rec
 - G.2 d2 mass reconciliation (gear_d2_mass_G2.json): corrected 1.99 double count (ER-200 kept + custom unit): gear+chute 1.69 kg at 2.13, 1.75 at 2.7 m/s; 18x1.5 oleo accepted; actuator 4 N m vs 36x22x12 envelope is open.
 - G.2 d2 retract drive: KST X10 Pro + crank/toggle + leg fairing, 1.68/1.74 kg; plain 5:1 spur impossible (servo travel 180 deg).
 - G.2 d3 review: accept with changes (fairing mandatory, reversible lock stop, bushing spacing >=0.12, bond doubler at 1.74, clearances 3 mm); 1.66/1.72 kg.
+- G.2 d3c gaps (22:xx): 1.5 mm gaps = RSS 0.84 mm but worst case 2.0; support 2.0 mm wheel-top and door gap (bulge 10.3 mm) or 1.5 mm only with brake-stop, fitted first article; door deflection 0.17 mm at 28 kPa; saddle 100x80 +0.03 pair -> gear+chute 1.72/1.78.

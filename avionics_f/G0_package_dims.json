@@ -157,5 +157,55 @@
    "canard_pushrods": 0.01,
    "net": 0.066
   }
+ },
+ "zero_bump_layout_Z": {
+  "status": "paper layout, zero external bumps, only if the 8-13 mm free annulus is real (see min_frontal_layout_L caveat); 6 open assumptions below",
+  "boards": "flat boards at x 0.20-0.50 as in layout L; TWO flat FCs (primary + standby, 4 IMUs total, cross-checked by the FTS board, +0.007 kg) to keep the redundant-IMU requirement visible: one 36x36x5 board has only 2 IMUs and one processor",
+  "cells": {
+   "type": "thin pouch LiPo, published example: 3000 mAh 8 x 50 x 60 mm, 60 g, 2C (Cool Components, about 185 Wh/kg); no thinner cell with >=5C found in a datasheet",
+   "limits": "2C = 6 A per 3 Ah: fine for avionics average but engine pump + reheat (about 10 A) and servo bursts need >=5C cells, unverified; width 50 mm on r 60 mm adds 5 mm sagitta, so use <=30 mm wide cells (sag 1.9 mm) or two narrower rows",
+   "area_cm2_needed_cells": 300,
+   "area_cm2_needed_boards": 90,
+   "area_cm2_available": 480,
+   "extra_fuel_volume_lost_L": 0.39,
+   "fuel_volume_total_lost_L": 0.8
+  },
+  "packs": {
+   "avionics_A_3S_4.6Ah": 0.276,
+   "avionics_B_3S_2.0Ah_return_only": 0.12,
+   "avionics_B_3S_4.6Ah_full": 0.276,
+   "engine_4S_2.0Ah_ground_start": 0.16,
+   "heater_insulation": 0.06,
+   "engine_pack_energy_Wh": "21 (pump/ECU 17.8 + reheat 0.75 + nozzle 0.3 + igniter 0.2 + ONE relight 2.1) with start on ground power by umbilical; in-flight relights beyond one are not covered"
+  },
+  "cold": "8 km: thin pouch behind 1.5 mm foam has UA about 0.6 W/K: needs a 10-15 W strip heater (+6 Wh on pack A, already in the 4.6 Ah) or the packs cool about 25 K in 10 min of glide; LiPo capacity at -20 C is about 70 % with 3x resistance: heater is mandatory",
+  "servos": {
+   "part": "KST X10 Pro, 30 x 10 x 33.5 mm, 25 g, 11.5 kgf-cm (1.13 N m) at 8.4 V, 10.5 at 7.4 V, -10 to +65 C, coreless, stall current/backlash not listed (robu.in datasheet); X10 HV variant 28 g, 10.8 kgf-cm at 8.4 V (flashrc.com, EUR 46.80)",
+   "elevon_inboard": "2 x X10 buried in the wing root at y 0.10-0.15 (interior 11-15 mm), 3:1 lever (elevon limit only 5 deg, so servo travel 15 deg): 3 x 2.26 = 6.8 N m vs 4.43 needed, no blister; lever ratio also divides backlash and raises reflected stiffness by 9",
+   "elevon_outboard": "1 X10 inboard with pushrod/torque tube to y 0.20+ (thickness there below 10 mm)",
+   "canard": "3 x X10 per panel inside the body annulus ahead of the shaft (x 0.45-0.50, net 11 mm) on a summing rocker, 3.4:1 lever: 3 x 1.13 x 3.4 = 11.5 N m vs 9.7 needed (7.75 x 1.25) at the 10 deg flutter case, 20 deg low-q needs servo travel 68 deg: unverified; fewer servos (2 per panel 7.7 N m) cover only the 6 deg corner (6.8)",
+   "rail": "8.0 V buck for servos, shared with the ER-200 retract rail (10 A class), +0.020 kg; X10 is not a 12 V part"
+  },
+  "mass_change_vs_L_kg": {
+   "cells_B_full": -0.034,
+   "cells_B_return_only": -0.194,
+   "spine_skin_and_holders_removed": -0.03,
+   "servos_net": -0.042,
+   "second_flat_FC": 0.007,
+   "net_B_full": -0.099,
+   "net_B_return_only": -0.259
+  },
+  "mass_change_vs_G0_bill_kg": "net_B_full about -0.033 (L was +0.066), net_B_return_only about -0.193",
+  "risk": {
+   "overall": "HIGH",
+   "items": [
+    "free annulus unverified (8 mm may be the wall)",
+    "fuel volume short by a further 0.8 L (already 5.5 L free vs 6.9 L needed)",
+    "no verified >=5C thin pouch cell; cold derate; heater needed",
+    "X10: no stall current, backlash or stiffness data; -10 C minimum; 6-12 servos on summing rockers: force fight and flutter freeplay need BT-01..03",
+    "engine relight limited to one unless the pack grows",
+    "two-IMU boards instead of a triple-IMU Cube: needs standby FC + cross-check"
+   ]
+  }
  }
 }

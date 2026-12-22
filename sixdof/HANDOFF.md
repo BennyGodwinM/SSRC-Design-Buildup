@@ -50,3 +50,6 @@ Open: lateral SAS not redesigned for G; approach loop GM small; moderate-turbule
 - Landing concept: V72 minimal flare, y_gain 0.012: light turbulence wind<=10 m/s 23/24 ok; moderate turbulence 5/11; V62 fails (lift margin). Pass rate independent of CG 1.52-1.58.
 - Fuel MC (60 runs, new drag k 0.95-1.15): tank P50/P90/P99 4.71/5.37/5.69 kg; dash matrix k 1.0-1.46 in analysis/sixdof/revg_dash_matrix*.json; yaw damper and 235 mm fin: revg_yaw.py, revg_fin235.py, /mnt/project-files/sixdof_g/FIN235_CHECK.md.
 - Background jobs die when a turn ends: run long jobs in foreground chunks (<10 min).
+
+### CG table caveat (coordinator 21:29Z)
+Sim default CG table (vehicle_db_G.json mass rows): full 1.51 m, dash about 1.61, landing about 1.66 m. Design (owner, CG_TRAVEL.md): 1.507 full, about 1.55 dash gear up, 1.582 landing. DXCG env / unc x_cg_m shifts it uniformly. Runs at the old table: dash matrix k 1.10-1.46 (revg_dash_matrix*.json except matrix4), early landing MC (96 runs), takeoff G.2 16-run, fins/yaw/dutch-roll studies (CG enters Cn_b via CY_b*dx/b), fin235 and fin_cfd (dash 1.61, approach 1.66). Runs at shifted CG: fuel MC (-0.075 => 1.435 full, 1.535 dash, 1.585 landing), matrix4 (k 1.0/1.1, -0.075), takeoff CG 1.49 (-0.02), landing at -0.14/-0.11/-0.08. Rerun after rc6: dash matrix (trim drag), takeoff at 1.507, fuel MC, fin dutch roll at 1.55/1.582.

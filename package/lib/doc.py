@@ -58,6 +58,12 @@ def load_section(path, missing):
             elif d == "open": blocks.append({"t": "open", "text": rest})
             elif d == "note": blocks.append({"t": "note", "text": rest})
             elif d == "status": blocks.append({"t": "status", "text": rest})
+            elif d == "md":
+                txt = refs.read(parts[0]); mx = int(parts[2]) if len(parts) > 2 else 12000
+                if txt is None: missing.append(parts[0]); blocks.append({"t": "note", "text": f"[source missing: {parts[0]}]"})
+                else:
+                    txt = re.sub(r"^#{1,3} ", "#### ", txt, flags=re.M)[:mx]
+                    blocks.append({"t": "note", "text": f"Source: {parts[0]} ({parts[1] if len(parts)>1 else ''})"}); blocks.append({"t": "p", "md": facts.resolve(txt, missing) if False else txt})
             elif d == "refs": blocks.append({"t": "refs"})
         elif ln.strip().startswith("$$"):
             flush(); s = ln.strip()[2:]

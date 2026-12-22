@@ -30,4 +30,4 @@ The workstream replaced custom items with off-the-shelf parts wherever a part me
 ::fig base:avionics/out/fig1_architecture.png | [Rev E] System architecture. | avionics/out (stale: Rev E.6)
 
 ::open DJI unit is rated 40 °C against a 52 °C skin temperature in the dash: needs thermal test or a heat path.
-::open Bench tests (BT-05 servos, BT-06 packs) must pass before the levers count.
+::open Bench tests (BT-01 to BT-04 servos, BT-06 packs, BT-09 FPV thermal) must pass before the levers count.

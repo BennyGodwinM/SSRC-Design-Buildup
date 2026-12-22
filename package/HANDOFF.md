@@ -21,6 +21,9 @@ Needs chromium (PDF) and poppler `pdftoppm` (drawing sheets). Outputs in `packag
 ## Rev F.2 flow
 Update workstream outputs (analysis/revF_*.json or the F.2 file names in `lib/facts.py`), set `SSRC_PKG_REV="Rev F.2"`, run the build, read status.html. If F.2 writes `analysis/revF2_*.json`, change the file names in `facts.F` (one place) and in `figs_gen/*`.
 
+## Update 06:50Z (coordinator round 2)
+Added sections 23 (build procedures) and 24 (test procedures) that include source-thread markdown via `::md REF | note`; `pf:` refs read /mnt/project-files. T/D 86 % vs 37 % shown as model-nominal vs pre-rig uncertainty. NEXT for a successor (this thread is near its context budget): bring sections 4, 5, 6, 8, 9, 10, 14, 15, 17, 18, 19, 20, 21 to the depth of 11 to 13 (derivations, Rev F pictures, MC and sensitivity), ingest PR #82 propulsion/weight, structlight MC_SENSITIVITY, gear TEST_PROCEDURES and cost out/ data as fact rows, replace hand-typed six-DOF numbers with facts from analysis/sixdof/*.json once PR #80 is merged, add animations and credited reference photos, wire the site into Pages.
+
 ## State at handoff
 22 sections drafted; sections 11, 12, 13 are the complete pattern (theory, method, inputs, MC/sensitivity, open items). Others are shorter and attach Rev E workstream chapters flagged STALE. Not done: deeper theory in 4, 5, 8, 9, 10 (derivations beyond the key equations), six-DOF and CFD Rev F results (moving), CAD Rev F set, structure build procedures (successor thread), animations (none yet), reference photos with credit, GitHub Pages hook (Gantt thread owns pages.yml), checking all deck slides visually (only a sample checked).
 Known conflicts listed on status.html: revF_eval mass 26.44 vs bill 26.60 kg; params name field says Rev E; P(T/D>=1) 86 % (revF_perf, M1.02 3 km) vs coordinator's 37 % dry; six-DOF boom-pass 64/75/100 % vs revF_mc 82/92/92 % (different definitions).

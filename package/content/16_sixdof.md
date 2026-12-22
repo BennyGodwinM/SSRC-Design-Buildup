@@ -30,6 +30,7 @@ with aerodynamic coefficients interpolated from the CFD and VLM database as func
 
 Key findings from the workstream hand-off: the best landed fuel burn is 5.39 kg (5.9 kg with reserve) against the 4.5 kg tank; the idle time on the return and approach (about 230 s) is the gap to the mission thread's estimate. Landing roll without a chute at 125 kt approach is about 2,400 ft, and slower approaches hit the alpha limiter or tail scrape. P(at least 5 s above M1.02) from the Monte-Carlo is 64 %, 75 % and 100 % at 3, 4 and 5 km (this differs from the 82, 92 and 92 % of section 12; the two use different dash definitions).
 
+::open Newer six-DOF numbers on F.1 reported by the coordinator from PR #80: liftoff about 152 kt, mission fuel 5.0 to 5.5 kg, landing with a chute 374 to 513 ft. The hand-typed numbers above are from the earlier hand-off and will be replaced when the report is regenerated.
 ::open Reconcile the sim canard moment with the CFD value.
 ::open The Rev F.2 gear stations, drag chute and larger canard change takeoff and landing; rerun.
 ::open Failure cases depart; yaw term destabilises the loop above M0.4 and is off there.

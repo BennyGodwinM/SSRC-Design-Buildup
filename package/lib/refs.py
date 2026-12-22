@@ -19,12 +19,16 @@ def sh(*a, **k): return subprocess.run(a, cwd=ROOT, capture_output=True, **k)
 def fetch_all():
     for a, b in ALIASES.items():
         r = sh("git", "fetch", "-q", "origin", b); print("fetch", a, b, "ok" if r.returncode == 0 else r.stderr.decode()[:80])
+PF = "/mnt/project-files"
 def _split(ref):
+    if ref.startswith("pf:"): return ("pf", ref[3:])
     a, _, p = ref.partition(":")
     return (a, p) if p and a in ALIASES or a == "base" else ("base", ref)
 def path(ref):
     """Return a local file path for ref, materialising from git if needed. None if missing."""
     a, p = _split(ref)
+    if a == "pf":
+        fp = os.path.join(PF, p); return fp if os.path.exists(fp) else None
     if a == "base":
         fp = os.path.join(ROOT, p); return fp if os.path.exists(fp) else None
     fp = os.path.join(CACHE, a, p)
@@ -38,5 +42,7 @@ def read(ref, mode="r"):
     if not fp: return None
     return open(fp, mode if "b" in mode else mode, **({} if "b" in mode else {"encoding": "utf-8"})).read()
 def commit_date(ref):
-    a, p = _split(ref); rev = "HEAD" if a == "base" else f"origin/{ALIASES[a]}"
+    a, p = _split(ref)
+    if a == "pf": return "project-files"
+    rev = "HEAD" if a == "base" else f"origin/{ALIASES[a]}"
     return sh("git", "log", "-1", "--format=%cs %h", rev, "--", p).stdout.decode().strip()

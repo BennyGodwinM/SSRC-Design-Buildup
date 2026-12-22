@@ -50,7 +50,7 @@ def build(base=None, write=True):
         for f in P.get("tipfins", {}).get("fins", []): f["x_le_root_m"] += REVE["wing_x_le_m"]-1.9372   # overlay positions are for the E.5 wing LE 1.9372 m
     if REV[0] in "FG":
         from .massprops.revf import LEV as _LEV
-        P["revF"] = dict(sL=_F["length_m"]/2.8, sS=_F.get("sS", 0.8), fuel_kg=REVE["fuel_kg"], main_x_m=_F.get("main_x_m"), levers=([l[0] for l in _LEV if l[0] not in _F.get("levers_exclude", []) and not l[0].startswith("N")]+_F.get("levers_add", [])) if (_F.get("levers_exclude") or _F.get("levers_add")) else None)
+        P["revF"] = dict(sL=_F.get("mass_length_m", _F["length_m"])/2.8, sS=_F.get("sS", 0.8), fuel_kg=REVE["fuel_kg"], main_x_m=_F.get("main_x_m"), levers=([l[0] for l in _LEV if l[0] not in _F.get("levers_exclude", []) and not l[0].startswith("N")]+_F.get("levers_add", [])) if (_F.get("levers_exclude") or _F.get("levers_add")) else None)
     if write: json.dump(P, open(PARAMS_E, "w"), indent=1)
     return P
 

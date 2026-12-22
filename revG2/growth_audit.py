@@ -14,7 +14,7 @@ def run(over, label, n=100000):
     rng = np.random.default_rng(5); tot = (m*(1+sg*rng.standard_normal((n, len(rows))))).sum(1)
     ne = rng.poisson(G/(0.15*np.exp(0.81/2)), n); x = tot+np.array([rng.lognormal(np.log(0.15), 0.9, k).sum() for k in ne])
     d = dict(label=label, growth=G, sd=float(tot.std()), p50=float(np.percentile(x, 50)), p_le_25=float((x <= 25).mean())); res.append(d); print(d); return G
-run({}, "rc1 policy (status table)")
+run({}, "policy table (status 2/5/10/15 %)")
 ov = {"P08": (0.06, 0.05)}; run(ov, "module bottom-up (sd 6 %, growth 5 %)")
 ov["U01"] = (0.02, 0.0); run(ov, "fuel is a load (sd 2 %, growth 0)")
 for i in ("G02L", "G02R", "G03L", "G03R", "G04L", "G04R", "G05L", "G05R", "G08"): ov[i] = (0.02, 0.02)

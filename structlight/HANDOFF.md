@@ -33,3 +33,6 @@ Branch same (claude/project-thread-ygzap4, PR #76), F.2 (b0fae18) merged. Run wi
 
 ## Thread 3, Rev G.0 pass (08:15Z)
 Files: fus_g.py, fusG.py, g_fin_trials.py, g_fin_q28.py, g_skin_q28.py, structbuild/aft_thermal_G.py; BUILD_STRUCTURE.md Sec. 10. Findings: fin case fails at old q (−0.55), +0.16 at 28 kPa up-fin only; pod corner radius ≥10 mm; Ti frames at hot module; blanket 2 mm; savings table TBL 10.3 (net −0.35 kg conditional). Open: G.0 sideslip CFD load, fin MC rerun at 28 kPa, canard/elevon servo downsizing, module-shell-as-structure with engine thread, rebuild figures with SSRC_REV=G. After FE runs: git checkout fuselage wingstruct/out/lc2_fields.json.
+
+## Thread 3, G.2 updates (to 21:50Z)
+BUILD_STRUCTURE.md 10.8-10.16: fin 235 mm + aft-only 16-ply patch (xi0 0.34, y0 0.15) MS +0.61, P 0.9 %; plug rejected (finfit_g.py); thin surfaces dropped; gear d2/d3 wheel well: shell FE not converged (g_well_shell*.py, g_well_d3.py), needs a solid sub-model with the real bulge; pivot x 1.74 needs a 360-degree external belt; servo aft of x 2.17. fem.py has an optional g.zoff (lower-only bulge). Wing-load term in MC still unwired (n_pos does not reach FIN cases). Always `git checkout fuselage wingstruct/out/lc2_fields.json` after FE.

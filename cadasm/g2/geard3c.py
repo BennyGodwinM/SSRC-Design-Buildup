@@ -1,0 +1,27 @@
+"""gear_d3c: low-drag main-gear fairings (coordinator 23:37Z, drag-cut CFD: gear_d3 12.3 mm bulge + 30 mm blends = +75 N at M1.05/8 km).
+Changes vs gear_d3 (well hole, doubler and pivot structure unchanged): bulge height 12.3 -> 9.3 mm (wheel-top gap 3 -> 1.5 mm, door gap 3 -> 1.5 mm; ASSUMED allowed, gear thread to confirm),
+lateral blends 30 -> 60 mm on the bulge (6.5:1) and 75 mm on the leg cover (cover depth 15 mm -> 5:1; the cover was a half-ellipse with a vertical edge), fore ramp of the cover starts at x 1.58 (was 1.66),
+cover/bulge crossover x 1.95-2.035 kept (cover 15 -> bulge 9.3 = 6.0 mm step over 85 mm), aft ramp 165 mm on 9.3 mm (17:1)."""
+import math, numpy as np, cadquery as cq
+from . import geard3 as G
+from .gearvar import wing_half_t
+S = G.S
+PC = dict(G.P); PC.update(x0=1.58, xc0=1.70, xc1=1.95, xb0=2.035, xb1=2.135, x1=2.30, b_cover=0.015, hf_c=0.020, wb_c=0.075, hf=0.030, wb=0.060, b_bulge=0.0093)
+def build_side(g, sg, p=PC):
+    R = lambda x: float(np.interp(x, g.x, g.oml))
+    def center(x):
+        yb = min(p["y_leg"], 0.95*R(x)); zb = -math.sqrt(max(R(x)**2-yb**2, 0))
+        t = np.clip((x-p["xc1"])/(p["xb0"]-p["xc1"]), 0, 1); s = t*t*(3-2*t)
+        yw = p["y_wheel"]; zw = -float(wing_half_t(x, yw)); return yb+(yw-yb)*s, zb+(zw-zb)*s
+    xs = [p["x0"], p["xc0"], p["xc1"], p["xb0"], p["xb1"], p["x1"]]; wt = [0, 0, 0, 1, 1, 1]; sc = [0.03, 1, 1, 1, 1, 0.03]
+    X = np.unique(np.concatenate([np.linspace(p["x0"], p["x1"], 56), xs])); ws = []
+    for x in X:
+        w = np.interp(x, xs, wt); k = np.interp(x, xs, sc); yc, zc = center(x)
+        yc_, dc = G.prof_trap(p["hf_c"], p["wb_c"], p["b_cover"]); yb_, db = G.prof_trap(p["hf"], p["wb"], p["b_bulge"])
+        # common parameter: normalised half-width -> both profiles sampled at 21 points over [-1, 1]
+        y = (1-w)*yc_/(p["hf_c"]+p["wb_c"])+w*yb_/(p["hf"]+p["wb"]); wid = (1-w)*(p["hf_c"]+p["wb_c"])+w*(p["hf"]+p["wb"]); y = y*wid
+        d = ((1-w)*dc+w*db)*k
+        pts = [cq.Vector(x*S, sg*(yc+yy)*S, (zc-dd)*S) for yy, dd in zip(y, d)]
+        pts = pts[::-1] if sg < 0 else pts
+        ws.append(cq.Wire.makePolygon(pts, close=True))
+    return cq.Solid.makeLoft(ws, True), X

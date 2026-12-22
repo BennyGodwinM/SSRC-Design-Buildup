@@ -122,13 +122,8 @@ def fins_g2(c):
     from . import p_aero
     P = p_aero.fins(c); out = []; A = out.append
     for i, f in enumerate(c.tipfins):
-        h = f["height_m"]; cr_ = f["root_chord_m"]; ct_ = f["tip_chord_m"]; xr = f["x_le_root_m"]; ys = f["y_station_m"]; cf = f["rudder_cf"]
-        xh0 = xr+(1-cf)*cr_; xh1 = xr+(1-cf)*ct_
-        pr = cq.Workplane("XZ", origin=(0, ys+0.05, 0)).polyline([(xh0, 0.0053), (xh1, h+0.002), (xr+cr_+0.05, h+0.002), (xr+cr_+0.05, 0.0053)]).close().extrude(0.1)
-        for q in [q for q in P if q.pid.startswith("FIN-%d0" % (i+1))]:
-            sub = q.pid[-1]; rud = q.shape.intersect(pr); q.shape = q.shape.cut(pr)
-            A(Part(q.pid[:-1]+("3" if sub == "1" else "4"), q.name.replace("Tip fin", "Rudder").replace("skins", "skins").replace("foam", "foam"), "FIN", rud, q.mat, status="DERIVED", source="rc6: rudders on the 235 mm straight up fins (rudder_cf %.2f, hinge line straight at 68%% of local chord); split from the fin solid here; hinge hardware not modelled" % cf,
-                   layup=q.layup, tol="hinge line +/-0.2 mm", bom="S35-S38"))
+        h = f["height_m"]; cr_ = f["root_chord_m"]; ct_ = f["tip_chord_m"]; xr = f["x_le_root_m"]; ys = f["y_station_m"]; 
+        # owner decision rc7 (PR #114): rudders, rudder servos, linkages and the fin-root blister deleted; the fins are fixed surfaces (no FIN-x03/x04 parts)
         # aft-only 16-ply patch under the fin root on the wing upper skin: x from 40 % of the fin root chord to the TE, y 0.15 m to the fin station + 0.03 m
         xa = xr+0.4*cr_; xb = xr+cr_; y0, y1 = 0.15, abs(ys)+0.03; sgn = f["side"]; ht = 0.5*c.w["tc"]*c.wing_c(0.5*(y0+y1))
         pt = cq.Workplane("XY").box(xb-xa, y1-y0, 0.002).translate((0.5*(xa+xb), sgn*0.5*(y0+y1), ht-0.0006-0.001))

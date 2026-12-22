@@ -98,7 +98,7 @@ def save(sh, path):
 
 # ---------------------------------------------------------------------------------------------- assembly-level sheets
 def sheet_ga(c, parts, ph, nt, no):
-    sh = Sheet(no, "General arrangement", "B", ph, nt, subtitle="Side, top and front views of the airframe, Rev E.6 (canard-delta, single P1000, tip fins)"); L = c.L
+    sh = Sheet(no, "General arrangement", "B", ph, nt, subtitle="Side, top and front views of the airframe, %s (canard-delta, single engine, tip fins)" % ("Rev G.2 rc6" if c.isG2 else "Rev E.6")); L = c.L
     W, Hh = sh.W, sh.H
     spanw = c.w["semi"]*2; hfin_up = max([f["height_m"] for f in c.tipfins]+[0.2]); 
     s, lab = nice_scale(min((W-1.6)/L, 5.0)); sh.set_scale(lab)
@@ -148,7 +148,7 @@ def sheet_ga(c, parts, ph, nt, no):
     # key data table
     rows = [("Length", fmt_m(L)), ("Wing area", "%.3f m2 (%.2f ft2)" % (c.w["area"], c.w["area"]*10.7639)), ("Wing span", fmt_m(2*sp)), ("Canard area", "%.3f m2" % c.cn["area_m2"]),
             ("Tip fins", "%d, height up %.0f mm, down %.0f mm" % (len(c.tipfins), max(f["height_m"] for f in c.tipfins)*1e3, min(f["height_m"] for f in c.tipfins)*1e3)),
-            ("Engine", "JetCat P1000-PRO, face x=%.3f m" % c.x_face), ("Design Mach / alt", "%.1f / %.0f m" % (c.m["design_mach"], c.m["design_altitude_m"])), ("Dash CG (master)", "x = %.3f m" % c.m["cg"]["x_dash_m"]), ("MTOW rule", "25.0 kg (Boom 3.1)")]
+            ("Engine", ("JetCat P550 + ABM-1 afterburner module, face x=%.3f m" if c.isG2 else "JetCat P1000-PRO, face x=%.3f m") % c.x_face), ("Design Mach / alt", ("1.05 / 8000 m (rc6 dash point; master file still says %.2f / %.0f m, Rev E basis)" if c.isG2 else "%.1f / %.0f m") % (c.m["design_mach"], c.m["design_altitude_m"])), ("Dash CG (master)", ("x = %.3f m (Rev E master value, NOT rc6: see rc6_cg_curve.csv)" if c.isG2 else "x = %.3f m") % c.m["cg"]["x_dash_m"]), ("MTOW rule", "25.0 kg (Boom 3.1)")]
     table(sh, 0.6, 2.1, rows, [1.4, 3.4], hdr=("ITEM", "VALUE"), title="TBL D-001.1  KEY DIMENSIONS")
     return sh
 
@@ -271,7 +271,7 @@ def build_all(c, parts, mc, inter, out):
     lines = ["DRAWING TREE", "", "D-0xx  Layout and analysis sheets", "D-1xx  Assembly drawings (one per system)", "D-2xx  Detail drawings (one per part number; left-hand parts are mirror images)", "",
              "Part-number scheme  GGG-NNN:  FUS fuselage, INL inlet, PRP propulsion, FUL fuel, WNG wing, CAN canard, FIN fins, GER gear, AVN avionics (envelopes only, see D-007)", "", "No.      Sheet   Title"]
     for no, tt in sheets: lines.append("%-8s %-7s %s" % (no, "%d/%d" % (idx[no], nt), tt[:100]))
-    sh = Sheet("D-000", "Drawing index and tree", "A", ph, (1, nt), subtitle="Master %s, params file params/ssrc1_revE.json, generated %s" % (ph, today))
+    sh = Sheet("D-000", "Drawing index and tree", "A", ph, (1, nt), subtitle="Master %s, master \"%s\", params file %s, generated %s" % (ph, c.m.get("name", "?"), c.m.get("params_file", "?"), today))
     ypos = sh.H-1.15
     for ln in lines:
         sh.ax.text(0.6, ypos, ln, fontsize=5.4, fontfamily=MONO, color=INK if not ln.startswith(("D-0", "D-1", "D-2")) or ln.startswith(("D-0xx", "D-1xx", "D-2xx")) else INK, va="top"); ypos -= 0.125

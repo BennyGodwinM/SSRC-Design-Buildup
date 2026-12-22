@@ -127,8 +127,17 @@ def failures_group():
 def draw_unc(rng):
     sg = V.SIGMA; return dict(dSM=rng.normal(0, sg["dSM"]), k_cla=rng.normal(1, sg["k_cla"]), k_md=rng.normal(1, sg["k_md"]), k_mq=max(rng.normal(1, sg["k_mq"]), 0.3), k_lat=rng.normal(1, sg["k_lat"]), k_da=rng.normal(1, sg["k_da"]),
                                 k_cd=rng.normal(1, sg["k_cd"]), k_thrust=rng.normal(1, sg["k_thrust"]), cm0=rng.normal(0, sg["cm0"]), x_cg_m=rng.normal(0, sg["x_cg_m"]), dm_kg=rng.normal(0.3, 0.3))
+
+_ENG = {}
+def engine_mult(i, h, n=96, seed=11, M=1.1):
+    """Thrust multiplier of dispersed engine i (propulsion uncertainty module, PR #82: propulsion/weight/engine_uncertainty.py) relative to the baseline installed deck at (M, h).  One distribution for every thread."""
+    import sys as _s; _s.path.insert(0, os.path.join(ROOT, "propulsion", "weight")); _s.path.insert(0, os.path.join(ROOT, "propulsion"))
+    from engine_uncertainty import draw; from p1000_deck import P1000, duct_revE
+    if "S" not in _ENG: _ENG["S"] = draw(n, seed); _ENG["base"] = {}
+    if h not in _ENG["base"]: _ENG["base"][h] = float(P1000(duct=duct_revE).point(M, h)["F"])*0.935
+    S = _ENG["S"]; return float(S["eng"][i % S["n"]](M, h)["F"]*S["inst"][i % S["n"]]/_ENG["base"][h])
 def job_mc_dash(a):
-    i, seed = a; rng = np.random.default_rng(seed); unc = draw_unc(rng); h_d = float(rng.choice([3000.0, 4000.0, 5000.0])); turb = str(rng.choice(["light", "moderate"])); wind = (float(rng.uniform(0, 10)), float(rng.uniform(0, 360)))
+    i, seed = a; rng = np.random.default_rng(seed); unc = draw_unc(rng); h_d = float(rng.choice([3000.0, 4000.0, 5000.0])); unc["k_thrust"] = (lambda m: m if np.isfinite(m) else 0.85)(engine_mult(i, h_d)); turb = str(rng.choice(["light", "moderate"])); wind = (float(rng.uniform(0, 10)), float(rng.uniform(0, 360)))
     ap = Autopilot(h_dash=h_d, dash_time=12.0); ap.phase = "accel"; s = Sim(ctrl=ap, env=Env(wind_speed=wind[0], wind_from_deg=wind[1], turb=turb, seed=seed), noise=True, seed=seed, unc=unc)
     s.init_flight(0.95, h_d, 0.55, 0.0); r = s.run(130.0, every=0.1, stop=lambda S: S.ctrl.phase in ("return", "done") or S.fail or S.fuel <= 0.0); M = r["M"]; dt = float((r["t"][-1]-r["t"][0])/(len(r["t"])-1))
     t_above = float(np.sum(M >= 1.02)*dt)

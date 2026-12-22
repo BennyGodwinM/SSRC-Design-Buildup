@@ -34,12 +34,28 @@ for a in areas:
             gci = 1.25 * abs(e21 / f1) / (r ** p - 1) if p else None
             res[q] = dict(coarse=f3, medium=f2, fine=f1, p=p, GCI_fine=gci, monotone=bool(e32 * e21 > 0))
         json.dump(res, open(os.path.join(HERE, f"{tag}_gci_{a}.json"), "w"), indent=1)
-# figures
-fig, ax = plt.subplots(1, 2, figsize=(10, 4)); cols = {0: "#4a9eff", 10: "#f5a623", 20: "#e0556a"}
+# figures (benny-brand, light mode)
+BL, AM, TE, CO, VI = "#2F6FEB", "#E0900A", "#139C84", "#D8492F", "#7A63DB"
+plt.rcParams.update({"font.family": "DejaVu Sans", "axes.edgecolor": "#E3E5E9", "axes.labelcolor": "#5B6068", "xtick.color": "#5B6068", "ytick.color": "#5B6068", "axes.grid": True, "grid.color": "#E3E5E9", "grid.linewidth": .6, "axes.spines.top": False, "axes.spines.right": False})
+cols = {0: BL, 10: AM, 20: CO}; SC = float(sys.argv[3]) if len(sys.argv) > 3 else 1.0   # SC rescales CL, Cm to the actual wing area (0.25/S_wing)
+def sweep(q):
+    return lambda a, c: sorted((k[3], r[q] * (SC if q in ("CL", "CD") else SC)) for k, r in D.items() if k[0] == a and k[1] == "coarse" and k[2] == c)
+fig, ax = plt.subplots(1, 3, figsize=(13, 4))
 for a, ls in zip(areas, ("-", "--")):
     for c in (0, 10, 20):
-        pts = sorted((k[3], r) for k, r in D.items() if k[0] == a and k[1] == "coarse" and k[2] == c)
-        if pts: ax[0].plot([p[0] for p in pts], [p[1]["CL"] for p in pts], ls, marker="o", color=cols[c], label=f"{a} m2, {c} deg"); ax[1].plot([p[0] for p in pts], [p[1]["Cm"] for p in pts], ls, marker="o", color=cols[c])
-ax[0].set(xlabel="alpha (deg)", ylabel="CL"); ax[1].set(xlabel="alpha (deg)", ylabel="Cm (nose-up +)"); ax[0].legend(fontsize=7); [x.grid(alpha=.3) for x in ax]
-fig.tight_layout(); fig.savefig(os.path.join(HERE, "figs", f"{tag}_sweep.png"), dpi=130)
-print(len(rows), "runs;", len(out), "table rows"); print(json.dumps(der, indent=0)[:1500])
+        for j, q in enumerate(("CL", "Cm")):
+            pts = sweep(q)(a, c)
+            if pts: ax[j].plot([p[0] for p in pts], [p[1] for p in pts], ls, marker="o", ms=4, color=cols[c], label=f"canard {a} m$^2$ ({a/0.0929:.2f} ft$^2$), {c} deg")
+        pts = sorted((k[3], r["CL"]) for k, r in D.items() if k[0] == a and k[1] == "coarse" and k[2] == c)
+        pc = sorted((k[3], r["Cm"]) for k, r in D.items() if k[0] == a and k[1] == "coarse" and k[2] == c)
+        if pts: ax[2].plot([p[1] for p in pts], [p[1] for p in pc], ls, marker="o", ms=4, color=cols[c])
+ax[0].set(xlabel="alpha (deg)", ylabel="CL"); ax[1].set(xlabel="alpha (deg)", ylabel="Cm, nose-up +"); ax[2].set(xlabel="CL", ylabel="Cm")
+ax[0].legend(fontsize=6, frameon=False); fig.text(.01, .01, f"Rev {tag}: simpleFoam k-omega SST, coarse mesh (~99k cells), 126 kt, pressure forces. Reference S 0.25 m2, cbar 0.4835 m, CG 2.0066 m.", fontsize=7, color="#5B6068")
+fig.tight_layout(rect=(0, .04, 1, 1)); fig.savefig(os.path.join(HERE, "figs", f"{tag}_sweep.png"), dpi=130)
+fig, ax = plt.subplots(figsize=(6.5, 4))
+for a, mk, col in zip(areas, ("o", "s"), (BL, AM)):
+    xs = [0, 4, 8, 12, 14]; y1 = [der.get(f"{a}|coarse|a{x}|0-10", {}).get("dCm") for x in xs]; y2 = [der.get(f"{a}|coarse|a{x}|10-20", {}).get("dCm") for x in xs]
+    y1[1] = der.get(f"{a}|medium|a4|0-10", {}).get("dCm"); y2[1] = der.get(f"{a}|medium|a4|10-20", {}).get("dCm")
+    ax.plot(xs, y1, "-", marker=mk, color=col, label=f"{a} m$^2$, 0-10 deg"); ax.plot(xs, y2, "--", marker=mk, color=col, label=f"{a} m$^2$, 10-20 deg")
+ax.set(xlabel="alpha (deg)", ylabel="dCm / d(canard deg), per deg"); ax.legend(fontsize=7, frameon=False); fig.tight_layout(); fig.savefig(os.path.join(HERE, "figs", f"{tag}_canard_eff.png"), dpi=130)
+print(len(rows), "runs;", len(out), "table rows")

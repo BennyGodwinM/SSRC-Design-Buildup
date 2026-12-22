@@ -1,0 +1,100 @@
+"""Content parser: content/*.md -> Section objects with typed blocks (shared by site, report and deck renderers).
+Directives (one per line):  ::fig REF | caption | source     ::gen NAME | caption | source     ::key label | {{fact}} or text
+                            ::open text     ::note text     $$ latex $$ (single line or multi-line)     [@key] citations
+Everything else is Markdown. {{fact.key}} placeholders resolve through lib/facts.py."""
+import re, os, glob, json, html, importlib, sys
+import markdown as MD
+from . import facts, refs, tex
+PKG = refs.PKG
+CITES = json.load(open(os.path.join(PKG, "content", "citations.json")))
+def md(t): return MD.markdown(t, extensions=["tables", "sane_lists"])
+class Sec:
+    def __init__(s, meta, blocks, path): s.meta = meta; s.blocks = blocks; s.path = path; s.id = meta["id"]; s.num = meta["num"]; s.title = meta["title"]; s.cited = []
+def parse_front(t):
+    m = re.match(r"---\n(.*?)\n---\n(.*)", t, re.S); meta = {}
+    for ln in m.group(1).splitlines():
+        k, _, v = ln.partition(":"); v = v.strip()
+        meta[k.strip()] = [x.strip() for x in v[1:-1].split(",") if x.strip()] if v.startswith("[") else v
+    return meta, m.group(2)
+def gen_fig(name):
+    sys.path.insert(0, PKG)
+    mod = importlib.import_module(f"figs_gen.{name.split('.')[0]}")
+    return mod.make(name.split(".")[1] if "." in name else None)
+def load_section(path, missing):
+    meta, body = parse_front(open(path, encoding="utf-8").read())
+    body = facts.resolve(body, missing); blocks = []; buf = []; sec = Sec(meta, blocks, path); n = {"fig": 0, "tbl": 0, "eq": 0}
+    def flush():
+        t = "\n".join(buf).strip(); buf.clear()
+        if not t: return
+        parts = []; cur = []; tab = None
+        for ln in t.splitlines():
+            is_t = ln.startswith("|")
+            if cur and is_t != tab: parts.append(("\n".join(cur), tab)); cur = []
+            tab = is_t; cur.append(ln)
+        if cur: parts.append(("\n".join(cur), tab))
+        for part, is_t in parts:
+            part = part.strip()
+            if not part: continue
+            if is_t: blocks.append({"t": "table", "md": part})
+            elif part.startswith("### "): blocks.append({"t": "h3", "text": part[4:]})
+            elif part.startswith("## "): blocks.append({"t": "h2", "text": part[3:]})
+            else: blocks.append({"t": "p", "md": part})
+    lines = body.splitlines(); i = 0
+    while i < len(lines):
+        ln = lines[i]
+        if ln.startswith("## ") or ln.startswith("### "): flush(); buf.append(ln); flush()
+        elif ln.startswith("::"):
+            flush(); d, _, rest = ln[2:].partition(" "); parts = [x.strip() for x in rest.split("|")]
+            if d in ("fig", "gen"):
+                n["fig"] += 1
+                p = refs.path(parts[0]) if d == "fig" else gen_fig(parts[0])
+                blocks.append({"t": "fig", "n": f'{sec.num}.{n["fig"]}', "path": p, "cap": parts[1] if len(parts) > 1 else "", "src": parts[2] if len(parts) > 2 else "", "missing": p is None or not os.path.exists(p or "")})
+                if blocks[-1]["missing"]: missing.append(parts[0])
+            elif d == "key": blocks.append({"t": "key", "label": parts[0], "val": parts[1]})
+            elif d == "open": blocks.append({"t": "open", "text": rest})
+            elif d == "note": blocks.append({"t": "note", "text": rest})
+            elif d == "status": blocks.append({"t": "status", "text": rest})
+        elif ln.strip().startswith("$$"):
+            flush(); s = ln.strip()[2:]
+            while not s.rstrip().endswith("$$"): i += 1; s += " " + lines[i].strip()
+            n["eq"] += 1; blocks.append({"t": "eq", "tex": s.rstrip()[:-2].strip(), "n": f'{sec.num}.{n["eq"]}'})
+        elif ln.strip() == "": flush(); 
+        else: buf.append(ln)
+        i += 1
+    flush(); t = 0
+    for b in blocks:
+        if b["t"] == "table": t += 1; b["n"] = f'{sec.num}.{t}'
+    return sec
+def load_all():
+    missing = []; secs = []
+    for p in sorted(glob.glob(os.path.join(PKG, "content", "[0-9]*.md"))): secs.append(load_section(p, missing))
+    cited = []
+    for s in secs:
+        for b in s.blocks:
+            for k in [x for g in re.findall(CITE_RE, b.get("md", "") + b.get("text", "") + b.get("src", "") + b.get("cap", "")) for x in re.findall(r"[A-Za-z0-9_]+", g)]: 
+                if k not in cited: cited.append(k)
+    return secs, cited, missing
+CITE_RE = r"\[@([A-Za-z0-9_]+(?:;\s*@[A-Za-z0-9_]+)*)\]"
+def inline(text, cited):
+    def c(m):
+        ks = re.findall(r"[A-Za-z0-9_]+", m.group(1)); out = []
+        for k in ks:
+            if k not in CITES or k not in cited: out.append("?"); continue
+            out.append(f'<a class="cite" href="#ref-{k}">{cited.index(k)+1}</a>')
+        return '<span class="cite">[' + ", ".join(out) + "]</span>"
+    return re.sub(CITE_RE, c, text)
+def block_html(b, cited, figsrc=lambda p: p, link_prefix=""):
+    t = b["t"]
+    if t == "p": return inline(md(b["md"]), cited)
+    if t == "h2": return f'<h2 id="{re.sub("[^a-z0-9]+","-",b["text"].lower()).strip("-")}">{html.escape(b["text"])}</h2>'
+    if t == "h3": return f'<h3>{html.escape(b["text"])}</h3>'
+    if t == "table": return f'<div class="tblwrap"><div class="tag">TBL {b["n"]}</div>' + inline(md(b["md"]), cited) + "</div>"
+    if t == "eq": return tex.block(b["tex"], b["n"])
+    if t == "fig":
+        if b["missing"]: return f'<div class="figmiss">FIG {b["n"]} missing: {html.escape(b["cap"])}</div>'
+        return f'<figure><img loading="lazy" src="{figsrc(b["path"])}" alt="{html.escape(b["cap"])}"><figcaption><span class="tag">FIG {b["n"]}</span> {inline(html.escape(b["cap"]), cited)}<span class="src">{inline(html.escape(b["src"]), cited)}</span></figcaption></figure>'
+    if t == "open": return f'<div class="open"><span class="tag am">OPEN</span> {inline(html.escape(b["text"]), cited)}</div>'
+    if t == "note": return f'<div class="note">{inline(html.escape(b["text"]), cited)}</div>'
+    if t == "status": return f'<div class="status">{inline(html.escape(b["text"]), cited)}</div>'
+    if t == "key": return ""
+    return ""

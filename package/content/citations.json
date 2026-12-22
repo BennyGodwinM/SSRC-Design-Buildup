@@ -1,0 +1,102 @@
+{
+ "Raymer": {
+  "cite": "Raymer, D. P., Aircraft Design: A Conceptual Approach, 6th ed., AIAA Education Series, 2018.",
+  "url": "https://arc.aiaa.org/doi/book/10.2514/4.104909"
+ },
+ "Roskam": {
+  "cite": "Roskam, J., Airplane Design, Parts I-VIII, DARcorporation, 1985-2002.",
+  "url": ""
+ },
+ "AnderECS": {
+  "cite": "Anderson, J. D., Fundamentals of Aerodynamics, 6th ed., McGraw-Hill, 2017.",
+  "url": ""
+ },
+ "Anderson": {
+  "cite": "Anderson, J. D., Fundamentals of Aerodynamics, 6th ed., McGraw-Hill, 2017.",
+  "url": ""
+ },
+ "Mattingly": {
+  "cite": "Mattingly, J. D., Heiser, W. H., Pratt, D. T., Aircraft Engine Design, 2nd ed., AIAA, 2002.",
+  "url": ""
+ },
+ "Currey": {
+  "cite": "Currey, N. S., Landing Gear Design Handbook, Lockheed-Georgia, 1982.",
+  "url": ""
+ },
+ "Nelson": {
+  "cite": "Nelson, R. C., Flight Stability and Automatic Control, 2nd ed., McGraw-Hill, 1998.",
+  "url": ""
+ },
+ "Whitcomb": {
+  "cite": "Whitcomb, R. T., A Study of the Zero-Lift Drag-Rise Characteristics of Wing-Body Combinations Near the Speed of Sound, NACA RM L52H08, 1952.",
+  "url": ""
+ },
+ "Torenbeek": {
+  "cite": "Torenbeek, E., Synthesis of Subsonic Airplane Design, Delft University Press / Kluwer, 1982.",
+  "url": ""
+ },
+ "Niu": {
+  "cite": "Niu, M. C.-Y., Airframe Structural Design, 2nd ed., Conmilit Press, 1999.",
+  "url": ""
+ },
+ "Saltelli": {
+  "cite": "Saltelli, A., et al., Global Sensitivity Analysis: The Primer, Wiley, 2008.",
+  "url": ""
+ },
+ "MetropolisUlam": {
+  "cite": "Metropolis, N., Ulam, S., The Monte Carlo Method, J. American Statistical Association 44(247), 1949, pp. 335-341.",
+  "url": ""
+ },
+ "JetCatP1000": {
+  "cite": "JetCat Deutschland GmbH, P1000-PRO turbine data sheet V1.2 (thrust, mass, EGT limit).",
+  "url": "https://www.jetcat.de"
+ },
+ "BoomRules": {
+  "cite": "Boom Supersonic, Supersonic RC prize rules (rule 3.1 MTOW, 3.6 landing); read via web fetch 2026-12-22, summary not verified against the raw page. Repo copy: docs/research/boom-prize-requirements-and-references.md.",
+  "url": ""
+ },
+ "JPHobby": {
+  "cite": "JP Hobby ER-150 / ER-200 retract and brake-wheel data sheets, as listed in gear_f/SSRC1_RevF_Gear_Report.html (vendors fetched 2026-12-22).",
+  "url": ""
+ },
+ "FAR": {
+  "cite": "FAA, 14 CFR Part 107 and AC 91-57C (model aircraft), for range and operations reference.",
+  "url": "https://www.faa.gov"
+ },
+ "MIL1797": {
+  "cite": "MIL-HDBK-1797, Flying Qualities of Piloted Aircraft, 1997.",
+  "url": ""
+ },
+ "Helmbold": {
+  "cite": "Helmbold, H. B., Der unverwundene Ellipsenflugel als tragende Flache, Jahrbuch der deutschen Luftfahrtforschung I, 1942, pp. 111-113.",
+  "url": ""
+ },
+ "Hoerner": {
+  "cite": "Hoerner, S. F., Fluid-Dynamic Drag, 1965.",
+  "url": ""
+ },
+ "Sears": {
+  "cite": "Sears, W. R., On Projectiles of Minimum Wave Drag, Quarterly of Applied Mathematics 4(4), 1947.",
+  "url": ""
+ },
+ "Haack": {
+  "cite": "Haack, W., Geschossformen kleinsten Wellenwiderstandes, Bericht 139 der Lilienthal-Gesellschaft, 1941.",
+  "url": ""
+ },
+ "Jones": {
+  "cite": "Jones, R. T., Properties of Low-Aspect-Ratio Pointed Wings at Speeds Below and Above the Speed of Sound, NACA Report 835, 1946.",
+  "url": ""
+ },
+ "Vandenbrande": {
+  "cite": "OpenVSP Project, NASA, OpenVSP vehicle sketch pad documentation.",
+  "url": "https://openvsp.org"
+ },
+ "OpenFOAM": {
+  "cite": "OpenFOAM Foundation, OpenFOAM User Guide, rhoCentralFoam compressible solver.",
+  "url": "https://www.openfoam.com"
+ },
+ "NTRSstyle": {
+  "cite": "NASA STI Program, NASA Scientific and Technical Information (STI) report formats and Report Documentation Page (SF 298).",
+  "url": "https://sti.nasa.gov"
+ }
+}

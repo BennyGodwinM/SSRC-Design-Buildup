@@ -41,3 +41,17 @@ Component data (customengine/abm/CG_ITEMS.md): module net 2.956 kg at 2.16 m. G1
 | (reserve + tank 1.05) + 0.5 kg battery pack moved aft 0.45 -> 0.90 m | about 1.473 | about 1.554 | 0.078 |
 | Target (six-DOF) | 1.49-1.50 | 1.54-1.55 | <= 0.06 |
 Proposal: nose reserve sump, aft-first tank (centroid 1.0-1.05 m), battery pack (0.5 kg) behind the nose gear bay at x 0.9 m instead of 0.45 m, avionics where they are: full 1.47, landing 1.55, travel 0.078. The 0.06 m target is not reachable (the fuel centroid would have to be 1.23 m). Remaining gap to the 1.48 m floor is 0.01 m: canard 0.079 m2 (x1.16, +0.04 kg, +1 N) by the 1.6 deg per cm slope. Mass cost of the layout: sump +0.02, harness +0.02, canard +0.04 = +0.08 kg, which is NOT booked. Needs: battery position vs nose-gear stowage and the CG-in-nose-gear-load check; fuel tank aft-first plumbing; NP shift with the larger canard.
+
+## 15:40Z REWORK on the revised target (six-DOF 15:15Z): full >= 1.48 (1.49-1.50 wanted), landing 1.55-1.58 (aim 1.57-1.58), canard 0.068 m2 unchanged
+The aft end is stability-limited, the canard is linear and unsaturated nose-down. Window 0.08-0.10 m vs travel floor 0.078 m: slide the whole range aft. From the booked 1.441 / 1.558 m (G18), a fixed-mass moment of about +0.6 kg.m is needed after the nose sump and the tank centroid at 1.05 m (which give 1.464 / 1.543 m).
+| Option | Full | Landing | Travel | Mass cost | Notes |
+|---|---|---|---|---|---|
+| A0 nose sump + aft-first tank (centroid 1.05) | 1.464 | 1.543 | 0.078 | +0.02 | |
+| A1 + battery packs and ECU pack (0.70 kg) 0.45 -> 1.15 m | 1.485 | 1.568 | 0.083 | +0.04 | harness, insulation |
+| A2 + small avionics (Y96, Y97, DC-DC, PDB, RX, FTB, 0.14 kg) to 1.15 m | 1.487 | 1.571 | 0.084 | +0.04 | |
+| B engine, module, firewall, chute aft 0.07 m (fuselage 2.64 m), with A0 | 1.487 | 1.570 | 0.084 | +0.04 to +0.07 | |
+| B' B + tank annulus extended aft by 0.07 m (centroid 1.085) | 1.494 | 1.570 | 0.076 | +0.05 to +0.08 | |
+| B 0.13 m (fuselage 2.70 m, the carried shaping option) with A0 | 1.507 | 1.595 | 0.088 | +0.07 to +0.10 | landing too far aft |
+Recommendation: B' (or B). Moving the engine and module aft 0.07 m is a tail lengthening of 0.07 m (fuselage 2.64 m), the same measure as the carried 2.70 m shaping option at 54% of its length; it needs no battery relocation, keeps the avionics in the pod, and costs +0.05 to +0.08 kg (skin and frames +0.05, duct liner +0.01, sump 0.02) with drag about neutral (friction +4-5 N at 8 km (65 N/m), against the shaping credit of -5 to -7 N scaled from the 2.7 m plug's -10 to -14 N Euler number; not booked). It gives full 1.49, landing 1.57, travel 0.076-0.084. Fallback A2: packs and small avionics aft to x 1.15 m behind the tank bulkhead (+0.04 kg harness and insulation), but it takes 0.3-0.6 L of annulus volume (tank margin is 0.43 L at 6.87 L CAD vs 6.44 L needed) and puts Li packs 0.25 m from the engine face (casing hot): needs a thermal check.
+Moves that do NOT help: wing station (wing + root frames + gear ring about 1.9 kg: +0.005 m CG per 0.06 m), chute (already at 2.42 m), batteries forward (the earlier proposal, reversed now).
+Check items: nose-gear load fraction with mains axle at 1.67 m: 13% at full and 7% at landing CG 1.57 (was 8% at 1.558); with 7% the steering margin is thin, verify with gear thread; module/engine move against the CAD rear spar frame x 2.09 m and the chute hardpoint x 1.85 m; six-DOF takeoff runs at 1.49 m and the landing runs at 1.57-1.58 m. Not booked.

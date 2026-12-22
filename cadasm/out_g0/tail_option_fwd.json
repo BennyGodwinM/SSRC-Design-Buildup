@@ -1,0 +1,264 @@
+{
+ "note": "Fuller tail for ABM-1 (127 mm, csv variant A, total 0.62 m) with engine and module 0.07 m forward (exit plane x 1.78 m). r_new = max(current skin, blanketed requirement + 0.5 mm); beyond the module the last required radius (57.5 mm blanketed nozzle exit) is held to the fuselage end x 2.50 m (blunt base).",
+ "rows": [
+  {
+   "x": 1.78,
+   "r_current_mm": 94.2,
+   "r_req_blanketed_mm": 63.7,
+   "r_req_bare_mm": 63.7,
+   "r_new_mm": 94.2
+  },
+  {
+   "x": 1.8,
+   "r_current_mm": 91.4,
+   "r_req_blanketed_mm": 66.0,
+   "r_req_bare_mm": 66.0,
+   "r_new_mm": 91.4
+  },
+  {
+   "x": 1.82,
+   "r_current_mm": 86.8,
+   "r_req_blanketed_mm": 68.3,
+   "r_req_bare_mm": 68.3,
+   "r_new_mm": 86.8
+  },
+  {
+   "x": 1.84,
+   "r_current_mm": 83.7,
+   "r_req_blanketed_mm": 70.6,
+   "r_req_bare_mm": 70.6,
+   "r_new_mm": 83.7
+  },
+  {
+   "x": 1.86,
+   "r_current_mm": 82.7,
+   "r_req_blanketed_mm": 72.9,
+   "r_req_bare_mm": 72.9,
+   "r_new_mm": 82.7
+  },
+  {
+   "x": 1.88,
+   "r_current_mm": 81.6,
+   "r_req_blanketed_mm": 75.1,
+   "r_req_bare_mm": 75.1,
+   "r_new_mm": 81.6
+  },
+  {
+   "x": 1.9,
+   "r_current_mm": 80.6,
+   "r_req_blanketed_mm": 75.2,
+   "r_req_bare_mm": 75.2,
+   "r_new_mm": 80.6
+  },
+  {
+   "x": 1.92,
+   "r_current_mm": 79.5,
+   "r_req_blanketed_mm": 75.2,
+   "r_req_bare_mm": 75.2,
+   "r_new_mm": 79.5
+  },
+  {
+   "x": 1.94,
+   "r_current_mm": 78.5,
+   "r_req_blanketed_mm": 75.2,
+   "r_req_bare_mm": 75.2,
+   "r_new_mm": 78.5
+  },
+  {
+   "x": 1.96,
+   "r_current_mm": 77.4,
+   "r_req_blanketed_mm": 75.2,
+   "r_req_bare_mm": 75.2,
+   "r_new_mm": 77.4
+  },
+  {
+   "x": 1.98,
+   "r_current_mm": 76.3,
+   "r_req_blanketed_mm": 75.2,
+   "r_req_bare_mm": 75.2,
+   "r_new_mm": 76.3
+  },
+  {
+   "x": 2.0,
+   "r_current_mm": 75.3,
+   "r_req_blanketed_mm": 75.2,
+   "r_req_bare_mm": 75.2,
+   "r_new_mm": 75.7
+  },
+  {
+   "x": 2.02,
+   "r_current_mm": 74.2,
+   "r_req_blanketed_mm": 75.2,
+   "r_req_bare_mm": 75.2,
+   "r_new_mm": 75.7
+  },
+  {
+   "x": 2.04,
+   "r_current_mm": 73.2,
+   "r_req_blanketed_mm": 75.2,
+   "r_req_bare_mm": 75.2,
+   "r_new_mm": 75.7
+  },
+  {
+   "x": 2.06,
+   "r_current_mm": 72.1,
+   "r_req_blanketed_mm": 75.2,
+   "r_req_bare_mm": 75.2,
+   "r_new_mm": 75.7
+  },
+  {
+   "x": 2.08,
+   "r_current_mm": 71.1,
+   "r_req_blanketed_mm": 75.2,
+   "r_req_bare_mm": 75.2,
+   "r_new_mm": 75.7
+  },
+  {
+   "x": 2.1,
+   "r_current_mm": 70.0,
+   "r_req_blanketed_mm": 75.2,
+   "r_req_bare_mm": 75.2,
+   "r_new_mm": 75.7
+  },
+  {
+   "x": 2.12,
+   "r_current_mm": 68.9,
+   "r_req_blanketed_mm": 75.2,
+   "r_req_bare_mm": 75.2,
+   "r_new_mm": 75.7
+  },
+  {
+   "x": 2.14,
+   "r_current_mm": 67.9,
+   "r_req_blanketed_mm": 75.2,
+   "r_req_bare_mm": 75.2,
+   "r_new_mm": 75.7
+  },
+  {
+   "x": 2.16,
+   "r_current_mm": 66.8,
+   "r_req_blanketed_mm": 75.2,
+   "r_req_bare_mm": 75.2,
+   "r_new_mm": 75.7
+  },
+  {
+   "x": 2.18,
+   "r_current_mm": 65.8,
+   "r_req_blanketed_mm": 75.2,
+   "r_req_bare_mm": 75.2,
+   "r_new_mm": 75.7
+  },
+  {
+   "x": 2.2,
+   "r_current_mm": 64.7,
+   "r_req_blanketed_mm": 75.2,
+   "r_req_bare_mm": 75.2,
+   "r_new_mm": 75.7
+  },
+  {
+   "x": 2.22,
+   "r_current_mm": 63.7,
+   "r_req_blanketed_mm": 75.2,
+   "r_req_bare_mm": 75.2,
+   "r_new_mm": 75.7
+  },
+  {
+   "x": 2.24,
+   "r_current_mm": 62.6,
+   "r_req_blanketed_mm": 75.2,
+   "r_req_bare_mm": 75.2,
+   "r_new_mm": 75.7
+  },
+  {
+   "x": 2.26,
+   "r_current_mm": 61.5,
+   "r_req_blanketed_mm": 75.2,
+   "r_req_bare_mm": 75.2,
+   "r_new_mm": 75.7
+  },
+  {
+   "x": 2.28,
+   "r_current_mm": 60.5,
+   "r_req_blanketed_mm": 74.9,
+   "r_req_bare_mm": 73.0,
+   "r_new_mm": 75.4
+  },
+  {
+   "x": 2.3,
+   "r_current_mm": 59.4,
+   "r_req_blanketed_mm": 72.2,
+   "r_req_bare_mm": 64.0,
+   "r_new_mm": 72.7
+  },
+  {
+   "x": 2.32,
+   "r_current_mm": 58.4,
+   "r_req_blanketed_mm": 69.3,
+   "r_req_bare_mm": 61.1,
+   "r_new_mm": 69.8
+  },
+  {
+   "x": 2.34,
+   "r_current_mm": 57.3,
+   "r_req_blanketed_mm": 66.3,
+   "r_req_bare_mm": 58.1,
+   "r_new_mm": 66.8
+  },
+  {
+   "x": 2.36,
+   "r_current_mm": 56.3,
+   "r_req_blanketed_mm": 63.4,
+   "r_req_bare_mm": 55.2,
+   "r_new_mm": 63.9
+  },
+  {
+   "x": 2.38,
+   "r_current_mm": 55.2,
+   "r_req_blanketed_mm": 60.4,
+   "r_req_bare_mm": 52.2,
+   "r_new_mm": 60.9
+  },
+  {
+   "x": 2.4,
+   "r_current_mm": 54.1,
+   "r_req_blanketed_mm": null,
+   "r_req_bare_mm": null,
+   "r_new_mm": 58.0
+  },
+  {
+   "x": 2.42,
+   "r_current_mm": 53.1,
+   "r_req_blanketed_mm": null,
+   "r_req_bare_mm": null,
+   "r_new_mm": 58.0
+  },
+  {
+   "x": 2.44,
+   "r_current_mm": 52.0,
+   "r_req_blanketed_mm": null,
+   "r_req_bare_mm": null,
+   "r_new_mm": 58.0
+  },
+  {
+   "x": 2.46,
+   "r_current_mm": 51.0,
+   "r_req_blanketed_mm": null,
+   "r_req_bare_mm": null,
+   "r_new_mm": 58.0
+  },
+  {
+   "x": 2.48,
+   "r_current_mm": 49.9,
+   "r_req_blanketed_mm": null,
+   "r_req_bare_mm": null,
+   "r_new_mm": 58.0
+  },
+  {
+   "x": 2.5,
+   "r_current_mm": 48.9,
+   "r_req_blanketed_mm": null,
+   "r_req_bare_mm": null,
+   "r_new_mm": 58.0
+  }
+ ]
+}

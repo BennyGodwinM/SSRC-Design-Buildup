@@ -9,7 +9,7 @@ from . import geard3h4 as G4
 from .gearvar import wing_half_t
 S = G4.S
 CHECK = False
-PAR6 = dict(kf=6.0, ka=4.0, L=0.05, x0=1.20, x1=2.55, dx=0.002, ndir=120, th0=-125.0, th1=45.0, Rb=0.0015, nwin=90, dst=0.010, x_end=2.31, x_w0=2.115, fmin=0.06)
+PAR6 = dict(kf=6.0, ka=4.0, L=0.05, x0=1.20, x1=2.55, dx=0.002, ndir=120, th0=-125.0, th1=45.0, Rb=0.0015, nwin=90, dst=0.010, x_end=2.30, x_w0=2.115, fmin=0.10)
 def set_hw(round_=1):
     G4.PAR.update(round=round_, ta=0.008, tb=0.008, ped_h=0.013, ped_half=0.025); G4.M = 0.0026
 def set_noroof(on=True): G4.PAR["noroof"] = on                 # d3h8: no rising roof guide, only hardware + body anchors
@@ -59,8 +59,8 @@ def hull_poly(x, X, Hs, th, D):
     return np.array([np.linalg.solve(np.array([D[i], D[(i+1) % n]]), [H[i], H[(i+1) % n]]) for i in range(n)])
 def station_polys(g, p=PAR6, F=None):
     X, Hhw, Hs = F if F is not None else field(g, p); th, D = dirs(p); R = lambda xx: float(np.interp(xx, g.x, g.oml)); xw0 = p["x_w0"]
-    xs = np.arange(1.0, xw0, 0.01); exp = [np.hypot(*hull_poly(x, X, Hs, th, D).T).max()-R(x) for x in xs]
-    xa = float(xs[[i for i in range(len(xs)) if all(e < 0.0002 for e in exp[:i+1])][-1]]) if exp[0] < 0.0002 else 1.0       # last station before the pod leaves the body (no blunt start face)
+    xs = np.arange(p["x0"], xw0, 0.01); exp = np.array([np.hypot(*hull_poly(x, X, Hs, th, D).T).max()-R(x) for x in xs])
+    k = int(np.argmax(exp > 0.0002)); xa = float(xs[max(k-1, 0)])     # last station before the pod leaves the body (no blunt start face)
     Xs = np.unique(np.r_[xa, np.arange(np.ceil(xa/p["dst"])*p["dst"]+0.0013, p["x_end"], p["dst"]), p["x_end"]]); out = []; Vw0 = hull_poly(xw0, X, Hs, th, D)
     for x in Xs:
         if x <= xw0: V = hull_poly(x, X, Hs, th, D)
@@ -93,7 +93,7 @@ def build_mesh(g, sg, p=PAR6, F=None):
         for i in range(n):
             a_, b_ = k*n+i, k*n+(i+1) % n; Fc.append([ci, a_, b_] if flip else [ci, b_, a_])
     V = np.array(V)
-    m = trimesh.Trimesh(np.round(V, 4), np.array(Fc), process=False); m.merge_vertices(); m.update_faces(m.nondegenerate_faces()); m.remove_unreferenced_vertices(); m.fix_normals()
+    m = trimesh.Trimesh(np.round(V, 4), np.array(Fc), process=False); m.merge_vertices(); m.update_faces(m.nondegenerate_faces()); m.update_faces(m.unique_faces()); m.merge_vertices(); m.remove_unreferenced_vertices(); m.fix_normals()
     if m.volume < 0: m.invert()                                  # mirrored side came out with inverted winding (CFD found negative volume on the L STLs)
     return m, Xs
 

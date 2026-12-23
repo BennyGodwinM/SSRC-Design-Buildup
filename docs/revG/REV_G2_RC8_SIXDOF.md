@@ -50,3 +50,29 @@ Mapping DRAGN to the owner's g (10 N offset); d3h4 Cm reference point; abort rul
 ## 7 Gear fairing d3h6 (added 13:40Z; +12.6 N, dCL -0.031, dCm +0.0062 about x 2.0066 m, M1.05 CFD)
 Dash (DRAGN 30 = 12.6 N plus the booked +20 N total with trim drag, increments ramped over M0.80-0.95, plant only, light-off M0.90, 20 s limit, 4.90 kg, 24 draws): **24/24 hold M1.02 for 5 s and land**; reheat s P50/P90/max 10.8/14.2/19.2; burn P50/P90 4.03/4.40 kg (4.05/4.43 for d3g at +35 N). Trim at M above 1.0 (deg, all 24 draws): alpha 0.75-1.51 (median 1.17; 0.6 without the increment), canard 0.0-2.7 (median 1.6; 2.8 without), elevon -1.7 to +1.7 (median 0.0), against canard authority about 8 deg at q 27 kPa. So the nose-up increment (about +0.038 about the CG after moving the moment from x 2.0066 m) takes canard load off and leaves 5 deg of travel; no SAS issue, peak sideslip 0.33 deg, q max 28.1 kPa. Trim drag (analytic from the sim's CD(CL) table at M1.05, 8 km, 20 kg): the wing must carry CL 0.036 + 0.031 = 0.067 instead of 0.036: **+5.6 N (1.3 lbf)** on top of the 12.6 N, i.e. the owner's 5 N booking is right; down-force 170 N (38 lbf) at q 27.5 kPa and S 0.20 m2 (the thread note's 210 N would need a different reference area). Alpha doubles but stays about 1 deg.
 Low-speed sanity (ASSUMPTION: the M1.05 coefficients applied unchanged at all speeds with gear down, canard +15 deg, nose leg +60 mm, 16 takeoffs / 24 landings, same draws): takeoff liftoff 119/122/124 kt P50/P90/P99 (roll 305/330 ft) against 122/126/126 kt (317/350 ft) without: the nose-up moment helps rotation, down-force costs little at q about 2.6 kPa; no tail strike. Landing (140 kt concept, light turbulence, wind to 10 m/s, 1.0 kg): 14/24 inside limits with the increments against 17/24 without (this baseline is below the 22/24 of the rc6 sets, different CG table and draws); sink P50/P90 0.95/2.78 against 0.76/1.06 m/s, 4 against 2 sink above 2.13 m/s. Weak signal at 24 draws, but the P90 sink shift says the flare needs retuning if the fairing carries this CL at low speed; the real low-speed increment is not known (CFD M1.05 only; stowed-gear fairing at low speed with the wheel down is a different shape).
+
+## 8 d3h6 low-speed increments: takeoff, landing, trim, retune (15:15Z request)
+Increments (interim CFD, 126 kt, Sref 0.25 m2, Cm about x 2.0066 m): alpha 6 deg dCL -0.0305, dCm +0.0145; alpha 10 deg -0.0363, +0.0223; linear in alpha, converted to the sim reference (S 0.20 m2, cbar 0.4324 m: x1.25 on CL, x1.3975 on Cm) and moved to the CG (GEAR_LSAL=1 in aero.py). The final fine-mesh values (alpha 6: -0.0279, +0.0128; alpha 10: -0.0308, +0.0195; range dCL -0.026 to -0.036, dCm +0.013 to +0.022) are 8-15 % smaller, so the interim set used here is the conservative end; not rerun at the lower values.
+**Trim and margin at 126 kt (sea level, gear down, no turbulence, static solve with the sim's forces):**
+| Case | alpha deg | canard deg | Cm_alpha per rad | static margin (fraction of chord) |
+|---|---|---|---|---|
+| landing 1.0 kg, no fairing | 8.7 | +0.6 | +0.04 | -0.015 (unstable) |
+| landing 1.0 kg, with | 11.2 | -4.5 | +0.31 | -0.119 |
+| landing 0.45 kg, no fairing | 9.1 | -1.4 | +0.28 | -0.104 |
+| landing 0.45 kg, with | 11.7 | -6.9 | +0.54 | -0.209 |
+| rotation 4.9 kg (CG 1.404 m), no fairing | 8.6 | +6.7 | -0.79 | +0.292 |
+| rotation 4.9 kg, with | 10.7 | +2.8 | -0.49 | +0.188 |
+Reading: the fairing shifts the neutral point forward by about 0.10 chord (about 43 mm, 1.7 in) at low speed, lifts the trim alpha by about 2.5 deg to 11.2-11.7 deg against the 12 deg alpha limiter used by the flare law, and needs 5 deg more nose-down canard (authority is not the limit: 20 deg available at low q; the limit is the alpha cap and the extra instability). At rotation the nose-up moment helps.
+**Takeoff** (16 draws, canard +15 deg, nose leg +60 mm): liftoff 118/121/122 kt P50/P90/P99, roll 302/325 ft, no tail strike (without: 122/126/126 kt, 317/350 ft).
+**Landing (140 kt concept, light turbulence, wind to 10 m/s, 1.0 kg at start; 48 draws each, same draws; inside limits / go-arounds / sink P50/P90 m/s / roll P50/P90 ft):**
+| Case | ok | go-arounds | sink | roll |
+|---|---|---|---|---|
+| no fairing | 35/48 | 5 | 0.78/1.40 | 425/501 |
+| fairing, as is | 30/48 | 11 | 1.06/2.17 | 452/517 |
+| + V_app 76 m/s (148 kt) | 19/48 | 13 | 1.04/4.56 | 462/551 |
+| + V_app 80 m/s (156 kt) | 17/48 | 24 | 1.14/2.63 | 467/540 |
+| + flare gain 1.4 | 26/48 | 12 | 1.66/2.79 | 451/551 |
+| + flare height 20 m | 26/48 | 13 | 1.21/2.78 | 448/569 |
+| CG 43 mm forward (restores margin) | 31/48 | 6 | 0.97/3.80 | 444/563 |
+Making the SAS trim model aware of the fairing changes nothing (identical to 'as is'). The go-arounds are sink above 7.5 m/s at the 46 ft decision (up to 30 m/s with the fairing): the approach sits at 11-12 deg alpha on the limiter with no pitch-up margin. **No retune recovered the no-fairing level (35/48 ok, sink P90 1.40 m/s); the best is 31/48 (CG forward) or 30/48 (as is).** Faster approach and a stronger or earlier flare make it worse; strip length is not the issue (roll about 450-570 ft with chute).
+Conclusion for the owner: if d3h6 really carries dCL -0.03 and dCm +0.013-0.02 at 126 kt (gear-up fairing shape only; with the wheel down the shape differs), landing costs about 5 of 48 inside-limit landings (10 points) and doubles P90 sink, and a fix needs the airframe, not the flare law: more nose-down authority at alpha 11-12 deg (canard or elevon reflex schedule, a_lim raised after checking the 15.4 deg tail-scrape), or a fairing with less low-speed nose-up moment (dCm below about +0.005), or the CG about 40-45 mm forward plus an alpha-limiter and flare re-derivation (tried CG alone: 31/48). Not tried: raising a_lim, nose-down canard bias schedule in the approach, flap-like elevon reflex.

@@ -93,7 +93,9 @@ def forces(veh, row, xcg, M, Vt, al, be, p, q, r, dc, dsym, da, gear_down=0.0, k
             dcl = float(np.interp(ad, _CA, _GCL))*1.25*sgn; dcm = float(np.interp(ad, _CA, _GCM))*_RC*sgn + dcl*(xcg-1.50)/c
             CLwb += gw*dcl; Cm_old += gw*dcm; CL += gw*dcl
     Cm = Cm_old + g("Cm_de")*dsym + g("Cm_q")*veh.k_mq*q*c/(2*Vt) + veh.cm0
-    if (_GDCL or _GDCM) and getattr(veh, "use_gdc", False):     # rc8 wing-root gear fairing increments (CFD, about x_ref), ramped in over M0.80-0.95 like the drag: env GEAR_DCL, GEAR_DCM (coefficients on S 0.20 / cbar), GEAR_XREF
+    if _os.environ.get("GEAR_LSAL") == "1" and (getattr(veh, "use_gdc", False) or _os.environ.get("GEAR_NOM") == "1"):    # d3h6 interim low-speed CFD (126 kt, Sref 0.25, Cm about x 2.0066): dCL = -0.0218-0.00145 a, dCm = 0.0028+0.00195 a (a in deg, alpha 6 and 10 points, extrapolated), converted to S 0.20 / cbar 0.4324 (x1.25, x1.3975)
+        ad_ = min(max(al/DEG, 0.0), 14.0); dcl_ = 1.25*(-0.0218-0.00145*ad_); dcm_ = 1.3975*(0.0028+0.00195*ad_); CL += dcl_; Cm += dcm_-dcl_*(_GXR-xcg)/c
+    elif (_GDCL or _GDCM) and (getattr(veh, "use_gdc", False) or _os.environ.get("GEAR_NOM") == "1"):     # rc8 wing-root gear fairing increments (CFD, about x_ref), ramped in over M0.80-0.95 like the drag: env GEAR_DCL, GEAR_DCM (coefficients on S 0.20 / cbar), GEAR_XREF
         wr = 1.0 if _os.environ.get("GEAR_LS") == "1" else min(max((M-0.80)/0.15, 0.0), 1.0); CL += _GDCL*wr; Cm += wr*(_GDCM-_GDCL*(_GXR-xcg)/c)
     CD = veh.cd_table(M, CL)*veh.k_cd + 0.02*gear_down + veh.db.get('blister_cd', 0.0)*(1.0-gear_down)*min(max((M-0.5)/0.5, 0.0), 1.0) + kd_extra
     bs = 0.3*math.tanh(be/0.3); kl = veh.k_lat

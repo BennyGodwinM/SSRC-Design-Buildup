@@ -11,9 +11,9 @@ Design of a 25 kg (55 lb) air-breathing RC aircraft for the Boom Supersonic priz
 ## Status snapshot
 
 <!-- BEGIN GENERATED:status -->
-Status date **2026-12-23** (data updated 2026-12-23T14:20Z). Baseline: SSRC-1 Rev E.6 (Rev F integration now closing mass; was Rev E.4) (canard-delta, layout C, up/down tip fin pairs, 5 km / ~50 kPa dash limit): single JetCat P1000-class turbojet (1100 N / 247 lbf static), L 2.8 m (9.2 ft), mass 28.46 kg Rev E.6 baseline (25.72 kg best case with rail launch and levers L3-L5, 25.92 kg with dolly + skid) vs the 25.0 kg Boom rule and our 24.9 kg target, design point M1.1, test altitude 4-5 km (13-16 kft).
+Status date **2026-12-23** (data updated 2026-12-23T14:30Z). Baseline: SSRC-1 Rev E.6 (Rev F integration now closing mass; was Rev E.4) (canard-delta, layout C, up/down tip fin pairs, 5 km / ~50 kPa dash limit): single JetCat P1000-class turbojet (1100 N / 247 lbf static), L 2.8 m (9.2 ft), mass 28.46 kg Rev E.6 baseline (25.72 kg best case with rail launch and levers L3-L5, 25.92 kg with dolly + skid) vs the 25.0 kg Boom rule and our 24.9 kg target, design point M1.1, test altitude 4-5 km (13-16 kft).
 
-- Tasks: **47 of 99 done**, 9 in progress, 16 on hold, 20 planned, 7 cancelled. Mean completion 66 %.
+- Tasks: **48 of 100 done**, 8 in progress, 16 on hold, 21 planned, 7 cancelled. Mean completion 65 %.
 - Next milestone: **2026-12-30 Rev F mass closed under 55 lb with margin (estimate)**.
 
 **Active now**
@@ -40,7 +40,6 @@ Status date **2026-12-23** (data updated 2026-12-23T14:20Z). Baseline: SSRC-1 Re
 | F03 | Lighten wing, fuselage and joints | in-progress | 90 | Claude (structures) |
 | F09 | Design thrust rig and engine tests | in-progress | 75 | Claude (propulsion) |
 | F12 | Flight test plan | in-progress | 60 | Claude (flight test) |
-| F16 | Estimate program cost and schedule (team of 3) | in-progress | 95 | Claude (program) |
 | F17 | Assemble detailed design package (HTML master and sub-sections, NTRS-style report, sectioned deck) | in-progress | 92 | Claude (documentation) |
 | F19 | Architecture-level mass closure study | in-progress | 5 | Claude (mass) |
 | F20 | Design custom lightweight engine | in-progress | 88 | Claude (concept) |
@@ -51,6 +50,7 @@ Status date **2026-12-23** (data updated 2026-12-23T14:20Z). Baseline: SSRC-1 Re
 - 2026-12-23: rc8 rebooked on measured CFD: wing-root gear under teardrop fairing d3h3 (+18.4 N CFD, +25 N booked). Belly stowage dropped (fallback only). rc8 becomes final when d3h4 and the true-skin CFD land. (Coordinator)
 - 2026-12-23: rc8 booked on wing-root gear under enclosing teardrop fairing gear_d3h4 at +46 N measured (d3h3 +18.4 N did not enclose pedestal and housing). Shape refinement continues (d3h5, d3h6). (Coordinator)
 - 2026-12-23: Rev G.2 rc8 FINAL (PR #121): wing-root main gear under d3h6 teardrop fairing (+12.6 N true-skin CFD, +20 N booked), bill 23.151 kg, belly gear dropped. (Coordinator)
+- 2026-12-23: Program estimate on rc8 (PR #136, option G-F, team of 3 at 20 h/week): cost $305k P50 / $340k P80; Boom attempt flown or programme end 2031-01-16 P50 / 2032-01-09 P80; Gate A 2028-03-01, Gate B 2028-06-22. Gantt program bars refreshed. Estimates only. (Cost thread)
 - 2026-12-22: Benny: finish line is build-ready (answer "yes"); find a way under 55 lb with plenty of margin rather than carry a pending waiver; hourly updates. (Benny)
 - 2026-12-22: Program estimate (PR #84, option D-F, team of 3 at 20 h/week): cost P50 $209k, P80 $224k; Boom attempt complete P50 2029-06-16, P80 2029-12-24. Lean dry option D-L: $148k, P50 2028-12-19. Reheat adds about $9k and 8 weeks. Estimates only; 58% of the core bill is assumed. (Cost thread)
 - 2026-12-22: Provisional Rev G.2 is the working baseline (e540b34): P550 plus 127 mm dash afterburner, bill 23.82 kg, MTOW P50 24.85 kg, dash M1.05 at 8 km. (Coordinator)
@@ -177,17 +177,18 @@ Interactive version: [Gantt chart](https://bennygodwinm.github.io/SSRC-Design-Bu
 | 2027-01-16 | Configuration frozen, models verified | planned |
 | 2027-01-16 | Rev E package complete (superseded by Rev F package, M12) | planned |
 | 2027-01-16 | Rev F build-ready package complete (estimate) | planned |
-| 2027-03-05 | Design release (drawings, BOM, POs) (P50 estimate; P80 2027-03-20) | planned |
 | 2027-03-13 | Engine tests done: thrust margin confirmed or redesign [superseded by Rev F program estimate] | cancelled |
+| 2027-03-13 | Design release (drawings, BOM, POs) (P50 estimate; P80 2027-04-01) | planned |
 | 2027-05-15 | Airframe ready for flight [superseded by Rev F program estimate] | cancelled |
-| 2027-06-29 | Engine on hand (P50 estimate; P80 2027-07-30) | planned |
 | 2027-06-30 | Supersonic flight attempt window closes (estimate) [superseded by Rev F program estimate] | cancelled |
-| 2028-06-04 | Airframe structures proof-tested (P50 estimate; P80 2028-10-10) | planned |
-| 2028-06-11 | Rig Phase A complete, engine accepted (P50 estimate; P80 2028-11-05) | planned |
-| 2028-12-11 | Ground tests complete, aircraft ready (P50 estimate; P80 2029-06-04) | planned |
-| 2029-03-06 | Subsonic flight test complete (P50 estimate; P80 2029-08-30) | planned |
-| 2029-05-16 | Supersonic ladder complete (P50 estimate; P80 2029-11-13) | planned |
-| 2029-06-16 | Boom attempt complete (P50 estimate; P80 2029-12-19) | planned |
+| 2027-07-05 | Engine on hand (P50 estimate; P80 2027-08-06) | planned |
+| 2027-08-09 | Rig Phase A complete, engine accepted (P50 estimate; P80 2027-09-16) | planned |
+| 2028-03-01 | Gate A: burner bench decision (P50 estimate; P80 2028-09-05) | planned |
+| 2028-06-22 | Gate B: rating test decision (P50 estimate; P80 2028-12-23) | planned |
+| 2029-06-13 | Airframe structures proof-tested (P50 estimate; P80 2030-01-25) | planned |
+| 2029-12-26 | Ground tests complete, aircraft ready (P50 estimate; P80 2030-09-29) | planned |
+| 2031-01-16 | Boom attempt flown or program ended (P50 estimate; P80 2032-01-09) | planned |
+| 2031-03-11 | Flight campaign through dash build-up (S0-S7) (P50 estimate; P80 2032-01-22) | planned |
 
 **Requirements and research**
 
@@ -305,7 +306,7 @@ Interactive version: [Gantt chart](https://bennygodwinm.github.io/SSRC-Design-Bu
 | F13 | Integrated report (NTRS style) | 2027-01-06 | 2027-01-13 | `██░░░░░░░░` 25 % | planned | F10, F16 | #87 |
 | F14 | Design review deck | 2027-01-09 | 2027-01-14 | `██░░░░░░░░` 25 % | planned | F13 | #87 |
 | F15 | Workbook and interactive review site | 2027-01-09 | 2027-01-16 | `░░░░░░░░░░` 0 % | planned | F13, F11, F12 | - |
-| F16 | Estimate program cost and schedule (team of 3) | 2026-12-21 | 2027-01-09 | `██████████` 95 % | in-progress | F01 | #84 |
+| F16 | Estimate program cost and schedule (team of 3) | 2026-12-21 | 2027-01-09 | `██████████` 100 % | done | F01 | #84, #136 |
 | F17 | Assemble detailed design package (HTML master and sub-sections, NTRS-style report, sectioned deck) | 2026-12-21 | 2027-01-16 | `█████████░` 92 % | in-progress | F01 | #87, #101, #104, #106, #118 |
 | F18 | Run low-speed canard and takeoff CFD | 2026-12-22 | 2026-12-31 | `██████████` 100 % | done | F06 | #95 |
 | F19 | Architecture-level mass closure study | 2026-12-22 | 2026-12-31 | `░░░░░░░░░░` 5 % | in-progress | F01 | - |
@@ -319,19 +320,20 @@ Interactive version: [Gantt chart](https://bennygodwinm.github.io/SSRC-Design-Bu
 | F27 | Check belly gear structure and mechanism | 2026-12-23 | 2027-01-09 | `██████████` 100 % | done | F05 | #123, #124 |
 | F28 | Low-speed CFD of the gear fairing, flare retune, dead-stick pattern | 2026-12-23 | 2027-01-09 | `░░░░░░░░░░` 0 % | planned | F01, F07 | - |
 
-**Program estimate: build and test (ESTIMATE, PR #84, team of 3 at 20 h/week, option D-F)**
+**Program estimate: build and test (ESTIMATE, PR #136, rc8, team of 3 at 20 h/week, option G-F: full test, 2 airframes)**
 
 | ID | Task | Start | End | Progress | Status | Depends on | PRs |
 |---|---|---|---|---|---|---|---|
-| P-WP1 | Design release (estimate) | 2026-12-28 | 2027-03-05 | `░░░░░░░░░░` 0 % | planned | F01 | #84 |
-| P-WP2 | Procurement (estimate) | 2027-03-08 | 2027-06-29 | `░░░░░░░░░░` 0 % | planned | P-WP1 | #84 |
-| P-WP3 | Regulatory (estimate) | 2027-01-11 | 2027-10-14 | `░░░░░░░░░░` 0 % | planned | P-WP1 | #84 |
-| P-WP4 | Tooling (estimate) | 2027-03-08 | 2027-07-19 | `░░░░░░░░░░` 0 % | planned | P-WP1, P-WP2 | #84 |
-| P-WP5 | Thrust rig (estimate) | 2027-04-23 | 2029-03-15 | `░░░░░░░░░░` 0 % | planned | P-WP2 | #84 |
-| P-WP7 | Airframe build (estimate) | 2027-07-30 | 2028-06-28 | `░░░░░░░░░░` 0 % | planned | P-WP2, P-WP4 | #84 |
-| P-WP8 | Systems (estimate) | 2027-05-03 | 2028-07-16 | `░░░░░░░░░░` 0 % | planned | P-WP2, P-WP7 | #84 |
-| P-WP9 | Ground test (estimate) | 2028-04-13 | 2028-12-11 | `░░░░░░░░░░` 0 % | planned | P-WP3, P-WP5, P-WP7, P-WP8 | #84 |
-| P-WP10 | Flight test (estimate) | 2028-12-15 | 2029-06-16 | `░░░░░░░░░░` 0 % | planned | P-WP3, P-WP9 | #84 |
+| P-WP1 | Design release (estimate) | 2026-12-28 | 2027-03-13 | `░░░░░░░░░░` 0 % | planned | F01 | #136 |
+| P-WP2 | Procurement (estimate) | 2027-03-15 | 2027-07-05 | `░░░░░░░░░░` 0 % | planned | P-WP1 | #136 |
+| P-WP3 | Regulatory (estimate) | 2027-01-11 | 2027-10-25 | `░░░░░░░░░░` 0 % | planned | P-WP1 | #136 |
+| P-WP4 | Tooling (estimate) | 2027-03-15 | 2028-06-18 | `░░░░░░░░░░` 0 % | planned | P-WP1, P-WP2 | #136 |
+| P-WP5 | Thrust rig (estimate) | 2027-04-26 | 2027-08-09 | `░░░░░░░░░░` 0 % | planned | P-WP2 | #136 |
+| P-WP6 | P550 dash reheat (estimate) | 2027-08-13 | 2028-06-22 | `░░░░░░░░░░` 0 % | planned | P-WP2, P-WP5 | #136 |
+| P-WP7 | Airframe build (estimate) | 2028-08-14 | 2029-06-19 | `░░░░░░░░░░` 0 % | planned | P-WP2, P-WP4, P-WP6 | #136 |
+| P-WP8 | Systems (estimate) | 2027-05-10 | 2029-09-04 | `░░░░░░░░░░` 0 % | planned | P-WP2, P-WP7 | #136 |
+| P-WP9 | Ground test (estimate) | 2028-06-19 | 2029-12-26 | `░░░░░░░░░░` 0 % | planned | P-WP3, P-WP4, P-WP5, P-WP6, P-WP7, P-WP8 | #136 |
+| P-WP10 | Flight test (estimate) | 2029-12-28 | 2031-05-16 | `░░░░░░░░░░` 0 % | planned | P-WP9 | #136 |
 
 **Risks**
 

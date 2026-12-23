@@ -61,3 +61,6 @@ def _dtab(k, groove=0.0):
 PH = dict(PG); PH.update(dtab=_dtab(0.885), wtab=[(1.50, 0.010), (1.58, 0.020), (1.70, 0.036), (1.80, 0.046), (2.00, 0.053), (2.14, 0.053), (2.40, 0.053)], y_leg=0.0893, xs0=1.74, xs1=2.085, x0=1.50, x1=2.40, xb1=2.14)
 # gear_d3i: as d3h but the leg tube recessed 6 mm into a groove in the body skin / wing-body junction between pivot and wheel well (gear and structure threads must check: shell cut-out, doubler, skin stiffness, heat) -> depth along the leg line reduced by 6 mm (floor 13.1 at the wheel).
 PI = dict(PH); PI.update(dtab=_dtab(0.885, 6.0))
+
+# gear_d3h2 (coordinator 07:12Z, fit check addendum 5): d3h with depth corrections as an upper envelope, mm along the leg line (smooth, no dip): 1.68-1.72 16.5 (drive housing), 1.74 19.3, 1.76-1.78 >= 19.3/19.5, 1.84 >= 21, 1.96-1.98 +0.9, 2.00 17.9 (>= 17.6), 2.02-2.06 17.5 (rod and hub block), then 13.1 at the wheel bulge by x 2.14. Width law unchanged.
+PH2 = dict(PH); PH2.update(dtab=[(x, d/1000) for x, d in [(1.50, 2.0), (1.55, 2.0), (1.64, 12.0), (1.68, 16.5), (1.72, 16.5), (1.74, 19.3), (1.76, 19.4), (1.78, 19.6), (1.82, 20.9), (1.86, 21.4), (1.90, 21.5), (1.94, 20.9), (1.96, 20.4), (1.98, 19.2), (2.00, 17.9), (2.02, 17.6), (2.06, 17.4), (2.10, 15.4), (2.14, 13.1), (2.40, 0.5)]])

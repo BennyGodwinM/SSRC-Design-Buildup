@@ -60,3 +60,5 @@ Exports: /mnt/project-files/cadasm/g2/oml3d/gear_c2_cadskin (A), gear_c2b_cadski
 
 ## 2026-12-23 07:15Z gear_d3h / d3i (deep-leg teardrops, fit-check PR #123 add. 4)
 Exports gear_d3h_cadskin (G3_VARIANT=h, geard3c.PH: depth table x0.885 along leg line, 13.1 mm wheel bulge, half-width 10/20/36/46/53 mm at x 1.50/1.58/1.70/1.80/2.00) and gear_d3i_cadskin (PI: leg recessed 6 mm in a groove). Fwd area cm2/side total: d3g 24.4, d3h 19.2, d3i 17.4 (band tables in READMEs). Builds need Ctx() just before oml_cad (see pitfall above). Older d3h idea (linear depth taper) dropped. Belly variants: see previous section.
+
+## 07:40Z gear_d3h2 exported (PH2, depth envelope of addendum 5); d3i dropped as infeasible. fwd area total 20.5 cm2/side.

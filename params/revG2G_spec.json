@@ -49,7 +49,9 @@
   "G20",
   "G21",
   "G22",
-  "G23"
+  "G23",
+  "G24",
+  "G25"
  ],
  "engine_model": "P550RG",
  "mass_length_m": 2.5,

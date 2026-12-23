@@ -83,7 +83,7 @@ PKG_REV = {"G": "G0"}.get(_raw, _raw)
 if PKG_REV not in ("F2", "G0", "G1", "G2"): raise SystemExit("SSRC_PKG_FACTS must be F2, G0, G1 or G2")
 IS_G = PKG_REV in ("G0", "G1", "G2")
 PFX = {"F2": "revF2", "G0": "revG", "G1": "revG1", "G2": "revG2"}[PKG_REV]; PARAMS = {"F2": "base:params/ssrc1_revF2.json", "G0": "base:params/ssrc1_revG.json", "G1": "base:params/ssrc1_revG1.json", "G2": "base:params/ssrc1_revG2.json"}[PKG_REV]
-REV_LABEL = {"F2": "Rev F.2", "G0": "Rev G.0", "G1": "Rev G.1", "G2": "Rev G.2 rc7"}[PKG_REV]
+REV_LABEL = {"F2": "Rev F.2", "G0": "Rev G.0", "G1": "Rev G.1", "G2": "Rev G.2 rc8"}[PKG_REV]
 def _exists(ref):
     a, _, p = ref.partition(":"); return a != "base" or os.path.exists(os.path.join(refs.ROOT, p))
 FALLBACK = []   # keys that fall back to the Rev G.1 file because the Rev G.2 file does not exist yet (G.2 active only)
@@ -162,13 +162,21 @@ if PKG_REV == "G2":
                 for _bi, _b in enumerate(("pol", "aud")):
                     if _tag == "k10": F[f"rc5.joint.{_tag}.{_c}.{_r}.{_b}"] = (f"base:revG2/out/{_f}.json", f"joint.{_ci*6+_ri*2+_bi}.joint", "pct", 0)
                     else: F[f"rc5.joint.{_tag}.{_c}.{_r}.{_b}"] = ("calc+:", f"rc5.dash.{_tag}.{_c}.{_r}*g2c.{_b}.p_le25*0.7746", "pct", 0)   # dash from the rc5 drag sweep file x rc7 mass x flame 0.85 wall 0.99 eff 0.92
+    # ---- Rev G.2 rc8 (G2H) overrides: typed from docs/revG/REV_G2_RC8_GEAR.md "REBOOKING 16:00Z" (lit rows, labelled). The rc7 files stay the source for everything not overridden here.
+    F["rc8.bill"] = ("lit:", "23.179", "kg", 3)
+    F["g2c.pol.p50"] = ("lit:", "24.19", "kg", 2); F["g2c.aud.p50"] = ("lit:", "23.59", "kg", 2); F["g2c.pol.p_le25"] = ("lit:", "0.76", "pct", 0); F["g2c.aud.p_le25"] = ("lit:", "0.93", "pct", 0)
+    F["rc5.dash.k10.a.mid"] = ("lit:", "0.997", "pct", 0)   # six-DOF 24/24 at DRAGN 30; rc5 99.7 %
+    F["rc5.joint.k10.a.mid.pol"] = ("lit:", "0.59", "pct", 0); F["rc5.joint.k10.a.mid.aud"] = ("lit:", "0.72", "pct", 0)
+    F["rc8.gear_drag_cfd"] = ("lit:", "12.6", "N", 1); F["rc8.gear_drag_book"] = ("lit:", "20", "N", 0); F["rc8.trim_drag"] = ("lit:", "5.6", "N", 1)
+    F["rc8.dCL_m"] = ("lit:", "-0.031", "x", 3); F["rc8.dCm_m"] = ("lit:", "0.0062", "x", 4); F["rc8.dCL_ls"] = ("lit:", "-0.0305", "x", 4); F["rc8.dCm_ls"] = ("lit:", "0.0145", "x", 4)
+    F["rc8.cost_p50"] = ("lit:", "305", "x", 0); F["rc8.cost_p80"] = ("lit:", "340", "x", 0)
     for _c in ("a", "b"):
         for _r in ("none", "mid", "full"):
             F[f"rc5.dash.{_c}.{_r}"] = F[f"rc5.dash.k10.{_c}.{_r}"]; F[f"rc5.joint.{_c}.{_r}"] = F[f"rc5.joint.k10.{_c}.{_r}.pol"]
     F["rc5.drag8"] = ("lit:", "409", "N", 0); F["rc5.drag8exp"] = ("lit:", "396", "N", 0); F["rc5.drag8top"] = ("lit:", "459", "N", 0); F["rc5.drag9"] = ("slot:", "not run (8 km only)", "slot", 0); F["rc5.kscale"] = ("slot:", "not used in rc5", "slot", 0)
-    F["rc7.attempt.pol"] = ("calc+:", "rc5.joint.k10.a.mid.pol*0.90", "pct", 0); F["rc7.attempt.aud"] = ("calc+:", "rc5.joint.k10.a.mid.aud*0.90", "pct", 0)   # fuel adequacy prior 0.90 (REV_G2_RC7.md)
+    F["rc7.attempt.pol"] = ("lit:", "0.53", "pct", 0); F["rc7.attempt.aud"] = ("lit:", "0.65", "pct", 0)   # rc8: joint x fuel adequacy 0.90, from REV_G2_RC8_GEAR.md   # fuel adequacy prior 0.90 (REV_G2_RC7.md)
     F["rc7.adeq"] = ("lit:", "0.90", "x", 2)
-    F["rc5.bill_c01"] = ("calc+:", "g2c.bill+g2c.c01", "kg", 2)
+    F["g2c.bill"] = ("calc+:", "rc8.bill-g2c.c01", "kg", 2); F["rc5.bill_c01"] = ("calc+:", "g2c.bill+g2c.c01", "kg", 2)
     F["g2c.c01"] = ("lit:", "0.53", "kg", 2); F["g2c.tank"] = ("lit:", "4.90", "kg", 2); F["g2c.module"] = ("lit:", "2.96", "kg", 2); F["g2c.gear_chute"] = ("lit:", "1.90", "kg", 2)   # rc7: C01 3 % of dry, fuel load 4.90, gear d3 booked 1.897 (REV_G2_RC7.md)
     F["g2c.bill_c01"] = ("calc+:", "g2c.bill+g2c.c01", "kg", 2); F["g2c.margin_pol"] = ("calc+:", "25-g2c.bill-g2c.pol.growth", "kg", 2); F["g2c.margin_aud"] = ("calc+:", "25-g2c.bill-g2c.aud.growth", "kg", 2)
     F["g2c.k"] = ("lit:", "1.24", "x", 2); F["g2c.drag_g0"] = ("lit:", "440", "N", 0); F["g2c.drag_f2"] = ("lit:", "491", "N", 0); F["g2c.drag_oldchain"] = ("lit:", "357", "N", 0); F["g2c.drag_scale"] = ("lit:", "1.87", "x", 2)
@@ -211,7 +219,7 @@ def get(key):
     if ref == "calc+:":
         e = p
         for k in sorted(F, key=len, reverse=True):
-            if k in e and k.startswith(("g2c.", "rc5.", "rc7.")): e = e.replace(k, repr(get(k)))
+            if k in e and k.startswith(("g2c.", "rc5.", "rc7.", "rc8.")): e = e.replace(k, repr(get(k)))
         return eval(e, {"__builtins__": {}})
     if ref == "calc:":
         a, b = [get(x) for x in p.split("*")]; return None if a is None or b is None else a * b

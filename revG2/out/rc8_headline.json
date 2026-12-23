@@ -1,0 +1,66 @@
+{
+ "mass": {
+  "policy": 0.768,
+  "audited": 0.9346
+ },
+ "bill_kg": 23.153,
+ "scenarios": {
+  "rc7 as booked (no gear drag)": {
+   "gear_dD_N": 0,
+   "p_dash_sixdof": 0.994,
+   "joint_ex_fuel_policy": 0.591,
+   "joint_ex_fuel_audited": 0.719,
+   "per_attempt_policy": 0.532,
+   "per_attempt_audited": 0.647
+  },
+  "d3e measured": {
+   "gear_dD_N": 69.4,
+   "p_dash_sixdof": 0.395,
+   "joint_ex_fuel_policy": 0.235,
+   "joint_ex_fuel_audited": 0.286,
+   "per_attempt_policy": 0.212,
+   "per_attempt_audited": 0.257
+  },
+  "d3e + T7 swept fin (-12.6)": {
+   "gear_dD_N": 56.8,
+   "p_dash_sixdof": 0.531,
+   "joint_ex_fuel_policy": 0.316,
+   "joint_ex_fuel_audited": 0.384,
+   "per_attempt_policy": 0.284,
+   "per_attempt_audited": 0.346
+  },
+  "d3e + T7 + R-lite thrust (+7% ~ -29 N equiv, UNPROVEN)": {
+   "gear_dD_N": 27.8,
+   "p_dash_sixdof": 0.868,
+   "joint_ex_fuel_policy": 0.516,
+   "joint_ex_fuel_audited": 0.628,
+   "per_attempt_policy": 0.465,
+   "per_attempt_audited": 0.565
+  },
+  "belly c if +30": {
+   "gear_dD_N": 30,
+   "p_dash_sixdof": 0.849,
+   "joint_ex_fuel_policy": 0.505,
+   "joint_ex_fuel_audited": 0.614,
+   "per_attempt_policy": 0.454,
+   "per_attempt_audited": 0.553
+  },
+  "belly c if +40": {
+   "gear_dD_N": 40,
+   "p_dash_sixdof": 0.74,
+   "joint_ex_fuel_policy": 0.44,
+   "joint_ex_fuel_audited": 0.536,
+   "per_attempt_policy": 0.396,
+   "per_attempt_audited": 0.482
+  },
+  "hypothetical +20": {
+   "gear_dD_N": 20,
+   "p_dash_sixdof": 0.926,
+   "joint_ex_fuel_policy": 0.551,
+   "joint_ex_fuel_audited": 0.67,
+   "per_attempt_policy": 0.495,
+   "per_attempt_audited": 0.603
+  }
+ },
+ "note": "six-DOF cliff model revG2/rc8_gear.py; rc5 break-even model gives 0.90 dash at +69 N"
+}

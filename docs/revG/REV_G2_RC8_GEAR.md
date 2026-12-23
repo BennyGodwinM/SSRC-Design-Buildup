@@ -70,3 +70,6 @@ Mass vs the booked wing-root gear: skin 0.042 against d3 shells 0.076 pair (-0.0
 3. Take T7 regardless (it costs almost nothing in stability) once the plug trial is scheduled; book only after the trial.
 4. Do not book R-lite until the ABM thread proves it.
 Not booked yet: GL engine +0.305 kg, MR1 duct skim leak coupon, d3e shell saving.
+
+## Belly structure check (PR #124, 05:40Z)
+The belly centreline hardpoint weighs about 0.253 kg (0.20 to 0.30), so the S52/S48 credit nets to about -0.02 kg. Mass booking stays G26 = 0.0 kg for the trailing-link option B; the shrink-strut option A would be +0.13 kg. Belly therefore has no mass advantage over wing-root: the choice is drag (belly +40 N against wing-root +69 N) versus mechanism and structure risk (fold hinge, custom shock, retract torque, saddle corner needs the 3-coupon test).

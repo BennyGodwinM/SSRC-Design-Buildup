@@ -1,5 +1,12 @@
 # Rev G.2 rc8: main-gear stowage decision
 
+## FINAL (14:15Z): wing-root gear_d3h6, SSRC_REV=G2H
+- Layout: wing-root teardrop fairing d3h6 (fit-verified: encloses pedestal, housing, 16 mm round leg, 50 x 50 pedestal; PR #133), round 7075-T6 16 x 1.5 leg, 10 mm Ti rod, MG-106 strut carrying 830 N, sandwich shell. Belly stowage and the other wing-root shapes are dropped (history below).
+- Drag: CFD +12.6 N on the OML body (d3h3 +16.0, d3h5 +30.5, d3e +52.9); booked **+20 N** (12.6 + trim drag 5.6 N confirmed by six-DOF + 2 N band ring). Net-body run would read higher; true value not yet bracketed above.
+- Mass: bill **23.151 kg (51.04 lb)**, equal to rc7 (23.153 kg); MTOW P50 24.17 / 23.58 kg; P(<=25 kg) 77 / 94 % (policy / audited).
+- Odds: dash about 100 % (six-DOF at DRAGN 30 with the d3h6 dCL -0.031 and dCm +0.0062: 24/24 hold and land, reheat P50/P90/max 10.8/14.2/19.2 s, burn 4.03/4.40 kg); joint ex-fuel **59 / 72 %**; per attempt incl. fuel (adequacy 0.90) **53 / 65 %**, same as rc7 as booked.
+- Open: low-speed lift increment (if the same dCL applies at low speed, landing inside limits drops to 14/24 from 17/24 and sink P90 rises to 2.78 m/s, so the flare needs retuning; CFD of the fairing at low speed needed); net-body d3h6 and the remaining OML runs (d3h6b/h7b/h8b/c2); pedestal 50 x 50 and strut load path, 830 N lateral proof, joint play above 40 N/mm; 3-coupon well test; saddle band ramp; GL engine +0.305 kg and MR1 leak coupon (unbooked); flight code: light-off M0.95, flameout abort to idle, dead-stick pattern (G2_RC8_SAS_REQUIREMENTS.md, PR #134).
+
 ## D3H6 SHELL MASS (13:55Z)
 CAD priced the d3h6 sandwich shell at 0.108 kg per pair with adhesive, ribs and doors (+0.032 kg over the d3 shells; the earlier d3h4 estimate was +0.045). G26 therefore nets: reconciled round leg and Ti rod +0.110 (24 x 15 bar basis) minus 0.145 credit, plus shell +0.032 = **-0.003 kg**, booked as -0.003 (the +0.010 kg earlier carried the old +0.045 shell). Bill 23.151 kg (51.04 lb) (rc7 23.153); odds unchanged to rounding: joint ex-fuel 59 / 72 %, per attempt 53 / 65 %. Uncertainty on the shell -0.03 to +0.07 kg; thin-ply option -0.019 kg unbooked.
 

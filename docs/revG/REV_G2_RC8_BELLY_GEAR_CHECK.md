@@ -157,3 +157,22 @@ Frontal area is unchanged (same 112 x 26 or 62 x 22 mm section), but the fairing
 - B costs: +55 % retract torque, +0.24 m of fairing, 640-960 N shock loads at a rocker hinge, and a custom shock with no published COTS data.
 - Choose B if CAD closes the arm, rocker and wheel-fold inside the 26 mm band (22 mm for tandem) by the next round; otherwise keep A. Both carry the same fold hinge, 50 x 20 wheel spin test and attachment loads. B's rocker hinge adds a bearing load: (pin reaction about 385 N plus the shock reaction of 640-960 N, to be resolved by structure).
 Added bench tests: **T16** coil-over and damper drop test at 2.13 and 2.7 m/s (peak 450 N, rebound within 1 s); **T17** rocker hinge cycle (10,000 rocker swings at +-30 deg, no play).
+
+# Addendum 2: servo placement and inherited MG parts (after structure check, PR #124)
+
+## Inherited MG-110 / MG-114 / MG-115 (0.063 kg)
+My d3 deletions covered only the skew unit (-0.040), knuckle (-0.050) and shells (-0.034). **MG-110 saddle (0.008), MG-114 doubler (0.010) and MG-115 band (0.045) stay in the d3 gear mass and I did not delete them**, and I replaced them with a 0.050 kg hardpoint line. Structure's numbers therefore apply without double counting: hardpoint 0.253 replaces the 0.050 and the inherited 0.063 is deleted. Corrected pair totals (kg, vs d3, ASSUMED):
+| | Hardware net | With S52/S48 credit (-0.209) |
+|---|---|---|
+| A (shrink) | +0.201 - 0.050 + 0.253 - 0.063 = **+0.341** | **+0.132** |
+| B (trailing link) | +0.049 - 0.050 + 0.253 - 0.063 = **+0.189** | **-0.020** |
+Gear plus chute vs the rc7 booking: B 1.70-1.76 kg with credit, A 1.85-1.91 kg. rc8 books -0.07; the supported booking is **0.0 kg for B, +0.13 kg for A**.
+
+## Retract servo placement
+Needed torque (B, forward fold, air-opposed): 2.7 / 4.2 / 6.3 N m at 120 / 150 / 185 kt. A 25 kg-cm servo (2.45 N m stall, ASSUMED about 40 x 20 x 38 mm, 0.045 kg) through a 4:1 end-of-travel crank gives 9.8 N m, 4.9 N m at 50 % derate, margin 1.25 up to about 147 kt; an 8:1 end ratio reaches 185 kt. The X10 Pro (10 mm thick) cannot do it: 4:1 gives 2.1 N m derated, which is below the 120 kt load (3.3 N m with margin).
+**Option B fits the servos inside the pod with no fuel cost.** The pivot is at x 1.521 and the plateau runs to x 1.76, leaving x 1.55-1.76 m (0.21 m) aft of the pivot free of wheel and arm. Two 40 x 20 x 38 mm servos lie flat side by side (60 mm wide inside the 62 mm tandem or 112 mm side-by-side section, 20 mm of the 24 mm internal depth) at x about 1.60-1.70, with a pushrod forward to each crank. This region is under the casing (x 1.43-1.78): wrap the servos in foil and felt (the 0.02 kg blanket already booked); lumped estimate at 250 C casing, 12 min: unblanketed 5.8 W on the servo top, about 0.3 W with foil and felt (+3 K), so servo case stays near ambient. Servo temperature rating not checked: bench test T14 includes it.
+**Option A does not fit them:** pivot x 1.67 leaves only 0.09 m to the plateau end, and the closure aft of 1.76 loses depth. Servos would go inside the skin at x 1.2-1.35 behind a 25 x 40 mm pass-through, 0.1-0.2 L of volume. Tank 6.87 L vs 6.1 L needed for 4.90 kg leaves 0.7 L spare, so the fuel stays 4.90 kg, but the spare is gone. Alternative drives for A: a remote servo with a pushrod, or retract at 120-125 kt with gearing 6.5:1 (the 4:1 toggle cannot reach it).
+**Mass:** servo pair +0.040 kg over two X10 is already in both tables. No change, no extra fuel volume for B.
+
+## Effect on the recommendation
+Structure's hardpoint (0.253 kg) removes A's mass advantage over wood: A is now +0.13 kg while B is 0.0 kg, and only B has a place for the servos. **B is now the recommendation, not just a preference**; A stays as fallback only if CAD cannot close the B rocker and wheel fold within the 26 mm band.

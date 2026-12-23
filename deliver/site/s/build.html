@@ -41,15 +41,369 @@ input.q{width:100%;padding:9px 12px;border:1px solid var(--bd);border-radius:8px
 #lb{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;z-index:9;cursor:zoom-out}#lb img{max-width:95vw;max-height:94vh;background:#fff;border-radius:8px}
 .cite{font-size:.8em;vertical-align:super}.btn{display:inline-block;border:1px solid var(--bl);border-radius:99px;padding:3px 12px;margin:3px 8px 3px 0;font:12px 'IBM Plex Mono',monospace}
 @media(max-width:900px){.wrap{grid-template-columns:1fr}.side{display:none}}
-</style></head><body><nav class="top"><a class="wm" href="../index.html">Benny</a><a href="../index.html" class="">Master</a><a href="../matrix.html" class="">Requirements</a><a href="../figures.html" class="">Figures</a><a href="../status.html" class="">Stale &amp; open</a><a href="../report/report.html" class="">Report</a><a href="../decks.html" class="">Decks</a><a id="mode" href="#" style="cursor:pointer">◐</a></nav><div class="wrap"><aside class="side"><div class="g">Overview</div><a href="../s/exec.html" class="">0 Executive status</a><a href="../s/overview.html" class="">1 Overview and honest status</a><a href="../s/requirements.html" class="">2 Requirements and compliance</a><a href="../s/references.html" class="">22 References</a><div class="g">Vehicle</div><a href="../s/config.html" class="">3 Configuration and parametric source</a><a href="../s/mass.html" class="">11 Mass, center of gravity and the 55 lb rule</a><a href="../s/revg.html" class="">11B Rev G.2 rc8 baseline candidate and history</a><a href="../s/rc8.html" class="">11C Rev G.2 rc8 main-gear stowage, odds and open items</a><div class="g">Aerodynamics</div><a href="../s/aero.html" class="">4 Aerodynamics model, theory and drag buildup</a><a href="../s/cfd.html" class="">5 CFD: OpenFOAM, VLM and DUST</a><div class="g">Propulsion</div><a href="../s/propulsion.html" class="">6 Propulsion: JetCat P550, ABM-1 R-lite reheat, 6 to 8 % rating and the bench-test gates</a><div class="g">Flight</div><a href="../s/sc.html" class="">7 Stability and control</a><a href="../s/sas.html" class="">8 Flight control and stability augmentation</a><a href="../s/performance.html" class="">12 Performance: thrust-to-drag at Mach 1.05, 8 to 9 km, and the dash probability</a><a href="../s/gear.html" class="">13 Retractable landing gear, takeoff and landing</a><a href="../s/sixdof.html" class="">16 Six-DOF flight simulation on the P550 vehicle</a><div class="g">Structures</div><a href="../s/structures.html" class="">9 Structures, joints and FEA</a><a href="../s/aeroelastics.html" class="">10 Aeroelasticity and flutter</a><div class="g">Systems</div><a href="../s/avionics.html" class="">14 Avionics, servos, power and FPV</a><a href="../s/fuel_thermal.html" class="">15 Fuel system and thermal: P550 with a separate reheat fuel circuit</a><div class="g">Program</div><a href="../s/cad.html" class="">17 CAD assembly and drawing set</a><a href="../s/manufacturing.html" class="">18 Manufacturing and build procedures</a><a href="../s/cost.html" class="">19 Program cost and schedule for a team of three</a><a href="../s/test.html" class="">20 Test programme and flight operations</a><a href="../s/risks.html" class="">21 Risk register and open issues</a><a href="../s/build.html" class="on">23 Build and assembly procedures</a><a href="../s/assembly.html" class="">23A Whole-aircraft assembly sequence, weigh-as-you-build and mass properties</a><a href="../s/testplan.html" class="">24 Test procedures and flight test plan</a><a href="../s/flighttest.html" class="">24A Integrated test ladder, flight test plan and campaign risk</a><a href="../s/unconventional.html" class="">25 Studies behind Rev G.0 to G.2 rc7 and the open options (custom engine, altitude engines, high-altitude links, ABM-1)</a></aside><main class="main"><div class="tag">SECTION 23 · Program · <span class="pill warn">DRAFT</span></div><h1>Build and assembly procedures</h1><div class="rule"></div><div class="note">Revision note (rc8). This section&#x27;s text was last rewritten on Rev G.2 rc7 or earlier. Rev G.2 rc8 (final, 2026-12-23) changes the main-gear fairing (d3h6, CFD +12.6 N, booked +20 N), the bill (23.179 kg) and the open-item list, but not this subsystem&#x27;s design basis unless stated here; the rc8 changes and open items are in section 11C and the headline numbers on the executive page come from rc8. Where this section quotes rc7 bill, odds or drag, read the rc8 values from 11C. Numbers that are pulled from the headline fact keys (bill, MTOW P50, P(&lt;= 25 kg), dash and joint odds) now show rc8 values even where the sentence names rc7; the bill differs by 0.026 kg and the odds by less than their rounding. Hand-typed rc7 numbers in the text are unchanged.</div><div class="note">Awaiting Rev G.2 rerun. This section&#x27;s numbers are from Rev G.0/G.1 workstream results (g1 fact set; parts marked Rev F.2 are older) and have not been rerun on Rev G.2 (provisional). They are not wrong as a Rev G.1 reference, but they do not describe the G.2 vehicle (ABM-1 afterburner, 5.0 kg tank, up fins only, 28 kPa cap). The G.2 baseline candidate is in sections 1 and 11B.</div><div class="status">Rev G.2 rc7 adds the wing-root gear d3 build (wheel-well doubler, rim, joggled belt band, 3-coupon proof test), the 16-ply aft-only fin patch, the re-gauged aft skin and the avionics firm set booked in rc6.1 (23.0b); it still has **no Rev G.2 layup schedule for the 0.20 m² wing, no G.2 part cards and no engine-installation procedure**, and the CAD part set it would build from is being revised (17.0a). Bill 51.1 lb (23.18 kg) incl. C01. The ABM-1 R-lite build pack and the structure G.2 delta of 23.0 (rc2c) are DRAFT. Layup schedules, moulds and part cards (23.1a) are the Rev F.2 set for the 0.25 m² wing. Whole-aircraft assembly is section 23A, the test ladder 24A. Earlier text: Rev G.2 rc2c adds the ABM-1 R-lite build pack, the structure G.2 delta and the avionics firm set (23.0); layup schedules, moulds and part cards (23.1a) are still the Rev F.2 set for the 0.25 m² wing, and no G.2 drawing set, part cards or engine-installation procedure exist. This section collects the structure build instructions (layups, tooling, bonding, cure, inspection; Rev F.2), the structure DFM review and avionics installation. The whole-aircraft assembly sequence is section 23A, the test ladder is 24A.</div><h2 id="23-0-rev-g-2-rc2c-build-status">23.0 Rev G.2 rc2c: build status</h2><p>Rev G.2 rc2c adds four documents the build must follow, all DRAFT (2026-12-22): the <strong>ABM-1 R-lite build pack</strong> (afterburner thread, PR #92: module build, rig build, Gate A, Gate B, controller, nozzle Cv test, BOM), the <strong>structure G.2 delta</strong> (<code>BUILD_STRUCTURE.md</code> 10.7 to 10.9, 9.0), the <strong>avionics firm set</strong> (14.0) and the <strong>CAD packaging study</strong> (17.0, a fit study, not a drawing set). What does not exist: a Rev G.2 layup schedule for the 0.20 m² wing, G.2 part cards, a G.2 drawing set, and an engine-installation and hot-section procedure (still a gap, below).</p><p><strong>Build order for the propulsion-critical items (afterburner build pack README, layout confirmed 10:27Z).</strong> Engine exit plane x 1.85 m, diffuser 0.15 m, burner 0.40 m (Ø127 mm untapered), nozzle 0.17 m, module ends x 2.57 m; CAD adds 2 mm tail-skin radius over x 2.05 to 2.45 m as build tolerance (drawn clearance on the flat 0.0 mm against the G.2 long OML table, +2.0 mm after that change). Configuration: 2000 K reheat, O6 (26 mm gutter plus staged fuel), 8 % rating for the dash seconds (Gate B), Cv 0.99 nozzle; fallback 2100 K with a tapered liner (+0.04 to +0.14 kg). Sequence: (1) build and weigh the module and bars, flow-test every bar and the nozzle release (module build sections 3 and 4); (2) build the throttled-inlet rig; (3) Gate A on the stock controller, then Gate B on the sacrificial engine with the own controller; (4) cold-flow nozzle Cv test (about $2.2 to 2.8 k, 2 to 3 weeks); (5) only then cut flight hardware. A bill of materials of $32.55 k ($40.7 k with contingency) covers the rig and module; Gate A is about month 9 on the stock engine controller in the Round 1 programme estimate ($43 k P50, 14 months P50).</p><p><strong>Structure build for G.2.</strong> The 24-ply up-fin patch and the solid root plug, the 3-ply tank shell, the external saddle doublers at the gear ring and wing-root frames (engine-bay skin recut to casing + 8 mm), the dorsal chute-pack doubler and the buried X10 elevon servo cut-out with a 2-ply doubler (y 0.14 m, 0.8 mm clearance) are specified in 9.0; the F.2 layup cards (23.1a) are the base.</p><figure><img loading="lazy" src="../img/.._.._.._mnt_project-files_customengine_abm_figG3_ga.png" alt="General arrangement of the module and engine in the G.2 tail (afterburner thread FIG G.3)."><figcaption><span class="tag">FIG 23.1</span> General arrangement of the module and engine in the G.2 tail (afterburner thread FIG G.3).<span class="src">Source: customengine/abm/figG3_ga.png (PR #92)</span></figcaption></figure><figure><img loading="lazy" src="../img/.._.._.._mnt_project-files_customengine_abm_figs_figD3_nozzle.png" alt="One-shot petal nozzle of the ABM-1 (dry throat 72.5 mm, wet throat 91.5 mm in the Round 1 drawing; the R-lite nozzle is Ø90 mm wet, Cv 0.99 target)."><figcaption><span class="tag">FIG 23.2</span> One-shot petal nozzle of the ABM-1 (dry throat 72.5 mm, wet throat 91.5 mm in the Round 1 drawing; the R-lite nozzle is Ø90 mm wet, Cv 0.99 target).<span class="src">Source: customengine/abm/figs/figD3_nozzle.png (PR #92, Round 1)</span></figcaption></figure><h2 id="23-0b-rev-g-2-rc7-build-additions-since-rc2c">23.0b Rev G.2 rc7: build additions since rc2c</h2><p>Sources: <code>structure_wellfe/WELL_FE_REPORT.md</code>, <code>cadasm/g2/REPORT_GEAR_D3.md</code>, <code>REPORT_PIVOT.md</code>, <code>REPORT_RIB_WELL.md</code>, <code>REV_G2_RC6.md</code>, <code>REV_G2_RC7.md</code>, <code>avionics_f/G2_RC6_AVIONICS.md</code>. Hand-typed. Bill 51.1 lb (23.18 kg) incl. C01; gear and chute 4.2 lb (1.90 kg); fuel load 10.8 lb (4.90 kg).</p><p><strong>Order of work that rc7 changes.</strong>
+</style></head><body><nav class="top"><a class="wm" href="../index.html">Benny</a><a href="../index.html" class="">Master</a><a href="../matrix.html" class="">Requirements</a><a href="../figures.html" class="">Figures</a><a href="../status.html" class="">Stale &amp; open</a><a href="../report/report.html" class="">Report</a><a href="../decks.html" class="">Decks</a><a id="mode" href="#" style="cursor:pointer">◐</a></nav><div class="wrap"><aside class="side"><div class="g">Overview</div><a href="../s/exec.html" class="">0 Executive status</a><a href="../s/overview.html" class="">1 Overview and honest status</a><a href="../s/requirements.html" class="">2 Requirements and compliance</a><a href="../s/references.html" class="">22 References</a><div class="g">Vehicle</div><a href="../s/config.html" class="">3 Configuration and parametric source</a><a href="../s/mass.html" class="">11 Mass, center of gravity and the 55 lb rule</a><a href="../s/revg.html" class="">11B Rev G.2 rc8 baseline candidate and history</a><a href="../s/rc8.html" class="">11C Rev G.2 rc8 main-gear stowage, odds and open items</a><div class="g">Aerodynamics</div><a href="../s/aero.html" class="">4 Aerodynamics model, theory and drag buildup</a><a href="../s/cfd.html" class="">5 CFD: OpenFOAM, VLM and DUST</a><div class="g">Propulsion</div><a href="../s/propulsion.html" class="">6 Propulsion: JetCat P550, ABM-1 R-lite reheat, 6 to 8 % rating and the bench-test gates</a><div class="g">Flight</div><a href="../s/sc.html" class="">7 Stability and control</a><a href="../s/sas.html" class="">8 Flight control and stability augmentation</a><a href="../s/performance.html" class="">12 Performance: thrust-to-drag at Mach 1.05, 8 to 9 km, and the dash probability</a><a href="../s/gear.html" class="">13 Retractable landing gear, takeoff and landing</a><a href="../s/sixdof.html" class="">16 Six-DOF flight simulation on the P550 vehicle</a><div class="g">Structures</div><a href="../s/structures.html" class="">9 Structures, joints and FEA</a><a href="../s/aeroelastics.html" class="">10 Aeroelasticity and flutter</a><div class="g">Systems</div><a href="../s/avionics.html" class="">14 Avionics, servos, power and FPV</a><a href="../s/fuel_thermal.html" class="">15 Fuel system and thermal: P550 with a separate reheat fuel circuit</a><div class="g">Program</div><a href="../s/cad.html" class="">17 CAD assembly and drawing set</a><a href="../s/manufacturing.html" class="">18 Manufacturing and build procedures</a><a href="../s/cost.html" class="">19 Program cost and schedule for a team of three</a><a href="../s/test.html" class="">20 Test programme and flight operations</a><a href="../s/risks.html" class="">21 Risk register and open issues</a><a href="../s/build.html" class="on">23 Build and assembly procedures</a><a href="../s/assembly.html" class="">23A Whole-aircraft assembly sequence, weigh-as-you-build and mass properties</a><a href="../s/testplan.html" class="">24 Test procedures and flight test plan</a><a href="../s/flighttest.html" class="">24A Integrated test ladder, flight test plan and campaign risk</a><a href="../s/unconventional.html" class="">25 Studies behind Rev G.0 to G.2 rc8 and the open options (custom engine, altitude engines, high-altitude links, ABM-1)</a></aside><main class="main"><div class="tag">SECTION 23 · Program · <span class="pill warn">DRAFT</span></div><h1>Build and assembly procedures</h1><div class="rule"></div><div class="note">Awaiting Rev G.2 rerun. This section&#x27;s numbers are from Rev G.0/G.1 workstream results (g1 fact set; parts marked Rev F.2 are older) and have not been rerun on Rev G.2 (provisional). They are not wrong as a Rev G.1 reference, but they do not describe the G.2 vehicle (ABM-1 afterburner, 5.0 kg tank, up fins only, 28 kPa cap). The G.2 baseline candidate is in sections 1 and 11B.</div><div class="status">Rev G.2 rc8 build status. The gear build is the wing-root gear under the d3h6 fairing (23.0b): 1.4 mm sandwich shell with ribs, wheel-well doubler and rim, joggled belt band, 16 mm tube leg with R3 lugs, and the proofs that gate it (830 N lateral, 1.0 kN lug pull, joint stiffness, 3-coupon well test). It also carries the 16-ply aft-only fin patch, the re-gauged aft skin and the avionics firm set. There is still **no Rev G.2 layup schedule for the 0.20 m² wing, no G.2 part cards and no engine-installation procedure**, and the CAD part set it would build from is the rc8 set (draft PR 138) with open revisions (17.0b, 17.0a). Bill 51.1 lb (23.18 kg) incl. C01. **FINAL VALUES PENDING: low-speed fairing CFD and six-DOF flare retune**; the fairing mould should not be cut until they close. The ABM-1 R-lite build pack and the structure G.2 delta of 23.0 (rc2c) are DRAFT. Layup schedules, moulds and part cards (23.1a) are the Rev F.2 set for the 0.25 m² wing. Whole-aircraft assembly is section 23A, the test ladder 24A. This section collects the structure build instructions (layups, tooling, bonding, cure, inspection; Rev F.2), the structure DFM review and avionics installation.</div><h2 id="23-0-rev-g-2-rc2c-build-status">23.0 Rev G.2 rc2c: build status</h2><p>Rev G.2 rc2c adds four documents the build must follow, all DRAFT (2026-12-22): the <strong>ABM-1 R-lite build pack</strong> (afterburner thread, PR #92: module build, rig build, Gate A, Gate B, controller, nozzle Cv test, BOM), the <strong>structure G.2 delta</strong> (<code>BUILD_STRUCTURE.md</code> 10.7 to 10.9, 9.0), the <strong>avionics firm set</strong> (14.0) and the <strong>CAD packaging study</strong> (17.0, a fit study, not a drawing set). What does not exist: a Rev G.2 layup schedule for the 0.20 m² wing, G.2 part cards, a G.2 drawing set, and an engine-installation and hot-section procedure (still a gap, below).</p><p><strong>Build order for the propulsion-critical items (afterburner build pack README, layout confirmed 10:27Z).</strong> Engine exit plane x 1.85 m, diffuser 0.15 m, burner 0.40 m (Ø127 mm untapered), nozzle 0.17 m, module ends x 2.57 m; CAD adds 2 mm tail-skin radius over x 2.05 to 2.45 m as build tolerance (drawn clearance on the flat 0.0 mm against the G.2 long OML table, +2.0 mm after that change). Configuration: 2000 K reheat, O6 (26 mm gutter plus staged fuel), 8 % rating for the dash seconds (Gate B), Cv 0.99 nozzle; fallback 2100 K with a tapered liner (+0.04 to +0.14 kg). Sequence: (1) build and weigh the module and bars, flow-test every bar and the nozzle release (module build sections 3 and 4); (2) build the throttled-inlet rig; (3) Gate A on the stock controller, then Gate B on the sacrificial engine with the own controller; (4) cold-flow nozzle Cv test (about $2.2 to 2.8 k, 2 to 3 weeks); (5) only then cut flight hardware. A bill of materials of $32.55 k ($40.7 k with contingency) covers the rig and module; Gate A is about month 9 on the stock engine controller in the Round 1 programme estimate ($43 k P50, 14 months P50).</p><p><strong>Structure build for G.2.</strong> The 24-ply up-fin patch and the solid root plug, the 3-ply tank shell, the external saddle doublers at the gear ring and wing-root frames (engine-bay skin recut to casing + 8 mm), the dorsal chute-pack doubler and the buried X10 elevon servo cut-out with a 2-ply doubler (y 0.14 m, 0.8 mm clearance) are specified in 9.0; the F.2 layup cards (23.1a) are the base.</p><figure><img loading="lazy" src="../img/.._.._.._mnt_project-files_customengine_abm_figG3_ga.png" alt="General arrangement of the module and engine in the G.2 tail (afterburner thread FIG G.3)."><figcaption><span class="tag">FIG 23.1</span> General arrangement of the module and engine in the G.2 tail (afterburner thread FIG G.3).<span class="src">Source: customengine/abm/figG3_ga.png (PR #92)</span></figcaption></figure><figure><img loading="lazy" src="../img/.._.._.._mnt_project-files_customengine_abm_figs_figD3_nozzle.png" alt="One-shot petal nozzle of the ABM-1 (dry throat 72.5 mm, wet throat 91.5 mm in the Round 1 drawing; the R-lite nozzle is Ø90 mm wet, Cv 0.99 target)."><figcaption><span class="tag">FIG 23.2</span> One-shot petal nozzle of the ABM-1 (dry throat 72.5 mm, wet throat 91.5 mm in the Round 1 drawing; the R-lite nozzle is Ø90 mm wet, Cv 0.99 target).<span class="src">Source: customengine/abm/figs/figD3_nozzle.png (PR #92, Round 1)</span></figcaption></figure><h2 id="23-0b-rev-g-2-rc8-build-additions-since-rc2c">23.0b Rev G.2 rc8: build additions since rc2c</h2><p>Sources: <code>docs/revG/REV_G2_RC8_GEAR.md</code>, <code>structure_rc8/REV_G2_RC8_WINGROOT_STRUCTURE.md</code> (PR #124), <code>cadasm/g2/part_set_rc8/REPORT_RC8_PART_SET.md</code> (draft PR 138), <code>gear_f</code> mechanism report (PR #123), <code>structure_wellfe/WELL_FE_REPORT.md</code>, <code>cadasm/g2/REPORT_GEAR_D3.md</code>, <code>REPORT_PIVOT.md</code>, <code>REPORT_RIB_WELL.md</code>, <code>REV_G2_RC6.md</code>, <code>REV_G2_RC7.md</code>, <code>avionics_f/G2_RC6_AVIONICS.md</code>. Hand-typed. Bill 51.1 lb (23.18 kg) incl. C01; fuel load 10.8 lb (4.90 kg).</p><p><strong>Order of work at rc8.</strong>
 1. <em>Weigh the engine on receipt.</em> The bill books 5.00 kg for the P550 (datasheet 4.9 kg incl. ECU, pump, two solenoids, filter, spark, EGT probe, plus 0.10 kg tolerance); the GL variant is 5.305 kg (+0.305 kg, about −10 points of P(≤ 25 kg)). Check the variant on the order before anything is built around it.
-2. <em>Wheel-well coupons before root panels are cut.</em> Three root-panel coupons, 0.37 × 0.30 m, four-point bending to 125 N·m plus 600 N shear, with the 56 mm <strong>round</strong> hole, the 12-ply doubler and the 24 mm 6-ply rim; record strain at 2 mm from the well corner, pass below 0.55 × 7,600 microstrain. A fail means 18 plies (+0.039 kg both sides) or belly stowage (variant c). The CAD doubler MG-117 is drawn square 110 × 120 mm with a square hole: build to the round-hole drawing once CAD issues it.
+2. <em>Wheel-well coupons before root panels are cut.</em> Three root-panel coupons, 0.37 × 0.30 m, four-point bending to 125 N·m plus 600 N shear, with the 56 mm <strong>round</strong> hole, the 12-ply doubler and the 24 mm 6-ply rim; record strain at 2 mm from the well corner, pass below 0.55 × 7,600 microstrain. A fail means 18 plies (+0.039 kg both sides); belly stowage was dropped in rc8 and is no longer the fallback. The CAD doubler MG-117 is drawn square 110 × 120 mm with a square hole in the rc6 set: build to the round-hole drawing once CAD issues it.
 3. <em>Fuselage tool with the belt-band joggle</em> at x 1.74 m: 20 mm wide, 0.8 mm deep groove with 4 mm ramps (11°), the 0.4 mm laminate following the step; the band (7075 or Ti, bonded with 0.2 mm DP460) is flush. Saddle hat and doubler footprint at least 100 × 80 mm; pivot standoff 8 mm.
-4. <em>Gear d3 assembly</em> follows the gear sheets D-G2-GEAR-01 to 03: down-lock hard stop MG-113 and the over-centre toggle, PTFE-bronze bushings spaced at least 0.12 m (breakout test), clearances at least 3 mm vertical each side, 3 mm fore-aft, 4 mm to the spars, brake stop before retract; toe criterion of at least 32 N/mm at the axle by FE or pull test is <strong>not yet demonstrated</strong> (estimate about 60 N/mm, MS about +0.9, ASSUMED); servo torque 4.1 against 4 N·m is a bench item.
-5. <em>Fin and rudder</em>: 235 mm straight fin with an aft-only 16-ply patch from y 0.15 m; rudders split off at the aft 32 %.
+4. <em>Gear d3h6 assembly</em> follows the rc8 gear sheet D-RC8-GEAR-01 and the d3 kinematics sheets D-G2-GEAR-01 to 03 (the d3 sheets show the 18 mm leg and 8 mm axis of rc7, so use them for sequence and swing only): down-lock hard stop MG-113 and the over-centre toggle, PTFE-bronze bushings spaced at least 0.12 m (breakout test), clearances at least 3 mm vertical each side, 3 mm fore-aft, 4 mm to the spars, brake stop before retract. rc8 leg: 7075-T6 tube 16 × 1.5 mm (hard-anodised), 10 mm Ti-6Al-4V rod with gland insert, strut MG-106 (needs 0.5 mm relief at its pivot end), pedestal MG-110 50 × 50 × 8 mm with R3 lug bosses on 4 mm pins, pivot axis 7 mm over the skin, hole position and radius ±0.1 mm, bonded 0.2 mm PTFE or Kapton wear strip along the stowed path, uplock preload. Proofs before first flight, none run yet: <strong>830 N lateral at the axle</strong> (strut MG-106 load path), <strong>1.0 kN lug pull</strong> on each lug, joint stiffness above 40 N/mm (47 to 52 N/mm calculated against 32 required; first leg is measured), oval-tube buckling test T19 (the oval leg was dropped, so check what T19 now covers), saddle band 10:1 ramp. Servo torque 4.1 against 4 N·m is a bench item.
+4a. <em>Fairing shell d3h6</em>: 1.4 mm sandwich (0.51 kg/m²), 591 cm² per side, 5 ribs per side cut around the stowed hardware, 8 mm bonded flange, wheel door and leg-slot door. Check the fit on the real part against the CAD clearances before bonding: housing 0.35, pedestal 0.58, wheel 0.89 and strut 0.93 mm are under the 1.0 mm rule, so shell position and thickness are the tolerance to hold; local 1 mm aerogel relief under the 100 × 80 mm doubler. The saddle and band lie 0.3 to 1.5 mm proud of the teardrop and the drag booking carries +2 N for them. The shell mould follows the CAD faceted shape until a lofted STEP is issued. FINAL VALUES PENDING: low-speed fairing CFD and six-DOF flare retune; do not cut the mould from this shape as final.
+5. <em>Fin</em>: 235 mm straight fin with an aft-only 16-ply patch from y 0.15 m; rc8 has no rudders (elevon yaw damper), so the aft-32 % split of rc6 is not built.
 6. <em>Aft skin</em>: Ti-6Al-4V 0.30 mm over x 1.85 to 2.45 m, IN625 0.25 mm over the last 0.12 m, rings at x 2.15, 2.30 and 2.45 m, fixed at x 2.00 m and free at the tail.
 7. <em>Avionics</em> (rc6.1 firm set, 14.0a): FPV blister at x 0.99 m, engine-controller boards ahead of the engine face (x 1.30 to 1.43 m), air-data nodes at the nose (x 0.10 to 0.20 m), three separate 8 V rails, gear controller J33 on its own rail.
-8. <em>Weighing plan for the mass recovery</em>: the 0.707 kg booked in G23 is each checked against a source, not against a weighed part; weigh every sub-assembly against the bill row (aft skin, engine group, rim caps absent, tailpipe sleeve) and report P01 and P08 first, because replacing ASSUMED rows by weighed parts is the largest lever on P(≤ 25 kg) after the fuel row.</p><figure><img loading="lazy" src="../img/.._.._.._mnt_project-files_cadasm_g2_oml3d_gear_d3_D-G2-GEAR-03_assembly_p1.png" alt="Gear d3 assembly sequence sheet D-G2-GEAR-03 (gear CAD thread)."><figcaption><span class="tag">FIG 23.3</span> Gear d3 assembly sequence sheet D-G2-GEAR-03 (gear CAD thread).<span class="src">Source: cadasm/g2/oml3d/gear_d3/D-G2-GEAR-03_assembly.pdf (REPORT_GEAR_D3.md, PR #96)</span></figcaption></figure><figure><img loading="lazy" src="../img/.._.._.._mnt_project-files_cadasm_g2_oml3d_gear_d3_gear_d3_fig1.png" alt="Gear d3 pivot, leg and stowed wheel in the wing root."><figcaption><span class="tag">FIG 23.4</span> Gear d3 pivot, leg and stowed wheel in the wing root.<span class="src">Source: cadasm/g2/oml3d/gear_d3/gear_d3_fig1.png (REPORT_GEAR_D3.md)</span></figcaption></figure><p><strong>Not available yet.</strong> A Rev G.2 layup schedule, part cards for the 170-part set, a hatch part for the chute pack (it pierces shells Z3 and Z4), the fixed elevon servo bay (the outboard servo does not fit the outboard panel), an engine-installation and hot-section procedure, and the gear-pivot relief in the full assembly. The CAD thread is revising these (17.0a).</p><div class="note">Source: pf:cadasm/g2/REPORT_GEAR_D3.md (gear d3 parts, sheets and checks (CAD thread, PR #96))</div><h4>gear_d3 wing-root main gear: parts, sheets, changes (job a)</h4>
+8. <em>Weighing plan for the mass recovery</em>: the 0.707 kg booked in G23 is each checked against a source, not against a weighed part; weigh every sub-assembly against the bill row (aft skin, engine group, rim caps absent, tailpipe sleeve) and report P01 and P08 first, because replacing ASSUMED rows by weighed parts is the largest lever on P(≤ 25 kg) after the fuel row.</p><figure><img loading="lazy" src="../img/.._.._.._mnt_project-files_cadasm_g2_oml3d_gear_d3_D-G2-GEAR-03_assembly_p1.png" alt="Gear d3 assembly sequence sheet D-G2-GEAR-03 (gear CAD thread, rc7 leg; sequence only, rc8 dimensions are in 4 above)."><figcaption><span class="tag">FIG 23.3</span> Gear d3 assembly sequence sheet D-G2-GEAR-03 (gear CAD thread, rc7 leg; sequence only, rc8 dimensions are in 4 above).<span class="src">Source: cadasm/g2/oml3d/gear_d3/D-G2-GEAR-03_assembly.pdf (REPORT_GEAR_D3.md, PR #96)</span></figcaption></figure><figure><img loading="lazy" src="../img/.._.._.._mnt_project-files_cadasm_g2_oml3d_gear_d3_gear_d3_fig1.png" alt="Gear d3 pivot, leg and stowed wheel in the wing root (rc7 geometry; the d3h6 fairing and 16 mm leg of rc8 differ in detail)."><figcaption><span class="tag">FIG 23.4</span> Gear d3 pivot, leg and stowed wheel in the wing root (rc7 geometry; the d3h6 fairing and 16 mm leg of rc8 differ in detail).<span class="src">Source: cadasm/g2/oml3d/gear_d3/gear_d3_fig1.png (REPORT_GEAR_D3.md)</span></figcaption></figure><p><strong>Not available yet.</strong> A Rev G.2 layup schedule, part cards for the 202-part rc8 set, a hatch part for the chute pack (it pierces shells Z3 and Z4), the fixed elevon servo bay (the outboard servo does not fit the outboard panel), an engine-installation and hot-section procedure, a lofted fairing STEP, and the 0.5 mm strut relief and doubler blanket relief in the full assembly. The CAD thread is revising these (17.0a to 17.0c). Other open build items: MR1 duct leak coupon (+0.11 kg if it fails), GL engine variant (+0.305 kg, unbooked), servo back-drive test, ABM-1 petals unproven, dead-stick pattern is a flight-code item, not a build item.</p><div class="note">Source: pf:cadasm/g2/part_set_rc8/REPORT_RC8_PART_SET.md (rc8 part set, d3h6 gear fit and interference (CAD thread, draft PR 138))</div><h4>Rev G.2 rc8 part set: gear switched to d3h6 (CAD thread "Switch CAD part set to rc8", 2026-12-23)</h4>
+<p>Units: US customary first where it matters, SI in parentheses; CAD tables in mm. ASSUMED = no source, workshop size chosen here. Branch claude/project-thread-hm6wr1 (base: PR 133 branch, itself on PR 96).</p>
+<h4>1. What was done</h4>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fairing</td>
+<td>d3h6 outer surface (<code>gear_d3h6_cadskin</code>, CFD +12.6 N true skin) as the CFD shape; switch to h6b is <code>G3_FAIR_SRC=gear_d3h6b_cadskin python3 -m cadasm.g2.rc8.shell</code> and a rebuild. The h6 STL is not watertight (knife-edge end at x 2.310 m, inverted L file): repaired in <code>rc8/meshutil.py</code> (end faces dropped, fan cap, L = mirror of R, volume change nil).</td>
+</tr>
+<tr>
+<td>Hardware as solids</td>
+<td>MG-101 tube 16x1.5 bore 13 (hollow), MG-102 10 mm Ti rod, MG-111 gland insert + piston band annuli, MG-106 strut 8x1 hollow, MG-119 pedestal walls (Ti 1 mm U-channel, R3 lug bosses 3 mm), MG-118 4 mm pin, MG-103 slotted into a fork, MG-110 saddle, MG-105 housing, MG-114/115/116/117 as before.</td>
+</tr>
+<tr>
+<td>Shell as built parts</td>
+<td>Sandwich 1.4 mm (0.51 kg/m2) 591 cm2 per side, wheel door 66x66 and leg slot door cut from it, 5 ribs per side at x 1.50/1.70/1.90/2.10/2.24 m (0.5 mm, cut around the stowed hardware), 8 mm bonded flange (mass only). Parts GER-511/512, 521-525R/L, 531/532, 541/542; MG-108/109 retired.</td>
+</tr>
+<tr>
+<td>Checks</td>
+<td>Gear fit on real solids (clearance table), swing sweep, full interference pass (202 parts), mass vs bill, drawings, COTS register.</td>
+</tr>
+</tbody>
+</table>
+<h4>2. Errors in the rc6 part set found and fixed (all affect any earlier drawing set)</h4>
+<ol>
+<li>Left-hand moving gear parts were never stowed: <code>p_g2</code> rotated the mirrored LH step files about the right-hand axis, so GER-101L...113L sat 0.21-0.47 m below the airframe. Now LH = y-mirror of the posed RH part (<code>rc8/pose.py</code>).</li>
+<li>The hub knuckle fold (19.3 deg) was not applied: the stowed wheel was tilted. Now MG-104 is folded so the axle is vertical, as the fit check assumes.</li>
+<li>MG-114 doubler lay inside the FUS-104 skin sandwich (10 cm3 overlap): moved inboard of the 1.48 mm skin.</li>
+<li>The wheel pocket in the wing foam stopped at z 0, 4 mm below the wheel top: now 8 mm.</li>
+</ol>
+<h4>3. Pivot axis and the stowed tube (coordinator relay 15:23Z, structure ruling accepted: axis 7 mm, R3 lugs)</h4>
+<ul>
+<li>d3h6 was drawn around a pivot axis 7 mm over the skin; structure used 8 mm. Part set is built at 7 mm.</li>
+<li><strong>Does the stowed tube dip below the OML? No.</strong> Measured on sampled tube surface against BODY_OML: the 16 mm tube MG-101 is 0.03 mm above the OML at its closest point (x 1.752 m), i.e. tangent, never below. The 1.9 mm blanket gap therefore stays by the ruling, but there is zero margin: no skin slot needed.</li>
+<li>The strut MG-106 (12.5 mm outboard offset) is 0.46 mm BELOW the OML at its pivot end (x 1.744 m) and the guide bushing MG-116 is 0.8 mm above. The strut needs its own relief (or its offset raised 0.5 mm): open for the gear thread.</li>
+<li>Swing sweep at 7 mm (kinematics, <code>gear_d3_kin.json</code>): minimum swept clearance to the body 16.2 mm (rc6 at 8 mm: 16.9 mm). The 7.9 mm figure in the relay is a different metric (leg tube to the 18 mm tube basis); not rerun in that form here.</li>
+<li>Ruling conditions carried to the drawings: lugs R3 with 4 mm pin and 3 mm ears, hold hole and radius +-0.1 mm, add a 1.0 kN lug pull proof; bonded 0.2 mm PTFE/Kapton wear strip 20 mm wide along the stowed path (+0.003 kg); uplock preload; hard-anodised 7075 tube. These are notes on D-RC8-GEAR-01, not modelled solids (wear strip mass not in the CAD sum).</li>
+</ul>
+<h4>4. Fit: stowed hardware to the shell inner surface (mm; target &gt;= 1.0)</h4>
+<p>Tube 1.06, bushings 1.55, wheel 0.89, strut 0.93, pedestal 0.58 (before the R3 fix R5 lugs were 0.4 into the wall), housing 0.35, hub/pawl/stop/rod/gland &gt;= 3.3. Items under 1.0 mm: wheel, strut, pedestal, housing: they are inside the shell but below the 1.0 mm gap rule (the fit check margin was 2.4 mm to the OUTER surface, of which the sandwich takes 1.4). Saddle MG-110 and band MG-115 lie outside the teardrop (saddle up to 31 mm beyond, 0.3-1.5 mm proud): no CFD has seen them. Method: <code>rc8/shell.py gap_report</code> (surface samples outside body and wing, signed distance to the eroded fairing). The PR #123 <code>fit_check_h.py</code> equivalent (<code>fitcheck_h5.py</code>) was not rerun because this replaces it with the actual solids.</p>
+<h4>5. Open items (not done here)</h4>
+<ul>
+<li>Shell STEP is a sewn faceted mesh (12k faces), not a lofted surface; a lofted STEP of the final shape is still owed (STL source is the CFD input).</li>
+<li>Hatch panels FUS-202/203 (x 1.50-1.78, y 79-98) sit on the pivot saddle and doubler region: relocate or notch (inherited from rc6).</li>
+<li>MG-112 clip-on 3:1 leg fairing (54 x 18) cannot ride on the tube inside the shell (tube clearance 1 mm): placeholder envelope kept, function needs a decision.</li>
+<li>Rod: CAD stack 158 mm = 0.055 kg against 0.026 booked (0.075 m of solid rod): +0.029 kg per leg unless the rod is hollow or shorter. Strut: CAD tube 0.013 kg, booked 0.040 includes clevis ends (not modelled).</li>
+<li>Strut line of action, body anchor and fold are ASSUMED. Pedestal wall shape ASSUMED. Wheel door / slot door hinge and release ASSUMED.</li>
+<li>Drawing text still carries Rev E strings in places (flagged on D-001). IBM Plex not installed.</li>
+</ul>
+<h4>6. Mass: CAD against the booking</h4>
+<ul>
+<li>Fairing shell package (pair): shell 0.0603 + doors 0.0110 + ribs 0.0035 + flange 0.0178 = <strong>0.0927 kg</strong> from the geometry (591 cm2 per side at 0.51 kg/m2; edge 3.7 m per side), against the 0.108 kg reference (which includes clips 0.010): 0.0927 + 0.010 = 0.103 kg. Consistent with the booked +0.032 over the d3 shells (0.076).</li>
+<li>Tube 0.0509 vs 0.051 booked: matches. Saddle 0.0377 solid (the old 0.004 hat allowance now sits in MG-119, 0.0042). Pin 0.0024 vs 0.002.</li>
+<li><strong>Unreconciled: rod 0.0548 vs 0.026 booked (+0.029 kg per leg, +0.058 kg pair)</strong>. If the rod really spans 158 mm the bill is 23.151 + 0.058 = 23.209 kg (51.17 lb). The gear thread must confirm rod length/stroke, or the rod becomes hollow.</li>
+<li>Strut tube alone 0.013 vs 0.040 booked (clevis ends and fittings not modelled): bill unchanged, no evidence.</li>
+<li>Wear strip (+0.003 kg, relay) and lug proof are not in the CAD sum.</li>
+<li>Whole-airframe comparison: CAD cannot reproduce the 23.151 kg rc8 bill because the CAD bill table is still the rc6 input (params/ssrc1_revG2E.json, 23.987 kg total); rc7/rc8 levers are booked outside the CAD. On the CAD basis: gear group (all GER- parts, 58 parts) 1.530 kg vs the rc6 bill gear lines 1.161 kg (+0.369; chute, nose gear and fairing shells are in the CAD group), CAD-modelled total 12.508 kg, CAD + unmodelled bill items 15.774 kg dry.</li>
+</ul>
+<h4>7. Interference pass</h4>
+<p>213 interfering pairs of 895 tested (rc6 part set: 236 of 920), 83 involve gear (was 106, many from the unstowed left hand). Shell, door and rib parts are mesh solids, excluded from the OCC pass (<code>skip_occ</code>) and checked by the mesh clearance in section 4. Remaining gear items, none new except the first:
+- <strong>MG-114 doubler vs PRP-111 blanket 5.65 cm3 per side (new)</strong>: the doubler now sits inboard of the 1.48 mm skin as it must, but modelled 1.2 mm thick it leaves 0.4 mm of the 1.9 mm blanket gap. 6 plies are 0.84 mm: local blanket relief 1 mm under the 100 x 80 mm doubler (aerogel, hot zone: check).
+- MG-112 clip vs MG-102/116 6.5 cm3 and MG-116 vs MG-101/111 (bushings modelled as solid envelope cylinders): placeholder envelopes, nested by design.
+- Chute pack vs inlet duct (INL-102/GER-701 0.5), nose gear, band vs skin 1.6 (bonded on the skin, expected): inherited.
+- Wheel vs wing ribs WNG-131/231 1.0 cm3 each: the rib notch at y 0.12 needs checking against the flat wheel (not widened in this pass).
+- GER-117 well doubler vs RHT-141 hot liner 0.9 cm3: inherited, new in the list because the wheel pocket is deeper.</p>
+<h4>8. Rebuild</h4>
+<p><code>export SSRC_REV=G2E SSRC_SKIN=cadasm/g2/skin_G2_long.json G3_DIR=gear_rc8 G3_RC8=1 G3_SO=0.007
+python3 -c "from cadasm.ctx import Ctx; Ctx()"      # writes the G2E master; git checkout geom/ssrc_master.json AFTER the runs
+python3 -m cadasm.g2.geard3_parts                    # hardware STEP + csv + cots_register_G2_rc8.csv
+python3 -m cadasm.g2.rc8.shell                       # shell, doors, ribs (about 3.5 min)
+python3 -m cadasm.build                              # about 35 min, cadasm/out_g2
+python3 -m cadasm.g2.rc8.dims_rc8                    # D-RC8-GEAR-01, SHELL-01, SHELL-02</code>
+pip: cadquery scipy matplotlib pypdf numpy trimesh rtree shapely networkx manifold3d mapbox_earcut. Sheets: cadasm/g2/out/dims_rc8/SSRC1_RevG2_rc8_Sheets.pdf; full set cadasm/out_g2/SSRC1_RevG2_Drawing_Set.pdf; register cadasm/g2/cots_register_G2_rc8.csv.</p>
+<h4>9. CAD tables (generated by <code>python3 -m cadasm.g2.rc8.report_tables</code>)</h4>
+<h4>hardware per side (booked = gear_d3_parts.csv, solid = STEP volume x density; solid only where the CAD part is the real shape)</h4>
+<table>
+<thead>
+<tr>
+<th>part</th>
+<th>booked kg</th>
+<th>solid kg</th>
+<th>note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MG-103 knuckle block + 5 mm pin axis x</td>
+<td>0.0250</td>
+<td>envelope</td>
+<td>CUSTOM</td>
+</tr>
+<tr>
+<td>MG-104 hub/axle stub + 50 x 20 mm wheel</td>
+<td>0.0650</td>
+<td>envelope</td>
+<td>COTS</td>
+</tr>
+<tr>
+<td>MG-105 retract drive: KST X10 Pro servo (30x10x33.5) +</td>
+<td>0.0450</td>
+<td>envelope</td>
+<td>COTS servo + CUSTOM</td>
+</tr>
+<tr>
+<td>MG-112 clip-on 3:1 lenticular leg fairing 54 x 18</td>
+<td>0.0200</td>
+<td>envelope</td>
+<td>CUSTOM</td>
+</tr>
+<tr>
+<td>MG-107 over-centre latch pawl + limit switch</td>
+<td>0.0120</td>
+<td>envelope</td>
+<td>CUSTOM</td>
+</tr>
+<tr>
+<td>MG-108 well door 64 x 64 x 1.6 CFRP sandwich</td>
+<td>0.0075</td>
+<td>envelope</td>
+<td>CUSTOM</td>
+</tr>
+<tr>
+<td>MG-109 slot door 25 x 40 x 1.6 CFRP sandwich</td>
+<td>0.0030</td>
+<td>envelope</td>
+<td>CUSTOM</td>
+</tr>
+<tr>
+<td>MG-113 down-lock hard stop (steel block on the knuckle,</td>
+<td>0.0050</td>
+<td>envelope</td>
+<td>CUSTOM</td>
+</tr>
+<tr>
+<td>MG-114 pivot bond doubler (x 1.74 ring, 58 N.m + 578 N)</td>
+<td>0.0100</td>
+<td>envelope</td>
+<td>CUSTOM</td>
+</tr>
+<tr>
+<td>MG-115 external belt band 360 deg, x 1.74, 1.2 x 25 mm</td>
+<td>0.0844</td>
+<td>envelope</td>
+<td>CUSTOM</td>
+</tr>
+<tr>
+<td>MG-116 oleo guide bushings x2, PTFE-lined bronze, spaci</td>
+<td>0.0060</td>
+<td>envelope</td>
+<td>COTS</td>
+</tr>
+<tr>
+<td>MG-117 well lower-skin doubler 12-ply UD-heavy x 2.03-2</td>
+<td>0.0280</td>
+<td>envelope</td>
+<td>CUSTOM</td>
+</tr>
+<tr>
+<td>MG-110 Ti saddle (bonded, bolts secondary)</td>
+<td>0.0377</td>
+<td>0.0377</td>
+<td>CUSTOM</td>
+</tr>
+<tr>
+<td>MG-101 oleo outer tube 16x1.5 7075-T6 round, bore 13, 0</td>
+<td>0.0510</td>
+<td>0.0509</td>
+<td>CUSTOM</td>
+</tr>
+<tr>
+<td>MG-102 oleo rod 10 mm solid Ti-6Al-4V (rc8)</td>
+<td>0.0260</td>
+<td>0.0548</td>
+<td>CUSTOM</td>
+</tr>
+<tr>
+<td>MG-111 oleo internals: gland insert (tube end), piston</td>
+<td>0.0550</td>
+<td>envelope</td>
+<td>CUSTOM+COTS seals</td>
+</tr>
+<tr>
+<td>MG-106 down-lock strut 8x1 + 7075 clevis (carries 830 N</td>
+<td>0.0400</td>
+<td>0.0129</td>
+<td>CUSTOM</td>
+</tr>
+<tr>
+<td>MG-118 pivot pin 4 mm A286/steel through the lug ears a</td>
+<td>0.0020</td>
+<td>0.0024</td>
+<td>COTS</td>
+</tr>
+<tr>
+<td>MG-119 pedestal U-channel walls 2 x 1 mm Ti-6Al-4V with</td>
+<td>0.0042</td>
+<td>0.0042</td>
+<td>CUSTOM</td>
+</tr>
+</tbody>
+</table>
+<h4>fairing shell package (pair)</h4>
+<table>
+<thead>
+<tr>
+<th>item</th>
+<th>kg</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>shell_kg</td>
+<td>0.0603</td>
+</tr>
+<tr>
+<td>door_wheel_kg</td>
+<td>0.0051</td>
+</tr>
+<tr>
+<td>door_slot_kg</td>
+<td>0.0059</td>
+</tr>
+<tr>
+<td>ribs_kg</td>
+<td>0.0035</td>
+</tr>
+<tr>
+<td>flange_kg</td>
+<td>0.0178</td>
+</tr>
+<tr>
+<td>total_kg</td>
+<td>0.0927</td>
+</tr>
+</tbody>
+</table>
+<p>Gear group (all GER- parts incl. chute and nose gear): CAD 1.5300 kg, bill 1.1608 kg, n=58; CAD modelled total 12.508 kg, CAD + unmodelled bill items 15.774 kg, bill total 23.987 kg (rc6 inputs)</p>
+<h4>interferences: 213 of 895 pairs total, 83 involve gear; top gear pairs (cm3)</h4>
+<table>
+<thead>
+<tr>
+<th>pair</th>
+<th>cm3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GER-112R / GER-116R</td>
+<td>6.53</td>
+</tr>
+<tr>
+<td>GER-112L / GER-116L</td>
+<td>6.53</td>
+</tr>
+<tr>
+<td>GER-112R / GER-102R</td>
+<td>6.53</td>
+</tr>
+<tr>
+<td>GER-112L / GER-102L</td>
+<td>6.53</td>
+</tr>
+<tr>
+<td>GER-116L / GER-101L</td>
+<td>5.94</td>
+</tr>
+<tr>
+<td>GER-116R / GER-101R</td>
+<td>5.94</td>
+</tr>
+<tr>
+<td>PRP-111 / GER-114L</td>
+<td>5.66</td>
+</tr>
+<tr>
+<td>PRP-111 / GER-114R</td>
+<td>5.65</td>
+</tr>
+<tr>
+<td>GER-403 / GER-504</td>
+<td>3.15</td>
+</tr>
+<tr>
+<td>GER-701 / GER-703</td>
+<td>3.09</td>
+</tr>
+<tr>
+<td>GER-301 / GER-302</td>
+<td>1.95</td>
+</tr>
+<tr>
+<td>FUS-104 / GER-115</td>
+<td>1.63</td>
+</tr>
+<tr>
+<td>WNG-131 / GER-104R</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>WNG-231 / GER-104L</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>GER-117L / RHT-141</td>
+<td>0.90</td>
+</tr>
+<tr>
+<td>GER-117R / RHT-141</td>
+<td>0.90</td>
+</tr>
+<tr>
+<td>GER-113L / GER-102L</td>
+<td>0.85</td>
+</tr>
+<tr>
+<td>GER-113R / GER-102R</td>
+<td>0.85</td>
+</tr>
+<tr>
+<td>GER-103R / GER-102R</td>
+<td>0.77</td>
+</tr>
+<tr>
+<td>GER-103L / GER-102L</td>
+<td>0.77</td>
+</tr>
+<tr>
+<td>GER-107L / GER-102L</td>
+<td>0.69</td>
+</tr>
+<tr>
+<td>GER-107R / GER-102R</td>
+<td>0.69</td>
+</tr>
+<tr>
+<td>GER-112R / GER-113R</td>
+<td>0.57</td>
+</tr>
+<tr>
+<td>GER-112L / GER-113L</td>
+<td>0.57</td>
+</tr>
+<tr>
+<td>GER-103R / GER-117R</td>
+<td>0.54</td>
+</tr>
+</tbody>
+</table><div class="note">Source: pf:cadasm/g2/REPORT_GEAR_D3.md (gear d3 parts, sheets and checks (CAD thread, PR #96; rc7 leg))</div><h4>gear_d3 wing-root main gear: parts, sheets, changes (job a)</h4>
 <p>Scripts: <code>geard3_kin.py</code> (kinematics), <code>geard3.py</code> (OML), <code>geard3_parts.py</code> (solids, parts CSV, COTS rows, LH mirrors, GA sheet), <code>geard3_draw.py</code> (dimensioned sheets MG-101..116, assembly sequence), <code>geard3_fig.py</code>. Outputs: out/oml3d/gear_d3/ (mech/*.step, LH/, D-G2-GEAR-01/02/03 PDFs, gear_d3_parts.csv, gear_d3_sizing.json, gear_d3_masses.json, BAND_X174.step/stl), cadasm/g2/cots_register_G2_geard3.csv (replaces the d2 register copy).</p>
 <h4>Geometry (kinematics reproduced)</h4>
 <p>Pivot (1.740, 0.082, -0.036) m; leg 0.348 m raked forward 0.07 m, axle stays x 1.67 m, track 0.47 m; skew axis 111.2 deg (dir 0.43, -0.54, -0.72); hub knuckle 21.2 deg; stowed wheel 50 x 20 flat at (2.085, 0.115); swept min clearance to the body 11.3 mm; exposed frontal of the two fairings 19.8 cm2 (d2 13.9).</p>
@@ -1670,7 +2024,7 @@ Servo idle falls from about 19 W (4 HV70 at 0.4 A, 12 V) to about 3 W (7 X10, AS
 <p><code>SECTION 3  HARNESS ON THE 2.57 m BODY</code>
 Stations from CAD layout L: boards x 0.35, cells x 0.20-1.0, elevon servos x 2.15 at y 0.14, engine controller x 1.55, chute pack x 1.15, FPV x 1.10. Bottom-up from NEPP M22759/32 diameters +20 %: <strong>0.346 kg</strong> (was 0.356). Shorter runs to chute (2.20 to 0.85 m), FPV (1.20 to 0.75), canard and controller are offset by the 12 AWG engine feed (0.70 m, starter relight current) and the 8 V trunks staying 1.95 m. With a 16 AWG feed (relight without starter) 0.317 kg.</p>
 <p><code>SECTION 4  LEDGER AGAINST THE G.0 SET (kg, negative saves)</code>
-See out/g2set.json. Book now: S1 five X10 servos for elevons and chute door -0.106; S6 harness -0.010; engine controller for the 8 % rating and staged valves +0.060. Gated by bench: S2 canard X10 -0.106 (BT-01 backlash, BT-03 bandwidth, flutter freeplay); S3 pack B P28A -0.079; S4 engine pack 3S -0.050; S5 flat FC + standby -0.046 (IMU independence review); S7 one 8 V buck -0.020.</p><div class="open"><span class="tag am">OPEN</span> GAP: engine installation and hot-section procedure beyond the rig installation notes.</div><h2 id="23-3-rev-g-0-changes-to-the-build-summary-sources-in-9-13-13-6-and-14-8-to-14-9-g-2-changes-in-23-0">23.3 Rev G.0 changes to the build (summary, sources in 9.13, 13.6 and 14.8 to 14.9; G.2 changes in 23.0)</h2><p>The structure build instructions above are the F.2 text; the structure thread's Rev G.0 delta (section 10 of the same file) changes: fin attachment (24-ply patch and a load limiter in place of the 8-ply patch), a titanium spar frame at each of the two hot-module frames, a 2 mm aerogel blanket on the SS321 aft module shell, a pod cut-out corner radius of at least 10 mm with a 2-ply doubler, the slip doubler back to 4 plies, and the chute hardpoint on the x 1.85 m frame. The gear adds two external main blisters with doors (751 mm long each) and a nose-gear bay in the pod; the avionics add an engine controller, reheat pump, igniters and a nozzle actuator, and either a ventral pod or a body swell that CFD has not yet ranked. The ground-run and shutdown rules of structure section 9 (fan at 25 m/s, 60 s cool-down) apply to every run.</p><div class="open"><span class="tag am">OPEN</span> Awaiting rerun: the layup schedules, moulds and part cards of 23.1a are the F.2 set (wing 0.25 m²); the 0.20 m² wing changes every layup area and the prepreg quantity, and the Rev G part cards are not yet issued. Engine installation and hot-section procedure remain a gap (see above).</div><h2>Related sections</h2><ul><li><a href="structures.html">Structures, joints and FEA</a></li><li><a href="cad.html">CAD assembly and drawing set</a></li><li><a href="manufacturing.html">Manufacturing and build procedures</a></li></ul><footer><span class="wm" style="font-size:13px;color:var(--tx)">Benny</span><span>2026-12-23</span><span>SSRC-1 Rev G.2 rc8 baseline candidate · build 9cda083</span><span style="margin-left:auto"><a href="references.html">← References</a> &nbsp; <a href="assembly.html">Whole-aircraft assembly sequence, weigh-as-you-build and mass properties →</a></span></footer></main></div><div id="lb"><img alt=""></div><script>const lb=document.getElementById('lb');document.querySelectorAll('figure img:not(.anim)').forEach(i=>i.onclick=()=>{lb.firstChild.src=i.src;lb.style.display='flex'});lb.onclick=()=>lb.style.display='none';
+See out/g2set.json. Book now: S1 five X10 servos for elevons and chute door -0.106; S6 harness -0.010; engine controller for the 8 % rating and staged valves +0.060. Gated by bench: S2 canard X10 -0.106 (BT-01 backlash, BT-03 bandwidth, flutter freeplay); S3 pack B P28A -0.079; S4 engine pack 3S -0.050; S5 flat FC + standby -0.046 (IMU independence review); S7 one 8 V buck -0.020.</p><div class="open"><span class="tag am">OPEN</span> GAP: engine installation and hot-section procedure beyond the rig installation notes.</div><h2 id="23-3-rev-g-0-changes-to-the-build-summary-sources-in-9-13-13-6-and-14-8-to-14-9-g-2-changes-in-23-0">23.3 Rev G.0 changes to the build (summary, sources in 9.13, 13.6 and 14.8 to 14.9; G.2 changes in 23.0)</h2><p>The structure build instructions above are the F.2 text; the structure thread's Rev G.0 delta (section 10 of the same file) changes: fin attachment (24-ply patch and a load limiter in place of the 8-ply patch), a titanium spar frame at each of the two hot-module frames, a 2 mm aerogel blanket on the SS321 aft module shell, a pod cut-out corner radius of at least 10 mm with a 2-ply doubler, the slip doubler back to 4 plies, and the chute hardpoint on the x 1.85 m frame. The gear then added two external main blisters with doors (751 mm long each) and a nose-gear bay in the pod (history; rc8 uses the wing-root d3h6 fairing); the avionics add an engine controller, reheat pump, igniters and a nozzle actuator, and either a ventral pod or a body swell that CFD has not yet ranked. The ground-run and shutdown rules of structure section 9 (fan at 25 m/s, 60 s cool-down) apply to every run.</p><div class="open"><span class="tag am">OPEN</span> Awaiting rerun: the layup schedules, moulds and part cards of 23.1a are the F.2 set (wing 0.25 m²); the 0.20 m² wing changes every layup area and the prepreg quantity, and the Rev G part cards are not yet issued. Engine installation and hot-section procedure remain a gap (see above).</div><h2>Related sections</h2><ul><li><a href="structures.html">Structures, joints and FEA</a></li><li><a href="cad.html">CAD assembly and drawing set</a></li><li><a href="manufacturing.html">Manufacturing and build procedures</a></li></ul><footer><span class="wm" style="font-size:13px;color:var(--tx)">Benny</span><span>2026-12-23</span><span>SSRC-1 Rev G.2 rc8 baseline candidate · build b2d464b</span><span style="margin-left:auto"><a href="references.html">← References</a> &nbsp; <a href="assembly.html">Whole-aircraft assembly sequence, weigh-as-you-build and mass properties →</a></span></footer></main></div><div id="lb"><img alt=""></div><script>const lb=document.getElementById('lb');document.querySelectorAll('figure img:not(.anim)').forEach(i=>i.onclick=()=>{lb.firstChild.src=i.src;lb.style.display='flex'});lb.onclick=()=>lb.style.display='none';
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')}));document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
 const md=document.documentElement;const sm=localStorage.getItem('mode');if(sm)md.dataset.mode=sm;
 document.getElementById('mode').onclick=()=>{md.dataset.mode=md.dataset.mode=='light'?'dark':'light';localStorage.setItem('mode',md.dataset.mode)};</script></body></html>

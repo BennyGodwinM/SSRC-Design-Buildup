@@ -161,6 +161,7 @@ class Autopilot:
         nz_c = min(max(nz_c, -0.5), 3.5 if M < 0.9 else 2.5)
         if ph in ("final", "flare"): nz_c = min(max(nz_c, 0.5), 1.4)
         nom = self.sas.nom; mp = nom.mass_props(nav["fuel"]); b = self.sas.trim_bias(M, max(s["qbar"], 800.0), mp["x_cg"], mp["m"])
+        self.sas.appr = ph in ("final", "flare")
         oo = self.sas.step(t, dt, s, nz_c, phi_c, 0.0, pmax=pmax, nav=nav, bias=b)
         o.update(dc=oo["dc"], dsym=oo["dsym"], da=oo["da"], thr=thr); self.nzc = nz_c
         return o

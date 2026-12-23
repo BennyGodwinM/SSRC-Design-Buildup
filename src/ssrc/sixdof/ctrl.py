@@ -46,6 +46,8 @@ class SAS:
     def step(self, t, dt, s, nz_c, phi_c=None, p_c=0.0, pmax=math.radians(360), nav=None, bias=None, active=True, dsym_extra=0.0):
         qb = max(s["qbar"], 50.0); M = s["M"]; gp, gl, Gy = self.gains(M, qb); Kq, Kn, Ki = gp; Kp, Kip, _, _ = gl
         a = s["alpha"]; out = dict(dc=bias if bias is not None else 0.0, dsym=dsym_extra, da=0.0)
+        if nav is not None and os.environ.get("APPR_BIAS") and getattr(self, "appr", False):       # approach/flare nose-down canard bias (rad) and elevon reflex (symmetric, +TE down) added to the schedule
+            ab = os.environ["APPR_BIAS"].split(","); bias = (bias or 0.0)+float(ab[0])*DEG; dsym_extra = dsym_extra+float(ab[1])*DEG if len(ab) > 1 else dsym_extra
         if self.lim_on and self.pitch_on:
             nz_c = 1.0+(nz_c-1.0)*min(max((self.a_lim-a)/(4*DEG), 0.0), 1.0) if nz_c > 1.0 else nz_c       # taper demand toward the 12 deg limit
         e = s["nz"]-nz_c

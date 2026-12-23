@@ -176,3 +176,33 @@ Needed torque (B, forward fold, air-opposed): 2.7 / 4.2 / 6.3 N m at 120 / 150 /
 
 ## Effect on the recommendation
 Structure's hardpoint (0.253 kg) leaves A heavier: A is now +0.13 kg while B is 0.0 kg, and only B has a place for the servos. **B is now the recommendation, not just a preference**; A stays as fallback only if CAD cannot close the B rocker and wheel fold within the 26 mm band.
+
+# Addendum 3: true enclosing section and the B fold (after CAD packing)
+Script `analysis/gear_belly/section_pack.py` (raster 0.5 mm, convex hull of wheel rectangles plus 3 mm clearance and 3.6 mm door, body circle r 98.6 mm); `section_pack.json`, `section_pack_wheels.json`. My numbers run 10-15 % below CAD's 33.9 cm2 for the flat 50 x 20 side-by-side case (clearance assumptions differ); trends matter, not the last digit.
+
+## 1. The CFD'd gear_c under-states the section
+CAD is right: the 112 x 26 ellipse (22.9 cm2) does not contain the flat wheels, whose edges at |y| 53 mm reach z -123 mm while the body circle is already 18 mm higher there. The enclosing section is **29-34 cm2 (+30 to +48 %)**. The +40.4 N CFD number belongs to the smaller shape. Scaling it linearly (ASSUMED, belly has no LE crossing) gives **about +53 to +60 N**, which sits at the dash-cliff 50 % point (60 N), not on the +40 N adoption rule. **gear_c2b / c3b need their own CFD before rc8 keeps a belly booking.**
+
+## 2. Minimum enclosing sections (cm2, width mm)
+| Wheel | Side-by-side | Tandem, wheel only | Tandem + beside 14 x 22 mm arms |
+|---|---|---|---|
+| 50 x 20 (rc8) | 29.1 (112) | 14.5 (56) | 23.4-25.7 (90) |
+| 50 x 16 (JP6001-101, published) | 24.6 (112) | 12.2 (56) | 22.9 (90) |
+| 45 x 14 (JP6001-100, published) | 20.3 (102) | 10.1 (51) | 21.1 (85) |
+Sources: [50 x 16](https://motionrc.com/products/jp-hobby-electric-brakes-with-50mm-1-96-x-16mm-rubber-wheels-for-4mm-axles-jph6001-101), [45 x 14](https://motionrc.com/products/jp-hobby-electric-brakes-with-45mm-1-77-x-14mm-rubber-wheels-for-4mm-axles-jph6001-100), no load or speed rating on either. Wheel tilt to follow the body circle gave no gain (a flat wheel at 0 deg won the sweep; coarse). A 18 mm round arm in place of the 14 x 22 box adds about 1.3 cm2. A box arm 14 x 22 mm has a weak-axis I of 2,900 mm4 vs 2,670 for the 18 x 1.5 round, so it is no weaker (mass +27 %, about +0.03 kg pair).
+- **Tandem with arms beside the wheel is not a gain**: it is about the size of the enclosed side-by-side 45 x 14 wheels. Tandem only pays if no arm lies beside a wheel in plan, i.e. the wheel stows ahead of the arm (the c2b fold, plateau from x 1.045).
+- **The cheapest real reduction is the wheel**, not the layout: 50 x 20 to 45 x 14 side-by-side takes 29.1 to 20.3 cm2 (-30 %). It needs a 45 mm spin and load test: at 135-156 kt a 45 mm wheel turns 29,500-34,000 rpm (V / pi D), 11 % above the 50 mm case.
+
+## 3. Is there a B fold that keeps the wheel aft of x 1.26?
+Reach (arm + rocker with the wheel folded forward in line) is about 0.43 m for any rocker length or angle I tried (0.427 m at gamma 30 deg and 50 deg, 0.425 m at 90 deg), because the stowed chain is nearly the straight line from pivot to axle plus the trail. So **forward in-line cannot get aft of x 1.095** as CAD found. The aft fold needs the wheel centre at least 34 mm from the arm centreline (7 mm half arm + 3 mm plate + 2 mm + 25 mm radius), so wheel y is within 3 mm of the centreline when the arms sit at y +-35 mm. That forces a **tandem with arms beside it** and a **56 mm stagger of the two stowed wheels**, which the equal rockers (same Rk, same arm, same pivot x) cannot give.
+Ways to get the stagger, all unsized:
+1. **Asymmetric legs**: right pivot 56 mm aft with a shorter rocker (Rk 0.12 m, gamma 50 deg: trail 0.093, so axle x equal) and a longer arm 0.269 m. Needs a +-54 deg rocker swing (0.16-0.20 m of travel at the same load) and different shock geometry per side. Feasible on paper, adds a part number and a mirrored-but-unequal pair (+0.01 kg).
+2. **Wheels offset +-12 mm in y** instead of both on the centreline: stagger needed falls to 46 mm, but arms must move to y +-47 mm and section width becomes 106 mm: no gain.
+3. **Accept in-line forward, side by side** (c2b): enclosing 29-34 cm2 with 50 x 20, 20.3 with 45 x 14, plateau from x 1.045 (0.455 m longer than A).
+## 4. Recommendation after this check
+- The belly booking rests on a CFD number for a section that cannot hold the wheels. **Do not keep +40.4 N in rc8**: book **+53 N** (linear scaling to 29 cm2, ASSUMED) until gear_c2b CFD lands, or **+36 N** if the 45 x 14 wheel (20.3 cm2) is adopted.
+- A (shrink strut) has its wheels beside the arm in plan the same way, so section area is the same 29 cm2 and no better.
+- Best closed case today: **B forward in-line, side by side, 45 x 14 wheels**: 20.3 cm2, plateau from x 1.045, no stagger problem. Mass of 45 x 14 wheels slightly less than 50 x 20 (about -0.02 kg pair, ASSUMED); the drag estimate is the linear scaling of the CFD'd 22.9 cm2 case.
+- The 50 x 20 tandem with offset-arm (item 1) is the aggressive alternative (25.7 cm2 but asymmetric legs).
+- If neither wheel qualifies in the spin test, belly c loses most of its drag advantage over the +69 N wing-root fairings: about +53 N versus +69 N is a 16 N gain, not 29 N.
+Test addition **T18**: 45 x 14 wheel spin to 41,000 rpm (1.2 x 34,000), load 589 N (static ultimate), brake 4.8 kJ.

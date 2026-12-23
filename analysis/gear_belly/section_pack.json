@@ -1,0 +1,37 @@
+{
+ "S1 flat side-by-side, wheel centres y +-28, z -113": [
+  29.6,
+  112.0,
+  -126.0
+ ],
+ "S2 tilted side-by-side best (area,width,zmin | tilt deg, yc, zc)": [
+  [
+   30.2,
+   116.0,
+   -123.0
+  ],
+  0,
+  30.0,
+  -110.0
+ ],
+ "S3 tandem + beside arms 14x22 at y +-35": [
+  25.7,
+  90.0,
+  -126.0
+ ],
+ "S3b same with 18 mm round arms y +-38": [
+  27.0,
+  100.0,
+  -126.0
+ ],
+ "S4 tandem wheel only (arm clear of wheel in x)": [
+  14.8,
+  56.0,
+  -126.0
+ ],
+ "S5 thin 14 mm wheel flat side-by-side": [
+  22.9,
+  112.0,
+  -121.0
+ ]
+}

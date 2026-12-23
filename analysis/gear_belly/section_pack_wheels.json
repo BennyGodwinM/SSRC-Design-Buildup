@@ -1,0 +1,47 @@
+{
+ "50x20 side-by-side": [
+  29.1,
+  112.0,
+  -124.5
+ ],
+ "50x20 tandem centreline wheel only": [
+  14.5,
+  56.0,
+  -124.5
+ ],
+ "50x20 tandem + beside arms 14x22": [
+  23.4,
+  90.0,
+  -124.5
+ ],
+ "50x16 (JP 50 mm published) side-by-side": [
+  24.6,
+  112.0,
+  -120.5
+ ],
+ "50x16 (JP 50 mm published) tandem centreline wheel only": [
+  12.2,
+  56.0,
+  -120.5
+ ],
+ "50x16 (JP 50 mm published) tandem + beside arms 14x22": [
+  22.9,
+  90.0,
+  -122.5
+ ],
+ "45x14 (JP 45 mm published) side-by-side": [
+  20.3,
+  102.0,
+  -118.5
+ ],
+ "45x14 (JP 45 mm published) tandem centreline wheel only": [
+  10.1,
+  51.0,
+  -118.5
+ ],
+ "45x14 (JP 45 mm published) tandem + beside arms 14x22": [
+  21.1,
+  85.0,
+  -121.5
+ ]
+}

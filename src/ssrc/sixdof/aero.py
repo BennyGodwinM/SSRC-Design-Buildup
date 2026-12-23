@@ -94,7 +94,7 @@ def forces(veh, row, xcg, M, Vt, al, be, p, q, r, dc, dsym, da, gear_down=0.0, k
             CLwb += gw*dcl; Cm_old += gw*dcm; CL += gw*dcl
     Cm = Cm_old + g("Cm_de")*dsym + g("Cm_q")*veh.k_mq*q*c/(2*Vt) + veh.cm0
     if (_GDCL or _GDCM) and getattr(veh, "use_gdc", False):     # rc8 wing-root gear fairing increments (CFD, about x_ref), ramped in over M0.80-0.95 like the drag: env GEAR_DCL, GEAR_DCM (coefficients on S 0.20 / cbar), GEAR_XREF
-        wr = min(max((M-0.80)/0.15, 0.0), 1.0); CL += _GDCL*wr; Cm += wr*(_GDCM-_GDCL*(_GXR-xcg)/c)
+        wr = 1.0 if _os.environ.get("GEAR_LS") == "1" else min(max((M-0.80)/0.15, 0.0), 1.0); CL += _GDCL*wr; Cm += wr*(_GDCM-_GDCL*(_GXR-xcg)/c)
     CD = veh.cd_table(M, CL)*veh.k_cd + 0.02*gear_down + veh.db.get('blister_cd', 0.0)*(1.0-gear_down)*min(max((M-0.5)/0.5, 0.0), 1.0) + kd_extra
     bs = 0.3*math.tanh(be/0.3); kl = veh.k_lat
     CY = g("Cy_b")*bs

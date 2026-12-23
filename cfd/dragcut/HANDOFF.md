@@ -57,3 +57,18 @@ apt repo https://dl.openfoam.com/repos/deb (key https://dl.openfoam.com/pubkey.g
 - STL-only fairings (d3h6/7/8): the exported mesh had back-to-back duplicate cap faces at the knife-end; cfd/converge/fixfair_stl.py repairs it (merge vertices 1e-4, drop duplicate faces; d3h7 needs the CAD b export). My first cut-and-cap repair gave a wrong d3h6 (blunt aft wall: +32.9 N, CL -0.020); discarded. Union with the baseline STL via trimesh boolean engine manifold (pip install manifold3d), pre-write cad/revE/cfd_cv_<tag>_dc_gear_<x>.stl, config entry in run.py CFG is a dummy.
 - facegrp_dc.py: face-direction split (forward-/aft-facing, cp) by 0.05 m x band, delta against the baseline case.
 - Remaining queue (dragcut_queue28.sh): d3h8b, c2, d3h6b on g2o. Not run: net-body best-of, c2b, c3b, grown tail, flow-through nose, low-speed d3h6 check (needs a new thread: lowspeed_f.py builds the F.1 airframe, not the CAD G.2 skin).
+
+## Final true-skin ranking (2026-12-23 16:50Z, successor thread; PR #128)
+Airframe delta over the own baseline (OML body g2o, M1.05, 8 km, alpha 0, medium mesh); total force incl. plume stand-in; dCL/dCm (Sref 0.25 m2, about x 2.0066 m):
+| case | airframe N | total N | dCL | dCm |
+|---|---|---|---|---|
+| belly c2 | +10.6 | +8.2 | +0.0005 | +0.0012 |
+| wing-root d3h6 (original STL) | +12.6 | +8.8 | -0.031 | +0.0062 |
+| d3h7b | +13.1 | +8.5 | -0.026 | +0.0033 |
+| d3h6b | +15.5 | +10.6 | -0.027 | +0.0043 |
+| d3h3 | +16.0 | +11.1 | -0.007 | -0.0133 |
+| d3h8b | +18.9 | +14.0 | -0.027 | +0.0032 |
+| d3h5 | +30.5 | +23.5 | +0.0 | -0.0048 |
+| d3e | +52.9 | +49.2 | -0.024 | -0.0079 |
+Net-body (inlet capture removed; fairings 7-9 mm more exposed, overstates by 2-27 N): c2 +19.6, d3g +21.3, d3h3 +18.4, gear_c +40.4 (undersized), d3h4 +46.3, d3h5 +57.8, d3e +69.4.
+Not run: net-body best-of, c2b, c3b, grown tail, flow-through nose, low-speed check (own thread).

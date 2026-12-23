@@ -28,3 +28,6 @@ Ledger: book -0.116 gross, controller +0.060, rc6 rudders +0.080, three 8 V rail
 
 ## rc7 (daec722): rudders deleted, see G2_RC7_SAS_REQUIREMENTS.md
 Net avionics vs G.0 set 0.000 kg booked, -0.186 credible, -0.282 all gates. Context of this thread is nearly full: next owner should read HANDOFF, G2_RC7_SAS_REQUIREMENTS.md, G2_RC6_AVIONICS.md, G2_AVIONICS_FIRM.md, G0_package_dims.json and run src/g2set.py. Workbook, wiring figures and PARTS md are still F.2/G.0.
+
+## rc8 flight-code requirements (2026-12-23)
+G2_RC8_SAS_REQUIREMENTS.md (Rev B draft): R1 reheat light-off M0.95, 20 s limit, expiry abort; R2 flameout abort-to-idle (8/8 vs 1/8); R3 dead-stick pattern requirements (0/8 today; six-DOF validation list in the file); R4 canard jam (22/24). No mass or parts change; thresholds ASSUMED. Source reports: sixdof_g/REPORT_RC8_SIXDOF.md (PR #132). Workbook, wiring figures and PARTS md remain F.2/G.0.

@@ -53,6 +53,9 @@ Runs carry k_thrust/k_cd (mean 1.04, sd 0.087). Success (M1.02 for 5 s, lands) n
 | belly c at +40 N | 40 | 74 % | 44 / 54 % | 40 / 48 % |
 On the rc5 basis d3e gives dash 90 % and joint 54 / 65 %. File: revG2/out/rc8_headline.json.
 
+## Belly c pricing, ready for booking when its CFD lands (all ASSUMED, no belly CAD parts exist)
+Mass vs the booked wing-root gear: skin 0.042 against d3 shells 0.076 pair (-0.034); no wing-root saddle, pedestal, band and lug plates S52 (-0.160, PR #117) and no well doubler S48 (-0.049); added: centreline pivot hardpoint and frame (+0.05), shrink-strut mechanism in place of the skew-axis retract (+0.10 to +0.15), heat blanket over the P550 casing (+0.02, gear_stow_cd_G2.json). Net about -0.07 to -0.12 kg if the structure thread agrees S52 and S48 vanish, else about +0.05 (range -0.12 to +0.15). Not booked. Tank: the wheel pockets intrude on the fuel annulus, but tank volume 6.87 L against 6.1 L needed for 4.90 kg leaves about 0.7 L spare, so no fuel change. Stability: belly keeps the neutral point within 13 mm of the clean body (PR #95) and the stowed wheels move the CG by under 12 mm. Open for belly: splay 38 degrees, stroke 0.19 m at 2.7 m/s sink, 4,250 W/m2 radiant load from the casing, track 0.48 m kept. Booking rule: if gear_c drag <= +40 N, book G26 = belly c with mass delta -0.07 kg planning (half of the credit), drag as measured.
+
 ## Recommendation
 1. Freeze wing-root shape iteration after d3f. Four shapes sit at +54 to +115 N with a common +60 N hot band, so a fifth is unlikely to reach +25 N.
 2. Make belly c the primary candidate for rc8 and adopt it if its CFD is at or below +40 N (it then beats wing-root by 29 N, worth 34 joint points on the six-DOF basis). Between +40 and +60 N, choose on mechanism risk (wing-root has the less custom mechanism) and stack T7. Above +60 N, stay on wing-root and stack T7 and the R-lite proof.

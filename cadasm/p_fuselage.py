@@ -80,21 +80,45 @@ def build(c):
                    source="fuselage thread frame section %.0f x %.0f x %.1f mm at pitch %.2f m; depth clipped to the free annulus (%.1f mm)" % (b*1e3, h*1e3, t*1e3, pitch, hh*1e3),
                    layup="L-section: web %.1f mm + inward flange %.0f mm; 2 plies QI" % (t*1e3, b*1e3), tol="+/-0.3 mm on radius, bonded to skin", bom="S15-S20"))
     # --- lip ring Al7075 (knife edge) x<0.15, between gas path and OML
-    lip = band(0.0, 0.05, lambda x: c.r_env(x), lambda x: c.r_oml(x)-0.0003)
-    A(Part("INL-101", "Inlet lip ring, Al 7075 (CNC knife edge, 50 mm)", "INL", lip, "AL7075", status="DERIVED", source="fuselage thread zone 1 note (Al7075 knife-edge lip ring x<0.15 m, sharp-lip 1 mm bevel per Design.r_min)",
-           layup="CNC from 7075-T6 bar; wall = OML - gas path", tol="lip edge radius 0.05 mm max, +/-0.05 mm on gas-path radius", bom="T08"))
+    if getattr(c, "isG2", False):   # rc7: T08 is a 1.0-1.2 mm CNC shell (bill 0.040 kg), not a solid 4 mm wall: gas-path wall 1.2 mm, 50 mm long, bonded under the OML skin
+        lip = band(0.0, 0.05, lambda x: c.r_env(x), lambda x: c.r_env(x)+0.0012)
+    else: lip = band(0.0, 0.05, lambda x: c.r_env(x), lambda x: c.r_oml(x)-0.0003)
+    A(Part("INL-101", "Inlet lip ring, Al 7075 (CNC knife edge, 50 mm)", "INL", lip, "AL7075", status="DERIVED", source="fuselage thread zone 1 note (Al7075 knife-edge lip ring x<0.15 m, sharp-lip 1 mm bevel per Design.r_min)" + ("; rc7 gauge: 1.2 mm CNC shell (bill T08 0.040 kg)" if getattr(c, "isG2", False) else ""),
+           layup="CNC from 7075-T6 bar; wall = OML - gas path" if not getattr(c, "isG2", False) else "CNC from 7075-T6 bar, 1.2 mm wall, outside relieved to a 1.0 mm skin-bond land", tol="lip edge radius 0.05 mm max, +/-0.05 mm on gas-path radius", bom="T08"))
     # --- duct liner CFRP 0.3 mm (BOM S21), gas path radius from the master duct profile, up to 0.05 m ahead of the engine face
     xd1 = c.x_face-0.05
-    A(Part("INL-102", "Inlet duct liner (throat + diffuser, integrated shell)", "INL", band(0.15, xd1, lambda x: c.r_env(x), lambda x: c.r_env(x)+0.0003), "CFRP", status="DERIVED",
-           source="master inlet.duct stations (inlet thread PR #27, throat 0.05 m + 2.4 deg diffuser); wall 0.3 mm from BOM S21 (fuel thread assumed 0.6 mm: DISAGREEMENT)",
-           layup="[0/90 weave] x 2 = 0.28 mm; stiffener rings at 0.2 m pitch (T10)", tol="gas-path radius +/-0.1 mm (CMM on mandrel)", bom="S21,T10"))
+    if getattr(c, "isG2", False):   # MR1 (duct = tank inner wall): 2-ply shell, fuel-side coat, omega rings; see cadasm/g2/mr1.py and sheet D-G2-MR1-01
+        from .g2 import mr1 as _mr1
+        d = _mr1.design(c); c.mr1 = d; ts = _mr1.T_SHELL
+        A(Part("INL-102", "Inlet duct liner = tank inner wall (MR1 integrated shell, 2 plies 0.14 mm)", "INL", band(0.15, xd1, lambda x: c.r_env(x), lambda x: c.r_env(x)+ts), "CFRP", status="DERIVED",
+               source="MR1 (technical report lever, -0.25 kg booked on S21); inlet thread PR #27 duct stations; collapse check Windenburg, knock-down 0.8, 1.5 x fuel head at 5 g (cadasm/g2/mr1.py)",
+               layup="[0/90 weave 0.14 mm] x 2 = 0.28 mm on the inlet mandrel, fuel-side epoxy skim 0.05 mm (INL-103)", tol="gas-path radius +/-0.1 mm (CMM on mandrel)", bom="S21"))
+        A(Part("INL-103", "MR1 fuel-side sealing skim 0.05 mm (epoxy, brushed on the duct outside)", "INL", band(0.15, xd1, lambda x: c.r_env(x)+ts, lambda x: c.r_env(x)+ts+_mr1.T_COAT), "CFRP", mass_kg=d["m_coat"], status="DERIVED",
+               source="MR1: weave is not fuel-tight on its own; 0.05 mm at 1100 kg/m3 (ASSUMED, needs the leak coupon)", layup="epoxy skim 0.05 mm, cure 60 C", tol="-", bom="S21"))
+        hh, t_ = _mr1.RING["h"], _mr1.RING["t"]
+        for k, xr in enumerate(d["rings"]):
+            r0 = c.r_env(xr)+ts
+            pth = [(xr-0.015, r0), (xr-0.007, r0), (xr-0.004, r0+hh), (xr+0.004, r0+hh), (xr+0.007, r0), (xr+0.015, r0)]
+            A(Part("INL-1%02d" % (4+k), "MR1 duct omega ring %d at x=%.3f m (2-ply hat 8 mm flanges, 3 mm high, slotted for fuel crossover)" % (k+1, xr), "INL", rev(pth+[(a, b+t_) for a, b in pth[::-1]]), "CFRP", status="DERIVED",
+                   source="MR1: supports for the collapse check (bay p_cr >= 1.5 x fuel head at 5 g); notches for fuel crossover not modelled", layup="2 plies 0.14 mm 0/90 over a foam mandrel, co-bonded", tol="+/-0.2 mm", bom="T10"))
+    else:
+        A(Part("INL-102", "Inlet duct liner (throat + diffuser, integrated shell)", "INL", band(0.15, xd1, lambda x: c.r_env(x), lambda x: c.r_env(x)+0.0003), "CFRP", status="DERIVED",
+               source="master inlet.duct stations (inlet thread PR #27, throat 0.05 m + 2.4 deg diffuser); wall 0.3 mm from BOM S21 (fuel thread assumed 0.6 mm: DISAGREEMENT)",
+               layup="[0/90 weave] x 2 = 0.28 mm; stiffener rings at 0.2 m pitch (T10)", tol="gas-path radius +/-0.1 mm (CMM on mandrel)", bom="S21,T10"))
     # --- engine casing envelope + mounts
     xf, xe = c.x_face, c.x_exit
     eng = band(xf, xe, lambda x: 0.0, lambda x: c.r_env(x), n=int((xe-xf)/0.02)+2)
     A(Part("PRP-101", "JetCat %s turbojet (envelope; mass per vendor)" % ("P550-PRO-GH" if c.isG else "P1000-PRO"), "PRP", eng, "VENDOR", mass_kg=5.40 if c.isG else 11.35, status="ENVELOPE",
            source="JetCat P1000-PRO data sheet V1.2 (dia 234 mm, 11 kg). Casing taper to the tail cone follows the master envelope: NO VENDOR DRAWING (needed for the tail-cone profile)",
            layup="vendor part", tol="mount holes per vendor drawing (not available)", bom="P01"))
-    for k, xr in enumerate((xf+0.06, xf+0.30)):
+    if getattr(c, "isG2", False):   # round 3: Ti hat rings at the P550 datasheet strap stations (148 and 238 mm from the front), 0.8 mm sheet, crown 12 mm, flanges bonded inside the skin
+        for k, st in enumerate((0.148, 0.238)):
+            xr = xf+st; r0 = c.r_oml(xr)-skin_t["Z4"]; hh = r0-(c.r_env(xr)+0.0046); t_ = 0.0008
+            pth = [(xr-0.012, r0), (xr-0.006, r0), (xr-0.006, r0-hh), (xr+0.006, r0-hh), (xr+0.006, r0), (xr+0.012, r0)]
+            A(Part("PRP-10%d" % (k+2), "Engine mount hat ring %d at strap station x=%.3f m (Ti-6Al-4V 0.8 mm, depth %.1f mm)" % (k+1, xr, hh*1e3), "PRP", rev(pth+[(a_, b_-t_) for a_, b_ in pth[::-1]]), "TI64", status="DERIVED",
+                   source="JetCat P550-PRO datasheet V1.1: mount straps 12 mm wide at 148 and 238 mm from the front (read by eye); hat ring sized to the free annulus (sheet D-G2-ENG-01)", layup="Ti-6Al-4V sheet 0.8 mm formed, flanges bonded inside the skin", tol="+/-0.1 mm bore", bom="T02,T03"))
+    else:
+      for k, xr in enumerate((xf+0.06, xf+0.30)):
         ro = c.r_oml(xr)-skin_t["Z4"]
         A(Part("PRP-10%d" % (k+2), "Engine mount ring %d (Ti-6Al-4V, 2 mm web)" % (k+1), "PRP", band(xr-0.001, xr+0.001, lambda x: c.r_env(xr)+0.0045, lambda x: ro), "TI64", status="DERIVED",
                source="fuselage thread MR1/MR2 (Ti mount rings), web thickness chosen here to fit the 8 mm engine-bay annulus; mount flexure tabs not defined", layup="Ti-6Al-4V sheet 2.0 mm, chem-milled lightening", tol="+/-0.1 mm bore", bom="T02,T03"))
@@ -116,7 +140,7 @@ def build(c):
     def r_out(x): return c.r_oml(x)-(0.0020 if c.isG2 else (skin_t["Z2"] if x < 1.0 else skin_t["Z3"])+cl)
     for i in range(4):
         a = edges[i]+(bw if i == 0 else bw/2); b = edges[i+1]-(bw if i == 3 else bw/2)
-        A(Part("FUL-10%d" % (i+1), "Fuel bladder compartment %d (0.20 mm TPU film)" % (i+1), "FUL", band(a, b, r_in, r_out), "TPU", mass_kg=0.442/4, status="DERIVED",
+        A(Part("FUL-10%d" % (i+1), "Fuel bladder compartment %d (0.20 mm TPU film)" % (i+1), "FUL", band(a, b, r_in, r_out), "TPU", mass_kg=(0.442-(c.mr1["m_inner_film_saved"] if getattr(c, "mr1", None) else 0.0))/4, status="DERIVED",
                source="fuel thread PR #25 (ft_cad.py): annulus between duct and skin, 4 compartments, 3 mm bulkheads; bag film mass from bottom-up F01 (0.442 kg / 4); fuel not included",
                layup="TPU film 0.20 mm welded seams; zero-ullage", tol="bag-to-shell clearance 0.5 mm", bom="F01"))
     for i, xb in enumerate(edges):

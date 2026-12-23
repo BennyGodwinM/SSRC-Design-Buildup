@@ -30,6 +30,8 @@ RULES = [
  (r"FUS-3", dict(s="STOCK", pn="", p="ring frame: waterjet from COTS CFRP plate, bonded", a="")),
  # inlet
  (r"INL-101", dict(s="CUSTOM", pn="", p="CNC lathe from 7075-T6 bar stock", a="")),
+ (r"INL-103", dict(s="CUSTOM", pn="", p="brush-on epoxy skim 0.05 mm on the cured duct, leak coupon first (MR1)", a="")),
+ (r"INL-10[4-8]", dict(s="CUSTOM", pn="", p="2-ply omega hat over a foam mandrel, co-bonded to the duct (MR1)", a="")),
  (r"INL-102", dict(s="CUSTOM", pn="", p="wrap CFRP over a wash-out printed mandrel, rings co-cured; collapse margin is thin (DFM)", a="none (variable section)")),
  (r"INL-20", dict(s="CUSTOM", pn="", p="0.8 mm Al flap + spring, waterjet", a="COTS micro spring hinge (RC hardware) with a cut flap: evaluate")),
  # fuel

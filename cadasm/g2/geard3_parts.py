@@ -51,9 +51,9 @@ if SO_ > 0:
     for key in _k:
         pn = key.split()[0]; src, sh, m, note = parts[key]
         if pn == "MG-110":
-            core = skin_patch(P[0], P[1], 0.070, 0.050, 0.0, 0.001); feather = skin_patch(P[0], P[1], 0.100, 0.080, 0.0, 0.0003)
+            core = skin_patch(P[0], P[1], 0.070, 0.050, 0.0, 0.0015); feather = skin_patch(P[0], P[1], 0.100, 0.080, 0.0, 0.0003)
             shp = core.fuse(feather); m_new = round(shp.Volume()*1e-9*4430, 4)+0.004   # Ti-6Al-4V 4430 kg/m3 + 8 mm hat pedestal 0.004
-            parts[key] = (src, shp, m_new, note+"; Ti-6Al-4V saddle 100 x 80 mm, 15 mm corner radii, 1.0 mm core 70 x 50 feathering to 0.3 mm at the edge (thickness ASSUMED, structure PR #117 to size), formed hat with 8 mm pedestal (+0.004 kg), mass from the solid")
+            parts[key] = (src, shp, m_new, note+"; Ti-6Al-4V saddle 100 x 80 mm, 15 mm corner radii, 1.5 mm core 70 x 50 feathering to 0.3 mm at the edge (structure PR #117 basis) (thickness ASSUMED, structure PR #117 to size), formed hat with 8 mm pedestal (+0.004 kg), mass from the solid")
         if pn == "MG-114": parts[key] = (src, skin_patch(P[0], P[1], 0.100, 0.080, 0.0012, 0.0), m, note+"; curved shell inside the CAD skin")
         if pn == "MG-109": parts[key] = (src, skin_patch(P[0]+0.012, P[1], 0.040, 0.025, 0.0, 0.0016), m, note)
         if pn == "MG-105":

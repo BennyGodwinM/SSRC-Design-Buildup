@@ -44,9 +44,16 @@ def all_parts(c, timing=None):
         for p in parts:
             if p.pid.startswith(("WNG-122", "WNG-222")):
                 for q in parts:
-                    if q.pid.startswith("AVN-PR") and q.pid[-1] == ("R" if p.pid[4] == "1" else "L"):
+                    if q.pid.startswith(("AVN-PRI", "AVN-PRC")) and q.pid[-1] == ("R" if p.pid[4] == "1" else "L"):
                         b = q.shape.val().BoundingBox(); slot = cq.Workplane("XY").box(0.004, 0.006, 0.004).translate((0.5*(b.xmin+b.xmax)-0.0 if False else b.xmin+0.004, 0.5*(b.ymin+b.ymax), 0.0))
                         p.shape = p.shape.cut(slot)
+    if c.isG2:   # round 3: spanwise outboard-elevon rod runs through lightening holes in the box ribs (never through the fin)
+        for q in [q for q in parts if q.pid.startswith("AVN-PRS")]:
+            b = q.shape.val().BoundingBox(); hole = cq.Workplane("XY").box(0.004, b.ymax-b.ymin, 0.004).translate((0.5*(b.xmin+b.xmax), 0.5*(b.ymin+b.ymax), 0.0))
+            for p in parts:
+                if p.pid.startswith(("WNG-13", "WNG-23")) and (p.pid[4] == "1") == (q.pid[-1] == "R"):
+                    try: p.shape = p.shape.cut(hole)
+                    except Exception: pass
     shafts = {p.pid[4]: p for p in parts if p.pid.startswith("CAN-") and p.pid.endswith("03")}
     for p in parts:
         if p.pid.startswith("CAN-") and p.pid.endswith("02") and p.pid[4] in shafts: p.shape = p.shape.cut(shafts[p.pid[4]].shape)

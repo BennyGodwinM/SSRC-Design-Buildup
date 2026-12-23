@@ -65,24 +65,36 @@ def chute_A(c, g):
     return A
 
 def servos(c, base):
-    """X10 Pro servo set (avionics G2_AVIONICS_FIRM sec 1; G2 round 2 item 4): elevon servos in FIXED bays ahead of the 62 % spar, drive by a 1.5 mm pushrod through the rear spar web to a horn on the pivoting panel at the 75 % pivot line.
-    Why: the 4 % section is 11-13 mm thick only for y <= 0.16 at x/c 0.55-0.62 (inner height 10.4-11.2 mm after two 0.8 mm skins) and 4.6 mm at y 0.235, so the 10 mm X10 can only be buried inboard.
-    SVI y 0.150 flush bay (1.2 mm margin); SVO y 0.185 (inner 8.6 mm, 1.9 mm local skin bulge one face) with a rod outboard through the fin slot -- NOT proven (see REPORT_HATCH_BAY.md)."""
-    out = [p for p in base if not p.pid.startswith(("AVN-SVI", "AVN-SVO"))]
+    """X10 Pro servo set (avionics G2_AVIONICS_FIRM sec 1; G2 round 2 item 4, round 3 item 2): both elevon servos of a side sit in FIXED bays ahead of the 62 % spar at y 0.150 (inner height 11.1 mm, flush), staggered in chord.
+    SVI drives the inboard panel by a chordwise rod through the rear spar web (3:1). SVO (shaft along x, arm swings in the y-z plane) drives the OUTBOARD panel (y 0.228-0.274, 1.5:1) by a spanwise 1.5 mm rod run inside the torsion
+    box ahead of the rear spar (through the rib lightening holes at y 0.202/0.214/0.228, never through the fin), a vertical-axis bellcrank at y 0.234 in the box (inner height 4.7 mm) and a short chordwise rod through the rear spar web to a horn at y 0.2475.
+    Replaces the round-2 SVO at y 0.185 (inner 8.6 mm, 1.9 mm bulge and a rod through the fin slot, UNPROVEN); see cadasm/g2/REPORT_ELEVON_SERVO.md."""
+    out = [p for p in base if not p.pid.startswith(("AVN-SVI", "AVN-SVO", "AVN-BAYI", "AVN-BAYO", "AVN-PRI", "AVN-PRO"))]
     for sg in (1, -1):
         h = "R" if sg > 0 else "L"
-        for pk, y, lever in (("SVI", 0.150, "3:1"), ("SVO", 0.185, "1.5:1")):
-            xr = c.wing_xle(y)+0.62*c.wing_c(y); xs = xr-0.003-0.01675; xh = c.wing_xle(y)+c.w["xi_piv"]*c.wing_c(y)
+        for pk, y, lever, dx in (("SVI", 0.150, "3:1", 0.0), ("SVO", 0.150, "1.5:1", -0.0365)):
+            xr = c.wing_xle(y)+0.62*c.wing_c(y); xs = xr-0.003-0.01675+dx; xh = c.wing_xle(y)+c.w["xi_piv"]*c.wing_c(y)
             bx = cq.Workplane("XY").box(0.0335, 0.030, 0.010).translate((xs, sg*y, 0.0))
             out.append(Part("AVN-%s%s" % (pk, h), "Elevon %s actuator KST X10 Pro 30 x 10 x 33.5 mm (lever %s) %s, fixed bay ahead of the 62 %% spar" % ("inboard" if pk == "SVI" else "outboard", lever, h), "AVN", bx, "VENDOR", mass_kg=0.025, status="ENVELOPE",
-                            source="avionics_f/G2_AVIONICS_FIRM.md (X10 Pro 25 g, 1.13 N.m at 8.4 V); bay at x %.3f m y %.3f m (G2 round 2 item 4)" % (xs, y), layup="COTS", tol="-", bom="SV-E"))
+                            source="avionics_f/G2_AVIONICS_FIRM.md (X10 Pro 25 g, 1.13 N.m at 8.4 V); bay at x %.3f m y %.3f m (G2 round 3 item 2)" % (xs, y), layup="COTS", tol="-", bom="SV-E"))
             bay = cq.Workplane("XY").box(0.0355, 0.032, 0.0116).translate((xs, sg*y, 0.0)).cut(cq.Workplane("XY").box(0.0335, 0.030, 0.0101).translate((xs, sg*y, 0.0)))
             out.append(Part("AVN-BAY%s%s" % (pk[2], h), "Elevon servo bay frame %s %s (0.5 mm CFRP, 4 plies, bonded to the rear spar web and the skins)" % (pk[2:], h), "AVN", bay, "CFRP_QI", mass_kg=0.002, status="DEFINED", source="G2 round 2 item 4", layup="2 plies +/-45 woven, 0.25 mm, 5 mm flanges", tol="+/-0.2 mm", bom="SV-E"))
-            L = xh-xr+0.004
-            rod = cq.Workplane("YZ").circle(0.00075).extrude(L).translate((xr-0.004, sg*y, 0.0)).rotate((0, 0, 0), (0, 0, 1), 0) if False else cq.Workplane("XY").box(L, 0.0015, 0.0015).translate((xr-0.004+L/2, sg*y, 0.0))
-            out.append(Part("AVN-PR%s%s" % (pk[2], h), "Elevon pushrod 1.5 mm CFRP/steel, %.0f mm, through a 4 x 6 mm slot in the rear spar web, clevis to the panel horn" % (L*1e3), "AVN", rod, "STEEL", mass_kg=0.002, status="DEFINED", source="G2 round 2 item 4", layup="1.5 mm steel rod + 2 clevis (COTS)", tol="-", bom="SV-E"))
-        yb = 0.150-0.024; xs = c.wing_xle(0.150)+0.62*c.wing_c(0.150)-0.020
-        out.append(Part("AVN-HSH%s" % h, "Servo foil heat shield %s (0.1 mm Al foil over 1 mm aerogel, 60 x 30 mm)" % h, "AVN", cq.Workplane("XY").box(0.060, 0.0012, 0.030).translate((xs, sg*yb, 0.0)), "BLANKET", mass_kg=0.005, status="DERIVED",
+            if pk == "SVI":
+                L = xh-xr+0.004
+                rod = cq.Workplane("XY").box(L, 0.0015, 0.0015).translate((xr-0.004+L/2, sg*y, 0.0))
+                out.append(Part("AVN-PR%s%s" % (pk[2], h), "Elevon pushrod 1.5 mm CFRP/steel, %.0f mm, through a 4 x 6 mm slot in the rear spar web, clevis to the panel horn" % (L*1e3), "AVN", rod, "STEEL", mass_kg=0.002, status="DEFINED", source="G2 round 2 item 4", layup="1.5 mm steel rod + 2 clevis (COTS)", tol="-", bom="SV-E"))
+        # outboard linkage (round 3 item 2): spanwise rod in the box, bellcrank at y 0.234, chordwise rod to the outboard horn at y 0.2475
+        yb, yh = 0.234, 0.2475; xb = c.wing_xle(yb)+0.46*c.wing_c(yb); xrr = c.wing_xle(yh)+0.62*c.wing_c(yh); xhh = c.wing_xle(yh)+c.w["xi_piv"]*c.wing_c(yh)
+        xs0 = c.wing_xle(0.150)+0.62*c.wing_c(0.150)-0.003-0.01675-0.0365; ya = 0.150+0.015+0.004
+        rs = cq.Workplane("XY").box(0.0015, yb-ya, 0.0015).translate((xb, sg*(ya+yb)/2, 0.0))
+        out.append(Part("AVN-PRS%s" % h, "Outboard elevon spanwise rod 1.5 mm, %.0f mm, inside the torsion box through rib holes y 0.202/0.214/0.228 (never through the fin)" % ((yb-ya)*1e3), "AVN", rs, "STEEL", mass_kg=0.0015, status="DEFINED", source="G2 round 3 item 2; REPORT_ELEVON_SERVO.md", layup="1.5 mm steel rod, 2 ball links (COTS)", tol="-", bom="SV-E"))
+        bc = cq.Workplane("XY").box(0.014, 0.014, 0.0025).translate((xb, sg*yb, 0.0))
+        out.append(Part("AVN-BCR%s" % h, "Outboard elevon bellcrank (vertical axis, 2.5 mm Al 7075 plate, 1:1) %s, in the box between ribs y 0.228 and 0.240" % h, "AVN", bc, "AL7075", status="DEFINED", source="G2 round 3 item 2: inner height 4.7 mm at y 0.234, plate 2.5 mm", layup="waterjet/mill from 2.5 mm 7075-T6 plate, 3 mm pivot bushing", tol="+/-0.05 mm on pivot and ball-link holes", bom="SV-E"))
+        Lh = xhh-xb+0.004
+        rc = cq.Workplane("XY").box(Lh, 0.0015, 0.0015).translate((xb+Lh/2-0.002, sg*yh, 0.0))
+        out.append(Part("AVN-PRC%s" % h, "Outboard elevon chordwise rod 1.5 mm, %.0f mm, through a 4 x 6 mm slot in the rear spar web at y 0.2475, clevis to the panel horn" % (Lh*1e3), "AVN", rc, "STEEL", mass_kg=0.001, status="DEFINED", source="G2 round 3 item 2", layup="1.5 mm steel rod + clevis (COTS)", tol="-", bom="SV-E"))
+        yb_ = 0.150-0.024; xs = c.wing_xle(0.150)+0.62*c.wing_c(0.150)-0.020
+        out.append(Part("AVN-HSH%s" % h, "Servo foil heat shield %s (0.1 mm Al foil over 1 mm aerogel, 60 x 30 mm)" % h, "AVN", cq.Workplane("XY").box(0.060, 0.0012, 0.030).translate((xs, sg*yb_, 0.0)), "BLANKET", mass_kg=0.005, status="DERIVED",
                         source="docs/revG/REV_G2_RC6.md: +0.01 kg heat shield for the servos; hot liner x 1.85-2.5 m", layup="Al foil + aerogel strip", tol="-", bom="SV-E"))
     return out
 
@@ -124,9 +136,9 @@ def fins_g2(c):
     for i, f in enumerate(c.tipfins):
         h = f["height_m"]; cr_ = f["root_chord_m"]; ct_ = f["tip_chord_m"]; xr = f["x_le_root_m"]; ys = f["y_station_m"]; 
         # owner decision rc7 (PR #114): rudders, rudder servos, linkages and the fin-root blister deleted; the fins are fixed surfaces (no FIN-x03/x04 parts)
-        # aft-only 16-ply patch under the fin root on the wing upper skin: x from 40 % of the fin root chord to the TE, y 0.15 m to the fin station + 0.03 m
-        xa = xr+0.4*cr_; xb = xr+cr_; y0, y1 = 0.15, abs(ys)+0.03; sgn = f["side"]; ht = 0.5*c.w["tc"]*c.wing_c(0.5*(y0+y1))
+        # aft-only 16-ply patch under the fin root on the wing upper skin: x from 34 % of the fin root chord (structure FIN_PIVOT_REPORT basis) to the TE, y 0.15 m to the fin station + 0.03 m
+        xa = xr+0.34*cr_; xb = xr+cr_; y0, y1 = 0.15, abs(ys)+0.03; sgn = f["side"]; ht = 0.5*c.w["tc"]*c.wing_c(0.5*(y0+y1))
         pt = cq.Workplane("XY").box(xb-xa, y1-y0, 0.002).translate((0.5*(xa+xb), sgn*0.5*(y0+y1), ht-0.0006-0.001))
-        A(Part("WNG-5%d1" % (i+1), "Fin-root patch 16 plies (CFRP, aft of 40 %% fin chord, y %.2f-%.2f m) %s" % (y0, y1, "L" if sgn < 0 else "R"), "WNG", pt, "CFRP_QI", status="DERIVED", source="docs/revG/REV_G2_RC6.md: aft-only 16-ply patch from y 0.15 m (+0.044 kg both); extents chosen here",
+        A(Part("WNG-5%d1" % (i+1), "Fin-root patch 16 plies (CFRP, aft of 34 %% fin chord, y %.2f-%.2f m) %s" % (y0, y1, "L" if sgn < 0 else "R"), "WNG", pt, "CFRP_QI", status="DERIVED", source="docs/revG/REV_G2_RC6.md: aft-only 16-ply patch from y 0.15 m (+0.044 kg both); extents chosen here",
                layup="16 plies x 0.125 mm co-bonded inside the upper skin", tol="-", bom="S35"))
     return P+out

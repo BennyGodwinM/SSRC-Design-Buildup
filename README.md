@@ -11,7 +11,7 @@ Design of a 25 kg (55 lb) air-breathing RC aircraft for the Boom Supersonic priz
 ## Status snapshot
 
 <!-- BEGIN GENERATED:status -->
-Status date **2026-12-23** (data updated 2026-12-23T09:55Z). Baseline: SSRC-1 Rev E.6 (Rev F integration now closing mass; was Rev E.4) (canard-delta, layout C, up/down tip fin pairs, 5 km / ~50 kPa dash limit): single JetCat P1000-class turbojet (1100 N / 247 lbf static), L 2.8 m (9.2 ft), mass 28.46 kg Rev E.6 baseline (25.72 kg best case with rail launch and levers L3-L5, 25.92 kg with dolly + skid) vs the 25.0 kg Boom rule and our 24.9 kg target, design point M1.1, test altitude 4-5 km (13-16 kft).
+Status date **2026-12-23** (data updated 2026-12-23T10:55Z). Baseline: SSRC-1 Rev E.6 (Rev F integration now closing mass; was Rev E.4) (canard-delta, layout C, up/down tip fin pairs, 5 km / ~50 kPa dash limit): single JetCat P1000-class turbojet (1100 N / 247 lbf static), L 2.8 m (9.2 ft), mass 28.46 kg Rev E.6 baseline (25.72 kg best case with rail launch and levers L3-L5, 25.92 kg with dolly + skid) vs the 25.0 kg Boom rule and our 24.9 kg target, design point M1.1, test altitude 4-5 km (13-16 kft).
 
 - Tasks: **47 of 98 done**, 9 in progress, 16 on hold, 19 planned, 7 cancelled. Mean completion 66 %.
 - Next milestone: **2026-12-30 Rev F mass closed under 55 lb with margin (estimate)**.
@@ -372,7 +372,7 @@ Interactive version: [Gantt chart](https://bennygodwinm.github.io/SSRC-Design-Bu
 | R36 | Main-gear fairing neutral-point shift (fix found: gear d2) | low / medium | Model d2 in CAD, run dash drag CFD; rc6 waits on both. Aft surface no longer needed. |
 | R37 | Custom skew-axis retract unit is a new development item | medium / medium | Three-coupon proof test as a gate (F25); belly stowage fallback. |
 | R38 | ABM-1 tail growth not yet in skin or CFD (+10 N placeholder) | low / medium | Add ABM-1 tail growth to skin and CFD in the next rerun. |
-| R39 | Gear fairing dash drag: booked +46 N (d3h4); smoother shape could reach +18 N | medium / medium | CFD on gear_d3h5 (about 10:30Z) and gear_d3h6 (smoother shoulder, CAD thread "Smooth gear fairing shoulder drag"); true-skin CFD set. |
+| R39 | Gear fairing dash drag: gear_d3h5 measured +57.8 N, dash about 79 % | high / high | CAD drawing gear_d3h6/d3h7 to remove the shoulder; true-skin CFD set; belly c2 (+19.6 N, net body) remains the fallback. |
 | R40 | MR1 fuel-side skim leak | medium / medium | Leak coupon test before MR1 installation (F03, mfg plan). |
 | R41 | Engine loss at dash and reheat flameout: autopilot cannot recover | medium / high | New flight-code requirements (reheat light-off at about M0.95, flameout and engine-out handling); rerun in six-DOF. |
 <!-- END GENERATED:schedule -->

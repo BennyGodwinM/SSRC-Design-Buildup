@@ -11,9 +11,9 @@ Design of a 25 kg (55 lb) air-breathing RC aircraft for the Boom Supersonic priz
 ## Status snapshot
 
 <!-- BEGIN GENERATED:status -->
-Status date **2026-12-22** (data updated 2026-12-22T23:15Z). Baseline: SSRC-1 Rev E.6 (Rev F integration now closing mass; was Rev E.4) (canard-delta, layout C, up/down tip fin pairs, 5 km / ~50 kPa dash limit): single JetCat P1000-class turbojet (1100 N / 247 lbf static), L 2.8 m (9.2 ft), mass 28.46 kg Rev E.6 baseline (25.72 kg best case with rail launch and levers L3-L5, 25.92 kg with dolly + skid) vs the 25.0 kg Boom rule and our 24.9 kg target, design point M1.1, test altitude 4-5 km (13-16 kft).
+Status date **2026-12-23** (data updated 2026-12-23T00:20Z). Baseline: SSRC-1 Rev E.6 (Rev F integration now closing mass; was Rev E.4) (canard-delta, layout C, up/down tip fin pairs, 5 km / ~50 kPa dash limit): single JetCat P1000-class turbojet (1100 N / 247 lbf static), L 2.8 m (9.2 ft), mass 28.46 kg Rev E.6 baseline (25.72 kg best case with rail launch and levers L3-L5, 25.92 kg with dolly + skid) vs the 25.0 kg Boom rule and our 24.9 kg target, design point M1.1, test altitude 4-5 km (13-16 kft).
 
-- Tasks: **47 of 97 done**, 8 in progress, 16 on hold, 19 planned, 7 cancelled. Mean completion 66 %.
+- Tasks: **48 of 97 done**, 7 in progress, 16 on hold, 19 planned, 7 cancelled. Mean completion 67 %.
 - Next milestone: **2026-12-30 Rev F mass closed under 55 lb with margin (estimate)**.
 
 **Active now**
@@ -40,10 +40,9 @@ Status date **2026-12-22** (data updated 2026-12-22T23:15Z). Baseline: SSRC-1 Re
 | F03 | Lighten wing, fuselage and joints | in-progress | 90 | Claude (structures) |
 | F09 | Design thrust rig and engine tests | in-progress | 75 | Claude (propulsion) |
 | F12 | Flight test plan | in-progress | 60 | Claude (flight test) |
-| F17 | Assemble detailed design package (HTML master and sub-sections, NTRS-style report, sectioned deck) | in-progress | 90 | Claude (documentation) |
+| F17 | Assemble detailed design package (HTML master and sub-sections, NTRS-style report, sectioned deck) | in-progress | 95 | Claude (documentation) |
 | F19 | Architecture-level mass closure study | in-progress | 5 | Claude (mass) |
 | F20 | Design custom lightweight engine | in-progress | 88 | Claude (concept) |
-| F26 | Check gear pivot and fin-zone structure | in-progress | 5 | Claude (structures) |
 
 **Decisions** (latest first)
 
@@ -63,6 +62,7 @@ Status date **2026-12-22** (data updated 2026-12-22T23:15Z). Baseline: SSRC-1 Re
 - 2026-12-22: Rev G.2 rc6 frozen (07e3ac5, SSRC_REV=G2E): bill 23.998 kg, MTOW P50 25.03 kg (24.42 kg audited). Main gear gear_d3 wing-root stowage, 1.68 kg with chute. Cost on rc6 $299k P50 / $336k P80. (Coordinator)
 - 2026-12-22: Baseline is rc6.1 (7fde814, G2E): bill 24.14 kg, gear gear_d3b. Weight recovery for rc7 passed to new thread "Recover weight for Rev G.2 rc7". (Coordinator)
 - 2026-12-22: Rev G.2 rc7 frozen (f0333e1, draft PR #114): bill 23.133 kg (51.0 lb), fuel 4.90 kg, P(<=25 kg) 77 % / 94 %. Wheel well accepted conditionally (12-ply doubler, 3-coupon test gate). (Coordinator)
+- 2026-12-22: rc7 head daec722: rudders deleted (elevon-differential yaw damper); gear pivot structure +0.134 kg; bill 23.153 kg. Package regenerated and live on rc7 (PR #118). (Coordinator)
 - 2026-12-21: Pause lifted early by Benny: full speed, as many threads as needed; new threads only (old ones stay closed). Goal: full detailed, build-ready design package. (Benny)
 - 2026-12-21: Benny: landing gear must be retractable. Rail, dolly and skid launch options dropped; gear task is now lightest retractable gear. (Benny)
 - 2026-12-21: Design must be manufacturable in amateur workshops. (Benny)
@@ -296,7 +296,7 @@ Interactive version: [Gantt chart](https://bennygodwinm.github.io/SSRC-Design-Bu
 | F14 | Design review deck | 2027-01-09 | 2027-01-14 | `██░░░░░░░░` 25 % | planned | F13 | #87 |
 | F15 | Workbook and interactive review site | 2027-01-09 | 2027-01-16 | `░░░░░░░░░░` 0 % | planned | F13, F11, F12 | - |
 | F16 | Estimate program cost and schedule (team of 3) | 2026-12-21 | 2027-01-09 | `██████████` 100 % | done | F01 | #84 |
-| F17 | Assemble detailed design package (HTML master and sub-sections, NTRS-style report, sectioned deck) | 2026-12-21 | 2027-01-16 | `█████████░` 90 % | in-progress | F01 | #87, #101, #104, #106 |
+| F17 | Assemble detailed design package (HTML master and sub-sections, NTRS-style report, sectioned deck) | 2026-12-21 | 2027-01-16 | `██████████` 95 % | in-progress | F01 | #87, #101, #104, #106, #118 |
 | F18 | Run low-speed canard and takeoff CFD | 2026-12-22 | 2026-12-31 | `██████████` 100 % | done | F06 | #95 |
 | F19 | Architecture-level mass closure study | 2026-12-22 | 2026-12-31 | `░░░░░░░░░░` 5 % | in-progress | F01 | - |
 | F20 | Design custom lightweight engine | 2026-12-21 | 2027-01-09 | `█████████░` 88 % | in-progress | F01, F09 | #92 |
@@ -305,7 +305,7 @@ Interactive version: [Gantt chart](https://bennygodwinm.github.io/SSRC-Design-Bu
 | F23 | Fly high-altitude dash and return | 2026-12-22 | 2027-01-09 | `██████████` 100 % | done | F07, F21 | - |
 | F24 | Cut transonic drag with CFD experiments | 2026-12-22 | 2027-01-02 | `██████████` 100 % | done | F06 | #100 |
 | F25 | Prove wing-root wheel well structure | 2026-12-22 | 2027-01-09 | `██████████` 100 % | done | F05, F03 | #76, #115 |
-| F26 | Check gear pivot and fin-zone structure | 2026-12-22 | 2027-01-09 | `░░░░░░░░░░` 5 % | in-progress | F25 | #76 |
+| F26 | Check gear pivot and fin-zone structure | 2026-12-22 | 2027-01-09 | `██████████` 100 % | done | F25 | #76, #117 |
 
 **Program estimate: build and test (ESTIMATE, PR #84, team of 3 at 20 h/week, option D-F)**
 
@@ -363,6 +363,7 @@ Interactive version: [Gantt chart](https://bennygodwinm.github.io/SSRC-Design-Bu
 | R36 | Main-gear fairing neutral-point shift (fix found: gear d2) | low / medium | Model d2 in CAD, run dash drag CFD; rc6 waits on both. Aft surface no longer needed. |
 | R37 | Custom skew-axis retract unit is a new development item | medium / medium | Three-coupon proof test as a gate (F25); belly stowage fallback. |
 | R38 | ABM-1 tail growth not yet in skin or CFD (+10 N placeholder) | low / medium | Add ABM-1 tail growth to skin and CFD in the next rerun. |
+| R39 | gear_d3 fairing dash drag +75 N measured vs 20 N budget | high / high | Reshaped fairings gear_d3c and gear_d3d in CFD (F05); choose the lowest-drag shape that keeps the neutral point (R36). |
 <!-- END GENERATED:schedule -->
 
 ## Pull requests

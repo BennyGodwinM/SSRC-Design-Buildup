@@ -120,3 +120,40 @@ No finding makes belly stowage infeasible. Treat -0.07 kg booking as unproven; b
 
 ## Sources and basis
 gear_f/ JSONs (gear_stow_cd_G2, gear_speeds_G2, gear_sink27_G2, gear_d3_review_G2, gear_d2_mass_G2), cadasm/g2/oml3d/gear_c README and GEAR_VARIANTS.md, docs/revG/REV_G2_RC8_GEAR.md (PR #121), JP Hobby product page above. No vendor contact. Published data is limited to the wheel; shrink-strut and trailing-link parts have no published COTS data, so both are workshop designs.
+
+# Addendum: option B (trailing link, no shrink stage) sized
+Script `analysis/gear_belly/option_b.py`, `option_b.json`. **This corrects the 0.10 m plateau extension quoted above: it is 0.24 m.** Same screening basis as option A.
+
+## Kinematics
+Rigid arm 0.232 m (9.1 in) from the belly pivot (x 1.521 m) to a rocker hinge at y 0.240, z -0.200 m, arm splay 64.6 deg from vertical (flatter than A's 43 deg). Rocker 0.195 m (7.7 in) trails aft in the x-z plane, mean 50 deg from vertical, +-30 deg swing: vertical wheel travel 0.149 m, axle at x 1.67 m, so the axle station is unchanged (nose load, tip-back, scrape as before). The 43 deg wheel-fold hinge is still required (the rocker hinge axis lies along the axle, so it cannot flatten the wheel). Forward fold keeps the stuck-down failure.
+**Stowed:** arm forward along -x, rocker folded along it, wheel centre at x about 1.31 m, plateau starts about 1.26 m instead of 1.50 m (+0.24 m, 9.5 in). The pocket stays outside the skin line, so it does not touch the tank; the wheel moves forward from the casing (x 1.43-1.78) and sees less radiant heat than A.
+
+## Tandem 62 x 22 mm (CAD test)
+**Helps.** The 56 mm stagger of the two stowed wheels comes from folding the left rocker forward over its arm and the right aft (the rocker hinge already exists), with equal deployed axle x. Option A had no spare degree of freedom for this. It needs a CAD check that the folded rocker and wheel stay inside the 22 mm depth with the 20 mm wheel and an 18 mm arm tube beside it (tight; 22 mm leaves 2 mm).
+
+## Energy at 140 kt minimal flare (sink 2.7 m/s)
+Kinetic energy per main 31 J (87 % of 19.6 kg landing weight on mains). Wheel travel 0.149 m at the 385 N limit load (n 4): 46 J at 80 % efficiency, margin 1.48 (A: 0.19 m shrink with 0.151 m working stroke, same margin). A rocker multiplies shock load: with a 60 mm shock arm the shock sees 959 N at limit over 60 mm (coil rate 16 kN/m); with 90 mm arm 639 N over 90 mm (7.1 kN/m). A gas shock would need a 25-35 mm bore, so use a **coil-over spring with a separate oil damper** (workshop design, a spring alone gives lower energy efficiency than an oleo, so ASSUMED 0.8 needs the drop test T5). No COTS part with published data covers 640-960 N at 60-90 mm travel; RC-car shocks top out at about 100-200 N (not checked against a datasheet, ASSUMED).
+
+## Retract torque and servo
+Arm 0.232 m, rocker and wheel in the air (forward fold, opposed): 2.7 / 4.2 / 6.3 N m at 120 / 150 / 185 kt, **55 % more than A**. KST X10 Pro (1.03 N m stall, 50 % derate, margin 1.25) would need 6.5 / 10.1 / 15.3 to 1, so use 25-40 kg-cm servos with an 8-10:1 end-of-travel crank, or retract at 125 kt before accelerating. Extension is air-assisted, same as A.
+
+## Mass (pair, ASSUMED)
+| | A (shrink) | B (trailing link) |
+|---|---|---|
+| leg hardware: arm tube 0.12, rocker plates 0.06, spring/damper shock 0.08, bearings 0.02 vs d3 oleo 0.288 | +0.040 (longer oleo) | -0.008 |
+| shrink drive (2 gearmotors, lanyard) | +0.140 | 0 |
+| fold hinge, hardpoint, servos, blanket, doors | +0.145 | +0.145 |
+| skin, skew unit, knuckle replaced | -0.124 | -0.124 |
+| 0.24 m longer fairing skin and doors | 0 | +0.036 |
+| **hardware net vs d3** | **+0.201** | **+0.049** |
+| with S52 and S48 credit (-0.209) | -0.008 | **-0.160** |
+B saves 0.15 kg (0.65 lb). Gear plus chute with credit 1.56-1.62 kg (A 1.71-1.77); without credit 1.77-1.83.
+
+## Drag
+Frontal area is unchanged (same 112 x 26 or 62 x 22 mm section), but the fairing is 0.2 m longer: about 0.04 m2 extra wetted area, **about +3 N** (Cf 0.0025 at q 27.5 kPa, ASSUMED). On the dash-cliff fit (about 0.6 % per N) that costs about 2 % of P(dash); 0.15 kg is worth about the same in P(<=25 kg). The net is a wash, so the decision rests on risk.
+
+## Recommendation: B
+- B removes the 62 J gas-compress drive, the gearmotors and their second failure path (a shrink stage that does not shrink fails stuck-down as well, but adds bench-test items T11), and gives the freedom the tandem stow needs.
+- B costs: +55 % retract torque, +0.24 m of fairing, 640-960 N shock loads at a rocker hinge, and a custom shock with no published COTS data.
+- Choose B if CAD closes the arm, rocker and wheel-fold inside the 26 mm band (22 mm for tandem) by the next round; otherwise keep A. Both carry the same fold hinge, 50 x 20 wheel spin test and attachment loads. B's rocker hinge adds a bearing load: (pin reaction about 385 N plus the shock reaction of 640-960 N, to be resolved by structure).
+Added bench tests: **T16** coil-over and damper drop test at 2.13 and 2.7 m/s (peak 450 N, rebound within 1 s); **T17** rocker hinge cycle (10,000 rocker swings at +-30 deg, no play).

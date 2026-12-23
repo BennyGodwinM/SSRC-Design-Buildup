@@ -1,0 +1,18 @@
+pn,description,sourcing,mass_kg_each_side_ASSUMED,process_or_COTS_note
+MG-101,"oleo outer tube 18x1.5 (7075-T6, custom)",CUSTOM,0.0415,"lathe/tube stock, 7075-T6 (gear review: keep 18 x 1.5, strut load 625 N, bending about 100 N.m); two guide bushings spaced >= 0.12 m (MG-116)"
+MG-102,oleo rod 12 mm (Ti 6Al4V or 17-4),CUSTOM,0.038,turned in workshop
+MG-103,knuckle block + 5 mm pin axis x,CUSTOM,0.025,7075 machined; pin 5 mm hardened steel double shear
+MG-104,hub/axle stub + 50 x 20 mm wheel,COTS,0.065,"JP Hobby JP50MMWBS 50 mm wheel with brake, test 36,800 rpm (rating unpublished)"
+MG-105,"retract drive: KST X10 Pro servo (30x10x33.5) + crank + toggle link, housing 40x36x12",COTS servo + CUSTOM,0.045,"KST X10 Pro 25 g, 10.5 kg.cm at 7.4 V (gear thread); crank + toggle about 4:1 deployed end, 1.7:1 mid-travel; toggle 0.020 kg"
+MG-112,clip-on 3:1 lenticular leg fairing 54 x 18,CUSTOM,0.02,"foam core + 1 ply glass, snaps on the oleo tube; cuts 150 kt extension air torque 3.6 -> 1.5 N.m"
+MG-111,"oleo internals: gland, piston, seals, gas valve, torque link, fork",CUSTOM+COTS seals,0.055,"O-rings/PTFE seals COTS, Schrader-type 1.0 mm valve, torque link 2 mm 7075 plate; 0.055 each side (0.11 pair per gear thread)"
+MG-106,down-lock strut + 7075 clevis,CUSTOM,0.04,booked by structure thread
+MG-107,over-centre latch pawl + limit switch,CUSTOM,0.012,COTS micro limit switch; pawl machined
+MG-108,well door 64 x 64 x 1.6 CFRP sandwich,CUSTOM,0.0075,sandwich 1.6 mm (2 plies + 1 mm Rohacell each face as sheet MG-108); 3 mm under the wheel
+MG-109,slot door 25 x 40 x 1.6 CFRP sandwich,CUSTOM,0.003,sandwich 1.6 mm
+MG-113,"down-lock hard stop (steel block on the knuckle, vertical-impact couple reverses)",CUSTOM,0.005,"gear review: over-centre toggle alone is not enough; 4340 block + 2 x M2, adds +0.005 kg"
+MG-114,"pivot bond doubler (x 1.74 ring, 58 N.m + 578 N)",CUSTOM,0.01,gear review +0.010 kg: 3 plies CFRP bonded under the saddle
+MG-115,"external belt band 360 deg, x 1.74, 0.8 x 20 mm (7075 or Ti; one per airframe)",CUSTOM,0.045,structure 10.16: carries the 578 N point load on a 0.4 mm shell with no room for an internal ring; flush in a joggle (see report); 7075 0.026 kg or Ti-6Al-4V 0.041 kg + adhesive; booked +0.045 kg
+MG-116,"oleo guide bushings x2, PTFE-lined bronze, spacing >= 0.12 m",COTS,0.006,"gear review: leg axis tilt 27 deg, side load 258 N ultimate; breakout test < 5 N; spacing 0.135 m in the 0.18 m tube"
+MG-117,"well lower-skin doubler 12-ply UD-heavy x 2.03-2.14, y 0.06-0.18, INSIDE the skin, hole 56 x 56 + 6-ply 24 mm rim (structure 10.17)",CUSTOM,0.028,"structure 10.17: +0.056 kg both sides incl. the 6-ply rim; 12 plies UD-heavy 150 g/m2 about 1.7 mm on the INSIDE of the lower skin, frame around the 56 mm cut-out: outside the wheel disc (r 25) so the stack under the wheel is unchanged; outer surface and bulge height unaffected"
+MG-110,"Ti saddle (bonded, bolts secondary)",CUSTOM,0.02,per structure BUILD_STRUCTURE 10.13; mass booked there

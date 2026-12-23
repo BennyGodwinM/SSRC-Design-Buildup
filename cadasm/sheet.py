@@ -22,10 +22,11 @@ def nice_scale(s_max):
     return IN/NICE[-1], "1:%g" % NICE[-1]
 
 class Sheet:
-    def __init__(self, num, title, size="A", params_hash="", sheet_no=(1, 1), rev="REV E.6", status="DRAFT", subtitle=""):
+    def __init__(self, num, title, size="A", params_hash="", sheet_no=(1, 1), rev=None, status="DRAFT", subtitle=""):
         self.W, self.H = (11.0, 8.5) if size == "A" else (17.0, 11.0)
         self.fig = plt.figure(figsize=(self.W, self.H), facecolor="white")
         self.ax = self.fig.add_axes([0, 0, 1, 1]); self.ax.set_xlim(0, self.W); self.ax.set_ylim(0, self.H); self.ax.axis("off")
+        import os as _os; rev = rev or {"G2E": "REV G.2 rc6", "G2D": "REV G.2 rc5", "G": "REV G.0", "G1": "REV G.1", "F2": "REV F.2"}.get(_os.environ.get("SSRC_REV", ""), "REV " + _os.environ.get("SSRC_REV", "E.6"))
         self.num, self.title, self.ph = num, title, params_hash
         m = 0.3; self.m = m
         self.ax.add_patch(Rectangle((m, m), self.W-2*m, self.H-2*m, fill=False, ec=INK, lw=1.0))
@@ -39,7 +40,7 @@ class Sheet:
         self.ax.add_patch(Rectangle((x0, y0), bw, bh, fill=False, ec=INK, lw=0.8))
         for xx in (x0+2.5,): self.ax.plot([xx, xx], [y0, y0+bh], color=INK, lw=0.5)
         self.ax.plot([x0, x0+bw], [y0+0.5, y0+0.5], color=INK, lw=0.5)
-        self.ax.text(x0+0.08, y0+0.78, "SSRC-1 Rev E.6 airframe", fontfamily=SANS, fontsize=7, color=INK)
+        self.ax.text(x0+0.08, y0+0.78, "SSRC-1 %s airframe" % rev.replace("REV ", "Rev "), fontfamily=SANS, fontsize=7, color=INK)
         self.ax.text(x0+0.08, y0+0.62, title[:44], fontfamily=SANS, fontsize=6.5, color=MUTED)
         self.ax.text(x0+0.08, y0+0.33, "DWG " + num, fontfamily=MONO, fontsize=8, color=BLUE, fontweight="bold")
         self.ax.text(x0+0.08, y0+0.12, "master %s  |  %s" % (params_hash[:8], datetime.date.today().isoformat()), fontfamily=MONO, fontsize=5.5, color=MUTED)

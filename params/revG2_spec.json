@@ -1,0 +1,44 @@
+{
+ "length_m": 2.5,
+ "sS": 0.8,
+ "REVE": {
+  "wing_x_le_m": 1.6745,
+  "canard": {
+   "area": 0.068,
+   "ar": 1.8,
+   "taper": 0.4,
+   "x_le": 0.554,
+   "tc": 0.04
+  },
+  "wing": {
+   "area": 0.2,
+   "aspect_ratio": 1.6,
+   "taper": 0.1
+  },
+  "fin_area": 0.11,
+  "fuel_kg": 5.0,
+  "fuel_bulge_m": 0.0,
+  "engine_tail_gap_m": 0.65
+ },
+ "note": "Rev G.2 PROVISIONAL (08:50Z): G.1 + ABM-1 127 mm + O6 module 3.025 kg (G9), structure net -0.12 kg incl. 24-ply fin patch and down-fin/hatch deletion (G10), tail placeholder +0.05 kg (G11), tank 5.0 kg (six-DOF 4.8 kg nominal), 28 kPa operating cap. Placeholders in docs/revG/REV_G2_PROVISIONAL.md.",
+ "levers_exclude": [
+  "X1"
+ ],
+ "main_x_m": 1.67,
+ "levers_add": [
+  "N1",
+  "N2",
+  "N3",
+  "G2",
+  "G3",
+  "G4",
+  "G5",
+  "G6",
+  "G7",
+  "G8",
+  "G9",
+  "G10",
+  "G11"
+ ],
+ "engine_model": "P550RG"
+}

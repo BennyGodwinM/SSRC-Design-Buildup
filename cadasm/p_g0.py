@@ -91,7 +91,7 @@ def _tube(p0, p1, d):
 def nose_gear(c):
     """Option N2: leg pivot x 0.45 folds aft into the swell; 50 x 25 mm wheel stowed flat at x 0.68; 55 x 280 mm belly door."""
     P = []; A = P.append; g = json.load(open(os.path.join(ROOT, "cadasm", "inputs", "gear_fairings_G0.json")))["nose_gear_recommended"]
-    xp = g["x_deployed_wheel"]; zp = -0.075; ax = -0.305; src = "gear_f/gear_fairings_G0.json nose option N2"
+    xp = g["x_deployed_wheel"]; zp = -0.075; ax = -0.305-(0.06 if c.isG2 else 0.0); src = "gear_f/gear_fairings_G0.json nose option N2"
     A(Part("GER-301", "Nose strut (CFRP tube 10 mm OD, pivot x %.2f m)" % xp, "GER", _tube((xp, 0, zp), (xp, 0, ax), 0.010), "CFRP", status="DERIVED", source=src, layup="CFRP tube + custom fork", tol="-", bom="G07"))
     A(Part("GER-302", "Nose wheel (50 x 25 mm)", "GER", cq.Workplane("XZ", origin=(xp, 0.0125, ax)).circle(0.025).extrude(0.025), "VENDOR", mass_kg=0.05, status="ENVELOPE", source=src, layup="vendor", tol="-", bom="G07"))
     A(Part("GER-403", "Nose retract unit (JP Hobby ER-150, envelope)", "GER", cq.Workplane("XY").box(0.07, 0.03, 0.03).translate((xp+0.09, 0, zp+0.005)), "VENDOR", mass_kg=0.15, status="ENVELOPE", source="ER-150 size ASSUMED (no drawing in sources)", layup="vendor", tol="-", bom="G08"))

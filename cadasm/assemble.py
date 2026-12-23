@@ -4,7 +4,7 @@ import cadquery as cq
 from . import p_fuselage, p_aero, p_sys
 from .ctx import ROOT
 
-OUT = os.path.join(ROOT, "cadasm", "out")
+OUT = os.path.join(ROOT, "cadasm", "out_g2" if os.environ.get("SSRC_REV", "").startswith("G2") else "out")
 COLORS = dict(FUS=(0.82, 0.84, 0.88), INL=(0.45, 0.55, 0.75), PRP=(0.85, 0.35, 0.2), WNG=(0.31, 0.55, 1.0), CAN=(0.17, 0.77, 0.66), FIN=(0.61, 0.53, 0.96), GER=(0.35, 0.35, 0.38), FUL=(0.96, 0.65, 0.14), AVN=(0.94, 0.4, 0.3))
 
 def bom_rows():
@@ -15,16 +15,45 @@ def bom_rows():
 def all_parts(c, timing=None):
     import time
     parts = []
-    for name, fn in (("fuselage", lambda: p_fuselage.build(c)), ("wing", lambda: p_aero.wing(c)), ("canard", lambda: p_aero.canard(c)), ("fins", lambda: p_aero.fins(c)),
+    for name, fn in (("fuselage", lambda: p_fuselage.build(c)), ("wing", lambda: p_aero.wing(c)), ("canard", lambda: p_aero.canard(c)), ("fins", lambda: (__import__("cadasm.p_g2", fromlist=["x"]).fins_g2(c) if c.isG2 else p_aero.fins(c))),
                      ("gear", lambda: p_sys.gear(c)), ("wing root frames", lambda: p_sys.wing_root_frames(c)), ("avionics", lambda: p_sys.avionics(c))):
         t = time.time(); parts += fn()
         if timing is not None: timing[name] = round(time.time()-t, 1)
     # design intent: foam is pocketed for the wing servos
     servos = [p for p in parts if p.pid.startswith(("AVN-SVI", "AVN-SVO"))]
     for p in parts:
-        if p.pid.startswith(("WNG-141", "WNG-241")):
+        if p.pid.startswith(("WNG-141", "WNG-241", "WNG-180", "WNG-280")):
             for sv in servos:
                 if (p.pid[4] == "1") == (sv.pid[-1] == "R"): p.shape = p.shape.cut(sv.shape)
+    if c.isG2:   # wing-root wheel well (gear_d3): 56 mm round hole in the lower skin, pocket in the foam, notch in the ribs at y 0.12 and 0.132 (G2_RIB_MODE=notch) -- or ribs moved (see REPORT_RIB_WELL.md)
+        import cadquery as cq
+        for sg, h in ((1, "1"), (-1, "2")):
+            well = cq.Workplane("XY").circle(0.028).extrude(0.030).translate((2.085, sg*0.115, -0.030))   # round 56 mm: a 56 x 56 square corner clips the 30 % spar web (0.15 cm3), the round hole clears it by 2.3 mm
+            for p in parts:
+                if p.pid.startswith("WNG-%s11" % h) or p.pid.startswith("WNG-%s41" % h) or (p.pid.startswith("WNG-%s3" % h) and p.pid[-1] in "12"):
+                    tgt = well if not p.pid.startswith("WNG-%s3" % h) else well.translate((0, 0, 0.030))   # ribs: notch full height
+                    p.shape = p.shape.cut(tgt)
+    if c.isG2 and getattr(c, "chute_cut", None) is not None:
+        for p in parts:
+            if p.pid.startswith("FUS-1"): p.shape = p.shape.cut(c.chute_cut)
+        _cs = [q.shape for q in parts if q.pid in ("FUS-404", "GER-701")]
+        for p in parts:
+            if p.pid.startswith("FUL-1"):
+                for q in _cs: p.shape = p.shape.cut(q)    # fuel bags re-cut around the chute pack and its rim frame
+    if c.isG2:   # rear spar web slots for the elevon pushrods
+        for p in parts:
+            if p.pid.startswith(("WNG-122", "WNG-222")):
+                for q in parts:
+                    if q.pid.startswith(("AVN-PRI", "AVN-PRC")) and q.pid[-1] == ("R" if p.pid[4] == "1" else "L"):
+                        b = q.shape.val().BoundingBox(); slot = cq.Workplane("XY").box(0.004, 0.006, 0.004).translate((0.5*(b.xmin+b.xmax)-0.0 if False else b.xmin+0.004, 0.5*(b.ymin+b.ymax), 0.0))
+                        p.shape = p.shape.cut(slot)
+    if c.isG2:   # round 3: spanwise outboard-elevon rod runs through lightening holes in the box ribs (never through the fin)
+        for q in [q for q in parts if q.pid.startswith("AVN-PRS")]:
+            b = q.shape.val().BoundingBox(); hole = cq.Workplane("XY").box(0.004, b.ymax-b.ymin, 0.004).translate((0.5*(b.xmin+b.xmax), 0.5*(b.ymin+b.ymax), 0.0))
+            for p in parts:
+                if p.pid.startswith(("WNG-13", "WNG-23")) and (p.pid[4] == "1") == (q.pid[-1] == "R"):
+                    try: p.shape = p.shape.cut(hole)
+                    except Exception: pass
     shafts = {p.pid[4]: p for p in parts if p.pid.startswith("CAN-") and p.pid.endswith("03")}
     for p in parts:
         if p.pid.startswith("CAN-") and p.pid.endswith("02") and p.pid[4] in shafts: p.shape = p.shape.cut(shafts[p.pid[4]].shape)
@@ -43,7 +72,8 @@ def all_parts(c, timing=None):
                     if q.pid in ("FUS-401", "FUS-402", "FUS-403"): p.shape = p.shape.cut(q.shape)
         v1 = sum(p.volume() for p in parts if p.pid.startswith("FUL-10"))
         # usable fuel volume: bag volume minus 3 % unusable (ASSUMED), Jet-A 0.80 kg/L
-        c.g0_fuel = dict(bag_annulus_L_before_cuts=v0*1e3, bag_annulus_L_after_cuts=v1*1e3, usable_L=v1*1e3*0.97, kg_jetA=v1*1e3*0.97*0.80, kg_needed=c.P.get("fuel_kg", 5.5))
+        _fp = [p for p in parts if p.pid.startswith("FUL-10")]; _cx = sum(p.volume()*p.shape.val().Center().x for p in _fp)/sum(p.volume() for p in _fp)
+        c.g0_fuel = dict(centroid_x_m_full_bag=_cx, bag_annulus_L_before_cuts=v0*1e3, bag_annulus_L_after_cuts=v1*1e3, usable_L=v1*1e3*0.97, kg_jetA=v1*1e3*0.97*0.80, kg_needed=c.P.get("fuel_kg", 5.5))
     from . import cots; cots.annotate(parts)
     ids = [p.pid for p in parts]; assert len(ids) == len(set(ids)), [i for i in ids if ids.count(i) > 1]
     return parts

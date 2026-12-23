@@ -4,7 +4,7 @@ import itertools, numpy as np
 # (label, BOM ids, CAD pid prefixes)
 GROUPS = [
  ("Fuselage shells, hatches, frames", ["S%02d" % i for i in range(1, 21)]+["T04"], ["FUS-"]),
- ("Inlet lip ring + duct liner + stiffeners", ["T08", "S21", "T10"], ["INL-101", "INL-102"]),
+ ("Inlet lip ring + duct liner + stiffeners", ["T08", "S21", "T10"], ["INL-101", "INL-102", "INL-103", "INL-104", "INL-105", "INL-106", "INL-107", "INL-108"]),
  ("Blow-in doors", ["Y91"], ["INL-20"]),
  ("JetCat engine (P1000 F, P550 G)", ["P01"], ["PRP-101"]),
  ("Mount rings, tabs", ["T02", "T03"], ["PRP-102", "PRP-103"]),

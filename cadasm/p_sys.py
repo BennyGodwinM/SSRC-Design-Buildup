@@ -41,6 +41,9 @@ def gear(c):
     if c.isG:
         from . import p_g0
         P = [q for q in P if not q.pid.startswith("GER-50")]
+        if c.isG2:
+            from . import p_g2
+            return [q for q in P if not q.pid.startswith(("GER-1", "GER-2", "GER-40", "GER-60"))]+p_g2.main_gear_d3(c)+p_g0.nose_gear(c)+p_g2.chute_A(c, g)
         return P+p_g0.main_fairings(c)+p_g0.nose_gear(c)+_chute_G(c, g)
     A(Part("GER-301", "Nose strut (CFRP, %.0f mm)" % (n["strut_len"]*1e3), "GER", tube((n["x"], 0, -0.09), (n["x"], 0, n["axle_z"]), 0.010), "CFRP", status="DERIVED", source=src, layup="CFRP tube + custom fork", tol="-", bom="G07"))
     A(Part("GER-302", "Nose wheel (50 mm)", "GER", wheel(n["x"], 0, n["axle_z"], rn, 0.02), "VENDOR", mass_kg=0.05, status="ENVELOPE", source=src, layup="vendor", tol="-", bom="G07"))
@@ -78,6 +81,9 @@ def avionics(c, bom_rows=None):
     Item sizes are envelopes (COTS data not all in sources); a box that does not fit its pod+annulus depth is reported by the fit check, not shrunk."""
     import json, os
     from .ctx import ROOT
+    if c.isG2:
+        from . import p_g2, p_g0
+        return p_g2.servos(c, _svos(c))+p_g2.avionics(c)+p_g0.reheat(c)
     if c.isG:
         from . import p_g0
         return _svos(c)+p_g0.avionics_swell(c)+p_g0.reheat(c)

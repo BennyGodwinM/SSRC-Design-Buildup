@@ -1,0 +1,186 @@
+{
+ "by_station": [
+  {
+   "x0": 0.08,
+   "x1": 0.3,
+   "usable_L": 1.1719417888224233,
+   "kg_at_0p80": 0.9375534310579386,
+   "centroid_m": 0.1926607649974432,
+   "cum_L": 1.1719417888224233
+  },
+  {
+   "x0": 0.3,
+   "x1": 0.5,
+   "usable_L": 1.152995791312042,
+   "kg_at_0p80": 0.9223966330496337,
+   "centroid_m": 0.3962792515980818,
+   "cum_L": 2.3249375801344656
+  },
+  {
+   "x0": 0.5,
+   "x1": 0.7,
+   "usable_L": 1.1316825970648265,
+   "kg_at_0p80": 0.9053460776518613,
+   "centroid_m": 0.5987214287289778,
+   "cum_L": 3.456620177199292
+  },
+  {
+   "x0": 0.7,
+   "x1": 0.9,
+   "usable_L": 1.1889141465941917,
+   "kg_at_0p80": 0.9511313172753534,
+   "centroid_m": 0.8011355280514234,
+   "cum_L": 4.645534323793484
+  },
+  {
+   "x0": 0.9,
+   "x1": 1.1,
+   "usable_L": 1.2274312863736465,
+   "kg_at_0p80": 0.9819450290989172,
+   "centroid_m": 0.9972719035530878,
+   "cum_L": 5.87296561016713
+  },
+  {
+   "x0": 1.1,
+   "x1": 1.354,
+   "usable_L": 0.9966896857369384,
+   "kg_at_0p80": 0.7973517485895507,
+   "centroid_m": 1.2156827460102364,
+   "cum_L": 6.869655295904069
+  }
+ ],
+ "mean_annulus_cm2_per_station": {
+  "0.10": 54.96006851410764,
+  "0.30": 59.032659909118046,
+  "0.50": 57.6694487522098,
+  "0.70": 59.67458517803895,
+  "0.90": 62.9777950173067,
+  "1.10": 45.61567410614913,
+  "1.30": 16.93160760020462
+ },
+ "baseline": {
+  "usable_L": 6.869655295904069,
+  "enough_for_5p15kg": true,
+  "centroid_full_tank_m": 0.6912254661767712,
+  "centroid_5p15_prop_m": 0.6912254661767712,
+  "centroid_5p15_nose_filled_m": 0.6518693168820308,
+  "centroid_5p15_aft_filled_m": 0.7309071201290993,
+  "rc6_cg_full_check": {
+   "centroid_5p15_prop_m": 1.407695505909258,
+   "centroid_5p15_nose_filled_m": 1.399249628383301,
+   "centroid_5p15_aft_filled_m": 1.4162112371307967
+  }
+ },
+ "options": {
+  "swell8_x0p9-1p35": {
+   "usable_L": 9.009023520558134,
+   "enough_for_5p15kg": true,
+   "centroid_full_tank_m": 0.7930883481556356,
+   "centroid_5p15_prop_m": 0.7930883481556356,
+   "centroid_5p15_nose_filled_m": 0.6319623813591667,
+   "centroid_5p15_aft_filled_m": 0.9846797043114224,
+   "added_skin_area_m2": 0.025131862005505753,
+   "mass_kg": 0.02261867580495518,
+   "cg_full_prop": 1.429555404325424,
+   "cg_full_nose_filled": 1.394977575797971,
+   "cg_full_aft_filled": 1.4706711424786993
+  },
+  "swell12": {
+   "usable_L": 10.149491465756075,
+   "enough_for_5p15kg": true,
+   "centroid_full_tank_m": 0.8297415426845546,
+   "centroid_5p15_prop_m": 0.8297415426845546,
+   "centroid_5p15_nose_filled_m": 0.6261830727547979,
+   "centroid_5p15_aft_filled_m": 1.0691373598190965,
+   "added_skin_area_m2": 0.03769779300825862,
+   "mass_kg": 0.033928013707432765,
+   "cg_full_prop": 1.4374212244697664,
+   "cg_full_nose_filled": 1.3937373291393953,
+   "cg_full_aft_filled": 1.488795858116024
+  },
+  "swell15": {
+   "usable_L": 11.037254373670672,
+   "enough_for_5p15kg": true,
+   "centroid_full_tank_m": 0.8529665976038796,
+   "centroid_5p15_prop_m": 0.8529665976038796,
+   "centroid_5p15_nose_filled_m": 0.6242928108202648,
+   "centroid_5p15_aft_filled_m": 1.1102413408848248,
+   "added_skin_area_m2": 0.0471222412603233,
+   "mass_kg": 0.04241001713429097,
+   "cg_full_prop": 1.4424053495149587,
+   "cg_full_nose_filled": 1.3933316766282342,
+   "cg_full_aft_filled": 1.4976168224667408
+  },
+  "nose_dry_to_0p30": {
+   "usable_L": 5.697713507081646,
+   "enough_for_5p15kg": false,
+   "centroid_full_tank_m": 0.7937734105438597,
+   "centroid_5p15_prop_m": 0.7937734105438597,
+   "centroid_5p15_nose_filled_m": NaN,
+   "centroid_5p15_aft_filled_m": NaN,
+   "added_skin_area_m2": 0.0,
+   "mass_kg": 0.0,
+   "cg_full_prop": 1.4297024195474988,
+   "cg_full_nose_filled": null,
+   "cg_full_aft_filled": null
+  },
+  "nose_dry_to_0p50": {
+   "usable_L": 4.544717715769604,
+   "enough_for_5p15kg": false,
+   "centroid_full_tank_m": 0.8946177579816175,
+   "centroid_5p15_prop_m": 0.8946177579816175,
+   "centroid_5p15_nose_filled_m": NaN,
+   "centroid_5p15_aft_filled_m": NaN,
+   "added_skin_area_m2": 0.0,
+   "mass_kg": 0.0,
+   "cg_full_prop": 1.4513437392118231,
+   "cg_full_nose_filled": null,
+   "cg_full_aft_filled": null
+  },
+  "nose_dry_0p30_swell12": {
+   "usable_L": 8.97754967693365,
+   "enough_for_5p15kg": true,
+   "centroid_full_tank_m": 0.9129069511863127,
+   "centroid_5p15_prop_m": 0.9129069511863127,
+   "centroid_5p15_nose_filled_m": 0.7865041218210435,
+   "centroid_5p15_aft_filled_m": 1.0691373598190965,
+   "added_skin_area_m2": 0.03769779300825862,
+   "mass_kg": 0.033928013707432765,
+   "cg_full_prop": 1.4552686223272568,
+   "cg_full_nose_filled": 1.4281424213425442,
+   "cg_full_aft_filled": 1.488795858116024
+  },
+  "nose_dry_0p50_swell15": {
+   "usable_L": 8.712316793536207,
+   "enough_for_5p15kg": true,
+   "centroid_full_tank_m": 1.002226388924783,
+   "centroid_5p15_prop_m": 1.002226388924783,
+   "centroid_5p15_nose_filled_m": 0.912327927609534,
+   "centroid_5p15_aft_filled_m": 1.1102413408848248,
+   "added_skin_area_m2": 0.0471222412603233,
+   "mass_kg": 0.04241001713429097,
+   "cg_full_prop": 1.474436682346972,
+   "cg_full_nose_filled": 1.4551443631631427,
+   "cg_full_aft_filled": 1.4976168224667408
+  },
+  "nose_dry_0p50_swell20": {
+   "usable_L": 10.247535020296738,
+   "enough_for_5p15kg": true,
+   "centroid_full_tank_m": 1.0196272261973176,
+   "centroid_5p15_prop_m": 1.0196272261973176,
+   "centroid_5p15_nose_filled_m": 0.8930672067615568,
+   "centroid_5p15_aft_filled_m": 1.1568718921884764,
+   "added_skin_area_m2": 0.0628296550137644,
+   "mass_kg": 0.05654668951238796,
+   "cg_full_prop": 1.478170923198441,
+   "cg_full_nose_filled": 1.451010989033337,
+   "cg_full_aft_filled": 1.5076237955150702
+  }
+ },
+ "equipment": {
+  "packs_0p70kg_0p45_to_1p15": 0.020418368197349775,
+  "small_avionics_0p14kg_to_1p15": 0.004083673639469956,
+  "packs_0p70kg_to_1p30": 0.024793732811067587,
+  "engine_group_aft_0p07_(B)": 0.025
+ }
+}

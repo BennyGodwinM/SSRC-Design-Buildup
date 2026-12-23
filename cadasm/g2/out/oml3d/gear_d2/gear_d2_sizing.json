@@ -1,0 +1,41 @@
+{
+ "MG-101 tube 16x1.5": {
+  "M_Nm": 130.3,
+  "sigma_MPa": 574.0,
+  "MS_Ftu524": -0.09
+ },
+ "MG-101 tube 18x1.5": {
+  "M_Nm": 130.3,
+  "sigma_MPa": 439.0,
+  "MS_Ftu524": 0.19
+ },
+ "MG-102 rod Ti 12x1.5": {
+  "M_Nm": 58.5,
+  "sigma_MPa": 505.0,
+  "MS_Ftu900": 0.78
+ },
+ "MG-103 pin d6 4340": {
+  "tau_MPa": 11.2,
+  "MS_Fsu650": 56.9,
+  "bearing_MPa": 26.5,
+  "MS_7075_Fbru700": 25.5
+ },
+ "MG-104 axle d8 4340": {
+  "M_Nm": 6.9,
+  "sigma_MPa": 138.0,
+  "MS_Ftu1100": 7.0
+ },
+ "MG-106 strut 8x1 7075": {
+  "load_N": 1740,
+  "Pcr_N": 3762,
+  "MS": 1.16
+ },
+ "MG-110 saddle Ti 1.0": {
+  "bearing_MPa": 109.0,
+  "MS_Fbru1300": 11.0
+ },
+ "MG-108 door 64x64x0.6 4 ply": {
+  "q_load_N": 115,
+  "note": "held by 2 uplock latches + hinge; panel bending checked by 4-ply sandwich-free plate: sigma=0.75 q a^2/t^2 ~ 0.75*28e3*0.064^2/0.0006^2 -> exceeds plate, so core: 1 mm Rohacell 31 + 2 plies each face (t 1.6 mm)"
+ }
+}

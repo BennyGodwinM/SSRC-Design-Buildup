@@ -1,0 +1,16 @@
+{
+ "frontal_cm2_each": 6.942919764433443,
+ "frontal_cm2_pair": 13.885839528866885,
+ "G0_frontal_pair_cm2": 64.0,
+ "exposed_wetted_m2_each": 0.041271503732847374,
+ "volume_cm3_each": 652.2888997526154,
+ "shell_mass_kg_pair": 0.05365295485270159,
+ "old_shell_pair_kg": 0.12199788501657763,
+ "nose_pocket_volume_cm3": 500.04344692294654,
+ "nose_pocket_volume_old_cm3": 447.5251550098757,
+ "valid": {
+  "MAINGEAR_FAIRING_R": true,
+  "MAINGEAR_FAIRING_L": true,
+  "NOSEGEAR_POCKET": true
+ }
+}

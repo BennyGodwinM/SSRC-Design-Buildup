@@ -1,0 +1,173 @@
+part,name,sourcing,vendor_pn,process,cots_alternative_to_evaluate,material,mass_kg,geometry_status
+FUS-101,Fuselage shell Z1 x 0.00-0.35 m,CUSTOM,,"2-piece female mold, prepreg faces (VBO) on thermoformed Rohacell, vacuum bag + oven cure; faces need 120-150 g/m2 cloth (DFM A)",none: tapered OML; stock CFRP tube cannot be used,CFRP_QI,0.0535,DEFINED
+FUS-102,Fuselage shell Z2 x 0.35-1.00 m,CUSTOM,,"2-piece female mold, prepreg faces (VBO) on thermoformed Rohacell, vacuum bag + oven cure; faces need 120-150 g/m2 cloth (DFM A)",none: tapered OML; stock CFRP tube cannot be used,CFRP_QI,0.197,DEFINED
+FUS-103,Fuselage shell Z3 x 1.00-1.23 m,CUSTOM,,"2-piece female mold, prepreg faces (VBO) on thermoformed Rohacell, vacuum bag + oven cure; faces need 120-150 g/m2 cloth (DFM A)",none: tapered OML; stock CFRP tube cannot be used,CFRP_QI,0.0709,DEFINED
+FUS-104,Fuselage shell Z4 x 1.23-1.85 m,CUSTOM,,"2-piece female mold, prepreg faces (VBO) on thermoformed Rohacell, vacuum bag + oven cure; faces need 120-150 g/m2 cloth (DFM A)",none: tapered OML; stock CFRP tube cannot be used,CFRP_QI,0.1773,DEFINED
+FUS-105,Fuselage shell Z5 x 1.85-2.00 m,CUSTOM,,rolled and welded: buy laser-welded blank from job shop (DFM C); lap seam + rivets/CD spot welds if built in-house (+0.11 kg),COTS Ti/Inconel seamless tube is not tapered; check a straight COTS tube with a conical adapter,TI64,0.1303,DEFINED
+FUS-106,Fuselage shell Z6 x 2.00-2.50 m,CUSTOM,,rolled and welded: buy laser-welded blank from job shop (DFM C); lap seam + rivets/CD spot welds if built in-house (+0.11 kg),COTS Ti/Inconel seamless tube is not tapered; check a straight COTS tube with a conical adapter,IN625,0.6594,DEFINED
+FUS-202,Hatch panel +y (280 x 70 mm),STOCK,,hatch panel: waterjet CFRP plate + local doublers; stock = COTS CFRP plate,,CFRP_QI,0.0459,ENVELOPE
+FUS-203,Hatch panel -y (280 x 70 mm),STOCK,,hatch panel: waterjet CFRP plate + local doublers; stock = COTS CFRP plate,,CFRP_QI,0.0459,ENVELOPE
+FUS-401,"Belly-pod cut-out rim cap (CFRP 16 x 4 mm, bonded inside the skin)",CUSTOM,,unclassified,,CFRP_QI,0.0781,DERIVED
+FUS-402,Pod end frame 1 x=0.40 m (CFRP L-section),CUSTOM,,unclassified,,CFRP_QI,0.0354,DERIVED
+FUS-403,Pod end frame 2 x=0.72 m (CFRP L-section),CUSTOM,,unclassified,,CFRP_QI,0.0397,DERIVED
+FUS-301,Ring frame Z4 x=1.58 m,STOCK,,"ring frame: waterjet from COTS CFRP plate, bonded",,CFRP_QI,0.0129,DERIVED
+FUS-302,Ring frame Z6 x=2.15 m,STOCK,,"ring frame: waterjet from COTS CFRP plate, bonded",,IN625,0.0108,DERIVED
+FUS-303,Ring frame Z6 x=2.30 m,STOCK,,"ring frame: waterjet from COTS CFRP plate, bonded",,IN625,0.0095,DERIVED
+FUS-304,Ring frame Z6 x=2.45 m,STOCK,,"ring frame: waterjet from COTS CFRP plate, bonded",,IN625,0.0082,DERIVED
+INL-101,"Inlet lip ring, Al 7075 (CNC knife edge, 50 mm)",CUSTOM,,CNC lathe from 7075-T6 bar stock,,AL7075,0.1459,DERIVED
+INL-102,"Inlet duct liner (throat + diffuser, integrated shell)",CUSTOM,,"wrap CFRP over a wash-out printed mandrel, rings co-cured; collapse margin is thin (DFM)",none (variable section),CFRP,0.2402,DERIVED
+PRP-101,JetCat P550-PRO-GH turbojet (envelope; mass per vendor),COTS,"JetCat P1000-PRO (F.2) / P550-PRO-GH (G.0), JetCat data sheet",bought engine; vendor mount holes,,VENDOR,5.4,ENVELOPE
+PRP-102,"Engine mount ring 1 (Ti-6Al-4V, 2 mm web)",CUSTOM,,machined from 1 mm min Ti-6Al-4V plate by a job shop (DFM: not formable in-house),COTS Ti flange/ring blank (laser-cut plate) then lathe-finish: halves job-shop work,TI64,0.0417,DERIVED
+PRP-103,"Engine mount ring 2 (Ti-6Al-4V, 2 mm web)",CUSTOM,,machined from 1 mm min Ti-6Al-4V plate by a job shop (DFM: not formable in-house),COTS Ti flange/ring blank (laser-cut plate) then lathe-finish: halves job-shop work,TI64,0.039,DERIVED
+PRP-111,Casing blanket 4 mm + Ti foil 0.1 mm,COTS,"aerogel/ceramic blanket 4 mm, PN not in repo sources","cut and wrap, Ti foil 0.1 mm over",,BLANKET,0.1792,DERIVED
+PRP-121,Firewall / heat shield (Ti + ceramic),CUSTOM,,waterjet Ti 2 mm ring + ceramic felt,,TI64,0.0019,ENVELOPE
+FUL-101,Fuel bladder compartment 1 (0.20 mm TPU film),COTS,"made-to-order PU-coated nylon bladder, vendor not in sources",buy or commission (DFM F: impulse sealing an 8 mm annulus is unproven),,TPU,0.1105,DERIVED
+FUL-102,Fuel bladder compartment 2 (0.20 mm TPU film),COTS,"made-to-order PU-coated nylon bladder, vendor not in sources",buy or commission (DFM F: impulse sealing an 8 mm annulus is unproven),,TPU,0.1105,DERIVED
+FUL-103,Fuel bladder compartment 3 (0.20 mm TPU film),COTS,"made-to-order PU-coated nylon bladder, vendor not in sources",buy or commission (DFM F: impulse sealing an 8 mm annulus is unproven),,TPU,0.1105,DERIVED
+FUL-104,Fuel bladder compartment 4 (0.20 mm TPU film),COTS,"made-to-order PU-coated nylon bladder, vendor not in sources",buy or commission (DFM F: impulse sealing an 8 mm annulus is unproven),,TPU,0.1105,DERIVED
+FUL-110,Compartment bulkhead / frame 0 (CFRP 0.4 mm),STOCK,,waterjet CFRP/foam sandwich plate,,CFRP,0.0154,DERIVED
+FUL-111,Compartment bulkhead / frame 1 (CFRP 0.4 mm),STOCK,,waterjet CFRP/foam sandwich plate,,CFRP,0.0159,DERIVED
+FUL-112,Compartment bulkhead / frame 2 (CFRP 0.4 mm),STOCK,,waterjet CFRP/foam sandwich plate,,CFRP,0.0277,DERIVED
+FUL-113,Compartment bulkhead / frame 3 (CFRP 0.4 mm),STOCK,,waterjet CFRP/foam sandwich plate,,CFRP,0.0102,DERIVED
+FUL-114,Compartment bulkhead / frame 4 (CFRP 0.4 mm),STOCK,,waterjet CFRP/foam sandwich plate,,CFRP,0.0051,DERIVED
+WNG-111,"Wing panel R skins, torsion box (upper+lower)",CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0494,DEFINED
+WNG-121,Wing R front (30 %c) spar web,CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0021,DEFINED
+WNG-122,Wing R rear / panel-nose (62 %c) spar web,CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0029,DEFINED
+WNG-131,Wing R rib 1 (y=0.120 m),CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0081,DEFINED
+WNG-132,Wing R rib 2 (y=0.132 m),CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0024,DEFINED
+WNG-133,Wing R rib 3 (y=0.202 m),CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0008,DEFINED
+WNG-134,Wing R rib 4 (y=0.214 m),CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0006,DEFINED
+WNG-135,Wing R rib 5 (y=0.228 m),CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0005,DEFINED
+WNG-136,Wing R rib 6 (y=0.240 m),CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0003,DEFINED
+WNG-137,Wing R rib 7 (y=0.262 m),CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0001,DEFINED
+WNG-138,Wing R rib 8 (y=0.283 m),CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0,DEFINED
+WNG-141,"Wing R foam core, torsion box + LE",CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,ROHACELL71,0.0101,DEFINED
+WNG-151,Wing R tip trailing-edge cap,CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0004,DERIVED
+WNG-152,Wing R tip cap foam,CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,ROHACELL71,0.0,DERIVED
+WNG-170,Pivoting elevon panel R inboard skins (38 % chord),CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0233,DEFINED
+WNG-180,Pivoting elevon panel R inboard foam,CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,ROHACELL71,0.0045,DEFINED
+WNG-171,Pivoting elevon panel R outboard skins (38 % chord),CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0044,DEFINED
+WNG-181,Pivoting elevon panel R outboard foam,CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,ROHACELL71,0.0003,DEFINED
+WNG-190,Panel pivot pin R 1 (steel d2 x 12 mm),COTS,ISO 2338 dowel pin 2 m6 x 12 (any supplier),"bought, press fit",,STEEL,0.0003,DEFINED
+WNG-191,Panel pivot pin R 2 (steel d2 x 12 mm),COTS,ISO 2338 dowel pin 2 m6 x 12 (any supplier),"bought, press fit",,STEEL,0.0003,DEFINED
+WNG-192,Panel pivot pin R 3 (steel d2 x 12 mm),COTS,ISO 2338 dowel pin 2 m6 x 12 (any supplier),"bought, press fit",,STEEL,0.0003,DEFINED
+WNG-193,Panel pivot pin R 4 (steel d2 x 12 mm),COTS,ISO 2338 dowel pin 2 m6 x 12 (any supplier),"bought, press fit",,STEEL,0.0003,DEFINED
+WNG-211,"Wing panel L skins, torsion box (upper+lower)",CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0494,DEFINED
+WNG-221,Wing L front (30 %c) spar web,CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0021,DEFINED
+WNG-222,Wing L rear / panel-nose (62 %c) spar web,CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0029,DEFINED
+WNG-231,Wing L rib 1 (y=0.120 m),CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0081,DEFINED
+WNG-232,Wing L rib 2 (y=0.132 m),CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0024,DEFINED
+WNG-233,Wing L rib 3 (y=0.202 m),CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0008,DEFINED
+WNG-234,Wing L rib 4 (y=0.214 m),CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0006,DEFINED
+WNG-235,Wing L rib 5 (y=0.228 m),CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0005,DEFINED
+WNG-236,Wing L rib 6 (y=0.240 m),CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0003,DEFINED
+WNG-237,Wing L rib 7 (y=0.262 m),CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0001,DEFINED
+WNG-238,Wing L rib 8 (y=0.283 m),CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0,DEFINED
+WNG-241,"Wing L foam core, torsion box + LE",CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,ROHACELL71,0.0101,DEFINED
+WNG-251,Wing L tip trailing-edge cap,CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0004,DERIVED
+WNG-252,Wing L tip cap foam,CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,ROHACELL71,0.0,DERIVED
+WNG-270,Pivoting elevon panel L inboard skins (38 % chord),CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0233,DEFINED
+WNG-280,Pivoting elevon panel L inboard foam,CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,ROHACELL71,0.0045,DEFINED
+WNG-271,Pivoting elevon panel L outboard skins (38 % chord),CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0044,DEFINED
+WNG-281,Pivoting elevon panel L outboard foam,CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,ROHACELL71,0.0003,DEFINED
+WNG-290,Panel pivot pin L 1 (steel d2 x 12 mm),COTS,ISO 2338 dowel pin 2 m6 x 12 (any supplier),"bought, press fit",,STEEL,0.0003,DEFINED
+WNG-291,Panel pivot pin L 2 (steel d2 x 12 mm),COTS,ISO 2338 dowel pin 2 m6 x 12 (any supplier),"bought, press fit",,STEEL,0.0003,DEFINED
+WNG-292,Panel pivot pin L 3 (steel d2 x 12 mm),COTS,ISO 2338 dowel pin 2 m6 x 12 (any supplier),"bought, press fit",,STEEL,0.0003,DEFINED
+WNG-293,Panel pivot pin L 4 (steel d2 x 12 mm),COTS,ISO 2338 dowel pin 2 m6 x 12 (any supplier),"bought, press fit",,STEEL,0.0003,DEFINED
+CAN-101,Canard panel R skins,CUSTOM,,foam core + prepreg in 2-part mold,none,CFRP,0.0147,DERIVED
+CAN-102,Canard panel R foam,CUSTOM,,foam core + prepreg in 2-part mold,none,ROHACELL71,0.0022,DERIVED
+CAN-103,"Canard shaft stub R (Al 7075, d 8 mm)",CUSTOM,,"turned 7075 bar, bearing seats",REPLACE with COTS 8 mm precision shaft (hardened steel or Al) cut to length plus collars,AL7075,0.0077,DERIVED
+CAN-201,Canard panel L skins,CUSTOM,,foam core + prepreg in 2-part mold,none,CFRP,0.0147,DERIVED
+CAN-202,Canard panel L foam,CUSTOM,,foam core + prepreg in 2-part mold,none,ROHACELL71,0.0022,DERIVED
+CAN-203,"Canard shaft stub L (Al 7075, d 8 mm)",CUSTOM,,"turned 7075 bar, bearing seats",REPLACE with COTS 8 mm precision shaft (hardened steel or Al) cut to length plus collars,AL7075,0.0077,DERIVED
+FIN-101,Tip fin up L skins,CUSTOM,,"cure between machined tooling-board plates, no foam (DFM: skins effectively solid at 3 % t/c)",none,CFRP,0.0895,DEFINED
+FIN-102,Tip fin up L foam,CUSTOM,,"cure between machined tooling-board plates, no foam (DFM: skins effectively solid at 3 % t/c)",none,ROHACELL71,0.0013,DEFINED
+FIN-201,Tip fin up R skins,CUSTOM,,"cure between machined tooling-board plates, no foam (DFM: skins effectively solid at 3 % t/c)",none,CFRP,0.0895,DEFINED
+FIN-202,Tip fin up R foam,CUSTOM,,"cure between machined tooling-board plates, no foam (DFM: skins effectively solid at 3 % t/c)",none,ROHACELL71,0.0013,DEFINED
+FIN-301,Tip fin down L skins,CUSTOM,,"cure between machined tooling-board plates, no foam (DFM: skins effectively solid at 3 % t/c)",none,CFRP,0.0198,DEFINED
+FIN-302,Tip fin down L foam,CUSTOM,,"cure between machined tooling-board plates, no foam (DFM: skins effectively solid at 3 % t/c)",none,ROHACELL71,0.0016,DEFINED
+FIN-401,Tip fin down R skins,CUSTOM,,"cure between machined tooling-board plates, no foam (DFM: skins effectively solid at 3 % t/c)",none,CFRP,0.0198,DEFINED
+FIN-402,Tip fin down R foam,CUSTOM,,"cure between machined tooling-board plates, no foam (DFM: skins effectively solid at 3 % t/c)",none,ROHACELL71,0.0016,DEFINED
+GER-101,"Main strut R (90 mm oleo, extended 240 mm, splay 18 deg)",CUSTOM,,cut to length from COTS CFRP tube 15 mm OD x 2 mm + Al end fittings,REPLACE tube with COTS CFRP tube stock (already stock); fittings custom,AL7075,0.09,DEFINED
+GER-102,Main brake wheel R (82.5 mm),COTS,"82.5 mm brake wheel, JP Hobby F-16 1/7 class (gear_f concept H; exact SKU not in sources)",bought,,VENDOR,0.14,ENVELOPE
+GER-401,"Main retract unit R (JP Hobby ER-200, envelope)",COTS,"JP Hobby ER-150 retract JPH-ER-150-15mmL(O)85deg (rated 20 kg, 144 g)",bought; mount on printed/milled bracket,,VENDOR,0.18,ENVELOPE
+GER-601,"Main gear hardpoint doubler R (1.5 mm CFRP, 50 x 80 mm)",COTS,JP Hobby controller/brake module SKU ER-150JP,bought,,CFRP,0.0124,DERIVED
+GER-201,"Main strut L (90 mm oleo, extended 240 mm, splay 18 deg)",CUSTOM,,cut to length from COTS CFRP tube 15 mm OD x 2 mm + Al end fittings,REPLACE tube with COTS CFRP tube stock (already stock); fittings custom,AL7075,0.09,DEFINED
+GER-202,Main brake wheel L (82.5 mm),COTS,"82.5 mm brake wheel, JP Hobby F-16 1/7 class (gear_f concept H; exact SKU not in sources)",bought,,VENDOR,0.14,ENVELOPE
+GER-402,"Main retract unit L (JP Hobby ER-200, envelope)",COTS,"JP Hobby ER-150 retract JPH-ER-150-15mmL(O)85deg (rated 20 kg, 144 g)",bought; mount on printed/milled bracket,,VENDOR,0.18,ENVELOPE
+GER-602,"Main gear hardpoint doubler L (1.5 mm CFRP, 50 x 80 mm)",COTS,JP Hobby controller/brake module SKU ER-150JP,bought,,CFRP,0.0124,DERIVED
+GER-501,"Main gear fairing R (ogive ramps 5:1, 751 mm long, super-ellipse 2.5)",CUSTOM,,CFRP 0.6 mm hand layup in a printed mould (fore and aft 5:1 ogive ramps; surface quality matters at M1.05),,CFRP,0.1166,DEFINED
+GER-502,"Main gear fairing L (ogive ramps 5:1, 751 mm long, super-ellipse 2.5)",CUSTOM,,CFRP 0.6 mm hand layup in a printed mould (fore and aft 5:1 ogive ramps; surface quality matters at M1.05),,CFRP,0.1166,DEFINED
+GER-301,"Nose strut (CFRP tube 10 mm OD, pivot x 0.45 m)",CUSTOM,,CFRP tube + custom fork (leg folds aft),COTS 50 mm nose wheel + steering fork set (RC jet nose gear): evaluate,CFRP,0.028,DERIVED
+GER-302,Nose wheel (50 x 25 mm),COTS,"50 mm nose wheel, vendor not in sources",bought,,VENDOR,0.05,ENVELOPE
+GER-403,"Nose retract unit (JP Hobby ER-150, envelope)",COTS,"JP Hobby ER-150 retract JPH-ER-150-15mmL(O)85deg (rated 20 kg, 144 g)",bought; mount on printed/milled bracket,,VENDOR,0.15,ENVELOPE
+GER-504,"Nose gear belly door (CFRP 1.5 mm, 280 x 55 mm, leg-driven)",CUSTOM,,"CFRP 1.5 mm plate moulded over a printed form, leg-driven",,CFRP,0.0343,DERIVED
+GER-701,"Drag-chute canister (dorsal, OD 75 mm, 250 mm long)",CUSTOM,,unclassified,,CFRP,0.15,DEFINED
+GER-702,"Chute tail hardpoint (Ti lug, 3.0 kN)",CUSTOM,,unclassified,,TI64,0.0319,DERIVED
+WNG-301,"Wing root frame 1 at x=1.867 m (CFRP, 3 mm)",STOCK,,root frame: waterjet CFRP plate or bent 7075 band 2.5 x 25 mm,,CFRP,0.0078,DERIVED
+WNG-302,"Wing root frame 2 at x=2.073 m (CFRP, 3 mm)",STOCK,,root frame: waterjet CFRP plate or bent 7075 band 2.5 x 25 mm,,CFRP,0.0068,DERIVED
+AVN-SVD,Chute-door actuator Volz DA 15-N-12-BLDC-250 (envelope),COTS,Volz DA 15-N-12-BLDC-250,bought,,VENDOR,0.03,ENVELOPE
+AVN-SVCR,Canard servo R side pod: 9imod BLS-HV70KG-180 (envelope 40 x 20 x 40 mm),COTS,9imod BLS-HV70KG-180,bought,,VENDOR,0.113,ENVELOPE
+AVN-SVCL,Canard servo L side pod: 9imod BLS-HV70KG-180 (envelope 40 x 20 x 40 mm),COTS,9imod BLS-HV70KG-180,bought,,VENDOR,0.113,ENVELOPE
+AVN-SVIR,Elevon inboard actuator 9imod BLS-HV70KG-180 R (envelope),COTS,9imod BLS-HV70KG-180,bought,,VENDOR,0.083,ENVELOPE
+AVN-SVOR,Elevon outboard actuator Volz DA 15-N-12-BLDC-250 R (envelope),COTS,Volz DA 15-N-12-BLDC-250,bought,,VENDOR,0.03,ENVELOPE
+AVN-SVIL,Elevon inboard actuator 9imod BLS-HV70KG-180 L (envelope),COTS,9imod BLS-HV70KG-180,bought,,VENDOR,0.083,ENVELOPE
+AVN-SVOL,Elevon outboard actuator Volz DA 15-N-12-BLDC-250 L (envelope),COTS,Volz DA 15-N-12-BLDC-250,bought,,VENDOR,0.03,ENVELOPE
+INL-201,Blow-in door 1 at 45 deg (spring flap),CUSTOM,,"0.8 mm Al flap + spring, waterjet",COTS micro spring hinge (RC hardware) with a cut flap: evaluate,AL7075,0.01,DERIVED
+INL-202,Blow-in door 2 at 135 deg (spring flap),CUSTOM,,"0.8 mm Al flap + spring, waterjet",COTS micro spring hinge (RC hardware) with a cut flap: evaluate,AL7075,0.01,DERIVED
+INL-203,Blow-in door 3 at 225 deg (spring flap),CUSTOM,,"0.8 mm Al flap + spring, waterjet",COTS micro spring hinge (RC hardware) with a cut flap: evaluate,AL7075,0.01,DERIVED
+INL-204,Blow-in door 4 at 315 deg (spring flap),CUSTOM,,"0.8 mm Al flap + spring, waterjet",COTS micro spring hinge (RC hardware) with a cut flap: evaluate,AL7075,0.01,DERIVED
+AVN-FC,Flight controller CubePilot Cube Orange+ Mini + carrier,COTS,CubePilot Cube Orange+ Mini Set,bought,,VENDOR,0.08,ENVELOPE
+AVN-PDB,Power distribution board,CUSTOM,,"custom PCB (LTC4359, MS5803-14BA are COTS ICs)",COTS PDB (check) before custom board,VENDOR,0.035,ENVELOPE
+AVN-ADN,Air-data node (2x MS5803-14BA),CUSTOM,,"custom PCB (LTC4359, MS5803-14BA are COTS ICs)",COTS PDB (check) before custom board,VENDOR,0.012,ENVELOPE
+AVN-FTS,Flight-termination board,CUSTOM,,"custom PCB (LTC4359, MS5803-14BA are COTS ICs)",COTS PDB (check) before custom board,VENDOR,0.025,ENVELOPE
+AVN-GNA,GNSS Matek SAM-M10Q-5883 A,COTS,Matek SAM-M10Q-5883,bought,,VENDOR,0.0075,ENVELOPE
+AVN-RX,ELRS receivers (3),COTS,Happymodel ES900RX / EP1,bought,,VENDOR,0.012,ENVELOPE
+AVN-PKA,Avionics pack A: 3 x Molicel INR21700-P42A (3S1P),COTS,Molicel INR21700-P42A cells (custom spot-welded pack),"bought cells, spot-welded pack",,VENDOR,0.243,ENVELOPE
+AVN-PKB,Avionics pack B: 3 x Molicel INR21700-P42A (3S1P),COTS,Molicel INR21700-P42A cells (custom spot-welded pack),"bought cells, spot-welded pack",,VENDOR,0.243,ENVELOPE
+AVN-PKE,Engine pack 4S1P P28A 1x4 flat 88 x 72 x 22 mm (ASSUMED),COTS,Molicel INR21700-P42A cells (custom spot-welded pack),"bought cells, spot-welded pack",,VENDOR,0.32,ENVELOPE
+AVN-VTX,Video unit DJI O4 Air Unit (32 g),COTS,PN not in repo sources,bought,,VENDOR,0.032,ENVELOPE
+AVN-FPVF,"Dorsal FPV blister (9 mm proud, 5:1 ramps, 26 mm window)",CUSTOM,,printed PA12/PLA shell or layup,,CFRP,0.02,DERIVED
+AVN-FPV,"FPV camera module (O4 class, 25 mm, depth 15 mm ASSUMED)",COTS,DJI O4 Air Unit Pro,bought,,VENDOR,0.02,ENVELOPE
+RHT-101,"ABM-1 diffuser (IN625 0.5 mm, 72.5 to 127 mm over 200 mm)",CUSTOM,,"304 SS 0.5 mm cone, rolled and TIG-welded (needs a pulse-TIG welder and a 0.5 mm test coupon; outsource if the weld burns through)",CHECK COTS: RC turbine exhaust cone/extension from engine vendors,IN625,0.2632,DEFINED
+RHT-102,"ABM-1 burner liner (IN625 0.5 mm, ID 127 mm, 400 mm)",CUSTOM,,WORKSHOP FLAG: IN625 0.5 mm film-cooled liner: laser-cut slotted blank + laser-welded seam from a job shop; not makeable in an amateur shop (DFM C),none found; 0.8 mm heavier liner is the fallback,IN625,0.6761,DEFINED
+RHT-131,"ABM-1 dash nozzle petal ring (8 petals, IN625 0.5 mm, dry throat 72.5 mm; wet 91.5 mm)",CUSTOM,,"WORKSHOP FLAG: 8 IN625 0.5 mm petals, spring hinge, one-shot latch: laser-cut petals by job shop, hand-fitted; untested design",COTS fixed nozzle ring + exchangeable wet-size ring (no moving parts) as a first bench-test article,IN625,0.1579,DEFINED
+RHT-132,"Nozzle latch servo (9 g class, envelope)",COTS,Volz DA 15-N-12-BLDC-250 class (latch release),bought,,VENDOR,0.03,ENVELOPE
+RHT-111,"ABM-1 V-gutter ring (310 SS 1.0 mm sheet, width 18, depth 14, centreline dia 67.2)",CUSTOM,,"310 SS strip 1 mm, waterjet/laser V-gutter ring, spot-welded to the liner",,STEEL,0.0371,DEFINED
+RHT-112,ABM-1 gutter support struts x3 (310 SS 4 mm wide),CUSTOM,,"310 SS strip 1 mm, waterjet/laser V-gutter ring, spot-welded to the liner",,STEEL,0.0282,DEFINED
+RHT-121,"ABM-1 spray bars x6 (316 SS tube 3.2 x 0.5 mm, 5 x 0.20 mm orifices each)",STOCK,SS tube 4 mm OD (any hydraulic-tube supplier),"bent and brazed or TIG-welded, 12 holes laser- or EDM-drilled (outsource holes)",,STEEL,0.14,DEFINED
+RHT-141,ABM-1 blanket 6 mm (12 mm planned) around the burner,COTS,"aerogel/ceramic blanket 4 mm, PN not in repo sources",cut and wrap,,BLANKET,0.192,DEFINED
+RHT-142,"V-band clamps x2 (COTS stainless exhaust class, envelope)",COTS,"aerogel/ceramic blanket 4 mm, PN not in repo sources",cut and wrap,,STEEL,0.12,ENVELOPE
+MG-101-R,"oleo outer tube 18x1.5 (7075-T6, custom) (R)",CUSTOM,,"lathe/tube stock, 7075-T6 (gear review: keep 18 x 1.5, strut load 625 N, bending about 100 N.m); two guide bushings spaced >= 0.12 m (MG-116)",see note,7075/CFRP/steel (ASSUMED),0.0415,ASSUMED gear_d3 (gear 22:15Z review + structure 10.16)
+MG-102-R,oleo rod 12 mm (Ti 6Al4V or 17-4) (R),CUSTOM,,turned in workshop,see note,7075/CFRP/steel (ASSUMED),0.038,ASSUMED gear_d3 (gear 22:15Z review + structure 10.16)
+MG-103-R,knuckle block + 5 mm pin axis x (R),CUSTOM,,7075 machined; pin 5 mm hardened steel double shear,see note,7075/CFRP/steel (ASSUMED),0.025,ASSUMED gear_d3 (gear 22:15Z review + structure 10.16)
+MG-104-R,hub/axle stub + 50 x 20 mm wheel (R),COTS,JP50MMWBS,"JP Hobby JP50MMWBS 50 mm wheel with brake, test 36,800 rpm (rating unpublished)",none,7075/CFRP/steel (ASSUMED),0.065,ASSUMED gear_d3 (gear 22:15Z review + structure 10.16)
+MG-105-R,"retract drive: KST X10 Pro servo (30x10x33.5) + crank + toggle link, housing 40x36x12 (R)",COTS servo + CUSTOM,,"KST X10 Pro 25 g, 10.5 kg.cm at 7.4 V (gear thread); crank + toggle about 4:1 deployed end, 1.7:1 mid-travel; toggle 0.020 kg; housing set tangent on the CAD skin, outside it (about 14 mm blister inside the 17.7 mm cover, 1.7 mm allowance for skin curvature)",none,7075/CFRP/steel (ASSUMED),0.045,ASSUMED gear_d3 (gear 22:15Z review + structure 10.16)
+MG-112-R,clip-on 3:1 lenticular leg fairing 54 x 18 (R),CUSTOM,,"foam core + 1 ply glass, snaps on the oleo tube; cuts 150 kt extension air torque 3.6 -> 1.5 N.m",see note,7075/CFRP/steel (ASSUMED),0.02,ASSUMED gear_d3 (gear 22:15Z review + structure 10.16)
+MG-111-R,"oleo internals: gland, piston, seals, gas valve, torque link, fork (R)",CUSTOM+COTS seals,,"O-rings/PTFE seals COTS, Schrader-type 1.0 mm valve, torque link 2 mm 7075 plate; 0.055 each side (0.11 pair per gear thread)",none,7075/CFRP/steel (ASSUMED),0.055,ASSUMED gear_d3 (gear 22:15Z review + structure 10.16)
+MG-106-R,down-lock strut + 7075 clevis (R),CUSTOM,,"booked by structure thread; offset 20 mm OUTBOARD of the leg axis (was 20 mm aft: the stowed pose then hit the casing, 5 cm3)",see note,7075/CFRP/steel (ASSUMED),0.04,ASSUMED gear_d3 (gear 22:15Z review + structure 10.16)
+MG-107-R,over-centre latch pawl + limit switch (R),CUSTOM,,COTS micro limit switch; pawl machined,see note,7075/CFRP/steel (ASSUMED),0.012,ASSUMED gear_d3 (gear 22:15Z review + structure 10.16)
+MG-108-R,well door 64 x 64 x 1.6 CFRP sandwich (R),CUSTOM,,sandwich 1.6 mm (2 plies + 1 mm Rohacell each face as sheet MG-108); 3 mm under the wheel,see note,7075/CFRP/steel (ASSUMED),0.0075,ASSUMED gear_d3 (gear 22:15Z review + structure 10.16)
+MG-109-R,slot door 25 x 40 x 1.6 CFRP sandwich (R),CUSTOM,,sandwich 1.6 mm,see note,7075/CFRP/steel (ASSUMED),0.003,ASSUMED gear_d3 (gear 22:15Z review + structure 10.16)
+MG-113-R,"down-lock hard stop (steel block on the knuckle, vertical-impact couple reverses) (R)",CUSTOM,,"gear review: over-centre toggle alone is not enough; 4340 block + 2 x M2, adds +0.005 kg",see note,7075/CFRP/steel (ASSUMED),0.005,ASSUMED gear_d3 (gear 22:15Z review + structure 10.16)
+MG-114-R,"pivot bond doubler (x 1.74 ring, 58 N.m + 578 N) (R)",CUSTOM,,gear review +0.010 kg: 3 plies CFRP bonded under the saddle; curved shell inside the CAD skin,see note,7075/CFRP/steel (ASSUMED),0.01,ASSUMED gear_d3 (gear 22:15Z review + structure 10.16)
+MG-115-R,"external belt band 360 deg, x 1.74, 1.2 x 25 mm (7075 or Ti; one per airframe) (R)",CUSTOM,,structure PR #117 FIN_PIVOT_REPORT: band grown 0.8x20 -> 1.2x25 mm (x1.875 mass); structure 10.16: carries the 578 N point load on a 0.4 mm shell with no room for an internal ring; flush in a joggle (see report); 7075 0.026 kg or Ti-6Al-4V 0.041 kg + adhesive; booked +0.045 kg,see note,7075/CFRP/steel (ASSUMED),0.0844,ASSUMED gear_d3 (gear 22:15Z review + structure 10.16)
+MG-116-R,"oleo guide bushings x2, PTFE-lined bronze, spacing >= 0.12 m (R)",COTS,,"gear review: leg axis tilt 27 deg, side load 258 N ultimate; breakout test < 5 N; spacing 0.135 m in the 0.18 m tube",none,7075/CFRP/steel (ASSUMED),0.006,ASSUMED gear_d3 (gear 22:15Z review + structure 10.16)
+MG-117-R,"well lower-skin doubler 12-ply UD-heavy x 2.03-2.14, y 0.06-0.18, INSIDE the skin, hole 56 x 56 + 6-ply 24 mm rim (structure 10.17) (R)",CUSTOM,,"structure 10.17: +0.056 kg both sides incl. the 6-ply rim; 12 plies UD-heavy 150 g/m2 about 1.7 mm on the INSIDE of the lower skin, frame around the 56 mm cut-out: outside the wheel disc (r 25) so the stack under the wheel is unchanged; outer surface and bulge height unaffected",see note,7075/CFRP/steel (ASSUMED),0.028,ASSUMED gear_d3 (gear 22:15Z review + structure 10.16)
+MG-110-R,"Ti saddle (bonded, bolts secondary) (R)",CUSTOM,,"per structure BUILD_STRUCTURE 10.13; mass booked there; Ti-6Al-4V saddle 100 x 80 mm, 15 mm corner radii, 1.5 mm core 70 x 50 feathering to 0.3 mm at the edge (structure PR #117 basis) (thickness ASSUMED, structure PR #117 to size), formed hat with 8 mm pedestal (+0.004 kg), mass from the solid",see note,7075/CFRP/steel (ASSUMED),0.047299999999999995,ASSUMED gear_d3 (gear 22:15Z review + structure 10.16)
+MG-101-L,"oleo outer tube 18x1.5 (7075-T6, custom) (L)",CUSTOM,,"lathe/tube stock, 7075-T6 (gear review: keep 18 x 1.5, strut load 625 N, bending about 100 N.m); two guide bushings spaced >= 0.12 m (MG-116)",see note,7075/CFRP/steel (ASSUMED),0.0415,ASSUMED gear_d3 (gear 22:15Z review + structure 10.16)
+MG-102-L,oleo rod 12 mm (Ti 6Al4V or 17-4) (L),CUSTOM,,turned in workshop,see note,7075/CFRP/steel (ASSUMED),0.038,ASSUMED gear_d3 (gear 22:15Z review + structure 10.16)
+MG-103-L,knuckle block + 5 mm pin axis x (L),CUSTOM,,7075 machined; pin 5 mm hardened steel double shear,see note,7075/CFRP/steel (ASSUMED),0.025,ASSUMED gear_d3 (gear 22:15Z review + structure 10.16)
+MG-104-L,hub/axle stub + 50 x 20 mm wheel (L),COTS,JP50MMWBS,"JP Hobby JP50MMWBS 50 mm wheel with brake, test 36,800 rpm (rating unpublished)",none,7075/CFRP/steel (ASSUMED),0.065,ASSUMED gear_d3 (gear 22:15Z review + structure 10.16)
+MG-105-L,"retract drive: KST X10 Pro servo (30x10x33.5) + crank + toggle link, housing 40x36x12 (L)",COTS servo + CUSTOM,,"KST X10 Pro 25 g, 10.5 kg.cm at 7.4 V (gear thread); crank + toggle about 4:1 deployed end, 1.7:1 mid-travel; toggle 0.020 kg; housing set tangent on the CAD skin, outside it (about 14 mm blister inside the 17.7 mm cover, 1.7 mm allowance for skin curvature)",none,7075/CFRP/steel (ASSUMED),0.045,ASSUMED gear_d3 (gear 22:15Z review + structure 10.16)
+MG-112-L,clip-on 3:1 lenticular leg fairing 54 x 18 (L),CUSTOM,,"foam core + 1 ply glass, snaps on the oleo tube; cuts 150 kt extension air torque 3.6 -> 1.5 N.m",see note,7075/CFRP/steel (ASSUMED),0.02,ASSUMED gear_d3 (gear 22:15Z review + structure 10.16)
+MG-111-L,"oleo internals: gland, piston, seals, gas valve, torque link, fork (L)",CUSTOM+COTS seals,,"O-rings/PTFE seals COTS, Schrader-type 1.0 mm valve, torque link 2 mm 7075 plate; 0.055 each side (0.11 pair per gear thread)",none,7075/CFRP/steel (ASSUMED),0.055,ASSUMED gear_d3 (gear 22:15Z review + structure 10.16)
+MG-106-L,down-lock strut + 7075 clevis (L),CUSTOM,,"booked by structure thread; offset 20 mm OUTBOARD of the leg axis (was 20 mm aft: the stowed pose then hit the casing, 5 cm3)",see note,7075/CFRP/steel (ASSUMED),0.04,ASSUMED gear_d3 (gear 22:15Z review + structure 10.16)
+MG-107-L,over-centre latch pawl + limit switch (L),CUSTOM,,COTS micro limit switch; pawl machined,see note,7075/CFRP/steel (ASSUMED),0.012,ASSUMED gear_d3 (gear 22:15Z review + structure 10.16)
+MG-108-L,well door 64 x 64 x 1.6 CFRP sandwich (L),CUSTOM,,sandwich 1.6 mm (2 plies + 1 mm Rohacell each face as sheet MG-108); 3 mm under the wheel,see note,7075/CFRP/steel (ASSUMED),0.0075,ASSUMED gear_d3 (gear 22:15Z review + structure 10.16)
+MG-109-L,slot door 25 x 40 x 1.6 CFRP sandwich (L),CUSTOM,,sandwich 1.6 mm,see note,7075/CFRP/steel (ASSUMED),0.003,ASSUMED gear_d3 (gear 22:15Z review + structure 10.16)
+MG-113-L,"down-lock hard stop (steel block on the knuckle, vertical-impact couple reverses) (L)",CUSTOM,,"gear review: over-centre toggle alone is not enough; 4340 block + 2 x M2, adds +0.005 kg",see note,7075/CFRP/steel (ASSUMED),0.005,ASSUMED gear_d3 (gear 22:15Z review + structure 10.16)
+MG-114-L,"pivot bond doubler (x 1.74 ring, 58 N.m + 578 N) (L)",CUSTOM,,gear review +0.010 kg: 3 plies CFRP bonded under the saddle; curved shell inside the CAD skin,see note,7075/CFRP/steel (ASSUMED),0.01,ASSUMED gear_d3 (gear 22:15Z review + structure 10.16)
+MG-116-L,"oleo guide bushings x2, PTFE-lined bronze, spacing >= 0.12 m (L)",COTS,,"gear review: leg axis tilt 27 deg, side load 258 N ultimate; breakout test < 5 N; spacing 0.135 m in the 0.18 m tube",none,7075/CFRP/steel (ASSUMED),0.006,ASSUMED gear_d3 (gear 22:15Z review + structure 10.16)
+MG-117-L,"well lower-skin doubler 12-ply UD-heavy x 2.03-2.14, y 0.06-0.18, INSIDE the skin, hole 56 x 56 + 6-ply 24 mm rim (structure 10.17) (L)",CUSTOM,,"structure 10.17: +0.056 kg both sides incl. the 6-ply rim; 12 plies UD-heavy 150 g/m2 about 1.7 mm on the INSIDE of the lower skin, frame around the 56 mm cut-out: outside the wheel disc (r 25) so the stack under the wheel is unchanged; outer surface and bulge height unaffected",see note,7075/CFRP/steel (ASSUMED),0.028,ASSUMED gear_d3 (gear 22:15Z review + structure 10.16)
+MG-110-L,"Ti saddle (bonded, bolts secondary) (L)",CUSTOM,,"per structure BUILD_STRUCTURE 10.13; mass booked there; Ti-6Al-4V saddle 100 x 80 mm, 15 mm corner radii, 1.5 mm core 70 x 50 feathering to 0.3 mm at the edge (structure PR #117 basis) (thickness ASSUMED, structure PR #117 to size), formed hat with 8 mm pedestal (+0.004 kg), mass from the solid",see note,7075/CFRP/steel (ASSUMED),0.047299999999999995,ASSUMED gear_d3 (gear 22:15Z review + structure 10.16)

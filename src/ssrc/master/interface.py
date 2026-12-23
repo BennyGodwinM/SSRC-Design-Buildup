@@ -12,7 +12,7 @@ import copy, hashlib, json, os, sys, numpy as np
 from ..design import ROOT
 
 SCHEMA_VERSION = 2
-PARAMS_PATH = os.path.join(ROOT, "params", "ssrc1_rev%s.json" % os.environ.get("SSRC_REV", "E"))   # SSRC_REV=F -> Rev F airframe
+PARAMS_PATH = os.path.join(ROOT, "params", "ssrc1_revE.json")
 MASTER_PATH = os.path.join(ROOT, "geom", "ssrc_master.json")
 M_TO_IN = 39.3700787
 
@@ -143,13 +143,17 @@ def resolve(P=None, overrides=None):
     eng = dict(model=g["engine"]["model"], x_face_m=g["engine"]["x_face"], length_m=g["engine"]["length"], diameter_m=g["engine"]["diameter"],
                x_exit_m=g["engine"]["x_face"]+g["engine"]["length"], jet_radius_m=float(d.r_jet))
     inlet = _inlet(P, d, xs, sel, src, r_hold, rule)
-    out = dict(schema=SCHEMA_VERSION, name=P["name"], params_file=os.path.relpath(PARAMS_PATH, ROOT), params_hash=H, overrides=overrides or {}, frame="x aft from nose tip, y starboard, z up, origin at nose tip",
+    out = dict(schema=SCHEMA_VERSION, name=P["name"], params_file="params/ssrc1_revE.json", params_hash=H, overrides=overrides or {}, frame="x aft from nose tip, y starboard, z up, origin at nose tip",
                units="SI (m, kg, deg); US customary conversions are done by consumers", design_mach=P["mission"]["mach_target"], design_altitude_m=P["mission"]["altitude_test_m"],
                reference=dict(S_ref_m2=float(d.wing["area"]), c_ref_m=float(d.wing["mac"]), b_ref_m=float(d.wing["span"])),
                cg=dict(x_dash_m=g["x_cg_dash"], mass_dash_kg=g["mass_dash_kg"], x_cg_param_m=float(P["cg_frac_L"]*d.L), mtow_kg=P["mission"]["mtow_kg"]),
                fuselage=fus, area_net_closed=dict(units="x [m], S [m2]", data=S_net), inlet=inlet, engine=eng,
                surfaces=[_surf(d.wing, "wing", "wing"), _surf(can, "canard", "canard"), _surf(d.vtail, "fin", "fin", vertical=True)],
                components=dict(_components(P, d), aft_hot_section=_hot_section()), regeneration=["python3 -m ssrc.master.gen_vsp", "python3 -m ssrc.master.gen_freecad", "python3 -m ssrc.master.gen_cfd"])
+    sk = os.environ.get("SSRC_SKIN")        # optional skin override (cadasm/g2/skin_G2_long.json: Rev G.2 packaging skin, fuselage 2.57 m)
+    if sk:
+        K = json.load(open(sk)); out["fuselage"].update(length_m=float(K["length_m"]), stations=K["stations"], max_radius_m=float(max(r for _, r in K["stations"])))
+        out["overrides"] = dict(out.get("overrides") or {}, skin=os.path.basename(sk))
     return out
 
 def write(P=None, path=MASTER_PATH, overrides=None):

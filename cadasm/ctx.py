@@ -22,11 +22,12 @@ class Ctx:
         self.L = m["fuselage"]["length_m"]
         self.st = np.array(m["fuselage"]["stations"]); self.duct = np.array(m["inlet"]["duct"]["stations"])
         self.eng = m["engine"]; self.x_face = self.eng["x_face_m"]; self.x_exit = self.eng["x_exit_m"]; self.r_cas = self.eng["diameter_m"]/2
-        self.isG = self.rev.startswith("G")
+        self.isG = self.rev.startswith("G"); self.isG2 = self.rev.startswith("G2")
         self.swell = None
         if self.isG:
             # G0 package B-prime (avionics_f/G0_package_dims.json via coordinator 08:05Z): axisymmetric swell +30 mm, plateau 0.45-0.80, ramps from 0.15 to 1.15 m; no pod
             self.swell = _j("cadasm/inputs/g0_swell.json"); sw = self.swell; self.st = self.st.copy()
+            if self.isG2: sw["dr_peak"] = 0.0; sw["door"] = dict(x0=0.445, x1=0.765, w=0.056)   # G.2: skin comes from SSRC_SKIN (no swell); door = nose pocket to x 0.765 (nose leg +60 mm)
             xs = np.linspace(0.0, self.L, 126)
             self.st = np.array([[x, self._r0(x)+self.swell_dr(x)] for x in xs])
         self.opt = os.environ.get("G0_OPT", "")
@@ -55,6 +56,12 @@ class Ctx:
         self.w.update(y_b=s["y_body"], xi_f=s["spar_front_xi"], xi_r=s["spar_rear_xi"], xi_piv=s["pivot_xi"], y_e1=y_e1, y_e2=y_e2, slot=slot, panels=panels, y_hinge=hinges,
                       ev_cf=e["chord_frac"], pin_d=e["hinge_pin_d_mm"]*1e-3, ribs=sorted(set([s["y_body"]]+hinges+list(slot or ())+[semi])))
         self.tipfins = self.P.get("tipfins", {}).get("fins", [])
+        if self.isG2:   # rc6: down fins deleted, 235 mm straight (zero LE sweep) up fins with rudders, area kept
+            import copy
+            fs = [copy.deepcopy(f) for f in self.tipfins if f["role"] == "up"]
+            for f in fs:
+                f["height_m"] = 0.235; f["sweep_le_deg"] = 0.0; f["root_chord_m"] = 2*f["area_m2"]/(0.235*(1+f["taper"])); f["tip_chord_m"] = f["root_chord_m"]*f["taper"]
+            self.tipfins = fs
         self.cn = self.surf["canard"]
     # ----- radius profiles (outer mold line, duct/envelope)
     def swell_dr(self, x):

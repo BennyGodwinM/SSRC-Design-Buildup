@@ -1,0 +1,254 @@
+{
+ "link": [
+  {
+   "case": "Boom track and turn (3 km slant)",
+   "d_km": 3.0,
+   "fspl_dB": 117.250984965652,
+   "margin_dB": 3.9794000867203607
+  },
+  {
+   "case": "Overhead at 5 km AGL, 10 km ground range",
+   "d_km": 11.180339887498949,
+   "fspl_dB": 128.6776600013393,
+   "margin_dB": -7.447274948966935
+  },
+  {
+   "case": "Return leg 15 km slant (DJI FCC claim)",
+   "d_km": 15.0,
+   "fspl_dB": 131.23038505237236,
+   "margin_dB": -10.0
+  },
+  {
+   "case": "Climb-out / worst case 20 km slant",
+   "d_km": 20.0,
+   "fspl_dB": 133.72915978453835,
+   "margin_dB": -12.498774732165998
+  }
+ ],
+ "doppler_Hz": 6964.818307737415,
+ "ref_km": 15.0,
+ "derate_dB": 10.0,
+ "camera": [
+  {
+   "x_c": 0.95,
+   "dz": 0.133,
+   "mode": "ultra-wide",
+   "tilt": 0.0,
+   "canard_down_deg": 51.97619647704482,
+   "canard_side_deg": 43.43064519525103,
+   "half_v": 37.99524607152332,
+   "half_h": 67.54710412715256,
+   "canard_in_view": false
+  },
+  {
+   "x_c": 0.95,
+   "dz": 0.133,
+   "mode": "ultra-wide",
+   "tilt": 6.0,
+   "canard_down_deg": 45.97619647704482,
+   "canard_side_deg": 43.43064519525103,
+   "half_v": 37.99524607152332,
+   "half_h": 67.54710412715256,
+   "canard_in_view": false
+  },
+  {
+   "x_c": 0.95,
+   "dz": 0.133,
+   "mode": "standard (ASSUMED 105 diag)",
+   "tilt": 0.0,
+   "canard_down_deg": 51.97619647704482,
+   "canard_side_deg": 43.43064519525103,
+   "half_v": 25.738715080709344,
+   "half_h": 45.75771569903884,
+   "canard_in_view": false
+  },
+  {
+   "x_c": 0.95,
+   "dz": 0.133,
+   "mode": "standard (ASSUMED 105 diag)",
+   "tilt": 6.0,
+   "canard_down_deg": 45.97619647704482,
+   "canard_side_deg": 43.43064519525103,
+   "half_v": 25.738715080709344,
+   "half_h": 45.75771569903884,
+   "canard_in_view": false
+  },
+  {
+   "x_c": 1.1,
+   "dz": 0.133,
+   "mode": "ultra-wide",
+   "tilt": 0.0,
+   "canard_down_deg": 27.63754579494366,
+   "canard_side_deg": 25.329754108199435,
+   "half_v": 37.99524607152332,
+   "half_h": 67.54710412715256,
+   "canard_in_view": true
+  },
+  {
+   "x_c": 1.1,
+   "dz": 0.133,
+   "mode": "ultra-wide",
+   "tilt": 6.0,
+   "canard_down_deg": 21.63754579494366,
+   "canard_side_deg": 25.329754108199435,
+   "half_v": 37.99524607152332,
+   "half_h": 67.54710412715256,
+   "canard_in_view": true
+  },
+  {
+   "x_c": 1.1,
+   "dz": 0.133,
+   "mode": "standard (ASSUMED 105 diag)",
+   "tilt": 0.0,
+   "canard_down_deg": 27.63754579494366,
+   "canard_side_deg": 25.329754108199435,
+   "half_v": 25.738715080709344,
+   "half_h": 45.75771569903884,
+   "canard_in_view": false
+  },
+  {
+   "x_c": 1.1,
+   "dz": 0.133,
+   "mode": "standard (ASSUMED 105 diag)",
+   "tilt": 6.0,
+   "canard_down_deg": 21.63754579494366,
+   "canard_side_deg": 25.329754108199435,
+   "half_v": 25.738715080709344,
+   "half_h": 45.75771569903884,
+   "canard_in_view": true
+  },
+  {
+   "x_c": 1.1,
+   "dz": 0.115,
+   "mode": "ultra-wide",
+   "tilt": 0.0,
+   "canard_down_deg": 24.358921035319543,
+   "canard_side_deg": 25.329754108199435,
+   "half_v": 37.99524607152332,
+   "half_h": 67.54710412715256,
+   "canard_in_view": true
+  },
+  {
+   "x_c": 1.1,
+   "dz": 0.115,
+   "mode": "ultra-wide",
+   "tilt": 6.0,
+   "canard_down_deg": 18.358921035319543,
+   "canard_side_deg": 25.329754108199435,
+   "half_v": 37.99524607152332,
+   "half_h": 67.54710412715256,
+   "canard_in_view": true
+  },
+  {
+   "x_c": 1.1,
+   "dz": 0.115,
+   "mode": "standard (ASSUMED 105 diag)",
+   "tilt": 0.0,
+   "canard_down_deg": 24.358921035319543,
+   "canard_side_deg": 25.329754108199435,
+   "half_v": 25.738715080709344,
+   "half_h": 45.75771569903884,
+   "canard_in_view": false
+  },
+  {
+   "x_c": 1.1,
+   "dz": 0.115,
+   "mode": "standard (ASSUMED 105 diag)",
+   "tilt": 6.0,
+   "canard_down_deg": 18.358921035319543,
+   "canard_side_deg": 25.329754108199435,
+   "half_v": 25.738715080709344,
+   "half_h": 45.75771569903884,
+   "canard_in_view": true
+  },
+  {
+   "x_c": 1.25,
+   "dz": 0.133,
+   "mode": "ultra-wide",
+   "tilt": 0.0,
+   "canard_down_deg": 18.22195434121059,
+   "canard_side_deg": 17.51338037571205,
+   "half_v": 37.99524607152332,
+   "half_h": 67.54710412715256,
+   "canard_in_view": true
+  },
+  {
+   "x_c": 1.25,
+   "dz": 0.133,
+   "mode": "ultra-wide",
+   "tilt": 6.0,
+   "canard_down_deg": 12.22195434121059,
+   "canard_side_deg": 17.51338037571205,
+   "half_v": 37.99524607152332,
+   "half_h": 67.54710412715256,
+   "canard_in_view": true
+  },
+  {
+   "x_c": 1.25,
+   "dz": 0.133,
+   "mode": "standard (ASSUMED 105 diag)",
+   "tilt": 0.0,
+   "canard_down_deg": 18.22195434121059,
+   "canard_side_deg": 17.51338037571205,
+   "half_v": 25.738715080709344,
+   "half_h": 45.75771569903884,
+   "canard_in_view": true
+  },
+  {
+   "x_c": 1.25,
+   "dz": 0.133,
+   "mode": "standard (ASSUMED 105 diag)",
+   "tilt": 6.0,
+   "canard_down_deg": 12.22195434121059,
+   "canard_side_deg": 17.51338037571205,
+   "half_v": 25.738715080709344,
+   "half_h": 45.75771569903884,
+   "canard_in_view": true
+  }
+ ],
+ "lat": [
+  [
+   "Camera exposure + encode (O4 Pro, 100 fps)",
+   6.0,
+   "DJI: as low as 15 ms glass-to-glass total with Goggles 3"
+  ],
+  [
+   "Radio link",
+   4.0,
+   "within DJI total"
+  ],
+  [
+   "Goggles decode + display",
+   5.0,
+   "within DJI total"
+  ]
+ ],
+ "lat_total": 15.0,
+ "lat_n3": 19.0,
+ "freq": [
+  [
+   "ELRS 900 MHz control (primary)",
+   "902-928 MHz FHSS, 2 RX diversity",
+   "aircraft antennas in the dielectric tail/fin cap"
+  ],
+  [
+   "ELRS 2.4 GHz backup control + MAVLink telemetry",
+   "2.400-2.4835 GHz FHSS",
+   "belly dielectric window"
+  ],
+  [
+   "DJI O4 video",
+   "5.725-5.850 GHz only (disable 5.1 GHz band)",
+   "dorsal GFRP fairing, two antennas 60 mm apart"
+  ],
+  [
+   "GNSS L1",
+   "1575.42 MHz",
+   "dorsal, 0.35 m or more from the video antennas; SAM-M10Q has SAW + LNA"
+  ]
+ ],
+ "fov": {
+  "H": 135.09420825430513,
+  "V": 75.99049214304664
+ }
+}

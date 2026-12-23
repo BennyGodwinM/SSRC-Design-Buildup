@@ -1,0 +1,120 @@
+{
+ "rc6": [
+  [
+   "R2",
+   "Separate 8 V rails: flight servos 2 bucks (one per pack, diode-OR) + gear 1 buck, instead of one shared buck (gear motors must not brown out the landing SAS)",
+   0.055
+  ]
+ ],
+ "rc6_opt": [
+  [
+   "R3",
+   "Dual X10 per canard panel for fail-operational pitch at landing (CG 0.03 m aft of NP)",
+   0.06
+  ]
+ ],
+ "rc6_add": 0.055,
+ "net_book": 0.0009462694000497915,
+ "net_credible": 0.28194626940004974,
+ "S": 0.56,
+ "need": {
+  "elev_in": 1.9880000000000004,
+  "elev_out": 0.3640000000000001,
+  "canard_per_panel_10deg": 2.7125000000000004,
+  "canard_per_panel_lowq20": 2.125
+ },
+ "cap": {
+  "elev_in_per_servo": 3.3899999999999997,
+  "elev_out_per_servo": 1.6949999999999998,
+  "canard_per_panel": 3.1639999999999997
+ },
+ "CAN": {
+  "mission": 1.946,
+  "6deg": 3.829,
+  "10deg_flutter": 5.425000000000001,
+  "20deg_lowq": 4.25
+ },
+ "lever": {
+  "elev_in": 3.0,
+  "elev_out": 1.5,
+  "canard": 2.8
+ },
+ "H_total": 0.3460537305999502,
+ "H_lower": 0.3169221034932769,
+ "H_wire": 0.2732337305999502,
+ "P_avg": 43.7,
+ "E_need": 27.6125,
+ "P28_Wh": 26.006399999999996,
+ "P42_Wh": 37.152,
+ "ENG_WH": 21.11,
+ "ENG4": 34.6752,
+ "ENG3": 26.006399999999996,
+ "ledger": [
+  [
+   "S1",
+   "Elevon (2 in, 2 out) and chute-door servos to KST X10 with 3:1 / 1.5:1 levers (7 -> 5 X10 here: 2 in + 2 out + 1 door)",
+   0.256,
+   0.15,
+   0.106,
+   "BT-01 backlash, BT-02 stiffness, BT-05 stall current, cold -10 C",
+   "BOOK"
+  ],
+  [
+   "S2",
+   "Canard: 2 X10 (one per panel, 2.8:1) instead of 2 HV70",
+   0.166,
+   0.060000000000000005,
+   0.106,
+   "BT-01 (<=0.5 deg at surface), BT-03 bandwidth >=10 Hz, flutter freeplay check",
+   "CREDIBLE"
+  ],
+  [
+   "S3",
+   "Pack B (return-only, FPV/telemetry shed) 3S P28A instead of P42A; pack A stays P42A (27.6 Wh need vs 37.2 usable, margin 1.35; all-P28A would give 0.94, not enough)",
+   0.486,
+   0.40700000000000003,
+   0.079,
+   "BT-05 measured load, BT-06 pack B alone carries return loads 15 min",
+   "CREDIBLE"
+  ],
+  [
+   "S4",
+   "Engine pack 3S P28A (26 Wh) for ground start + one relight (21 Wh)",
+   0.224,
+   0.174,
+   0.05,
+   "P550 ECU/pump minimum voltage 11.1 V; starter peak",
+   "CREDIBLE"
+  ],
+  [
+   "S5",
+   "Flat FC (36x36x5, Matek class) + standby flat FC instead of Cube Orange+",
+   0.06,
+   0.014,
+   0.046,
+   "independent IMU/processor review; ArduPilot param/sensor bring-up",
+   "CREDIBLE"
+  ],
+  [
+   "S6",
+   "Harness on G.2 layout (shorter runs to chute, FPV, canard, controller; 20 AWG 8 V trunks)",
+   0.356,
+   0.3460537305999502,
+   0.01,
+   "weigh the built harness",
+   "BOOK"
+  ],
+  [
+   "C",
+   "Engine controller G.2: 8 % rating, staged reheat valves (+2 valves 0.050, vibration accel 0.010) on the G.0 control set",
+   0.395,
+   0.455,
+   -0.06,
+   "bench spin-up on the sacrificial engine",
+   "BOOK"
+  ]
+ ],
+ "book_savings": 0.11594626940004979,
+ "credible_extra": 0.28099999999999997,
+ "controller_added": 0.06
+}

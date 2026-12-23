@@ -1,0 +1,443 @@
+{
+ "canard": {
+  "mission": 2.78,
+  "limit6": 5.47,
+  "flutter10": 7.75
+ },
+ "options": [
+  {
+   "option": "1 x Volz DA 26 (shaft, as F.2 text)",
+   "kg": 0.27,
+   "peak_Nm": 5.0,
+   "hold_deg_50kPa": 4.387568555758684,
+   "covers_6deg": false,
+   "covers_10deg": false,
+   "low_q_ok": true
+  },
+  {
+   "option": "1 x HV70 at 12 V (shaft)",
+   "kg": 0.083,
+   "peak_Nm": 6.3743225,
+   "hold_deg_50kPa": 5.593555393053017,
+   "covers_6deg": false,
+   "covers_10deg": false,
+   "low_q_ok": true
+  },
+  {
+   "option": "2 x HV70 at 12 V, one per panel",
+   "kg": 0.166,
+   "peak_Nm": 12.748645,
+   "hold_deg_50kPa": 11.187110786106034,
+   "covers_6deg": true,
+   "covers_10deg": true,
+   "low_q_ok": true
+  },
+  {
+   "option": "2 x HV70 at 14 V (3S full, no bus drop)",
+   "kg": 0.166,
+   "peak_Nm": 13.72931,
+   "hold_deg_50kPa": 12.04765776965265,
+   "covers_6deg": true,
+   "covers_10deg": true,
+   "low_q_ok": true
+  },
+  {
+   "option": "2 x Volz DA 26, one per panel",
+   "kg": 0.54,
+   "peak_Nm": 10.0,
+   "hold_deg_50kPa": 8.775137111517369,
+   "covers_6deg": true,
+   "covers_10deg": true,
+   "low_q_ok": true
+  }
+ ],
+ "E_av": 24.845417847778354,
+ "E_need_av": 37.26812677166753,
+ "P_avg": 59.62900283466804,
+ "E_gear": 0.32,
+ "P_eng": 51.800000000000004,
+ "E_eng_flight": 21.583333333333336,
+ "E_start": 2.0555555555555554,
+ "packs": {
+  "3S1P P42A": {
+   "kg": 0.24300000000000005,
+   "Wh_use": 38.88,
+   "Vmin_load": 10.2
+  },
+  "4S1P P42A": {
+   "kg": 0.32000000000000006,
+   "Wh_use": 51.84,
+   "Vmin_load": 13.6
+  },
+  "3S1P P28A": {
+   "kg": 0.16380000000000003,
+   "Wh_use": 27.215999999999998,
+   "Vmin_load": 10.2
+  }
+ },
+ "eng_opts": [
+  {
+   "id": "E2",
+   "name": "Shared bus (F.2 bill): engine ECU and starter on the two avionics 3S1P packs",
+   "mass": 0.6860000000000002,
+   "bill_rows": "Y06 0.504 + Y90 0.200 = 0.704 (P02 deleted)",
+   "need_Wh": 72.01868232722309,
+   "usable_Wh": 38.88,
+   "risk": "HIGH: 3S sags below the 10 V JetCat floor under starter load; ECU current unpublished; single pack must carry engine plus avionics"
+  },
+  {
+   "id": "D",
+   "name": "Dedicated engine pack 4S1P P42A (replaces P02 4S LiPo 0.45 kg); avionics keep 2 x 3S1P",
+   "mass": 0.8060000000000002,
+   "bill_rows": "Y06 0.486 + engine pack 0.320 = 0.806",
+   "need_Wh": 37.26812677166753,
+   "usable_Wh": 38.88,
+   "risk": "LOW: engine on 14.8 V, 45 A cells, starter margin; +0.102 kg over the F.2 bill rows, -0.130 vs P02"
+  },
+  {
+   "id": "D2",
+   "name": "D with backup pack B shrunk to 3S1P P28A (flight-critical return only)",
+   "mass": 0.7268000000000001,
+   "bill_rows": "0.243 + 0.164 + 0.320 = 0.727",
+   "need_Wh": 37.26812677166753,
+   "usable_Wh": 38.88,
+   "risk": "MEDIUM: pack B alone carries servos, FC, air data, RX, FTS for 15 min (about 17 Wh at 1.5x) with FPV and telemetry shed"
+  }
+ ],
+ "harness_total": 0.35649119048031264,
+ "gear_chute_wiring_kg": 0.06515241245098202,
+ "H_rows": [
+  {
+   "id": "H01",
+   "frm": "Pack A/B",
+   "to": "PDB (2 runs)",
+   "length_m": 0.5,
+   "kg": 0.030277591382027538
+  },
+  {
+   "id": "H02",
+   "frm": "PDB",
+   "to": "Servo trunk L (bay to wing root L)",
+   "length_m": 1.7410714285714286,
+   "kg": 0.03436897934523165
+  },
+  {
+   "id": "H03",
+   "frm": "PDB",
+   "to": "Servo trunk R (bay to wing root R)",
+   "length_m": 1.7410714285714286,
+   "kg": 0.03436897934523165
+  },
+  {
+   "id": "H04",
+   "frm": "Wing root L",
+   "to": "Inboard elevon L servo",
+   "length_m": 0.35,
+   "kg": 0.005379211716570791
+  },
+  {
+   "id": "H05",
+   "frm": "Wing root R",
+   "to": "Inboard elevon R servo",
+   "length_m": 0.35,
+   "kg": 0.005379211716570791
+  },
+  {
+   "id": "H06",
+   "frm": "Wing root L",
+   "to": "Outboard elevon L servo",
+   "length_m": 0.45,
+   "kg": 0.006147799524981416
+  },
+  {
+   "id": "H07",
+   "frm": "Wing root R",
+   "to": "Outboard elevon R servo",
+   "length_m": 0.45,
+   "kg": 0.006147799524981416
+  },
+  {
+   "id": "H08",
+   "frm": "FC PWM out",
+   "to": "Wing root L/R (signals)",
+   "length_m": 1.8303571428571428,
+   "kg": 0.019787011388597977
+  },
+  {
+   "id": "H09",
+   "frm": "PDB",
+   "to": "Canard servo",
+   "length_m": 0.55,
+   "kg": 0.008453046983182673
+  },
+  {
+   "id": "H10",
+   "frm": "FC",
+   "to": "Canard shaft angle sensor",
+   "length_m": 0.55,
+   "kg": 0.00392628242108906
+  },
+  {
+   "id": "H11",
+   "frm": "FC CAN1",
+   "to": "Air-data nodes x2 + CAN gyros x2",
+   "length_m": 0.6,
+   "kg": 0.006486278855189192
+  },
+  {
+   "id": "H12",
+   "frm": "FC",
+   "to": "GNSS A and B (UART)",
+   "length_m": 0.35,
+   "kg": 0.0049970867177497125
+  },
+  {
+   "id": "H13",
+   "frm": "FC",
+   "to": "ELRS RX x3 (CRSF/SBUS)",
+   "length_m": 0.4,
+   "kg": 0.006424825779963916
+  },
+  {
+   "id": "H14",
+   "frm": "FC TELEM",
+   "to": "Telemetry radio",
+   "length_m": 0.3,
+   "kg": 0.002141608593321305
+  },
+  {
+   "id": "H15",
+   "frm": "FC",
+   "to": "Engine ECU serial/PWM + kill (aft to engine)",
+   "length_m": 1.5178571428571428,
+   "kg": 0.016408741151520273
+  },
+  {
+   "id": "H16",
+   "frm": "PDB",
+   "to": "FTS board (bay)",
+   "length_m": 0.2,
+   "kg": 0.0023651783996784213
+  },
+  {
+   "id": "H17",
+   "frm": "FTS",
+   "to": "Fuel valve (fuel bay)",
+   "length_m": 0.9,
+   "kg": 0.007430889908570938
+  },
+  {
+   "id": "H18",
+   "frm": "FTS",
+   "to": "Parachute release / pyro (aft, x = 2.63 m)",
+   "length_m": 1.9642857142857146,
+   "kg": 0.049761486277632015
+  },
+  {
+   "id": "H19",
+   "frm": "FC 5 V rail",
+   "to": "Backup receiver / buzzer / status LED",
+   "length_m": 0.4,
+   "kg": 0.0028554781244284075
+  },
+  {
+   "id": "H20",
+   "frm": "PDB",
+   "to": "Two 12 V to 5.3 V BECs",
+   "length_m": 0.25,
+   "kg": 0.004128272171428299
+  },
+  {
+   "id": "H22",
+   "frm": "PDB",
+   "to": "Dorsal FPV air unit: 12 V power",
+   "length_m": 1.0714285714285714,
+   "kg": 0.008846297510203499
+  },
+  {
+   "id": "H23",
+   "frm": "FC SERIAL",
+   "to": "Dorsal FPV air unit: MSP DisplayPort UART",
+   "length_m": 1.0714285714285714,
+   "kg": 0.005736451589253497
+  },
+  {
+   "id": "H21",
+   "frm": "Ground umbilical",
+   "to": "PDB external power + CAN ground link",
+   "length_m": 0.5,
+   "kg": 0.012572682052908176
+  }
+ ],
+ "ROWS": [
+  [
+   "Y01a/Y02a/Y04 servos (3 rows)",
+   0.333,
+   0.332,
+   "4 x HV70 (canard split) = 0.332; single DA 26 canard would be +0.27-0.083*2 more"
+  ],
+  [
+   "Y01b/Y02b outboard DA 15-N",
+   0.06,
+   0.06,
+   "unchanged"
+  ],
+  [
+   "Chute door servo (new in F.2)",
+   0.0,
+   0.03,
+   "DA 15-N-12; check overlap with Y21 hardware 0.094 (if Y21 includes a servo, net 0)"
+  ],
+  [
+   "Y05 hardware",
+   0.04,
+   0.04,
+   "ok"
+  ],
+  [
+   "Y10 flight computer",
+   0.08,
+   0.06,
+   "Cube Orange+ on Mini carrier (unverified, weigh)"
+  ],
+  [
+   "Y12 GNSS pair",
+   0.015,
+   0.015,
+   "2 x SAM-M10Q"
+  ],
+  [
+   "Y13..Y17 air data, probes, RX, antennas, FTS",
+   0.136,
+   0.136,
+   "unchanged"
+  ],
+  [
+   "Y18 BECs",
+   0.004,
+   0.024,
+   "2 x Pololu D24V22F5 about 0.012 each (weigh); bill value 0.004 is too low"
+  ],
+  [
+   "Y19 PDB",
+   0.035,
+   0.045,
+   "ideal diodes, fuses, sense, 2 BECs mounts"
+  ],
+  [
+   "Y06 avionics packs",
+   0.504,
+   0.486,
+   "2 x 3S1P P42A 0.243 each (bill 0.504)"
+  ],
+  [
+   "Y90 engine ECU pack upsizing",
+   0.2,
+   0.32,
+   "option D: dedicated 4S1P P42A 0.320 (replaces Y90 0.200); option E2 keeps 0.200 at HIGH risk"
+  ],
+  [
+   "Y23 canard encoder(s)",
+   0.005,
+   0.008,
+   "one AS5600 board per panel"
+  ],
+  [
+   "Y24 CAN gyros",
+   0.006,
+   0.006,
+   ""
+  ],
+  [
+   "Y07 elevon lead",
+   0.088,
+   0.088,
+   "pending DLM rerun, up to -0.088"
+  ],
+  [
+   "Y92 harness",
+   0.34,
+   0.336,
+   "bottom-up 0.356 kg for avionics (gear and chute wiring in G11)"
+  ],
+  [
+   "FPV (not in F.2 bill)",
+   0.0,
+   0.06,
+   "DJI O4 Air Unit Pro + antennas + dorsal fairing + mounts"
+  ],
+  [
+   "Y94 pod rim",
+   0.12,
+   0.12,
+   "structure thread"
+  ]
+ ],
+ "bill": 1.966,
+ "mine": 2.166,
+ "SAV": [
+  [
+   "A1",
+   "Elevon lead removed by shifting the hinge about 13 mm aft (needs DLM rerun on F.2 geometry, GVT F4)",
+   -0.088,
+   "M",
+   "wing + aeroelastics threads"
+  ],
+  [
+   "A2",
+   "Backup pack B shrunk to 3S1P Molicel P28A (flight-critical return only, 15 min)",
+   -0.07920000000000002,
+   "M",
+   "avionics, BT-06/BT-07"
+  ],
+  [
+   "A3",
+   "Servo trunk 18 AWG to 20 AWG per side (peak 5 A per HV70 for 1 s)",
+   -0.012,
+   "L",
+   "avionics"
+  ],
+  [
+   "A4",
+   "Delete the two outboard elevon servos and horns: inboard-only elevon with 4.4 deg authority (needs roll check)",
+   -0.08,
+   "H",
+   "wing + SAS threads"
+  ],
+  [
+   "A5",
+   "Flight computer Matek H743-WING class (about 0.03 kg) instead of Cube (triple IMU lost; SAS redundancy argument fails)",
+   -0.05,
+   "H",
+   "SAS thread"
+  ],
+  [
+   "A6",
+   "Single ELRS 900 receiver + 2.4 GHz (drop one 900 MHz diversity RX)",
+   -0.0045,
+   "M",
+   "avionics"
+  ],
+  [
+   "A7",
+   "Engine battery: option D instead of E2 costs +0.102; if the BT-11 start-sag test passes keep E2",
+   0.0,
+   "-",
+   "propulsion + avionics"
+  ],
+  [
+   "A8",
+   "Delete FPV entirely (video only needed for Boom track view): saves 0.060 kg and 3.6 Wh; packs could return to 18650 35E (-0.132 kg more)",
+   -0.192,
+   "M",
+   "Benny decision (FPV is a requirement)"
+  ],
+  [
+   "A9",
+   "Pod fairing and dorsal fairing as one moulding with hatch lid: shared fasteners",
+   -0.01,
+   "L",
+   "structure"
+  ]
+ ]
+}

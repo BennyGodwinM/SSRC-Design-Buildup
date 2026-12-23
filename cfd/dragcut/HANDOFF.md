@@ -33,3 +33,11 @@ apt repo https://dl.openfoam.com/repos/deb (key https://dl.openfoam.com/pubkey.g
 
 ## Update 01:10Z
 - gear_d3c +114.6 N (hot spot x 1.90-2.00 m, |y| 0.08-0.15 m, where the bulge meets the swept wing LE x = 1.6745 + 2.04|y|); gear_d3d (queue 13) running, then dc_gear_d3cT (grown tail, d3c fairings, low priority). Compare each gear case with split_dc.py (wing_label_by_x_N / _y_N) against results/splitdc_cv_g2c_g2c_M105_h8_a0_base.json (airframe = body+canard+wing+fin+base).
+
+## Update 01:35Z: how to run another gear case (recipe for a successor)
+1. Check `ls /mnt/project-files/cadasm/g2/oml3d/gear_<x>/` has MAINGEAR_FAIRING_R/L.step (or the single fairing; list the names in CADDIR_GEAR).
+2. In cfd/converge/ext_geom.py add `"cad_gear_<x>": ("/mnt/project-files/cadasm/g2/oml3d/gear_<x>", ("MAINGEAR_FAIRING_R", "MAINGEAR_FAIRING_L"))` to CADDIR_GEAR (the import shifts each part by (0.3, 0, 0.4) mm so the union is watertight); in run.py add `"dc_gear_<x>": ("cad_wing", "cad_canard", "cad_fin", "cad_gear_<x>", "plume")` to CFG.
+3. Build and check the STL is watertight (trimesh `is_watertight`) with ext_geom.build(...) before queueing; no other CPU work while a case runs.
+4. Queue (cfd/dragcut_queue14.sh is the template): `python3 run.py --params params/ssrc1_revG2long.json --tag g2c --alt 8000 --body-csv /mnt/project-files/cadasm/g2/area_curve_G2_long.csv --base-cfg g2c fmap dc_gear_<x> 1.05 0` (about 45 min), then `python3 split_dc.py cv_g2c_dc_gear_<x>_M105_h8_a0 8000 1.05` after the log line shows CD, and compare with results/splitdc_cv_g2c_g2c_M105_h8_a0_base.json (airframe = body+canard+wing+fin+base; bands wing_label_by_x_N and _y_N).
+5. After a container restart: `rm -rf cfd/openfoam/<unfinished case>*` and relaunch the queue (environment, OpenFOAM v2406 and pip packages normally survive; otherwise follow Setup above).
+- Gear results so far (delta over 215.9 N airframe): d3 +75.1, d3c +114.6, d3d +78.5, d3e running, d3f next, grown tail (dc_gear_d3cT) last. Target for the fairing is now about +20 N total (six-DOF drag cliff).

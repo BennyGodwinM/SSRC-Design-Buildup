@@ -21,14 +21,14 @@ if TAIL:   # ABM-1 127 mm module grown tail (same need() as ctx option F, engine
 g.oml = np.interp(g.x, st[:, 0], st[:, 1])          # swap in the CAD skin on the same x grid (tail beyond the skin length keeps the last radius)
 for a in ("r", "R", "radius"):
     if hasattr(g, a) and getattr(g, a, None) is not None and np.shape(getattr(g, a)) == np.shape(g.x): setattr(g, a, g.oml)
-d = os.path.join(O.OUT, ({"c": "gear_d3c_cadskin", "d": "gear_d3d_cadskin", "e": "gear_d3e_cadskin"}.get(os.environ.get("G3_VARIANT"), "gear_d3b_cadskin")) + ("_tail" if TAIL else "")); os.makedirs(d, exist_ok=True)
+d = os.path.join(O.OUT, ({"c": "gear_d3c_cadskin", "d": "gear_d3d_cadskin", "e": "gear_d3e_cadskin", "f": "gear_d3f_cadskin"}.get(os.environ.get("G3_VARIANT"), "gear_d3b_cadskin")) + ("_tail" if TAIL else "")); os.makedirs(d, exist_ok=True)
 O_make = O.make; O.make = lambda var, v: (g, None)
 B = O.build("long"); O.make = O_make
 VAR = os.environ.get("G3_VARIANT", "b")
-if VAR in ("c", "d", "e"):
+if VAR in ("c", "d", "e", "f"):
     from . import geard3c as G3C
 
-for sg, nm in ((1, "R"), (-1, "L")): B["MAINGEAR_FAIRING_"+nm], _ = (G3C.build_side(g, sg, **({"p": {"d": G3C.PD, "e": G3C.PE}[VAR]} if VAR in ("d", "e") else {})) if VAR in ("c", "d", "e") else G3.build_side(g, sg))
+for sg, nm in ((1, "R"), (-1, "L")): B["MAINGEAR_FAIRING_"+nm], _ = (G3C.build_side(g, sg, **({"p": {"d": G3C.PD, "e": G3C.PE, "f": G3C.PF}[VAR]} if VAR in ("d", "e", "f") else {})) if VAR in ("c", "d", "e", "f") else G3.build_side(g, sg))
 B["BODY_OML"].isValid()
 info = {}; asm = cq.Assembly()
 for k, s in B.items():

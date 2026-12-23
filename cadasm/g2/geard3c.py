@@ -21,6 +21,10 @@ def build_side(g, sg, p=PC):
         # common parameter: normalised half-width -> both profiles sampled at 21 points over [-1, 1]
         y = (1-w)*yc_/(p["hf_c"]+p["wb_c"])+w*yb_/(p["hf"]+p["wb"]); wid = (1-w)*(p["hf_c"]+p["wb_c"])+w*(p["hf"]+p["wb"]); y = y*wid
         d = ((1-w)*dc+w*db)*k
+        if "sw_ramp" in p:   # d3f: swept, LE-parallel front: depth ramps up from 0 at x = LE(|y|) - sw_lead over sw_ramp (smoothstep), every point on its own LE-parallel line
+            def _k(xx, yy_):
+                t = np.clip((xx-(1.6745+2.04*abs(yy_)-p["sw_lead"]))/p["sw_ramp"], 0, 1); return max(t*t*(3-2*t), 0.03)
+            d = np.array([dd*_k(x, yc+yy) for yy, dd in zip(y, d)])
         pts = [cq.Vector(x*S, sg*(yc+yy)*S, (zc-dd)*S) for yy, dd in zip(y, d)]
         pts = pts[::-1] if sg < 0 else pts
         ws.append(cq.Wire.makePolygon(pts, close=True))
@@ -31,3 +35,7 @@ PD = dict(PC); PD.update(b_bulge=0.0103, xc1=1.88)   # gear_d3d: 2.0 mm gaps (bu
 # gear_d3e (coordinator 00:39Z, drag-cut CFD: d3c +115 N, d3 +75 N, drag at x 1.90-2.00, |y| 0.08-0.15 where the LE x = 1.6745 + 2.04|y| crosses the bulge): bulge narrowed to the 56 mm wheel footprint (flat half 28 + blend 25 = 53 mm, outer edge y 0.168)
 # and starting aft of LE + 0.03 m at every y it covers (full height from x 2.05 m: LE(0.168) + 0.03 = 2.047); leg cover narrowed (flat 10 + blend 40 = 50 mm half-width) and the cover-to-bulge crossover moved aft (x 1.95-2.05).
 PE = dict(PD); PE.update(hf=0.028, wb=0.025, hf_c=0.010, wb_c=0.040, xc1=1.95, xb0=2.05, xb1=2.14)
+
+# gear_d3f (coordinator 01:21Z, d3d +78.5 N: 80 % at the cover ahead of the LE and the LE crossing): d3e plus cover height 15 -> 10 mm and a swept LE-parallel front: depth is zero at LE(|y|) - 0.10 m and
+# reaches full height 0.12 m later (smoothstep), so no face stands across the flow at the LE. ASSUMED: leg tube 18 mm sits partly proud of the body; the leg fairing MG-112 then carries the cover role ahead of x about 1.75 m.
+PF = dict(PE); PF.update(b_cover=0.010, sw_lead=0.10, sw_ramp=0.12)

@@ -1,0 +1,50 @@
+{
+ "BODY_OML": {
+  "volume_cm3": 55102.70744924503,
+  "valid": true
+ },
+ "WING_R": {
+  "volume_cm3": 1151.007979274614,
+  "valid": true
+ },
+ "WING_L": {
+  "volume_cm3": 1151.007979274614,
+  "valid": true
+ },
+ "CANARD_R": {
+  "volume_cm3": 186.66004544219984,
+  "valid": true
+ },
+ "CANARD_L": {
+  "volume_cm3": 186.66004544219984,
+  "valid": true
+ },
+ "UPFIN_R": {
+  "volume_cm3": 61.83409987970446,
+  "valid": true
+ },
+ "UPFIN_L": {
+  "volume_cm3": 61.834099879704475,
+  "valid": true
+ },
+ "SPINE": {
+  "volume_cm3": 194.83127710769497,
+  "valid": true
+ },
+ "NOSEGEAR_POCKET": {
+  "volume_cm3": 447.4804106695081,
+  "valid": true
+ },
+ "MAINGEAR_FAIRING_R": {
+  "volume_cm3": 307.1963710621463,
+  "valid": true
+ },
+ "MAINGEAR_FAIRING_L": {
+  "volume_cm3": 307.1963710621463,
+  "valid": true
+ },
+ "CHUTE_BLISTER_OPTION_A": {
+  "volume_cm3": 1059.123626766174,
+  "valid": true
+ }
+}

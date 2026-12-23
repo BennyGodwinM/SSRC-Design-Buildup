@@ -91,3 +91,10 @@ The belly centreline hardpoint weighs about 0.253 kg (0.20 to 0.30), so the S52/
 
 ## Allowance for pedestal and housing (07:30Z)
 gear_d3h3 (peak depth 22.1 mm, 23.2 cm2 per side) encloses the oval leg and wheel but the 40 x 40 pedestal and the drive housing are still 3-11 mm outside it, so the booked d3h drag moves from +33 N to **+36 N** (range +21 to +40). Effect on odds is under one point (dash 98 %, joint ex-fuel 56 / 69 %, per attempt 50 / 62 %, bill 23.213 kg unchanged). Replace by the d3h2/d3h3 CFD result (net body, about 08:35Z) and then the true-skin set.
+
+## Flight-code requirements carried into rc8 (six-DOF rc8 results 4, 08:55Z)
+1. Reheat light-off at about M0.95 (not M0.975; hold-and-land at +85 N: M0.975 9/24, M0.95 18/24, M0.93 17/24, M0.90 17/24). A controller requirement; ABM flame hold is best near that Mach, and the dry margin is gone by M0.97. The 0.85 flame prior is the M0.9 value (ABM R3 section C).
+2. Reheat flameout abort rule: on flameout drop to idle and glide-return instead of holding full dry power (current autopilot: 1/8 land because it runs dry after 38 s).
+3. Dead-stick pattern: core dead at dash plus 2 s lands 0/8 with the current autopilot (glide about 4:1 at 75 m/s, stalls about 6 km short); the flight code needs a dead-stick return pattern.
+4. Jam reconfiguration for the single canard servo per panel (rc7 requirement) stays.
+Wing-root d3e at +69 N with light-off M0.90 lands 19/24 (22/24 hold), so even the bad fairing is survivable; d3h3/d3h4 at +25 N or less sits on the flat part of the curve (24/24). Carry these to avionics (G2_RC7_SAS_REQUIREMENTS.md).

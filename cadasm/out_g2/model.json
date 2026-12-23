@@ -258,41 +258,167 @@
    "name": "Inlet lip ring, Al 7075 (CNC knife edge, 50 mm)",
    "group": "INL",
    "material": "AL7075",
-   "mass_kg": 0.1683840496075483,
-   "volume_m3": 5.992314932652964e-05,
+   "mass_kg": 0.03802073518381327,
+   "volume_m3": 1.3530510741570558e-05,
    "status": "DERIVED",
-   "source": "fuselage thread zone 1 note (Al7075 knife-edge lip ring x<0.15 m, sharp-lip 1 mm bevel per Design.r_min)",
-   "layup": "CNC from 7075-T6 bar; wall = OML - gas path",
+   "source": "fuselage thread zone 1 note (Al7075 knife-edge lip ring x<0.15 m, sharp-lip 1 mm bevel per Design.r_min); rc7 gauge: 1.2 mm CNC shell (bill T08 0.040 kg)",
+   "layup": "CNC from 7075-T6 bar, 1.2 mm wall, outside relieved to a 1.0 mm skin-bond land",
    "tol": "lip edge radius 0.05 mm max, +/-0.05 mm on gas-path radius",
    "bom": "T08",
    "bbox": [
     0.0,
-    -0.04304168175866434,
-    -0.04304168175866434,
+    -0.03666482735619432,
+    -0.03666482735619432,
     0.05,
-    0.04304168175866434,
-    0.04304168175866434
+    0.03666482735619432,
+    0.03666482735619432
    ]
   },
   {
    "pid": "INL-102",
-   "name": "Inlet duct liner (throat + diffuser, integrated shell)",
+   "name": "Inlet duct liner = tank inner wall (MR1 integrated shell, 2 plies 0.14 mm)",
    "group": "INL",
    "material": "CFRP",
-   "mass_kg": 0.2396958923040279,
-   "volume_m3": 0.00015464251116388897,
+   "mass_kg": 0.2236471191671468,
+   "volume_m3": 0.0001442884639788044,
    "status": "DERIVED",
-   "source": "master inlet.duct stations (inlet thread PR #27, throat 0.05 m + 2.4 deg diffuser); wall 0.3 mm from BOM S21 (fuel thread assumed 0.6 mm: DISAGREEMENT)",
-   "layup": "[0/90 weave] x 2 = 0.28 mm; stiffener rings at 0.2 m pitch (T10)",
+   "source": "MR1 (technical report lever, -0.25 kg booked on S21); inlet thread PR #27 duct stations; collapse check Windenburg, knock-down 0.8, 1.5 x fuel head at 5 g (cadasm/g2/mr1.py)",
+   "layup": "[0/90 weave 0.14 mm] x 2 = 0.28 mm on the inlet mandrel, fuel-side epoxy skim 0.05 mm (INL-103)",
    "tol": "gas-path radius +/-0.1 mm (CMM on mandrel)",
-   "bom": "S21,T10",
+   "bom": "S21",
    "bbox": [
     0.1499999999999999,
-    -0.0896,
-    -0.0896,
+    -0.08958,
+    -0.08958,
     1.384,
-    0.0896,
-    0.0896
+    0.08958,
+    0.08958
+   ]
+  },
+  {
+   "pid": "INL-103",
+   "name": "MR1 fuel-side sealing skim 0.05 mm (epoxy, brushed on the duct outside)",
+   "group": "INL",
+   "material": "CFRP",
+   "mass_kg": 0.028349026361573337,
+   "volume_m3": 2.5547307028025512e-05,
+   "status": "DERIVED",
+   "source": "MR1: weave is not fuel-tight on its own; 0.05 mm at 1100 kg/m3 (ASSUMED, needs the leak coupon)",
+   "layup": "epoxy skim 0.05 mm, cure 60 C",
+   "tol": "-",
+   "bom": "S21",
+   "bbox": [
+    0.1499999999999999,
+    -0.08963,
+    -0.08963,
+    1.384,
+    0.08963,
+    0.08963
+   ]
+  },
+  {
+   "pid": "INL-104",
+   "name": "MR1 duct omega ring 1 at x=0.274 m (2-ply hat 8 mm flanges, 3 mm high, slotted for fuel crossover)",
+   "group": "INL",
+   "material": "CFRP",
+   "mass_kg": 0.003811980127049701,
+   "volume_m3": 2.45934201745142e-06,
+   "status": "DERIVED",
+   "source": "MR1: supports for the collapse check (bay p_cr >= 1.5 x fuel head at 5 g); notches for fuel crossover not modelled",
+   "layup": "2 plies 0.14 mm 0/90 over a foam mandrel, co-bonded",
+   "tol": "+/-0.2 mm",
+   "bom": "T10",
+   "bbox": [
+    0.25925,
+    -0.04863719509892685,
+    -0.04863719509892685,
+    0.28925,
+    0.04863719509892685,
+    0.04863719509892685
+   ]
+  },
+  {
+   "pid": "INL-105",
+   "name": "MR1 duct omega ring 2 at x=0.558 m (2-ply hat 8 mm flanges, 3 mm high, slotted for fuel crossover)",
+   "group": "INL",
+   "material": "CFRP",
+   "mass_kg": 0.004827705587905382,
+   "volume_m3": 3.1146487663905693e-06,
+   "status": "DERIVED",
+   "source": "MR1: supports for the collapse check (bay p_cr >= 1.5 x fuel head at 5 g); notches for fuel crossover not modelled",
+   "layup": "2 plies 0.14 mm 0/90 over a foam mandrel, co-bonded",
+   "tol": "+/-0.2 mm",
+   "bom": "T10",
+   "bbox": [
+    0.54275,
+    -0.0610533032340635,
+    -0.0610533032340635,
+    0.57275,
+    0.0610533032340635,
+    0.0610533032340635
+   ]
+  },
+  {
+   "pid": "INL-106",
+   "name": "MR1 duct omega ring 3 at x=0.876 m (2-ply hat 8 mm flanges, 3 mm high, slotted for fuel crossover)",
+   "group": "INL",
+   "material": "CFRP",
+   "mass_kg": 0.00596882925380507,
+   "volume_m3": 3.850857583100045e-06,
+   "status": "DERIVED",
+   "source": "MR1: supports for the collapse check (bay p_cr >= 1.5 x fuel head at 5 g); notches for fuel crossover not modelled",
+   "layup": "2 plies 0.14 mm 0/90 over a foam mandrel, co-bonded",
+   "tol": "+/-0.2 mm",
+   "bom": "T10",
+   "bbox": [
+    0.8612499999999998,
+    -0.07500226422538986,
+    -0.07500226422538986,
+    0.8912499999999999,
+    0.07500226422538986,
+    0.07500226422538986
+   ]
+  },
+  {
+   "pid": "INL-107",
+   "name": "MR1 duct omega ring 4 at x=1.195 m (2-ply hat 8 mm flanges, 3 mm high, slotted for fuel crossover)",
+   "group": "INL",
+   "material": "CFRP",
+   "mass_kg": 0.007109952919704422,
+   "volume_m3": 4.587066399809305e-06,
+   "status": "DERIVED",
+   "source": "MR1: supports for the collapse check (bay p_cr >= 1.5 x fuel head at 5 g); notches for fuel crossover not modelled",
+   "layup": "2 plies 0.14 mm 0/90 over a foam mandrel, co-bonded",
+   "tol": "+/-0.2 mm",
+   "bom": "T10",
+   "bbox": [
+    1.17975,
+    -0.08895122521671625,
+    -0.08895122521671625,
+    1.2097499999999999,
+    0.08895122521671625,
+    0.08895122521671625
+   ]
+  },
+  {
+   "pid": "INL-108",
+   "name": "MR1 duct omega ring 5 at x=1.274 m (2-ply hat 8 mm flanges, 3 mm high, slotted for fuel crossover)",
+   "group": "INL",
+   "material": "CFRP",
+   "mass_kg": 0.007392394714531338,
+   "volume_m3": 4.769286912600863e-06,
+   "status": "DERIVED",
+   "source": "MR1: supports for the collapse check (bay p_cr >= 1.5 x fuel head at 5 g); notches for fuel crossover not modelled",
+   "layup": "2 plies 0.14 mm 0/90 over a foam mandrel, co-bonded",
+   "tol": "+/-0.2 mm",
+   "bom": "T10",
+   "bbox": [
+    1.2593750000000001,
+    -0.0924037603766584,
+    -0.0924037603766584,
+    1.289375,
+    0.0924037603766584,
+    0.0924037603766584
    ]
   },
   {
@@ -318,44 +444,44 @@
   },
   {
    "pid": "PRP-102",
-   "name": "Engine mount ring 1 (Ti-6Al-4V, 2 mm web)",
+   "name": "Engine mount hat ring 1 at strap station x=1.582 m (Ti-6Al-4V 0.8 mm, depth 3.1 mm)",
    "group": "PRP",
    "material": "TI64",
-   "mass_kg": 0.013146579083687538,
-   "volume_m3": 2.9676250753245006e-06,
+   "mass_kg": 0.050789110991719705,
+   "volume_m3": 1.1464810607611671e-05,
    "status": "DERIVED",
-   "source": "fuselage thread MR1/MR2 (Ti mount rings), web thickness chosen here to fit the 8 mm engine-bay annulus; mount flexure tabs not defined",
-   "layup": "Ti-6Al-4V sheet 2.0 mm, chem-milled lightening",
+   "source": "JetCat P550-PRO datasheet V1.1: mount straps 12 mm wide at 148 and 238 mm from the front (read by eye); hat ring sized to the free annulus (sheet D-G2-ENG-01)",
+   "layup": "Ti-6Al-4V sheet 0.8 mm formed, flanges bonded inside the skin",
    "tol": "+/-0.1 mm bore",
    "bom": "T02,T03",
    "bbox": [
-    1.493,
-    -0.09628474541681775,
-    -0.09628474541681775,
-    1.4949999999999999,
-    0.09628474541681775,
-    0.09628474541681775
+    1.5699999999999998,
+    -0.09697096664727345,
+    -0.09697096664727345,
+    1.5939999999999999,
+    0.09697096664727345,
+    0.09697096664727345
    ]
   },
   {
    "pid": "PRP-103",
-   "name": "Engine mount ring 2 (Ti-6Al-4V, 2 mm web)",
+   "name": "Engine mount hat ring 2 at strap station x=1.672 m (Ti-6Al-4V 0.8 mm, depth 1.0 mm)",
    "group": "PRP",
    "material": "TI64",
-   "mass_kg": 0.00010393570307760652,
-   "volume_m3": 2.3461783990430367e-08,
+   "mass_kg": 0.048906400357007086,
+   "volume_m3": 1.1039819493681059e-05,
    "status": "DERIVED",
-   "source": "fuselage thread MR1/MR2 (Ti mount rings), web thickness chosen here to fit the 8 mm engine-bay annulus; mount flexure tabs not defined",
-   "layup": "Ti-6Al-4V sheet 2.0 mm, chem-milled lightening",
+   "source": "JetCat P550-PRO datasheet V1.1: mount straps 12 mm wide at 148 and 238 mm from the front (read by eye); hat ring sized to the free annulus (sheet D-G2-ENG-01)",
+   "layup": "Ti-6Al-4V sheet 0.8 mm formed, flanges bonded inside the skin",
    "tol": "+/-0.1 mm bore",
    "bom": "T02,T03",
    "bbox": [
-    1.733,
-    -0.08830050913481427,
-    -0.08830050913481427,
-    1.7349999999999999,
-    0.08830050913481427,
-    0.08830050913481427
+    1.66,
+    -0.09241143652581076,
+    -0.09241143652581076,
+    1.684,
+    0.09241143652581076,
+    0.09241143652581076
    ]
   },
   {
@@ -405,7 +531,7 @@
    "name": "Fuel bladder compartment 1 (0.20 mm TPU film)",
    "group": "FUL",
    "material": "TPU",
-   "mass_kg": 0.1105,
+   "mass_kg": 0.07957378942373818,
    "volume_m3": 0.002240734979310576,
    "status": "DERIVED",
    "source": "fuel thread PR #25 (ft_cad.py): annulus between duct and skin, 4 compartments, 3 mm bulkheads; bag film mass from bottom-up F01 (0.442 kg / 4); fuel not included",
@@ -426,7 +552,7 @@
    "name": "Fuel bladder compartment 2 (0.20 mm TPU film)",
    "group": "FUL",
    "material": "TPU",
-   "mass_kg": 0.1105,
+   "mass_kg": 0.07957378942373818,
    "volume_m3": 0.002134177856656208,
    "status": "DERIVED",
    "source": "fuel thread PR #25 (ft_cad.py): annulus between duct and skin, 4 compartments, 3 mm bulkheads; bag film mass from bottom-up F01 (0.442 kg / 4); fuel not included",
@@ -447,7 +573,7 @@
    "name": "Fuel bladder compartment 3 (0.20 mm TPU film)",
    "group": "FUL",
    "material": "TPU",
-   "mass_kg": 0.1105,
+   "mass_kg": 0.07957378942373818,
    "volume_m3": 0.0021449937786256657,
    "status": "DERIVED",
    "source": "fuel thread PR #25 (ft_cad.py): annulus between duct and skin, 4 compartments, 3 mm bulkheads; bag film mass from bottom-up F01 (0.442 kg / 4); fuel not included",
@@ -468,7 +594,7 @@
    "name": "Fuel bladder compartment 4 (0.20 mm TPU film)",
    "group": "FUL",
    "material": "TPU",
-   "mass_kg": 0.1105,
+   "mass_kg": 0.07957378942373818,
    "volume_m3": 0.001356225914403021,
    "status": "DERIVED",
    "source": "fuel thread PR #25 (ft_cad.py): annulus between duct and skin, 4 compartments, 3 mm bulkheads; bag film mass from bottom-up F01 (0.442 kg / 4); fuel not included",
@@ -636,8 +762,8 @@
    "name": "Wing R rear / panel-nose (62 %c) spar web",
    "group": "WNG",
    "material": "CFRP",
-   "mass_kg": 0.002780001901821557,
-   "volume_m3": 1.7935496140784239e-06,
+   "mass_kg": 0.002828829619214192,
+   "volume_m3": 1.8250513672349625e-06,
    "status": "DEFINED",
    "source": "wingstruct thread spar at xi=0.62",
    "layup": "web 10 plies [45, -45, 0, 0, 0, 0, 0, 0, -45, 45] x 0.125 mm = 1.25 mm",
@@ -699,8 +825,8 @@
    "name": "Wing R rib 3 (y=0.202 m)",
    "group": "WNG",
    "material": "CFRP",
-   "mass_kg": 0.0008325903689983307,
-   "volume_m3": 5.371550767731166e-07,
+   "mass_kg": 0.0008115267990555529,
+   "volume_m3": 5.235656768100341e-07,
    "status": "DEFINED",
    "source": "wingstruct thread rib stations (root rib 3 mm)",
    "layup": "root rib 3.0 mm laminate; others [45, -45, 0, 0, 0, 0, -45, 45] = 1.00 mm",
@@ -708,7 +834,7 @@
    "bom": "S22",
    "bbox": [
     2.15657457668724,
-    0.20149999999999998,
+    0.20149999999999987,
     -0.0038426766365924642,
     2.2300601857596907,
     0.20249999999999999,
@@ -720,8 +846,8 @@
    "name": "Wing R rib 4 (y=0.214 m)",
    "group": "WNG",
    "material": "CFRP",
-   "mass_kg": 0.0006478087479738234,
-   "volume_m3": 4.1794112772504735e-07,
+   "mass_kg": 0.000623008747973825,
+   "volume_m3": 4.019411277250484e-07,
    "status": "DEFINED",
    "source": "wingstruct thread rib stations (root rib 3 mm)",
    "layup": "root rib 3.0 mm laminate; others [45, -45, 0, 0, 0, 0, -45, 45] = 1.00 mm",
@@ -729,7 +855,7 @@
    "bom": "S22",
    "bbox": [
     2.173756394869059,
-    0.2135,
+    0.21349999999999986,
     -0.003351786136323501,
     2.2393874584869633,
     0.2145,
@@ -741,8 +867,8 @@
    "name": "Wing R rib 5 (y=0.228 m)",
    "group": "WNG",
    "material": "CFRP",
-   "mass_kg": 0.00046120827818005826,
-   "volume_m3": 2.975537278581021e-07,
+   "mass_kg": 0.00043640827818006004,
+   "volume_m3": 2.8155372785810324e-07,
    "status": "DEFINED",
    "source": "wingstruct thread rib stations (root rib 3 mm)",
    "layup": "root rib 3.0 mm laminate; others [45, -45, 0, 0, 0, 0, -45, 45] = 1.00 mm",
@@ -750,7 +876,7 @@
    "bom": "S22",
    "bbox": [
     2.193801849414513,
-    0.2275,
+    0.2274999999999999,
     -0.0027790805526763792,
     2.2502692766687815,
     0.2285,
@@ -825,8 +951,8 @@
    "name": "Wing R foam core, torsion box + LE",
    "group": "WNG",
    "material": "ROHACELL71",
-   "mass_kg": 0.009053518790143407,
-   "volume_m3": 0.00012071358386857876,
+   "mass_kg": 0.008929287513318777,
+   "volume_m3": 0.00011905716684425037,
    "status": "DEFINED",
    "source": "wingstruct thread: Rohacell 71 IG-F (75 kg/m3)",
    "layup": "Rohacell 71, hot-wire cut, bonded",
@@ -909,8 +1035,8 @@
    "name": "Pivoting elevon panel R inboard foam",
    "group": "WNG",
    "material": "ROHACELL71",
-   "mass_kg": 0.0044275308952266565,
-   "volume_m3": 5.903374526968875e-05,
+   "mass_kg": 0.004457122583170804,
+   "volume_m3": 5.942830110894406e-05,
    "status": "DEFINED",
    "source": "as skins",
    "layup": "Rohacell 71",
@@ -1140,8 +1266,8 @@
    "name": "Wing L rear / panel-nose (62 %c) spar web",
    "group": "WNG",
    "material": "CFRP",
-   "mass_kg": 0.002780001901821567,
-   "volume_m3": 1.7935496140784302e-06,
+   "mass_kg": 0.0028288296192141966,
+   "volume_m3": 1.8250513672349657e-06,
    "status": "DEFINED",
    "source": "wingstruct thread spar at xi=0.62",
    "layup": "web 10 plies [45, -45, 0, 0, 0, 0, 0, 0, -45, 45] x 0.125 mm = 1.25 mm",
@@ -1203,8 +1329,8 @@
    "name": "Wing L rib 3 (y=0.202 m)",
    "group": "WNG",
    "material": "CFRP",
-   "mass_kg": 0.0008325903689983307,
-   "volume_m3": 5.371550767731166e-07,
+   "mass_kg": 0.0008115267990555529,
+   "volume_m3": 5.235656768100341e-07,
    "status": "DEFINED",
    "source": "wingstruct thread rib stations (root rib 3 mm)",
    "layup": "root rib 3.0 mm laminate; others [45, -45, 0, 0, 0, 0, -45, 45] = 1.00 mm",
@@ -1215,7 +1341,7 @@
     -0.20249999999999999,
     -0.0038426766365924642,
     2.2300601857596907,
-    -0.20149999999999998,
+    -0.20149999999999987,
     0.0038426766365924642
    ]
   },
@@ -1224,8 +1350,8 @@
    "name": "Wing L rib 4 (y=0.214 m)",
    "group": "WNG",
    "material": "CFRP",
-   "mass_kg": 0.0006478087479738234,
-   "volume_m3": 4.1794112772504735e-07,
+   "mass_kg": 0.000623008747973825,
+   "volume_m3": 4.019411277250484e-07,
    "status": "DEFINED",
    "source": "wingstruct thread rib stations (root rib 3 mm)",
    "layup": "root rib 3.0 mm laminate; others [45, -45, 0, 0, 0, 0, -45, 45] = 1.00 mm",
@@ -1236,7 +1362,7 @@
     -0.2145,
     -0.003351786136323501,
     2.2393874584869633,
-    -0.2135,
+    -0.21349999999999986,
     0.003351786136323501
    ]
   },
@@ -1245,8 +1371,8 @@
    "name": "Wing L rib 5 (y=0.228 m)",
    "group": "WNG",
    "material": "CFRP",
-   "mass_kg": 0.00046120827818005826,
-   "volume_m3": 2.975537278581021e-07,
+   "mass_kg": 0.00043640827818006004,
+   "volume_m3": 2.8155372785810324e-07,
    "status": "DEFINED",
    "source": "wingstruct thread rib stations (root rib 3 mm)",
    "layup": "root rib 3.0 mm laminate; others [45, -45, 0, 0, 0, 0, -45, 45] = 1.00 mm",
@@ -1257,7 +1383,7 @@
     -0.2285,
     -0.0027790805526763792,
     2.2502692766687815,
-    -0.2275,
+    -0.2274999999999999,
     0.0027790805526763792
    ]
   },
@@ -1329,8 +1455,8 @@
    "name": "Wing L foam core, torsion box + LE",
    "group": "WNG",
    "material": "ROHACELL71",
-   "mass_kg": 0.009053518493780211,
-   "volume_m3": 0.00012071357991706948,
+   "mass_kg": 0.00892928721918865,
+   "volume_m3": 0.00011905716292251533,
    "status": "DEFINED",
    "source": "wingstruct thread: Rohacell 71 IG-F (75 kg/m3)",
    "layup": "Rohacell 71, hot-wire cut, bonded",
@@ -1413,8 +1539,8 @@
    "name": "Pivoting elevon panel L inboard foam",
    "group": "WNG",
    "material": "ROHACELL71",
-   "mass_kg": 0.004427530895226656,
-   "volume_m3": 5.9033745269688745e-05,
+   "mass_kg": 0.004457122583170803,
+   "volume_m3": 5.942830110894404e-05,
    "status": "DEFINED",
    "source": "as skins",
    "layup": "Rohacell 71",
@@ -1809,42 +1935,42 @@
   },
   {
    "pid": "WNG-511",
-   "name": "Fin-root patch 16 plies (CFRP, aft of 40 % fin chord, y 0.15-0.25 m) L",
+   "name": "Fin-root patch 16 plies (CFRP, aft of 34 % fin chord, y 0.15-0.25 m) L",
    "group": "WNG",
    "material": "CFRP_QI",
-   "mass_kg": 0.03743902771418911,
-   "volume_m3": 2.4154211428509103e-05,
+   "mass_kg": 0.04118293048560808,
+   "volume_m3": 2.6569632571360052e-05,
    "status": "DERIVED",
    "source": "docs/revG/REV_G2_RC6.md: aft-only 16-ply patch from y 0.15 m (+0.044 kg both); extents chosen here",
    "layup": "16 plies x 0.125 mm co-bonded inside the upper skin",
    "tol": "-",
    "bom": "S35",
    "bbox": [
-    2.3060976839496106,
+    2.2941825567886625,
     -0.2513594362117866,
     0.002046862099059775,
-    2.4252489555590926,
+    2.425248955559093,
     -0.15,
     0.004046862099059775
    ]
   },
   {
    "pid": "WNG-521",
-   "name": "Fin-root patch 16 plies (CFRP, aft of 40 % fin chord, y 0.15-0.25 m) R",
+   "name": "Fin-root patch 16 plies (CFRP, aft of 34 % fin chord, y 0.15-0.25 m) R",
    "group": "WNG",
    "material": "CFRP_QI",
-   "mass_kg": 0.03743902771418911,
-   "volume_m3": 2.4154211428509103e-05,
+   "mass_kg": 0.04118293048560808,
+   "volume_m3": 2.6569632571360052e-05,
    "status": "DERIVED",
    "source": "docs/revG/REV_G2_RC6.md: aft-only 16-ply patch from y 0.15 m (+0.044 kg both); extents chosen here",
    "layup": "16 plies x 0.125 mm co-bonded inside the upper skin",
    "tol": "-",
    "bom": "S35",
    "bbox": [
-    2.3060976839496106,
+    2.2941825567886625,
     0.15000000000000002,
     0.002046862099059775,
-    2.4252489555590926,
+    2.425248955559093,
     0.2513594362117866,
     0.004046862099059775
    ]
@@ -1855,19 +1981,19 @@
    "group": "GER",
    "material": "AL7075",
    "mass_kg": 0.0415,
-   "volume_m3": 4.5804420889318444e-05,
+   "volume_m3": 4.5804420889318376e-05,
    "status": "DEFINED",
    "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-101; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
    "layup": "lathe/tube stock, 7075-T6 (gear review: keep 18 x 1.5, strut load 625 N, bending about 100 N.m); two guide bushings spac",
    "tol": "see sheet",
    "bom": "G-d3",
    "bbox": [
-    1.7545256025250981,
-    0.07381923341816093,
-    -0.038468170427561336,
-    1.9354087741978656,
-    0.10844699151534076,
-    -0.009176078112936078
+    1.7488439249541576,
+    0.08109398863333868,
+    -0.047040503445677895,
+    1.9297018091950209,
+    0.11234007505466057,
+    -0.012013363202532134
    ]
   },
   {
@@ -1876,19 +2002,19 @@
    "group": "GER",
    "material": "AL7075",
    "mass_kg": 0.0415,
-   "volume_m3": 4.580442088931888e-05,
+   "volume_m3": 4.5804420889319284e-05,
    "status": "DEFINED",
    "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-101; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
    "layup": "lathe/tube stock, 7075-T6 (gear review: keep 18 x 1.5, strut load 625 N, bending about 100 N.m); two guide bushings spac",
    "tol": "see sheet",
    "bom": "G-d3",
    "bbox": [
-    1.6819047679282473,
-    0.06615412094837654,
-    -0.33953378921026106,
-    1.8195856547382694,
-    0.09466376509423562,
-    -0.1976409374566946
+    1.6819877230311966,
+    0.0754775594669536,
+    -0.3463260374189101,
+    1.82349381455591,
+    0.10223158377716278,
+    -0.2081193459326887
    ]
   },
   {
@@ -1897,19 +2023,19 @@
    "group": "GER",
    "material": "AL7075",
    "mass_kg": 0.038,
-   "volume_m3": 1.7815882064717604e-05,
+   "volume_m3": 1.781588206471764e-05,
    "status": "DEFINED",
    "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-102; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
    "layup": "turned in workshop",
    "tol": "see sheet",
    "bom": "G-d3",
    "bbox": [
-    1.9138529169905198,
-    0.0916555705678699,
-    -0.02540498660671338,
-    2.0717320069675287,
-    0.11822354807523137,
-    -0.0035152745270823687
+    1.908041632857834,
+    0.09590379804669671,
+    -0.0288464127085633,
+    2.065867667753963,
+    0.11950636008331365,
+    -0.0019281229117218785
    ]
   },
   {
@@ -1918,19 +2044,19 @@
    "group": "GER",
    "material": "AL7075",
    "mass_kg": 0.038,
-   "volume_m3": 1.7815882064717573e-05,
+   "volume_m3": 1.7815882064717746e-05,
    "status": "DEFINED",
    "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-102; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
    "layup": "turned in workshop",
    "tol": "see sheet",
    "bom": "G-d3",
    "bbox": [
-    1.7949128265300998,
-    0.07851833514394145,
-    -0.43629813119376404,
-    1.9126979827748734,
-    0.09972228894608809,
-    -0.31472967610273805
+    1.7987005908595362,
+    0.08627437276413655,
+    -0.4398923678613319,
+    1.9199213111282787,
+    0.10593991866765654,
+    -0.3216353455500523
    ]
   },
   {
@@ -1939,19 +2065,19 @@
    "group": "GER",
    "material": "AL7075",
    "mass_kg": 0.025,
-   "volume_m3": 1.5000000000000027e-05,
+   "volume_m3": 1.4999999999999904e-05,
    "status": "DEFINED",
    "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-103; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
    "layup": "7075 machined; pin 5 mm hardened steel double shear",
    "tol": "see sheet",
    "bom": "G-d3",
    "bbox": [
-    2.0541549787663627,
-    0.09525528992839304,
-    -0.024527246946889927,
-    2.087963440995046,
-    0.1292435979727252,
-    0.0055204841358593056
+    2.048117307403262,
+    0.09646971844987087,
+    -0.022542800639760316,
+    2.0821735457668624,
+    0.13057578052174046,
+    0.006740882476705821
    ]
   },
   {
@@ -1960,19 +2086,19 @@
    "group": "GER",
    "material": "AL7075",
    "mass_kg": 0.025,
-   "volume_m3": 1.500000000000004e-05,
+   "volume_m3": 1.4999999999999973e-05,
    "status": "DEFINED",
    "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-103; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
    "layup": "7075 machined; pin 5 mm hardened steel double shear",
    "tol": "see sheet",
    "bom": "G-d3",
    "bbox": [
-    1.8914668507854848,
-    0.07673843105685248,
-    -0.4471505010318773,
-    1.9252753130141678,
-    0.11072673910118468,
-    -0.41710276994912804
+    1.8987068882673723,
+    0.08289402225694743,
+    -0.4502260281204392,
+    1.9327631266309733,
+    0.11700008432881714,
+    -0.4209423450039731
    ]
   },
   {
@@ -1981,19 +2107,19 @@
    "group": "GER",
    "material": "VENDOR",
    "mass_kg": 0.065,
-   "volume_m3": 3.926990816987259e-05,
+   "volume_m3": 3.9269908169872244e-05,
    "status": "ENVELOPE",
    "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-104; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
    "layup": "JP Hobby JP50MMWBS 50 mm wheel with brake, test 36,800 rpm (rating unpublished)",
    "tol": "see sheet",
    "bom": "G-d3",
    "bbox": [
-    2.0640096546887077,
-    0.08871792745249032,
-    -0.026601046870288088,
-    2.1178564940532776,
-    0.13949328172020983,
-    0.010111566654665925
+    2.058100914182388,
+    0.08971168750809627,
+    -0.023711572072299757,
+    2.111899085817612,
+    0.1402883124919035,
+    0.011711572072299926
    ]
   },
   {
@@ -2002,19 +2128,19 @@
    "group": "GER",
    "material": "VENDOR",
    "mass_kg": 0.065,
-   "volume_m3": 3.9269908169872366e-05,
+   "volume_m3": 3.926990816987237e-05,
    "status": "ENVELOPE",
    "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-104; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
    "layup": "JP Hobby JP50MMWBS 50 mm wheel with brake, test 36,800 rpm (rating unpublished)",
    "tol": "see sheet",
    "bom": "G-d3",
    "bbox": [
-    1.8953032382380932,
-    0.06951607822777892,
-    -0.46485831610234923,
-    1.9491500776026633,
-    0.12029143249549842,
-    -0.42814570257739526
+    1.9031633861301693,
+    0.07563378837706981,
+    -0.4672159972555493,
+    1.9569615577653936,
+    0.12621041336087702,
+    -0.4317928531109496
    ]
   },
   {
@@ -2023,7 +2149,7 @@
    "group": "GER",
    "material": "VENDOR",
    "mass_kg": 0.045,
-   "volume_m3": 1.7279999999997134e-05,
+   "volume_m3": 1.727999999999348e-05,
    "status": "ENVELOPE",
    "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-105; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
    "layup": "KST X10 Pro 25 g, 10.5 kg.cm at 7.4 V (gear thread); crank + toggle about 4:1 deployed end, 1.7:1 mid-travel; toggle 0.0",
@@ -2031,11 +2157,11 @@
    "bom": "G-d3",
    "bbox": [
     1.68,
-    0.07910823947470899,
-    -0.05901295922781358,
+    0.0857107135067199,
+    -0.06189781008746,
     1.72,
-    0.10451823591460307,
-    -0.02121984332648868
+    0.11112070994661452,
+    -0.024104694186137428
    ]
   },
   {
@@ -2044,7 +2170,7 @@
    "group": "GER",
    "material": "VENDOR",
    "mass_kg": 0.045,
-   "volume_m3": 1.7280000000002982e-05,
+   "volume_m3": 1.727999999996524e-05,
    "status": "ENVELOPE",
    "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-105; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
    "layup": "KST X10 Pro 25 g, 10.5 kg.cm at 7.4 V (gear thread); crank + toggle about 4:1 deployed end, 1.7:1 mid-travel; toggle 0.0",
@@ -2052,11 +2178,11 @@
    "bom": "G-d3",
    "bbox": [
     1.68,
-    -0.10451823591460178,
-    -0.05901295922781431,
+    -0.11112070994661293,
+    -0.06189781008746,
     1.72,
-    -0.0791082394747,
-    -0.021219843326488304
+    -0.08571071350671822,
+    -0.024104694186139364
    ]
   },
   {
@@ -2065,19 +2191,19 @@
    "group": "GER",
    "material": "AL7075",
    "mass_kg": 0.02,
-   "volume_m3": 1.4074335088080904e-05,
+   "volume_m3": 1.4074335088080902e-05,
    "status": "DEFINED",
    "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-112; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
    "layup": "foam core + 1 ply glass, snaps on the oleo tube; cuts 150 kt extension air torque 3.6 -> 1.5 N.m",
    "tol": "see sheet",
    "bom": "G-d3",
    "bbox": [
-    1.765023199009185,
-    0.07972573383945773,
-    -0.0328487607133012,
-    2.044154364655241,
-    0.11367745490882564,
-    -0.007243640040921984
+    1.7593730793022886,
+    0.08681895605453482,
+    -0.04111266043003421,
+    2.0383000953362487,
+    0.11547861071867024,
+    -0.006535451728971438
    ]
   },
   {
@@ -2086,19 +2212,19 @@
    "group": "GER",
    "material": "AL7075",
    "mass_kg": 0.02,
-   "volume_m3": 1.4074335088080477e-05,
+   "volume_m3": 1.4074335088080204e-05,
    "status": "DEFINED",
    "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-112; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
    "layup": "foam core + 1 ply glass, snaps on the oleo tube; cuts 150 kt extension air torque 3.6 -> 1.5 N.m",
    "tol": "see sheet",
    "bom": "G-d3",
    "bbox": [
-    1.6924383066676634,
-    0.07173112597842038,
-    -0.41512209896203944,
-    1.892185572122051,
-    0.09611378175996532,
-    -0.2083048708006849
+    1.6926400416796787,
+    0.08095913773348785,
+    -0.419297198751673,
+    1.8988062828989543,
+    0.10260029096722781,
+    -0.21866961632574078
    ]
   },
   {
@@ -2107,19 +2233,19 @@
    "group": "GER",
    "material": "AL7075",
    "mass_kg": 0.055,
-   "volume_m3": 1.9909843442133287e-05,
+   "volume_m3": 1.990984344213333e-05,
    "status": "DEFINED",
    "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-111; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
    "layup": "O-rings/PTFE seals COTS, Schrader-type 1.0 mm valve, torque link 2 mm 7075 plate; 0.055 each side (0.11 pair per gear th",
    "tol": "see sheet",
    "bom": "G-d3",
    "bbox": [
-    1.7647428668896747,
-    0.077236523787511,
-    -0.03534380524598159,
-    1.9152545775880707,
-    0.10410162082760352,
-    -0.012929763943311409
+    1.7590721454819134,
+    0.08432578497223983,
+    -0.04360134216745311,
+    1.9095463019597105,
+    0.10836965345817169,
+    -0.016403004021468836
    ]
   },
   {
@@ -2128,19 +2254,19 @@
    "group": "GER",
    "material": "AL7075",
    "mass_kg": 0.055,
-   "volume_m3": 1.9909843442130342e-05,
+   "volume_m3": 1.9909843442130366e-05,
    "status": "DEFINED",
    "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-111; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
    "layup": "O-rings/PTFE seals COTS, Schrader-type 1.0 mm valve, torque link 2 mm 7075 plate; 0.055 each side (0.11 pair per gear th",
    "tol": "see sheet",
    "bom": "G-d3",
    "bbox": [
-    1.6906354313030605,
-    0.06923541603380803,
-    -0.3234202921511992,
-    1.8039272033531144,
-    0.09099688486700316,
-    -0.20656674759099267
+    1.6908957484800513,
+    0.07846211049399862,
+    -0.33061072325656427,
+    1.8074220568576738,
+    0.09875950896158264,
+    -0.21687454078443838
    ]
   },
   {
@@ -2149,19 +2275,19 @@
    "group": "GER",
    "material": "AL7075",
    "mass_kg": 0.04,
-   "volume_m3": 8.042477193187326e-06,
+   "volume_m3": 8.042477193187477e-06,
    "status": "DEFINED",
    "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-106; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
-   "layup": "booked by structure thread",
+   "layup": "booked by structure thread; offset 20 mm OUTBOARD of the leg axis (was 20 mm aft: the stowed pose then hit the casing, 5",
    "tol": "see sheet",
    "bom": "G-d3",
    "bbox": [
-    1.7428319728196706,
-    0.05808231307113536,
-    -0.03234837637091527,
-    1.9027199515241406,
-    0.08089707032473413,
-    -0.014295103484716045
+    1.7461115921874835,
+    0.08594076507782492,
+    -0.024141090780369398,
+    1.9059111677319407,
+    0.10573691665576884,
+    -0.0009696365684210518
    ]
   },
   {
@@ -2170,19 +2296,19 @@
    "group": "GER",
    "material": "AL7075",
    "mass_kg": 0.04,
-   "volume_m3": 8.042477193186657e-06,
+   "volume_m3": 8.042477193186508e-06,
    "status": "DEFINED",
    "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-106; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
-   "layup": "booked by structure thread",
+   "layup": "booked by structure thread; offset 20 mm OUTBOARD of the leg axis (was 20 mm aft: the stowed pose then hit the casing, 5",
    "tol": "see sheet",
    "bom": "G-d3",
    "bbox": [
-    1.6762653689478613,
-    0.05077269556326637,
-    -0.3127354563767456,
-    1.7928791782789402,
-    0.0681283296480512,
-    -0.19217047131128853
+    1.671719490880993,
+    0.0793850306198982,
+    -0.34072805713596593,
+    1.7919209451086093,
+    0.09517589839605456,
+    -0.223621906435969
    ]
   },
   {
@@ -2191,19 +2317,19 @@
    "group": "GER",
    "material": "AL7075",
    "mass_kg": 0.012,
-   "volume_m3": 1.4400000000000044e-06,
+   "volume_m3": 1.4400000000000144e-06,
    "status": "DEFINED",
    "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-107; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
    "layup": "COTS micro limit switch; pawl machined",
    "tol": "see sheet",
    "bom": "G-d3",
    "bbox": [
-    2.0394896219795937,
-    0.10170543975520469,
-    -0.01873268283216678,
-    2.052944136556092,
-    0.11815304655593559,
-    -0.003420683223074627
+    2.0335852349971355,
+    0.10346937672696845,
+    -0.017818565135016017,
+    2.047069184635631,
+    0.11988299595865692,
+    -0.0027357507318095733
    ]
   },
   {
@@ -2212,19 +2338,19 @@
    "group": "GER",
    "material": "AL7075",
    "mass_kg": 0.012,
-   "volume_m3": 1.4400000000000112e-06,
+   "volume_m3": 1.4400000000000332e-06,
    "status": "DEFINED",
    "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-107; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
    "layup": "COTS micro limit switch; pawl machined",
    "tol": "see sheet",
    "bom": "G-d3",
    "bbox": [
-    1.8843243545858546,
-    0.08404481882512409,
-    -0.4218134179833934,
-    1.897778869162353,
-    0.10049242562585511,
-    -0.40650141837430126
+    1.8910837020066285,
+    0.0905214342066715,
+    -0.4257252954875641,
+    1.9045676516451235,
+    0.10693505343836004,
+    -0.4106424810843576
    ]
   },
   {
@@ -2275,7 +2401,7 @@
    "group": "GER",
    "material": "AL7075",
    "mass_kg": 0.003,
-   "volume_m3": 2.920957838861903e-06,
+   "volume_m3": 3.7703303660277577e-06,
    "status": "DEFINED",
    "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-109; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
    "layup": "sandwich 1.6 mm",
@@ -2284,10 +2410,10 @@
    "bbox": [
     1.7319999,
     0.076830679272005,
-    -0.04865872556234676,
+    -0.06088580163541742,
     1.7720001,
-    0.09147690920358298,
-    1e-07
+    0.09848540363378,
+    1.0000000003295974e-07
    ]
   },
   {
@@ -2296,7 +2422,7 @@
    "group": "GER",
    "material": "AL7075",
    "mass_kg": 0.003,
-   "volume_m3": 2.92095821587023e-06,
+   "volume_m3": 3.7703302548353964e-06,
    "status": "DEFINED",
    "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-109; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
    "layup": "sandwich 1.6 mm",
@@ -2304,11 +2430,11 @@
    "bom": "G-d3",
    "bbox": [
     1.7319999,
-    -0.09147690920358098,
-    -0.04865872556234676,
-    1.7720001000000003,
+    -0.09848540363377996,
+    -0.06088580163541742,
+    1.7720001,
     -0.076830679272,
-    1e-07
+    1.0000000003295974e-07
    ]
   },
   {
@@ -2317,19 +2443,19 @@
    "group": "GER",
    "material": "AL7075",
    "mass_kg": 0.005,
-   "volume_m3": 1.920000000000018e-06,
+   "volume_m3": 1.9200000000000007e-06,
    "status": "DEFINED",
    "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-113; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
    "layup": "gear review: over-centre toggle alone is not enough; 4340 block + 2 x M2, adds +0.005 kg",
    "tol": "see sheet",
    "bom": "G-d3",
    "bbox": [
-    2.0236001526400935,
-    0.0996790250601441,
-    -0.020071037331423326,
-    2.0390228091603615,
-    0.11739522029778392,
-    -0.003970290670456943
+    2.017691690416217,
+    0.10171233649735603,
+    -0.01960528443034211,
+    2.0331808690943554,
+    0.1194241604174486,
+    -0.003800470058848062
    ]
   },
   {
@@ -2338,19 +2464,19 @@
    "group": "GER",
    "material": "AL7075",
    "mass_kg": 0.005,
-   "volume_m3": 1.919999999999992e-06,
+   "volume_m3": 1.9200000000000113e-06,
    "status": "DEFINED",
    "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-113; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
    "layup": "gear review: over-centre toggle alone is not enough; 4340 block + 2 x M2, adds +0.005 kg",
    "tol": "see sheet",
    "bom": "G-d3",
    "bbox": [
-    1.8729486015986454,
-    0.0825321468949403,
-    -0.4114262611223749,
-    1.8883712581189132,
-    0.10024834213258016,
-    -0.3953255144614085
+    1.8793354891129463,
+    0.0891410461806358,
+    -0.41564611650599287,
+    1.8948246677910845,
+    0.10685287010072811,
+    -0.39984130213449876
    ]
   },
   {
@@ -2359,7 +2485,7 @@
    "group": "GER",
    "material": "AL7075",
    "mass_kg": 0.01,
-   "volume_m3": 1.0351772232926825e-05,
+   "volume_m3": 1.1729288068763578e-05,
    "status": "DEFINED",
    "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-114; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
    "layup": "gear review +0.010 kg: 3 plies CFRP bonded under the saddle; curved shell inside the CAD skin",
@@ -2368,9 +2494,9 @@
    "bbox": [
     1.6899998999999999,
     0.049330679272005004,
-    -0.07706654747237893,
-    1.7900001,
-    0.09255187068961701,
+    -0.08555002641991359,
+    1.7900001000000003,
+    0.0996001,
     1e-07
    ]
   },
@@ -2380,7 +2506,7 @@
    "group": "GER",
    "material": "AL7075",
    "mass_kg": 0.01,
-   "volume_m3": 1.0351774056269576e-05,
+   "volume_m3": 1.1729286056661086e-05,
    "status": "DEFINED",
    "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-114; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
    "layup": "gear review +0.010 kg: 3 plies CFRP bonded under the saddle; curved shell inside the CAD skin",
@@ -2388,9 +2514,9 @@
    "bom": "G-d3",
    "bbox": [
     1.6899998999999999,
-    -0.09255187068961701,
-    -0.07706654747237893,
-    1.7900001,
+    -0.0996001,
+    -0.08555002641991359,
+    1.7900001000000003,
     -0.049330679272,
     1e-07
    ]
@@ -2422,19 +2548,19 @@
    "group": "GER",
    "material": "VENDOR",
    "mass_kg": 0.006,
-   "volume_m3": 2.3856469213223027e-05,
+   "volume_m3": 2.3856469213222963e-05,
    "status": "ENVELOPE",
    "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-116; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
    "layup": "gear review: leg axis tilt 27 deg, side load 258 N ultimate; breakout test < 5 N; spacing 0.135 m in the 0.18 m tube",
    "tol": "see sheet",
    "bom": "G-d3",
    "bbox": [
-    1.7596622679192844,
-    0.07577679960753543,
-    -0.036656483383460704,
-    1.8954928459456828,
-    0.10324114421257784,
-    -0.013190387427969207
+    1.753988128600009,
+    0.08295920391052422,
+    -0.045072054632785116,
+    1.8898121020730199,
+    0.10788967137688034,
+    -0.017308490408051325
    ]
   },
   {
@@ -2443,19 +2569,19 @@
    "group": "GER",
    "material": "VENDOR",
    "mass_kg": 0.006,
-   "volume_m3": 2.385646921322217e-05,
+   "volume_m3": 2.3856469213221875e-05,
    "status": "ENVELOPE",
    "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-116; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
    "layup": "gear review: leg axis tilt 27 deg, side load 258 N ultimate; breakout test < 5 N; spacing 0.135 m in the 0.18 m tube",
    "tol": "see sheet",
    "bom": "G-d3",
    "bbox": [
-    1.686450387152061,
-    0.0679443394850583,
-    -0.30974016758583484,
-    1.7907927774784607,
-    0.09082399856221005,
-    -0.20227765484477062
+    1.686616165075523,
+    0.07721953770393052,
+    -0.3174085148521683,
+    1.7937923096389765,
+    0.09878327228126878,
+    -0.21267645091265577
    ]
   },
   {
@@ -2505,20 +2631,20 @@
    "name": "gear_d3 MG-110 Ti saddle (bonded, bolts secondary) (R)",
    "group": "GER",
    "material": "AL7075",
-   "mass_kg": 0.0304,
-   "volume_m3": 5.956789524703223e-06,
+   "mass_kg": 0.047299999999999995,
+   "volume_m3": 9.770341554162821e-06,
    "status": "DEFINED",
    "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-110; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
-   "layup": "per structure BUILD_STRUCTURE 10.13; mass booked there; Ti-6Al-4V saddle 100 x 80 mm, 15 mm corner radii, 1.0 mm core 70",
+   "layup": "per structure BUILD_STRUCTURE 10.13; mass booked there; Ti-6Al-4V saddle 100 x 80 mm, 15 mm corner radii, 1.5 mm core 70",
    "tol": "see sheet",
    "bom": "G-d3",
    "bbox": [
     1.6899998999999999,
     0.049330679272005004,
-    -0.07742272041990744,
-    1.7900001,
-    0.092851870689617,
-    1.0000000001659696e-07
+    -0.08589634148523487,
+    1.7900001000000003,
+    0.10019859288429994,
+    1e-07
    ]
   },
   {
@@ -2526,20 +2652,20 @@
    "name": "gear_d3 MG-110 Ti saddle (bonded, bolts secondary) (L)",
    "group": "GER",
    "material": "AL7075",
-   "mass_kg": 0.0304,
-   "volume_m3": 5.956785033494172e-06,
+   "mass_kg": 0.047299999999999995,
+   "volume_m3": 9.770343193844567e-06,
    "status": "DEFINED",
    "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-110; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
-   "layup": "per structure BUILD_STRUCTURE 10.13; mass booked there; Ti-6Al-4V saddle 100 x 80 mm, 15 mm corner radii, 1.0 mm core 70",
+   "layup": "per structure BUILD_STRUCTURE 10.13; mass booked there; Ti-6Al-4V saddle 100 x 80 mm, 15 mm corner radii, 1.5 mm core 70",
    "tol": "see sheet",
    "bom": "G-d3",
    "bbox": [
     1.6899998999999999,
-    -0.092851870689617,
-    -0.07742272041990744,
+    -0.10019859288429965,
+    -0.08589634148523487,
     1.7900001000000003,
     -0.049330679272,
-    1.0000000001659696e-07
+    1e-07
    ]
   },
   {
@@ -2991,7 +3117,7 @@
    "mass_kg": 0.025,
    "volume_m3": 1.0050000000000016e-05,
    "status": "ENVELOPE",
-   "source": "avionics_f/G2_AVIONICS_FIRM.md (X10 Pro 25 g, 1.13 N.m at 8.4 V); bay at x 2.170 m y 0.150 m (G2 round 2 item 4)",
+   "source": "avionics_f/G2_AVIONICS_FIRM.md (X10 Pro 25 g, 1.13 N.m at 8.4 V); bay at x 2.170 m y 0.150 m (G2 round 3 item 2)",
    "layup": "COTS",
    "tol": "-",
    "bom": "SV-E",
@@ -3052,18 +3178,18 @@
    "group": "AVN",
    "material": "VENDOR",
    "mass_kg": 0.025,
-   "volume_m3": 1.005000000000002e-05,
+   "volume_m3": 1.0050000000000016e-05,
    "status": "ENVELOPE",
-   "source": "avionics_f/G2_AVIONICS_FIRM.md (X10 Pro 25 g, 1.13 N.m at 8.4 V); bay at x 2.197 m y 0.185 m (G2 round 2 item 4)",
+   "source": "avionics_f/G2_AVIONICS_FIRM.md (X10 Pro 25 g, 1.13 N.m at 8.4 V); bay at x 2.133 m y 0.150 m (G2 round 3 item 2)",
    "layup": "COTS",
    "tol": "-",
    "bom": "SV-E",
    "bbox": [
-    2.180346549396054,
-    0.16999999999999998,
+    2.1166420039415086,
+    0.135,
     -0.005,
-    2.213846549396054,
-    0.2,
+    2.1501420039415087,
+    0.165,
     0.005
    ]
   },
@@ -3073,39 +3199,81 @@
    "group": "AVN",
    "material": "CFRP_QI",
    "mass_kg": 0.002,
-   "volume_m3": 3.0270999999999485e-06,
+   "volume_m3": 3.0270999999999435e-06,
    "status": "DEFINED",
    "source": "G2 round 2 item 4",
    "layup": "2 plies +/-45 woven, 0.25 mm, 5 mm flanges",
    "tol": "+/-0.2 mm",
    "bom": "SV-E",
    "bbox": [
-    2.179346549396054,
-    0.16899999999999998,
+    2.1156420039415087,
+    0.134,
     -0.0058,
-    2.214846549396054,
-    0.201,
+    2.1511420039415086,
+    0.166,
     0.0058
    ]
   },
   {
-   "pid": "AVN-PROR",
-   "name": "Elevon pushrod 1.5 mm CFRP/steel, 38 mm, through a 4 x 6 mm slot in the rear spar web, clevis to the panel horn",
+   "pid": "AVN-PRSR",
+   "name": "Outboard elevon spanwise rod 1.5 mm, 65 mm, inside the torsion box through rib holes y 0.202/0.214/0.228 (never through the fin)",
    "group": "AVN",
    "material": "STEEL",
-   "mass_kg": 0.002,
-   "volume_m3": 8.634146227005916e-08,
+   "mass_kg": 0.0015,
+   "volume_m3": 1.462500000000038e-07,
    "status": "DEFINED",
-   "source": "G2 round 2 item 4",
-   "layup": "1.5 mm steel rod + 2 clevis (COTS)",
+   "source": "G2 round 3 item 2; REPORT_ELEVON_SERVO.md",
+   "layup": "1.5 mm steel rod, 2 ball links (COTS)",
    "tol": "-",
    "bom": "SV-E",
    "bbox": [
-    2.2128465493960543,
-    0.18425,
+    2.2279128357689197,
+    0.16899999999999998,
     -0.00075,
-    2.2512205326271917,
-    0.18575,
+    2.22941283576892,
+    0.23400000000000004,
+    0.00075
+   ]
+  },
+  {
+   "pid": "AVN-BCRR",
+   "name": "Outboard elevon bellcrank (vertical axis, 2.5 mm Al 7075 plate, 1:1) R, in the box between ribs y 0.228 and 0.240",
+   "group": "AVN",
+   "material": "AL7075",
+   "mass_kg": 0.001376900000000016,
+   "volume_m3": 4.900000000000057e-07,
+   "status": "DEFINED",
+   "source": "G2 round 3 item 2: inner height 4.7 mm at y 0.234, plate 2.5 mm",
+   "layup": "waterjet/mill from 2.5 mm 7075-T6 plate, 3 mm pivot bushing",
+   "tol": "+/-0.05 mm on pivot and ball-link holes",
+   "bom": "SV-E",
+   "bbox": [
+    2.2216628357689197,
+    0.227,
+    -0.00125,
+    2.23566283576892,
+    0.24100000000000002,
+    0.00125
+   ]
+  },
+  {
+   "pid": "AVN-PRCR",
+   "name": "Outboard elevon chordwise rod 1.5 mm, 59 mm, through a 4 x 6 mm slot in the rear spar web at y 0.2475, clevis to the panel horn",
+   "group": "AVN",
+   "material": "STEEL",
+   "mass_kg": 0.001,
+   "volume_m3": 1.3166532929474876e-07,
+   "status": "DEFINED",
+   "source": "G2 round 3 item 2",
+   "layup": "1.5 mm steel rod + clevis (COTS)",
+   "tol": "-",
+   "bom": "SV-E",
+   "bbox": [
+    2.22666283576892,
+    0.24675,
+    -0.00075,
+    2.2851807598999194,
+    0.24825,
     0.00075
    ]
   },
@@ -3138,7 +3306,7 @@
    "mass_kg": 0.025,
    "volume_m3": 1.0050000000000016e-05,
    "status": "ENVELOPE",
-   "source": "avionics_f/G2_AVIONICS_FIRM.md (X10 Pro 25 g, 1.13 N.m at 8.4 V); bay at x 2.170 m y 0.150 m (G2 round 2 item 4)",
+   "source": "avionics_f/G2_AVIONICS_FIRM.md (X10 Pro 25 g, 1.13 N.m at 8.4 V); bay at x 2.170 m y 0.150 m (G2 round 3 item 2)",
    "layup": "COTS",
    "tol": "-",
    "bom": "SV-E",
@@ -3199,18 +3367,18 @@
    "group": "AVN",
    "material": "VENDOR",
    "mass_kg": 0.025,
-   "volume_m3": 1.005000000000002e-05,
+   "volume_m3": 1.0050000000000016e-05,
    "status": "ENVELOPE",
-   "source": "avionics_f/G2_AVIONICS_FIRM.md (X10 Pro 25 g, 1.13 N.m at 8.4 V); bay at x 2.197 m y 0.185 m (G2 round 2 item 4)",
+   "source": "avionics_f/G2_AVIONICS_FIRM.md (X10 Pro 25 g, 1.13 N.m at 8.4 V); bay at x 2.133 m y 0.150 m (G2 round 3 item 2)",
    "layup": "COTS",
    "tol": "-",
    "bom": "SV-E",
    "bbox": [
-    2.180346549396054,
-    -0.2,
+    2.1166420039415086,
+    -0.16499999999999998,
     -0.005,
-    2.213846549396054,
-    -0.16999999999999998,
+    2.1501420039415087,
+    -0.13499999999999998,
     0.005
    ]
   },
@@ -3220,39 +3388,81 @@
    "group": "AVN",
    "material": "CFRP_QI",
    "mass_kg": 0.002,
-   "volume_m3": 3.0270999999999494e-06,
+   "volume_m3": 3.0270999999999443e-06,
    "status": "DEFINED",
    "source": "G2 round 2 item 4",
    "layup": "2 plies +/-45 woven, 0.25 mm, 5 mm flanges",
    "tol": "+/-0.2 mm",
    "bom": "SV-E",
    "bbox": [
-    2.179346549396054,
-    -0.201,
+    2.1156420039415087,
+    -0.16599999999999998,
     -0.0058,
-    2.214846549396054,
-    -0.16899999999999998,
+    2.1511420039415086,
+    -0.13399999999999998,
     0.0058
    ]
   },
   {
-   "pid": "AVN-PROL",
-   "name": "Elevon pushrod 1.5 mm CFRP/steel, 38 mm, through a 4 x 6 mm slot in the rear spar web, clevis to the panel horn",
+   "pid": "AVN-PRSL",
+   "name": "Outboard elevon spanwise rod 1.5 mm, 65 mm, inside the torsion box through rib holes y 0.202/0.214/0.228 (never through the fin)",
    "group": "AVN",
    "material": "STEEL",
-   "mass_kg": 0.002,
-   "volume_m3": 8.634146227005914e-08,
+   "mass_kg": 0.0015,
+   "volume_m3": 1.462500000000038e-07,
    "status": "DEFINED",
-   "source": "G2 round 2 item 4",
-   "layup": "1.5 mm steel rod + 2 clevis (COTS)",
+   "source": "G2 round 3 item 2; REPORT_ELEVON_SERVO.md",
+   "layup": "1.5 mm steel rod, 2 ball links (COTS)",
    "tol": "-",
    "bom": "SV-E",
    "bbox": [
-    2.2128465493960543,
-    -0.18575,
+    2.2279128357689197,
+    -0.23400000000000004,
     -0.00075,
-    2.2512205326271917,
-    -0.18425,
+    2.22941283576892,
+    -0.16899999999999998,
+    0.00075
+   ]
+  },
+  {
+   "pid": "AVN-BCRL",
+   "name": "Outboard elevon bellcrank (vertical axis, 2.5 mm Al 7075 plate, 1:1) L, in the box between ribs y 0.228 and 0.240",
+   "group": "AVN",
+   "material": "AL7075",
+   "mass_kg": 0.001376900000000016,
+   "volume_m3": 4.900000000000057e-07,
+   "status": "DEFINED",
+   "source": "G2 round 3 item 2: inner height 4.7 mm at y 0.234, plate 2.5 mm",
+   "layup": "waterjet/mill from 2.5 mm 7075-T6 plate, 3 mm pivot bushing",
+   "tol": "+/-0.05 mm on pivot and ball-link holes",
+   "bom": "SV-E",
+   "bbox": [
+    2.2216628357689197,
+    -0.24100000000000002,
+    -0.00125,
+    2.23566283576892,
+    -0.227,
+    0.00125
+   ]
+  },
+  {
+   "pid": "AVN-PRCL",
+   "name": "Outboard elevon chordwise rod 1.5 mm, 59 mm, through a 4 x 6 mm slot in the rear spar web at y 0.2475, clevis to the panel horn",
+   "group": "AVN",
+   "material": "STEEL",
+   "mass_kg": 0.001,
+   "volume_m3": 1.3166532929474876e-07,
+   "status": "DEFINED",
+   "source": "G2 round 3 item 2",
+   "layup": "1.5 mm steel rod + clevis (COTS)",
+   "tol": "-",
+   "bom": "SV-E",
+   "bbox": [
+    2.22666283576892,
+    -0.24825,
+    -0.00075,
+    2.2851807598999194,
+    -0.24675,
     0.00075
    ]
   },
@@ -3753,12 +3963,12 @@
    },
    {
     "group": "Inlet lip ring + duct liner + stiffeners",
-    "cad_kg": 0.4080799419115762,
+    "cad_kg": 0.31912774331552934,
     "bom_kg": 0.17222757724411636,
-    "delta_kg": 0.23585236466745985,
-    "cad_x": 0.5093315174913973,
+    "delta_kg": 0.14690016607141299,
+    "cad_x": 0.7563256803482618,
     "bom_x": 0.4998624840939271,
-    "n": 2
+    "n": 8
    },
    {
     "group": "Blow-in doors",
@@ -3780,10 +3990,10 @@
    },
    {
     "group": "Mount rings, tabs",
-    "cad_kg": 0.013250514786765144,
+    "cad_kg": 0.09969551134872678,
     "bom_kg": 0.15200000000000002,
-    "delta_kg": -0.13874948521323488,
-    "cad_x": 1.4958825358214438,
+    "delta_kg": -0.05230448865127324,
+    "cad_x": 1.6261501926474402,
     "bom_x": 1.684,
     "n": 2
    },
@@ -3798,19 +4008,19 @@
    },
    {
     "group": "Fuel bladders and bulkheads",
-    "cad_kg": 0.48556489892849947,
+    "cad_kg": 0.36186005662345216,
     "bom_kg": 0.5858444444444445,
-    "delta_kg": -0.10027954551594503,
-    "cad_x": 0.7106482931096043,
+    "delta_kg": -0.22398438782099234,
+    "cad_x": 0.7092786094017081,
     "bom_x": 1.0850540000000002,
     "n": 9
    },
    {
     "group": "Wing panels, elevons, hinge pins, ribs, spars",
-    "cad_kg": 0.21579421599410972,
+    "cad_kg": 0.21556126511348153,
     "bom_kg": 0.5088578260659894,
-    "delta_kg": -0.29306361007187964,
-    "cad_x": 2.175551558490447,
+    "delta_kg": -0.2932965609525079,
+    "cad_x": 2.1759598501635713,
     "bom_x": 2.134752153522687,
     "n": 48
    },
@@ -3843,24 +4053,24 @@
    },
    {
     "group": "Landing gear (legs, wheels, ring, bays)",
-    "cad_kg": 1.5123245474447156,
+    "cad_kg": 1.5461245474447156,
     "bom_kg": 1.1608207102071006,
-    "delta_kg": 0.3515038372376149,
-    "cad_x": 1.5451214110577889,
+    "delta_kg": 0.38530383723761497,
+    "cad_x": 1.5492066498320534,
     "bom_x": 1.249866666666667,
     "n": 44
    },
    {
     "group": "Avionics + servos + power (envelopes)",
-    "cad_kg": 1.3065,
+    "cad_kg": 1.3102538000000001,
     "bom_kg": 1.5110000000000001,
-    "delta_kg": -0.20450000000000013,
-    "cad_x": 0.7956457530401504,
+    "delta_kg": -0.20074619999999999,
+    "cad_x": 0.7971571008215969,
     "bom_x": 1.1655982237974942,
-    "n": 30
+    "n": 34
    }
   ],
-  "cad_modelled_kg": 12.61621907681513,
+  "cad_modelled_kg": 12.527327881595369,
   "bom_modelled_kg": 15.023030749985828,
   "unmodelled": [
    [
@@ -4035,18 +4245,13 @@
    ]
   ],
   "unmodelled_kg": 3.2653143411345766,
-  "cad_plus_unmod_kg": 15.881533417949706,
-  "cad_plus_unmod_x": 1.515459513142081,
+  "cad_plus_unmod_kg": 15.792642222729945,
+  "cad_plus_unmod_x": 1.5335191562625954,
   "bom_dry_kg": 18.288345091120405,
   "bom_dry_x": 1.664221999635223,
   "bom_total_kg": 23.986995443854017
  },
  "interferences": [
-  [
-   "FUS-101",
-   "INL-101",
-   8.439322181767337e-07
-  ],
   [
    "FUS-101",
    "AVN-PKA",
@@ -4114,43 +4319,13 @@
   ],
   [
    "FUS-104",
-   "GER-101R",
-   9.571553528334448e-07
-  ],
-  [
-   "FUS-104",
-   "GER-112R",
-   4.889228276547358e-08
-  ],
-  [
-   "FUS-104",
-   "GER-111R",
-   3.5567565967115857e-07
-  ],
-  [
-   "FUS-104",
-   "GER-114R",
-   6.404790504114548e-06
-  ],
-  [
-   "FUS-104",
-   "GER-114L",
-   6.404879388437586e-06
+   "PRP-102",
+   2.2993542128265947e-07
   ],
   [
    "FUS-104",
    "GER-115",
-   1.5122662619672843e-06
-  ],
-  [
-   "FUS-104",
-   "GER-116R",
-   5.521694806049044e-07
-  ],
-  [
-   "FUS-105",
-   "GER-106R",
-   4.3985626190935044e-08
+   1.5721186226079047e-06
   ],
   [
    "FUS-106",
@@ -4164,23 +4339,13 @@
   ],
   [
    "FUS-202",
-   "GER-101R",
-   6.32471095641646e-07
+   "PRP-102",
+   4.501545742274302e-08
   ],
   [
    "FUS-202",
-   "GER-112R",
-   1.6229442086886736e-07
-  ],
-  [
-   "FUS-202",
-   "GER-111R",
-   2.9673916956326807e-07
-  ],
-  [
-   "FUS-202",
-   "GER-114R",
-   4.137947716693777e-06
+   "GER-106R",
+   1.394797056788416e-08
   ],
   [
    "FUS-202",
@@ -4188,24 +4353,14 @@
    2.806530678029161e-07
   ],
   [
-   "FUS-202",
-   "GER-116R",
-   4.5187536919402203e-07
-  ],
-  [
    "FUS-203",
-   "GER-114L",
-   4.138017363503843e-06
+   "PRP-102",
+   5.296117426950798e-08
   ],
   [
    "FUS-203",
    "GER-115",
    2.806530678034171e-07
-  ],
-  [
-   "FUS-203",
-   "GER-110L",
-   -3.34044369267391e-11
   ],
   [
    "FUS-302",
@@ -4220,47 +4375,37 @@
   [
    "INL-102",
    "GER-701",
-   5.34352854539139e-07
+   4.959526127572621e-07
   ],
   [
-   "PRP-101",
-   "GER-101R",
-   5.062489779023001e-07
+   "INL-104",
+   "AVN-PDB",
+   8.196577160454986e-07
   ],
   [
-   "PRP-101",
-   "GER-106R",
-   5.382133637336589e-06
+   "INL-106",
+   "FUL-103",
+   -1.0
   ],
   [
-   "PRP-101",
-   "GER-116R",
-   6.661831636926481e-08
+   "INL-107",
+   "FUS-404",
+   9.25031515967861e-09
   ],
   [
+   "INL-108",
+   "FUL-104",
+   -1.0
+  ],
+  [
+   "PRP-102",
    "PRP-111",
-   "GER-101R",
-   2.475458062894962e-06
+   2.10926530762004e-06
   ],
   [
+   "PRP-103",
    "PRP-111",
-   "GER-112R",
-   5.117544886964665e-08
-  ],
-  [
-   "PRP-111",
-   "GER-111R",
-   5.580541124787399e-07
-  ],
-  [
-   "PRP-111",
-   "GER-106R",
-   1.6208717553458318e-08
-  ],
-  [
-   "PRP-111",
-   "GER-116R",
-   1.2307288865582236e-06
+   2.0507879173873092e-06
   ],
   [
    "FUL-101",
@@ -4299,8 +4444,13 @@
   ],
   [
    "WNG-111",
+   "GER-103R",
+   3.540733850671884e-08
+  ],
+  [
+   "WNG-111",
    "GER-104R",
-   8.15129718953884e-08
+   1.2759997309345795e-07
   ],
   [
    "WNG-111",
@@ -4310,7 +4460,12 @@
   [
    "WNG-111",
    "AVN-SVOR",
-   6.984040155322342e-07
+   3.6973604135133774e-09
+  ],
+  [
+   "WNG-111",
+   "AVN-BAYOR",
+   4.6676742423274037e-07
   ],
   [
    "WNG-111",
@@ -4359,11 +4514,6 @@
   ],
   [
    "WNG-122",
-   "WNG-133",
-   4.797475755760345e-09
-  ],
-  [
-   "WNG-122",
    "WNG-134",
    4.178366530380166e-09
   ],
@@ -4384,11 +4534,6 @@
   ],
   [
    "WNG-122",
-   "WNG-180",
-   2.0605753710006055e-08
-  ],
-  [
-   "WNG-122",
    "AVN-SVIR",
    1.7637286189294937e-07
   ],
@@ -4404,13 +4549,8 @@
   ],
   [
    "WNG-122",
-   "AVN-SVOR",
-   1.6392970416036324e-07
-  ],
-  [
-   "WNG-122",
-   "AVN-BAYOR",
-   3.129193513609292e-08
+   "AVN-PRCR",
+   3.5621763051609695e-09
   ],
   [
    "WNG-122",
@@ -4420,22 +4560,37 @@
   [
    "WNG-131",
    "GER-103R",
-   4.1944091642249177e-07
+   4.988847124686195e-07
   ],
   [
    "WNG-131",
    "GER-104R",
-   8.179184426565519e-07
+   9.51370495673702e-07
+  ],
+  [
+   "WNG-132",
+   "GER-104R",
+   1.5597503292252804e-07
+  ],
+  [
+   "WNG-135",
+   "AVN-BCRR",
+   2.500000000000171e-08
+  ],
+  [
+   "WNG-136",
+   "AVN-BCRR",
+   3.5000000000000624e-08
   ],
   [
    "WNG-141",
    "GER-103R",
-   1.1511502368597043e-07
+   4.957410216240829e-07
   ],
   [
    "WNG-141",
    "GER-104R",
-   1.281151969336789e-06
+   2.061997382018164e-06
   ],
   [
    "WNG-141",
@@ -4444,23 +4599,28 @@
   ],
   [
    "WNG-141",
-   "AVN-PROR",
-   4.9689118474188645e-09
+   "AVN-BAYOR",
+   2.674055764689725e-06
+  ],
+  [
+   "WNG-141",
+   "AVN-PRSR",
+   6.952750074366809e-08
+  ],
+  [
+   "WNG-141",
+   "AVN-BCRR",
+   4.900000000000055e-07
+  ],
+  [
+   "WNG-141",
+   "AVN-PRCR",
+   8.543624478119801e-08
   ],
   [
    "WNG-141",
    "AVN-HSHR",
    4.938597901245946e-07
-  ],
-  [
-   "WNG-170",
-   "AVN-SVOR",
-   1.1088876228491951e-08
-  ],
-  [
-   "WNG-170",
-   "AVN-BAYOR",
-   3.128529397381813e-08
   ],
   [
    "WNG-170",
@@ -4480,22 +4640,22 @@
   [
    "WNG-180",
    "AVN-BAYIR",
-   3.1029138728167854e-07
+   3.1029138791298347e-07
   ],
   [
    "WNG-180",
    "AVN-PRIR",
-   9.695031121710294e-08
+   9.695031195403403e-08
   ],
   [
    "WNG-180",
-   "AVN-PROR",
-   7.629383181195443e-08
+   "AVN-PRSR",
+   6.901052516381021e-08
   ],
   [
    "WNG-180",
    "AVN-HSHR",
-   4.1387935331915056e-07
+   4.138793533191355e-07
   ],
   [
    "WNG-181",
@@ -4506,6 +4666,11 @@
    "WNG-181",
    "WNG-193",
    3.659553778024763e-08
+  ],
+  [
+   "WNG-181",
+   "AVN-PRCR",
+   4.3230479379052096e-08
   ],
   [
    "WNG-190",
@@ -4535,7 +4700,12 @@
   [
    "WNG-211",
    "AVN-SVOL",
-   6.984040163414268e-07
+   3.697360413513834e-09
+  ],
+  [
+   "WNG-211",
+   "AVN-BAYOL",
+   4.66767424232736e-07
   ],
   [
    "WNG-211",
@@ -4584,11 +4754,6 @@
   ],
   [
    "WNG-222",
-   "WNG-233",
-   4.797475755760345e-09
-  ],
-  [
-   "WNG-222",
    "WNG-234",
    4.178366530380166e-09
   ],
@@ -4609,23 +4774,18 @@
   ],
   [
    "WNG-222",
-   "WNG-280",
-   2.0605753710007054e-08
-  ],
-  [
-   "WNG-222",
    "AVN-SVIL",
    1.7637286189295715e-07
   ],
   [
    "WNG-222",
-   "AVN-SVOL",
-   1.6392970416036335e-07
+   "AVN-PRSL",
+   6.314800339428874e-08
   ],
   [
    "WNG-222",
-   "AVN-BAYOL",
-   3.129193513609293e-08
+   "AVN-PRCL",
+   3.562176305160999e-09
   ],
   [
    "WNG-222",
@@ -4643,9 +4803,19 @@
    -1.0
   ],
   [
+   "WNG-235",
+   "AVN-BCRL",
+   2.5000000000001713e-08
+  ],
+  [
    "WNG-236",
    "WNG-241",
    -1.0
+  ],
+  [
+   "WNG-236",
+   "AVN-BCRL",
+   3.5000000000000624e-08
   ],
   [
    "WNG-237",
@@ -4659,28 +4829,28 @@
   ],
   [
    "WNG-241",
-   "AVN-SVOL",
-   -1.9456192991422624e-11
+   "AVN-BAYOL",
+   2.6740557646897194e-06
   ],
   [
    "WNG-241",
-   "AVN-PROL",
-   4.968911847418916e-09
+   "AVN-PRSL",
+   6.952750074366864e-08
+  ],
+  [
+   "WNG-241",
+   "AVN-BCRL",
+   4.900000000000056e-07
+  ],
+  [
+   "WNG-241",
+   "AVN-PRCL",
+   8.543624478119804e-08
   ],
   [
    "WNG-241",
    "AVN-HSHL",
    4.938597901245945e-07
-  ],
-  [
-   "WNG-270",
-   "AVN-SVOL",
-   1.108887622460143e-08
-  ],
-  [
-   "WNG-270",
-   "AVN-BAYOL",
-   3.128529398871907e-08
   ],
   [
    "WNG-270",
@@ -4700,22 +4870,22 @@
   [
    "WNG-280",
    "AVN-BAYIL",
-   3.102913869408753e-07
+   3.1029138792576446e-07
   ],
   [
    "WNG-280",
    "AVN-PRIL",
-   9.695031121710296e-08
+   9.695031195403405e-08
   ],
   [
    "WNG-280",
-   "AVN-PROL",
-   7.629383181195443e-08
+   "AVN-PRSL",
+   6.901052516381016e-08
   ],
   [
    "WNG-280",
    "AVN-HSHL",
-   4.138793533191506e-07
+   4.138793533191356e-07
   ],
   [
    "WNG-281",
@@ -4726,6 +4896,11 @@
    "WNG-281",
    "WNG-293",
    3.6595537780247636e-08
+  ],
+  [
+   "WNG-281",
+   "AVN-PRCL",
+   4.323047937905211e-08
   ],
   [
    "WNG-290",
@@ -4760,312 +4935,327 @@
   [
    "GER-101R",
    "GER-102R",
-   2.2619467105846617e-06
+   2.261946710584674e-06
   ],
   [
    "GER-101R",
    "GER-112R",
-   8.545132017765216e-06
+   8.545132017765237e-06
   ],
   [
    "GER-101R",
    "GER-111R",
-   1.9909843442133287e-05
+   1.990984344213333e-05
+  ],
+  [
+   "GER-101R",
+   "GER-109R",
+   6.132053858567739e-07
   ],
   [
    "GER-101R",
    "GER-114R",
-   7.191210831797753e-07
+   7.291732428722588e-07
+  ],
+  [
+   "GER-101R",
+   "GER-115",
+   2.4530737592691855e-08
   ],
   [
    "GER-101R",
    "GER-116R",
-   2.3856469213223027e-05
+   2.3856469213222963e-05
   ],
   [
    "GER-101R",
    "GER-110R",
-   4.311401762626436e-07
+   7.194245764346408e-07
   ],
   [
    "GER-101R",
    "GER-511",
-   1.1528069164119956e-05
+   2.753081832103236e-05
   ],
   [
    "GER-101L",
    "GER-102L",
-   2.261946710587487e-06
+   2.2619467105875064e-06
   ],
   [
    "GER-101L",
    "GER-112L",
-   8.54513201776542e-06
+   8.545132017765344e-06
   ],
   [
    "GER-101L",
    "GER-111L",
-   1.9909843442130342e-05
+   1.9909843442130366e-05
   ],
   [
    "GER-101L",
    "GER-116L",
-   2.385646921322217e-05
+   2.3856469213221875e-05
   ],
   [
    "GER-102R",
    "GER-103R",
-   1.5583198745114735e-06
+   1.5583198745115165e-06
   ],
   [
    "GER-102R",
    "GER-104R",
-   3.6262605781801355e-07
+   3.6262605781802197e-07
   ],
   [
    "GER-102R",
    "GER-112R",
-   6.534512719464802e-06
+   6.5345127194648e-06
   ],
   [
    "GER-102R",
    "GER-107R",
-   9.477244643156963e-07
+   9.477244643157562e-07
   ],
   [
    "GER-102R",
    "GER-113R",
-   1.1646535229922373e-06
-  ],
-  [
-   "GER-102R",
-   "GER-117R",
-   3.044749573449005e-08
+   1.1646535229921985e-06
   ],
   [
    "GER-102R",
    "GER-511",
-   7.90813341146615e-06
+   7.41122971639105e-06
   ],
   [
    "GER-102L",
    "GER-103L",
-   1.5593213015583274e-06
+   1.5593213015574268e-06
   ],
   [
    "GER-102L",
    "GER-104L",
-   3.626113650291835e-07
+   3.6261136503697486e-07
   ],
   [
    "GER-102L",
    "GER-112L",
-   6.534512719465431e-06
+   6.534512719465372e-06
   ],
   [
    "GER-102L",
    "GER-107L",
-   9.480817818945291e-07
+   9.480817818935881e-07
   ],
   [
    "GER-102L",
    "GER-113L",
-   1.1649030261306945e-06
+   1.1649030261315733e-06
   ],
   [
    "GER-103R",
    "GER-104R",
-   6.1992138490693335e-06
+   6.199213849068287e-06
   ],
   [
    "GER-103R",
    "GER-108R",
-   4.283496018252116e-07
+   1.7365651681816955e-07
   ],
   [
    "GER-103R",
    "GER-117R",
-   7.809312736137215e-07
+   5.480033423254404e-07
   ],
   [
    "GER-103R",
    "GER-511",
-   8.301265173232878e-06
+   7.599492551654029e-06
   ],
   [
    "GER-103L",
    "GER-104L",
-   6.19921384903981e-06
+   6.1992138490387395e-06
   ],
   [
    "GER-104R",
    "GER-108R",
-   1.0487597917872311e-06
+   7.239317045644799e-07
   ],
   [
    "GER-104R",
    "GER-117R",
-   1.6080135244191052e-06
+   1.0460017256316499e-06
   ],
   [
    "GER-104R",
    "GER-511",
-   1.849293634899428e-05
+   1.540849637359707e-05
   ],
   [
    "GER-105R",
    "GER-511",
-   7.595654734165232e-06
+   7.3006768869227844e-06
   ],
   [
    "GER-105L",
    "GER-512",
-   7.588089869722331e-06
+   7.360743181314042e-06
   ],
   [
    "GER-112R",
    "GER-111R",
-   7.53982236861608e-06
+   7.539822368616087e-06
   ],
   [
    "GER-112R",
    "GER-107R",
-   9.975370834271687e-08
-  ],
-  [
-   "GER-112R",
-   "GER-109R",
-   6.468861702542349e-08
+   9.975370834283457e-08
   ],
   [
    "GER-112R",
    "GER-113R",
-   5.644694669177837e-07
+   5.644694669179072e-07
   ],
   [
    "GER-112R",
    "GER-114R",
-   1.7472136548852834e-07
+   2.916212139803473e-08
   ],
   [
    "GER-112R",
    "GER-116R",
-   6.534512719471399e-06
+   6.534512719471406e-06
   ],
   [
    "GER-112R",
    "GER-110R",
-   1.0429947281781745e-07
+   1.2794102208910275e-07
   ],
   [
    "GER-112R",
    "GER-511",
-   3.4861050477165176e-06
+   5.968987537821625e-06
   ],
   [
    "GER-112L",
    "GER-111L",
-   7.539822368615018e-06
+   7.539822368614939e-06
   ],
   [
    "GER-112L",
    "GER-107L",
-   9.996267779727222e-08
+   9.996267779795657e-08
   ],
   [
    "GER-112L",
    "GER-113L",
-   5.641037249485761e-07
+   5.641037249503476e-07
   ],
   [
    "GER-112L",
    "GER-116L",
-   6.534512719471175e-06
+   6.5345127194711095e-06
   ],
   [
    "GER-111R",
    "GER-109R",
-   1.1879864475143137e-07
+   2.2978410498715877e-07
   ],
   [
    "GER-111R",
    "GER-114R",
-   3.483123745315515e-07
+   2.712316490479033e-07
   ],
   [
    "GER-111R",
    "GER-116R",
-   1.725519764985426e-05
-  ],
-  [
-   "GER-111R",
-   "GER-110R",
-   1.7943125673911223e-07
+   1.7255197649854277e-05
   ],
   [
    "GER-111R",
    "GER-511",
-   4.409267824961217e-06
+   1.4407737846716118e-05
   ],
   [
    "GER-111L",
    "GER-116L",
-   1.7255197649853576e-05
+   1.7255197649853566e-05
+  ],
+  [
+   "GER-106R",
+   "GER-109R",
+   1.4150275653272388e-07
+  ],
+  [
+   "GER-106R",
+   "GER-114R",
+   3.640173678146025e-07
+  ],
+  [
+   "GER-106R",
+   "GER-115",
+   4.555536725633812e-08
+  ],
+  [
+   "GER-106R",
+   "GER-110R",
+   2.0483522691466063e-07
+  ],
+  [
+   "GER-107R",
+   "GER-117R",
+   2.6585537170244338e-09
   ],
   [
    "GER-107R",
    "GER-511",
-   1.2080346200520431e-06
-  ],
-  [
-   "GER-109R",
-   "GER-115",
-   9.948753961599494e-07
+   1.12124708257143e-06
   ],
   [
    "GER-109R",
    "GER-116R",
-   2.447556152595713e-07
+   3.869704079585219e-07
+  ],
+  [
+   "GER-109R",
+   "GER-110R",
+   3.7703296240995666e-06
   ],
   [
    "GER-109R",
    "GER-511",
-   6.895165616125683e-07
+   1.2319782947091485e-06
+  ],
+  [
+   "GER-109L",
+   "GER-110L",
+   3.7703309887243236e-06
   ],
   [
    "GER-109L",
    "GER-512",
-   6.891748870911975e-07
-  ],
-  [
-   "GER-113R",
-   "GER-117R",
-   9.935388832758968e-08
+   1.2396867680796938e-06
   ],
   [
    "GER-113R",
    "GER-511",
-   1.7431940601301093e-06
-  ],
-  [
-   "GER-114R",
-   "GER-115",
-   3.4000183581744663e-07
+   1.6742803542653486e-06
   ],
   [
    "GER-114R",
    "GER-116R",
-   5.006746389289284e-07
+   4.6670832716339424e-07
   ],
   [
    "GER-114R",
    "GER-511",
-   3.5073993481250776e-09
+   2.350554266585005e-06
   ],
   [
    "GER-114L",
-   "GER-115",
-   3.4010182395207973e-07
+   "GER-512",
+   2.3505989521307616e-06
   ],
   [
    "GER-115",
@@ -5080,12 +5270,12 @@
   [
    "GER-116R",
    "GER-110R",
-   2.832304122275448e-07
+   4.686237338651837e-07
   ],
   [
    "GER-116R",
    "GER-511",
-   6.417438295998686e-06
+   1.7905752307296898e-05
   ],
   [
    "GER-117R",
@@ -5116,6 +5306,16 @@
    "GER-117L",
    "RHT-141",
    8.966630550330686e-07
+  ],
+  [
+   "GER-110R",
+   "GER-511",
+   2.2238003307982874e-06
+  ],
+  [
+   "GER-110L",
+   "GER-512",
+   2.2376772685834616e-06
   ],
   [
    "GER-511",
@@ -5183,14 +5383,9 @@
    2.249999999999754e-09
   ],
   [
-   "AVN-SVOR",
-   "AVN-PROR",
-   2.249999999999754e-09
-  ],
-  [
-   "AVN-BAYOR",
-   "AVN-PROR",
-   2.2499999999997542e-09
+   "AVN-PRSR",
+   "AVN-BCRR",
+   1.5750000000000535e-08
   ],
   [
    "AVN-SVIL",
@@ -5203,14 +5398,9 @@
    2.2499999999997542e-09
   ],
   [
-   "AVN-SVOL",
-   "AVN-PROL",
-   2.2499999999997542e-09
-  ],
-  [
-   "AVN-BAYOL",
-   "AVN-PROL",
-   2.2499999999997542e-09
+   "AVN-PRSL",
+   "AVN-BCRL",
+   1.5750000000000574e-08
   ],
   [
    "AVN-PKA",
@@ -5243,15 +5433,15 @@
    1.6626902270409875e-06
   ]
  ],
- "pairs_tested": 844,
+ "pairs_tested": 920,
  "timing": {
-  "fuselage": 1.1,
-  "wing": 8.2,
-  "canard": 0.9,
-  "fins": 0.7,
-  "gear": 4.6,
+  "fuselage": 1.0,
+  "wing": 7.3,
+  "canard": 0.6,
+  "fins": 0.4,
+  "gear": 3.1,
   "wing root frames": 0.0,
-  "avionics": 1.1
+  "avionics": 0.8
  },
  "g0": {
   "fit": {

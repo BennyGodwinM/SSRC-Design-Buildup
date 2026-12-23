@@ -7,6 +7,7 @@ from .ctx import ROOT
 from . import p_sys
 
 G3 = os.path.join(ROOT, "cadasm", "g2", "out", "oml3d", os.environ.get("G3_DIR", "gear_d3b"))
+G3F = os.path.join(ROOT, "cadasm", "g2", "out", "oml3d", os.environ.get("G3_FAIR", os.environ.get("G3_DIR", "gear_d3b")))   # main-gear fairing OML (gear_d3c_cadskin / gear_d3d_cadskin after the CFD choice)
 MM = 1000.0
 
 def _imp(path):
@@ -37,7 +38,7 @@ def main_gear_d3(c):
                             mass_kg=m, status="ENVELOPE" if cots else "DEFINED", source="cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 %s; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z" % pn, layup=r["process_or_COTS_note"][:120], tol="see sheet", bom="G-d3"))
     # OML solids: root bulge + leg cover (loft), one per side
     for sd, nm in (("R", "MAINGEAR_FAIRING_R"), ("L", "MAINGEAR_FAIRING_L")):
-        sh = cq.Workplane("XY").add(_imp(os.path.join(G3, nm+".step")).scale(1.0/MM))
+        sh = cq.Workplane("XY").add(_imp(os.path.join(G3F, nm+".step")).scale(1.0/MM))
         body = band(1.6, 2.4, lambda x: 0.0, lambda x: c.r_oml(x))
         out.append(Part("GER-51%s" % ("1" if sd == "R" else "2"), "Wheel-well bulge + leg cover %s (CFRP 0.6 mm shell loft, 12.3 mm bulge)" % sd, "GER", sh.cut(body), "CFRP", mass_kg=0.038, status="DEFINED",
                         source="cadasm/g2/geard3.py (b_bulge 0.0123, 30 mm blends); modelled as the solid loft outside the body, shell 0.6 mm in the mass", layup="CFRP 0.6 mm in a printed mould; 6-ply rim + 12-ply doubler inside (MG-117)", tol="+/-0.5 mm", bom="G-d3"))

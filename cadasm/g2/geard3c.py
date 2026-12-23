@@ -27,3 +27,7 @@ def build_side(g, sg, p=PC):
     return cq.Solid.makeLoft(ws, True), X
 
 PD = dict(PC); PD.update(b_bulge=0.0103, xc1=1.88)   # gear_d3d: 2.0 mm gaps (bulge 10.3 mm), cover-to-bulge crossover starts 70 mm earlier (155 mm long) so cover and bulge are one continuous fairing
+
+# gear_d3e (coordinator 00:39Z, drag-cut CFD: d3c +115 N, d3 +75 N, drag at x 1.90-2.00, |y| 0.08-0.15 where the LE x = 1.6745 + 2.04|y| crosses the bulge): bulge narrowed to the 56 mm wheel footprint (flat half 28 + blend 25 = 53 mm, outer edge y 0.168)
+# and starting aft of LE + 0.03 m at every y it covers (full height from x 2.05 m: LE(0.168) + 0.03 = 2.047); leg cover narrowed (flat 10 + blend 40 = 50 mm half-width) and the cover-to-bulge crossover moved aft (x 1.95-2.05).
+PE = dict(PD); PE.update(hf=0.028, wb=0.025, hf_c=0.010, wb_c=0.040, xc1=1.95, xb0=2.05, xb1=2.14)

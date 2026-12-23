@@ -3,7 +3,7 @@
   "policy": 0.768,
   "audited": 0.9346
  },
- "bill_kg": 23.153,
+ "bill_kg": 23.179,
  "scenarios": {
   "rc7 as booked (no gear drag)": {
    "gear_dD_N": 0,

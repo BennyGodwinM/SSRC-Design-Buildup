@@ -30,3 +30,6 @@ apt repo https://dl.openfoam.com/repos/deb (key https://dl.openfoam.com/pubkey.g
 ## Update 23:55Z
 - gear_d3 (+75.1 N): by x band on wing-labelled faces, +66 N at x 1.90-2.00 m (front face of the wing-root bulge), cover about +9 N, aft bulge +12 N. split_dc.py now writes wing_label_by_x_N and wing_label_by_y_N for such comparisons.
 - d3b was killed at 7 ms (superseded). Queue 12 (cfd/dragcut_queue12.sh) runs dc_gear_d3c (gear_d3c_cadskin, bulge 9.3 mm, 60 mm blends) then dc_gear_d3cT (grown tail, area_curve_G2_long_tail.csv = long body csv + CAD tail growth, peak +23.6 cm2 at x 2.45 m, with d3c fairings; owner needs +3 N resolution, low priority). Owner target: gear case at most +40 N over the 215.7 N baseline.
+
+## Update 01:10Z
+- gear_d3c +114.6 N (hot spot x 1.90-2.00 m, |y| 0.08-0.15 m, where the bulge meets the swept wing LE x = 1.6745 + 2.04|y|); gear_d3d (queue 13) running, then dc_gear_d3cT (grown tail, d3c fairings, low priority). Compare each gear case with split_dc.py (wing_label_by_x_N / _y_N) against results/splitdc_cv_g2c_g2c_M105_h8_a0_base.json (airframe = body+canard+wing+fin+base).

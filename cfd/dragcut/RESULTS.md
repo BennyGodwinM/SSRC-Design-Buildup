@@ -12,6 +12,7 @@ Airframe-only force = body + canard + wing + fins + annulus at the body end; plu
 | E5 dorsal fin 0.07 m2, 45 deg, 3% | 211.0 | -4.7 | dorsal about 16.5, body -5.3 |
 | 235 mm fin straight 18.1 deg | 218.0 | +2.3 | fins 15.8, wing +5.1, body -2.6; Cm -0.0003 about 2.0066 m |
 | gear_d3 (21:55Z files), wing-root bulge + leg cover | 290.8 | +75.1 | wing+fairing +82.0, body -6.7; Cm +0.0012; CL -0.033 |
+| gear_d3c_cadskin | 330.4 | +114.6 | wing+fairing +123.2, body -7.1; +107 N at x 1.90-2.00 m, |y| 0.08-0.15; Cm -0.0364 |
 | Cone plume (jet exit 47 mm to 55 mm) | 212.9 | -2.8 vs capped | cap artefact removed: total 225.9 N |
 | Expanded plume (75 mm bulge) | 204.4 | -11.3 | boat-tail -8 N |
 | Dry jet (35 mm exit, annulus exposed) | 227.4 | +11.7 | boat-tail +7, annulus +5.4 |

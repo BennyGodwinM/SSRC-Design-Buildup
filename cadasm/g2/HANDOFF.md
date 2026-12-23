@@ -62,3 +62,5 @@ Exports: /mnt/project-files/cadasm/g2/oml3d/gear_c2_cadskin (A), gear_c2b_cadski
 Exports gear_d3h_cadskin (G3_VARIANT=h, geard3c.PH: depth table x0.885 along leg line, 13.1 mm wheel bulge, half-width 10/20/36/46/53 mm at x 1.50/1.58/1.70/1.80/2.00) and gear_d3i_cadskin (PI: leg recessed 6 mm in a groove). Fwd area cm2/side total: d3g 24.4, d3h 19.2, d3i 17.4 (band tables in READMEs). Builds need Ctx() just before oml_cad (see pitfall above). Older d3h idea (linear depth taper) dropped. Belly variants: see previous section.
 
 ## 07:40Z gear_d3h2 exported (PH2, depth envelope of addendum 5); d3i dropped as infeasible. fwd area total 20.5 cm2/side.
+
+## 07:50Z gear_d3h3 exported (PH3): d3h2 + oval margins (depth up to 22.1 mm) + flat bottom x 1.66-1.78 with half-width 44-48 mm for the 40x40 pedestal. fwd area 23.2 cm2/side. Not verified: no solids of pedestal/housing/tube in the CAD skin build.

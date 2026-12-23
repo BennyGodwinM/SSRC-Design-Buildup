@@ -29,7 +29,7 @@ def build_side(g, sg, p=PC):
         if "w0" in p:   # d3g: teardrop, one continuous section family: cosine-blend profile, half-width W(x) linear w0 -> w1 over x0..xw1, constant depth, centre path follows leg to wheel over xs0..xs1
             W = p["w0"]+(p["w1"]-p["w0"])*float(np.clip((x-p["x0"])/(p["xw1"]-p["x0"]), 0, 1)); y2, d2 = G.prof_trap(0.5*W, 0.5*W, p["b_bulge"]); y, d = y2, d2*np.interp(x, xs, sc)
             if "dtab" in p:
-                dx, dd = zip(*p["dtab"]); W = float(np.interp(x, *zip(*p["wtab"]))); y2, d2 = G.prof_trap(0.5*W, 0.5*W, 1.0); y = y2; d = d2*float(np.interp(x, dx, dd)); t = float(np.clip((x-p["xs0"])/(p["xs1"]-p["xs0"]), 0, 1)); s_ = t*t*(3-2*t)
+                dx, dd = zip(*p["dtab"]); W = float(np.interp(x, *zip(*p["wtab"]))); fr = float(np.interp(x, *zip(*p["ftab"]))) if "ftab" in p else 0.5; y2, d2 = G.prof_trap(fr*W, (1-fr)*W, 1.0); y = y2; d = d2*float(np.interp(x, dx, dd)); t = float(np.clip((x-p["xs0"])/(p["xs1"]-p["xs0"]), 0, 1)); s_ = t*t*(3-2*t)
                 yb = min(p["y_leg"], 0.95*R(x)); zb = -math.sqrt(max(R(x)**2-yb**2, 0)); yc = yb+(p["y_wheel"]-yb)*s_; zc = zb+(-float(wing_half_t(x, p["y_wheel"]))-zb)*s_
             if "d0" in p: d = d2*(p["d0"]/p["b_bulge"]+(1-p["d0"]/p["b_bulge"])*float(np.clip((x-p["x0"])/(p["xw1"]-p["x0"]), 0, 1)))*np.interp(x, [p["xb1"], p["x1"]], [1, 0.03])**(x > p["xb1"])
             t = float(np.clip((x-p["xs0"])/(p["xs1"]-p["xs0"]), 0, 1)); s_ = t*t*(3-2*t); yb = min(p["y_leg"], 0.95*R(x)); zb = -math.sqrt(max(R(x)**2-yb**2, 0)); yc = yb+(p["y_wheel"]-yb)*s_; zc = zb+(-float(wing_half_t(x, p["y_wheel"]))-zb)*s_
@@ -64,3 +64,8 @@ PI = dict(PH); PI.update(dtab=_dtab(0.885, 6.0))
 
 # gear_d3h2 (coordinator 07:12Z, fit check addendum 5): d3h with depth corrections as an upper envelope, mm along the leg line (smooth, no dip): 1.68-1.72 16.5 (drive housing), 1.74 19.3, 1.76-1.78 >= 19.3/19.5, 1.84 >= 21, 1.96-1.98 +0.9, 2.00 17.9 (>= 17.6), 2.02-2.06 17.5 (rod and hub block), then 13.1 at the wheel bulge by x 2.14. Width law unchanged.
 PH2 = dict(PH); PH2.update(dtab=[(x, d/1000) for x, d in [(1.50, 2.0), (1.55, 2.0), (1.64, 12.0), (1.68, 16.5), (1.72, 16.5), (1.74, 19.3), (1.76, 19.4), (1.78, 19.6), (1.82, 20.9), (1.86, 21.4), (1.90, 21.5), (1.94, 20.9), (1.96, 20.4), (1.98, 19.2), (2.00, 17.9), (2.02, 17.6), (2.06, 17.4), (2.10, 15.4), (2.14, 13.1), (2.40, 0.5)]])
+
+# gear_d3h3 (coordinator 07:19Z, fit check on d3h2): depth raised to give every station >= 1.7 mm oval margin (+0.2 at 1.74, +0.2 1.78, +0.4 1.80, +0.9 1.84, +0.5 1.86, +0.8 1.96, +2.3 1.98, +3.3 2.00, +3.2 2.02-2.06 for rod/hub) and a flat-bottomed section at x 1.66-1.78
+# (flat fraction 0.8 of the half-width, 10 % blend) with half-width 44 mm at 1.68 and 48 at 1.74 so the 40 x 40 pedestal and drive housing edges (+-20 mm, corner at x 1.72) are inside. Smooth: rise to 1.86, flat 21.9-21.5 to 1.98, gentle fall to the 13.1 mm bulge at 2.14.
+PH3 = dict(PH2); PH3.update(dtab=[(x, d/1000) for x, d in [(1.50, 2.0), (1.55, 2.0), (1.64, 12.5), (1.68, 17.0), (1.72, 17.5), (1.74, 19.5), (1.76, 19.6), (1.78, 19.9), (1.80, 20.7), (1.82, 21.0), (1.84, 22.1), (1.86, 21.9), (1.90, 21.9), (1.94, 21.7), (1.96, 21.5), (1.98, 21.5), (2.00, 21.2), (2.02, 20.8), (2.06, 20.6), (2.10, 17.0), (2.14, 13.1), (2.40, 0.5)]],
+   wtab=[(1.50, 0.010), (1.58, 0.020), (1.66, 0.034), (1.68, 0.044), (1.74, 0.048), (1.80, 0.049), (2.00, 0.053), (2.14, 0.053), (2.40, 0.053)], ftab=[(1.50, 0.5), (1.62, 0.5), (1.66, 0.8), (1.78, 0.8), (1.86, 0.5)])

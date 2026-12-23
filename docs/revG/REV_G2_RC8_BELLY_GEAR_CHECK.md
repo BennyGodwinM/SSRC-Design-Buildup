@@ -243,7 +243,7 @@ Drag: d3g measured +21.3 N. Scaling with forward-facing area gives about **+32 t
 | Option | Drag (N) | Mass vs rc7 | Notes |
 |---|---|---|---|
 | d3g as drawn | +21.3 (CFD) | | does not contain the leg |
-| d3g + deep leg teardrop (this addendum) | +28 to +38 (est.) | about +0.02 kg | keeps proven mechanism, existing structure credit lost no; saddle and band stay |
+| d3g + deep leg teardrop (this addendum) | +28 to +38 (est.) | about +0.02 kg | keeps the drawn mechanism; saddle and band stay (no S52/S48 credit) |
 | belly B 45 x 14 wheels | about +36 (est.) | -0.02 net | custom mechanism, wheel unrated |
 | belly 50 x 20 | about +53 (est.) | | |
 The wing-root teardrop with the leg trough is **no better than belly B with 45 x 14 wheels once the leg is covered**, and keeps the part of the mechanism that is already drawn, the wheel unchanged, and the structure PR #117 design. If the teardrop reaches +28 to +30 N in CFD it is the lower-risk path; if it reaches +38 N the two are equal and the decision rests on the wheel rating. **Ask CAD for gear_d3h (deep leg teardrop with 21 mm peak, oval tube, 13.1 mm wheel bulge) and run it.**

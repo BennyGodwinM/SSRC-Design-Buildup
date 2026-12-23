@@ -1,0 +1,188 @@
+{
+ "_doc": "Gear at six-DOF G.2 speeds: liftoff P50 119/P90 127 kt, touchdown P50 143/P99 154 kt (12 deg limiter), possible 128 kt (14 deg), retraction completes 170-185 kt (35 % throttle) or ~216 kt (full). M 20 kg landing, S 0.20, mu 0.35/0.25, delay 0.5/1.5 s.",
+ "landing": {
+  "chute_CdA_0.31": {
+   "117": {
+    "roll_ft": [
+     603,
+     657
+    ],
+    "E_kJ": 10.1,
+    "rotor_kg": 0.061,
+    "chute_N": [
+     578,
+     1475
+    ],
+    "rpm65": 17685
+   },
+   "128": {
+    "roll_ft": [
+     659,
+     712
+    ],
+    "E_kJ": 10.9,
+    "rotor_kg": 0.065,
+    "chute_N": [
+     703,
+     1793
+    ],
+    "rpm65": 19348
+   },
+   "143": {
+    "roll_ft": [
+     732,
+     783
+    ],
+    "E_kJ": 11.9,
+    "rotor_kg": 0.071,
+    "chute_N": [
+     893,
+     2276
+    ],
+    "rpm65": 21615
+   },
+   "154": {
+    "roll_ft": [
+     783,
+     833
+    ],
+    "E_kJ": 12.5,
+    "rotor_kg": 0.075,
+    "chute_N": [
+     1046,
+     2667
+    ],
+    "rpm65": 23278
+   }
+  },
+  "no_chute": {
+   "117": {
+    "roll_ft": [
+     1238,
+     1589
+    ],
+    "E_kJ": 22.7
+   },
+   "128": {
+    "roll_ft": [
+     1469,
+     1870
+    ],
+    "E_kJ": 26.7
+   },
+   "143": {
+    "roll_ft": [
+     1813,
+     2284
+    ],
+    "E_kJ": 32.7
+   },
+   "154": {
+    "roll_ft": [
+     2086,
+     2608
+    ],
+    "E_kJ": 37.2
+   }
+  },
+  "chute_failure_overrun_ft": {
+   "117": [
+    1311,
+    1589
+   ],
+   "128": [
+    1729,
+    1910
+   ],
+   "143": [
+    2336,
+    2511
+   ],
+   "154": [
+    2803,
+    2973
+   ]
+  },
+  "riser": "1,000 lb (4.45 kN) covers 2.7 kN ultimate at 154 kt"
+ },
+ "air_moment_Nm_faired_Cd0p5_L0p33": {
+  "main aft-fold extension (sin2 .71)": {
+   "130": 0.79,
+   "145": 0.99,
+   "150": 1.06,
+   "185": 1.61,
+   "216": 2.19
+  },
+  "main fwd-fold retraction (sin2 1)": {
+   "130": 1.12,
+   "145": 1.39,
+   "185": 2.27,
+   "216": 3.09
+  },
+  "nose aft extension": {
+   "130": 0.89,
+   "145": 1.11,
+   "150": 1.19,
+   "185": 1.81
+  },
+  "unit_torque_Nm": 1.18
+ },
+ "fold_decision": "CHANGED: with retraction at 170-216 kt the forward-fold needs 2.4:1 (185 kt) to 3.3:1 (216 kt) reduction, so travel takes 14-20 s while the aircraft accelerates 20 m/s2: not credible. Aft-fold mains retract with the air, extension opposed 1.06 N m at 150 kt faired vs 1.18 unit: marginal, so add an over-centre spring or gas assist (about 0.8 N m near the down end). Same for nose (1.19 N m at 150 kt). Extension is done at any speed the pilot chooses at or above the limiter speed, so the spring makes both normal and emergency (uplock release only) extension work to 150 kt. Gear-down limit 150 kt, gear-up unlimited by air load (assisted).",
+ "fairing": "aft-fold: x 1.205-1.815; frontal 32 cm2 pair COTS wheel, 21 thin wheel (unchanged)",
+ "spin_up": {
+  "wheel_I_kgm2": 7.9e-05,
+  "energy_J": {
+   "117kt": 133,
+   "154kt": 235
+  },
+  "drag_impulse_Ns": {
+   "117": 4.5,
+   "154": 5.9
+  },
+  "oleo_check": "peak drag ~0.5 x 0.6 x 589 N = 177 N x 0.30 m = 53 N m on a 15x1.2 tube (Z 166 mm3) = 320 MPa limit, 480 MPa ultimate vs 7075-T6 yield about 500: marginal at 154 kt, ASSUMED N(t); resize to 16x1.5 (+0.01 kg) or run a spin-up drop test"
+ },
+ "acceptable_touchdown": "Gear sized to 154 kt (P99) needs rotor 0.075 kg (+0.014), oleo 16x1.5 (+0.01), tire 23,300 rpm (unrated, test to 1.2x = 28,000 rpm), chute 2.7 kN, overrun strip 2,800-3,000 ft with chute failure, chute roll 780-830 ft. 128 kt (14 deg limiter) brings the roll to 660-710 ft, rotor back to 0.065 and tire to 19,300 rpm.",
+ "net_mass_gear_chute_kg": {
+  "booked G.2 aft-fold + faired struts + spring + rotor 0.075 + oleo 16x1.5": 1.97,
+  "at 128 kt design": 1.93
+ },
+ "takeoff": "liftoff 119-127 kt, tire 112-120 kt: inside the 17,700 rpm case already covered; retract assisted",
+ "design_135kt": {
+  "chute_0.31": {
+   "roll_ft": [
+    694,
+    745
+   ],
+   "E_kJ": 11.4,
+   "rotor_kg": 0.068,
+   "riser_N": [
+    789,
+    2011
+   ],
+   "rpm65": 20400
+  },
+  "chute_0.25 upside": {
+   "roll_ft": [
+    744,
+    805
+   ],
+   "E_kJ": 12.3,
+   "rotor_kg": 0.074
+  },
+  "no_chute": {
+   "roll_ft": [
+    1625,
+    2059
+   ],
+   "E_kJ": 29.5
+  },
+  "chute_failure_overrun_ft": [
+   1899,
+   2091
+  ],
+  "strip_required_ft": "about 2,100 (chute failure), 800 (chute works)",
+  "oleo": "15x1.2 stays: spin-up ult ~425 MPa vs 500 yield (MS +0.18, ASSUMED)",
+  "net_mass_kg": 1.94,
+  "note": "base 1.85 + faired struts 0.06 + spring 0.02 + rotor +0.007; earlier 1.97 at 154 kt was 1.95 by recount"
+ }
+}

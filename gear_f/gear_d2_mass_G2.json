@@ -1,0 +1,50 @@
+{
+ "_doc": "Gear + chute mass for d2, reconciled with CAD gear_d2_parts.csv (0.280 kg per side, 18x1.5 oleo, Ti rod). Pair kg. ASSUMED where noted.",
+ "bending_check": {
+  "pitch_Nm": 95,
+  "roll_Nm": 84,
+  "combined_SRSS_Nm": 126.8,
+  "CAD_Nm": 130.3,
+  "note": "orthogonal planes so SRSS is right (CAD 130 with slightly longer arms). 84 N m = 578 N x sin24 x 0.36 m assumes the leg is a cantilever; the down-lock strut (8x1, 1,740 N) would relieve the roll part to ~34 N m and the 16x1.5 would then pass (101 N m, 446 MPa, MS +0.17). Accept 18x1.5 (conservative, +0.018 kg pair vs 16x1.5) until the strut load path is confirmed"
+ },
+ "lines": {
+  "CAD 10 parts x2 (wheels 0.13, tube+rod 0.178, knuckle 0.05, skew actuator 0.08, strut+clevis 0.08, latch 0.024, doors 0.016, saddle 0.04)": 0.56,
+  "oleo internals missing from CAD (gland, piston, seals, gas valve 0.03 + torque link/fork 0.025 per leg)": 0.11,
+  "brake rotors, 350 K rise (0.044 per wheel)": 0.088,
+  "actuator correction: CAD 0.04 per side cannot give ~4 N m in a 36x22x12 envelope; 25-40 kg-cm servo plus worm 0.08 per side": 0.08,
+  "fairing skin 0.042 + half-round cover 0.012": 0.054,
+  "structure net of items already in hardware (0.17 structure thread minus saddle 0.04 and clevis/strut 0.08)": 0.05,
+  "nose: wheel 0.11 + ER-150 0.144 + strut upsizing/+60 mm 0.02 + spring 0.01": 0.284,
+  "controller 0.05 + wiring 0.05": 0.1,
+  "mount hardpoints, ring frames (baseline)": 0.14,
+  "chute (0.31 m2 CdA, attached)": 0.22
+ },
+ "total_gear_plus_chute_kg": {
+  "2.13 m/s": 1.69,
+  "2.7 m/s (+0.06: oleo stroke 0.15-0.19 m axial)": 1.75
+ },
+ "correction": "the earlier 1.99 / 2.05 kept the ER-200 mains (0.468 kg) AND added the custom skew unit: a double count. Custom actuators replace the ER units",
+ "open": [
+  "actuator torque and envelope (36x22x12 holds a micro servo, not 4 N m): size to 25-40 kg-cm, may need a bigger well",
+  "structure +0.17: confirm which hardware it includes",
+  "oleo gland/seal masses ASSUMED",
+  "rotor mass at 350 K per wheel ASSUMED"
+ ],
+ "retract_drive": {
+  "part": "KST X10 Pro, 25 g, 30x10x33.5 mm, 11.5 kg-cm @8.4V, 10.5 @7.4V, 6.5 @4.8V, 0.10-0.14 s/60 deg, 4.8-8.4 V, steel gears",
+  "alt": "KST X10 HV 28 g 10.8 kg-cm; Pololu HPCB 6V 12x10 mm gearmotor: 11 kg-cm stall but 2.5 kg-cm instantaneous limit, needs limit switches",
+  "air_torque_150kt_Nm": {
+   "bare 18 mm leg": 3.6,
+   "lenticular fairing Cd 0.5": 1.5
+  },
+  "plain_5to1_spur": "NOT possible: needs 525 deg of servo rotation, a servo gives about 180 deg (ratio <=1.7:1)",
+  "chosen": "crank + toggle: 4:1 at the deployed end where air load peaks (sin^2), 1.7:1 mid-travel; servo needs 0.47 N m = 4.8 kg-cm at 150 kt with fairing (2.2x margin at 7.4 V); bare leg margin 1.14x: reject",
+  "cycle_s": "servo 0.36 s unloaded for 180 deg, slewed to 2-4 s in practice",
+  "mass_pair_change_kg": -0.01,
+  "total_kg": {
+   "2.13": 1.68,
+   "2.7": 1.74
+  },
+  "fallback": "28x28 mm blister x 0.1 m (+11 cm2) not needed if the fairing and toggle are accepted"
+ }
+}

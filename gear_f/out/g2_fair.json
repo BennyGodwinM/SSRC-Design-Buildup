@@ -1,0 +1,75 @@
+{
+ "main": {
+  "A current G.0: 82.5 mm wheel, depth 0.040": {
+   "dims": {
+    "name": "main",
+    "n": 2,
+    "plateau": 0.351,
+    "w": 0.095,
+    "hh": 0.04,
+    "l": 0.751,
+    "ramp_ratio": 5.0,
+    "x_start": null
+   },
+   "frontal_each_cm2": 29.845130209103033,
+   "frontal_pair_cm2": 59.690260418206066,
+   "length_m": 0.751,
+   "D3_screen_N": 27.195732740520107,
+   "doors_kg": 0.22750338658875216
+  },
+  "B minimum frontal: 65 mm wheel, depth 0.030": {
+   "dims": {
+    "name": "main",
+    "n": 2,
+    "plateau": 0.31,
+    "w": 0.073,
+    "hh": 0.03,
+    "l": 0.61,
+    "ramp_ratio": 5.0,
+    "x_start": null
+   },
+   "frontal_each_cm2": 17.200219778404115,
+   "frontal_pair_cm2": 34.40043955680823,
+   "length_m": 0.61,
+   "D3_screen_N": 16.270904466920143,
+   "doors_kg": 0.14051760144809144
+  },
+  "C 65 mm wheel, thin 18 mm tire+brake, depth 0.026": {
+   "dims": {
+    "name": "main",
+    "n": 2,
+    "plateau": 0.31,
+    "w": 0.073,
+    "hh": 0.026,
+    "l": 0.5700000000000001,
+    "ramp_ratio": 5.0,
+    "x_start": null
+   },
+   "frontal_each_cm2": 14.906857141283565,
+   "frontal_pair_cm2": 29.81371428256713,
+   "length_m": 0.5700000000000001,
+   "D3_screen_N": 14.383232594539045,
+   "doors_kg": 0.12398137224050686
+  }
+ },
+ "nose": {
+  "N-a 50x25 flat (CAD baseline)": {
+   "depth_needed_mm": 39.00000000000001,
+   "blister_mm": 21.60000000000001,
+   "area_cm2": 9.500176184455537,
+   "rpm_80kt": 15737.240772926614
+  },
+  "N-b 45 mm custom hub, 12 mm tire": {
+   "depth_needed_mm": 26.000000000000004,
+   "blister_mm": 8.600000000000003,
+   "area_cm2": 3.7824775549221124,
+   "rpm_80kt": 17485.823081029568
+  },
+  "N-c 45x8 COTS Turnigy 107000109 on 6 mm cantilever axle": {
+   "depth_needed_mm": 17.0,
+   "blister_mm": 0.0,
+   "area_cm2": 0.0,
+   "rpm_80kt": 17485.823081029568
+  }
+ }
+}

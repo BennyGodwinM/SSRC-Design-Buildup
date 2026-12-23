@@ -1,0 +1,74 @@
+{
+ "_doc": "Rev %s gear CAD input. Frame: x aft from nose tip (m), y right, z up from fuselage centerline. Ground plane z = -H. Static ride height shown; strut extended length from pivot to axle 0.24 m; stroke 0.090 m.",
+ "H": 0.33,
+ "ground_z": -0.33,
+ "main": {
+  "x": 1.67,
+  "y_axle": 0.24,
+  "pivot_y": 0.12,
+  "pivot_z": -0.06,
+  "splay_deg": 18.0,
+  "wheel_d": 0.0825,
+  "wheel_w": 0.027,
+  "axle_z": -0.28875,
+  "strut_extended_len": 0.24,
+  "stroke": 0.09,
+  "retract": "ER-200 85 deg, folds inboard-forward into blister",
+  "bay": {
+   "l": 0.39,
+   "w": 0.092,
+   "h": 0.042,
+   "x_center": 1.67,
+   "y_center": 0.155,
+   "z_bottom": -0.115
+  }
+ },
+ "nose": {
+  "x": 0.34,
+  "y": 0.0,
+  "wheel_d": 0.05,
+  "axle_z": -0.305,
+  "strut_len": 0.25,
+  "retract": "ER-200 unit, forward-retracting",
+  "bay": {
+   "l": 0.3,
+   "w": 0.06,
+   "h": 0.034,
+   "x_lo": 0.08000000000000002,
+   "x_hi": 0.38
+  }
+ },
+ "hardpoints": {
+  "main_bearing_spacing": 0.06,
+  "main_bolts": "2 x M4 A2-70 per bearing",
+  "main_frame_doubler": "1.5 mm CFRP, 50 x 80 mm at wing-root frame"
+ },
+ "chute": {
+  "canister": {
+   "x_lo": 2.05,
+   "x_hi": 2.3,
+   "side": "dorsal",
+   "od": 0.075
+  },
+  "hardpoint": {
+   "x": 2.36,
+   "z": 0.05,
+   "side": "dorsal",
+   "rating_kN": 3.0
+  },
+  "riser_len_m": 1.5,
+  "CdA": 0.4,
+  "note": "keep canopy out of the exhaust plume; tailpipe exit at x 2.5"
+ },
+ "pod": {
+  "x_lo": 0.4,
+  "x_hi": 0.92,
+  "side": "ventral",
+  "w": 0.07,
+  "proud": 0.024
+ },
+ "CG": {
+  "full": 1.434,
+  "light": 1.574
+ }
+}

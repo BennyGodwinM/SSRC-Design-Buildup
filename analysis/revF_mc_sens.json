@@ -1,0 +1,254 @@
+{
+ "n": 40000,
+ "nominal_kg": 26.598519337266506,
+ "bill_noise": {
+  "p50": 25.95640069909554,
+  "p80": 26.263520411647765,
+  "sigma": 0.3628619402996365
+ },
+ "mtow": {
+  "p10": 26.136881424565264,
+  "p50": 26.823495254446325,
+  "p80": 27.28825070211112,
+  "p90": 27.52866459130751,
+  "p_le_25": 7.5e-05,
+  "p_le_26": 0.060875
+ },
+ "growth_allowance_over_contingency_kg": 0.716324443832665,
+ "levers": [
+  {
+   "id": "S1",
+   "risk": "L",
+   "text": "Tip-fin root patch starts at 34 % chord (FE-proven, structlight W1)",
+   "kg": -0.12399999999999878
+  },
+  {
+   "id": "S2",
+   "risk": "L",
+   "text": "Tip-fin wing doubler counted twice (fin mass vs wing S24)",
+   "kg": -0.120000000000001
+  },
+  {
+   "id": "S3",
+   "risk": "M",
+   "text": "Canard bottom-up vs 6 kg/m2 rule (S25 0.27 -> 0.16)",
+   "kg": -0.10999999999999943
+  },
+  {
+   "id": "S5",
+   "risk": "M",
+   "text": "Tip-fin hardware 0.060 -> 0.035 kg, rudder horns deleted",
+   "kg": -0.129999999999999
+  },
+  {
+   "id": "S7",
+   "risk": "M",
+   "text": "Mount-ring wall 0.6 mm, longeron caps 6x1.8",
+   "kg": -0.10000000000000142
+  },
+  {
+   "id": "S8",
+   "risk": "M",
+   "text": "Paint/fastener allowance 0.35 -> 0.25",
+   "kg": -0.10000000000000142
+  },
+  {
+   "id": "S9",
+   "risk": "M",
+   "text": "Up-fin skin 1.5 -> 1.2 mm (GVT needed)",
+   "kg": -0.05999999999999872
+  },
+  {
+   "id": "V1",
+   "risk": "M",
+   "text": "Packs to larger 21700 cells for FPV load (avionics PR #78 update: net avionics saving 0.54 kg; bench test BT-06)",
+   "kg": -0.1980000000000004
+  },
+  {
+   "id": "V2",
+   "risk": "M",
+   "text": "Lighter GNSS pair",
+   "kg": -0.10099999999999909
+  },
+  {
+   "id": "V3",
+   "risk": "M",
+   "text": "Y05 hardware double-count with S30/S25",
+   "kg": -0.05999999999999872
+  },
+  {
+   "id": "V4",
+   "risk": "M",
+   "text": "BECs and carrier",
+   "kg": -0.036000000000001364
+  },
+  {
+   "id": "V5",
+   "risk": "H",
+   "text": "Servos to HV70 class, one per canard panel and inboard elevons (-0.478; avionics PR #78; fallback DA 26 +0.478)",
+   "kg": -0.47800000000000153
+  },
+  {
+   "id": "E1",
+   "risk": "M",
+   "text": "Engine at data-sheet 11.00 kg (bom 11.35)",
+   "kg": -0.34999999999999787
+  },
+  {
+   "id": "E2",
+   "risk": "M",
+   "text": "Share engine battery with avionics (P02 -> +0.20 kg on pack)",
+   "kg": -0.25
+  },
+  {
+   "id": "E3",
+   "risk": "M",
+   "text": "Oil premixed in fuel: delete P03 (vendor to confirm)",
+   "kg": -0.10000000000000142
+  },
+  {
+   "id": "G1",
+   "risk": "M",
+   "text": "COTS-first retractable gear planning value 1.60 kg (PR #81: 3x JP Hobby ER-150 retracts, COTS brake wheels; range 1.21-2.08)",
+   "kg": -0.09010115894023585
+  },
+  {
+   "id": "AM",
+   "risk": "M",
+   "text": "Amateur-workshop allowance: bought TPU bladders, outsourced welded aft tube blank, heavier face cloth (structlight/DFM.md nets +0.3 kg, worst +0.8)",
+   "kg": 0.3000000000000007
+  },
+  {
+   "id": "H1",
+   "risk": "M",
+   "text": "Hot section re-estimate: gas pipe + Ti/IN625 skin + 4 mm blanket (propulsion thread) net over bill rows (+0.75, range +0.6..+0.9)",
+   "kg": 0.75
+  },
+  {
+   "id": "X1",
+   "risk": "H",
+   "text": "Delete recovery parachute (0.40 kg); Boom/FAA range requirement unresolved",
+   "kg": -0.3999999999999986
+  }
+ ],
+ "fuel_cases": [
+  {
+   "fuel_kg": 4.5,
+   "mtow_kg": 25.954873142977192
+  },
+  {
+   "fuel_kg": 5.0,
+   "mtow_kg": 26.454873142977192
+  },
+  {
+   "fuel_kg": 5.4,
+   "mtow_kg": 26.85487314297719
+  },
+  {
+   "fuel_kg": 5.9,
+   "mtow_kg": 27.35487314297719
+  }
+ ],
+ "sens_mtow": [
+  {
+   "driver": "Engine and installation +/-10 %",
+   "base_kg": 12.947142857142858,
+   "swing_mtow_kg": 2.589428571428572
+  },
+  {
+   "driver": "Fuel load (U01) +/-10 %",
+   "base_kg": 4.5,
+   "swing_mtow_kg": 0.9
+  },
+  {
+   "driver": "Avionics/servos/power +/-10 %",
+   "base_kg": 1.885,
+   "swing_mtow_kg": 0.377
+  },
+  {
+   "driver": "Fuselage structure +/-10 %",
+   "base_kg": 1.870410208380225,
+   "swing_mtow_kg": 0.37408204167604503
+  },
+  {
+   "driver": "Wing, canard, fins +/-10 %",
+   "base_kg": 1.831881374865774,
+   "swing_mtow_kg": 0.36637627497315484
+  },
+  {
+   "driver": "Landing gear +/-10 %",
+   "base_kg": 1.6017983811597634,
+   "swing_mtow_kg": 0.3203596762319527
+  },
+  {
+   "driver": "Fuel system +/-10 %",
+   "base_kg": 0.752,
+   "swing_mtow_kg": 0.1504
+  },
+  {
+   "driver": "Joints + amateur allowance +/-10 %",
+   "base_kg": 0.5666403214285715,
+   "swing_mtow_kg": 0.11332806428571429
+  }
+ ],
+ "td_base_4km_M1p1": 1.1418526973378318,
+ "sens_td": [
+  {
+   "driver": "Drag +/- 12 % (CFD sigma)",
+   "lo": 1.0195113369087783,
+   "hi": 1.2975598833384452,
+   "swing": 0.2780485464296669
+  },
+  {
+   "driver": "Net thrust -/+ 6 % (model sigma)",
+   "lo": 1.073341535497562,
+   "hi": 1.2103638591781016,
+   "swing": 0.13702232368053968
+  },
+  {
+   "driver": "EGT cap 695 C (-14 N per 10 K, -85 N)",
+   "lo": 1.031994473207886,
+   "hi": 1.1418526973378318,
+   "swing": 0.10985822412994573
+  },
+  {
+   "driver": "Engine install loss 0.935 -> 0.90",
+   "lo": 1.099109548239624,
+   "hi": 1.1418526973378318,
+   "swing": 0.042743149098207756
+  },
+  {
+   "driver": "Avionics pod + dorsal FPV fairing drag 25 N (vs 0)",
+   "lo": 1.1061128179646078,
+   "hi": 1.1418526973378318,
+   "swing": 0.03573987937322398
+  },
+  {
+   "driver": "Mass +/- 1 kg (induced drag only, ~1 % per kg)",
+   "lo": 1.1305472250869621,
+   "hi": 1.1533865629675069,
+   "swing": 0.022839337880544708
+  }
+ ],
+ "approach_base_kt": 126.43013902654457,
+ "sens_approach": [
+  {
+   "driver": "Wing area +/- 10 %",
+   "lo": 120.54640771492939,
+   "hi": 133.26906807187476,
+   "swing": 12.722660356945369
+  },
+  {
+   "driver": "CLmax(trim) +/- 0.05",
+   "lo": 121.29837356617158,
+   "hi": 132.27369120868696,
+   "swing": 10.975317642515378
+  },
+  {
+   "driver": "Landing mass +/- 1 kg",
+   "lo": 123.62316441509654,
+   "hi": 129.17613296790077,
+   "swing": 5.552968552804231
+  }
+ ]
+}

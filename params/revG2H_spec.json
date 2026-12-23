@@ -21,7 +21,7 @@
   "engine_tail_gap_m": 0.72,
   "fuel_x_fwd_frac": 0.4222
  },
- "note": "Rev G.2 rc8: rc7 + G26 belly stowage c (docs/revG/REV_G2_RC8_GEAR.md)",
+ "note": "Rev G.2 rc8: rc7 mass + wing-root gear_d3g (CFD +21.3 N); G26 belly lever defined but not applied (docs/revG/REV_G2_RC8_GEAR.md)",
  "levers_exclude": [
   "X1"
  ],
@@ -51,8 +51,7 @@
   "G22",
   "G23",
   "G24",
-  "G25",
-  "G26"
+  "G25"
  ],
  "engine_model": "P550RG",
  "mass_length_m": 2.5,

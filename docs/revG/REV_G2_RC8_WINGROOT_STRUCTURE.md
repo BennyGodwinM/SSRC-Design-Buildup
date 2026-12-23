@@ -56,3 +56,26 @@ Strength (sandwich, 45 mm clamped strip, 22.5 kPa): face 27 MPa, core shear 0.45
 
 ## 5. Unproven
 Saddle corner (singular, 3-coupon test); mesh-alignment artefact at some pedestal sizes (grid noise, not physics; 50 x 50 and 50 x 40 pass both h); exposed fairing area +-20 %; pressure coefficients; oval swept clearance; bonded fairing flange peel; panel flutter flat-panel formula (no model of the d3h4 curvature).
+
+## 6. Getting mass back (added 09:20Z, `structlight/mass_back_rc8.py`, `out/mass_back_rc8.json`)
+Booked after section 2: 24 x 15 bars +0.11 kg pair, sandwich shell +0.045 kg (rc8 gear +0.155). Model, ASSUMED: leg bending moment falls linearly from 100 N m (SRSS ultimate) at the pivot to zero at the axle (s 0.348 m); tube length 0.265 m; bore 13 mm for the 12 mm rod; 7075-T6 Ftu 540 MPa; margin target +0.25 on ultimate. All masses per airframe (pair) unless stated; 1 N of dash drag is worth about 0.05 kg on the gear thread's own exchange (0.15 kg = 3 N = 2 % P(dash)), and about 1 N per mm of fairing depth (ASSUMED, from +18 to +25 N over a 20 mm mean depth).
+
+**Key finding: the oval is the wrong shape.** Loads are applied in both planes (pitch 58, roll 82 N m), so the strong axis of a 24 x 15 bar is mostly unused material: 0.112 kg per leg against 0.051 for a plain 16 x 1.5 7075 tube that has the same 13 mm bore. The oval buys 1 mm of depth (15 against 16).
+
+| # | Change | Saves (pair) | Margin | Cost in depth / drag | Build effort | Test |
+|---|---|---|---|---|---|---|
+| 1 | **Round 16 x 1.5 7075 tube (bore 13) in place of the machined 24 x 15 bar** | **0.122 kg** (0.112 -> 0.051 per leg; 0.014 lighter than the rc7 18 x 1.5) | MS +0.23 at the pivot (gear review +0.16 on its 16 x 1.5) | +1 mm deeper than the oval (+1 N ASSUMED, about 0.05 kg) | Easier than the bar: COTS 7075 tube, no oval milling; the hub transition is a plain turned shoulder | Proof 100 N m both axes on the first article; bushing breakout (existing). T19 not needed |
+| 2 | Step the tube: 16 mm to s 0.13 m, 15 x 1.0 beyond (turn down one shoulder) | 0.018 kg | MS +0.25 held (round 15: MS +0.25 from s 0.131) | -1 mm at the depth peak (x 1.87-1.94, where the fairing is deepest), so the net drag is below #1's +1 N | One lathe pass, 0.5 mm shoulder; keep the 13 mm bore | Same proof; check the bushing land is inside the 16 mm part |
+| 3 | Hollow rod 12 / 8 mm Ti-6Al-4V (tube stock or gun-drilled) | 0.034 kg (0.017 per leg, rod 0.038 -> 0.021) | MS +0.29 at 100 N m (conservative: the rod sees about 30 N m, MS +4) | none (also adds gas volume) | Medium: Ti tube 12 x 2 is not a verified stock item; gun-drilling 8 mm Ti is slow; chrome or nitride the surface anyway | Bend proof 100 N m; gas seal and pressure test (existing oleo tests) |
+| 4 | Thin-ply faces 0.085 mm (about 130 gsm) with 1.2 mm Rohacell 71 in the fairing sandwich | 0.019 kg (0.090 -> 0.071 shell) | core shear MS +0.5 at 22.5 kPa; flutter panel limit 0.216 m against 0.20 m rib pitch (tight) | none | Thin-ply prepreg (published 50-100 gsm products); same moulds | Coupon: 3-point bend and flatwise shear; ground vibration of one panel |
+| | **Total of 1-4** | **0.193 kg** | | about +1 N | | |
+Rc8 gear +0.155 would become **about -0.04 kg** (and the drag-equivalent penalty is about 0.05 kg, so the net recovery is about 0.14 kg).
+
+Rejected or not worth it:
+- **Keep the 18 x 1.5 round** (0.058 per leg, saves 0.108 kg against the bars): 3 mm deeper than the oval (+3 N, 0.15 kg equivalent). Round 16 beats it on both counts.
+- **Pocket the 24 x 15 bar**: the flank material only helps one bending plane; removing it just turns the bar into a worse round tube. No.
+- **Titanium tube** (Ti-3Al-2.5V annealed, ASTM B338 Gr 9 min 620 MPa, 4.48 g/cm3, bore 13): OD 15 fails (MS -0.10), 14.4 x 0.7 fails (MS -0.39) and weighs 0.036 per leg, no lighter than a 7075 15 mm tube; Ti-6Al-4V 14.4 mm (950 MPa) is MS -0.06. The 13 mm bore, not strength, sets the size. No gain.
+- **Fewer ribs**: pitch 0.2 m is already at the flat-panel flutter limit (0.216 to 0.224 m); 5 ribs to 4 saves 0.004 kg and breaks it. Keep 5-6.
+- **Rohacell 51 or 31 core**: 51 saves a further 0.005 kg but core shear MS falls to +0.12 on assumed pressures; 31 fails (MS -0.31). Not recommended.
+- **First-article proof releases a thinner tube** (needs three proof articles to ultimate 100 N m, margin to +0.05): 15.7 mm round to s 0.09 m then 15 mm saves only a further 0.011 kg; not worth the loss of margin on a part with no fatigue data.
+Caveats: moment shape and the 100 N m are the gear thread's ASSUMED values; hollow-rod availability unverified; thin-ply allowables and the 130 gsm ply mass are published-range figures (no vendor contact); drag per mm of depth is a scaling guess, +-100 %.

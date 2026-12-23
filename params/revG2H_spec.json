@@ -21,7 +21,7 @@
   "engine_tail_gap_m": 0.72,
   "fuel_x_fwd_frac": 0.4222
  },
- "note": "Rev G.2 rc8: rc7 + G26 belly stowage c (docs/revG/REV_G2_RC8_GEAR.md)",
+ "note": "Rev G.2 rc8: wing-root d3h enclosing teardrop (+0.06 kg, drag +33 N est.)",
  "levers_exclude": [
   "X1"
  ],

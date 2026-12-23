@@ -206,3 +206,45 @@ Ways to get the stagger, all unsized:
 - The 50 x 20 tandem with offset-arm (item 1) is the aggressive alternative (25.7 cm2 but asymmetric legs).
 - If neither wheel qualifies in the spin test, belly c loses most of its drag advantage over the +69 N wing-root fairings: about +53 N versus +69 N is a 16 N gain, not 29 N.
 Test addition **T18**: 45 x 14 wheel spin to 41,000 rpm (1.2 x 34,000), load 589 N (static ultimate), brake 4.8 kJ.
+
+# Addendum 4: does the gear_d3 mechanism fit under the gear_d3g teardrop?
+Scripts `analysis/gear_d3g/stow_check.py`, `stow_check2.py` (ray-cast inside test and nearest-surface distance on the CAD STLs of gear_d3g_cadskin: fairing, body, wing); results `stow_check.json`, `stow_check2.json`. Stowed leg modelled as a straight 18 mm tube (Ti rod 12 mm below s 0.25 m) from the pivot P (1.740, 0.0893, -0.0390 m, standoff 8 mm) to the stowed wheel centre (2.085, 0.115, -0.006 m), as in cadasm/g2/geard3_kin.py. All ASSUMED where noted; no CFD.
+
+## Verdict: it does not fit; the leg is outside the cover for x 1.74-2.04 m
+Distance of the leg tube surface beyond the d3g outer surface (mm), at points along the stowed leg:
+| x (m) | 1.74 | 1.78 | 1.82 | 1.86 | 1.90 | 1.94 | 1.98 | 2.00 | 2.02 | 2.04 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| tube outside surface (mm) | 4.9 | 7.3 | 10.8 | 11.5 | **12.3** | 11.1 | 8.2 | 3.5 | 2.0 | 0 |
+Why: the straight leg runs from the pivot, 8 mm off the lower flank, to the wheel in the wing root, but the body closes (radius falls) while the wing underside sits at z -0.0075 m. At x 1.9 the leg axis is 15 mm below the wing underside, tube bottom 24 mm below it, against a 10.3 mm cover. The d3g README predicted this ("tube sits proud").
+**Wheel.** In y and x the 50 x 20 wheel (y 0.090-0.140) sits inside the 106 mm section with about 8 mm side margin at wheel-bottom height; all disc and door corners are inside the union of solids. **Vertical stack fails by 2.2 mm:** wing 15 mm thick (z -0.0075 to +0.0075), fairing bottom z -0.0184 at x 2.085, 1.6 mm door gives 0.8 mm under the wheel bottom (-0.016) vs the 3 mm each side rule. Needs the bulge at the wheel from 10.9 to about 13.1 mm (earlier gear_d3 raised it to 12.3 for the same reason; this is the same finding with the 3 mm rule).
+
+## Minimum changes
+1. **Local depth increase along the leg line**: required fairing depth (leg distance + 0.7 mm wall + 1 mm gap) about 16.9 / 19.3 / 22.8 / 23.5 / 24.3 / 23.1 / 20.2 / 15.5 / 14.0 / 12.0 mm at x 1.74 / 1.78 / 1.82 / 1.86 / 1.90 / 1.94 / 1.98 / 2.00 / 2.02 / 2.04, then 13.1 mm at the wheel (x 2.06-2.14), back to closure. That is a second teardrop under the leg, 24 mm deep at its peak, not a 10.3 mm constant depth.
+2. **Oval leg tube 22 x 14 mm** in place of 18 round, short axis radial, pivot standoff 8 to 7 mm: weak-axis I 2,920 mm4 vs 2,670 for the round, strong 6,100, so no weaker; saves about 3 mm everywhere: peak depth about 21 mm. Mass +27 % tube (+0.015 kg per side). Standoff 7 mm leaves 7.8 mm to the casing blanket (>3 mm). Not checked in service orientation.
+3. **Wheel bulge** 13.1 mm at x 2.0-2.14 (+2.2 mm; +0.4 cm2).
+4. **Pivot hardware**: saddle pedestal 8 mm, drive housing blister 14 mm over 40 x 36 mm at x 1.68-1.72 sit inside the 16.9 mm local depth at 1.74 but 1.68-1.72 need 16-19 mm there too (not meshed).
+5. A bent (cranked) leg tube that follows the closing body would cut the peak, but the rigid skew swing envelope changes; not evaluated.
+No fix needs a different part of the mechanism: pivot, skew axis and hub fold stay as in gear_d3.
+
+## Frontal area by band (forward-facing, cm2 per side, same method as the d3g README; mine is a proxy that scales the README bands with local depth)
+| band x (m) | d3g | with minimum change 1 (depth 24 mm) | with change 2 (oval, 21 mm) |
+|---|---|---|---|
+| 1.5-1.6 | 0.4 | 0.4 | 0.4 |
+| 1.6-1.7 | 4.1 | 5.7 | 4.9 |
+| 1.7-1.8 | 7.5 | 13.0 | 11.0 |
+| 1.8-1.9 | 6.8 | 15.4 | 13.4 |
+| 1.9-2.0 | 3.5 | 7.2 | 6.2 |
+| 2.0-2.1 | 0.7 | 0.9 | 0.7 |
+| 2.1-2.4 | 1.4 | 1.4 | 1.4 |
+| **total** | **24.4** | **44.0 (x1.8)** | **38.0 (x1.56)** |
+Drag: d3g measured +21.3 N. Scaling with forward-facing area gives about **+32 to +38 N** with change 1 (the 27.5 kPa x area screen gives only +11 N more, so I take the proportional figure as the cautious one), **+28 to +33 N** with change 2. ASSUMED; needs CFD on a built gear_d3h.
+
+## Comparison and recommendation
+| Option | Drag (N) | Mass vs rc7 | Notes |
+|---|---|---|---|
+| d3g as drawn | +21.3 (CFD) | | does not contain the leg |
+| d3g + deep leg teardrop (this addendum) | +28 to +38 (est.) | about +0.02 kg | keeps proven mechanism, existing structure credit lost no; saddle and band stay |
+| belly B 45 x 14 wheels | about +36 (est.) | -0.02 net | custom mechanism, wheel unrated |
+| belly 50 x 20 | about +53 (est.) | | |
+The wing-root teardrop with the leg trough is **no better than belly B with 45 x 14 wheels once the leg is covered**, and keeps the part of the mechanism that is already drawn, the wheel unchanged, and the structure PR #117 design. If the teardrop reaches +28 to +30 N in CFD it is the lower-risk path; if it reaches +38 N the two are equal and the decision rests on the wheel rating. **Ask CAD for gear_d3h (deep leg teardrop with 21 mm peak, oval tube, 13.1 mm wheel bulge) and run it.**
+Added test **T19**: the oval 22 x 14 tube in the 3-coupon structure test (bending both axes, 134 N m).

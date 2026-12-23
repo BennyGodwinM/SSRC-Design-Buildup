@@ -1,0 +1,4 @@
+# Handoff: low-speed fairing test (cfd/lowspeed_g)
+Setup in a fresh container: apt openfoam2406 (repo https://dl.openfoam.com/repos/deb noble), `pip install scipy numpy pyvista trimesh manifold3d`, `source /usr/lib/openfoam/openfoam2406/etc/bashrc`. No cadquery needed (ls_g.py stubs `geom`). One-time: `mkdir -p cfd/openfoam/revE_win_mesh/system` and copy any mesh case's system/decomposeParDict there (lowspeed.prep reads it).
+Run: `python3 build_geom.py <dir>` (set LSG_GEOM=<dir>), then `python3 ls_g.py <base|fair> <coarse|medium|fine> <alpha>`; medium 9 min, fine 25-30 min on 4 cores. Results in results/runs_lowspeed_g.jsonl, `python3 analyze.py`.
+Not done: gear-down (legs, wheels, doors) increment, canard-on trim cases, other fairings (h7b/h8b: change the folder in build_geom.build), viscous force, y+ resolved layers, GCI, force breakdown by region (case dirs are deleted after post; keep them to see where the lift is lost).

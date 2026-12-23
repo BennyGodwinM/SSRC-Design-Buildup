@@ -175,4 +175,4 @@ Needed torque (B, forward fold, air-opposed): 2.7 / 4.2 / 6.3 N m at 120 / 150 /
 **Mass:** servo pair +0.040 kg over two X10 is already in both tables. No change, no extra fuel volume for B.
 
 ## Effect on the recommendation
-Structure's hardpoint (0.253 kg) removes A's mass advantage over wood: A is now +0.13 kg while B is 0.0 kg, and only B has a place for the servos. **B is now the recommendation, not just a preference**; A stays as fallback only if CAD cannot close the B rocker and wheel fold within the 26 mm band.
+Structure's hardpoint (0.253 kg) leaves A heavier: A is now +0.13 kg while B is 0.0 kg, and only B has a place for the servos. **B is now the recommendation, not just a preference**; A stays as fallback only if CAD cannot close the B rocker and wheel fold within the 26 mm band.

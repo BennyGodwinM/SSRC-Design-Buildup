@@ -1,0 +1,38 @@
+{
+ "18x1.5 (bore 15) + 12 rod": {
+  "cantilever_N_mm": 13.36950712215323,
+  "strut_rigid": 79.99297022108198,
+  "strut_node_10kN_mm": 78.25414209380801,
+  "strut_node_3kN_mm": 74.47666499418793,
+  "strut_node_1.5kN_mm": 69.67208661088694
+ },
+ "16x1.5 + 12 solid rod": {
+  "cantilever_N_mm": 9.159467618270385,
+  "strut_rigid": 56.80088533812891,
+  "strut_node_10kN_mm": 55.91860033646769,
+  "strut_node_3kN_mm": 53.96279766876926,
+  "strut_node_1.5kN_mm": 51.394826710438835
+ },
+ "16x1.5 + 12/8 hollow rod": {
+  "cantilever_N_mm": 9.125733244566161,
+  "strut_rigid": 55.52796417628026,
+  "strut_node_10kN_mm": 54.68448689043297,
+  "strut_node_3kN_mm": 52.81261510268967,
+  "strut_node_1.5kN_mm": 50.3504494481061
+ },
+ "16x1.5 + 10 solid rod": {
+  "cantilever_N_mm": 9.014134433874553,
+  "strut_rigid": 51.637972274983646,
+  "strut_node_10kN_mm": 50.907757450590545,
+  "strut_node_3kN_mm": 49.28167083759777,
+  "strut_node_1.5kN_mm": 47.131026633177136
+ },
+ "16 -> 15x1 step (s 131) + 12 solid": {
+  "cantilever_N_mm": 7.9331179544935075,
+  "strut_rigid": 37.52269065387916,
+  "strut_node_10kN_mm": 37.13562714015202,
+  "strut_node_3kN_mm": 36.26280365052633,
+  "strut_node_1.5kN_mm": 35.084773777725594
+ },
+ "node_k_for_32_N_mm_16x1.5": 500.0
+}

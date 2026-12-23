@@ -1,0 +1,80 @@
+{
+ "L_m": 0.3475741359767726,
+ "u": [
+  -0.2013958829338152,
+  0.41919114490652637,
+  -0.8852787596962126
+ ],
+ "vertical": {
+  "M_total": 93.42970862182972,
+  "torque_about_axis": 2.0416385956322713e-15,
+  "bending_Nm": 93.42970862182972,
+  "pitch_part": 40.460000000000036,
+  "roll_part": 84.2146,
+  "Fperp_N": 268.80512371632096,
+  "M_at_strut_node_Nm": 37.37188344873189
+ },
+ "vertical+drag": {
+  "M_total": 109.39164995802925,
+  "torque_about_axis": 3.0286560219496574,
+  "bending_Nm": 109.34971569803328,
+  "pitch_part": 54.420714214630856,
+  "roll_part": 83.60464114635664,
+  "Fperp_N": 304.67231732857874,
+  "M_at_strut_node_Nm": 42.35848698060874
+ },
+ "vertical+side out": {
+  "M_total": 175.3996035977562,
+  "torque_about_axis": 1.293968547849767,
+  "bending_Nm": 175.39483056135714,
+  "pitch_part": 41.00242015704622,
+  "roll_part": 169.4579000618172,
+  "Fperp_N": 486.77523276893663,
+  "M_at_strut_node_Nm": 67.67619237782222
+ },
+ "vertical+side in": {
+  "M_total": 44.298013437286365,
+  "torque_about_axis": 1.2939685478497633,
+  "bending_Nm": 44.2791106492348,
+  "pitch_part": 39.917579842953856,
+  "roll_part": 1.0287000618172217,
+  "Fperp_N": 128.24913507737216,
+  "M_at_strut_node_Nm": 17.830432925714412
+ },
+ "vertical+drag+side out": {
+  "M_total": 188.46077635314464,
+  "torque_about_axis": 4.32262456979942,
+  "bending_Nm": 188.41119696148255,
+  "pitch_part": 53.87829405758468,
+  "roll_part": 168.84794120817384,
+  "Fperp_N": 519.6728852637779,
+  "M_at_strut_node_Nm": 72.24994163444563
+ },
+ "vertical+drag+side in": {
+  "M_total": 60.7018613212972,
+  "torque_about_axis": 1.7346874740998903,
+  "bending_Nm": 60.67707002844813,
+  "pitch_part": 54.963134371677036,
+  "roll_part": 1.6386589154605886,
+  "Fperp_N": 156.44843568219522,
+  "M_at_strut_node_Nm": 21.750971942862677
+ },
+ "half vertical+drag+side in (swerve)": {
+  "M_total": 90.71273892315236,
+  "torque_about_axis": 1.7346874740998903,
+  "bending_Nm": 90.69615130923252,
+  "pitch_part": 75.19313437167705,
+  "roll_part": 43.74595891546059,
+  "Fperp_N": 234.92915334179162,
+  "M_at_strut_node_Nm": 32.66211899541118
+ },
+ "side only": {
+  "M_total": 87.37595215624265,
+  "torque_about_axis": 1.2939685478497633,
+  "bending_Nm": 87.36637030692748,
+  "pitch_part": 0.5424201570461776,
+  "roll_part": 85.24330006181722,
+  "Fperp_N": 233.32978679655676,
+  "M_at_strut_node_Nm": 32.43975961738312
+ }
+}

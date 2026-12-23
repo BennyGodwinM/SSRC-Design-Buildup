@@ -79,3 +79,48 @@ Rejected or not worth it:
 - **Rohacell 51 or 31 core**: 51 saves a further 0.005 kg but core shear MS falls to +0.12 on assumed pressures; 31 fails (MS -0.31). Not recommended.
 - **First-article proof releases a thinner tube** (needs three proof articles to ultimate 100 N m, margin to +0.05): 15.7 mm round to s 0.09 m then 15 mm saves only a further 0.011 kg; not worth the loss of margin on a part with no fatigue data.
 Caveats: moment shape and the 100 N m are the gear thread's ASSUMED values; hollow-rod availability unverified; thin-ply allowables and the 130 gsm ply mass are published-range figures (no vendor contact); drag per mm of depth is a scaling guess, +-100 %.
+
+## 7. Recommended leg, load basis, seal and stiffness (added 09:45Z; `leg_loads_rc8.py`, `leg_env_rc8.py`, `leg_stiff_rc8.py`)
+**Corrections to section 6:** the 16 to 15 mm step (item 2) is **withdrawn** (with the strut-credited moments it has MS +0.02 at the strut node and stiffness falls to 37 N/mm); the hollow rod is replaced by a 10 mm solid rod (below). Section 6 total becomes about 0.16 kg.
+
+### 7.1 Which design moment is right (answers point 1)
+Vector method on the d3 geometry (pivot 1.740, 0.0893, -0.039 m; axle 1.670, 0.235, -0.3467 m; leg 0.348 m; tyre contact 25 mm below the axle), ultimate ground loads Fz 578, drag 289 (spin-up), side 257 N, tube bending = moment about the pivot minus the torque about the leg axis:
+
+| Case | Tube bending at the pivot if the leg is a plain cantilever (N m) | roll plane / pitch plane |
+|---|---|---|
+| V | 93 | 86 / 37 |
+| V + drag (level landing, spin-up) | 109 | 85 / 68 |
+| V + side, outboard force (one-wheel, drifting) | **175** | 173 / 29 |
+| V + side, inboard | 44 | 1 / 44 |
+| V + drag + side outboard (all three, bound) | 188 | 172 / 76 |
+So **the gear review's 100 N m (pitch 58 + roll 82) omits the side load, and its 134 N m sits between the level (109) and side (175) cases**. 175 N m is the real cantilever ultimate for a side-load landing (the side load is the friction limit 0.44 x vertical, same limit factor).
+**Margin at those loads, plain cantilever, 7075-T6 Ftu 520 MPa (published minimum for drawn tube):** 18 x 1.5: MS +0.41 (109), **-0.12 (175)**, -0.18 (188); 16 x 1.5: +0.08 (109), **-0.33 (175)**, -0.37 (188). At 134 N m: 18 x 1.5 +0.15, 16 x 1.5 -0.12 (reproduces the gear review's -0.11). **So neither tube works as a plain cantilever under a side load: the down-lock strut credit is a condition of the existing 18 mm baseline too, not something the 16 mm tube adds.**
+**With the strut credited** (roll plane pinned at the pivot about the retract axis and propped at the node 0.4 L from the axle, pitch plane cantilever; peak at the node, s 209 mm): tube moment 68 (V+D), 74 (V+side out), 79 (bound) N m. **16 x 1.5: MS +0.72, +0.60, +0.49**; 18 x 1.5: +1.25, +1.10, +0.95. The gear review's 100 N m case happens to bound the strut-credited peak (74-79 N m), which is why 16 x 1.5 passed there at +0.16 to +0.23.
+**Strut load** from the side case: transverse reaction about 830 N (R = P L/a), axial about 1.2 kN at 45 degrees (ASSUMED line of action) against Pcr 3.76 kN (8 x 1, gear review), yield stress about 53 MPa; the hard stop MG-113 and latch MG-107 must hold the same 0.83 kN. Add to the bench list: **leg proof with the strut: 830 N lateral at the axle, deflection about 9-16 mm, no yield**.
+
+### 7.2 Seal arrangement (point 2)
+The 13 mm bore on a 12 mm rod leaves 0.5 mm radial: no room for the 1.2-1.5 mm O-ring gland or a PTFE-bronze bushing in the tube. **I would build the 10 mm solid Ti-6Al-4V rod in the 16 x 1.5 tube (bore 13): 1.5 mm radial fits a 10 mm rod seal and a 1.2 mm PTFE-lined bushing in a gland insert at the tube end, no boss, the tube end stays 16 mm.** Why not the others:
+- 12 mm rod with an external end-cap gland: needs a 20 mm boss (+0.007 kg per leg) at x about 2.0, the shallowest part of the fairing, and the thing the fit check calls tightest. 
+- Hollow 12/8: needs the same boss, plus Ti tube stock or an 8 mm gun-drilled hole.
+Rod bending (bushing at 108 mm from the contact point, extended): 33 / 53 / 57 N m for V+D / side / bound: 10 mm solid MS **+1.84 / +0.77 / +0.65** (Ti 950 MPa); 12/8 hollow +2.9 / +1.5 / +1.3. Rod buckling under 578 N, 0.2 m free length: Pcr 13.8 kN. Gas: the rod seal is on the rod, so the preload force acts on the rod area: 155 N needs about 2.0 MPa (290 psi) with the 10 mm rod (127 psi booked); tube hoop stress at 2 MPa is 8.7 MPa, trivial; piston and charge valve to be checked by the gear thread. Piston: 13 mm OD with a PTFE band as the upper guide; guide spacing at full extension is the 0.115-0.12 m of tube length beyond the stroke (the tube is 0.265 m for 0.15 m stroke).
+### 7.3 Lateral stiffness (point 3)
+Beam model (mm, N; tube E 71 GPa, rod E 114 GPa, prop at 0.6 L from the pivot). Axle stiffness in N/mm (service requirement 32):
+
+| Leg | Plain cantilever | With rigid strut | Strut node 3 kN/mm | Strut node 1.5 kN/mm |
+|---|---|---|---|---|
+| 18 x 1.5 + 12 rod | 13.4 | 80 | 75 | 70 |
+| **16 x 1.5 + 10 solid rod** | **9.0** | **52** | **49** | **47** |
+| 16 x 1.5 + 12 rod | 9.2 | 57 | 54 | 51 |
+| 16 x 1.5 + 12/8 hollow rod | 9.1 | 56 | 53 | 50 |
+| 16 to 15 x 1 step + 12 rod | 7.9 | 37.5 | 36 | 35 |
+The cantilever 9.2 reproduces the gear thread's 9 N/mm and the rigid strut 57 N/mm its 60. A node stiffness of only about 0.5 kN/mm still holds 32 N/mm for the 12 mm rod; an 8 x 1 strut over 100 mm is about 15 kN/mm axial. The real limit is **play and compliance in the knuckle, pivot clevis and strut joints (ASSUMED, not in the model)**: the 1.6x margin on 32 N/mm allows about 20 N/mm of equivalent joint softness. Test: measure axle stiffness on the first leg (lateral load at the axle, 100 N, target above 40 N/mm).
+
+### 7.4 Recommended leg and mass (pair, kg, against the 18 mm round baseline of rc7)
+- Tube: **7075-T6 16 x 1.5 round, bore 13, constant section, 0.265 m**: 0.051 per leg (18 x 1.5: 0.058), MS +0.60 (side load, strut credited).
+- Rod: **10 mm solid Ti-6Al-4V**, 0.026 per leg (12 mm solid as booked 0.038), MS +0.77 at the side case.
+- Seal: gland insert with rod seal, PTFE-bronze bushing and wiper inside the 13 mm bore; piston band as the upper guide; no boss.
+- **Mass: -0.007 (tube) - 0.012 (rod) = -0.019 per leg, -0.037 kg pair against the 18 mm round baseline; against the current rc8 booking (+0.108 for the 24 x 15 bars) it is -0.145 kg pair.** (Hollow 12 mm alternative with boss: -0.034 pair against the baseline.)
+- Depth: 16 mm, 1 mm deeper than the oval 15 mm, 2 mm shallower than the 18 mm round; stowed-leg fit margins improve by about 1 mm over the 18 mm round, worse by 1 mm than the oval (CAD d3h4 uses the oval).
+- Tests: first-article proof 100 N m in both planes on the tube plus rod; leg and strut proof at 830 N lateral; axle stiffness measurement; seal breakout and 50 cycles with side load (the 10 mm rod bearing area is 0.83x the 12 mm).
+- Unproven: strut line of action and the pinned-at-the-pivot assumption (if the clevis also carries roll moment the peak at the pivot is 0.2 P L, lower); the side-case combination with spin-up drag is a bound (MS +0.49 still); joint compliance.
+Revised mass recovery against rc8 as booked (+0.155): 16 x 1.5 tube and 10 mm rod **-0.145**, thin-ply shell **-0.019**: total **-0.164 kg**, giving about **-0.01 kg** for the gear. The step and hollow rod are not taken.

@@ -1,0 +1,81 @@
+{
+ "tube 18 mm (oleo, s 0-0.25)": {
+  "points": 416,
+  "outside": 231,
+  "max_protrusion_mm": 30.0,
+  "x_range_outside": [
+   1.739,
+   1.989
+  ]
+ },
+ "tube r 9 at s 0.25-0.31": {
+  "points": 112,
+  "outside": 37,
+  "max_protrusion_mm": 7.5,
+  "x_range_outside": [
+   1.987,
+   2.049
+  ]
+ },
+ "rod 12 mm (s 0.25-0.32)": {
+  "points": 128,
+  "outside": 22,
+  "max_protrusion_mm": 4.5,
+  "x_range_outside": [
+   1.988,
+   2.047
+  ]
+ },
+ "bottom line (x, mm protrusion of tube bottom below solids)": [
+  [
+   1.74,
+   3.5
+  ],
+  [
+   1.765,
+   6.0
+  ],
+  [
+   1.79,
+   9.0
+  ],
+  [
+   1.814,
+   10.5
+  ],
+  [
+   1.839,
+   11.5
+  ],
+  [
+   1.864,
+   12.0
+  ],
+  [
+   1.889,
+   12.5
+  ],
+  [
+   1.914,
+   12.5
+  ],
+  [
+   1.939,
+   11.5
+  ],
+  [
+   1.963,
+   9.5
+  ],
+  [
+   1.988,
+   7.5
+  ]
+ ],
+ "wheel disc corners inside solid?": {
+  "outside": 0,
+  "of": 96
+ },
+ "wheel bottom+1.6 door outside": 0,
+ "lowest solid z at wheel centre (m)": -0.05
+}

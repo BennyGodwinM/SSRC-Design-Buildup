@@ -11,9 +11,9 @@ Design of a 25 kg (55 lb) air-breathing RC aircraft for the Boom Supersonic priz
 ## Status snapshot
 
 <!-- BEGIN GENERATED:status -->
-Status date **2026-12-23** (data updated 2026-12-23T10:55Z). Baseline: SSRC-1 Rev E.6 (Rev F integration now closing mass; was Rev E.4) (canard-delta, layout C, up/down tip fin pairs, 5 km / ~50 kPa dash limit): single JetCat P1000-class turbojet (1100 N / 247 lbf static), L 2.8 m (9.2 ft), mass 28.46 kg Rev E.6 baseline (25.72 kg best case with rail launch and levers L3-L5, 25.92 kg with dolly + skid) vs the 25.0 kg Boom rule and our 24.9 kg target, design point M1.1, test altitude 4-5 km (13-16 kft).
+Status date **2026-12-23** (data updated 2026-12-23T14:20Z). Baseline: SSRC-1 Rev E.6 (Rev F integration now closing mass; was Rev E.4) (canard-delta, layout C, up/down tip fin pairs, 5 km / ~50 kPa dash limit): single JetCat P1000-class turbojet (1100 N / 247 lbf static), L 2.8 m (9.2 ft), mass 28.46 kg Rev E.6 baseline (25.72 kg best case with rail launch and levers L3-L5, 25.92 kg with dolly + skid) vs the 25.0 kg Boom rule and our 24.9 kg target, design point M1.1, test altitude 4-5 km (13-16 kft).
 
-- Tasks: **47 of 98 done**, 9 in progress, 16 on hold, 19 planned, 7 cancelled. Mean completion 66 %.
+- Tasks: **47 of 99 done**, 9 in progress, 16 on hold, 20 planned, 7 cancelled. Mean completion 66 %.
 - Next milestone: **2026-12-30 Rev F mass closed under 55 lb with margin (estimate)**.
 
 **Active now**
@@ -38,18 +38,19 @@ Status date **2026-12-23** (data updated 2026-12-23T10:55Z). Baseline: SSRC-1 Re
 | W25 | Outboard tip fins vs centre fin: roll authority trade | on-hold | 95 | Claude (fin) |
 | W26 | Rev E.4 integration: tip-fin baseline, dash limit, chapter rebuild | on-hold | 85 | Claude (Rev E integration) |
 | F03 | Lighten wing, fuselage and joints | in-progress | 90 | Claude (structures) |
-| F05 | Design lightest retractable landing gear | in-progress | 92 | Claude (gear) |
 | F09 | Design thrust rig and engine tests | in-progress | 75 | Claude (propulsion) |
 | F12 | Flight test plan | in-progress | 60 | Claude (flight test) |
-| F17 | Assemble detailed design package (HTML master and sub-sections, NTRS-style report, sectioned deck) | in-progress | 95 | Claude (documentation) |
+| F16 | Estimate program cost and schedule (team of 3) | in-progress | 95 | Claude (program) |
+| F17 | Assemble detailed design package (HTML master and sub-sections, NTRS-style report, sectioned deck) | in-progress | 92 | Claude (documentation) |
 | F19 | Architecture-level mass closure study | in-progress | 5 | Claude (mass) |
 | F20 | Design custom lightweight engine | in-progress | 88 | Claude (concept) |
-| F27 | Check belly gear structure and mechanism | in-progress | 40 | Claude (structures) |
+| F22 | Rev G.0 parameters and analysis chain | in-progress | 92 | Claude (Rev G) |
 
 **Decisions** (latest first)
 
 - 2026-12-23: rc8 rebooked on measured CFD: wing-root gear under teardrop fairing d3h3 (+18.4 N CFD, +25 N booked). Belly stowage dropped (fallback only). rc8 becomes final when d3h4 and the true-skin CFD land. (Coordinator)
 - 2026-12-23: rc8 booked on wing-root gear under enclosing teardrop fairing gear_d3h4 at +46 N measured (d3h3 +18.4 N did not enclose pedestal and housing). Shape refinement continues (d3h5, d3h6). (Coordinator)
+- 2026-12-23: Rev G.2 rc8 FINAL (PR #121): wing-root main gear under d3h6 teardrop fairing (+12.6 N true-skin CFD, +20 N booked), bill 23.151 kg, belly gear dropped. (Coordinator)
 - 2026-12-22: Benny: finish line is build-ready (answer "yes"); find a way under 55 lb with plenty of margin rather than carry a pending waiver; hourly updates. (Benny)
 - 2026-12-22: Program estimate (PR #84, option D-F, team of 3 at 20 h/week): cost P50 $209k, P80 $224k; Boom attempt complete P50 2029-06-16, P80 2029-12-24. Lean dry option D-L: $148k, P50 2028-12-19. Reheat adds about $9k and 8 weeks. Estimates only; 58% of the core bill is assumed. (Cost thread)
 - 2026-12-22: Provisional Rev G.2 is the working baseline (e540b34): P550 plus 127 mm dash afterburner, bill 23.82 kg, MTOW P50 24.85 kg, dash M1.05 at 8 km. (Coordinator)
@@ -171,6 +172,7 @@ Interactive version: [Gantt chart](https://bennygodwinm.github.io/SSRC-Design-Bu
 | 2026-12-22 | Rev G.2 rc5 frozen (7965e52, 23.85 kg bill) | done |
 | 2026-12-22 | Rev G.2 rc6 frozen (07e3ac5, 23.998 kg bill) | done |
 | 2026-12-22 | Rev G.2 rc7 frozen (f0333e1, 23.133 kg bill) | done |
+| 2026-12-23 | Rev G.2 rc8 FINAL (PR #121, 23.151 kg bill) | done |
 | 2026-12-30 | Rev F mass closed under 55 lb with margin (estimate) | planned |
 | 2027-01-16 | Configuration frozen, models verified | planned |
 | 2027-01-16 | Rev E package complete (superseded by Rev F package, M12) | planned |
@@ -292,9 +294,9 @@ Interactive version: [Gantt chart](https://bennygodwinm.github.io/SSRC-Design-Bu
 | F02 | Merge workstreams into one baseline | 2026-12-21 | 2026-12-24 | `██████████` 100 % | done | - | #75 |
 | F03 | Lighten wing, fuselage and joints | 2026-12-21 | 2026-12-26 | `█████████░` 90 % | in-progress | F01 | #76 |
 | F04 | Lighten avionics, servos and power | 2026-12-21 | 2026-12-26 | `██████████` 100 % | done | F01 | #78 |
-| F05 | Design lightest retractable landing gear | 2026-12-21 | 2026-12-26 | `█████████░` 92 % | in-progress | F01 | #76, #81, #96, #121, #123, #124 |
+| F05 | Design lightest retractable landing gear | 2026-12-21 | 2026-12-26 | `██████████` 100 % | done | F01 | #76, #81, #96, #121, #123, #124, #133 |
 | F06 | Converge transonic and low-speed CFD | 2026-12-21 | 2026-12-30 | `██████████` 100 % | done | - | #91, #92, #95, #96 |
-| F07 | Build six-DOF flight simulation | 2026-12-21 | 2026-12-31 | `██████████` 100 % | done | F06 | #80 |
+| F07 | Build six-DOF flight simulation | 2026-12-21 | 2026-12-31 | `██████████` 100 % | done | F06 | #80, #132, #134 |
 | F08 | Build CAD assembly and drawing set | 2026-12-21 | 2027-01-02 | `██████████` 100 % | done | F02 | #77 |
 | F09 | Design thrust rig and engine tests | 2026-12-21 | 2026-12-28 | `████████░░` 75 % | in-progress | - | #82, #92 |
 | F10 | Chapter reruns on the frozen Rev F | 2026-12-31 | 2027-01-06 | `░░░░░░░░░░` 0 % | planned | F01, F02, F03, F04, F05, F06 | - |
@@ -303,18 +305,19 @@ Interactive version: [Gantt chart](https://bennygodwinm.github.io/SSRC-Design-Bu
 | F13 | Integrated report (NTRS style) | 2027-01-06 | 2027-01-13 | `██░░░░░░░░` 25 % | planned | F10, F16 | #87 |
 | F14 | Design review deck | 2027-01-09 | 2027-01-14 | `██░░░░░░░░` 25 % | planned | F13 | #87 |
 | F15 | Workbook and interactive review site | 2027-01-09 | 2027-01-16 | `░░░░░░░░░░` 0 % | planned | F13, F11, F12 | - |
-| F16 | Estimate program cost and schedule (team of 3) | 2026-12-21 | 2027-01-09 | `██████████` 100 % | done | F01 | #84 |
-| F17 | Assemble detailed design package (HTML master and sub-sections, NTRS-style report, sectioned deck) | 2026-12-21 | 2027-01-16 | `██████████` 95 % | in-progress | F01 | #87, #101, #104, #106, #118 |
+| F16 | Estimate program cost and schedule (team of 3) | 2026-12-21 | 2027-01-09 | `██████████` 95 % | in-progress | F01 | #84 |
+| F17 | Assemble detailed design package (HTML master and sub-sections, NTRS-style report, sectioned deck) | 2026-12-21 | 2027-01-16 | `█████████░` 92 % | in-progress | F01 | #87, #101, #104, #106, #118 |
 | F18 | Run low-speed canard and takeoff CFD | 2026-12-22 | 2026-12-31 | `██████████` 100 % | done | F06 | #95 |
 | F19 | Architecture-level mass closure study | 2026-12-22 | 2026-12-31 | `░░░░░░░░░░` 5 % | in-progress | F01 | - |
 | F20 | Design custom lightweight engine | 2026-12-21 | 2027-01-09 | `█████████░` 88 % | in-progress | F01, F09 | #92 |
 | F21 | Invent ways to hit 55 lb (Rev G concept) | 2026-12-21 | 2027-01-09 | `██████████` 100 % | done | F01 | #91 |
-| F22 | Rev G.0 parameters and analysis chain | 2026-12-22 | 2027-01-09 | `██████████` 100 % | done | F21 | #77, #96 |
+| F22 | Rev G.0 parameters and analysis chain | 2026-12-22 | 2027-01-09 | `█████████░` 92 % | in-progress | F21 | #77, #96 |
 | F23 | Fly high-altitude dash and return | 2026-12-22 | 2027-01-09 | `██████████` 100 % | done | F07, F21 | - |
 | F24 | Cut transonic drag with CFD experiments | 2026-12-22 | 2027-01-02 | `██████████` 100 % | done | F06 | #100 |
 | F25 | Prove wing-root wheel well structure | 2026-12-22 | 2027-01-09 | `██████████` 100 % | done | F05, F03 | #76, #115 |
 | F26 | Check gear pivot and fin-zone structure | 2026-12-22 | 2027-01-09 | `██████████` 100 % | done | F25 | #76, #117 |
-| F27 | Check belly gear structure and mechanism | 2026-12-23 | 2027-01-09 | `████░░░░░░` 40 % | in-progress | F05 | #123, #124 |
+| F27 | Check belly gear structure and mechanism | 2026-12-23 | 2027-01-09 | `██████████` 100 % | done | F05 | #123, #124 |
+| F28 | Low-speed CFD of the gear fairing, flare retune, dead-stick pattern | 2026-12-23 | 2027-01-09 | `░░░░░░░░░░` 0 % | planned | F01, F07 | - |
 
 **Program estimate: build and test (ESTIMATE, PR #84, team of 3 at 20 h/week, option D-F)**
 
@@ -372,7 +375,7 @@ Interactive version: [Gantt chart](https://bennygodwinm.github.io/SSRC-Design-Bu
 | R36 | Main-gear fairing neutral-point shift (fix found: gear d2) | low / medium | Model d2 in CAD, run dash drag CFD; rc6 waits on both. Aft surface no longer needed. |
 | R37 | Custom skew-axis retract unit is a new development item | medium / medium | Three-coupon proof test as a gate (F25); belly stowage fallback. |
 | R38 | ABM-1 tail growth not yet in skin or CFD (+10 N placeholder) | low / medium | Add ABM-1 tail growth to skin and CFD in the next rerun. |
-| R39 | Gear fairing dash drag: gear_d3h5 measured +57.8 N, dash about 79 % | high / high | CAD drawing gear_d3h6/d3h7 to remove the shoulder; true-skin CFD set; belly c2 (+19.6 N, net body) remains the fallback. |
+| R39 | Gear fairing dash drag (low: d3h6 +12.6 N true-skin CFD, +20 N booked) | low / medium | Finish cross-checks; low-speed CFD of the fairing; belly c2 kept as fallback only. |
 | R40 | MR1 fuel-side skim leak | medium / medium | Leak coupon test before MR1 installation (F03, mfg plan). |
 | R41 | Engine loss at dash and reheat flameout: autopilot cannot recover | medium / high | New flight-code requirements (reheat light-off at about M0.95, flameout and engine-out handling); rerun in six-DOF. |
 <!-- END GENERATED:schedule -->

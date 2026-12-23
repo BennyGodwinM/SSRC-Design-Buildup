@@ -52,14 +52,44 @@ if SO_ > 0:
         pn = key.split()[0]; src, sh, m, note = parts[key]
         if pn == "MG-110":
             core = skin_patch(P[0], P[1], 0.070, 0.050, 0.0, 0.0015); feather = skin_patch(P[0], P[1], 0.100, 0.080, 0.0, 0.0003)
-            shp = core.fuse(feather); m_new = round(shp.Volume()*1e-9*4430, 4)+0.004   # Ti-6Al-4V 4430 kg/m3 + 8 mm hat pedestal 0.004
+            shp = core.fuse(feather); m_new = round(shp.Volume()*1e-9*4430, 4)+(0.0 if os.environ.get('G3_RC8') == '1' else 0.004)   # Ti-6Al-4V 4430 kg/m3 + 8 mm hat pedestal 0.004
             parts[key] = (src, shp, m_new, note+"; Ti-6Al-4V saddle 100 x 80 mm, 15 mm corner radii, 1.5 mm core 70 x 50 feathering to 0.3 mm at the edge (structure PR #117 basis) (thickness ASSUMED, structure PR #117 to size), formed hat with 8 mm pedestal (+0.004 kg), mass from the solid")
-        if pn == "MG-114": parts[key] = (src, skin_patch(P[0], P[1], 0.100, 0.080, 0.0012, 0.0), m, note+"; curved shell inside the CAD skin")
+        if pn == "MG-114": parts[key] = (src, skin_patch(P[0], P[1], 0.100, 0.080, 0.0012+(0.00148 if os.environ.get("G3_RC8") == "1" else 0.0), -0.00148 if os.environ.get("G3_RC8") == "1" else 0.0), m, note+"; curved shell inside the CAD skin"+("; rc8: moved inboard of the 1.48 mm fuselage sandwich FUS-104 (the rc6 geometry sat inside the shell volume, 10 cm3 overlap)" if os.environ.get("G3_RC8") == "1" else ""))
         if pn == "MG-109": parts[key] = (src, skin_patch(P[0]+0.012, P[1], 0.040, 0.025, 0.0, 0.0016), m, note)
         if pn == "MG-105":
             nn = np.array([0, P[1], P[2]]); nn /= np.linalg.norm(nn); tt = np.array([0, -nn[2], nn[1]]); xh = P[0]-0.04
             cen = np.array([xh, 0, 0])+nn*(_c.r_oml(xh)+0.0067+0.0017)
             parts[key] = (src, box(cen, (0.040, 0.036, 0.012), u=(1, 0, 0), v=tt), m, note+"; housing set tangent on the CAD skin, outside it (about 14 mm blister inside the 17.7 mm cover, 1.7 mm allowance for skin curvature)")
+
+
+RC8 = os.environ.get("G3_RC8") == "1"
+if RC8:
+    for _k in [k for k in parts if k.split()[0] in ("MG-101", "MG-102", "MG-111", "MG-106")]: del parts[_k]
+    # ---- rc8 gear hardware as solids (structure PR #124 sections 6-8, REV_G2_RC8_GEAR.md); every footprint not in a part sheet is marked ASSUMED ----
+    Rn = np.array([0, P[1], P[2]]); Rn /= np.linalg.norm(Rn)            # outward radial at the pivot
+    kv = kk.copy(); u2 = Rn-(Rn@kv)*kv; u2 /= np.linalg.norm(u2); u1 = np.cross(kv, u2)       # wall plane axes: u1 along-ish x, u2 outward-ish
+    def hollow(p0, p1, ro, ri): return cyl(p0, p1, ro).cut(cyl(p0, p1, ri))
+    s0, s1 = 0.010, 0.275
+    parts["MG-101 oleo outer tube 16x1.5 7075-T6 round, bore 13, 0.265 m (rc8, structure PR #124 sec 7.4)"] = ("CUSTOM", hollow(P+s0*down, P+s1*down, 0.008, 0.0065), 0.051, "7075-T6 drawn tube 16 x 1.5, bore 13 mm, L 0.265 m; two guide bushings spaced >= 0.12 m (MG-116); proof 100 N.m both planes + 830 N lateral at the axle (leg + strut)")
+    parts["MG-102 oleo rod 10 mm solid Ti-6Al-4V (rc8)"] = ("CUSTOM", cyl(P+0.17*down, P+(Lleg-0.02)*down, 0.005), 0.026, "10 mm solid Ti-6Al-4V rod, rod seal + PTFE-bronze bushing in the gland insert; rod length 0.158 m is the CAD stack (booked 0.026 kg = 0.075 m of solid rod: see report mass table)")
+    gl = hollow(P+(s1-0.020)*down, P+s1*down, 0.0065, 0.005); pis = hollow(P+0.17*down, P+0.185*down, 0.0065, 0.005)
+    parts["MG-111 oleo internals: gland insert (tube end), piston band on the rod top, seals, gas valve, torque link (rc8 annuli around the 10 mm rod)"] = ("CUSTOM+COTS seals", gl.fuse(pis), 0.055, "O-rings/PTFE seals COTS; gland insert 20 mm at the tube end carries rod seal + 1.2 mm PTFE-bronze bushing + wiper; piston band 15 mm; 0.055 each side per gear thread (envelope = the two annuli)")
+    parts["MG-106 down-lock strut 8x1 + 7075 clevis (carries 830 N lateral, 1.2 kN axial, structure sec 7.1)"] = ("CUSTOM", hollow(P+np.array([0.0, 0.0125, 0.0]), P+0.209*down+np.array([0.0, 0.0125, 0.0]), 0.004, 0.003), 0.040, "8 x 1 7075 tube to the strut node at s 0.209 m (0.4 L from the axle); offset 12.5 mm OUTBOARD of the leg axis (20 mm put the stowed strut 0.9 cm3 outside the d3h6 shell; 12.5 mm = tube r 8 + strut r 4 + 0.5 mm gap); line of action and body anchor ASSUMED (gear thread owns the strut kinematics); hard stop MG-113 and latch MG-107 hold 0.83 kN")
+    _hk = [k for k in parts if k.startswith("MG-105")][0]; _src, _sh, _m, _nt = parts[_hk]; parts[_hk] = (_src, _sh.translate(cq.Vector(*(-0.5*Rn))), _m, _nt+"; rc8: housing 0.5 mm lower (bottom 1.9 mm over the skin) so the top clears the d3h6 shell")
+    # pedestal MG-110: two Ti side walls (1 mm) normal to the skew axis, lug ears (half disc R5 about the pin, top 13 mm over the skin), walls 50 mm long; saddle patch below. Footprint 50 x 50 x 8 mm per structure PR #124 sec 1 (hat shape ASSUMED: U-channel so the 16 mm tube lies between the walls)
+    xs_ = np.linspace(P[0]-0.025, P[0]+0.025, 11)       # wall band = revolved skin ring (skin to the pin level, SO tall) cut by a 1 mm slab normal to the skew axis; follows the skin exactly
+    _ring = cq.Workplane("XY").polyline([(float(x)*mm, (_c.r_oml(float(x)))*mm) for x in xs_]+[(float(x)*mm, (_c.r_oml(float(x))+SO_)*mm) for x in xs_[::-1]]).close().revolve(360, (0, 0, 0), (1, 0, 0)).val()
+    def wall(off):
+        pl = cq.Plane(origin=cq.Vector(*((P+(off-0.0005)*kv)*mm)), xDir=cq.Vector(*u1), normal=cq.Vector(*kv))
+        slab = cq.Workplane(pl).rect(120.0, 120.0).extrude(1.0).val()
+        w = _ring.intersect(slab)
+        boss = cq.Solid.makeCylinder(3.0, 3.0, cq.Vector(*((P+(off-0.0015)*kv)*mm)), cq.Vector(*kv))     # 3 mm lug boss R 3.0 about the 4 mm pin (structure sec 8 option 1: radius 3.0 gives lug MS +2.3)
+        return w.fuse(boss)
+    ped = wall(0.0085).fuse(wall(-0.0085)); ped_kg = round(ped.Volume()*1e-9*4430, 4)
+    _k3 = [k for k in parts if k.startswith("MG-103")][0]; _s3, _b3, _m3, _n3 = parts[_k3]
+    parts[_k3] = (_s3, _b3.cut(cyl(We-0.0105*axle, We+0.0105*axle, 0.026)), _m3, _n3+"; rc8: slotted around the 50 x 20 wheel (r 26 x 21 mm slot) so the block is a fork, not a solid box overlapping the disc (8.4 cm3 in the first rc8 build)")
+    parts["MG-118 pivot pin 4 mm A286/steel through the lug ears and the tube hub (rc8)"] = ("COTS", cyl(P-0.012*kv, P+0.012*kv, 0.002), 0.002, "4 mm hardened pin, double shear MS +48 (structure sec 8), ISO 2338 class")
+    parts["MG-119 pedestal U-channel walls 2 x 1 mm Ti-6Al-4V with lug bosses R3.0 x 3 mm (rc8, footprint 50 x 50, pivot axis 7 mm over the skin = d3h6 fairing basis)"] = ("CUSTOM", ped, ped_kg, "formed/machined Ti-6Al-4V; 50 x 50 x 8 mm footprint is structure PR #124 sec 1 (skin FI 0.55); walls 17 mm apart (16 mm tube + 0.5 mm each side); ears R 3.0 (structure sec 8 option 1: the skew axis tilts one lug 1.9 mm higher radially, R 5 ears hit the d3h6 shell); wall shape ASSUMED; bonded base flanges on the saddle MG-110; solid volume x 4430")
 
 def pose(shape, stowed, moving=True):
     if not stowed or not moving: return shape
@@ -69,7 +99,7 @@ def pose(shape, stowed, moving=True):
     loc = shape.moved(cq.Location(cq.Vector(*(-P*mm))))
     ax = cq.Vector(*kk); loc = loc.rotate(cq.Vector(0, 0, 0), ax, float(np.degrees(Th)))
     return loc.moved(cq.Location(cq.Vector(*(P*mm))))
-rows = []; asm_e = cq.Assembly(); asm_s = cq.Assembly(); fixed = ("MG-105", "MG-108", "MG-109", "MG-110", "MG-114", "MG-115", "MG-117")
+rows = []; asm_e = cq.Assembly(); asm_s = cq.Assembly(); fixed = ("MG-105", "MG-108", "MG-109", "MG-110", "MG-114", "MG-115", "MG-117")+(("MG-118", "MG-119") if RC8 else ())
 for name, (src, s, m, note) in parts.items():
     pn = name.split()[0]; rows.append([pn, name[len(pn)+1:], src, m, note])
     f = os.path.join(OUT, pn+".step"); cq.exporters.export(cq.Workplane("XY").add(s), f)
@@ -120,7 +150,7 @@ with PdfPages(os.path.join(O.OUT, os.environ.get("G3_DIR", "gear_d3"), "D-G2-GEA
         fig.suptitle(f"D-G2-GEAR-02 {name}   sourcing {src}   extents (principal axes) {ext[0]:.1f} x {ext[1]:.1f} x {ext[2]:.1f} mm   mass {m:.3f} kg (ASSUMED)", fontsize=8)
         fig.text(0.03, 0.02, f"Process/COTS: {note}.  Pose: extended, right hand; LH is the y-mirror (LH/{pn}_L.step).  Tolerances: general +/-0.2 mm unless marked; first-article jig fit + swept envelope check; wheel spin test 36,800 rpm; 50 retraction cycles at 589 N + 235 N side.  Status: ASSUMED size; gear review gear_d3_review_G2.json accepted with changes, structure 10.16 accepted with changes.", fontsize=6, wrap=True)
         pdf.savefig(fig); plt.close(fig)
-src = "/mnt/project-files/cadasm_g0/cots_register.csv"; dst = os.path.join(os.path.dirname(O.OUT), "..", "cots_register_G2_geard3.csv"); dst = os.path.normpath(dst)
+src = "/mnt/project-files/cadasm_g0/cots_register.csv"; dst = os.path.join(os.path.dirname(O.OUT), "..", "cots_register_G2_rc8.csv" if RC8 else "cots_register_G2_geard3.csv"); dst = os.path.normpath(dst)
 with open(src) as fh: base = list(csv.reader(fh))
 hdr = base[0]; add = []
 for side in ("R", "L"):

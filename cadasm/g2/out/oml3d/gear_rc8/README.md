@@ -1,0 +1,5 @@
+# gear_rc8: rc8 main-gear hardware and fairing shell as solids (thread "Switch CAD part set to rc8")
+Units mm (STEP/STL), x aft, y right, z up. Right hand; the left hand is the y-mirror of the posed right-hand part (p_g2.main_gear_rc8).
+- `mech/MG-1xx.step`: hardware in the EXTENDED pose, from `G3_DIR=gear_rc8 G3_RC8=1 G3_SO=0.007 python3 -m cadasm.g2.geard3_parts` (pivot axis 7 mm over the skin = the d3h6 fairing basis). New or changed: MG-101 tube 16x1.5 bore 13, MG-102 10 mm Ti rod, MG-106 strut 8x1 (12.5 mm outboard), MG-111 gland + piston annuli, MG-103 fork, MG-110 saddle, MG-118 pin, MG-119 pedestal walls with R3 lug bosses. `gear_d3_parts.csv` = masses/notes, `gear_d3_kin.json` = kinematics.
+- `shell/`: sandwich shell (1.4 mm inside the CFD surface), wheel door, leg slot door, ribs at x 1.50/1.70/1.90/2.10/2.24 m, per side as STL + sewn-mesh STEP; `shell.json` = areas, masses, edge length, clearance table. Source surface: gear_d3h6_cadskin (switch: `G3_FAIR_SRC=gear_d3h6b_cadskin python3 -m cadasm.g2.rc8.shell`, then rebuild).
+- Report: cadasm/g2/REPORT_RC8_PART_SET.md. Sheets: cadasm/g2/out/dims_rc8/.

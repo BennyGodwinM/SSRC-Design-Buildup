@@ -28,7 +28,7 @@ def all_parts(c, timing=None):
     if c.isG2:   # wing-root wheel well (gear_d3): 56 mm round hole in the lower skin, pocket in the foam, notch in the ribs at y 0.12 and 0.132 (G2_RIB_MODE=notch) -- or ribs moved (see REPORT_RIB_WELL.md)
         import cadquery as cq
         for sg, h in ((1, "1"), (-1, "2")):
-            well = cq.Workplane("XY").circle(0.028).extrude(0.030).translate((2.085, sg*0.115, -0.030))   # round 56 mm: a 56 x 56 square corner clips the 30 % spar web (0.15 cm3), the round hole clears it by 2.3 mm
+            well = cq.Workplane("XY").circle(0.028).extrude(0.038 if os.environ.get("G3_RC8") == "1" else 0.030).translate((2.085, sg*0.115, -0.030))   # round 56 mm: a 56 x 56 square corner clips the 30 % spar web (0.15 cm3), the round hole clears it by 2.3 mm
             for p in parts:
                 if p.pid.startswith("WNG-%s11" % h) or p.pid.startswith("WNG-%s41" % h) or (p.pid.startswith("WNG-%s3" % h) and p.pid[-1] in "12"):
                     tgt = well if not p.pid.startswith("WNG-%s3" % h) else well.translate((0, 0, 0.030))   # ribs: notch full height

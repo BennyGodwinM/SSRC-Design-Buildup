@@ -4,7 +4,7 @@ num: 13
 title: Retractable landing gear, takeoff and landing
 group: Flight
 status: draft
-blurb: Rev G.2 rc7 gear and chute (wing-root gear d3, aft-stowed mains, booked {{g2c.gear_chute}}), the 140 kt minimal-flare landing concept with chute at touchdown (light turbulence, wind up to 10 m/s, strip about 2,900 ft), six-DOF rc6 landing and takeoff results, gear-fairing and neutral-point findings, retract rating, brake and chute sizing and the test ladder. rc2c to rc5 gear (135 kt, 1.94 to 1.96 kg, forward and aft-fold blisters) and F.2, G.0, G.1 values are labelled history.
+blurb: Rev G.2 rc7 gear and chute (wing-root gear d3, aft-stowed mains, booked gear plus chute group), the 140 kt minimal-flare landing concept with chute at touchdown (light turbulence, wind up to 10 m/s, strip about 2,900 ft), six-DOF rc6 landing and takeoff results, gear-fairing and neutral-point findings, retract rating, brake and chute sizing and the test ladder. rc2c to rc5 gear (135 kt, 1.94 to 1.96 kg, forward and aft-fold blisters) and F.2, G.0, G.1 values are labelled history.
 links: [mass, performance, avionics]
 reqs: [R2, R5]
 ---

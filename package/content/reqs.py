@@ -2,7 +2,7 @@
 def _td(F, M): return [F(f"td.h{h}.m{M}") for h in (3, 4, 5)]
 def REQS(F, exists, rev="G1"):
     out = []
-    G = rev in ("G0", "G1", "G2"); RL = {"F2": "Rev F.2", "G0": "Rev G.0", "G1": "Rev G.1", "G2": "Rev G.2 rc7"}[rev]
+    G = rev in ("G0", "G1", "G2"); RL = {"F2": "Rev F.2", "G0": "Rev G.0", "G1": "Rev G.1", "G2": "Rev G.2 rc8"}[rev]
     m = F("mass.total"); p25 = F("mass.p_le25")
     st = ("NOT MET" if m > 25.0 else ("MET ON BILL" if (G and (F("mass.margin") < 0 or p25 < 0.5)) else "MET"))
     out.append(dict(id="R1", text="MTOW at most 25.0 kg (55.1 lb) including fuel and gear; nothing jettisoned", src="Boom rule 3.1", ev=["mass", "revg"] if G else ["mass"],

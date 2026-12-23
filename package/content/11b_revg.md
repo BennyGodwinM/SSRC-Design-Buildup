@@ -1,21 +1,21 @@
 ---
 id: revg
 num: 11B
-title: Rev G.2 rc7 baseline candidate and history
+title: Rev G.2 rc8 baseline candidate and history
 group: Vehicle
 status: draft
 blurb: One JetCat P550 with the 127 mm ABM-1 afterburner and a 6 % rating, wing 0.20 m², Mach 1.05 dash at 8 km. G.0 to G.1 to G.2 progression, reconciled mass basis, probabilities, movers, ABM-1, placeholders, gates and risks. G.1, G.0 and F.2 kept for comparison.
 links: [mass, performance, unconventional, overview]
 reqs: [R1, R3, R6, R13]
 ---
-::key MTOW bill, Rev G.2 rc7 (incl. C01 {{g2c.c01}}) | {{rc5.bill_c01}}
+::key MTOW bill, Rev G.2 rc8 (incl. C01 {{g2c.c01}}) | {{rc5.bill_c01}}
 ::key P50 MTOW, policy growth / audited growth | {{mass.mc_p50}} / {{g2c.aud.p50}}
 ::key P(MTOW ≤ 25 kg), policy / audited | {{mass.p_le25}} / {{g2c.aud.p_le25}}
 ::key Fuel load, reheat module, gear plus chute | {{g2c.tank}} / {{g2c.module}} / {{g2c.gear_chute}}
 ::key P(dash) / joint ex-fuel (policy) / per attempt, 8 km, 6 % rating | {{rc5.dash.a.mid}} / {{rc5.joint.a.mid}} / {{rc7.attempt.pol}}
-::status Rev G.2 rc7 is the baseline candidate. The bill is {{rc5.bill_c01}} including the contingency against the {{fuel.cap_rule}} rule; MTOW P50 is {{mass.mc_p50}} and P(MTOW ≤ 25 kg) is {{mass.p_le25}} on the project growth policy, and {{g2c.aud.p50}} and {{g2c.aud.p_le25}} on the audited basis. Drag at Mach 1.05, 8 km is {{rc5.drag8}} booked from CAD jet-on 3-D Euler CFD, giving a dash probability of {{rc5.dash.a.mid}} and a joint of {{rc5.joint.a.mid}} policy / {{rc5.joint.k10.a.mid.aud}} audited ex-fuel ({{rc7.attempt.pol}} / {{rc7.attempt.aud}} per attempt with fuel adequacy 0.90). Chain-based dash numbers (rc2c to rc4) are history. Rev F.2 (P1000, Mach 1.1) is the reference. Gates: ABM-1 afterburner bench and the engine rating test.
+::status Rev G.2 rc8 is the baseline candidate. The bill is {{rc5.bill_c01}} including the contingency against the {{fuel.cap_rule}} rule; MTOW P50 is {{mass.mc_p50}} and P(MTOW ≤ 25 kg) is {{mass.p_le25}} on the project growth policy, and {{g2c.aud.p50}} and {{g2c.aud.p_le25}} on the audited basis. Drag at Mach 1.05, 8 km is {{rc5.drag8}} booked from CAD jet-on 3-D Euler CFD, giving a dash probability of {{rc5.dash.a.mid}} and a joint of {{rc5.joint.a.mid}} policy / {{rc5.joint.k10.a.mid.aud}} audited ex-fuel ({{rc7.attempt.pol}} / {{rc7.attempt.aud}} per attempt with fuel adequacy 0.90). Chain-based dash numbers (rc2c to rc4) are history. Rev F.2 (P1000, Mach 1.1) is the reference. Gates: ABM-1 afterburner bench and the engine rating test.
 
-## 11B.0 Rev G.2 rc7: what is booked, and the route from rc2c
+## 11B.0 Rev G.2 rc8: what is booked, and the route from rc2c
 
 Sources: <code>docs/revG/REV_G2_RC7.md</code> (with the 23:15Z update), <code>REV_G2_RC6.md</code>, <code>MASS_RECON_RC61.md</code>, <code>CG_TRAVEL.md</code>; <code>revG2/out/rc7_headline.json</code> (mass, dash and joint at k 1.0), <code>rc5_k11.json</code> and <code>rc5_k124.json</code> (dash sweep; joint recomputed on the rc7 mass), <code>rc6_*.json</code> (history).
 

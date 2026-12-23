@@ -11,7 +11,7 @@ Design of a 25 kg (55 lb) air-breathing RC aircraft for the Boom Supersonic priz
 ## Status snapshot
 
 <!-- BEGIN GENERATED:status -->
-Status date **2026-12-23** (data updated 2026-12-23T05:50Z). Baseline: SSRC-1 Rev E.6 (Rev F integration now closing mass; was Rev E.4) (canard-delta, layout C, up/down tip fin pairs, 5 km / ~50 kPa dash limit): single JetCat P1000-class turbojet (1100 N / 247 lbf static), L 2.8 m (9.2 ft), mass 28.46 kg Rev E.6 baseline (25.72 kg best case with rail launch and levers L3-L5, 25.92 kg with dolly + skid) vs the 25.0 kg Boom rule and our 24.9 kg target, design point M1.1, test altitude 4-5 km (13-16 kft).
+Status date **2026-12-23** (data updated 2026-12-23T06:50Z). Baseline: SSRC-1 Rev E.6 (Rev F integration now closing mass; was Rev E.4) (canard-delta, layout C, up/down tip fin pairs, 5 km / ~50 kPa dash limit): single JetCat P1000-class turbojet (1100 N / 247 lbf static), L 2.8 m (9.2 ft), mass 28.46 kg Rev E.6 baseline (25.72 kg best case with rail launch and levers L3-L5, 25.92 kg with dolly + skid) vs the 25.0 kg Boom rule and our 24.9 kg target, design point M1.1, test altitude 4-5 km (13-16 kft).
 
 - Tasks: **47 of 98 done**, 9 in progress, 16 on hold, 19 planned, 7 cancelled. Mean completion 66 %.
 - Next milestone: **2026-12-30 Rev F mass closed under 55 lb with margin (estimate)**.
@@ -67,6 +67,7 @@ Status date **2026-12-23** (data updated 2026-12-23T05:50Z). Baseline: SSRC-1 Re
 - 2026-12-22: rc7 head daec722: rudders deleted (elevon-differential yaw damper); gear pivot structure +0.134 kg; bill 23.153 kg. Package regenerated and live on rc7 (PR #118). (Coordinator)
 - 2026-12-22: Gear stowage rule for rc8: adopt belly gear_c if its dash drag is <= +40 N and better than wing-root. Fairing drag is now the top risk (R39). (Coordinator)
 - 2026-12-22: rc8 provisional on draft PR #121 with belly main gear gear_c (+40.4 N dash drag); stowage choice held until the six-DOF drag sets land (about 07:30Z). (Coordinator)
+- 2026-12-22: rc8 main-gear stowage open again: belly +40.4 N withdrawn (fairing did not enclose the wheels); wing-root is the working geometry. Benny turned the hourly chat notes off; the Gantt and README updates continue. (Coordinator)
 - 2026-12-21: Pause lifted early by Benny: full speed, as many threads as needed; new threads only (old ones stay closed). Goal: full detailed, build-ready design package. (Benny)
 - 2026-12-21: Benny: landing gear must be retractable. Rail, dolly and skid launch options dropped; gear task is now lightest retractable gear. (Benny)
 - 2026-12-21: Design must be manufacturable in amateur workshops. (Benny)
@@ -368,7 +369,7 @@ Interactive version: [Gantt chart](https://bennygodwinm.github.io/SSRC-Design-Bu
 | R36 | Main-gear fairing neutral-point shift (fix found: gear d2) | low / medium | Model d2 in CAD, run dash drag CFD; rc6 waits on both. Aft surface no longer needed. |
 | R37 | Custom skew-axis retract unit is a new development item | medium / medium | Three-coupon proof test as a gate (F25); belly stowage fallback. |
 | R38 | ABM-1 tail growth not yet in skin or CFD (+10 N placeholder) | low / medium | Add ABM-1 tail growth to skin and CFD in the next rerun. |
-| R39 | Gear fairing dash drag exceeds budget: fuel Monte-Carlo cliff near +25 N | high / high | Belly gear_c provisional for rc8 (PR #121); six-DOF drag sets (+25 to +120 N) due about 07:30Z decide belly vs wing-root; CFD gear_d3g due about 06:35Z. |
+| R39 | Gear fairing dash drag exceeds budget (cliff now about +85-100 N) | medium / high | Wing-root d3e is the working geometry; true-skin baseline CFD plus d3e and belly c2 queued after d3g and c2; decide stowage after these (PR #121). |
 | R40 | MR1 fuel-side skim leak | medium / medium | Leak coupon test before MR1 installation (F03, mfg plan). |
 <!-- END GENERATED:schedule -->
 

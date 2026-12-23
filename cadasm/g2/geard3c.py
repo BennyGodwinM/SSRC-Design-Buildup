@@ -28,6 +28,9 @@ def build_side(g, sg, p=PC):
             d = np.array([dd*_k(x, yc+yy) for yy, dd in zip(y, d)])
         if "w0" in p:   # d3g: teardrop, one continuous section family: cosine-blend profile, half-width W(x) linear w0 -> w1 over x0..xw1, constant depth, centre path follows leg to wheel over xs0..xs1
             W = p["w0"]+(p["w1"]-p["w0"])*float(np.clip((x-p["x0"])/(p["xw1"]-p["x0"]), 0, 1)); y2, d2 = G.prof_trap(0.5*W, 0.5*W, p["b_bulge"]); y, d = y2, d2*np.interp(x, xs, sc)
+            if "dtab" in p:
+                dx, dd = zip(*p["dtab"]); W = float(np.interp(x, *zip(*p["wtab"]))); y2, d2 = G.prof_trap(0.5*W, 0.5*W, 1.0); y = y2; d = d2*float(np.interp(x, dx, dd)); t = float(np.clip((x-p["xs0"])/(p["xs1"]-p["xs0"]), 0, 1)); s_ = t*t*(3-2*t)
+                yb = min(p["y_leg"], 0.95*R(x)); zb = -math.sqrt(max(R(x)**2-yb**2, 0)); yc = yb+(p["y_wheel"]-yb)*s_; zc = zb+(-float(wing_half_t(x, p["y_wheel"]))-zb)*s_
             if "d0" in p: d = d2*(p["d0"]/p["b_bulge"]+(1-p["d0"]/p["b_bulge"])*float(np.clip((x-p["x0"])/(p["xw1"]-p["x0"]), 0, 1)))*np.interp(x, [p["xb1"], p["x1"]], [1, 0.03])**(x > p["xb1"])
             t = float(np.clip((x-p["xs0"])/(p["xs1"]-p["xs0"]), 0, 1)); s_ = t*t*(3-2*t); yb = min(p["y_leg"], 0.95*R(x)); zb = -math.sqrt(max(R(x)**2-yb**2, 0)); yc = yb+(p["y_wheel"]-yb)*s_; zc = zb+(-float(wing_half_t(x, p["y_wheel"]))-zb)*s_
         pts = [cq.Vector(x*S, sg*(yc+yy)*S, (zc-dd)*S) for yy, dd in zip(y, d)]
@@ -49,5 +52,12 @@ PF = dict(PE); PF.update(b_cover=0.010, sw_lead=0.10, sw_ramp=0.12)
 # constant depth 10.3 mm (= bulge height; ASSUMED the 18 mm leg tube sits partly proud ahead of x about 1.8 and MG-112 carries the shell), centre path blends leg (y 0.082) -> wheel (y 0.115) over x 1.70-2.05, depth ramps in over 1.58-1.70 and out over x 2.14-2.40.
 PG = dict(PD); PG.update(w0=0.0285, w1=0.053, xw1=2.05, xs0=1.70, xs1=2.05, b_bulge=0.0103, xb1=2.14, x1=2.40)
 
-# gear_d3h (task 2): d3g with the depth also tapered linearly 2.0 -> 10.3 mm over x 1.58-2.05 (about 1.0 deg rise, below the 1.5 deg stagnation threshold), so no fore ramp or step; width growth as d3g. Cross-section area then grows about quadratically (cone-like teardrop).
-PH = dict(PG); PH.update(d0=0.002)
+# gear_d3h (coordinator 06:49Z, fit check PR #123 addendum 4): deep-leg teardrop. Depth along the leg line = required table x 1.74..2.04 (round 18 mm tube 16.9/19.3/22.8/23.5/24.3/23.1/20.2/15.5/14.0/12.0) scaled x0.885 (peak 21.5 mm) for the OVAL 22x14 tube with 7 mm standoff,
+# wheel bulge 13.1 mm held x 2.00-2.14, ramp in 1.55-1.74 (>= 14.5 mm at x 1.70 for the saddle pedestal 8 mm and drive blister 14 mm at 1.68-1.72), closure to x 2.40. Half-width (CFD guidance 06:52Z: grow the flank early, slow in 1.8-2.0) 10 mm at 1.50, 20 at 1.58, 36 at 1.70, 46 at 1.80, 53 at 2.00 (about 4.6 deg per side ahead of 1.7, 1.4 deg per side after 1.8); depth and width curvature monotonic around the pivot (no turn-away). Leg line y 0.0893 -> 0.115 over x 1.74-2.085.
+_T = [(1.74, 16.9), (1.78, 19.3), (1.82, 22.8), (1.86, 23.5), (1.90, 24.3), (1.94, 23.1), (1.98, 20.2)]
+def _dtab(k, groove=0.0):
+    pts = [(1.50, 0.0005), (1.55, 2.0), (1.70, 14.5)]+[(x, d*k) for x, d in _T]+[(2.00, 13.1), (2.14, 13.1), (2.40, 0.5)]
+    return [(x, max(d-groove*(1.55 < x < 2.00), 0.5 if x > 2.3 else 2.0 if x < 1.6 else 13.1 if x >= 2.0 else 0)/1000) for x, d in pts]
+PH = dict(PG); PH.update(dtab=_dtab(0.885), wtab=[(1.50, 0.010), (1.58, 0.020), (1.70, 0.036), (1.80, 0.046), (2.00, 0.053), (2.14, 0.053), (2.40, 0.053)], y_leg=0.0893, xs0=1.74, xs1=2.085, x0=1.50, x1=2.40, xb1=2.14)
+# gear_d3i: as d3h but the leg tube recessed 6 mm into a groove in the body skin / wing-body junction between pivot and wheel well (gear and structure threads must check: shell cut-out, doubler, skin stiffness, heat) -> depth along the leg line reduced by 6 mm (floor 13.1 at the wheel).
+PI = dict(PH); PI.update(dtab=_dtab(0.885, 6.0))

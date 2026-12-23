@@ -21,17 +21,17 @@ if TAIL:   # ABM-1 127 mm module grown tail (same need() as ctx option F, engine
 g.oml = np.interp(g.x, st[:, 0], st[:, 1])          # swap in the CAD skin on the same x grid (tail beyond the skin length keeps the last radius)
 for a in ("r", "R", "radius"):
     if hasattr(g, a) and getattr(g, a, None) is not None and np.shape(getattr(g, a)) == np.shape(g.x): setattr(g, a, g.oml)
-d = os.path.join(O.OUT, ({"c": "gear_d3c_cadskin", "d": "gear_d3d_cadskin", "e": "gear_d3e_cadskin", "f": "gear_d3f_cadskin", "g": "gear_d3g_cadskin", "h": "gear_d3h_cadskin", "c2": "gear_c2_cadskin", "c3": "gear_c3_cadskin", "c2b": "gear_c2b_cadskin", "c3b": "gear_c3b_cadskin"}.get(os.environ.get("G3_VARIANT"), "gear_d3b_cadskin")) + ("_tail" if TAIL else "")); os.makedirs(d, exist_ok=True)
+d = os.path.join(O.OUT, ({"c": "gear_d3c_cadskin", "d": "gear_d3d_cadskin", "e": "gear_d3e_cadskin", "f": "gear_d3f_cadskin", "g": "gear_d3g_cadskin", "h": "gear_d3h_cadskin", "i": "gear_d3i_cadskin", "c2": "gear_c2_cadskin", "c3": "gear_c3_cadskin", "c2b": "gear_c2b_cadskin", "c3b": "gear_c3b_cadskin"}.get(os.environ.get("G3_VARIANT"), "gear_d3b_cadskin")) + ("_tail" if TAIL else "")); os.makedirs(d, exist_ok=True)
 O_make = O.make; O.make = lambda var, v: (g, None)
 B = O.build("long"); O.make = O_make
 VAR = os.environ.get("G3_VARIANT", "b")
-if VAR in ("c", "d", "e", "f", "g", "h"):
+if VAR in ("c", "d", "e", "f", "g", "h", "i"):
     from . import geard3c as G3C
 
 if VAR in ("c2", "c2b", "c3b"):
     from . import gearbelly as GB
     B.pop("MAINGEAR_FAIRING_R"); B.pop("MAINGEAR_FAIRING_L"); B["MAINGEAR_FAIRING_C"] = GB.build(g, {"c2": GB.PC2, "c2b": GB.PC2B, "c3b": GB.PC3B}[VAR])
-for sg, nm in (() if VAR in ("c2", "c2b", "c3b") else ((1, "R"), (-1, "L"))): B["MAINGEAR_FAIRING_"+nm], _ = (G3C.build_side(g, sg, **({"p": {"d": G3C.PD, "e": G3C.PE, "f": G3C.PF, "g": G3C.PG, "h": getattr(G3C, "PH", None)}[VAR]} if VAR in ("d", "e", "f", "g", "h") else {})) if VAR in ("c", "d", "e", "f", "g", "h") else G3.build_side(g, sg))
+for sg, nm in (() if VAR in ("c2", "c2b", "c3b") else ((1, "R"), (-1, "L"))): B["MAINGEAR_FAIRING_"+nm], _ = (G3C.build_side(g, sg, **({"p": {"d": G3C.PD, "e": G3C.PE, "f": G3C.PF, "g": G3C.PG, "h": G3C.PH, "i": G3C.PI}[VAR]} if VAR in ("d", "e", "f", "g", "h", "i") else {})) if VAR in ("c", "d", "e", "f", "g", "h", "i") else G3.build_side(g, sg))
 B["BODY_OML"].isValid()
 info = {}; asm = cq.Assembly()
 for k, s in B.items():

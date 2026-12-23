@@ -1,0 +1,57 @@
+# Rev G.2 rc8: main-gear stowage decision (2026-12-23, status 02:10Z, provisional until d3f and belly CFD land)
+
+## Result so far
+The wing-root family has a drag floor of about +60 to +70 N at M1.05, 8 km, and the six-DOF fuel Monte-Carlo says that is past the dash cliff. rc8 therefore books the measured wing-root number honestly and keeps belly stowage (variant c) as the live challenger until its CFD lands (about 03:50Z).
+
+| Case (baseline 215.9 N, Euler, medium mesh) | Delta N | Source |
+|---|---|---|
+| gear_d3 | +75.1 | cfd_dragcut RESULTS.md |
+| gear_d3c | +114.6 | same |
+| gear_d3d | +78.5 | same |
+| gear_d3e (bulge 53 mm half-width, cover 50 mm) | **+69.4** | coordinator relay 01:59Z (+63.4 N sits at x 1.90-2.00, |y| 0.08-0.15) |
+| gear_d3f (cover 10 mm, swept front) | running | |
+| belly gear_c | queued (successor CFD thread) | |
+
+Observation: cutting the bulge from 180 mm to 106 mm wide moved the band x 1.90-2.00 only from +66 (d3) to +60 N (d3e). Forward-facing projected area in that band does not track the drag (one side, cm2: d3 13.4, d3c 22.4, d3d 29.8, d3e 9.9, d3f 9.8, against +66/+107/+54/+60 N; STL facets with outward normal nx < -0.05, scratch script). d3f has the same band geometry as d3e, so I expect d3f to land near d3e (+55 to +70 N) and not below +40 N. Slender-body area-rule drag of all variants differs by only about 1 N, so the penalty is a local wing-leading-edge effect that only CFD prices. Request to the CFD thread: split the x 1.90-2.00 force by face group (wing LE, wing lower, fairing front) on d3e.
+
+## The dash cliff (six-DOF fuel MC, rc7, 4.90 kg, 24 runs per case)
+Runs carry k_thrust/k_cd (mean 1.04, sd 0.087). Success (M1.02 for 5 s, lands) needs ratio >= 0.873 + 0.00257 g, g = gear drag above the six-DOF baseline (fit to d10/d50/d85, script revG2/rc8_gear.py, ASSUMED linear). It reproduces 99/74/34 % against observed 100/79/38 %.
+- Gear drag for P(dash) 95 / 90 / 80 / 50 %: about 16 / 24 / 35 / 60 N.
+- 1 % thrust is worth 3.9 N of drag.
+- The older rc5 break-even model is much kinder (89 % at +75 N, 90 % at +69 N). The two disagree because rc5 uses a 1.31 break-even k from earlier runs; the fuel MC has a 4.90 kg limit and thresholds near 1.0-1.07 at +50 to +85 N. I use the six-DOF basis for decisions and show rc5 beside it; the six-DOF thread should reconcile.
+
+## Options
+| Option | Gear drag | Mass | Stability | Build risk | Verdict |
+|---|---|---|---|---|---|
+| A. Wing-root d3e (or d3f) | +69 N measured (d3f unknown) | 1.72-1.78 kg gear thread, fairing shell about -0.03 vs d3 (unbooked) | NP within 13 mm (PR #95), Cm -0.010 | well doubler, 3-coupon test, custom skew retract | Measured but over the cliff |
+| B. Belly c (112 x 26 mm centreline, wheels side by side, shrink strut) | not run; screening 20-45 N from ramp theory (ASSUMED, no LE crossing) | skin 0.042 kg; custom shrink strut and heat blanket about +0.10 to +0.15 kg (ASSUMED) | NP within 13 mm (PR #95) | casing heat 4,250 W/m2, splay 38 deg, stroke 0.19 m, highest custom content | Challenger, needs CFD |
+| C. Fully buried | 0 | | | Rejected: free radial gap is 8.6-17.4 mm against 26 mm needed (50 x 20 tyre + 2 x 2 mm gaps + 1.6 mm door); a 14 mm custom wheel still needs about 20 mm | Not feasible |
+| D. Thin 14 mm wheel in wing root | bulge 10.3 -> about 6.5 mm | | | wheel and brake unrated, custom | Test-gated idea, not a rescue |
+| E. Wheel behind the LE entirely (pivot x >= 1.90 m) | removes cover ahead of LE | | axle 1.83 m: nose load 31 % full fuel, 19 % landing | liftoff speed up, strip longer | Not adopted, screening only |
+
+## Moving the cliff (equivalent N)
+| Lever | Equivalent | Status |
+|---|---|---|
+| T7 swept 235 mm fin | -12.6 N (205.4 vs 218.0 N CFD); Cn_beta 0.416 vs 0.410 at the dash CG | Conditional: plug trial, flutter, +0.01-0.03 kg |
+| 9 km instead of 8 km | +2.4 % T/D (rc5) = about 9 N | Weak, Reynolds loss, off the six-DOF basis |
+| R-lite 8 % rating | +7 % thrust = about 29 N | ASSUMED, ABM thread must prove |
+| Flow-through nose CFD | up to 15-50 N if the +70 N on x < 0.12 m is an equivalent-body artefact | Unrun |
+| Canard 3 % thickness | -2.9 N, -0.01 kg | Allowed by structure |
+
+## Odds (rc8 booking: bill 23.153 kg unchanged, gear drag booked at the measured +69.4 N; mass P(<=25 kg) 77/93 %; joint = mass x dash x 0.85 x 0.99 x 0.92; per attempt x 0.90; policy / audited)
+| Scenario | Gear drag | P(dash+land) six-DOF | Joint ex-fuel | Per attempt |
+|---|---|---|---|---|
+| rc7 as booked (no gear drag) | 0 | 99 % | 59 / 72 % | 53 / 65 % |
+| **rc8: d3e measured** | 69 | 40 % | 24 / 29 % | 21 / 26 % |
+| d3e + T7 | 57 | 53 % | 32 / 38 % | 28 / 35 % |
+| d3e + T7 + R-lite (unproven) | 28 | 87 % | 52 / 63 % | 47 / 57 % |
+| belly c at +30 N | 30 | 85 % | 50 / 61 % | 45 / 55 % |
+| belly c at +40 N | 40 | 74 % | 44 / 54 % | 40 / 48 % |
+On the rc5 basis d3e gives dash 90 % and joint 54 / 65 %. File: revG2/out/rc8_headline.json.
+
+## Recommendation
+1. Freeze wing-root shape iteration after d3f. Four shapes sit at +54 to +115 N with a common +60 N hot band, so a fifth is unlikely to reach +25 N.
+2. Make belly c the primary candidate for rc8 and adopt it if its CFD is at or below +40 N (it then beats wing-root by 29 N, worth 34 joint points on the six-DOF basis). Between +40 and +60 N, choose on mechanism risk (wing-root has the less custom mechanism) and stack T7. Above +60 N, stay on wing-root and stack T7 and the R-lite proof.
+3. Take T7 regardless (it costs almost nothing in stability) once the plug trial is scheduled; book only after the trial.
+4. Do not book R-lite until the ABM thread proves it.
+Not booked yet: GL engine +0.305 kg, MR1 duct skim leak coupon, d3e shell saving.

@@ -85,3 +85,6 @@ Not booked yet: GL engine +0.305 kg, MR1 duct skim leak coupon, d3e shell saving
 
 ## Belly structure check (PR #124, 05:40Z)
 The belly centreline hardpoint weighs about 0.253 kg (0.20 to 0.30), so the S52/S48 credit nets to about -0.02 kg. Mass booking stays G26 = 0.0 kg for the trailing-link option B; the shrink-strut option A would be +0.13 kg. Belly therefore has no mass advantage over wing-root: the choice is drag (belly +40 N against wing-root +69 N) versus mechanism and structure risk (fold hinge, custom shock, retract torque, saddle corner needs the 3-coupon test).
+
+## Allowance for pedestal and housing (07:30Z)
+gear_d3h3 (peak depth 22.1 mm, 23.2 cm2 per side) encloses the oval leg and wheel but the 40 x 40 pedestal and the drive housing are still 3-11 mm outside it, so the booked d3h drag moves from +33 N to **+36 N** (range +21 to +40). Effect on odds is under one point (dash 98 %, joint ex-fuel 56 / 69 %, per attempt 50 / 62 %, bill 23.213 kg unchanged). Replace by the d3h2/d3h3 CFD result (net body, about 08:35Z) and then the true-skin set.

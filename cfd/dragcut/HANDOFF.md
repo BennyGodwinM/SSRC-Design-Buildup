@@ -44,3 +44,5 @@ apt repo https://dl.openfoam.com/repos/deb (key https://dl.openfoam.com/pubkey.g
 
 ## Update 02:10Z
 - d3e +69.4 N. bands_dc.py (face-group split of the hot band x 1.90-2.00 m, |y| 0.08-0.15 m: fairing / wing LE / wing lower / wing upper): baseline fairing 0, LE 1.9, lower 0.5, upper 0.6 N; d3e fairing +52.9 N on 188 cm2, wing LE 3.2, wing lower 3.1, wing upper 0.2. So the hot band is the fairing's own surfaces (their forward-facing parts), not the wing reacting. Run on d3f the same way: `python3 bands_dc.py cv_g2c_dc_gear_d3f_M105_h8_a0 8000 1.05`. Case solutions are in cfd/openfoam/ on the container disk (git-ignored; lost if the container is reclaimed, rerun with fmap).
+
+Final: gear_d3f done (+70.8 N, no gain over d3e). Old thread stops here; open items for the successor: grown tail (dc_gear_d3cT), E3 fillet STL, fairing A2, 2.70 m body, flow-through inlet, combined E1+E2. Raw case dirs are in cfd/openfoam/cv_g2c_* (git-ignored, container-local).

@@ -49,6 +49,7 @@ class Veh:
 
 import os as _os
 _CFD = _os.environ.get("SSRC_CFDLS") == "1"
+_GDCL = float(_os.environ.get("GEAR_DCL", "0")); _GDCM = float(_os.environ.get("GEAR_DCM", "0")); _GXR = float(_os.environ.get("GEAR_XREF", "2.0066"))
 # G.0 interim low-speed CFD (coordinator 13:06Z, 126 kt, S 0.25, CG 1.4625 m, canard 0): CL(S.25), Cm_cg(S.25 ref), canard slope per deg (from trim angles 6/12.8/21.6 deg)
 _CA = [0.0, 8.0, 12.0, 14.0, 16.0, 30.0]
 _CL25 = [0.0, 0.259, 0.410, 0.495, 0.576, 0.576]
@@ -92,6 +93,8 @@ def forces(veh, row, xcg, M, Vt, al, be, p, q, r, dc, dsym, da, gear_down=0.0, k
             dcl = float(np.interp(ad, _CA, _GCL))*1.25*sgn; dcm = float(np.interp(ad, _CA, _GCM))*_RC*sgn + dcl*(xcg-1.50)/c
             CLwb += gw*dcl; Cm_old += gw*dcm; CL += gw*dcl
     Cm = Cm_old + g("Cm_de")*dsym + g("Cm_q")*veh.k_mq*q*c/(2*Vt) + veh.cm0
+    if (_GDCL or _GDCM) and getattr(veh, "use_gdc", False):     # rc8 wing-root gear fairing increments (CFD, about x_ref), ramped in over M0.80-0.95 like the drag: env GEAR_DCL, GEAR_DCM (coefficients on S 0.20 / cbar), GEAR_XREF
+        wr = min(max((M-0.80)/0.15, 0.0), 1.0); CL += _GDCL*wr; Cm += wr*(_GDCM-_GDCL*(_GXR-xcg)/c)
     CD = veh.cd_table(M, CL)*veh.k_cd + 0.02*gear_down + veh.db.get('blister_cd', 0.0)*(1.0-gear_down)*min(max((M-0.5)/0.5, 0.0), 1.0) + kd_extra
     bs = 0.3*math.tanh(be/0.3); kl = veh.k_lat
     CY = g("Cy_b")*bs

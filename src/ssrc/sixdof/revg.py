@@ -8,7 +8,7 @@ from .deckengine import DeckEngine
 
 class VehTr(Veh):
     """Rev G vehicle with a transonic drag scale k_tr (1 at M<=0.80, full at M>=0.95): CFD puts clean M1.05 / 9 km drag at 440 N vs chain 357 N (x1.23), with externals 480 N (x1.34)."""
-    k_tr = 1.0
+    k_tr = 1.0; use_gdc = True      # plant only: the SAS nominal model does not know the gear-fairing increments
     def cd_table(self, M, CL):
         import os; w = min(max((M-0.80)/0.15, 0.0), 1.0); dn = float(os.environ.get('DRAGN', '0'))   # extra drag (N) at the M1.05 / 8 km dash (q 27.5 kPa): constant delta-CD ramped in over M 0.80-0.95
         return super().cd_table(M, CL)*(1.0+(self.k_tr-1.0)*w) + dn/(27500.0*self.S)*w

@@ -1,0 +1,38 @@
+{
+ "rev": "G2H",
+ "bill_kg": 23.083,
+ "mtow_p50": [
+  24.08,
+  23.48
+ ],
+ "p_le_25": {
+  "policy": 0.789,
+  "audited": 0.944
+ },
+ "scenarios": {
+  "rc8 belly c booked": {
+   "gear_dD_N": 40.4,
+   "p_dash_sixdof": 0.735,
+   "joint_policy": 0.449,
+   "joint_audited": 0.537,
+   "per_attempt_policy": 0.404,
+   "per_attempt_audited": 0.484
+  },
+  "rc8 + T7 swept fin (-12.6 N, unbooked)": {
+   "gear_dD_N": 27.8,
+   "p_dash_sixdof": 0.868,
+   "joint_policy": 0.53,
+   "joint_audited": 0.635,
+   "per_attempt_policy": 0.477,
+   "per_attempt_audited": 0.571
+  },
+  "belly c2 if +25 (hypothetical)": {
+   "gear_dD_N": 25,
+   "p_dash_sixdof": 0.891,
+   "joint_policy": 0.544,
+   "joint_audited": 0.651,
+   "per_attempt_policy": 0.49,
+   "per_attempt_audited": 0.586
+  }
+ }
+}

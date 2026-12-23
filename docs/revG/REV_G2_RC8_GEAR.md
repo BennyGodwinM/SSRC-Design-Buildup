@@ -1,4 +1,10 @@
-# Rev G.2 rc8: main-gear stowage decision (2026-12-23, status 02:10Z, provisional until d3f and belly CFD land)
+# Rev G.2 rc8: main-gear stowage decision
+
+## DECISION (05:30Z): book belly c in rc8, SSRC_REV=G2H
+Belly gear_c CFD: +40.4 N (256.3 N vs 215.9 N; front +34 N over x 1.6-1.9 on an untuned OML), against wing-root d3e +69.4 and d3f +70.8. It meets the +40 N adoption rule on the edge. Booked: lever G26 (-0.07 kg planning, half the assumed credit), gear drag +40.4 N. Bill **23.083 kg (50.89 lb)**; MTOW P50 24.08 / 23.48 kg; P(<=25 kg) 79 / 94 % (policy / audited). Dash (six-DOF cliff model) 74 %; joint ex-fuel **45 / 54 %**; per attempt incl. fuel (adequacy 0.90) **40 / 48 %** (rc5 basis: dash 98 %, joint 60 / 72 %). Compared with booking d3e: 24 / 29 % joint, 21 / 26 % per attempt. Upside, unbooked: tuned belly c2 (target +25 N: 51 / 61 % joint), T7 swept fin (-12.6 N: with belly 53 / 63 % joint), R-lite (unproven). Files: revG2/out/rc8_final_headline.json, rc5_rc8.json, params/revG2H_spec.json. Conditions: structure confirms the S52/S48 credit and a centreline hardpoint, gear thread confirms the shrink-strut kinematics, heat blanket, 0.19 m stroke, six-DOF rerun on belly stations. Wing-root d3g (due 06:35Z) stays as the challenger: switch if it measures under +30 N and the pivot fits.
+
+# (earlier provisional text follows)
+Status 02:10Z, provisional until d3f and belly CFD land
 
 ## Result so far
 The wing-root family has a drag floor of about +60 to +70 N at M1.05, 8 km, and the six-DOF fuel Monte-Carlo says that is past the dash cliff. rc8 therefore books the measured wing-root number honestly and keeps belly stowage (variant c) as the live challenger until its CFD lands (about 03:50Z).

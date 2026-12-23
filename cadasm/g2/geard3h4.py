@@ -18,7 +18,7 @@ RAD = np.array([0.0, 0.9161, -0.4009]); TAN = np.array([0.0, 0.4009, 0.9161])
 PV = np.array([1.74, 0.08933, -0.03903])-0.001*RAD; WS = np.array([2.085, 0.115, -0.006])
 U = (WS-PV)/np.linalg.norm(WS-PV); E1 = np.cross(U, [0, 0, 1.0]); E1 /= np.linalg.norm(E1); E2 = np.cross(U, E1)
 SKIN_P = np.array([1.74, 0.0893, -0.039])-0.008*RAD
-PAR = dict(W_out=0.016, guide_deg=3.0, x_merge=1.975, f0=1.28, f1=1.67, x_w0=2.11, x_end=2.40, anchor_gap=0.014, xg0=1.50, hull_n=48, lead=0.06, W_out1=0.016, xw_a=1.74, xw_b=2.05)
+PAR = dict(W_out=0.016, guide_deg=3.0, x_merge=1.975, f0=1.28, f1=1.67, x_w0=2.11, x_end=2.40, anchor_gap=0.014, xg0=1.50, hull_n=48, lead=0.06, W_out1=0.016, xw_a=1.74, xw_b=2.05, ta=0.011, tb=0.007, ped_h=0.0095, ped_half=0.020, round=0)
 def circ(c, r, n=8): return [(c[0]+r*math.cos(t), c[1]+r*math.sin(t)) for t in np.linspace(0, 2*math.pi, n, endpoint=False)]
 def oval_pts(c, a, b, e1, e2, n=24):
     out = []
@@ -33,15 +33,17 @@ def hardware(x, R):
     pts = []
     s = (x-PV[0])/U[0]                       # distance along the leg
     c = PV+U*s
-    if -0.005-E <= s <= 0.265+E: pts += oval_pts((c[1], c[2]), 0.011, 0.007, (E1[1], E1[2]), (E2[1], E2[2]))
+    if -0.005-E <= s <= 0.265+E:
+        if PAR.get("round", 0): pts += oval_pts((c[1], c[2]), 0.008 if s <= 0.13 else 0.0075, 0.008 if s <= 0.13 else 0.0075, (1, 0), (0, 1), 24)   # round 7075 tube 16 mm to s 0.13, 15 mm beyond (structure PR #124 s6)
+        else: pts += oval_pts((c[1], c[2]), PAR["ta"], PAR["tb"], (E1[1], E1[2]), (E2[1], E2[2]))
     if 0.255-E <= s <= 0.325+E: pts += oval_pts((c[1], c[2]), 0.006, 0.006, (1, 0), (0, 1), 24)
     if 0.215-E <= s <= 0.340+E:              # hub block r 12 mm (s 0.30-0.335); its front is ramped (r 7 -> 12 mm over s 0.215-0.30, about 3.4 deg) so the envelope never steps down at the hub
         tr = float(np.clip((s-0.215)/0.085, 0, 1)); pts += oval_pts((c[1], c[2]), 0.007+0.005*tr*tr*(3-2*tr), 0.007+0.005*tr*tr*(3-2*tr), (1, 0), (0, 1), 24)
     if 1.68-M-E <= x <= 1.72+M+E:                # drive housing MG-105: centre r_oml + 8.4 mm, 12 thick (radial 2.4..14.4 mm), +-18 mm tangent, x 1.68-1.72
         for st in (-1, 1):
             for rr in (0.0144, 0.0024): pts += circ((R+rr)*RAD[1:]+st*0.018*TAN[1:], M, 6)
-    if 1.72-M-E <= x <= 1.76+M+E:                # saddle pedestal: top 9.5 mm over the skin point, +-20 mm
-        for st in (-1, 0, 1): pts += circ(SKIN_P[1:]+0.0095*RAD[1:]+st*0.020*TAN[1:], M, 6)
+    if 1.74-PAR["ped_half"]-M-E <= x <= 1.74+PAR["ped_half"]+M+E:                # saddle pedestal: top 9.5 mm over the skin point, +-20 mm
+        for st in (-1, 0, 1): pts += circ(SKIN_P[1:]+PAR["ped_h"]*RAD[1:]+st*PAR["ped_half"]*TAN[1:], M, 6)
     dx = x-WS[0]; rr = 0.025+M
     if -p_lead()-E <= dx <= rr+E:           # wheel disc r 25, z -16..+4 mm, door 1.6 mm below; lead-in: the lateral growth starts p_lead ahead of the disc centre (linear, instead of the disc's vertical front)
         h = math.sqrt(max(rr*rr-dx*dx, 0)) if dx >= -rr else 0.0

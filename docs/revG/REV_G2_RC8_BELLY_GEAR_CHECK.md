@@ -1,0 +1,122 @@
+# Rev G.2 rc8: belly main-gear (variant c) mechanism check
+
+Script and numbers: `analysis/gear_belly/belly_gear.py`, `belly_gear.json`. Every number is a screening value; inputs are ASSUMED unless a source is named. Stations: axle x 1.67 m (5.48 ft), track 0.48 m (18.9 in), H 0.35 m (13.8 in) with nose leg +60 mm, CG 1.400 m full / 1.573 m landing, wheel 50 x 20 mm (1.97 x 0.79 in), pivot on the belly frame at z -0.100 m, y +-0.030 m.
+
+## Verdict
+Belly stowage is **feasible but not as simple as the rc8 text assumes**. Three things change the booking:
+1. **A rigid leg cannot stow flat from a 43 deg splay.** Leg axis to axle is 47 deg and that angle is fixed by the fork. A single swing leaves the collapsed leg 43 deg off the horizontal, so the pivot sits 82-102 mm above the wheel (z -31 to -11 mm): inside the engine casing zone. A **wheel-fold hinge** (axis along x, 43 deg) is mandatory, on top of the skew swing (90 deg about an axis 43 deg from horizontal). This is a custom mechanism, driven by a slaved link.
+2. **A shrink strut that reuses the oleo stroke is not drivable by the swing servo.** Collapsing 0.19 m compresses the gas spring from 155 N preload to about 450 N at 0.15 m and 770 N at 0.19 m (ASSUMED 15 mm bore, 127 psi, 0.268 m chamber, n 1.3): 62 J per leg. A 12 mm drum on an X10 pulls 86 N. It needs its own gearmotor per leg (about 8 W mechanical over 8 s, 21 W over 3 s) or a **separate non-gas shrink stage plus a trailing-link shock** (option B below).
+3. **Mass credit is thinner than booked.** Hardware net +0.20 kg (range +0.10 to +0.30) against d3; the structure credit (S52 -0.160, S48 -0.049) brings it to about **-0.01 kg** (range -0.11 to +0.09 with credit, +0.10 to +0.30 without). rc8 books -0.07 kg. **Recommend booking 0.0 kg until structure confirms S52 and S48 vanish.** See mass table.
+
+Nothing found makes belly infeasible. Tyre, brake, heat, track and stroke all close. The fallback if the fold or shrink fails bench test is wing-root d3e/d3f (+69-71 N, past the dash cliff) or accepting belly c as a fixed-wheel-pocket with a simpler **trailing-link leg (option B)**.
+
+## 1. Kinematics
+| Item | Value |
+|---|---|
+| Leg pivot to axle (extended) | 0.308 m (12.1 in), splay 43 deg from vertical (rc8 text said 38 deg; 43 deg follows from pivot y 0.030, axle y 0.240, z -0.100 to -0.325) |
+| Angle leg axis to axle | 47 deg (invariant for a rigid fork) |
+| Swing from stowed (leg forward along -x) to down | 90 deg about an axis in the y-z plane, 43 deg from horizontal |
+| Wheel-fold hinge | 43 deg, axis along x, linked to the swing (4-bar or cam, workshop-buildable, about 0.015 kg per leg) |
+| Collapsed length | 0.12 m (0.308 - 0.19 stroke); wheel centre stows at x about 1.55 m, inside the drawn plateau x 1.50-1.76 |
+| Stowed envelope | wheel flat z -0.103 to -0.123 m; leg tube 18 mm at z -0.113 (2.4 mm clear of the 1.6 mm door at -0.1246); nothing intrudes above the skin line z -0.0986 except the pivot and fold hinge (at the belly frame) |
+
+**Fold direction.** Forward stowing (wheel ahead of the pivot) makes retraction opposed by air and extension air-assisted, so a jam fails **stuck down** (abort), not stuck up (belly landing). That is the preferred failure order from the earlier gear thread. Down-lock needs a hard stop in the extension direction (air drives the leg past vertical).
+
+**Option B (recommended to study, not drawn): trailing link.** Rigid leg 0.17-0.20 m, rocker about 0.15 m with an in-line air-oil shock, no shrink stage. Collapsed length about 0.20 m puts the wheel at x about 1.45 m, so the plateau extends 0.10 m forward (frontal area unchanged; wetted +0.01 m2). It removes the 62 J drive (-0.14 kg of gearmotors and lanyard; shock force at 4 g about 1 kN needs a custom shock). It trades one hard mechanism for another; the successor should size it.
+
+## 2. Smallest stowed envelope for CAD
+Frontal area is half-ellipse width x depth; rc8 booked +40.4 N for 22.9 cm2 (CFD, untuned OML, front +34 N over x 1.6-1.9). Linear scaling is the only available estimate (the wing-root fairings showed it does not hold when a swept LE is crossed; belly has no LE crossing).
+| Layout | Width x depth (mm) | Frontal (cm2) | Drag if proportional (N) |
+|---|---|---|---|
+| gear_c as drawn, wheels side by side | 112 x 26 | 22.9 | 40.4 |
+| tandem on the centreline (needs staggered stow) | 62 x 26 | 12.7 | 22.4 |
+| tandem, wheel top 4 mm into the 8.6 mm gap | 62 x 22 | 10.7 | 18.9 |
+| tandem, 14 mm wheel, top into gap | 62 x 16 | 7.8 | 13.8 |
+- gear_c is already at the side-by-side minimum (two 50 mm wheels + 6 mm gap + 8 mm skin). No further width is available there.
+- **Tandem cuts 45 %** but needs the two wheels 56 mm apart in x when stowed with equal deployed axle x: one leg collapses 56 mm longer than the other (or stows aft, which puts the extension against the air). Unsolved; the CAD thread should draw it only with a 10 mm stagger test first.
+- Sinking the wheel top into the gap puts rubber 4 mm from the casing zone; the tyre estimate below allows it only with the blanket.
+- Cheapest reduction: depth. 26 mm = 20 wheel + 4 clearance + 1.6 door + 0.4; 24 mm with 1 mm clearances saves about 1.7 cm2 (3 N).
+- Recommend CAD **gear_c2 = tandem 62 x 22 mm** if the stagger works, else keep 112 x 24.
+
+## 3. Track, tip-over, crosswind
+| Check | Result |
+|---|---|
+| Lateral tip (static) | 32 deg (h_cg 0.38 m ASSUMED) |
+| Turnover angle | 64.2 deg at full-fuel CG 1.400 m, 60.3 deg at landing CG 1.573 m; the 63 deg convention is exceeded at full fuel; track for 63 deg is 0.508 m (CG 1.400) or 0.427 m (CG 1.573) |
+| Crosswind (crude, as gear_stow_cd_G2) | 10 m/s tips from about 34 m/s (66 kt); 5 m/s from about 47 m/s (92 kt), so wing-low technique is required in both; keep the 5 m/s limit for first flights |
+The 63 deg figure is a transport-aircraft convention; I would not widen the belly track for it, but the structure and flight-test thread should know takeoff rolls at full fuel are 1 deg over. Tip-back and tail scrape are unchanged from the screening (axle x 1.67, H 0.35: tip-back 16.0 deg, scrape 19.9 body / 16.3 fin).
+
+## 4. Wheel, tyre and brake
+- 50 x 20 mm wheel (the rc8 size) turns 26,500 / 27,500 / 30,650 rpm at 135 / 140 / 156 kt (V / pi D). The only published JP Hobby 50 mm braked wheel I found is 50 x **16** mm, 187 g listed (pair vs single not stated), 4 mm axle, no load or speed rating: [motionrc.com, JPH6001-101](https://motionrc.com/products/jp-hobby-electric-brakes-with-50mm-1-96-x-16mm-rubber-wheels-for-4mm-axles-jph6001-101). A 20 mm width is the rc8/gear thread assumption (JP50MMWBS, unpublished). **Spin and load test is a gate.**
+- Static load 84 N per main; ultimate 589 N (gear thread), about 2.4 MPa on an assumed 12 x 20 mm patch.
+- Braking: friction-limited torque 0.73 N m per wheel (mu 0.35, 84 N, r 25 mm). With chute landing energy 9.6 kJ (4.8 kJ per wheel) a 0.044 kg steel rotor rises about 218 K (cap 350 K). Brakes are a minor decelerator; the chute is the stopper. Strip 2,900 ft (880 m) is unchanged by belly vs wing-root since axle station and track are the same.
+
+## 5. Heat
+Casing 250 C ASSUMED gives 3.8 kW/m2 radiant. Lumped 35 g tyre, 12 min:
+| Case | Tyre end temperature |
+|---|---|
+| ramp 20 C, no blanket | 88 C |
+| ramp 20 C, foil + felt | 25 C |
+| cruise at 8 km (-37 C), foil + felt | -32 C |
+| 300 C casing, foil + felt | 27 C |
+88 C is below a typical rubber limit but above my comfort for a braked, loaded tyre, and the model ignores the skin and 8.6 mm gap between casing and pocket (conservative). Keep the 0.02 kg blanket; **bench test**: heat a mock casing plate to 250 C and measure pocket temperatures.
+
+## 6. Retraction torque (forward fold, air-opposed)
+Leg 18 mm fairing, Cd 0.5, wheel edge-on Cd 1.0 at arm 0.30 m:
+| Speed (kt) | Air torque (N m) | Ratio needed (KST X10 Pro, 1.03 N m stall, 50 % derate, 1.25 margin) |
+|---|---|---|
+| 120 | 1.7 | 4.1 |
+| 150 | 2.7 | 6.5 |
+| 185 | 4.1 | 9.9 |
+The rc7 4:1 toggle works only below about 120 kt; liftoff is 119-127 kt and retraction completes at 170-185 kt (six-DOF). Use 25-40 kg-cm servos with a 6:1 end-of-travel crank, or retract at 125 kt before accelerating, or add the gas-assist. Extension is air-assisted and falls free to a hard stop.
+
+## 7. Door scheme
+Two 1.6 mm leaves hinged on the centreline, opening down to hang vertical (26 mm) between the legs, clear of the leg arc (the leg crosses y 0.056 at z -0.128). Doors open before swing, close after the wheel fold (link-driven, no extra servo). With gear down the doors stay open (rating 150 kt gear-down limit). A jammed-open door in the dash costs the gear drag again: add a door-closed microswitch to the pre-dash checklist.
+
+## 8. Loads at the belly attachment (per main, ultimate, ASSUMED)
+Loads: 578 N vertical, 289 N drag, 257 N side. Plane model: pivot y 0.030 z -0.100, side brace from 55 % of the leg to a frame anchor at y 0.085 z -0.098.
+| Case | Brace (N) | Pivot reaction (N) |
+|---|---|---|
+| vertical only | 2,407 | 1,044 outboard, 1,591 up |
+| vertical + side outward | 1,260 | 289, 558 |
+| half vertical + side inward | 2,350 | 1,276, 1,829 |
+Roll moment about the pivot 121 N m; drag couple 52 N m. The short pivot-brace base (55 mm) is why loads are 2-3 times the vertical load. Structure should check: pivot lug 1.6-1.8 kN class, brace anchor 2.4 kN, a belly frame ring at x 1.58 (FUS-301) plus a second ring at x about 1.76, brace anchor moved outboard to y 0.11 (cuts brace load by about 30 %, not run). Lateral hardpoint spacing is only 60 mm, so the hardpoint should be one machined pivot bracket across both legs.
+
+## 9. Mass (pair, kg, ASSUMED)
+| Line | kg |
+|---|---|
+| shrink drive (2 gearmotors + lanyard and lock) | +0.140 |
+| wheel-fold hinge and link | +0.030 |
+| belly pivot hardpoint, frame ring, brace anchors | +0.050 |
+| 25-40 kg-cm swing servos (+0.02 each) | +0.040 |
+| heat blanket and foil | +0.020 |
+| longer oleo, stroke 0.19 m | +0.040 |
+| larger doors | +0.005 |
+| belly skin 0.042 replaces d3 shells 0.076 | -0.034 |
+| d3 skew unit replaced | -0.040 |
+| d3 knuckle replaced by fold link | -0.050 |
+| **hardware net vs d3** | **+0.201** |
+| S52 saddle/band/lugs and S48 well doubler removed (needs structure to confirm) | -0.209 |
+| **net with credit** | **-0.008** |
+Gear plus chute vs the rc7 booking (1.72-1.78 kg incl. chute 0.22): **1.71-1.77 kg with the credit, 1.92-1.98 kg without.** Option B drops the shrink drive (-0.14) and adds a custom shock (+0.03): net about -0.12 kg with credit.
+
+## 10. Bench tests needed (add to TEST_PROCEDURES.md)
+- T10 **Fold link:** 200 cycles, wheel flat within +-1 mm, 12 min at 100 C chamber; no jam with the tyre loaded by a spring.
+- T11 **Shrink drive:** pull oleo 0-0.19 m measuring force (expect 450-770 N) and current; 50 cycles; verify the gas force curve or replace the gas spring.
+- T12 **Retract under air load:** wind tunnel or truck-mounted at 120-185 kt dynamic pressure on the faired leg and wheel; measure torque (expect 1.7-4.1 N m).
+- T13 **50 x 20 wheel:** spin to 36,800 rpm, load 589 N, 5 min at 156 kt-equivalent; brake 4.8 kJ.
+- T14 **Heat:** mock casing at 250 C for 12 min, thermocouples on tyre, rotor, servo and lanyard.
+- T15 **Door/ground:** door-closed switch repeatability, door jam open at 150 kt gear-down limit.
+
+## 11. Risks and fallback
+| Risk | Effect | Fallback |
+|---|---|---|
+| Fold link jams | stuck down (forward fold): abort | none needed; open doors |
+| Shrink drive too heavy or gas spring too stiff | +0.14 kg | trailing link (option B) |
+| 50 x 20 wheel fails spin test | wheel 65-75 mm doubles frontal | wing-root d3 family or 45 x 14 mm wheel |
+| Structure cannot absorb 2.4 kN at 55 mm base | frame +0.05-0.10 kg, credit lost | wing-root (past dash cliff): accept belly with 0.0 mass credit |
+| Tandem stagger unsolvable | stays 22.9 cm2, +40 N | drag-cut CFD of gear_c2 side-by-side 112 x 24 |
+No finding makes belly stowage infeasible. Treat -0.07 kg booking as unproven; book 0.0 kg.
+
+## Sources and basis
+gear_f/ JSONs (gear_stow_cd_G2, gear_speeds_G2, gear_sink27_G2, gear_d3_review_G2, gear_d2_mass_G2), cadasm/g2/oml3d/gear_c README and GEAR_VARIANTS.md, docs/revG/REV_G2_RC8_GEAR.md (PR #121), JP Hobby product page above. No vendor contact. Published data is limited to the wheel; shrink-strut and trailing-link parts have no published COTS data, so both are workshop designs.

@@ -1,0 +1,172 @@
+{
+ "leg": {
+  "length_m": 0.308,
+  "splay_from_vertical_deg": 43.0,
+  "angle_leg_axle_deg": 47.0
+ },
+ "rigid_single_rotation": {
+  "collapsed_0.12": {
+   "pivot_height_above_wheel_mm": 82,
+   "pivot_z_mm": -31
+  },
+  "collapsed_0.15": {
+   "pivot_height_above_wheel_mm": 102,
+   "pivot_z_mm": -11
+  },
+  "elev_deg": 43.0
+ },
+ "wheel_fold_hinge_deg": 43.0,
+ "swing": {
+  "angle_deg": 90.0,
+  "axis": [
+   -0.0,
+   -0.731,
+   -0.682
+  ],
+  "axis_tilt_from_horizontal_deg": 43.0,
+  "wheel_x_stowed_Lc0.105": 1.565,
+  "wheel_x_stowed_Lc0.12": 1.55
+ },
+ "envelope": {
+  "side-by-side (gear_c as drawn)": {
+   "width_mm": 112.0,
+   "depth_mm": 26.0,
+   "frontal_cm2": 22.9,
+   "drag_N_if_proportional_to_c": 40.4
+  },
+  "side-by-side tight": {
+   "width_mm": 114.0,
+   "depth_mm": 26.0,
+   "frontal_cm2": 23.3,
+   "drag_N_if_proportional_to_c": 41.1
+  },
+  "tandem 50x20": {
+   "width_mm": 62.0,
+   "depth_mm": 26.0,
+   "frontal_cm2": 12.7,
+   "drag_N_if_proportional_to_c": 22.4
+  },
+  "tandem, wheel top 4 mm into 8.6 mm gap": {
+   "width_mm": 62.0,
+   "depth_mm": 22.0,
+   "frontal_cm2": 10.7,
+   "drag_N_if_proportional_to_c": 18.9
+  },
+  "tandem 14 mm wheel, top 4 mm into gap": {
+   "width_mm": 62.0,
+   "depth_mm": 16.0,
+   "frontal_cm2": 7.8,
+   "drag_N_if_proportional_to_c": 13.8
+  }
+ },
+ "turnover_deg": {
+  "cg1.4": 64.2,
+  "cg1.573": 60.3
+ },
+ "track_for_63deg_m": {
+  "cg1.4": 0.508,
+  "cg1.573": 0.427
+ },
+ "lateral_tip_deg": 32.3,
+ "crosswind_tip_speed_m_s": {
+  "5ms": 47.5,
+  "10ms": 34.0
+ },
+ "crosswind_note": "tip begins at the speed shown for track 0.48; below that the aircraft is stable",
+ "wheel_rpm": {
+  "135": 26526,
+  "140": 27508,
+  "156": 30652
+ },
+ "tyre": {
+  "static_per_main_N": 84,
+  "ult_per_main_N": 589,
+  "contact_pressure_note": "589 N on 20 mm wide x ~12 mm patch assumed -> ~2.4 MPa ult"
+ },
+ "brake": {
+  "torque_limit_per_wheel_Nm": 0.73,
+  "energy_kJ_booked_140kt": 9.6,
+  "per_wheel_kJ": 4.8,
+  "rotor_kg": 0.044,
+  "rise_K": 218.0,
+  "cap_K": 350
+ },
+ "tyre_temp_C": {
+  "ramp 20C": {
+   "no blanket 250C casing 12 min": 88,
+   "foil+felt 12 min": 25,
+   "foil+felt 300C casing": 27
+  },
+  "cruise 8 km -37C": {
+   "no blanket 250C casing 12 min": 37,
+   "foil+felt 12 min": -32,
+   "foil+felt 300C casing": -30
+  }
+ },
+ "radiant_flux_W_m2_250C": 3828,
+ "retract_torque_Nm": {
+  "120": 1.71,
+  "150": 2.67,
+  "185": 4.06,
+  "216": 5.54
+ },
+ "servo": {
+  "X10_7p4V_stall_Nm": 1.03,
+  "need_ratio_for_1p25_margin_at_50pct_derate": {
+   "120": 4.1,
+   "150": 6.5,
+   "185": 9.9
+  }
+ },
+ "attach_loads_ult_per_main": {
+  "vertical_only": {
+   "brace_N": 2407,
+   "pivot_y_N": 1044,
+   "pivot_z_N": -1591
+  },
+  "vert_plus_side_outward": {
+   "brace_N": 1260,
+   "pivot_y_N": 289,
+   "pivot_z_N": -558
+  },
+  "half_vert_side_inward": {
+   "brace_N": 2350,
+   "pivot_y_N": 1276,
+   "pivot_z_N": -1829
+  }
+ },
+ "roll_moment_about_pivot_Nm": 121,
+ "drag_moment_Nm_at_pivot": 52,
+ "shrink": {
+  "preload_N": 155,
+  "force_at_0p15_N": 449,
+  "force_at_0p19_N": 770,
+  "work_J_per_leg": 61.9,
+  "servo_cable_pull_N_at_12mm_drum": 86,
+  "motor_W_mech_for_3s": 20.6,
+  "motor_W_mech_for_8s": 7.7
+ },
+ "mass_pair_kg": {
+  "added": {
+   "shrink drive (2 gearmotors 0.05 + lanyard/lock 0.02)": 0.14,
+   "wheel-fold hinge and link": 0.03,
+   "belly pivot hardpoint, frame ring, brace anchors": 0.05,
+   "swing servos 25-40 kg-cm class instead of X10 (+0.02 each)": 0.04,
+   "heat blanket and foil": 0.02,
+   "longer oleo, stroke 0.19": 0.04,
+   "door pair larger (0.020 vs 0.016)": 0.005
+  },
+  "removed": {
+   "d3 shells 0.076 pair replaced by belly skin 0.042": -0.034,
+   "d3 custom skew unit (0.04 pair) replaced by belly pivot/fold": -0.04,
+   "d3 knuckle (0.05 pair) replaced by fold link": -0.05
+  },
+  "hardware_net": 0.201,
+  "structure_credit": {
+   "saddle/band/lugs S52 (PR 117)": -0.16,
+   "well doubler S48": -0.049
+  },
+  "credit_total": -0.209,
+  "net_with_credit": -0.008
+ }
+}

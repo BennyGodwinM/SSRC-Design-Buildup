@@ -4,7 +4,7 @@ No sheet is yet a fully dimensioned manufacturing drawing (hole patterns, featur
 
 - A info/analysis sheet: 9 sheets
 - B assembly arrangement (views of CAD solids, no feature dimensions): 9 sheets
-- C part sheet: 3 views + overall L/W/H + material, layup, tolerance, mass table: 82 sheets
+- C part sheet: 3 views + overall L/W/H + material, layup, tolerance, mass table: 80 sheets
 - D envelope only (COTS or placeholder): not a manufacturing drawing: 14 sheets
 - E gear parametric sketch (ASSUMED sizes): 27 sheets
 

@@ -8,7 +8,7 @@ def rot(k, th):
     k = k/np.linalg.norm(k); K = np.array([[0, -k[2], k[1]], [k[2], 0, -k[0]], [-k[1], k[0], 0]]); return np.eye(3)+np.sin(th)*K+(1-np.cos(th))*K@K
 R_ = json.load(open(os.path.join(os.path.dirname(O.OUT), "study2.json")))["long"]; g, _ = make("long", np.array(R_["growth_mm"]))
 Rb = lambda x: float(np.interp(x, g.x, g.oml))
-xp = float(os.environ.get("G3_XP", 1.74)); yp = float(os.environ.get("G3_YP", 0.082)); SO = float(os.environ.get("G3_SO", 0.0)); RAKE = float(os.environ.get("G3_RAKE", xp-1.67))
+xp = float(os.environ.get("G3_XP", 1.74)); yp = float(os.environ.get("G3_YP", 0.082)); SO = float(os.environ.get("G3_SO", 0.008)); RAKE = float(os.environ.get("G3_RAKE", xp-1.67))
 zp = -np.sqrt(max(Rb(xp)**2-yp**2, 1e-6)); P = np.array([xp, yp, zp]); nrm = np.array([0, yp, zp])/np.hypot(yp, zp); P = P+SO*np.array([0, nrm[1], nrm[2]])   # SO = pivot standoff outside the OML (m)
 Ws = np.array([2.085, 0.115, -0.006]); lat = 0.235-P[1]; Lleg = float(np.linalg.norm(Ws-P)); drop = np.sqrt(Lleg**2-lat**2-RAKE**2)
 We = P+np.array([-RAKE, lat, -drop]); le = (We-P)/Lleg; ae = np.array([0, 1.0, 0])      # axle direction, extended

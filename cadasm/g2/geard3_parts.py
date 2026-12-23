@@ -17,7 +17,7 @@ def box(c, size, u=(1, 0, 0), v=(0, 1, 0)):
 # parts defined in the EXTENDED pose; the stowed pose = rotate about axis kk through P by Th (leg + oleo + unit rotor), knuckle fold phi on wheel/hub
 down = le; axle = ae
 
-SO_ = float(os.environ.get("G3_SO", 0.0))
+SO_ = float(os.environ.get("G3_SO", 0.008))
 if SO_ > 0:   # pivot stands off the CAD skin: bonded parts are curved shells on the part-set skin (ctx r_oml), housing shifted outboard so its inner edge clears the blanket
     from ..ctx import Ctx
     _c = Ctx(refresh_master=False)
@@ -35,7 +35,7 @@ parts["MG-104 hub/axle stub + 50 x 20 mm wheel"] = ("COTS", cyl(We-0.010*axle, W
 parts["MG-105 retract drive: KST X10 Pro servo (30x10x33.5) + crank + toggle link, housing 40x36x12"] = ("COTS servo + CUSTOM", box(P+np.array([-0.04, 0.0, -0.0105]), (0.040, 0.036, 0.012)), 0.045, "KST X10 Pro 25 g, 10.5 kg.cm at 7.4 V (gear thread); crank + toggle about 4:1 deployed end, 1.7:1 mid-travel; toggle 0.020 kg")
 parts["MG-112 clip-on 3:1 lenticular leg fairing 54 x 18"] = ("CUSTOM", cyl(P+0.02*down, P+0.30*down, 0.004), 0.020, "foam core + 1 ply glass, snaps on the oleo tube; cuts 150 kt extension air torque 3.6 -> 1.5 N.m")
 parts["MG-111 oleo internals: gland, piston, seals, gas valve, torque link, fork"] = ("CUSTOM+COTS seals", cyl(P+0.02*down, P+0.17*down, 0.0065), 0.055, "O-rings/PTFE seals COTS, Schrader-type 1.0 mm valve, torque link 2 mm 7075 plate; 0.055 each side (0.11 pair per gear thread)")
-parts["MG-106 down-lock strut + 7075 clevis"] = ("CUSTOM", cyl(P+np.array([0.02, 0.0, 0.0]), P+0.16*down+np.array([0.02, 0.0, 0.0]), 0.004), 0.040, "booked by structure thread")
+parts["MG-106 down-lock strut + 7075 clevis"] = ("CUSTOM", cyl(P+np.array([0.0, 0.02, 0.0]), P+0.16*down+np.array([0.0, 0.02, 0.0]), 0.004), 0.040, "booked by structure thread; offset 20 mm OUTBOARD of the leg axis (was 20 mm aft: the stowed pose then hit the casing, 5 cm3)")
 parts["MG-107 over-centre latch pawl + limit switch"] = ("CUSTOM", box(We-0.045*down, (0.015, 0.012, 0.008)), 0.012, "COTS micro limit switch; pawl machined")
 parts["MG-108 well door 64 x 64 x 1.6 CFRP sandwich"] = ("CUSTOM", box(np.array([2.085, 0.115, -(float(wing_half_t(2.085, 0.115))+0.0123)]), (0.064, 0.064, 0.0016)), 0.0075, "sandwich 1.6 mm (2 plies + 1 mm Rohacell each face as sheet MG-108); 3 mm under the wheel")
 parts["MG-109 slot door 25 x 40 x 1.6 CFRP sandwich"] = ("CUSTOM", box(np.array([P[0]+0.012, P[1], P[2]-0.001]), (0.040, 0.025, 0.0016)), 0.003, "sandwich 1.6 mm")

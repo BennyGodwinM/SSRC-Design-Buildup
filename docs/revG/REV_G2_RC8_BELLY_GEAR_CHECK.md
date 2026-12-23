@@ -248,3 +248,41 @@ Drag: d3g measured +21.3 N. Scaling with forward-facing area gives about **+32 t
 | belly 50 x 20 | about +53 (est.) | | |
 The wing-root teardrop with the leg trough is **no better than belly B with 45 x 14 wheels once the leg is covered**, and keeps the part of the mechanism that is already drawn, the wheel unchanged, and the structure PR #117 design. If the teardrop reaches +28 to +30 N in CFD it is the lower-risk path; if it reaches +38 N the two are equal and the decision rests on the wheel rating. **Ask CAD for gear_d3h (deep leg teardrop with 21 mm peak, oval tube, 13.1 mm wheel bulge) and run it.**
 Added test **T19**: the oval 22 x 14 tube in the 3-coupon structure test (bending both axes, 134 N m).
+
+# Addendum 5: fit check of gear_d3h and gear_d3i
+Scripts `analysis/gear_d3g/fit_check_h.py d3h|d3i` (ray-cast inside test and nearest-outer-surface distance on the CAD STLs; signed margin, positive inside the outer surface, before the 0.7 mm wall) and the oval stress sweep (`oval_stress.json`). Stowed leg is an oval 22 x 14 mm, pivot standoff 7 mm, orientation scanned (0-165 deg about the leg axis), rod 12 mm, hub block r 12 mm, wheel 50 x 20 mm with 1.6 mm door, saddle pedestal (assumed 40 x 40 mm, 9.5 mm out) and drive housing (40 x 36 mm, 14 mm out at x 1.68-1.72). The pedestal and housing dimensions are my reading of REPORT_PIVOT.md, ASSUMED.
+
+## gear_d3h: nearly fits; proud at three places, thin elsewhere
+Best oval orientation: long axis horizontal (phi 0, short axis in the leg-and-vertical plane); the other orientations are worse by 0.6 to 4 mm (phi 90 is worst at -6.6 mm).
+| x (m) | 1.74 | 1.76 | 1.78 | 1.80 | 1.84 | 1.86 | 1.90 | 1.94 | 1.96 | 1.98 | 2.00 | rod / hub (x 2.0-2.06) | wheel disc | wheel bottom + door |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| margin (mm) | **-2.6** | **-0.5** | 1.7 | 1.1 | 1.1 | 2.0 | 2.3 | 1.9 | 1.1 | 0.8 | **-2.0** | **-2.1 / -2.5** | 2.6 | 3.3 |
+Margin required: 0.7 mm shell wall plus 1.0 mm gap = 1.7 mm.
+- **Proud:** x 1.74 by 2.6 mm, x 1.76 by 0.5 mm, x 2.00 by 2.0 mm, rod by 2.1 mm and hub by 2.5 mm at x 2.0-2.06.
+- **Thin (< 1.7 mm):** x 1.80-1.84 (1.1), 1.96 (1.1), 1.98 (0.8).
+- **Pedestal and housing:** at the centreline of the 40 x 40 pedestal the cover is 3.6-3.9 mm over it; its edges (tangent +-20 mm) are 6-12 mm outside the cover. The housing outer face is 1.5 mm (centre) to 4.4 mm (edge) outside at x 1.68-1.72 (14 mm + 0.7 wall exceeds the 14.5 mm cover by 0.2 mm, and the section is narrow there). If the pedestal and housing are narrower than 20 mm and 36 mm in the tangent direction these shrink; 1.68-1.76 needs the saddle drawn.
+- **Wheel:** fits, 2.6 mm margin on the disc, 3.3 mm at the door (3 mm rule met).
+
+### Minimum corrections by x station (depth added to d3h, mm; d3h depth is 0.885 of the earlier table)
+| x (m) | d3h depth | add | new depth |
+|---|---|---|---|
+| 1.68-1.72 | 14.5 | +2 (housing) | 16.5 |
+| 1.74 | 15.0 | +4.3 | 19.3 |
+| 1.76 | 16.0 | +2.2 | 18.2 |
+| 1.78-1.84 | 17.1-20.2 | +0.6 | 17.7-20.8 |
+| 1.96-1.98 | 17.9-17.9 | +0.9 | 18.8 |
+| 2.00 | 13.9 | +3.7 | 17.6 |
+| 2.02-2.06 | 12.4-13.1 | +4.2 | 16.6-17.3, then 13.1 at the wheel |
+The depth is added toward the lower side (the leg stays put; this is the fairing deepening). Alternative for x 2.00-2.06: use the 12 mm rod in a 10 mm shaped sleeve and shorten the hub block (r 12 to 10 mm, -0.003 kg) to save 2 mm, so the add falls to +2. Frontal effect: the added depth is a local bump (area +about 3 cm2 per side for the 1.74 ramp and 2.00-2.06 bump); by the d3g README scaling d3h 19.2 becomes about 21-22 cm2 per side, drag about +2 to +3 N on top of the CFD to come. ASSUMED.
+
+## Oval tube: structure and kinematics
+- Bending: stress of the oval 22 x 14 mm (I 6,135 / 2,920 mm4, wall 1.5 mm) vs 18 x 1.5 round (I 2,670) at the pivot section, summing both principal axes (conservative), for vertical 578 N, vertical + drag 289 N, vertical + side 257 N each way and side only: ratio **0.54 to 0.88 for every orientation** from 0 to 165 deg. So the oval is never worse than the round; orientation is free for strength, so choose phi 0 for fit. Local buckling of the 14 mm flats at 1.5 mm wall (b/t 9) is not checked; add it to the 3-coupon test T19.
+- Mass: oval 99 mm2 section vs 78 mm2: +27 % tube, about +0.015 kg per side (booked in addendum 4).
+- Swing envelope: earlier swept clearance of the leg axis to the body is 16.9 mm; the oval's long half-axis is 11 mm, so 5.9 mm, minus 1 mm for the 7 mm standoff: about 4.9 mm against the 3 mm rule (not re-simulated; the earlier run used the axis only). The door slot MG-109 must be widened from 17.7 to 22 mm and the clip-on leg fairing MG-112 redrawn around the oval (3:1 on 14 mm = 42 mm chord). The fork is the knuckle block MG-103 on the hub (hub block r 12 mm in my check): needs a 24 mm round or an oval-to-round adaptor at the hub, 2.5 mm proud at x 2.0-2.06 as above.
+- Casing: standoff 7 mm leaves 7.8 mm clear to the casing + blanket (earlier interpolation 8.8 at 8 mm), above 3 mm.
+
+## gear_d3i (6 mm groove): not feasible as drawn
+- Without the recess the oval is outside the d3i cover everywhere: -8.3 mm at x 1.74, -4.9 at 1.78, -1.3 to -2.9 from 1.80 to 2.00 (rod -1.5, hub -1.4). With the 6 mm recess (tube centre moved 6 mm toward the body) that gives -2.3 / -0.7 / +1.1 / +3.1 ... +4.5 mm: still proud at 1.74-1.76, thin at 1.78, fine from x 1.80, and the pedestal and housing are uncovered (cover 8.5 mm at x 1.70 as the README says).
+- **The groove cannot be cut at the pivot end.** At x 1.74 the outer skin radius is 89.5 mm and the casing + blanket radius 87.6 mm (REPORT_PIVOT.md), so a groove can go at most about 0.9 mm into the skin before it touches the blanket: 6 mm is impossible from x 1.70 to about 1.88 over the engine.
+- **Aft of x 1.88 the groove would be in the wing root** (lower skin 0.4 mm; wing 15 mm thick at y 0.10, spar at 30 % chord, well hole already cut at x 1.97-2.03): a 22 mm wide, 6 mm deep, 0.17 m long groove cuts the lower skin and 5 mm of the root core at the highest-bending section. Structure thread must check a local doubler and the 3-coupon test with the groove; I would not rely on it. d3i's frontal gain over d3h is 1.8 cm2 per side (17.4 vs 19.2), about 1.5 to 2 N, not worth it.
+Recommendation: **d3h, with the corrections above, as the wing-root candidate; drop d3i.**

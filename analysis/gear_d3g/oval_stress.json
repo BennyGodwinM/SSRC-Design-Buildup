@@ -1,0 +1,86 @@
+{
+ "0": {
+  "vertical 578 N": 0.88,
+  "vertical + drag 289": 0.88,
+  "vertical + side 257 outward": 0.83,
+  "vertical + side 257 inward": 0.54,
+  "side 257 only": 0.71
+ },
+ "15": {
+  "vertical 578 N": 0.82,
+  "vertical + drag 289": 0.88,
+  "vertical + side 257 outward": 0.72,
+  "vertical + side 257 inward": 0.71,
+  "side 257 only": 0.82
+ },
+ "30": {
+  "vertical 578 N": 0.72,
+  "vertical + drag 289": 0.82,
+  "vertical + side 257 outward": 0.82,
+  "vertical + side 257 inward": 0.82,
+  "side 257 only": 0.88
+ },
+ "45": {
+  "vertical 578 N": 0.83,
+  "vertical + drag 289": 0.7,
+  "vertical + side 257 outward": 0.88,
+  "vertical + side 257 inward": 0.88,
+  "side 257 only": 0.88
+ },
+ "60": {
+  "vertical 578 N": 0.88,
+  "vertical + drag 289": 0.53,
+  "vertical + side 257 outward": 0.88,
+  "vertical + side 257 inward": 0.88,
+  "side 257 only": 0.82
+ },
+ "75": {
+  "vertical 578 N": 0.88,
+  "vertical + drag 289": 0.7,
+  "vertical + side 257 outward": 0.82,
+  "vertical + side 257 inward": 0.82,
+  "side 257 only": 0.7
+ },
+ "90": {
+  "vertical 578 N": 0.81,
+  "vertical + drag 289": 0.82,
+  "vertical + side 257 outward": 0.7,
+  "vertical + side 257 inward": 0.72,
+  "side 257 only": 0.54
+ },
+ "105": {
+  "vertical 578 N": 0.69,
+  "vertical + drag 289": 0.88,
+  "vertical + side 257 outward": 0.54,
+  "vertical + side 257 inward": 0.83,
+  "side 257 only": 0.69
+ },
+ "120": {
+  "vertical 578 N": 0.55,
+  "vertical + drag 289": 0.88,
+  "vertical + side 257 outward": 0.69,
+  "vertical + side 257 inward": 0.88,
+  "side 257 only": 0.81
+ },
+ "135": {
+  "vertical 578 N": 0.71,
+  "vertical + drag 289": 0.83,
+  "vertical + side 257 outward": 0.81,
+  "vertical + side 257 inward": 0.88,
+  "side 257 only": 0.88
+ },
+ "150": {
+  "vertical 578 N": 0.82,
+  "vertical + drag 289": 0.71,
+  "vertical + side 257 outward": 0.88,
+  "vertical + side 257 inward": 0.81,
+  "side 257 only": 0.88
+ },
+ "165": {
+  "vertical 578 N": 0.88,
+  "vertical + drag 289": 0.82,
+  "vertical + side 257 outward": 0.88,
+  "vertical + side 257 inward": 0.69,
+  "side 257 only": 0.83
+ }
+}

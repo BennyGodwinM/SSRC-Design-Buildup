@@ -25,3 +25,5 @@ def build_side(g, sg, p=PC):
         pts = pts[::-1] if sg < 0 else pts
         ws.append(cq.Wire.makePolygon(pts, close=True))
     return cq.Solid.makeLoft(ws, True), X
+
+PD = dict(PC); PD.update(b_bulge=0.0103, xc1=1.88)   # gear_d3d: 2.0 mm gaps (bulge 10.3 mm), cover-to-bulge crossover starts 70 mm earlier (155 mm long) so cover and bulge are one continuous fairing

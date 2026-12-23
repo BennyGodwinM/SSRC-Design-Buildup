@@ -217,7 +217,7 @@ def run_mc(cfg, n=1500, seed=5):
         nogo = bool(fails); tstop = min(fails) if fails else max(s["fin"][i] for i in gates)
         dec_t[j] = tstop; dec_c[j] = spent_at(g, p, s, tstop); nog[j] = 1.0 if nogo else 0.0
         if nogo:
-            c = dec_c[j]; s = dict(s, end=tstop, effort={i: v for i, v in s["effort"].items() if s["fin"][i] <= tstop}, fin={i: v for i, v in s["fin"].items() if v <= tstop}); p["camp"] = dict(p["camp"], ok=0.0, flights=0, losses=0)
+            c = dec_c[j]; s = dict(s, end=tstop, effort={i: v for i, v in s["effort"].items() if s["fin"].get(i, 1e18) <= tstop}, fin={i: v for i, v in s["fin"].items() if v <= tstop}); p["camp"] = dict(p["camp"], ok=0.0, flights=0, losses=0)
         X[j] = [p[k] for k in keys]; cost[j] = c; end[j] = s["end"]; hrs[j] = sum(s["effort"].values()); ok[j] = p["camp"]["ok"]; flights[j] = p["camp"]["flights"]; losses[j] = p["camp"]["losses"]
         for m, ids in MILESTONES.items(): milestones[m][j] = s["fin"][ids[0]] if ids[0] in s["fin"] else (s["end"] if ids[0] == "T52" else np.nan)
         for i, v in s["fin"].items(): tf.setdefault(i, []).append(v); tready.setdefault(i, []).append(s["ready"][i])

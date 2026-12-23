@@ -68,3 +68,11 @@ Replace CLASS/ASSUMED rows with quotes (engine, Volz DA 15, hot tubes, air suppl
 
 ## Update: rc7 refresh (f0333e1, 23:10Z)
 - Bill 23.13 kg, fuel 4.90 kg, P(<=25 kg) 77/94% (g_mass 0.23), fuel-short abort 0.10 (adequacy 0.90 in light air). G-F: $299k P50 / $336k P80, over 2030-11 / 2031-10, P(flown) 29%, flown and under 25 kg 27% policy / 28% audited. Airframes 1-5: 12/28/40/49/51%. Previous in cost/out/results_rc7a.json.
+
+## Update: Rev G.2 rc8 (2026-12-23 ~15:00Z, PR #121 final d3h6, SSRC_REV=G2H; branch claude/project-thread-hmjfym on the PR #84 branch)
+- Inputs changed: new BOM G10 (d3h6 fairing shells, mold plates, hinges, $420/set CLASS), G11 (reconciled leg set, MG-105/106/110, Ti rod, $1,500/set ASSUMED), X13 (830 N leg proof fixture, $600/$900 ASSUMED). Hours: T26 +20, T35 300/400 -> 380/500, T36 360/420 -> 490/580 (PR #134 flight code, seven-point six-DOF validation), T38 70/90 -> 110/140, new T39 low-speed fairing CFD + flare retune 50/70 h (T43 waits for it). New event g_flare 0.50 (fairing lift loss at low speed, delay d_flare 3-5-10 wk, 60 % rework): ASSUMED. Mass 77/94 % and dash 0.98 unchanged (rc8 per-attempt odds 53/65 % = rc7).
+- Fix: model.py run_mc nogo branch now uses fin.get(i, 1e18) (KeyError T51n at seed 45 after the task change).
+- Results G-F (3000 runs): $305k P50 / $340k P80 (rc7 $299k / $336k), over 2031-01-16 P50 / 2032-01-09 P80 (rc7 2030-11-01 / 2031-10-03, +11 / +14 wk), P(attempt flown) 29 %, flown and <= 25 kg 27 / 28 %. Gate A 2028-03-01, gate B 2028-06-22. Hours P50 7,270 (+550).
+- Decomposition (cost/ablate_rc8.py, 2,000 runs): extra hours +$0.6k and +9.8 wk (crew-limited, the main date driver); new BOM lines +$6.2k; flare event +$22 and +0.2 wk (off the critical path). rc7 results kept in cost/out/results_rc7.json; delta in out/rc8_delta.json. Report Sec. 12A.
+- Needs matplotlib (pip install matplotlib) for build_report.py. Rerun: python3 cost/build_cost.py 3000 (about 9 min, background), python3 cost/ablate_rc8.py 2000, python3 cost/build_report.py.
+- Not priced: GL engine (+0.305 kg), MR1 leak coupon, engine-out at dash (dead core lands 0/8), servo back-drive test, second fairing iteration. Gear fairing drag uncertainty is carried by the dash chance, not by cost.

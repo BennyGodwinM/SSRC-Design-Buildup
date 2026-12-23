@@ -78,3 +78,6 @@ NEXT: CFD on d3h4 (true-skin set), then G3_FAIR=gear_d3h4_cadskin part-set switc
 ## 09:50Z gear_d3h5 exported (round 16/15 mm leg, pedestal 50x50x13): G3_VARIANT=h5, folder gear_d3h5_cadskin; margins >=2.0 mm; band ramp and wheel front NOT done.
 
 ## 09:35Z gear_d3h5 final leg (round 16 mm constant, no boss, pedestal 50x50 ears 13): re-exported, margins >=2.0.
+
+## 2026-12-23 11:50Z d3h6/d3h7/d3h8 (thread "Smooth gear fairing shoulder", branch claude/project-thread-8g98sr)
+See REPORT_GEAR_D3H6.md. geard3h6.py (support-function filter along x), export_h6.py (mesh STL export in seconds; the OCC loft path `build` takes tens of minutes, avoid), fitcheck_h5.py (h5+ hardware fit; keep stations off hardware planes), slopecurv.py (face-angle table). oml_cad.py h6/h7 branches use the slow loft: use export_h6 instead. Exports in /mnt/project-files/cadasm/g2/oml3d/gear_d3h6|h7|h8_cadskin. Open: CFD, STEP of the chosen one, wing-LE tangency, closure still 15 deg.

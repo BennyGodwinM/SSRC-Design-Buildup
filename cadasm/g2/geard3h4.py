@@ -59,7 +59,7 @@ def zg(x, p=PAR):
 def body_pt(R, z, sign=1):
     r = R-0.003; return (math.sqrt(max(r*r-z*z, 0)), z)
 def section_pts(x, R, p=PAR):
-    hw = hardware(x, R); lc = leg_c(x); tq = float(np.clip((x-p["xw_a"])/(p["xw_b"]-p["xw_a"]), 0, 1)); Q = (lc[1]+p["W_out"]+(p["W_out1"]-p["W_out"])*tq*tq*(3-2*tq), zg(x, p)); roof = circ(Q, 0.004, 8)
+    hw = hardware(x, R); lc = leg_c(x); tq = float(np.clip((x-p["xw_a"])/(p["xw_b"]-p["xw_a"]), 0, 1)); Q = (lc[1]+p["W_out"]+(p["W_out1"]-p["W_out"])*tq*tq*(3-2*tq), zg(x, p)); roof = [] if p.get("noroof") else circ(Q, 0.004, 8)
     pts = [(yy, min(zz, float(wing_half_t(x, yy))-0.002)) for yy, zz in hw+roof]       # nothing sticks out of the wing upper surface
     zt = max(q[1] for q in pts); zb = min(q[1] for q in pts) if hw else zg(x, p)-0.03
     A = [body_pt(R, max(zt-p["anchor_gap"], -R*0.98)), body_pt(R, max(zb+p["anchor_gap"], -R*0.98))]

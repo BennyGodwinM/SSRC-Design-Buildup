@@ -33,11 +33,12 @@ def hardware(x, R):
     pts = []
     s = (x-PV[0])/U[0]                       # distance along the leg
     c = PV+U*s
-    if -0.005-E <= s <= 0.265+E:
-        if PAR.get("round", 0): pts += oval_pts((c[1], c[2]), 0.008 if s <= 0.13 else 0.0075, 0.008 if s <= 0.13 else 0.0075, (1, 0), (0, 1), 24)   # round 7075 tube 16 mm to s 0.13, 15 mm beyond (structure PR #124 s6)
+    if PAR.get("round", 0) and -0.005-E <= s <= 0.345+E: pts += oval_pts((c[1], c[2]), 0.008, 0.008, (1, 0), (0, 1), 24)   # round 7075 tube 16 mm, constant to the wheel, no boss (structure PR #124 s7)
+    elif -0.005-E <= s <= 0.265+E:
+        if False: pass
         else: pts += oval_pts((c[1], c[2]), PAR["ta"], PAR["tb"], (E1[1], E1[2]), (E2[1], E2[2]))
-    if 0.255-E <= s <= 0.325+E: pts += oval_pts((c[1], c[2]), 0.006, 0.006, (1, 0), (0, 1), 24)
-    if 0.215-E <= s <= 0.340+E:              # hub block r 12 mm (s 0.30-0.335); its front is ramped (r 7 -> 12 mm over s 0.215-0.30, about 3.4 deg) so the envelope never steps down at the hub
+    if not PAR.get("round", 0) and 0.255-E <= s <= 0.325+E: pts += oval_pts((c[1], c[2]), 0.006, 0.006, (1, 0), (0, 1), 24)
+    if not PAR.get("round", 0) and 0.215-E <= s <= 0.340+E:              # hub block r 12 mm (s 0.30-0.335); its front is ramped (r 7 -> 12 mm over s 0.215-0.30, about 3.4 deg) so the envelope never steps down at the hub
         tr = float(np.clip((s-0.215)/0.085, 0, 1)); pts += oval_pts((c[1], c[2]), 0.007+0.005*tr*tr*(3-2*tr), 0.007+0.005*tr*tr*(3-2*tr), (1, 0), (0, 1), 24)
     if 1.68-M-E <= x <= 1.72+M+E:                # drive housing MG-105: centre r_oml + 8.4 mm, 12 thick (radial 2.4..14.4 mm), +-18 mm tangent, x 1.68-1.72
         for st in (-1, 1):

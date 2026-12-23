@@ -76,3 +76,5 @@ DONE: cadasm/g2/geard3h4.py (hardware-envelope hull sections; G3_VARIANT=h4 in o
 NEXT: CFD on d3h4 (true-skin set), then G3_FAIR=gear_d3h4_cadskin part-set switch once the coordinator says final. Possible h4b: reduce the x 2.0-2.1 front (spread wheel width growth earlier but keep margins), pedestal footprint from the part sheet.
 
 ## 09:50Z gear_d3h5 exported (round 16/15 mm leg, pedestal 50x50x13): G3_VARIANT=h5, folder gear_d3h5_cadskin; margins >=2.0 mm; band ramp and wheel front NOT done.
+
+## 09:35Z gear_d3h5 final leg (round 16 mm constant, no boss, pedestal 50x50 ears 13): re-exported, margins >=2.0.

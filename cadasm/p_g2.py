@@ -13,10 +13,44 @@ MM = 1000.0
 def _imp(path):
     return cq.importers.importStep(path).val()
 
+RC8 = os.environ.get("G3_RC8") == "1"
+
+def main_gear_rc8(c):
+    """rc8 gear (REV_G2_RC8_GEAR.md): hardware solids from out/oml3d/gear_rc8/mech (geard3_parts with G3_RC8=1; pivot 7 mm over the skin = d3h6 fairing basis), stowed with the hub knuckle fold, LH = y-mirror of the posed RH part;
+    fairing as sandwich shell + wheel door + leg slot door + 5 ribs per side from out/oml3d/gear_rc8/shell (cadasm/g2/rc8/shell.py, d3h6 outer surface, G3_FAIR_SRC switches to h6b)."""
+    from .g2.rc8.pose import stow
+    rows = list(__import__("csv").DictReader(open(os.path.join(G3, "gear_d3_parts.csv")))); out = []
+    SHD = os.path.join(G3, "shell"); sj = json.load(open(os.path.join(SHD, "shell.json")))
+    for r in rows:
+        pn = r["pn"]
+        if pn in ("MG-108", "MG-109"): continue           # replaced by the shell doors below (cut from the shell)
+        for sd in (("R",) if pn == "MG-115" else ("R", "L")):
+            sh = _imp(os.path.join(G3, "mech", pn+".step")); sh = stow(sh, pn, sd)
+            sh = cq.Workplane("XY").add(sh.scale(1.0/MM)); src = r["sourcing"]; m = float(r["mass_kg_each_side_ASSUMED"]); cots = src.startswith("COTS")
+            out.append(Part("GER-%s%s" % (pn[3:], "" if pn == "MG-115" else sd), "rc8 gear %s %s%s" % (pn, r["description"][:70], "" if pn == "MG-115" else " (%s)" % sd), "GER", sh, "VENDOR" if cots else "AL7075",
+                            mass_kg=m, status="ENVELOPE" if cots else "DEFINED", source="cadasm/g2 rc8 geard3_parts (structure PR #124 sec 1,7,8; REV_G2_RC8_GEAR.md); stowed pose with hub fold; sizes ASSUMED unless a part sheet says otherwise", layup=r["process_or_COTS_note"][:120], tol="see sheet", bom="G-d3"))
+    def mesh_solid(fn):
+        s = cq.importers.importStep(fn).val(); return cq.Workplane("XY").add(s.scale(1.0/MM))
+    for sd in ("R", "L"):
+        n = 1 if sd == "R" else 2; pairk = sj[sd]
+        def add(pid, name, stem, kg, layup="", src=""):
+            f = os.path.join(SHD, "%s_%s.step" % (stem, sd))
+            if not os.path.exists(f): return
+            p = Part(pid, name+" (%s)" % sd, "GER", mesh_solid(f), "CFRP", mass_kg=kg, status="DEFINED", source=src or "cadasm/g2/rc8/shell.py from the d3h6 outer surface", layup=layup, tol="+/-0.5 mm on the outer surface", bom="G-d3"); p.skip_occ = True; out.append(p)
+        add("GER-51%d" % n, "Gear fairing sandwich shell 1.4 mm (1 ply + 1 mm Rohacell 71 + 1 ply), exposed d3h6 OML, 8 mm bonded edge flange (flange mass included)", "shell", pairk["shell"]["kg"]+pairk["flange_kg"], layup="CFRP 1 ply + 1.0 mm Rohacell 71 + 1 ply in a printed mould, 8 mm bonded flange (hot-rated film adhesive), four M2 nutplates into the saddle flange/band on the removable forward segment")
+        add("GER-53%d" % n, "Wheel door 66 x 66 mm cut from the shell (sandwich 1.4 mm, hinged on the aft edge; replaces MG-108)", "door_wheel", pairk["door_wheel"]["kg"], layup="same sandwich as the shell")
+        add("GER-54%d" % n, "Leg slot door cut from the shell along the swept 20 mm tube path (sandwich 1.4 mm; replaces MG-109)", "door_slot", pairk["door_slot"]["kg"], layup="same sandwich; hinge and release ASSUMED (gear thread)")
+        for k in sorted(pairk):
+            if k.startswith("rib_"):
+                xr = int(k[4:]); idx = [1500, 1700, 1900, 2100, 2240].index(xr)+1
+                add("GER-52%d%s" % (idx, sd), "Fairing rib at x %.2f m, 0.5 mm CFRP plate (2 plies), cut around the stowed hardware" % (xr/1000), k, pairk[k]["kg"], layup="2 plies woven 0.25 mm, bonded to the shell inner skin", src="panel flutter: rib pitch 0.2 m (structure PR #124 sec 3)")
+    return out
+
 def main_gear_d3(c):
+    if RC8: return main_gear_rc8(c)
     """gear_d3 mechanism parts in the STOWED (flight) pose, from the STEP files of cadasm/g2/geard3_parts.py, plus the root bulge/leg cover OML solids. R hand from mech/, L hand from mech/LH."""
     from .g2 import geard3_kin as K
-    masses = json.load(open(os.path.join(G3, "gear_d3_masses.json")))["masses_kg"]
+    masses = json.load(open(os.path.join(G3, "gear_d3_masses.json")))["masses_kg"]  # unused (kept)
     rows = list(__import__("csv").DictReader(open(os.path.join(G3, "gear_d3_parts.csv"))))
     fixed = ("MG-105", "MG-108", "MG-109", "MG-110", "MG-114", "MG-115", "MG-117")
     P = np.array(K.P)*MM; ax = cq.Vector(*K.kk); th = float(np.degrees(K.Th))

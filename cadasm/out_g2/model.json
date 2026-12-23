@@ -720,8 +720,8 @@
    "name": "Wing panel R skins, torsion box (upper+lower)",
    "group": "WNG",
    "material": "CFRP",
-   "mass_kg": 0.04825187955008878,
-   "volume_m3": 3.1130244871025016e-05,
+   "mass_kg": 0.047144017412144,
+   "volume_m3": 3.0415495104609033e-05,
    "status": "DEFINED",
    "source": "wingstruct thread rework (wingstruct/params_ws.json layups; box 0-62 % chord), driven by the Rev E.6 master wing",
    "layup": "skin 6 plies [45, -45, 0, 0, -45, 45] x0.125 mm = 0.75 mm per face over Rohacell 71",
@@ -733,7 +733,7 @@
     -0.007930187508840624,
     2.2928971213649625,
     0.28284281247461907,
-    0.00793056665726728
+    0.007930187508840624
    ]
   },
   {
@@ -951,8 +951,8 @@
    "name": "Wing R foam core, torsion box + LE",
    "group": "WNG",
    "material": "ROHACELL71",
-   "mass_kg": 0.008929287513318777,
-   "volume_m3": 0.00011905716684425037,
+   "mass_kg": 0.008539022145532055,
+   "volume_m3": 0.00011385362860709407,
    "status": "DEFINED",
    "source": "wingstruct thread: Rohacell 71 IG-F (75 kg/m3)",
    "layup": "Rohacell 71, hot-wire cut, bonded",
@@ -964,7 +964,7 @@
     -0.007178283161616664,
     2.2920604273299485,
     0.28284281247461923,
-    0.007180566657267282
+    0.007178283161616663
    ]
   },
   {
@@ -1224,8 +1224,8 @@
    "name": "Wing panel L skins, torsion box (upper+lower)",
    "group": "WNG",
    "material": "CFRP",
-   "mass_kg": 0.04825187955008878,
-   "volume_m3": 3.1130244871025016e-05,
+   "mass_kg": 0.04714401741214401,
+   "volume_m3": 3.041549510460904e-05,
    "status": "DEFINED",
    "source": "wingstruct thread rework (wingstruct/params_ws.json layups; box 0-62 % chord), driven by the Rev E.6 master wing",
    "layup": "skin 6 plies [45, -45, 0, 0, -45, 45] x0.125 mm = 0.75 mm per face over Rohacell 71",
@@ -1237,7 +1237,7 @@
     -0.007930187508840624,
     2.2928971213649625,
     -0.11999989999999999,
-    0.00793056665726728
+    0.007930187508840624
    ]
   },
   {
@@ -1455,8 +1455,8 @@
    "name": "Wing L foam core, torsion box + LE",
    "group": "WNG",
    "material": "ROHACELL71",
-   "mass_kg": 0.00892928721918865,
-   "volume_m3": 0.00011905716292251533,
+   "mass_kg": 0.008539021539792158,
+   "volume_m3": 0.00011385362053056211,
    "status": "DEFINED",
    "source": "wingstruct thread: Rohacell 71 IG-F (75 kg/m3)",
    "layup": "Rohacell 71, hot-wire cut, bonded",
@@ -1468,7 +1468,7 @@
     -0.007178283161616664,
     2.2920604273299485,
     -0.11999989999999999,
-    0.007180566657267282
+    0.007178283161616663
    ]
   },
   {
@@ -1976,560 +1976,308 @@
    ]
   },
   {
-   "pid": "GER-101R",
-   "name": "gear_d3 MG-101 oleo outer tube 18x1.5 (7075-T6, custom) (R)",
-   "group": "GER",
-   "material": "AL7075",
-   "mass_kg": 0.0415,
-   "volume_m3": 4.5804420889318376e-05,
-   "status": "DEFINED",
-   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-101; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
-   "layup": "lathe/tube stock, 7075-T6 (gear review: keep 18 x 1.5, strut load 625 N, bending about 100 N.m); two guide bushings spac",
-   "tol": "see sheet",
-   "bom": "G-d3",
-   "bbox": [
-    1.7488439249541576,
-    0.08109398863333868,
-    -0.047040503445677895,
-    1.9297018091950209,
-    0.11234007505466057,
-    -0.012013363202532134
-   ]
-  },
-  {
-   "pid": "GER-101L",
-   "name": "gear_d3 MG-101 oleo outer tube 18x1.5 (7075-T6, custom) (L)",
-   "group": "GER",
-   "material": "AL7075",
-   "mass_kg": 0.0415,
-   "volume_m3": 4.5804420889319284e-05,
-   "status": "DEFINED",
-   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-101; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
-   "layup": "lathe/tube stock, 7075-T6 (gear review: keep 18 x 1.5, strut load 625 N, bending about 100 N.m); two guide bushings spac",
-   "tol": "see sheet",
-   "bom": "G-d3",
-   "bbox": [
-    1.6819877230311966,
-    0.0754775594669536,
-    -0.3463260374189101,
-    1.82349381455591,
-    0.10223158377716278,
-    -0.2081193459326887
-   ]
-  },
-  {
-   "pid": "GER-102R",
-   "name": "gear_d3 MG-102 oleo rod 12 mm (Ti 6Al4V or 17-4) (R)",
-   "group": "GER",
-   "material": "AL7075",
-   "mass_kg": 0.038,
-   "volume_m3": 1.781588206471764e-05,
-   "status": "DEFINED",
-   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-102; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
-   "layup": "turned in workshop",
-   "tol": "see sheet",
-   "bom": "G-d3",
-   "bbox": [
-    1.908041632857834,
-    0.09590379804669671,
-    -0.0288464127085633,
-    2.065867667753963,
-    0.11950636008331365,
-    -0.0019281229117218785
-   ]
-  },
-  {
-   "pid": "GER-102L",
-   "name": "gear_d3 MG-102 oleo rod 12 mm (Ti 6Al4V or 17-4) (L)",
-   "group": "GER",
-   "material": "AL7075",
-   "mass_kg": 0.038,
-   "volume_m3": 1.7815882064717746e-05,
-   "status": "DEFINED",
-   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-102; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
-   "layup": "turned in workshop",
-   "tol": "see sheet",
-   "bom": "G-d3",
-   "bbox": [
-    1.7987005908595362,
-    0.08627437276413655,
-    -0.4398923678613319,
-    1.9199213111282787,
-    0.10593991866765654,
-    -0.3216353455500523
-   ]
-  },
-  {
    "pid": "GER-103R",
-   "name": "gear_d3 MG-103 knuckle block + 5 mm pin axis x (R)",
+   "name": "rc8 gear MG-103 knuckle block + 5 mm pin axis x (R)",
    "group": "GER",
    "material": "AL7075",
    "mass_kg": 0.025,
-   "volume_m3": 1.4999999999999904e-05,
+   "volume_m3": 8.156746346596014e-06,
    "status": "DEFINED",
-   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-103; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
-   "layup": "7075 machined; pin 5 mm hardened steel double shear",
+   "source": "cadasm/g2 rc8 geard3_parts (structure PR #124 sec 1,7,8; REV_G2_RC8_GEAR.md); stowed pose with hub fold; sizes ASSUMED unless a part sheet says otherwise",
+   "layup": "7075 machined; pin 5 mm hardened steel double shear; rc8: slotted around the 50 x 20 wheel (r 26 x 21 mm slot) so the bl",
    "tol": "see sheet",
    "bom": "G-d3",
    "bbox": [
-    2.048117307403262,
-    0.09646971844987087,
-    -0.022542800639760316,
-    2.0821735457668624,
-    0.13057578052174046,
-    0.006740882476705821
+    2.048146753981333,
+    0.09661636504182303,
+    -0.02239309448742328,
+    2.078113335796651,
+    0.13032393678765444,
+    0.006637595827728359
    ]
   },
   {
    "pid": "GER-103L",
-   "name": "gear_d3 MG-103 knuckle block + 5 mm pin axis x (L)",
+   "name": "rc8 gear MG-103 knuckle block + 5 mm pin axis x (L)",
    "group": "GER",
    "material": "AL7075",
    "mass_kg": 0.025,
-   "volume_m3": 1.4999999999999973e-05,
+   "volume_m3": 8.156746346596014e-06,
    "status": "DEFINED",
-   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-103; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
-   "layup": "7075 machined; pin 5 mm hardened steel double shear",
+   "source": "cadasm/g2 rc8 geard3_parts (structure PR #124 sec 1,7,8; REV_G2_RC8_GEAR.md); stowed pose with hub fold; sizes ASSUMED unless a part sheet says otherwise",
+   "layup": "7075 machined; pin 5 mm hardened steel double shear; rc8: slotted around the 50 x 20 wheel (r 26 x 21 mm slot) so the bl",
    "tol": "see sheet",
    "bom": "G-d3",
    "bbox": [
-    1.8987068882673723,
-    0.08289402225694743,
-    -0.4502260281204392,
-    1.9327631266309733,
-    0.11700008432881714,
-    -0.4209423450039731
+    2.048146753981333,
+    -0.13032393678765444,
+    -0.02239309448742328,
+    2.078113335796651,
+    -0.09661636504182303,
+    0.006637595827728359
    ]
   },
   {
    "pid": "GER-104R",
-   "name": "gear_d3 MG-104 hub/axle stub + 50 x 20 mm wheel (R)",
+   "name": "rc8 gear MG-104 hub/axle stub + 50 x 20 mm wheel (R)",
    "group": "GER",
    "material": "VENDOR",
    "mass_kg": 0.065,
-   "volume_m3": 3.9269908169872244e-05,
+   "volume_m3": 3.9269908169872834e-05,
    "status": "ENVELOPE",
-   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-104; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
+   "source": "cadasm/g2 rc8 geard3_parts (structure PR #124 sec 1,7,8; REV_G2_RC8_GEAR.md); stowed pose with hub fold; sizes ASSUMED unless a part sheet says otherwise",
    "layup": "JP Hobby JP50MMWBS 50 mm wheel with brake, test 36,800 rpm (rating unpublished)",
    "tol": "see sheet",
    "bom": "G-d3",
    "bbox": [
-    2.058100914182388,
-    0.08971168750809627,
-    -0.023711572072299757,
-    2.111899085817612,
-    0.1402883124919035,
-    0.011711572072299926
+    2.059993321266402,
+    0.08991464806379101,
+    -0.016215978195769892,
+    2.110006678733546,
+    0.14008535193621618,
+    0.004215978195770233
    ]
   },
   {
    "pid": "GER-104L",
-   "name": "gear_d3 MG-104 hub/axle stub + 50 x 20 mm wheel (L)",
+   "name": "rc8 gear MG-104 hub/axle stub + 50 x 20 mm wheel (L)",
    "group": "GER",
    "material": "VENDOR",
    "mass_kg": 0.065,
-   "volume_m3": 3.926990816987237e-05,
+   "volume_m3": 3.9269908169872834e-05,
    "status": "ENVELOPE",
-   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-104; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
+   "source": "cadasm/g2 rc8 geard3_parts (structure PR #124 sec 1,7,8; REV_G2_RC8_GEAR.md); stowed pose with hub fold; sizes ASSUMED unless a part sheet says otherwise",
    "layup": "JP Hobby JP50MMWBS 50 mm wheel with brake, test 36,800 rpm (rating unpublished)",
    "tol": "see sheet",
    "bom": "G-d3",
    "bbox": [
-    1.9031633861301693,
-    0.07563378837706981,
-    -0.4672159972555493,
-    1.9569615577653936,
-    0.12621041336087702,
-    -0.4317928531109496
+    2.059993321266402,
+    -0.14008535193621618,
+    -0.016215978195769892,
+    2.110006678733546,
+    -0.08991464806379101,
+    0.004215978195770233
    ]
   },
   {
    "pid": "GER-105R",
-   "name": "gear_d3 MG-105 retract drive: KST X10 Pro servo (30x10x33.5) + crank + toggle l (R)",
+   "name": "rc8 gear MG-105 retract drive: KST X10 Pro servo (30x10x33.5) + crank + toggle link, h (R)",
    "group": "GER",
    "material": "VENDOR",
    "mass_kg": 0.045,
-   "volume_m3": 1.727999999999348e-05,
+   "volume_m3": 1.7279999999997253e-05,
    "status": "ENVELOPE",
-   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-105; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
+   "source": "cadasm/g2 rc8 geard3_parts (structure PR #124 sec 1,7,8; REV_G2_RC8_GEAR.md); stowed pose with hub fold; sizes ASSUMED unless a part sheet says otherwise",
    "layup": "KST X10 Pro 25 g, 10.5 kg.cm at 7.4 V (gear thread); crank + toggle about 4:1 deployed end, 1.7:1 mid-travel; toggle 0.0",
    "tol": "see sheet",
    "bom": "G-d3",
    "bbox": [
     1.68,
-    0.0857107135067199,
-    -0.06189781008746,
+    0.07865006577020589,
+    -0.05881276717876,
     1.72,
-    0.11112070994661452,
-    -0.024104694186137428
+    0.10406006221010117,
+    -0.0210196512774367
    ]
   },
   {
    "pid": "GER-105L",
-   "name": "gear_d3 MG-105 retract drive: KST X10 Pro servo (30x10x33.5) + crank + toggle l (L)",
+   "name": "rc8 gear MG-105 retract drive: KST X10 Pro servo (30x10x33.5) + crank + toggle link, h (L)",
    "group": "GER",
    "material": "VENDOR",
    "mass_kg": 0.045,
-   "volume_m3": 1.727999999996524e-05,
+   "volume_m3": 1.7279999999997253e-05,
    "status": "ENVELOPE",
-   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-105; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
+   "source": "cadasm/g2 rc8 geard3_parts (structure PR #124 sec 1,7,8; REV_G2_RC8_GEAR.md); stowed pose with hub fold; sizes ASSUMED unless a part sheet says otherwise",
    "layup": "KST X10 Pro 25 g, 10.5 kg.cm at 7.4 V (gear thread); crank + toggle about 4:1 deployed end, 1.7:1 mid-travel; toggle 0.0",
    "tol": "see sheet",
    "bom": "G-d3",
    "bbox": [
     1.68,
-    -0.11112070994661293,
-    -0.06189781008746,
+    -0.10406006221010117,
+    -0.05881276717876,
     1.72,
-    -0.08571071350671822,
-    -0.024104694186139364
+    -0.07865006577020589,
+    -0.0210196512774367
    ]
   },
   {
    "pid": "GER-112R",
-   "name": "gear_d3 MG-112 clip-on 3:1 lenticular leg fairing 54 x 18 (R)",
+   "name": "rc8 gear MG-112 clip-on 3:1 lenticular leg fairing 54 x 18 (R)",
    "group": "GER",
    "material": "AL7075",
    "mass_kg": 0.02,
-   "volume_m3": 1.4074335088080902e-05,
+   "volume_m3": 1.4074335088081493e-05,
    "status": "DEFINED",
-   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-112; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
+   "source": "cadasm/g2 rc8 geard3_parts (structure PR #124 sec 1,7,8; REV_G2_RC8_GEAR.md); stowed pose with hub fold; sizes ASSUMED unless a part sheet says otherwise",
    "layup": "foam core + 1 ply glass, snaps on the oleo tube; cuts 150 kt extension air torque 3.6 -> 1.5 N.m",
    "tol": "see sheet",
    "bom": "G-d3",
    "bbox": [
-    1.7593730793022886,
-    0.08681895605453482,
-    -0.04111266043003421,
-    2.0383000953362487,
-    0.11547861071867024,
-    -0.006535451728971438
+    1.7593683865226912,
+    0.08595600030732242,
+    -0.04073592656797259,
+    2.038276393888689,
+    0.11535044878894889,
+    -0.006482773421826472
    ]
   },
   {
    "pid": "GER-112L",
-   "name": "gear_d3 MG-112 clip-on 3:1 lenticular leg fairing 54 x 18 (L)",
+   "name": "rc8 gear MG-112 clip-on 3:1 lenticular leg fairing 54 x 18 (L)",
    "group": "GER",
    "material": "AL7075",
    "mass_kg": 0.02,
-   "volume_m3": 1.4074335088080204e-05,
+   "volume_m3": 1.4074335088081493e-05,
    "status": "DEFINED",
-   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-112; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
+   "source": "cadasm/g2 rc8 geard3_parts (structure PR #124 sec 1,7,8; REV_G2_RC8_GEAR.md); stowed pose with hub fold; sizes ASSUMED unless a part sheet says otherwise",
    "layup": "foam core + 1 ply glass, snaps on the oleo tube; cuts 150 kt extension air torque 3.6 -> 1.5 N.m",
    "tol": "see sheet",
    "bom": "G-d3",
    "bbox": [
-    1.6926400416796787,
-    0.08095913773348785,
-    -0.419297198751673,
-    1.8988062828989543,
-    0.10260029096722781,
-    -0.21866961632574078
-   ]
-  },
-  {
-   "pid": "GER-111R",
-   "name": "gear_d3 MG-111 oleo internals: gland, piston, seals, gas valve, torque link, fo (R)",
-   "group": "GER",
-   "material": "AL7075",
-   "mass_kg": 0.055,
-   "volume_m3": 1.990984344213333e-05,
-   "status": "DEFINED",
-   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-111; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
-   "layup": "O-rings/PTFE seals COTS, Schrader-type 1.0 mm valve, torque link 2 mm 7075 plate; 0.055 each side (0.11 pair per gear th",
-   "tol": "see sheet",
-   "bom": "G-d3",
-   "bbox": [
-    1.7590721454819134,
-    0.08432578497223983,
-    -0.04360134216745311,
-    1.9095463019597105,
-    0.10836965345817169,
-    -0.016403004021468836
-   ]
-  },
-  {
-   "pid": "GER-111L",
-   "name": "gear_d3 MG-111 oleo internals: gland, piston, seals, gas valve, torque link, fo (L)",
-   "group": "GER",
-   "material": "AL7075",
-   "mass_kg": 0.055,
-   "volume_m3": 1.9909843442130366e-05,
-   "status": "DEFINED",
-   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-111; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
-   "layup": "O-rings/PTFE seals COTS, Schrader-type 1.0 mm valve, torque link 2 mm 7075 plate; 0.055 each side (0.11 pair per gear th",
-   "tol": "see sheet",
-   "bom": "G-d3",
-   "bbox": [
-    1.6908957484800513,
-    0.07846211049399862,
-    -0.33061072325656427,
-    1.8074220568576738,
-    0.09875950896158264,
-    -0.21687454078443838
-   ]
-  },
-  {
-   "pid": "GER-106R",
-   "name": "gear_d3 MG-106 down-lock strut + 7075 clevis (R)",
-   "group": "GER",
-   "material": "AL7075",
-   "mass_kg": 0.04,
-   "volume_m3": 8.042477193187477e-06,
-   "status": "DEFINED",
-   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-106; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
-   "layup": "booked by structure thread; offset 20 mm OUTBOARD of the leg axis (was 20 mm aft: the stowed pose then hit the casing, 5",
-   "tol": "see sheet",
-   "bom": "G-d3",
-   "bbox": [
-    1.7461115921874835,
-    0.08594076507782492,
-    -0.024141090780369398,
-    1.9059111677319407,
-    0.10573691665576884,
-    -0.0009696365684210518
-   ]
-  },
-  {
-   "pid": "GER-106L",
-   "name": "gear_d3 MG-106 down-lock strut + 7075 clevis (L)",
-   "group": "GER",
-   "material": "AL7075",
-   "mass_kg": 0.04,
-   "volume_m3": 8.042477193186508e-06,
-   "status": "DEFINED",
-   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-106; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
-   "layup": "booked by structure thread; offset 20 mm OUTBOARD of the leg axis (was 20 mm aft: the stowed pose then hit the casing, 5",
-   "tol": "see sheet",
-   "bom": "G-d3",
-   "bbox": [
-    1.671719490880993,
-    0.0793850306198982,
-    -0.34072805713596593,
-    1.7919209451086093,
-    0.09517589839605456,
-    -0.223621906435969
+    1.7593683865226912,
+    -0.11535044878894889,
+    -0.04073592656797259,
+    2.038276393888689,
+    -0.08595600030732242,
+    -0.006482773421826472
    ]
   },
   {
    "pid": "GER-107R",
-   "name": "gear_d3 MG-107 over-centre latch pawl + limit switch (R)",
+   "name": "rc8 gear MG-107 over-centre latch pawl + limit switch (R)",
    "group": "GER",
    "material": "AL7075",
    "mass_kg": 0.012,
-   "volume_m3": 1.4400000000000144e-06,
+   "volume_m3": 1.4399999999999945e-06,
    "status": "DEFINED",
-   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-107; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
+   "source": "cadasm/g2 rc8 geard3_parts (structure PR #124 sec 1,7,8; REV_G2_RC8_GEAR.md); stowed pose with hub fold; sizes ASSUMED unless a part sheet says otherwise",
    "layup": "COTS micro limit switch; pawl machined",
    "tol": "see sheet",
    "bom": "G-d3",
    "bbox": [
-    2.0335852349971355,
-    0.10346937672696845,
-    -0.017818565135016017,
-    2.047069184635631,
-    0.11988299595865692,
-    -0.0027357507318095733
+    2.033595875869654,
+    0.10344449795836899,
+    -0.0176861766774475,
+    2.0470665296395087,
+    0.11967118115544541,
+    -0.0027636953067552306
    ]
   },
   {
    "pid": "GER-107L",
-   "name": "gear_d3 MG-107 over-centre latch pawl + limit switch (L)",
+   "name": "rc8 gear MG-107 over-centre latch pawl + limit switch (L)",
    "group": "GER",
    "material": "AL7075",
    "mass_kg": 0.012,
-   "volume_m3": 1.4400000000000332e-06,
+   "volume_m3": 1.4399999999999945e-06,
    "status": "DEFINED",
-   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-107; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
+   "source": "cadasm/g2 rc8 geard3_parts (structure PR #124 sec 1,7,8; REV_G2_RC8_GEAR.md); stowed pose with hub fold; sizes ASSUMED unless a part sheet says otherwise",
    "layup": "COTS micro limit switch; pawl machined",
    "tol": "see sheet",
    "bom": "G-d3",
    "bbox": [
-    1.8910837020066285,
-    0.0905214342066715,
-    -0.4257252954875641,
-    1.9045676516451235,
-    0.10693505343836004,
-    -0.4106424810843576
-   ]
-  },
-  {
-   "pid": "GER-108R",
-   "name": "gear_d3 MG-108 well door 64 x 64 x 1.6 CFRP sandwich (R)",
-   "group": "GER",
-   "material": "AL7075",
-   "mass_kg": 0.0075,
-   "volume_m3": 6.553599999999999e-06,
-   "status": "DEFINED",
-   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-108; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
-   "layup": "sandwich 1.6 mm (2 plies + 1 mm Rohacell each face as sheet MG-108); 3 mm under the wheel",
-   "tol": "see sheet",
-   "bom": "G-d3",
-   "bbox": [
-    2.053,
-    0.08299999999999999,
-    -0.02109223045416,
-    2.117,
-    0.14700000000000002,
-    -0.01949223045416
-   ]
-  },
-  {
-   "pid": "GER-108L",
-   "name": "gear_d3 MG-108 well door 64 x 64 x 1.6 CFRP sandwich (L)",
-   "group": "GER",
-   "material": "AL7075",
-   "mass_kg": 0.0075,
-   "volume_m3": 6.553599999999999e-06,
-   "status": "DEFINED",
-   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-108; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
-   "layup": "sandwich 1.6 mm (2 plies + 1 mm Rohacell each face as sheet MG-108); 3 mm under the wheel",
-   "tol": "see sheet",
-   "bom": "G-d3",
-   "bbox": [
-    2.053,
-    -0.14700000000000002,
-    -0.02109223045416,
-    2.117,
-    -0.08299999999999999,
-    -0.01949223045416
-   ]
-  },
-  {
-   "pid": "GER-109R",
-   "name": "gear_d3 MG-109 slot door 25 x 40 x 1.6 CFRP sandwich (R)",
-   "group": "GER",
-   "material": "AL7075",
-   "mass_kg": 0.003,
-   "volume_m3": 3.7703303660277577e-06,
-   "status": "DEFINED",
-   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-109; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
-   "layup": "sandwich 1.6 mm",
-   "tol": "see sheet",
-   "bom": "G-d3",
-   "bbox": [
-    1.7319999,
-    0.076830679272005,
-    -0.06088580163541742,
-    1.7720001,
-    0.09848540363378,
-    1.0000000003295974e-07
-   ]
-  },
-  {
-   "pid": "GER-109L",
-   "name": "gear_d3 MG-109 slot door 25 x 40 x 1.6 CFRP sandwich (L)",
-   "group": "GER",
-   "material": "AL7075",
-   "mass_kg": 0.003,
-   "volume_m3": 3.7703302548353964e-06,
-   "status": "DEFINED",
-   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-109; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
-   "layup": "sandwich 1.6 mm",
-   "tol": "see sheet",
-   "bom": "G-d3",
-   "bbox": [
-    1.7319999,
-    -0.09848540363377996,
-    -0.06088580163541742,
-    1.7720001,
-    -0.076830679272,
-    1.0000000003295974e-07
+    2.033595875869654,
+    -0.11967118115544541,
+    -0.0176861766774475,
+    2.0470665296395087,
+    -0.10344449795836899,
+    -0.0027636953067552306
    ]
   },
   {
    "pid": "GER-113R",
-   "name": "gear_d3 MG-113 down-lock hard stop (steel block on the knuckle, vertical-impact (R)",
+   "name": "rc8 gear MG-113 down-lock hard stop (steel block on the knuckle, vertical-impact coupl (R)",
    "group": "GER",
    "material": "AL7075",
    "mass_kg": 0.005,
-   "volume_m3": 1.9200000000000007e-06,
+   "volume_m3": 1.9200000000000147e-06,
    "status": "DEFINED",
-   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-113; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
+   "source": "cadasm/g2 rc8 geard3_parts (structure PR #124 sec 1,7,8; REV_G2_RC8_GEAR.md); stowed pose with hub fold; sizes ASSUMED unless a part sheet says otherwise",
    "layup": "gear review: over-centre toggle alone is not enough; 4340 block + 2 x M2, adds +0.005 kg",
    "tol": "see sheet",
    "bom": "G-d3",
    "bbox": [
-    2.017691690416217,
-    0.10171233649735603,
-    -0.01960528443034211,
-    2.0331808690943554,
-    0.1194241604174486,
-    -0.003800470058848062
+    2.017706798741611,
+    0.10165535036085127,
+    -0.019455759053781437,
+    2.0331764086040685,
+    0.1191655551255604,
+    -0.003810736925233581
    ]
   },
   {
    "pid": "GER-113L",
-   "name": "gear_d3 MG-113 down-lock hard stop (steel block on the knuckle, vertical-impact (L)",
+   "name": "rc8 gear MG-113 down-lock hard stop (steel block on the knuckle, vertical-impact coupl (L)",
    "group": "GER",
    "material": "AL7075",
    "mass_kg": 0.005,
-   "volume_m3": 1.9200000000000113e-06,
+   "volume_m3": 1.9200000000000147e-06,
    "status": "DEFINED",
-   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-113; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
+   "source": "cadasm/g2 rc8 geard3_parts (structure PR #124 sec 1,7,8; REV_G2_RC8_GEAR.md); stowed pose with hub fold; sizes ASSUMED unless a part sheet says otherwise",
    "layup": "gear review: over-centre toggle alone is not enough; 4340 block + 2 x M2, adds +0.005 kg",
    "tol": "see sheet",
    "bom": "G-d3",
    "bbox": [
-    1.8793354891129463,
-    0.0891410461806358,
-    -0.41564611650599287,
-    1.8948246677910845,
-    0.10685287010072811,
-    -0.39984130213449876
+    2.017706798741611,
+    -0.1191655551255604,
+    -0.019455759053781437,
+    2.0331764086040685,
+    -0.10165535036085127,
+    -0.003810736925233581
    ]
   },
   {
    "pid": "GER-114R",
-   "name": "gear_d3 MG-114 pivot bond doubler (x 1.74 ring, 58 N.m + 578 N) (R)",
+   "name": "rc8 gear MG-114 pivot bond doubler (x 1.74 ring, 58 N.m + 578 N) (R)",
    "group": "GER",
    "material": "AL7075",
    "mass_kg": 0.01,
-   "volume_m3": 1.1729288068763578e-05,
+   "volume_m3": 1.0191020254692501e-05,
    "status": "DEFINED",
-   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-114; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
-   "layup": "gear review +0.010 kg: 3 plies CFRP bonded under the saddle; curved shell inside the CAD skin",
+   "source": "cadasm/g2 rc8 geard3_parts (structure PR #124 sec 1,7,8; REV_G2_RC8_GEAR.md); stowed pose with hub fold; sizes ASSUMED unless a part sheet says otherwise",
+   "layup": "gear review +0.010 kg: 3 plies CFRP bonded under the saddle; curved shell inside the CAD skin; rc8: moved inboard of the",
    "tol": "see sheet",
    "bom": "G-d3",
    "bbox": [
     1.6899998999999999,
-    0.049330679272005004,
-    -0.08555002641991359,
-    1.7900001000000003,
-    0.0996001,
+    0.048414331863005,
+    -0.07589589773521792,
+    1.7900001,
+    0.091071870689617,
     1e-07
    ]
   },
   {
    "pid": "GER-114L",
-   "name": "gear_d3 MG-114 pivot bond doubler (x 1.74 ring, 58 N.m + 578 N) (L)",
+   "name": "rc8 gear MG-114 pivot bond doubler (x 1.74 ring, 58 N.m + 578 N) (L)",
    "group": "GER",
    "material": "AL7075",
    "mass_kg": 0.01,
-   "volume_m3": 1.1729286056661086e-05,
+   "volume_m3": 1.0191020254692501e-05,
    "status": "DEFINED",
-   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-114; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
-   "layup": "gear review +0.010 kg: 3 plies CFRP bonded under the saddle; curved shell inside the CAD skin",
+   "source": "cadasm/g2 rc8 geard3_parts (structure PR #124 sec 1,7,8; REV_G2_RC8_GEAR.md); stowed pose with hub fold; sizes ASSUMED unless a part sheet says otherwise",
+   "layup": "gear review +0.010 kg: 3 plies CFRP bonded under the saddle; curved shell inside the CAD skin; rc8: moved inboard of the",
    "tol": "see sheet",
    "bom": "G-d3",
    "bbox": [
     1.6899998999999999,
-    -0.0996001,
-    -0.08555002641991359,
-    1.7900001000000003,
-    -0.049330679272,
+    -0.091071870689617,
+    -0.07589589773521792,
+    1.7900001,
+    -0.048414331863005,
     1e-07
    ]
   },
   {
    "pid": "GER-115",
-   "name": "gear_d3 MG-115 external belt band 360 deg, x 1.74, 1.2 x 25 mm (7075 or Ti; one",
+   "name": "rc8 gear MG-115 external belt band 360 deg, x 1.74, 1.2 x 25 mm (7075 or Ti; one per a",
    "group": "GER",
    "material": "AL7075",
    "mass_kg": 0.0844,
    "volume_m3": 1.6980756592097353e-05,
    "status": "DEFINED",
-   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-115; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
+   "source": "cadasm/g2 rc8 geard3_parts (structure PR #124 sec 1,7,8; REV_G2_RC8_GEAR.md); stowed pose with hub fold; sizes ASSUMED unless a part sheet says otherwise",
    "layup": "structure PR #117 FIN_PIVOT_REPORT: band grown 0.8x20 -> 1.2x25 mm (x1.875 mass); structure 10.16: carries the 578 N poi",
    "tol": "see sheet",
    "bom": "G-d3",
@@ -2544,55 +2292,55 @@
   },
   {
    "pid": "GER-116R",
-   "name": "gear_d3 MG-116 oleo guide bushings x2, PTFE-lined bronze, spacing >= 0.12 m (R)",
+   "name": "rc8 gear MG-116 oleo guide bushings x2, PTFE-lined bronze, spacing >= 0.12 m (R)",
    "group": "GER",
    "material": "VENDOR",
    "mass_kg": 0.006,
-   "volume_m3": 2.3856469213222963e-05,
+   "volume_m3": 2.3856469213182658e-05,
    "status": "ENVELOPE",
-   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-116; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
+   "source": "cadasm/g2 rc8 geard3_parts (structure PR #124 sec 1,7,8; REV_G2_RC8_GEAR.md); stowed pose with hub fold; sizes ASSUMED unless a part sheet says otherwise",
    "layup": "gear review: leg axis tilt 27 deg, side load 258 N ultimate; breakout test < 5 N; spacing 0.135 m in the 0.18 m tube",
    "tol": "see sheet",
    "bom": "G-d3",
    "bbox": [
-    1.753988128600009,
-    0.08295920391052422,
-    -0.045072054632785116,
-    1.8898121020730199,
-    0.10788967137688034,
-    -0.017308490408051325
+    1.7539813261075274,
+    0.08208379247591266,
+    -0.04468990375670112,
+    1.8898042637922452,
+    0.10736632620778108,
+    -0.01708135353941511
    ]
   },
   {
    "pid": "GER-116L",
-   "name": "gear_d3 MG-116 oleo guide bushings x2, PTFE-lined bronze, spacing >= 0.12 m (L)",
+   "name": "rc8 gear MG-116 oleo guide bushings x2, PTFE-lined bronze, spacing >= 0.12 m (L)",
    "group": "GER",
    "material": "VENDOR",
    "mass_kg": 0.006,
-   "volume_m3": 2.3856469213221875e-05,
+   "volume_m3": 2.3856469213182658e-05,
    "status": "ENVELOPE",
-   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-116; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
+   "source": "cadasm/g2 rc8 geard3_parts (structure PR #124 sec 1,7,8; REV_G2_RC8_GEAR.md); stowed pose with hub fold; sizes ASSUMED unless a part sheet says otherwise",
    "layup": "gear review: leg axis tilt 27 deg, side load 258 N ultimate; breakout test < 5 N; spacing 0.135 m in the 0.18 m tube",
    "tol": "see sheet",
    "bom": "G-d3",
    "bbox": [
-    1.686616165075523,
-    0.07721953770393052,
-    -0.3174085148521683,
-    1.7937923096389765,
-    0.09878327228126878,
-    -0.21267645091265577
+    1.7539813261075274,
+    -0.10736632620778108,
+    -0.04468990375670112,
+    1.8898042637922452,
+    -0.08208379247591266,
+    -0.01708135353941511
    ]
   },
   {
    "pid": "GER-117R",
-   "name": "gear_d3 MG-117 well lower-skin doubler 12-ply UD-heavy x 2.03-2.14, y 0.06-0.18 (R)",
+   "name": "rc8 gear MG-117 well lower-skin doubler 12-ply UD-heavy x 2.03-2.14, y 0.06-0.18, INSI (R)",
    "group": "GER",
    "material": "AL7075",
    "mass_kg": 0.028,
    "volume_m3": 2.1119999999999994e-05,
    "status": "DEFINED",
-   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-117; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
+   "source": "cadasm/g2 rc8 geard3_parts (structure PR #124 sec 1,7,8; REV_G2_RC8_GEAR.md); stowed pose with hub fold; sizes ASSUMED unless a part sheet says otherwise",
    "layup": "structure 10.17: +0.056 kg both sides incl. the 6-ply rim; 12 plies UD-heavy 150 g/m2 about 1.7 mm on the INSIDE of the ",
    "tol": "see sheet",
    "bom": "G-d3",
@@ -2607,13 +2355,13 @@
   },
   {
    "pid": "GER-117L",
-   "name": "gear_d3 MG-117 well lower-skin doubler 12-ply UD-heavy x 2.03-2.14, y 0.06-0.18 (L)",
+   "name": "rc8 gear MG-117 well lower-skin doubler 12-ply UD-heavy x 2.03-2.14, y 0.06-0.18, INSI (L)",
    "group": "GER",
    "material": "AL7075",
    "mass_kg": 0.028,
    "volume_m3": 2.1119999999999994e-05,
    "status": "DEFINED",
-   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-117; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
+   "source": "cadasm/g2 rc8 geard3_parts (structure PR #124 sec 1,7,8; REV_G2_RC8_GEAR.md); stowed pose with hub fold; sizes ASSUMED unless a part sheet says otherwise",
    "layup": "structure 10.17: +0.056 kg both sides incl. the 6-ply rim; 12 plies UD-heavy 150 g/m2 about 1.7 mm on the INSIDE of the ",
    "tol": "see sheet",
    "bom": "G-d3",
@@ -2628,86 +2376,632 @@
   },
   {
    "pid": "GER-110R",
-   "name": "gear_d3 MG-110 Ti saddle (bonded, bolts secondary) (R)",
+   "name": "rc8 gear MG-110 Ti saddle (bonded, bolts secondary) (R)",
    "group": "GER",
    "material": "AL7075",
-   "mass_kg": 0.047299999999999995,
-   "volume_m3": 9.770341554162821e-06,
+   "mass_kg": 0.0377,
+   "volume_m3": 8.516521842742601e-06,
    "status": "DEFINED",
-   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-110; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
+   "source": "cadasm/g2 rc8 geard3_parts (structure PR #124 sec 1,7,8; REV_G2_RC8_GEAR.md); stowed pose with hub fold; sizes ASSUMED unless a part sheet says otherwise",
    "layup": "per structure BUILD_STRUCTURE 10.13; mass booked there; Ti-6Al-4V saddle 100 x 80 mm, 15 mm corner radii, 1.5 mm core 70",
    "tol": "see sheet",
    "bom": "G-d3",
    "bbox": [
     1.6899998999999999,
-    0.049330679272005004,
-    -0.08589634148523487,
-    1.7900001000000003,
-    0.10019859288429994,
-    1e-07
+    0.048414331863005,
+    -0.07800024414532422,
+    1.7900001,
+    0.09291640208242401,
+    1.0000000001659696e-07
    ]
   },
   {
    "pid": "GER-110L",
-   "name": "gear_d3 MG-110 Ti saddle (bonded, bolts secondary) (L)",
+   "name": "rc8 gear MG-110 Ti saddle (bonded, bolts secondary) (L)",
    "group": "GER",
    "material": "AL7075",
-   "mass_kg": 0.047299999999999995,
-   "volume_m3": 9.770343193844567e-06,
+   "mass_kg": 0.0377,
+   "volume_m3": 8.516521842742601e-06,
    "status": "DEFINED",
-   "source": "cadasm/g2 REPORT_GEAR_D3.md, sheet D-G2-GEAR-02 MG-110; stowed pose; sizes ASSUMED, gear review accepted with changes 21:44Z",
+   "source": "cadasm/g2 rc8 geard3_parts (structure PR #124 sec 1,7,8; REV_G2_RC8_GEAR.md); stowed pose with hub fold; sizes ASSUMED unless a part sheet says otherwise",
    "layup": "per structure BUILD_STRUCTURE 10.13; mass booked there; Ti-6Al-4V saddle 100 x 80 mm, 15 mm corner radii, 1.5 mm core 70",
    "tol": "see sheet",
    "bom": "G-d3",
    "bbox": [
     1.6899998999999999,
-    -0.10019859288429965,
-    -0.08589634148523487,
-    1.7900001000000003,
-    -0.049330679272,
-    1e-07
+    -0.09291640208242401,
+    -0.07800024414532422,
+    1.7900001,
+    -0.048414331863005,
+    1.0000000001659696e-07
+   ]
+  },
+  {
+   "pid": "GER-101R",
+   "name": "rc8 gear MG-101 oleo outer tube 16x1.5 7075-T6 round, bore 13, 0.265 m (rc8, structure (R)",
+   "group": "GER",
+   "material": "AL7075",
+   "mass_kg": 0.051,
+   "volume_m3": 1.810735465712697e-05,
+   "status": "DEFINED",
+   "source": "cadasm/g2 rc8 geard3_parts (structure PR #124 sec 1,7,8; REV_G2_RC8_GEAR.md); stowed pose with hub fold; sizes ASSUMED unless a part sheet says otherwise",
+   "layup": "7075-T6 drawn tube 16 x 1.5, bore 13 mm, L 0.265 m; two guide bushings spaced >= 0.12 m (MG-116); proof 100 N.m both pla",
+   "tol": "see sheet",
+   "bom": "G-d3",
+   "bbox": [
+    1.748957574881958,
+    0.08120279512422837,
+    -0.04565713249717997,
+    2.0139448076720945,
+    0.11742641807305916,
+    -0.004847628819912117
+   ]
+  },
+  {
+   "pid": "GER-101L",
+   "name": "rc8 gear MG-101 oleo outer tube 16x1.5 7075-T6 round, bore 13, 0.265 m (rc8, structure (L)",
+   "group": "GER",
+   "material": "AL7075",
+   "mass_kg": 0.051,
+   "volume_m3": 1.810735465712697e-05,
+   "status": "DEFINED",
+   "source": "cadasm/g2 rc8 geard3_parts (structure PR #124 sec 1,7,8; REV_G2_RC8_GEAR.md); stowed pose with hub fold; sizes ASSUMED unless a part sheet says otherwise",
+   "layup": "7075-T6 drawn tube 16 x 1.5, bore 13 mm, L 0.265 m; two guide bushings spaced >= 0.12 m (MG-116); proof 100 N.m both pla",
+   "tol": "see sheet",
+   "bom": "G-d3",
+   "bbox": [
+    1.748957574881958,
+    -0.11742641807305916,
+    -0.04565713249717997,
+    2.0139448076720945,
+    -0.08120279512422837,
+    -0.004847628819912117
+   ]
+  },
+  {
+   "pid": "GER-102R",
+   "name": "rc8 gear MG-102 oleo rod 10 mm solid Ti-6Al-4V (rc8) (R)",
+   "group": "GER",
+   "material": "AL7075",
+   "mass_kg": 0.026,
+   "volume_m3": 1.2374580193022863e-05,
+   "status": "DEFINED",
+   "source": "cadasm/g2 rc8 geard3_parts (structure PR #124 sec 1,7,8; REV_G2_RC8_GEAR.md); stowed pose with hub fold; sizes ASSUMED unless a part sheet says otherwise",
+   "layup": "10 mm solid Ti-6Al-4V rod, rod seal + PTFE-bronze bushing in the gland insert; rod length 0.158 m is the CAD stack (book",
+   "tol": "see sheet",
+   "bom": "G-d3",
+   "bbox": [
+    1.9081432742774183,
+    0.09643279829006746,
+    -0.027648389410320537,
+    2.065752716540486,
+    0.11845550171593029,
+    -0.0028998352495428845
+   ]
+  },
+  {
+   "pid": "GER-102L",
+   "name": "rc8 gear MG-102 oleo rod 10 mm solid Ti-6Al-4V (rc8) (L)",
+   "group": "GER",
+   "material": "AL7075",
+   "mass_kg": 0.026,
+   "volume_m3": 1.2374580193022863e-05,
+   "status": "DEFINED",
+   "source": "cadasm/g2 rc8 geard3_parts (structure PR #124 sec 1,7,8; REV_G2_RC8_GEAR.md); stowed pose with hub fold; sizes ASSUMED unless a part sheet says otherwise",
+   "layup": "10 mm solid Ti-6Al-4V rod, rod seal + PTFE-bronze bushing in the gland insert; rod length 0.158 m is the CAD stack (book",
+   "tol": "see sheet",
+   "bom": "G-d3",
+   "bbox": [
+    1.9081432742774183,
+    -0.11845550171593029,
+    -0.027648389410320537,
+    2.065752716540486,
+    -0.09643279829006746,
+    -0.0028998352495428845
+   ]
+  },
+  {
+   "pid": "GER-111R",
+   "name": "rc8 gear MG-111 oleo internals: gland insert (tube end), piston band on the rod top, s (R)",
+   "group": "GER",
+   "material": "AL7075",
+   "mass_kg": 0.055,
+   "volume_m3": 1.8967365646110841e-06,
+   "status": "DEFINED",
+   "source": "cadasm/g2 rc8 geard3_parts (structure PR #124 sec 1,7,8; REV_G2_RC8_GEAR.md); stowed pose with hub fold; sizes ASSUMED unless a part sheet says otherwise",
+   "layup": "O-rings/PTFE seals COTS; gland insert 20 mm at the tube end carries rod seal + 1.2 mm PTFE-bronze bushing + wiper; pisto",
+   "tol": "see sheet",
+   "bom": "G-d3",
+   "bbox": [
+    1.9079616196825548,
+    0.09493719304971006,
+    -0.029141763634411913,
+    2.013763153077231,
+    0.11593081283270176,
+    -0.00634100304400349
+   ]
+  },
+  {
+   "pid": "GER-111L",
+   "name": "rc8 gear MG-111 oleo internals: gland insert (tube end), piston band on the rod top, s (L)",
+   "group": "GER",
+   "material": "AL7075",
+   "mass_kg": 0.055,
+   "volume_m3": 1.8967365646110841e-06,
+   "status": "DEFINED",
+   "source": "cadasm/g2 rc8 geard3_parts (structure PR #124 sec 1,7,8; REV_G2_RC8_GEAR.md); stowed pose with hub fold; sizes ASSUMED unless a part sheet says otherwise",
+   "layup": "O-rings/PTFE seals COTS; gland insert 20 mm at the tube end carries rod seal + 1.2 mm PTFE-bronze bushing + wiper; pisto",
+   "tol": "see sheet",
+   "bom": "G-d3",
+   "bbox": [
+    1.9079616196825548,
+    -0.11593081283270176,
+    -0.029141763634411913,
+    2.013763153077231,
+    -0.09493719304971006,
+    -0.00634100304400349
+   ]
+  },
+  {
+   "pid": "GER-106R",
+   "name": "rc8 gear MG-106 down-lock strut 8x1 + 7075 clevis (carries 830 N lateral, 1.2 kN axial (R)",
+   "group": "GER",
+   "material": "AL7075",
+   "mass_kg": 0.04,
+   "volume_m3": 4.596150052202448e-06,
+   "status": "DEFINED",
+   "source": "cadasm/g2 rc8 geard3_parts (structure PR #124 sec 1,7,8; REV_G2_RC8_GEAR.md); stowed pose with hub fold; sizes ASSUMED unless a part sheet says otherwise",
+   "layup": "8 x 1 7075 tube to the strut node at s 0.209 m (0.4 L from the axle); offset 12.5 mm OUTBOARD of the leg axis (20 mm put",
+   "tol": "see sheet",
+   "bom": "G-d3",
+   "bbox": [
+    1.7436954153989535,
+    0.08464943552219455,
+    -0.03083534049246392,
+    1.9521259871111296,
+    0.10861291974958096,
+    -0.0032481974672141194
+   ]
+  },
+  {
+   "pid": "GER-106L",
+   "name": "rc8 gear MG-106 down-lock strut 8x1 + 7075 clevis (carries 830 N lateral, 1.2 kN axial (L)",
+   "group": "GER",
+   "material": "AL7075",
+   "mass_kg": 0.04,
+   "volume_m3": 4.596150052202448e-06,
+   "status": "DEFINED",
+   "source": "cadasm/g2 rc8 geard3_parts (structure PR #124 sec 1,7,8; REV_G2_RC8_GEAR.md); stowed pose with hub fold; sizes ASSUMED unless a part sheet says otherwise",
+   "layup": "8 x 1 7075 tube to the strut node at s 0.209 m (0.4 L from the axle); offset 12.5 mm OUTBOARD of the leg axis (20 mm put",
+   "tol": "see sheet",
+   "bom": "G-d3",
+   "bbox": [
+    1.7436954153989535,
+    -0.10861291974958096,
+    -0.03083534049246392,
+    1.9521259871111296,
+    -0.08464943552219455,
+    -0.0032481974672141194
+   ]
+  },
+  {
+   "pid": "GER-118R",
+   "name": "rc8 gear MG-118 pivot pin 4 mm A286/steel through the lug ears and the tube hub (rc8) (R)",
+   "group": "GER",
+   "material": "VENDOR",
+   "mass_kg": 0.002,
+   "volume_m3": 3.015928947464192e-07,
+   "status": "ENVELOPE",
+   "source": "cadasm/g2 rc8 geard3_parts (structure PR #124 sec 1,7,8; REV_G2_RC8_GEAR.md); stowed pose with hub fold; sizes ASSUMED unless a part sheet says otherwise",
+   "layup": "4 mm hardened pin, double shear MS +48 (structure sec 8), ISO 2338 class",
+   "tol": "see sheet",
+   "bom": "G-d3",
+   "bbox": [
+    1.7330084718215824,
+    0.08021611049267247,
+    -0.04865612990227229,
+    1.7469915281784176,
+    0.09661275323333654,
+    -0.028606559364897702
+   ]
+  },
+  {
+   "pid": "GER-118L",
+   "name": "rc8 gear MG-118 pivot pin 4 mm A286/steel through the lug ears and the tube hub (rc8) (L)",
+   "group": "GER",
+   "material": "VENDOR",
+   "mass_kg": 0.002,
+   "volume_m3": 3.015928947464192e-07,
+   "status": "ENVELOPE",
+   "source": "cadasm/g2 rc8 geard3_parts (structure PR #124 sec 1,7,8; REV_G2_RC8_GEAR.md); stowed pose with hub fold; sizes ASSUMED unless a part sheet says otherwise",
+   "layup": "4 mm hardened pin, double shear MS +48 (structure sec 8), ISO 2338 class",
+   "tol": "see sheet",
+   "bom": "G-d3",
+   "bbox": [
+    1.7330084718215824,
+    -0.09661275323333654,
+    -0.04865612990227229,
+    1.7469915281784176,
+    -0.08021611049267247,
+    -0.028606559364897702
+   ]
+  },
+  {
+   "pid": "GER-119R",
+   "name": "rc8 gear MG-119 pedestal U-channel walls 2 x 1 mm Ti-6Al-4V with lug bosses R3.0 x 3 m (R)",
+   "group": "GER",
+   "material": "AL7075",
+   "mass_kg": 0.0042,
+   "volume_m3": 9.531108113742343e-07,
+   "status": "DEFINED",
+   "source": "cadasm/g2 rc8 geard3_parts (structure PR #124 sec 1,7,8; REV_G2_RC8_GEAR.md); stowed pose with hub fold; sizes ASSUMED unless a part sheet says otherwise",
+   "layup": "formed/machined Ti-6Al-4V; 50 x 50 x 8 mm footprint is structure PR #124 sec 1 (skin FI 0.55); walls 17 mm apart (16 mm ",
+   "tol": "see sheet",
+   "bom": "G-d3",
+   "bbox": [
+    1.71499999999992,
+    0.07276242531680577,
+    -0.05855761549529126,
+    1.7650000000000932,
+    0.0963658798596063,
+    -0.010517597323370684
+   ]
+  },
+  {
+   "pid": "GER-119L",
+   "name": "rc8 gear MG-119 pedestal U-channel walls 2 x 1 mm Ti-6Al-4V with lug bosses R3.0 x 3 m (L)",
+   "group": "GER",
+   "material": "AL7075",
+   "mass_kg": 0.0042,
+   "volume_m3": 9.531108113742343e-07,
+   "status": "DEFINED",
+   "source": "cadasm/g2 rc8 geard3_parts (structure PR #124 sec 1,7,8; REV_G2_RC8_GEAR.md); stowed pose with hub fold; sizes ASSUMED unless a part sheet says otherwise",
+   "layup": "formed/machined Ti-6Al-4V; 50 x 50 x 8 mm footprint is structure PR #124 sec 1 (skin FI 0.55); walls 17 mm apart (16 mm ",
+   "tol": "see sheet",
+   "bom": "G-d3",
+   "bbox": [
+    1.71499999999992,
+    -0.0963658798596063,
+    -0.05855761549529126,
+    1.7650000000000932,
+    -0.07276242531680577,
+    -0.010517597323370684
    ]
   },
   {
    "pid": "GER-511",
-   "name": "Wheel-well bulge + leg cover R (CFRP 0.6 mm shell loft, 12.3 mm bulge)",
+   "name": "Gear fairing sandwich shell 1.4 mm (1 ply + 1 mm Rohacell 71 + 1 ply), exposed d3h6 OML, 8 mm bonded edge flange (flange mass included) (R)",
    "group": "GER",
    "material": "CFRP",
-   "mass_kg": 0.038,
-   "volume_m3": 0.0003821022469513787,
+   "mass_kg": 0.03906496671011708,
+   "volume_m3": 8.277389624800157e-05,
    "status": "DEFINED",
-   "source": "cadasm/g2/geard3.py (b_bulge 0.0123, 30 mm blends); modelled as the solid loft outside the body, shell 0.6 mm in the mass",
-   "layup": "CFRP 0.6 mm in a printed mould; 6-ply rim + 12-ply doubler inside (MG-117)",
-   "tol": "+/-0.5 mm",
+   "source": "cadasm/g2/rc8/shell.py from the d3h6 outer surface",
+   "layup": "CFRP 1 ply + 1.0 mm Rohacell 71 + 1 ply in a printed mould, 8 mm bonded flange (hot-rated film adhesive), four M2 nutplates into the saddle flange/band on the removable forward segment",
+   "tol": "+/-0.5 mm on the outer surface",
    "bom": "G-d3",
    "bbox": [
-    1.6599999,
-    0.06734445258823525,
-    -0.05889174535160288,
-    2.3000007021723645,
-    0.17500010000000055,
-    -0.0013268978038263872
+    1.3284260253909888,
+    0.06571740722646267,
+    -0.06648419952392112,
+    2.3100000000002288,
+    0.14111091613769006,
+    -0.0009937120079804376
+   ]
+  },
+  {
+   "pid": "GER-531",
+   "name": "Wheel door 66 x 66 mm cut from the shell (sandwich 1.4 mm, hinged on the aft edge; replaces MG-108) (R)",
+   "group": "GER",
+   "material": "CFRP",
+   "mass_kg": 0.0025693833171030653,
+   "volume_m3": 7.053206050782765e-06,
+   "status": "DEFINED",
+   "source": "cadasm/g2/rc8/shell.py from the d3h6 outer surface",
+   "layup": "same sandwich as the shell",
+   "tol": "+/-0.5 mm on the outer surface",
+   "bom": "G-d3",
+   "bbox": [
+    2.051999999999884,
+    0.08199999999988596,
+    -0.04615348434448173,
+    2.1180000000001233,
+    0.14244560241699206,
+    -0.005464827537536986
+   ]
+  },
+  {
+   "pid": "GER-541",
+   "name": "Leg slot door cut from the shell along the swept 20 mm tube path (sandwich 1.4 mm; replaces MG-109) (R)",
+   "group": "GER",
+   "material": "CFRP",
+   "mass_kg": 0.002938604650665554,
+   "volume_m3": 8.066752796914439e-06,
+   "status": "DEFINED",
+   "source": "cadasm/g2/rc8/shell.py from the d3h6 outer surface",
+   "layup": "same sandwich; hinge and release ASSUMED (gear thread)",
+   "tol": "+/-0.5 mm on the outer surface",
+   "bom": "G-d3",
+   "bbox": [
+    1.726716186523,
+    0.087841590881348,
+    -0.062163963317870004,
+    2.0133876953123124,
+    0.13220507812502022,
+    -0.01754816246018713
+   ]
+  },
+  {
+   "pid": "GER-521R",
+   "name": "Fairing rib at x 1.50 m, 0.5 mm CFRP plate (2 plies), cut around the stowed hardware (R)",
+   "group": "GER",
+   "material": "CFRP",
+   "mass_kg": 0.00012145896749588668,
+   "volume_m3": 7.836061979770364e-08,
+   "status": "DEFINED",
+   "source": "panel flutter: rib pitch 0.2 m (structure PR #124 sec 3)",
+   "layup": "2 plies woven 0.25 mm, bonded to the shell inner skin",
+   "tol": "+/-0.5 mm on the outer surface",
+   "bom": "G-d3",
+   "bbox": [
+    1.4997499999999975,
+    0.08718175506591581,
+    -0.04424257278442289,
+    1.5002500000000007,
+    0.10671106719970237,
+    -0.024712776184077866
+   ]
+  },
+  {
+   "pid": "GER-522R",
+   "name": "Fairing rib at x 1.70 m, 0.5 mm CFRP plate (2 plies), cut around the stowed hardware (R)",
+   "group": "GER",
+   "material": "CFRP",
+   "mass_kg": 0.0002182994771811594,
+   "volume_m3": 1.4083825728920954e-07,
+   "status": "DEFINED",
+   "source": "panel flutter: rib pitch 0.2 m (structure PR #124 sec 3)",
+   "layup": "2 plies woven 0.25 mm, bonded to the shell inner skin",
+   "tol": "+/-0.5 mm on the outer surface",
+   "bom": "G-d3",
+   "bbox": [
+    1.6997499999998085,
+    0.0729869842529128,
+    -0.06465776824951186,
+    1.7002500000000624,
+    0.10724749755859007,
+    -0.01472415447234219
+   ]
+  },
+  {
+   "pid": "GER-523R",
+   "name": "Fairing rib at x 1.90 m, 0.5 mm CFRP plate (2 plies), cut around the stowed hardware (R)",
+   "group": "GER",
+   "material": "CFRP",
+   "mass_kg": 0.0008471638408698335,
+   "volume_m3": 5.465573366978021e-07,
+   "status": "DEFINED",
+   "source": "panel flutter: rib pitch 0.2 m (structure PR #124 sec 3)",
+   "layup": "2 plies woven 0.25 mm, bonded to the shell inner skin",
+   "tol": "+/-0.5 mm on the outer surface",
+   "bom": "G-d3",
+   "bbox": [
+    1.8997499999999967,
+    0.06798007202147974,
+    -0.05506191635131471,
+    1.9002500000000022,
+    0.12193383026123,
+    -0.00441498136519476
+   ]
+  },
+  {
+   "pid": "GER-524R",
+   "name": "Fairing rib at x 2.10 m, 0.5 mm CFRP plate (2 plies), cut around the stowed hardware (R)",
+   "group": "GER",
+   "material": "CFRP",
+   "mass_kg": 0.00021966312996231992,
+   "volume_m3": 1.417181490026927e-07,
+   "status": "DEFINED",
+   "source": "panel flutter: rib pitch 0.2 m (structure PR #124 sec 3)",
+   "layup": "2 plies woven 0.25 mm, bonded to the shell inner skin",
+   "tol": "+/-0.5 mm on the outer surface",
+   "bom": "G-d3",
+   "bbox": [
+    2.099749999999999,
+    0.06787463378906018,
+    -0.04006415939331375,
+    2.1002500000000004,
+    0.08200000000000025,
+    -0.009413398742672881
+   ]
+  },
+  {
+   "pid": "GER-525R",
+   "name": "Fairing rib at x 2.24 m, 0.5 mm CFRP plate (2 plies), cut around the stowed hardware (R)",
+   "group": "GER",
+   "material": "CFRP",
+   "mass_kg": 0.0003481768716236592,
+   "volume_m3": 2.2463025717801747e-07,
+   "status": "DEFINED",
+   "source": "panel flutter: rib pitch 0.2 m (structure PR #124 sec 3)",
+   "layup": "2 plies woven 0.25 mm, bonded to the shell inner skin",
+   "tol": "+/-0.5 mm on the outer surface",
+   "bom": "G-d3",
+   "bbox": [
+    2.2397499999997006,
+    0.07253427886962865,
+    -0.02124321174621,
+    2.240250000000002,
+    0.1394597015380836,
+    -0.0048346667289729806
    ]
   },
   {
    "pid": "GER-512",
-   "name": "Wheel-well bulge + leg cover L (CFRP 0.6 mm shell loft, 12.3 mm bulge)",
+   "name": "Gear fairing sandwich shell 1.4 mm (1 ply + 1 mm Rohacell 71 + 1 ply), exposed d3h6 OML, 8 mm bonded edge flange (flange mass included) (L)",
    "group": "GER",
    "material": "CFRP",
-   "mass_kg": 0.038,
-   "volume_m3": 0.00038209677816850924,
+   "mass_kg": 0.03906654505657356,
+   "volume_m3": -8.277245670873936e-05,
    "status": "DEFINED",
-   "source": "cadasm/g2/geard3.py (b_bulge 0.0123, 30 mm blends); modelled as the solid loft outside the body, shell 0.6 mm in the mass",
-   "layup": "CFRP 0.6 mm in a printed mould; 6-ply rim + 12-ply doubler inside (MG-117)",
-   "tol": "+/-0.5 mm",
+   "source": "cadasm/g2/rc8/shell.py from the d3h6 outer surface",
+   "layup": "CFRP 1 ply + 1.0 mm Rohacell 71 + 1 ply in a printed mould, 8 mm bonded flange (hot-rated film adhesive), four M2 nutplates into the saddle flange/band on the removable forward segment",
+   "tol": "+/-0.5 mm on the outer surface",
    "bom": "G-d3",
    "bbox": [
-    1.6599999,
-    -0.17500010000000002,
-    -0.05889174535160288,
-    2.300000702172364,
-    -0.06734445258823502,
-    -0.0013268978038264057
+    1.3284260253909888,
+    -0.1411081390380444,
+    -0.06648419952392437,
+    2.3100000000000516,
+    -0.06571740722655928,
+    -0.000993712007969229
+   ]
+  },
+  {
+   "pid": "GER-532",
+   "name": "Wheel door 66 x 66 mm cut from the shell (sandwich 1.4 mm, hinged on the aft edge; replaces MG-108) (L)",
+   "group": "GER",
+   "material": "CFRP",
+   "mass_kg": 0.0025693145766782703,
+   "volume_m3": -7.0530144677849625e-06,
+   "status": "DEFINED",
+   "source": "cadasm/g2/rc8/shell.py from the d3h6 outer surface",
+   "layup": "same sandwich as the shell",
+   "tol": "+/-0.5 mm on the outer surface",
+   "bom": "G-d3",
+   "bbox": [
+    2.051999999999502,
+    -0.1424438934326062,
+    -0.046153484344482326,
+    2.1180000000000803,
+    -0.08199999999981984,
+    -0.005464808940887
+   ]
+  },
+  {
+   "pid": "GER-542",
+   "name": "Leg slot door cut from the shell along the swept 20 mm tube path (sandwich 1.4 mm; replaces MG-109) (L)",
+   "group": "GER",
+   "material": "CFRP",
+   "mass_kg": 0.0029386150881476475,
+   "volume_m3": 8.066781540623686e-06,
+   "status": "DEFINED",
+   "source": "cadasm/g2/rc8/shell.py from the d3h6 outer surface",
+   "layup": "same sandwich; hinge and release ASSUMED (gear thread)",
+   "tol": "+/-0.5 mm on the outer surface",
+   "bom": "G-d3",
+   "bbox": [
+    1.726716186523,
+    -0.13220523071297288,
+    -0.062163963317870004,
+    2.013387695312932,
+    -0.08784159088134,
+    -0.01754816055297
+   ]
+  },
+  {
+   "pid": "GER-521L",
+   "name": "Fairing rib at x 1.50 m, 0.5 mm CFRP plate (2 plies), cut around the stowed hardware (L)",
+   "group": "GER",
+   "material": "CFRP",
+   "mass_kg": 0.00012145876029425784,
+   "volume_m3": 7.836050255143474e-08,
+   "status": "DEFINED",
+   "source": "panel flutter: rib pitch 0.2 m (structure PR #124 sec 3)",
+   "layup": "2 plies woven 0.25 mm, bonded to the shell inner skin",
+   "tol": "+/-0.5 mm on the outer surface",
+   "bom": "G-d3",
+   "bbox": [
+    1.4997499999999815,
+    -0.1067110595703,
+    -0.04424256896972316,
+    1.5002500000000172,
+    -0.08718175506591,
+    -0.024712774276727863
+   ]
+  },
+  {
+   "pid": "GER-522L",
+   "name": "Fairing rib at x 1.70 m, 0.5 mm CFRP plate (2 plies), cut around the stowed hardware (L)",
+   "group": "GER",
+   "material": "CFRP",
+   "mass_kg": 0.00021829956349874948,
+   "volume_m3": 1.4083826523752394e-07,
+   "status": "DEFINED",
+   "source": "panel flutter: rib pitch 0.2 m (structure PR #124 sec 3)",
+   "layup": "2 plies woven 0.25 mm, bonded to the shell inner skin",
+   "tol": "+/-0.5 mm on the outer surface",
+   "bom": "G-d3",
+   "bbox": [
+    1.6997499999999761,
+    -0.10724749755857783,
+    -0.06465777587890445,
+    1.7002500000000065,
+    -0.07298698425292685,
+    -0.014724154472342196
+   ]
+  },
+  {
+   "pid": "GER-523L",
+   "name": "Fairing rib at x 1.90 m, 0.5 mm CFRP plate (2 plies), cut around the stowed hardware (L)",
+   "group": "GER",
+   "material": "CFRP",
+   "mass_kg": 0.0008471636837970702,
+   "volume_m3": 5.465572315619901e-07,
+   "status": "DEFINED",
+   "source": "panel flutter: rib pitch 0.2 m (structure PR #124 sec 3)",
+   "layup": "2 plies woven 0.25 mm, bonded to the shell inner skin",
+   "tol": "+/-0.5 mm on the outer surface",
+   "bom": "G-d3",
+   "bbox": [
+    1.8997499999999619,
+    -0.1219337387084756,
+    -0.05506192016601,
+    1.9002500000000204,
+    -0.06798007202147718,
+    -0.004414980888361438
+   ]
+  },
+  {
+   "pid": "GER-524L",
+   "name": "Fairing rib at x 2.10 m, 0.5 mm CFRP plate (2 plies), cut around the stowed hardware (L)",
+   "group": "GER",
+   "material": "CFRP",
+   "mass_kg": 0.0002196590748194422,
+   "volume_m3": 1.417155264341831e-07,
+   "status": "DEFINED",
+   "source": "panel flutter: rib pitch 0.2 m (structure PR #124 sec 3)",
+   "layup": "2 plies woven 0.25 mm, bonded to the shell inner skin",
+   "tol": "+/-0.5 mm on the outer surface",
+   "bom": "G-d3",
+   "bbox": [
+    2.0997499999999993,
+    -0.0820000000000002,
+    -0.04006418609619,
+    2.100250000000001,
+    -0.06787463378905803,
+    -0.009413398742671693
+   ]
+  },
+  {
+   "pid": "GER-525L",
+   "name": "Fairing rib at x 2.24 m, 0.5 mm CFRP plate (2 plies), cut around the stowed hardware (L)",
+   "group": "GER",
+   "material": "CFRP",
+   "mass_kg": 0.00034817700673566527,
+   "volume_m3": 2.2463034709617107e-07,
+   "status": "DEFINED",
+   "source": "panel flutter: rib pitch 0.2 m (structure PR #124 sec 3)",
+   "layup": "2 plies woven 0.25 mm, bonded to the shell inner skin",
+   "tol": "+/-0.5 mm on the outer surface",
+   "bom": "G-d3",
+   "bbox": [
+    2.239749999999997,
+    -0.13945970153814827,
+    -0.021243213653561722,
+    2.240250000000006,
+    -0.07253427886962,
+    -0.004834666728965267
    ]
   },
   {
@@ -4017,10 +4311,10 @@
    },
    {
     "group": "Wing panels, elevons, hinge pins, ribs, spars",
-    "cad_kg": 0.21556126511348153,
+    "cad_kg": 0.21256500979040877,
     "bom_kg": 0.5088578260659894,
-    "delta_kg": -0.2932965609525079,
-    "cad_x": 2.1759598501635713,
+    "delta_kg": -0.29629281627558063,
+    "cad_x": 2.177240224787174,
     "bom_x": 2.134752153522687,
     "n": 48
    },
@@ -4053,12 +4347,12 @@
    },
    {
     "group": "Landing gear (legs, wheels, ring, bays)",
-    "cad_kg": 1.5461245474447156,
+    "cad_kg": 1.5299814972202788,
     "bom_kg": 1.1608207102071006,
-    "delta_kg": 0.38530383723761497,
-    "cad_x": 1.5492066498320534,
+    "delta_kg": 0.3691607870131781,
+    "cad_x": 1.5748435458537033,
     "bom_x": 1.249866666666667,
-    "n": 44
+    "n": 58
    },
    {
     "group": "Avionics + servos + power (envelopes)",
@@ -4070,7 +4364,7 @@
     "n": 34
    }
   ],
-  "cad_modelled_kg": 12.527327881595369,
+  "cad_modelled_kg": 12.508188576047859,
   "bom_modelled_kg": 15.023030749985828,
   "unmodelled": [
    [
@@ -4245,8 +4539,8 @@
    ]
   ],
   "unmodelled_kg": 3.2653143411345766,
-  "cad_plus_unmod_kg": 15.792642222729945,
-  "cad_plus_unmod_x": 1.5335191562625954,
+  "cad_plus_unmod_kg": 15.773502917182435,
+  "cad_plus_unmod_x": 1.5358850212993076,
   "bom_dry_kg": 18.288345091120405,
   "bom_dry_x": 1.664221999635223,
   "bom_total_kg": 23.986995443854017
@@ -4325,7 +4619,7 @@
   [
    "FUS-104",
    "GER-115",
-   1.5721186226079047e-06
+   1.6267664301494973e-06
   ],
   [
    "FUS-106",
@@ -4335,7 +4629,7 @@
   [
    "FUS-106",
    "GER-117L",
-   1.8553944191636894e-08
+   1.853941260515159e-08
   ],
   [
    "FUS-202",
@@ -4344,13 +4638,13 @@
   ],
   [
    "FUS-202",
-   "GER-106R",
-   1.394797056788416e-08
+   "GER-115",
+   2.806530678029161e-07
   ],
   [
    "FUS-202",
-   "GER-115",
-   2.806530678029161e-07
+   "GER-106R",
+   5.049046648581786e-09
   ],
   [
    "FUS-203",
@@ -4361,6 +4655,16 @@
    "FUS-203",
    "GER-115",
    2.806530678034171e-07
+  ],
+  [
+   "FUS-203",
+   "GER-110L",
+   -1.7972165643133917e-10
+  ],
+  [
+   "FUS-203",
+   "GER-106L",
+   5.071628761993302e-09
   ],
   [
    "FUS-302",
@@ -4408,6 +4712,16 @@
    2.0507879173873092e-06
   ],
   [
+   "PRP-111",
+   "GER-114R",
+   5.6530684514848215e-06
+  ],
+  [
+   "PRP-111",
+   "GER-114L",
+   5.656101659263346e-06
+  ],
+  [
    "FUL-101",
    "INL-201",
    1.5664751335225172e-07
@@ -4445,12 +4759,7 @@
   [
    "WNG-111",
    "GER-103R",
-   3.540733850671884e-08
-  ],
-  [
-   "WNG-111",
-   "GER-104R",
-   1.2759997309345795e-07
+   3.576573545238395e-08
   ],
   [
    "WNG-111",
@@ -4460,12 +4769,12 @@
   [
    "WNG-111",
    "AVN-SVOR",
-   3.6973604135133774e-09
+   3.697360413141808e-09
   ],
   [
    "WNG-111",
    "AVN-BAYOR",
-   4.6676742423274037e-07
+   4.667765048679354e-07
   ],
   [
    "WNG-111",
@@ -4560,17 +4869,22 @@
   [
    "WNG-131",
    "GER-103R",
-   4.988847124686195e-07
+   1.0138271475126953e-07
   ],
   [
    "WNG-131",
    "GER-104R",
-   9.51370495673702e-07
+   1.0019629929940636e-06
+  ],
+  [
+   "WNG-131",
+   "GER-107R",
+   4.879531738947916e-09
   ],
   [
    "WNG-132",
    "GER-104R",
-   1.5597503292252804e-07
+   2.2795698463634425e-07
   ],
   [
    "WNG-135",
@@ -4585,12 +4899,7 @@
   [
    "WNG-141",
    "GER-103R",
-   4.957410216240829e-07
-  ],
-  [
-   "WNG-141",
-   "GER-104R",
-   2.061997382018164e-06
+   2.698339132956795e-07
   ],
   [
    "WNG-141",
@@ -4600,12 +4909,12 @@
   [
    "WNG-141",
    "AVN-BAYOR",
-   2.674055764689725e-06
+   2.6740557645768667e-06
   ],
   [
    "WNG-141",
    "AVN-PRSR",
-   6.952750074366809e-08
+   6.86250000000026e-08
   ],
   [
    "WNG-141",
@@ -4683,14 +4992,9 @@
    3.1415926535899106e-09
   ],
   [
-   "WNG-195",
-   "GER-511",
-   7.540637221078597e-09
-  ],
-  [
-   "WNG-196",
-   "GER-511",
-   7.540637221078597e-09
+   "WNG-211",
+   "GER-103L",
+   3.576573545129307e-08
   ],
   [
    "WNG-211",
@@ -4700,12 +5004,12 @@
   [
    "WNG-211",
    "AVN-SVOL",
-   3.697360413513834e-09
+   3.6973604131422777e-09
   ],
   [
    "WNG-211",
    "AVN-BAYOL",
-   4.66767424232736e-07
+   4.667765048679319e-07
   ],
   [
    "WNG-211",
@@ -4793,6 +5097,26 @@
    2.4729329505631287e-08
   ],
   [
+   "WNG-231",
+   "GER-103L",
+   1.013827147512689e-07
+  ],
+  [
+   "WNG-231",
+   "GER-104L",
+   1.0019629929939768e-06
+  ],
+  [
+   "WNG-231",
+   "GER-107L",
+   4.879531738947916e-09
+  ],
+  [
+   "WNG-232",
+   "GER-104L",
+   2.2795698463635055e-07
+  ],
+  [
    "WNG-234",
    "WNG-241",
    -1.0
@@ -4824,18 +5148,23 @@
   ],
   [
    "WNG-241",
+   "GER-103L",
+   2.696780042637013e-07
+  ],
+  [
+   "WNG-241",
    "AVN-PRIL",
    4.9689118474186536e-09
   ],
   [
    "WNG-241",
    "AVN-BAYOL",
-   2.6740557646897194e-06
+   2.674055764576865e-06
   ],
   [
    "WNG-241",
    "AVN-PRSL",
-   6.952750074366864e-08
+   6.862500000000265e-08
   ],
   [
    "WNG-241",
@@ -4913,16 +5242,6 @@
    3.1415926535899106e-09
   ],
   [
-   "WNG-295",
-   "GER-512",
-   7.540637221078592e-09
-  ],
-  [
-   "WNG-296",
-   "GER-512",
-   7.540637221078592e-09
-  ],
-  [
    "CAN-101",
    "CAN-103",
    2.9124245703092107e-07
@@ -4933,349 +5252,179 @@
    2.9124245703091916e-07
   ],
   [
-   "GER-101R",
-   "GER-102R",
-   2.261946710584674e-06
-  ],
-  [
-   "GER-101R",
-   "GER-112R",
-   8.545132017765237e-06
-  ],
-  [
-   "GER-101R",
-   "GER-111R",
-   1.990984344213333e-05
-  ],
-  [
-   "GER-101R",
-   "GER-109R",
-   6.132053858567739e-07
-  ],
-  [
-   "GER-101R",
-   "GER-114R",
-   7.291732428722588e-07
-  ],
-  [
-   "GER-101R",
-   "GER-115",
-   2.4530737592691855e-08
-  ],
-  [
-   "GER-101R",
-   "GER-116R",
-   2.3856469213222963e-05
-  ],
-  [
-   "GER-101R",
-   "GER-110R",
-   7.194245764346408e-07
-  ],
-  [
-   "GER-101R",
-   "GER-511",
-   2.753081832103236e-05
-  ],
-  [
-   "GER-101L",
-   "GER-102L",
-   2.2619467105875064e-06
-  ],
-  [
-   "GER-101L",
-   "GER-112L",
-   8.545132017765344e-06
-  ],
-  [
-   "GER-101L",
-   "GER-111L",
-   1.9909843442130366e-05
-  ],
-  [
-   "GER-101L",
-   "GER-116L",
-   2.3856469213221875e-05
-  ],
-  [
-   "GER-102R",
-   "GER-103R",
-   1.5583198745115165e-06
-  ],
-  [
-   "GER-102R",
-   "GER-104R",
-   3.6262605781802197e-07
-  ],
-  [
-   "GER-102R",
-   "GER-112R",
-   6.5345127194648e-06
-  ],
-  [
-   "GER-102R",
-   "GER-107R",
-   9.477244643157562e-07
-  ],
-  [
-   "GER-102R",
-   "GER-113R",
-   1.1646535229921985e-06
-  ],
-  [
-   "GER-102R",
-   "GER-511",
-   7.41122971639105e-06
-  ],
-  [
-   "GER-102L",
-   "GER-103L",
-   1.5593213015574268e-06
-  ],
-  [
-   "GER-102L",
-   "GER-104L",
-   3.6261136503697486e-07
-  ],
-  [
-   "GER-102L",
-   "GER-112L",
-   6.534512719465372e-06
-  ],
-  [
-   "GER-102L",
-   "GER-107L",
-   9.480817818935881e-07
-  ],
-  [
-   "GER-102L",
-   "GER-113L",
-   1.1649030261315733e-06
-  ],
-  [
-   "GER-103R",
-   "GER-104R",
-   6.199213849068287e-06
-  ],
-  [
-   "GER-103R",
-   "GER-108R",
-   1.7365651681816955e-07
-  ],
-  [
    "GER-103R",
    "GER-117R",
-   5.480033423254404e-07
+   5.44936053512134e-07
   ],
   [
    "GER-103R",
-   "GER-511",
-   7.599492551654029e-06
+   "GER-102R",
+   7.743608387161399e-07
   ],
   [
    "GER-103L",
+   "GER-117L",
+   5.44936053512134e-07
+  ],
+  [
+   "GER-103L",
+   "GER-102L",
+   7.743608387161013e-07
+  ],
+  [
+   "GER-104R",
+   "GER-102R",
+   3.9150161576168767e-07
+  ],
+  [
    "GER-104L",
-   6.1992138490387395e-06
-  ],
-  [
-   "GER-104R",
-   "GER-108R",
-   7.239317045644799e-07
-  ],
-  [
-   "GER-104R",
-   "GER-117R",
-   1.0460017256316499e-06
-  ],
-  [
-   "GER-104R",
-   "GER-511",
-   1.540849637359707e-05
+   "GER-102L",
+   3.9150161576150995e-07
   ],
   [
    "GER-105R",
-   "GER-511",
-   7.3006768869227844e-06
+   "GER-119R",
+   2.2083452480084224e-08
   ],
   [
    "GER-105L",
-   "GER-512",
-   7.360743181314042e-06
-  ],
-  [
-   "GER-112R",
-   "GER-111R",
-   7.539822368616087e-06
+   "GER-119L",
+   2.207956422804171e-08
   ],
   [
    "GER-112R",
    "GER-107R",
-   9.975370834283457e-08
+   9.865043181403068e-08
   ],
   [
    "GER-112R",
    "GER-113R",
-   5.644694669179072e-07
-  ],
-  [
-   "GER-112R",
-   "GER-114R",
-   2.916212139803473e-08
+   5.65029636514074e-07
   ],
   [
    "GER-112R",
    "GER-116R",
-   6.534512719471406e-06
+   6.534512719472913e-06
   ],
   [
    "GER-112R",
-   "GER-110R",
-   1.2794102208910275e-07
+   "GER-102R",
+   6.534512719462455e-06
   ],
   [
    "GER-112R",
-   "GER-511",
-   5.968987537821625e-06
-  ],
-  [
-   "GER-112L",
-   "GER-111L",
-   7.539822368614939e-06
+   "GER-119R",
+   1.1480258577172878e-08
   ],
   [
    "GER-112L",
    "GER-107L",
-   9.996267779795657e-08
+   9.865043181403697e-08
   ],
   [
    "GER-112L",
    "GER-113L",
-   5.641037249503476e-07
+   5.650296365140641e-07
   ],
   [
    "GER-112L",
    "GER-116L",
-   6.5345127194711095e-06
+   6.534512719472912e-06
   ],
   [
-   "GER-111R",
-   "GER-109R",
-   2.2978410498715877e-07
+   "GER-112L",
+   "GER-102L",
+   6.5345127194624545e-06
   ],
   [
-   "GER-111R",
-   "GER-114R",
-   2.712316490479033e-07
-  ],
-  [
-   "GER-111R",
-   "GER-116R",
-   1.7255197649854277e-05
-  ],
-  [
-   "GER-111R",
-   "GER-511",
-   1.4407737846716118e-05
-  ],
-  [
-   "GER-111L",
-   "GER-116L",
-   1.7255197649853566e-05
-  ],
-  [
-   "GER-106R",
-   "GER-109R",
-   1.4150275653272388e-07
-  ],
-  [
-   "GER-106R",
-   "GER-114R",
-   3.640173678146025e-07
-  ],
-  [
-   "GER-106R",
-   "GER-115",
-   4.555536725633812e-08
-  ],
-  [
-   "GER-106R",
-   "GER-110R",
-   2.0483522691466063e-07
+   "GER-112L",
+   "GER-119L",
+   1.1480409073618539e-08
   ],
   [
    "GER-107R",
-   "GER-117R",
-   2.6585537170244338e-09
+   "GER-102R",
+   6.934143917284581e-07
   ],
   [
-   "GER-107R",
-   "GER-511",
-   1.12124708257143e-06
-  ],
-  [
-   "GER-109R",
-   "GER-116R",
-   3.869704079585219e-07
-  ],
-  [
-   "GER-109R",
-   "GER-110R",
-   3.7703296240995666e-06
-  ],
-  [
-   "GER-109R",
-   "GER-511",
-   1.2319782947091485e-06
-  ],
-  [
-   "GER-109L",
-   "GER-110L",
-   3.7703309887243236e-06
-  ],
-  [
-   "GER-109L",
-   "GER-512",
-   1.2396867680796938e-06
+   "GER-107L",
+   "GER-102L",
+   6.934143917285055e-07
   ],
   [
    "GER-113R",
-   "GER-511",
-   1.6742803542653486e-06
+   "GER-102R",
+   8.542354895476157e-07
   ],
   [
-   "GER-114R",
-   "GER-116R",
-   4.6670832716339424e-07
-  ],
-  [
-   "GER-114R",
-   "GER-511",
-   2.350554266585005e-06
-  ],
-  [
-   "GER-114L",
-   "GER-512",
-   2.3505989521307616e-06
+   "GER-113L",
+   "GER-102L",
+   8.542354895476472e-07
   ],
   [
    "GER-115",
-   "GER-511",
-   5.021640734375005e-07
+   "GER-110L",
+   -2.6988974096664205e-07
   ],
   [
    "GER-115",
-   "GER-512",
-   5.021688628172226e-07
+   "GER-101R",
+   2.1208804492291564e-08
+  ],
+  [
+   "GER-115",
+   "GER-101L",
+   2.120880449259893e-08
+  ],
+  [
+   "GER-115",
+   "GER-106R",
+   3.540179218182256e-08
+  ],
+  [
+   "GER-115",
+   "GER-106L",
+   3.540179217902708e-08
+  ],
+  [
+   "GER-115",
+   "GER-119R",
+   2.0538016046929354e-08
+  ],
+  [
+   "GER-115",
+   "GER-119L",
+   1.961566080777985e-08
   ],
   [
    "GER-116R",
    "GER-110R",
-   4.686237338651837e-07
+   1.1534309795513762e-08
   ],
   [
    "GER-116R",
-   "GER-511",
-   1.7905752307296898e-05
+   "GER-101R",
+   5.937610115276715e-06
+  ],
+  [
+   "GER-116R",
+   "GER-119R",
+   6.291007074022326e-08
+  ],
+  [
+   "GER-116L",
+   "GER-110L",
+   1.1534309795513798e-08
+  ],
+  [
+   "GER-116L",
+   "GER-101L",
+   5.937610115276718e-06
+  ],
+  [
+   "GER-116L",
+   "GER-119L",
+   6.291010034636051e-08
   ],
   [
    "GER-117R",
@@ -5295,37 +5444,67 @@
   [
    "GER-117L",
    "WNG-302",
-   7.739383742383655e-08
+   7.739383742383654e-08
   ],
   [
    "GER-117L",
    "RHT-102",
-   5.8347221686683635e-08
+   3.333947874799208e-08
   ],
   [
    "GER-117L",
    "RHT-141",
-   8.966630550330686e-07
+   8.966630550330691e-07
   ],
   [
    "GER-110R",
-   "GER-511",
-   2.2238003307982874e-06
+   "GER-101R",
+   8.400759308231256e-08
+  ],
+  [
+   "GER-110R",
+   "GER-106R",
+   7.569395691026606e-08
+  ],
+  [
+   "GER-110R",
+   "GER-119R",
+   1.73877848768095e-07
   ],
   [
    "GER-110L",
-   "GER-512",
-   2.2376772685834616e-06
+   "GER-101L",
+   8.704882083203206e-08
   ],
   [
-   "GER-511",
-   "AVN-HSHR",
-   4.3194007297112945e-07
+   "GER-110L",
+   "GER-106L",
+   4.182648055748488e-08
   ],
   [
-   "GER-512",
-   "AVN-HSHL",
-   4.319400729711479e-07
+   "GER-110L",
+   "GER-119L",
+   1.7387785261571038e-07
+  ],
+  [
+   "GER-101R",
+   "GER-106R",
+   3.3761705993461557e-07
+  ],
+  [
+   "GER-101L",
+   "GER-106L",
+   3.376170599346155e-07
+  ],
+  [
+   "GER-118R",
+   "GER-119R",
+   7.5398223689296e-08
+  ],
+  [
+   "GER-118L",
+   "GER-119L",
+   7.539822368929597e-08
   ],
   [
    "GER-301",
@@ -5433,15 +5612,15 @@
    1.6626902270409875e-06
   ]
  ],
- "pairs_tested": 920,
+ "pairs_tested": 895,
  "timing": {
-  "fuselage": 1.0,
-  "wing": 7.3,
-  "canard": 0.6,
-  "fins": 0.4,
-  "gear": 3.1,
+  "fuselage": 1.4,
+  "wing": 10.2,
+  "canard": 1.0,
+  "fins": 0.8,
+  "gear": 25.6,
   "wing root frames": 0.0,
-  "avionics": 0.8
+  "avionics": 1.2
  },
  "g0": {
   "fit": {

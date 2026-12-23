@@ -26,7 +26,7 @@ class Sheet:
         self.W, self.H = (11.0, 8.5) if size == "A" else (17.0, 11.0)
         self.fig = plt.figure(figsize=(self.W, self.H), facecolor="white")
         self.ax = self.fig.add_axes([0, 0, 1, 1]); self.ax.set_xlim(0, self.W); self.ax.set_ylim(0, self.H); self.ax.axis("off")
-        import os as _os; rev = rev or {"G2E": "REV G.2 rc6", "G2D": "REV G.2 rc5", "G": "REV G.0", "G1": "REV G.1", "F2": "REV F.2"}.get(_os.environ.get("SSRC_REV", ""), "REV " + _os.environ.get("SSRC_REV", "E.6"))
+        import os as _os; rev = rev or ("REV G.2 rc8" if _os.environ.get("G3_RC8") == "1" else None) or {"G2E": "REV G.2 rc6", "G2D": "REV G.2 rc5", "G": "REV G.0", "G1": "REV G.1", "F2": "REV F.2"}.get(_os.environ.get("SSRC_REV", ""), "REV " + _os.environ.get("SSRC_REV", "E.6"))
         self.num, self.title, self.ph = num, title, params_hash
         m = 0.3; self.m = m
         self.ax.add_patch(Rectangle((m, m), self.W-2*m, self.H-2*m, fill=False, ec=INK, lw=1.0))

@@ -58,7 +58,7 @@ def interferences(parts, tol_m3=2e-9, timeout=6.0, nproc=4):
     _PARTS = parts; bbs = [p.bbox() for p in parts]; cand = []
     def ov(a, b): return not (a[3] < b[0] or b[3] < a[0] or a[4] < b[1] or b[4] < a[1] or a[5] < b[2] or b[5] < a[2])
     for i, j in itertools.combinations(range(len(parts)), 2):
-        if ov(bbs[i], bbs[j]) and not _laminate_pair(parts[i].pid, parts[j].pid): cand.append((i, j))
+        if ov(bbs[i], bbs[j]) and not _laminate_pair(parts[i].pid, parts[j].pid) and not getattr(parts[i], 'skip_occ', False) and not getattr(parts[j], 'skip_occ', False): cand.append((i, j))   # skip_occ: sewn-mesh shell parts (rc8), checked by mesh booleans in cadasm/g2/rc8/shell.py
     res = {}   # serial in-process: forked OCC workers deadlock (OCC threads), so no pool; coincident-face pairs are exempt above
     for k, (i, j) in enumerate(cand):
         try: res[k] = parts[i].solid().intersect(parts[j].solid(), tol=2e-4).Volume()

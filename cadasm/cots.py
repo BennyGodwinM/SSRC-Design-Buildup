@@ -68,6 +68,10 @@ RULES = [
 ]
 
 G2_RULES = [
+ (r"GER-5(1[12]|2|3|4)", dict(s="CUSTOM", pn="", p="CFRP 1 ply + 1.0 mm Rohacell 71 + 1 ply sandwich 1.4 mm (0.51 kg/m2) in a printed mould, bonded edge flange; ribs 2-ply 0.5 mm; doors hinged, same sandwich; see D-RC8-SHELL-01", a="")),
+ (r"GER-118", dict(s="COTS", pn="4 mm hardened pin, ISO 2338 class (no SKU in sources)", p="bought; double shear", a="")),
+ (r"GER-119", dict(s="CUSTOM", pn="", p="Ti-6Al-4V 1 mm sheet, two U-channel walls waterjet and formed, lug bosses R3 x 3 mm; bonded to the saddle MG-110", a="")),
+ (r"GER-10[12]", dict(s="CUSTOM", pn="", p="rc8: 7075-T6 drawn tube 16 x 1.5 (bore 13, stock) and 10 mm Ti-6Al-4V rod, turned in a workshop; gland insert carries the rod seal; see D-RC8-GEAR-01", a="COTS 7075 tube stock; no COTS oleo found for 25 kg")),
  (r"GER-10[1236]|GER-10[3]", dict(s="CUSTOM", pn="", p="lathe/mill in a workshop: 7075-T6 tube 18 x 1.5 (stock), Ti-6Al-4V tube 12 x 1.5 (stock), 7075 knuckle block and down-lock strut; see sheet D-G2-GEAR-02", a="COTS tube stock; no COTS oleo found for 25 kg")),
  (r"GER-104", dict(s="COTS", pn="JP Hobby JP50MMWBS 50 mm wheel with brake (width, load and spin rating not published: verify, test 36,800 rpm)", p="bought; custom 4340 axle stub", a="")),
  (r"GER-105", dict(s="COTS+CUSTOM", pn="KST X10 Pro servo (25 g, 10.5 kg.cm at 7.4 V)", p="bought servo; crank and toggle link machined from 7075", a="")),

@@ -1,0 +1,303 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>11C Rev G.2 rc8 main-gear stowage, odds and open items</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Serif:wght@500&family=Instrument+Sans:wght@700&display=swap" rel="stylesheet"><style>
+:root{--bg:#08090A;--sf:#0F1114;--bd:#1C1F24;--tx:#E8EAED;--mu:#8A9099;--bl:#6FA8FF;--bf:#4C8DFF;--am:#F5A524;--bt:#08090A}
+:root[data-mode=light]{--bg:#fff;--sf:#F6F7F9;--bd:#E3E5E9;--tx:#0B0C0E;--mu:#5B6068;--bl:#1F5FD0;--bf:#2F6FEB;--am:#A85F00;--bt:#fff}
+
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 'IBM Plex Sans',system-ui,sans-serif}
+h1,h2.t{font-family:'IBM Plex Serif',Georgia,serif;font-weight:500}
+h1{font-size:30px;margin:6px 0 4px;line-height:1.15}h2{font-size:21px;font-weight:600;margin:34px 0 8px;padding-top:10px;border-top:1px solid var(--bd)}h3{font-size:15px;font-weight:600;margin:20px 0 4px}
+a{color:var(--bl);text-decoration:none}a:hover{text-decoration:underline}
+.tag{display:inline-block;font:500 11px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--bl)}
+.tag.am{color:var(--am)}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+.wm{font:700 18px 'Instrument Sans',system-ui,sans-serif;letter-spacing:-.025em}
+.rule{width:44px;height:1.5px;background:var(--bf);margin:10px 0 18px}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;font-size:13px}
+th{font:500 11px 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.05em;color:var(--mu);text-align:left;border-bottom:1px solid var(--mu);padding:5px 8px}
+td{padding:5px 8px;border-bottom:1px solid var(--bd);vertical-align:top}td:not(:first-child){font-variant-numeric:tabular-nums}
+.tblwrap{overflow-x:auto}.tblwrap .tag{margin-top:6px}
+figure{margin:18px 0}figure img{max-width:100%;border:1px solid var(--bd);border-radius:12px;background:#fff;cursor:zoom-in}
+figcaption{font-size:12.5px;color:var(--mu);margin-top:6px}figcaption .tag{margin-right:6px}figcaption .src{display:block;font:11px 'IBM Plex Mono',monospace;margin-top:2px}
+.eq{display:flex;align-items:center;justify-content:space-between;margin:10px 0 10px 24px;font-size:16px}.eqn{font:12px 'IBM Plex Mono',monospace;color:var(--mu);margin-left:20px}
+.m{font-size:1.05em}.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px}.fr .nu{border-bottom:1px solid currentColor;padding:0 4px}.fr .de{padding:0 4px}
+.ov{border-top:1px solid currentColor;padding:0 2px}.up{font-style:normal}sup,sub{font-size:.72em;line-height:0}
+.open,.note,.status{border-left:2px solid var(--am);padding:6px 12px;margin:12px 0;background:var(--sf);border-radius:0 8px 8px 0}.note{border-color:var(--bf)}.status{border-color:#D8492F}
+.figmiss{border:1px dashed var(--am);padding:14px;color:var(--am);font:12px 'IBM Plex Mono',monospace;margin:12px 0}
+.pill{display:inline-block;border:1px solid var(--bd);border-radius:99px;padding:1px 9px;font:500 11px 'IBM Plex Mono',monospace;color:var(--mu)}
+.pill.ok{color:#139C84;border-color:#139C84}.pill.bad{color:#D8492F;border-color:#D8492F}.pill.warn{color:var(--am);border-color:var(--am)}
+code{font-family:'IBM Plex Mono',monospace;font-size:12px}
+@media (prefers-reduced-motion:no-preference){.reveal{opacity:0;transform:translateY(12px);transition:opacity .6s,transform .6s}.reveal.in{opacity:1;transform:none}}
+
+nav.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--bd);padding:10px 24px;display:flex;gap:18px;align-items:center}
+nav.top a{font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--mu)}nav.top a.on,nav.top a:hover{color:var(--bl);text-decoration:none}
+nav.top .wm{margin-right:auto;color:var(--tx)}
+.wrap{display:grid;grid-template-columns:250px minmax(0,780px);gap:34px;max-width:1200px;margin:0 auto;padding:22px 24px 60px}
+.side{position:sticky;top:60px;align-self:start;max-height:calc(100vh - 80px);overflow:auto;font-size:13px}.side a{display:block;padding:4px 8px;border-radius:8px;color:var(--mu)}.side a.on{background:var(--sf);color:var(--bl)}.side .g{font:500 10px 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);margin:14px 8px 3px}
+.main{min-width:0}.hero{max-width:1000px;margin:0 auto;padding:40px 24px 10px}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0;margin:14px 0;border-top:1px solid var(--bd)}.keys div{padding:12px 14px 12px 0;border-bottom:1px solid var(--bd)}.keys b{display:block;font:500 22px 'IBM Plex Serif',serif;color:var(--am)}.keys span{font:11px 'IBM Plex Mono',monospace;color:var(--mu);text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:0 28px}.grid a.it{display:block;padding:10px 0;border-bottom:1px solid var(--bd);color:var(--tx)}.grid a.it:hover{text-decoration:none;background:var(--sf)}.grid a.it small{display:block;color:var(--mu);font-size:12px}
+input.q{width:100%;padding:9px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--sf);color:var(--tx);font:13px 'IBM Plex Mono',monospace}#res a{display:block;padding:6px 0;border-bottom:1px solid var(--bd)}#res small{color:var(--mu)}
+.sectionkeys{margin:10px 0 18px}footer{margin:60px 0 0;padding-top:14px;border-top:1px solid var(--bd);color:var(--mu);font:11px 'IBM Plex Mono',monospace;display:flex;gap:12px;align-items:baseline}
+#lb{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;z-index:9;cursor:zoom-out}#lb img{max-width:95vw;max-height:94vh;background:#fff;border-radius:8px}
+.cite{font-size:.8em;vertical-align:super}.btn{display:inline-block;border:1px solid var(--bl);border-radius:99px;padding:3px 12px;margin:3px 8px 3px 0;font:12px 'IBM Plex Mono',monospace}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.side{display:none}}
+</style></head><body><nav class="top"><a class="wm" href="../index.html">Benny</a><a href="../index.html" class="">Master</a><a href="../matrix.html" class="">Requirements</a><a href="../figures.html" class="">Figures</a><a href="../status.html" class="">Stale &amp; open</a><a href="../report/report.html" class="">Report</a><a href="../decks.html" class="">Decks</a><a id="mode" href="#" style="cursor:pointer">◐</a></nav><div class="wrap"><aside class="side"><div class="g">Overview</div><a href="../s/exec.html" class="">0 Executive status</a><a href="../s/overview.html" class="">1 Overview and honest status</a><a href="../s/requirements.html" class="">2 Requirements and compliance</a><a href="../s/references.html" class="">22 References</a><div class="g">Vehicle</div><a href="../s/config.html" class="">3 Configuration and parametric source</a><a href="../s/mass.html" class="">11 Mass, center of gravity and the 55 lb rule</a><a href="../s/revg.html" class="">11B Rev G.2 rc8 baseline candidate and history</a><a href="../s/rc8.html" class="on">11C Rev G.2 rc8 main-gear stowage, odds and open items</a><div class="g">Aerodynamics</div><a href="../s/aero.html" class="">4 Aerodynamics model, theory and drag buildup</a><a href="../s/cfd.html" class="">5 CFD: OpenFOAM, VLM and DUST</a><div class="g">Propulsion</div><a href="../s/propulsion.html" class="">6 Propulsion: JetCat P550, ABM-1 R-lite reheat, 6 to 8 % rating and the bench-test gates</a><div class="g">Flight</div><a href="../s/sc.html" class="">7 Stability and control</a><a href="../s/sas.html" class="">8 Flight control and stability augmentation</a><a href="../s/performance.html" class="">12 Performance: thrust-to-drag at Mach 1.05, 8 to 9 km, and the dash probability</a><a href="../s/gear.html" class="">13 Retractable landing gear, takeoff and landing</a><a href="../s/sixdof.html" class="">16 Six-DOF flight simulation on the P550 vehicle</a><div class="g">Structures</div><a href="../s/structures.html" class="">9 Structures, joints and FEA</a><a href="../s/aeroelastics.html" class="">10 Aeroelasticity and flutter</a><div class="g">Systems</div><a href="../s/avionics.html" class="">14 Avionics, servos, power and FPV</a><a href="../s/fuel_thermal.html" class="">15 Fuel system and thermal: P550 with a separate reheat fuel circuit</a><div class="g">Program</div><a href="../s/cad.html" class="">17 CAD assembly and drawing set</a><a href="../s/manufacturing.html" class="">18 Manufacturing and build procedures</a><a href="../s/cost.html" class="">19 Program cost and schedule for a team of three</a><a href="../s/test.html" class="">20 Test programme and flight operations</a><a href="../s/risks.html" class="">21 Risk register and open issues</a><a href="../s/build.html" class="">23 Build and assembly procedures</a><a href="../s/assembly.html" class="">23A Whole-aircraft assembly sequence, weigh-as-you-build and mass properties</a><a href="../s/testplan.html" class="">24 Test procedures and flight test plan</a><a href="../s/flighttest.html" class="">24A Integrated test ladder, flight test plan and campaign risk</a><a href="../s/unconventional.html" class="">25 Studies behind Rev G.0 to G.2 rc7 and the open options (custom engine, altitude engines, high-altitude links, ABM-1)</a></aside><main class="main"><div class="tag">SECTION 11C · Vehicle · <span class="pill warn">DRAFT</span></div><h1>Rev G.2 rc8 main-gear stowage, odds and open items</h1><div class="rule"></div><div class="keys"><div><b>Rev G.2 rc8 (final, 2026-12-23, SSRC_REV=G2H)</b><span>Baseline</span></div><div><b>51.1 lb (23.18 kg)</b><span>MTOW bill, incl. C01</span></div><div><b>53.3 lb (24.19 kg) / 52.0 lb (23.59 kg)</b><span>MTOW P50, policy / audited</span></div><div><b>76 % / 93 %</b><span>P(MTOW ≤ 25 kg), policy / audited</span></div><div><b>+3 lbf (13 N) / +4 lbf (20 N)</b><span>Gear fairing drag, CFD true skin / booked</span></div><div><b>100 % / 59 % policy, 72 % audited / 53 % policy, 65 % audited</b><span>P(dash) / joint ex-fuel / per attempt</span></div></div><div class="status">Rev G.2 rc8 keeps rc7&#x27;s layout, engine and afterburner and settles the one open question of rc7, where the main gear goes. The wing-root stowage is kept under a teardrop fairing (d3h6) that costs +3 lbf (13 N) in CFD on the true skin and is booked at +4 lbf (20 N) with allowances; belly stowage is dropped. The booked odds are the same as rc7 to rounding, because the fairing shape reached the drag the dash can absorb. The numbers in this section are typed from the rc8 decision document (docs/revG/REV_G2_RC8_GEAR.md, 16:00Z rebooking) and the workstream reports named in each table; they are not recomputed by this package. Open: the fairing also lowers lift (CL -0.031 at Mach 1.05, -0.0305 at 126 kt), so the landing flare must be retuned and the six-DOF landing rerun is not finished; a dead engine core at the dash has no landing pattern yet (0 of 8); the gear structure proof tests, the GL engine variant and the duct leak coupon are not in the bill; and the CAD bill still carries rc6-era inputs.</div><h2 id="11c-1-what-changed-from-rc7">11C.1 What changed from rc7</h2><div class="tblwrap"><div class="tag">TBL 11C.1</div><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>rc7</th>
+<th>rc8</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Main gear stowage</td>
+<td>wing-root D3 fairing, drag basis unmeasured</td>
+<td>wing-root d3h6 teardrop fairing, enclosing the pedestal, housing and 16 mm leg</td>
+<td>gear CFD ranking, CAD PR 133</td>
+</tr>
+<tr>
+<td>Gear drag at Mach 1.05, 8 km</td>
+<td>none booked</td>
+<td>+4 lbf (20 N) booked = 3 lbf (13 N) CFD + about 5 N trim drag (six-DOF 1 lbf (6 N)) + 2 N saddle band ring</td>
+<td>REV_G2_RC8_GEAR.md</td>
+</tr>
+<tr>
+<td>Gear leg</td>
+<td>18 mm bar</td>
+<td>7075-T6 round tube 16 x 1.5 mm (13 mm bore), 10 mm solid Ti-6Al-4V rod, gland insert, down-lock strut MG-106 carrying about 830 N side load, pedestal MG-110 50 x 50 x 8 mm</td>
+<td>structure PR #124 sections 6 to 9</td>
+</tr>
+<tr>
+<td>Bill</td>
+<td>23.153 kg</td>
+<td>51.1 lb (23.18 kg) (lever G26 +0.025 kg: Ti rod CAD stack 0.055 kg against 0.026 booked, +0.029; shell package 0.103 kg against 0.108, −0.005; pivot and lug changes +0.001)</td>
+<td>REV_G2_RC8_GEAR.md</td>
+</tr>
+<tr>
+<td>Mass odds, policy / audited</td>
+<td>77 / 94 %</td>
+<td>76 % / 93 %</td>
+<td>same</td>
+</tr>
+<tr>
+<td>Joint ex-fuel / per attempt</td>
+<td>59 / 72 % and 53 / 65 %</td>
+<td>59 % / 72 % and 53 % / 65 %</td>
+<td>same</td>
+</tr>
+<tr>
+<td>Cost P50 / P80, program end</td>
+<td>$299k / $336k, 2030-11</td>
+<td>$305,329 / $340,438, 2031-01-16 P50 (2032-01-09 P80)</td>
+<td>cost PR #136</td>
+</tr>
+</tbody>
+</table></div><h2 id="11c-2-gear-fairing-the-cfd-ranking">11C.2 Gear fairing: the CFD ranking</h2><p>Euler pressure drag, Mach 1.05, 8 km, dynamic pressure 27.5 kPa, OpenFOAM v2406, medium mesh (about 255k cells). The baseline airframe is 215.7 N. Two bodies were used: the <i>net body</i> (the inlet-capture-removed equivalent body, 7 to 9 mm slimmer in radius than the CAD skin) which overstates fairing exposure, and the <i>OML body</i> (the CAD skin, with the inlet face closed as a blunt solid, so its absolute drag is wrong but its fairing deltas are right). Only OML-body deltas are used for booking.</p><div class="tblwrap"><div class="tag">TBL 11C.2</div><table>
+<thead>
+<tr>
+<th>Fairing</th>
+<th>OML body, N</th>
+<th>Net body, N</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>gear_d3 (first wing-root bulge)</td>
+<td>n/a</td>
+<td>+75.1</td>
+<td>hot band x 1.90 to 2.00 m</td>
+</tr>
+<tr>
+<td>gear_d3e</td>
+<td>+52.9</td>
+<td>+69.4</td>
+<td></td>
+</tr>
+<tr>
+<td>gear_d3h3</td>
+<td>+16.0</td>
+<td>+18.4</td>
+<td>did not enclose the pedestal and housing: not a valid solution</td>
+</tr>
+<tr>
+<td>gear_d3h4</td>
+<td>n/a</td>
+<td>+46.3</td>
+<td>first shape that encloses all hardware; convex shoulder x 1.75 to 1.80 m</td>
+</tr>
+<tr>
+<td>gear_d3h5 (build hardware)</td>
+<td>+30.5</td>
+<td>+57.8</td>
+<td>shoulder follows the 16 mm tube top</td>
+</tr>
+<tr>
+<td><strong>gear_d3h6 (selected)</strong></td>
+<td><strong>+3 lbf (13 N)</strong></td>
+<td>not run</td>
+<td>front solved (+9 N over x 1.5 to 2.1 m); closure x 2.1 to 2.3 m +15 N</td>
+</tr>
+<tr>
+<td>gear_d3h7b</td>
+<td>+13.1</td>
+<td>not run</td>
+<td>family converged at 12 to 13 N</td>
+</tr>
+<tr>
+<td>gear_d3h8b</td>
+<td>+18.9</td>
+<td>not run</td>
+<td></td>
+</tr>
+<tr>
+<td>belly gear_c2 (option A)</td>
+<td>n/a</td>
+<td>+19.6</td>
+<td>dropped: mechanism and structure risk, no mass advantage (structure PR #124: hardpoint about 0.25 kg)</td>
+</tr>
+</tbody>
+</table></div><figure><img loading="lazy" src="../img/cache_gen_rc8_drag.png" alt="Gear fairing drag by variant, Mach 1.05, 8 km (Euler, OML body where run, otherwise net body, hatched). d3h6 is the selected shape."><figcaption><span class="tag">FIG 11C.1</span> Gear fairing drag by variant, Mach 1.05, 8 km (Euler, OML body where run, otherwise net body, hatched). d3h6 is the selected shape.<span class="src">cfd_dragcut/RESULTS.md, cfd/dragcut/HANDOFF.md (PR #128, #133), REV_G2_RC8_GEAR.md</span></figcaption></figure><p>The lesson recorded by the project: two earlier fairing shapes (gear_c, d3g) were drawn without enclosing the hardware and their drag numbers were lower bounds only. Every fairing is therefore now checked for fit against the real solids (CAD part set, section 11C.5) before a drag number is called a solution. The measured drag follows forward-facing area steeper than about 1.5° at stagnation-level pressure (about 0.275 N per cm² at this dynamic pressure), so the useful lever is the growth rate of the plan-view width, not the section area.</p><h2 id="11c-3-dash-probability-against-extra-drag">11C.3 Dash probability against extra drag</h2><p>Six-DOF rc8 (24 paired draws per point, reheat light-off at Mach 0.90, 20 s reheat limit, tank 4.90 kg, M1.02 held 5 s and landed). DRAGN is gear drag plus 10 N carried by the sim chain.</p><div class="tblwrap"><div class="tag">TBL 11C.3</div><table>
+<thead>
+<tr>
+<th>Gear drag, DRAGN</th>
+<th>Hold and land</th>
+<th>95 % interval</th>
+<th>Reheat s P50 / P90 / max</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>25</td>
+<td>24/24</td>
+<td>86 to 100 %</td>
+<td>10.3 / 13.2 / 17.6</td>
+</tr>
+<tr>
+<td>40</td>
+<td>23/24</td>
+<td>80 to 99 %</td>
+<td>11.7 / 15.9 / 20.0</td>
+</tr>
+<tr>
+<td>69</td>
+<td>19/24</td>
+<td>60 to 91 %</td>
+<td>14.7 / 20.0 / 20.0</td>
+</tr>
+<tr>
+<td>85</td>
+<td>17/24</td>
+<td>51 to 85 %</td>
+<td>16.9 / 20.0 / 20.0</td>
+</tr>
+<tr>
+<td>100</td>
+<td>13/24</td>
+<td>35 to 72 %</td>
+<td>20.0 / 20.0 / 20.0</td>
+</tr>
+<tr>
+<td>120</td>
+<td>7/24</td>
+<td>15 to 49 %</td>
+<td>20.0 / 20.0 / 20.0</td>
+</tr>
+<tr>
+<td>d3h6 (DRAGN 30, with fairing dCL, dCm)</td>
+<td>24/24</td>
+<td>86 to 100 %</td>
+<td>10.8 / 14.2 / 19.2</td>
+</tr>
+</tbody>
+</table></div><figure><img loading="lazy" src="../img/cache_gen_rc8_dash.png" alt="Six-DOF hold-and-land count against gear drag (24 draws per point, Wilson 95 % bars), with the fairings of section 11C.2 marked at their measured drag."><figcaption><span class="tag">FIG 11C.2</span> Six-DOF hold-and-land count against gear drag (24 draws per point, Wilson 95 % bars), with the fairings of section 11C.2 marked at their measured drag.<span class="src">sixdof_g/REPORT_RC8_SIXDOF.md section 3 and 7</span></figcaption></figure><p>Reading. The dash is flat to about +40 N and falls to 71 % at +85 N; failures above +40 N are the 20 s reheat limit expiring on thrust-limited draws (k_thrust over k_cd 0.92 to 0.98), not fuel volume: 5.15 and 5.40 kg change no counts. Flight levers do not help (a 300 m dive: 18 of 24 against 17; 9 km: 8 of 24, worse). Earlier light-off was the only lever; the earlier "cliff" at +50 N was an autopilot light-off at Mach 0.975. The rc8 document's earlier cliff model is superseded. The d3h6 booking (+4 lbf (20 N)) is deep inside the flat region, which is why the odds equal rc7's.</p><h2 id="11c-4-lift-and-moment-loss-from-the-fairing-open">11C.4 Lift and moment loss from the fairing (open)</h2><p>d3h6 reduces lift on the wing root. At Mach 1.05 the CFD gives CL -0.031 (about −170 N at 27.5 kPa and 0.20 m² reference, the thread note quoted −210 N on a different reference) and Cm +0.0062 nose-up about x 2.0066 m. The six-DOF dash with these increments is 24 of 24, trim alpha about 1.2° (0.6° without), canard 1.6° median against about 8° authority, trim drag +1 lbf (6 N). This is why the booking carries about 5 N of trim drag.</p><p>Low speed is the open item. An interim CFD at 126 kt (stowed fairing, alpha 6°) gives CL -0.0305 and Cm +0.0145, and at alpha 10° −0.0363 and +0.0223: the lift loss carries over and the nose-up moment is 2.3 to 3.6 times the Mach 1.05 value. If these increments apply, landing inside limits (140 kt concept, light turbulence, 1.0 kg) falls from 17 of 24 to 14 of 24, sink P90 rises from 1.06 to 2.78 m/s, and the flare needs retuning. Takeoff is not hurt (liftoff 119/122/124 kt P50/P90/P99 against 122/126/126 kt). The six-DOF flare retune and a landing-flare and CG check are gates for rc9 and are not in the booked odds. The CFD at low speed is for the stowed-gear fairing; the real increment with the wheel down is a different shape and is not known.</p><h2 id="11c-5-cad-part-set-and-structure">11C.5 CAD part set and structure</h2><p>The CAD thread switched the G.2 part set to d3h6 (PR 138): hardware as solids (tube MG-101, Ti rod MG-102, gland MG-111, strut MG-106, pedestal MG-119 and saddle MG-110, housing MG-105, pins), a 1.4 mm sandwich shell (591 cm² per side, 5 ribs per side), full interference pass over 202 parts, drawings and COTS register. It also corrected four defects of the rc6 set: left-hand moving gear parts never stowed, the hub knuckle fold not applied, the MG-114 doubler inside the skin sandwich, and a wheel pocket 4 mm short.</p><p>Fit of the stowed hardware to the shell inner surface (target at least 1.0 mm; sandwich takes 1.4 mm of the 2.4 mm margin to the outer surface): tube 1.06, bushings 1.55, hub, pawl, stop, rod, gland at least 3.3, wheel 0.89, strut 0.93, pedestal 0.58, housing 0.35 mm. Four items are under the 1.0 mm rule and are build-tolerance risks, not a drag number; the saddle and band lie outside the teardrop (0.3 to 1.5 mm proud) and no CFD has seen them (band ring booked +2 N). The 16 mm tube is tangent to the OML at its closest point (0.03 mm above), so it needs no skin slot, but it has zero margin; the strut MG-106 sits 0.46 mm below the OML at its pivot end and needs 0.5 mm relief.</p><p>Structure ruling (PR #124 section 9): the pivot axis is 7 mm over the skin (not 8), with R3 lug bosses on 4 mm pins (net-section margin +2.3 at the 696 N ultimate pivot resultant, edge distance only 0.75 D, so hole position and radius are held to ±0.1 mm and a 1.0 kN lug pull proof is added), a bonded 0.2 mm PTFE or Kapton wear strip 20 mm wide on the stowed path, uplock preload, hard-anodised 7075 tube; net mass +0.001 kg. Gear proof tests carried to the test plan: 830 N lateral proof at the axle, joint stiffness above 40 N/mm (47 to 52 N/mm calculated against 32 required), oval-tube buckling test T19 (the oval leg itself was dropped), 3-coupon wheel-well test, saddle band 10:1 ramp.</p><p>The CAD bill (23.209 kg) still carries rc6-era inputs elsewhere and is not reconciled; the rc8 bill above (revf.py, SSRC_REV=G2H) stays authoritative.</p><h2 id="11c-6-flight-code-requirements-added-by-rc8">11C.6 Flight-code requirements added by rc8</h2><p>From the six-DOF rc8 report and PR #134 (avionics_f/G2_RC8_SAS_REQUIREMENTS.md; thresholds are ASSUMED until the avionics bench and the six-DOF validation list are run):</p><div class="tblwrap"><div class="tag">TBL 11C.4</div><table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Why</th>
+<th>Result so far</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1 reheat light-off at Mach 0.95 and abort when the 20 s limit expires without Mach 1.02</td>
+<td>light-off at Mach 0.975 loses the dash above +40 N</td>
+<td>at +85 N, 18 of 24 hold and land at Mach 0.95, 9 of 24 at Mach 0.975</td>
+</tr>
+<tr>
+<td>R2 reheat flameout: abort to idle, glide home</td>
+<td>dry thrust at Mach 1.02 is 52 N below drag</td>
+<td>8 of 8 land with the rule, 1 of 8 without; touchdown offset up to 18 m on 3 of 8 (limit 12 m, not tuned)</td>
+</tr>
+<tr>
+<td>R3 dead-stick pattern for core loss at the dash</td>
+<td>guidance bleeds speed in the final turn and stalls 2.5 to 6 km short</td>
+<td><b>0 of 8 land today</b>; a purpose-built pattern is not designed; windmill drag ASSUMED</td>
+</tr>
+<tr>
+<td>R4 canard jam reconfiguration</td>
+<td>canard authority is the trim path</td>
+<td>dash-phase jam not simulated</td>
+</tr>
+</tbody>
+</table></div><p>The ECU must supply RPM, EGT, nozzle position and fuel flow to the flight computer for R1 to R3. No mass change.</p><h2 id="11c-7-cost-and-schedule-on-rc8">11C.7 Cost and schedule on rc8</h2><p>The cost model (PR #136, on the PR #114 model) prices the rc8 gear: P50 $305,329, P80 $340,438; end 2031-01-16 at P50 and 2032-01-09 at P80; the Boom attempt is flown in 29 % of runs and flown with MTOW under 25 kg in 27 to 28 %. Against rc7 that is about +$6k and +11 to 14 weeks (about 550 added person-hours for the fairing development, the revised leg and the proof tests). The flare retune hours are in the delta file (rc8_delta.json) as a separate case: removing them moves P50 by under $1k.</p><h2 id="11c-8-open-items-and-what-each-costs">11C.8 Open items and what each costs</h2><div class="tblwrap"><div class="tag">TBL 11C.5</div><table>
+<thead>
+<tr>
+<th>Open item</th>
+<th>Effect if it goes wrong</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Low-speed fairing lift and flare retune</td>
+<td>landing odds fall (14 of 24 vs 17 of 24 in the sim)</td>
+<td>interim CFD, six-DOF retune in progress</td>
+</tr>
+<tr>
+<td>Dead-stick pattern</td>
+<td>core loss at the dash is not survivable in simulation (0 of 8)</td>
+<td>not designed</td>
+</tr>
+<tr>
+<td>Net-body d3h6 and d3h6b CFD</td>
+<td>true drag between +12.6 and a higher net-body value; booking holds +20 N</td>
+<td>CFD queued</td>
+</tr>
+<tr>
+<td>Saddle, band and sub-1 mm hardware clearances</td>
+<td>build-tolerance risk, band ring +2 N booked</td>
+<td>no CFD</td>
+</tr>
+<tr>
+<td>Gear structure proofs (830 N lateral, 1.0 kN lug pull, 3-coupon well)</td>
+<td>gear mass or stiffness penalty</td>
+<td>tests not run</td>
+</tr>
+<tr>
+<td>GL engine variant (+0.305 kg, about −10 points of P(≤ 25 kg))</td>
+<td>mass odds</td>
+<td>unbooked</td>
+</tr>
+<tr>
+<td>MR1 duct skim leak coupon (+0.11 kg if it fails)</td>
+<td>mass odds</td>
+<td>unbooked</td>
+</tr>
+<tr>
+<td>Hollow Ti rod (−0.034 kg) and thin-ply shell (−0.019 kg)</td>
+<td>upside only</td>
+<td>unbooked</td>
+</tr>
+<tr>
+<td>Afterburner and engine rating gates (A and B)</td>
+<td>decides whether the candidate is real</td>
+<td>open, section 20</td>
+</tr>
+</tbody>
+</table></div><p>These items are mirrored in the risk register (section 21) and in the test plan (section 24).</p><h2>Related sections</h2><ul><li><a href="revg.html">Rev G.2 rc8 baseline candidate and history</a></li><li><a href="gear.html">Retractable landing gear, takeoff and landing</a></li><li><a href="sixdof.html">Six-DOF flight simulation on the P550 vehicle</a></li><li><a href="cost.html">Program cost and schedule for a team of three</a></li><li><a href="risks.html">Risk register and open issues</a></li></ul><footer><span class="wm" style="font-size:13px;color:var(--tx)">Benny</span><span>2026-12-23</span><span>SSRC-1 Rev G.2 rc8 baseline candidate · build 9cda083</span><span style="margin-left:auto"><a href="revg.html">← Rev G.2 rc8 baseline candidate and history</a> &nbsp; <a href="performance.html">Performance: thrust-to-drag at Mach 1.05, 8 to 9 km, and the dash probability →</a></span></footer></main></div><div id="lb"><img alt=""></div><script>const lb=document.getElementById('lb');document.querySelectorAll('figure img:not(.anim)').forEach(i=>i.onclick=()=>{lb.firstChild.src=i.src;lb.style.display='flex'});lb.onclick=()=>lb.style.display='none';
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')}));document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+const md=document.documentElement;const sm=localStorage.getItem('mode');if(sm)md.dataset.mode=sm;
+document.getElementById('mode').onclick=()=>{md.dataset.mode=md.dataset.mode=='light'?'dark':'light';localStorage.setItem('mode',md.dataset.mode)};</script></body></html>

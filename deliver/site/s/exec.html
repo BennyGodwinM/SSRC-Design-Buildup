@@ -41,7 +41,7 @@ input.q{width:100%;padding:9px 12px;border:1px solid var(--bd);border-radius:8px
 #lb{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;z-index:9;cursor:zoom-out}#lb img{max-width:95vw;max-height:94vh;background:#fff;border-radius:8px}
 .cite{font-size:.8em;vertical-align:super}.btn{display:inline-block;border:1px solid var(--bl);border-radius:99px;padding:3px 12px;margin:3px 8px 3px 0;font:12px 'IBM Plex Mono',monospace}
 @media(max-width:900px){.wrap{grid-template-columns:1fr}.side{display:none}}
-</style></head><body><nav class="top"><a class="wm" href="../index.html">Benny</a><a href="../index.html" class="">Master</a><a href="../matrix.html" class="">Requirements</a><a href="../figures.html" class="">Figures</a><a href="../status.html" class="">Stale &amp; open</a><a href="../report/report.html" class="">Report</a><a href="../decks.html" class="">Decks</a><a id="mode" href="#" style="cursor:pointer">◐</a></nav><div class="wrap"><aside class="side"><div class="g">Overview</div><a href="../s/exec.html" class="on">0 Executive status</a><a href="../s/overview.html" class="">1 Overview and honest status</a><a href="../s/requirements.html" class="">2 Requirements and compliance</a><a href="../s/references.html" class="">22 References</a><div class="g">Vehicle</div><a href="../s/config.html" class="">3 Configuration and parametric source</a><a href="../s/mass.html" class="">11 Mass, center of gravity and the 55 lb rule</a><a href="../s/revg.html" class="">11B Rev G.2 rc7 baseline candidate and history</a><div class="g">Aerodynamics</div><a href="../s/aero.html" class="">4 Aerodynamics model, theory and drag buildup</a><a href="../s/cfd.html" class="">5 CFD: OpenFOAM, VLM and DUST</a><div class="g">Propulsion</div><a href="../s/propulsion.html" class="">6 Propulsion: JetCat P550, ABM-1 R-lite reheat, 6 to 8 % rating and the bench-test gates</a><div class="g">Flight</div><a href="../s/sc.html" class="">7 Stability and control</a><a href="../s/sas.html" class="">8 Flight control and stability augmentation</a><a href="../s/performance.html" class="">12 Performance: thrust-to-drag at Mach 1.05, 8 to 9 km, and the dash probability</a><a href="../s/gear.html" class="">13 Retractable landing gear, takeoff and landing</a><a href="../s/sixdof.html" class="">16 Six-DOF flight simulation on the P550 vehicle</a><div class="g">Structures</div><a href="../s/structures.html" class="">9 Structures, joints and FEA</a><a href="../s/aeroelastics.html" class="">10 Aeroelasticity and flutter</a><div class="g">Systems</div><a href="../s/avionics.html" class="">14 Avionics, servos, power and FPV</a><a href="../s/fuel_thermal.html" class="">15 Fuel system and thermal: P550 with a separate reheat fuel circuit</a><div class="g">Program</div><a href="../s/cad.html" class="">17 CAD assembly and drawing set</a><a href="../s/manufacturing.html" class="">18 Manufacturing and build procedures</a><a href="../s/cost.html" class="">19 Program cost and schedule for a team of three</a><a href="../s/test.html" class="">20 Test programme and flight operations</a><a href="../s/risks.html" class="">21 Risk register and open issues</a><a href="../s/build.html" class="">23 Build and assembly procedures</a><a href="../s/assembly.html" class="">23A Whole-aircraft assembly sequence, weigh-as-you-build and mass properties</a><a href="../s/testplan.html" class="">24 Test procedures and flight test plan</a><a href="../s/flighttest.html" class="">24A Integrated test ladder, flight test plan and campaign risk</a><a href="../s/unconventional.html" class="">25 Studies behind Rev G.0 to G.2 rc7 and the open options (custom engine, altitude engines, high-altitude links, ABM-1)</a></aside><main class="main"><div class="tag">SECTION 0 · Overview · <span class="pill warn">DRAFT</span></div><h1>Executive status</h1><div class="rule"></div><div class="keys"><div><b>Rev G.2 rc7 (F.2 is the reference)</b><span>Baseline</span></div><div><b>51.0 lb (23.13 kg) (49.8 lb (22.60 kg))</b><span>MTOW bill, incl. C01 (ex-C01)</span></div><div><b>53.2 lb (24.15 kg) / 77 %</b><span>MTOW P50 / P(≤ 25 kg), policy growth</span></div><div><b>51.9 lb (23.55 kg) / 94 %</b><span>MTOW P50 / P(≤ 25 kg), audited growth</span></div><div><b>92 lbf (409 N) (+10 N tail carried)</b><span>Dash drag 8 km, Mach 1.05, booked</span></div><div><b>100 % (k 1.1: 98 %)</b><span>P(dash), 6 % rating, mid Reynolds</span></div><div><b>60 % / 72 %</b><span>Joint ex-fuel, policy / audited</span></div><div><b>54 % / 65 %</b><span>Per attempt incl. fuel adequacy 0.90, policy / audited</span></div></div><div class="status">Rev G.2 rc7 is a candidate, not a closed design. With every requirement kept (retractable wing-root gear, chute, FPV, COTS first, buildable in an amateur workshop) the bill is 51.0 lb (23.13 kg) including the contingency, with a 77 % chance of meeting 25 kg on the project growth policy and 94 % on the audited growth basis. Dash drag at Mach 1.05, 8 km is 92 lbf (409 N) booked from CAD jet-on 3-D Euler CFD (plus 10 N carried for the ABM-1 tail growth the CFD skin lacks); the dash criterion is met in 100 % of draws at k 1.0 (98 % at k 1.1). The joint with the mass rule and the burner rig priors (flame 0.85, wall 0.99, efficiency 0.92) is 60 % policy / 72 % audited, and 54 % / 65 % per attempt once fuel adequacy (prior 0.90) is included. The mass recovery since rc5 is mostly bookkeeping verified against datasheets and CAD (engine 5.0 kg, aft skin gauge), and one item can reverse it: if the P550 engine group is the GL variant (+0.305 kg) P(≤ 25 kg) falls by about 10 points. Two engine test gates (afterburner bench, 6 % rating) stand between the design and a flying aircraft; the landing CG sits 0.03 to 0.05 m aft of the neutral point, so the SAS is flight-critical. Revisions: rc7 for mass, CG, fuel and per-attempt odds; drag and dash on the rc5 CFD basis; subsystem detail rc6 to rc7; CAD is a G.2 part set (170 parts, 141 sheets) still being revised; cost priced on rc7 ($299k P50).</div><h2 id="0-1-what-is-supported-by-analysis">0.1 What is supported by analysis</h2><div class="tblwrap"><div class="tag">TBL 0.1</div><table>
+</style></head><body><nav class="top"><a class="wm" href="../index.html">Benny</a><a href="../index.html" class="">Master</a><a href="../matrix.html" class="">Requirements</a><a href="../figures.html" class="">Figures</a><a href="../status.html" class="">Stale &amp; open</a><a href="../report/report.html" class="">Report</a><a href="../decks.html" class="">Decks</a><a id="mode" href="#" style="cursor:pointer">◐</a></nav><div class="wrap"><aside class="side"><div class="g">Overview</div><a href="../s/exec.html" class="on">0 Executive status</a><a href="../s/overview.html" class="">1 Overview and honest status</a><a href="../s/requirements.html" class="">2 Requirements and compliance</a><a href="../s/references.html" class="">22 References</a><div class="g">Vehicle</div><a href="../s/config.html" class="">3 Configuration and parametric source</a><a href="../s/mass.html" class="">11 Mass, center of gravity and the 55 lb rule</a><a href="../s/revg.html" class="">11B Rev G.2 rc8 baseline candidate and history</a><a href="../s/rc8.html" class="">11C Rev G.2 rc8 main-gear stowage, odds and open items</a><div class="g">Aerodynamics</div><a href="../s/aero.html" class="">4 Aerodynamics model, theory and drag buildup</a><a href="../s/cfd.html" class="">5 CFD: OpenFOAM, VLM and DUST</a><div class="g">Propulsion</div><a href="../s/propulsion.html" class="">6 Propulsion: JetCat P550, ABM-1 R-lite reheat, 6 to 8 % rating and the bench-test gates</a><div class="g">Flight</div><a href="../s/sc.html" class="">7 Stability and control</a><a href="../s/sas.html" class="">8 Flight control and stability augmentation</a><a href="../s/performance.html" class="">12 Performance: thrust-to-drag at Mach 1.05, 8 to 9 km, and the dash probability</a><a href="../s/gear.html" class="">13 Retractable landing gear, takeoff and landing</a><a href="../s/sixdof.html" class="">16 Six-DOF flight simulation on the P550 vehicle</a><div class="g">Structures</div><a href="../s/structures.html" class="">9 Structures, joints and FEA</a><a href="../s/aeroelastics.html" class="">10 Aeroelasticity and flutter</a><div class="g">Systems</div><a href="../s/avionics.html" class="">14 Avionics, servos, power and FPV</a><a href="../s/fuel_thermal.html" class="">15 Fuel system and thermal: P550 with a separate reheat fuel circuit</a><div class="g">Program</div><a href="../s/cad.html" class="">17 CAD assembly and drawing set</a><a href="../s/manufacturing.html" class="">18 Manufacturing and build procedures</a><a href="../s/cost.html" class="">19 Program cost and schedule for a team of three</a><a href="../s/test.html" class="">20 Test programme and flight operations</a><a href="../s/risks.html" class="">21 Risk register and open issues</a><a href="../s/build.html" class="">23 Build and assembly procedures</a><a href="../s/assembly.html" class="">23A Whole-aircraft assembly sequence, weigh-as-you-build and mass properties</a><a href="../s/testplan.html" class="">24 Test procedures and flight test plan</a><a href="../s/flighttest.html" class="">24A Integrated test ladder, flight test plan and campaign risk</a><a href="../s/unconventional.html" class="">25 Studies behind Rev G.0 to G.2 rc7 and the open options (custom engine, altitude engines, high-altitude links, ABM-1)</a></aside><main class="main"><div class="tag">SECTION 0 · Overview · <span class="pill warn">DRAFT</span></div><h1>Executive status</h1><div class="rule"></div><div class="keys"><div><b>Rev G.2 rc8 (F.2 is the reference)</b><span>Baseline</span></div><div><b>51.1 lb (23.18 kg) (49.9 lb (22.65 kg))</b><span>MTOW bill, incl. C01 (ex-C01)</span></div><div><b>53.3 lb (24.19 kg) / 76 %</b><span>MTOW P50 / P(≤ 25 kg), policy growth</span></div><div><b>52.0 lb (23.59 kg) / 93 %</b><span>MTOW P50 / P(≤ 25 kg), audited growth</span></div><div><b>92 lbf (409 N) (+10 N tail carried) plus 4 lbf (20 N) for the d3h6 gear fairing (CFD 3 lbf (13 N))</b><span>Dash drag 8 km, Mach 1.05, booked</span></div><div><b>100 % (k 1.1: 98 %)</b><span>P(dash), 6 % rating, mid Reynolds</span></div><div><b>59 % / 72 %</b><span>Joint ex-fuel, policy / audited</span></div><div><b>53 % / 65 %</b><span>Per attempt incl. fuel adequacy 0.90, policy / audited</span></div></div><div class="status">Rev G.2 rc8 is a candidate, not a closed design. With every requirement kept (retractable wing-root gear, chute, FPV, COTS first, buildable in an amateur workshop) the bill is 51.1 lb (23.18 kg) including the contingency, with a 76 % chance of meeting 25 kg on the project growth policy and 93 % on the audited growth basis. Dash drag at Mach 1.05, 8 km is 92 lbf (409 N) booked from CAD jet-on 3-D Euler CFD (plus 10 N carried for the ABM-1 tail growth the CFD skin lacks); the dash criterion is met in 100 % of draws at k 1.0 (98 % at k 1.1). The joint with the mass rule and the burner rig priors (flame 0.85, wall 0.99, efficiency 0.92) is 59 % policy / 72 % audited, and 53 % / 65 % per attempt once fuel adequacy (prior 0.90) is included. The mass recovery since rc5 is mostly bookkeeping verified against datasheets and CAD (engine 5.0 kg, aft skin gauge), and one item can reverse it: if the P550 engine group is the GL variant (+0.305 kg) P(≤ 25 kg) falls by about 10 points. Two engine test gates (afterburner bench, 6 % rating) stand between the design and a flying aircraft; the landing CG sits 0.03 to 0.05 m aft of the neutral point, so the SAS is flight-critical. Revisions: rc7 for mass, CG, fuel and per-attempt odds; drag and dash on the rc5 CFD basis; subsystem detail rc6 to rc7; CAD is a G.2 part set (170 parts, 141 sheets) still being revised; cost priced on rc7 ($299k P50). Rev G.2 rc8 (final, 2026-12-23) differs from rc7 by the main-gear stowage: a wing-root teardrop fairing (d3h6) measured at +3 lbf (13 N) on the true skin and booked at +4 lbf (20 N); the odds are the same as rc7 to rounding, but the fairing also loses lift (section 11C), the low-speed flare retune is not done, and a dead-core dash failure has no landing pattern yet.</div><h2 id="0-1-what-is-supported-by-analysis">0.1 What is supported by analysis</h2><div class="tblwrap"><div class="tag">TBL 0.1</div><table>
 <thead>
 <tr>
 <th>Claim</th>
@@ -51,7 +51,7 @@ input.q{width:100%;padding:9px 12px;border:1px solid var(--bd);border-radius:8px
 </thead>
 <tbody>
 <tr>
-<td>Bill 51.0 lb (23.13 kg) incl. C01; P50 53.2 lb (24.15 kg) (policy) / 51.9 lb (23.55 kg) (audited)</td>
+<td>Bill 51.1 lb (23.18 kg) incl. C01; P50 53.3 lb (24.19 kg) (policy) / 52.0 lb (23.59 kg) (audited)</td>
 <td>bottom-up bill with verified recovery G23, Monte-Carlo with lumpy growth (section 11B.0)</td>
 <td>rc7</td>
 </tr>
@@ -66,9 +66,9 @@ input.q{width:100%;padding:9px 12px;border:1px solid var(--bd);border-radius:8px
 <td>rc2c to rc7</td>
 </tr>
 <tr>
-<td>Wing-root gear D3 with chute 4.2 lb (1.90 kg) booked; 140 kt minimal-flare landing, 22 of 24 runs inside limits at three CGs</td>
-<td>gear thread, six-DOF rc6 (sections 13, 16)</td>
-<td>rc6 / rc7</td>
+<td>Wing-root gear under the d3h6 teardrop fairing: +3 lbf (13 N) CFD on the true skin, booked +4 lbf (20 N); dash 24 of 24 with the fairing lift loss in the sim (trim drag 1 lbf (6 N)); gear plus chute 4.2 lb (1.90 kg) (rc7 booking, rebooked +0.025 kg in rc8)</td>
+<td>CFD ranking, CAD part set, six-DOF rc8 (sections 11C, 13, 16)</td>
+<td>rc8</td>
 </tr>
 <tr>
 <td>Fuel load 10.8 lb (4.90 kg) (light-air burn P90 4.31 kg + 0.45 kg reserve + 3 % unusable)</td>
@@ -119,6 +119,30 @@ input.q{width:100%;padding:9px 12px;border:1px solid var(--bd);border-radius:8px
 <td>+0.54 kg if CAD keeps 0.40 mm</td>
 <td>CAD re-gauge, shell test</td>
 <td>9, 17</td>
+</tr>
+<tr>
+<td>Fairing lift loss at landing speed: CL -0.0305, Cm +0.0145 at alpha 6° (126 kt, interim CFD); landing inside limits 14/24 against 17/24 without</td>
+<td>flare retune, landing and CG check, six-DOF rerun (not done: gate for rc9)</td>
+<td>11C, 16</td>
+<td></td>
+</tr>
+<tr>
+<td>Dead-core failure at the dash: 0 of 8 land with the current guidance (flameout abort-to-idle 8 of 8 land)</td>
+<td>purpose-built dead-stick pattern in flight code, six-DOF validation list (PR #134)</td>
+<td>8, 11C, 16</td>
+<td></td>
+</tr>
+<tr>
+<td>Gear structure: 830 N lateral proof at the axle, joint stiffness above 40 N/mm, 1.0 kN lug pull, pedestal 50 x 50 x 8, 3-coupon well test</td>
+<td>structure proof tests (T19 family, section 9)</td>
+<td>9, 11C</td>
+<td></td>
+</tr>
+<tr>
+<td>GL engine variant (+0.305 kg) and MR1 duct skim leak (+0.11 kg) are not in the bill; the CAD bill (23.209 kg) still carries rc6-era inputs</td>
+<td>weigh the engine; leak coupon; CAD bill reconciliation</td>
+<td>11, 11C, 17</td>
+<td></td>
 </tr>
 <tr>
 <td>Drag: nose and inlet band ±30 to 50 N, +10 N tail growth, gear D3 fairings</td>
@@ -218,7 +242,7 @@ input.q{width:100%;padding:9px 12px;border:1px solid var(--bd);border-radius:8px
 <tr>
 <td>8</td>
 <td>R04</td>
-<td>Drag above the rc7 booking (rerun on CAD skin with tail growth)</td>
+<td>Drag above the rc8 booking (rerun on CAD skin with tail growth)</td>
 <td>12</td>
 </tr>
 <tr>
@@ -234,7 +258,7 @@ input.q{width:100%;padding:9px 12px;border:1px solid var(--bd);border-radius:8px
 <td>12</td>
 </tr>
 </tbody>
-</table></div><p>The full register (28 risks) with mitigations, owners and evidence is section 21; the scores are judgement and await the project owner's review.</p><h2 id="0-4-dash-and-joint-cases">0.4 Dash and joint cases</h2><p>Dash probability cases (8 km, mid Reynolds, flame 0.85, wall 0.99, efficiency 0.92). The dash column comes from the rc5 drag sweep (k 1.00 is the rc7 headline file); the joint multiplies it by the rc7 mass probabilities.</p><div class="tblwrap"><div class="tag">TBL 0.4</div><table>
+</table></div><p>The full register (28 risks) with mitigations, owners and evidence is section 21; the scores are judgement and await the project owner's review.</p><h2 id="0-4-dash-and-joint-cases">0.4 Dash and joint cases</h2><p>Dash probability cases (8 km, mid Reynolds, flame 0.85, wall 0.99, efficiency 0.92). The dash column comes from the rc5 drag sweep (k 1.00 is the rc7 headline file); the joint multiplies it by the mass probabilities. The booked row is the rc8 figure (d3h6, +4 lbf (20 N) booked); the other rows come from the rc7 drag sweep files without the gear fairing and show sensitivity only.</p><div class="tblwrap"><div class="tag">TBL 0.4</div><table>
 <thead>
 <tr>
 <th>Case</th>
@@ -246,12 +270,12 @@ input.q{width:100%;padding:9px 12px;border:1px solid var(--bd);border-radius:8px
 <tr>
 <td>6 % rating, k 1.00 (booked)</td>
 <td>100 %</td>
-<td>60 % / 72 %</td>
+<td>59 % / 72 %</td>
 </tr>
 <tr>
 <td>6 % rating, k 1.10</td>
 <td>98 %</td>
-<td>59 % / 71 %</td>
+<td>58 % / 71 %</td>
 </tr>
 <tr>
 <td>6 % rating, k 1.24 (old chain clean, bound)</td>
@@ -266,10 +290,10 @@ input.q{width:100%;padding:9px 12px;border:1px solid var(--bd);border-radius:8px
 <tr>
 <td>R-lite, k 1.24</td>
 <td>93 %</td>
-<td>56 % / 68 %</td>
+<td>55 % / 67 %</td>
 </tr>
 </tbody>
-</table></div><p>Superseded: the rc2c to rc4 dash and joint tables (31 to 63 % dash) rested on a chain recalibrated to CFD that contained closed-base suction; they remain in sections 11B, 12 and others as labelled history.</p><h2 id="0-5-reading-guide">0.5 Reading guide</h2><p>Every section's banner names the revision its numbers come from. Sections marked "Rev F.2 reference" describe the P1000 design; "awaiting Rev G.2 rerun" sections carry Rev G.0 or G.1 results; sections that quote rc2c to rc4 dash figures say they are superseded. The status page lists every one. The package is published on GitHub Pages (project owner decision, 2026-12-22).</p><h2>Related sections</h2><ul><li><a href="overview.html">Overview and honest status</a></li><li><a href="revg.html">Rev G.2 rc7 baseline candidate and history</a></li><li><a href="performance.html">Performance: thrust-to-drag at Mach 1.05, 8 to 9 km, and the dash probability</a></li><li><a href="risks.html">Risk register and open issues</a></li></ul><footer><span class="wm" style="font-size:13px;color:var(--tx)">Benny</span><span>2026-12-22</span><span>SSRC-1 Rev G.2 rc7 baseline candidate · build ebe449c</span><span style="margin-left:auto"> &nbsp; <a href="overview.html">Overview and honest status →</a></span></footer></main></div><div id="lb"><img alt=""></div><script>const lb=document.getElementById('lb');document.querySelectorAll('figure img:not(.anim)').forEach(i=>i.onclick=()=>{lb.firstChild.src=i.src;lb.style.display='flex'});lb.onclick=()=>lb.style.display='none';
+</table></div><p>Superseded: the rc2c to rc4 dash and joint tables (31 to 63 % dash) rested on a chain recalibrated to CFD that contained closed-base suction; they remain in sections 11B, 12 and others as labelled history.</p><h2 id="0-5-reading-guide">0.5 Reading guide</h2><p>Every section's banner names the revision its numbers come from. Sections marked "Rev F.2 reference" describe the P1000 design; "awaiting Rev G.2 rerun" sections carry Rev G.0 or G.1 results; sections that quote rc2c to rc4 dash figures say they are superseded. The status page lists every one. The package is published on GitHub Pages (project owner decision, 2026-12-22).</p><h2>Related sections</h2><ul><li><a href="overview.html">Overview and honest status</a></li><li><a href="revg.html">Rev G.2 rc8 baseline candidate and history</a></li><li><a href="performance.html">Performance: thrust-to-drag at Mach 1.05, 8 to 9 km, and the dash probability</a></li><li><a href="risks.html">Risk register and open issues</a></li></ul><footer><span class="wm" style="font-size:13px;color:var(--tx)">Benny</span><span>2026-12-23</span><span>SSRC-1 Rev G.2 rc8 baseline candidate · build 9cda083</span><span style="margin-left:auto"> &nbsp; <a href="overview.html">Overview and honest status →</a></span></footer></main></div><div id="lb"><img alt=""></div><script>const lb=document.getElementById('lb');document.querySelectorAll('figure img:not(.anim)').forEach(i=>i.onclick=()=>{lb.firstChild.src=i.src;lb.style.display='flex'});lb.onclick=()=>lb.style.display='none';
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')}));document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
 const md=document.documentElement;const sm=localStorage.getItem('mode');if(sm)md.dataset.mode=sm;
 document.getElementById('mode').onclick=()=>{md.dataset.mode=md.dataset.mode=='light'?'dark':'light';localStorage.setItem('mode',md.dataset.mode)};</script></body></html>

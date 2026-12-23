@@ -118,8 +118,8 @@ GER-116R,"gear_d3 MG-116 oleo guide bushings x2, PTFE-lined bronze, spacing >= 0
 GER-116L,"gear_d3 MG-116 oleo guide bushings x2, PTFE-lined bronze, spacing >= 0.12 m (L)",COTS,PTFE-lined bronze flanged bushing 12 x 14 x 10 (family ASSUMED),bought; pressed in,,VENDOR,0.006,ENVELOPE
 GER-117R,"gear_d3 MG-117 well lower-skin doubler 12-ply UD-heavy x 2.03-2.14, y 0.06-0.18 (R)",CUSTOM,,"steel block (113) / CFRP laminate bonded to the skin (114, 117)",,AL7075,0.028,DEFINED
 GER-117L,"gear_d3 MG-117 well lower-skin doubler 12-ply UD-heavy x 2.03-2.14, y 0.06-0.18 (L)",CUSTOM,,"steel block (113) / CFRP laminate bonded to the skin (114, 117)",,AL7075,0.028,DEFINED
-GER-110R,"gear_d3 MG-110 Ti saddle (bonded, bolts secondary) (R)",CUSTOM,,"Ti-6Al-4V 1.0 mm sheet formed to the skin radius, job-shop waterjet then hand-formed",,AL7075,0.0304,DEFINED
-GER-110L,"gear_d3 MG-110 Ti saddle (bonded, bolts secondary) (L)",CUSTOM,,"Ti-6Al-4V 1.0 mm sheet formed to the skin radius, job-shop waterjet then hand-formed",,AL7075,0.0304,DEFINED
+GER-110R,"gear_d3 MG-110 Ti saddle (bonded, bolts secondary) (R)",CUSTOM,,"Ti-6Al-4V 1.0 mm sheet formed to the skin radius, job-shop waterjet then hand-formed",,AL7075,0.0346,DEFINED
+GER-110L,"gear_d3 MG-110 Ti saddle (bonded, bolts secondary) (L)",CUSTOM,,"Ti-6Al-4V 1.0 mm sheet formed to the skin radius, job-shop waterjet then hand-formed",,AL7075,0.0346,DEFINED
 GER-511,"Wheel-well bulge + leg cover R (CFRP 0.6 mm shell loft, 12.3 mm bulge)",CUSTOM,,"CFRP 0.6 mm in a printed mould, 5:1 ramps",,CFRP,0.038,DEFINED
 GER-512,"Wheel-well bulge + leg cover L (CFRP 0.6 mm shell loft, 12.3 mm bulge)",CUSTOM,,"CFRP 0.6 mm in a printed mould, 5:1 ramps",,CFRP,0.038,DEFINED
 GER-301,"Nose strut (CFRP tube 10 mm OD, pivot x 0.45 m)",CUSTOM,,CFRP tube + custom fork (leg folds aft),COTS 50 mm nose wheel + steering fork set (RC jet nose gear): evaluate,CFRP,0.0353,DERIVED

@@ -93,7 +93,9 @@ def build_mesh(g, sg, p=PAR6, F=None):
         for i in range(n):
             a_, b_ = k*n+i, k*n+(i+1) % n; Fc.append([ci, a_, b_] if flip else [ci, b_, a_])
     V = np.array(V)
-    m = trimesh.Trimesh(np.round(V, 4), np.array(Fc), process=False); m.merge_vertices(); m.update_faces(m.nondegenerate_faces()); m.remove_unreferenced_vertices(); m.fix_normals(); return m, Xs
+    m = trimesh.Trimesh(np.round(V, 4), np.array(Fc), process=False); m.merge_vertices(); m.update_faces(m.nondegenerate_faces()); m.remove_unreferenced_vertices(); m.fix_normals()
+    if m.volume < 0: m.invert()                                  # mirrored side came out with inverted winding (CFD found negative volume on the L STLs)
+    return m, Xs
 
 PH6 = dict(PAR6)                                        # d3h6: fore 6 deg, aft 4 deg, smoothing half-width 50 mm
 PH7 = dict(PAR6, kf=5.0, ka=4.0, L=0.06)                 # d3h7: fore cone 5 deg, smoothing half-width 60 mm, pivot axis 6.5 mm over the skin (set_axis 1.5 mm)

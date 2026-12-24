@@ -2,8 +2,8 @@
  "meta": {
   "title": "SSRC-1 Program Gantt",
   "subtitle": "RESTARTED 2026-12-21 20:00 PT (pause lifted early). Goal: full build-ready detailed design package, MTOW under 55 lb (25 kg) with plenty of margin. Supersonic RC plane for the Boom Supersonic prize (M>=1.0 for 5 s, two flights same day)",
-  "updated": "2026-12-23T14:30Z",
-  "status_date": "2026-12-23",
+  "updated": "2026-12-24T06:15Z",
+  "status_date": "2026-12-24",
   "repo": "https://github.com/BennyGodwinM/SSRC-Design-Buildup",
   "chief_engineer": "Benny",
   "units_note": "US customary with SI in parentheses where quoted in text. Dates after the status date are planning estimates, not commitments.",
@@ -1623,10 +1623,11 @@
    "pr": [
     80,
     132,
-    134
+    134,
+    145
    ],
    "deliverables": [],
-   "notes": "Wave 1, launched 2026-12-21 20:00 PT. Full six-DOF with SAS and Monte-Carlo on the Rev F baseline. Percent is a launch estimate, not measured. Dates are planning estimates. | 2026-12-21 20:50 PT: In progress. | 2026-12-21 22:03 PT: First pass done (PR #80); now on takeoff study. | 2026-12-21 23:00 PT: Six-DOF on F.2: early rotation gives liftoff 113-116 kt. Canard size to be revisited in Rev F.3. | 2026-12-21 23:56 PT: Six-DOF confirmed P1000 dash 98-100 % at 7-9 km and flew OPT-C to M1.05 at 9 km. Successor thread F23 started 07:46Z. | 2026-12-22 00:55 PT: Fuel Monte-Carlo done: tank P90 5.0 kg at 8 km. Landing and go-around work in progress. | 2026-12-22 02:00 PT: Fuel Monte-Carlo done (tank 5.0 kg at P90). Landing and go-around work in progress. | 2026-12-22 04:00 PT: Interim report done (/mnt/project-files/sixdof_g/): dash holds 9.5-10 s above Mach 1.02 with the 20 s burn at reduced drag; mission fuel 4.2-4.4 kg; liftoff P50 119 kt; touchdown P50 120 kt with a 14 deg limiter; landing Monte-Carlo 67 of 96 inside limits, guidance tuning under way. | 2026-12-22 05:07 PT: In progress: break-even, fuel Monte-Carlo, dorsal-rudder damping and landing reruns. | 2026-12-22 06:08 PT: On the CFD tables at CG 1.55 m, six-DOF lands at 120 kt P50 with 16 of 24 inside limits. Takeoff and ground-effect runs in progress. | 2026-12-22 09:00 PT: Liftoff 116 kt (113 kt with nose leg +60 mm). Landing retune and fuel Monte-Carlo in work: 13 of 24 landings inside limits. | 2026-12-22 10:00 PT: Rerunning landings with realistic SAS at CG 1.52 / 1.55 / 1.58 m. | 2026-12-22 11:00 PT: New landing concept: 23 of 24 inside limits in light turbulence with wind to 10 m/s; moderate turbulence 5 of 11 (operating limit). | 2026-12-22 14:00 PT: Successor thread \"Rerun flight simulation on rc6\" started. \"Fly high-altitude dash and return\" resolved. | 2026-12-22 14:50 PT: Six-DOF on rc6 running. | 2026-12-22 15:12 PT: Six-DOF on rc6 done: dash 59/60, landing 22/24 at all CGs. | 2026-12-22 16:15 PT: Six-DOF on rc7: 36/36 dash, 35/36 land at 4.90 kg; canard-jam landing 22/24. | 2026-12-22 17:20 PT: Fuel Monte-Carlo at +50 N drag: 5 of 24 flights run the 4.90 kg tank dry; +85 N running. | 2026-12-22 18:20 PT: Fuel MC (4.90 kg) shows a thrust-limited drag cliff: +10 N 24/24, +50 N 5 of 24 fail, +85 N 12 of 24 fail; the bar is about +25 N. Six-DOF rc6/rc7 rerun finished (PR #80 branch, 6a53528). | 2026-12-22 21:43 PT: Drag cliff is mostly an autopilot reheat light-off setting (M0.975); lighting at M0.90 recovers 3 of 4 at +85 N. Per attempt 39 % / 48 % on the pessimistic dash model. Rerun on rc8 and engine-out in work. | 2026-12-22 22:45 PT: Six-DOF with reheat light-off at M0.90 (the booked afterburner case): hold and land +25 N 24/24, +40 N 23/24, +85 N 17/24; the drag cliff moves to about +85-100 N. | 2026-12-22 23:45 PT: Six-DOF with reheat light-off at M0.90: hold and land 96-100 % up to +40 N, 71 % at +85 N, 29 % at +120 N. | 2026-12-23 00:46 PT: Six-DOF with reheat light-off at M0.90 holds and lands 96-100 % up to +40 N. In work: +55/+69/+100 N, light-off scan, takeoff and landing, engine-out. | 2026-12-23 01:48 PT: Abort and dead-stick variants: engine loss at the dash 0/8 land; reheat flameout 1/8 land with the current autopilot. New flight-code requirements: light-off at about M0.95. | 2026-12-23 02:50 PT: Running fuel-load sensitivity and abort variants. | 2026-12-23 06:15 PT: Six-DOF rc8 done (PR #132); flight-code requirements rc8 done (PR #134). Next: low-speed CFD of the fairing and flare retune, dead-stick pattern design.",
+   "notes": "Wave 1, launched 2026-12-21 20:00 PT. Full six-DOF with SAS and Monte-Carlo on the Rev F baseline. Percent is a launch estimate, not measured. Dates are planning estimates. | 2026-12-21 20:50 PT: In progress. | 2026-12-21 22:03 PT: First pass done (PR #80); now on takeoff study. | 2026-12-21 23:00 PT: Six-DOF on F.2: early rotation gives liftoff 113-116 kt. Canard size to be revisited in Rev F.3. | 2026-12-21 23:56 PT: Six-DOF confirmed P1000 dash 98-100 % at 7-9 km and flew OPT-C to M1.05 at 9 km. Successor thread F23 started 07:46Z. | 2026-12-22 00:55 PT: Fuel Monte-Carlo done: tank P90 5.0 kg at 8 km. Landing and go-around work in progress. | 2026-12-22 02:00 PT: Fuel Monte-Carlo done (tank 5.0 kg at P90). Landing and go-around work in progress. | 2026-12-22 04:00 PT: Interim report done (/mnt/project-files/sixdof_g/): dash holds 9.5-10 s above Mach 1.02 with the 20 s burn at reduced drag; mission fuel 4.2-4.4 kg; liftoff P50 119 kt; touchdown P50 120 kt with a 14 deg limiter; landing Monte-Carlo 67 of 96 inside limits, guidance tuning under way. | 2026-12-22 05:07 PT: In progress: break-even, fuel Monte-Carlo, dorsal-rudder damping and landing reruns. | 2026-12-22 06:08 PT: On the CFD tables at CG 1.55 m, six-DOF lands at 120 kt P50 with 16 of 24 inside limits. Takeoff and ground-effect runs in progress. | 2026-12-22 09:00 PT: Liftoff 116 kt (113 kt with nose leg +60 mm). Landing retune and fuel Monte-Carlo in work: 13 of 24 landings inside limits. | 2026-12-22 10:00 PT: Rerunning landings with realistic SAS at CG 1.52 / 1.55 / 1.58 m. | 2026-12-22 11:00 PT: New landing concept: 23 of 24 inside limits in light turbulence with wind to 10 m/s; moderate turbulence 5 of 11 (operating limit). | 2026-12-22 14:00 PT: Successor thread \"Rerun flight simulation on rc6\" started. \"Fly high-altitude dash and return\" resolved. | 2026-12-22 14:50 PT: Six-DOF on rc6 running. | 2026-12-22 15:12 PT: Six-DOF on rc6 done: dash 59/60, landing 22/24 at all CGs. | 2026-12-22 16:15 PT: Six-DOF on rc7: 36/36 dash, 35/36 land at 4.90 kg; canard-jam landing 22/24. | 2026-12-22 17:20 PT: Fuel Monte-Carlo at +50 N drag: 5 of 24 flights run the 4.90 kg tank dry; +85 N running. | 2026-12-22 18:20 PT: Fuel MC (4.90 kg) shows a thrust-limited drag cliff: +10 N 24/24, +50 N 5 of 24 fail, +85 N 12 of 24 fail; the bar is about +25 N. Six-DOF rc6/rc7 rerun finished (PR #80 branch, 6a53528). | 2026-12-22 21:43 PT: Drag cliff is mostly an autopilot reheat light-off setting (M0.975); lighting at M0.90 recovers 3 of 4 at +85 N. Per attempt 39 % / 48 % on the pessimistic dash model. Rerun on rc8 and engine-out in work. | 2026-12-22 22:45 PT: Six-DOF with reheat light-off at M0.90 (the booked afterburner case): hold and land +25 N 24/24, +40 N 23/24, +85 N 17/24; the drag cliff moves to about +85-100 N. | 2026-12-22 23:45 PT: Six-DOF with reheat light-off at M0.90: hold and land 96-100 % up to +40 N, 71 % at +85 N, 29 % at +120 N. | 2026-12-23 00:46 PT: Six-DOF with reheat light-off at M0.90 holds and lands 96-100 % up to +40 N. In work: +55/+69/+100 N, light-off scan, takeoff and landing, engine-out. | 2026-12-23 01:48 PT: Abort and dead-stick variants: engine loss at the dash 0/8 land; reheat flameout 1/8 land with the current autopilot. New flight-code requirements: light-off at about M0.95. | 2026-12-23 02:50 PT: Running fuel-load sensitivity and abort variants. | 2026-12-23 06:15 PT: Six-DOF rc8 done (PR #132); flight-code requirements rc8 done (PR #134). Next: low-speed CFD of the fairing and flare retune, dead-stick pattern design. | 2026-12-23 22:08 PT: Landing with the gear fairing: 5 deg trailing-edge-down elevon reflex on final and flare gives 41/48 landings in limits (draft PR #145); takeoff 118-122 kt; SAS requirement R5 added.",
    "risks": [
     "R01",
     "R35",
@@ -1833,7 +1834,7 @@
     118
    ],
    "deliverables": [],
-   "notes": "Benny 2026-12-21: deliverables in HTML with master and sub sections; NTRS-style NASA release for the detailed design; comprehensive slide deck split into sections if large; full detail including theory; plenty of pictures. Umbrella for F13-F15. Percent is an estimate. | 2026-12-21 22:40 PT: First draft in PR #87: 22 sections, 286-page report, 8 decks. Successor threads: \"Deepen design package sections\", \"Write flight test plan and assembly sequence\", \"Finish structure checks and build instructions\". | 2026-12-22 00:55 PT: Package regenerating on G.2 provisional. | 2026-12-22 02:00 PT: Package regenerated on provisional G.2 (PR #87). Successor to follow after G.2 final. \"Deepen design package sections\" thread resolved. | 2026-12-22 04:00 PT: Successor thread \"Regenerate design package on Rev G.2\" started (on PR #87). | 2026-12-22 05:07 PT: Package regenerated on G.2 rc4: draft PR #101, 29 sections, 496-page report, 8 decks. Not published; rc5 slots open. | 2026-12-22 06:08 PT: Package (PR #101) waits for rc5. | 2026-12-22 08:00 PT: Design package published to GitHub Pages at /design via PR #104 (Gantt page untouched). Rev G.2 rc5 content still to follow. | 2026-12-22 09:00 PT: Package republished on rc5 via PR #106. | 2026-12-22 15:12 PT: Package regeneration on rc7 requested. | 2026-12-22 16:15 PT: Package regenerated and live on rc7 (PR #118). | 2026-12-23 06:15 PT: Package regeneration on rc8 is next.",
+   "notes": "Benny 2026-12-21: deliverables in HTML with master and sub sections; NTRS-style NASA release for the detailed design; comprehensive slide deck split into sections if large; full detail including theory; plenty of pictures. Umbrella for F13-F15. Percent is an estimate. | 2026-12-21 22:40 PT: First draft in PR #87: 22 sections, 286-page report, 8 decks. Successor threads: \"Deepen design package sections\", \"Write flight test plan and assembly sequence\", \"Finish structure checks and build instructions\". | 2026-12-22 00:55 PT: Package regenerating on G.2 provisional. | 2026-12-22 02:00 PT: Package regenerated on provisional G.2 (PR #87). Successor to follow after G.2 final. \"Deepen design package sections\" thread resolved. | 2026-12-22 04:00 PT: Successor thread \"Regenerate design package on Rev G.2\" started (on PR #87). | 2026-12-22 05:07 PT: Package regenerated on G.2 rc4: draft PR #101, 29 sections, 496-page report, 8 decks. Not published; rc5 slots open. | 2026-12-22 06:08 PT: Package (PR #101) waits for rc5. | 2026-12-22 08:00 PT: Design package published to GitHub Pages at /design via PR #104 (Gantt page untouched). Rev G.2 rc5 content still to follow. | 2026-12-22 09:00 PT: Package republished on rc5 via PR #106. | 2026-12-22 15:12 PT: Package regeneration on rc7 requested. | 2026-12-22 16:15 PT: Package regenerated and live on rc7 (PR #118). | 2026-12-23 06:15 PT: Package regeneration on rc8 is next. | 2026-12-23 22:08 PT: A package thread is filling the pending landing values now.",
    "risks": []
   },
   {
@@ -2060,20 +2061,24 @@
    "id": "F28",
    "group": "g-revf",
    "name": "Low-speed CFD of the gear fairing, flare retune, dead-stick pattern",
-   "start": "2026-12-23",
+   "start": "2026-12-22",
    "end": "2027-01-09",
-   "percent": 0,
-   "status": "planned",
+   "percent": 40,
+   "status": "in-progress",
    "owner": "Claude (CFD and flight dynamics)",
    "deps": [
     "F01",
     "F07"
    ],
-   "pr": [],
+   "pr": [
+    144,
+    145
+   ],
    "deliverables": [],
-   "notes": "2026-12-23 06:15 PT: Next after rc8 final: low-speed CFD of the d3h6 fairing, flare retune in the six-DOF and dead-stick pattern design. Dates are planning estimates.",
+   "notes": "2026-12-23 06:15 PT: Next after rc8 final: low-speed CFD of the d3h6 fairing, flare retune in the six-DOF and dead-stick pattern design. Dates are planning estimates. | 2026-12-23 22:08 PT: rc8 low-speed CFD is final (PR #144). The landing shortfall from the gear fairing is recovered in six-DOF by a 5 deg trailing-edge-down elevon reflex on final and flare (draft PR #145): 41/48 landings in limits; takeoff 118-122 kt; SAS requirement R5 added. Open: servo/hinge load at 8 deg reflex, moderate turbulence still no-fly, dead-stick pattern design.",
    "risks": [
-    "R41"
+    "R41",
+    "R42"
    ]
   },
   {
@@ -3116,6 +3121,16 @@
     "F16",
     "P-WP10"
    ]
+  },
+  {
+   "id": "D57",
+   "date": "2026-12-23",
+   "text": "Landing shortfall from the gear fairing is recovered by a 5 deg trailing-edge-down elevon reflex on final and flare (41/48 in limits, draft PR #145); SAS requirement R5 added. rc8 low-speed CFD final (PR #144).",
+   "by": "Coordinator",
+   "tasks": [
+    "F28",
+    "F07"
+   ]
   }
  ],
  "risks": [
@@ -3446,6 +3461,14 @@
    "impact": "high",
    "detail": "Six-DOF abort and dead-stick variants: engine loss at the dash 0/8 land; reheat flameout 1/8 land with the current autopilot.",
    "mitigation": "New flight-code requirements (reheat light-off at about M0.95, flameout and engine-out handling); rerun in six-DOF."
+  },
+  {
+   "id": "R42",
+   "name": "Elevon reflex servo and hinge load at 8 deg; moderate turbulence no-fly",
+   "likelihood": "medium",
+   "impact": "medium",
+   "detail": "Landing recovery relies on a 5 deg trailing-edge-down elevon reflex on final and flare (41/48 in limits, PR #145). Servo and hinge load at 8 deg reflex not yet checked; moderate turbulence remains no-fly; dead-stick pattern not yet designed.",
+   "mitigation": "Check servo/hinge loads (avionics and structure); define operating limits in the flight test plan; design the dead-stick pattern (F28)."
   }
  ]
 }

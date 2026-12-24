@@ -72,3 +72,6 @@ Key: the rc7 "drag cliff" was light-off at M0.975 (BEST autopilot): use M_rh 0.9
 
 d3h6 (13:40Z): GEAR_DCL=-0.031 GEAR_DCM=0.0062 DRAGN=30: 24/24; GEAR_LS=1 applies the increments at all Mach (low-speed sanity: rc6_toff/rc6_land with RC6G=down CANLIM=15 NOSEDN=0.06). Landing sink P90 shifts 1.06 to 2.78 m/s. See report section 7.
 Low-speed d3h6 (15:15Z): GEAR_LSAL=1 (alpha-dependent dCL/dCm, interim CFD) with GEAR_DCL=-1 GEAR_DCM=-1 as dummies; GEAR_NOM=1 makes the SAS nominal model aware (no effect); `python3 -m ssrc.sixdof.rc8_land <tag> <n>` with RC8_LKW json overrides; env RC6G=down CANLIM=15 NOSEDN=0.06 FUEL0=4.9 FTURB=light WMAX=10 LANDFUEL=1.0. Results report section 8: no flare/speed retune recovers 35/48; next ideas: a_lim 13-14 with tail-scrape check, nose-down canard bias in the approach, fairing with lower dCm.
+
+## Landing recovery (thread "Recover landing with gear fairing", branch claude/project-thread-7ugj80)
+New env: GEAR_LSFIN=1 (final CFD increments), LS_KCL/LS_KCM scale, APPR_BIAS="canard_deg,elevon_deg" (final+flare only). Result: elevon reflex 5-8 deg TED gives 41/48 vs 28/48 as is vs 35/48 no fairing; limiter 13/14 and canard bias do nothing. See docs/revG/REV_G2_RC8_LANDING_RECOVERY.md.

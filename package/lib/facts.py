@@ -168,7 +168,7 @@ if PKG_REV == "G2":
     F["rc5.dash.k10.a.mid"] = ("lit:", "0.997", "pct", 0)   # six-DOF 24/24 at DRAGN 30; rc5 99.7 %
     F["rc5.joint.k10.a.mid.pol"] = ("lit:", "0.59", "pct", 0); F["rc5.joint.k10.a.mid.aud"] = ("lit:", "0.72", "pct", 0)
     F["rc8.gear_drag_cfd"] = ("lit:", "12.6", "N", 1); F["rc8.gear_drag_book"] = ("lit:", "20", "N", 0); F["rc8.trim_drag"] = ("lit:", "5.6", "N", 1)
-    F["rc8.dCL_m"] = ("lit:", "-0.031", "x", 3); F["rc8.dCm_m"] = ("lit:", "0.0062", "x", 4); F["rc8.dCL_ls"] = ("lit:", "-0.0305", "x", 4); F["rc8.dCm_ls"] = ("lit:", "0.0145", "x", 4)
+    F["rc8.dCL_m"] = ("lit:", "-0.031", "x", 3); F["rc8.dCm_m"] = ("lit:", "0.0062", "x", 4); F["rc8.dCL_ls"] = ("lit:", "-0.0279", "x", 4); F["rc8.dCm_ls"] = ("lit:", "0.0128", "x", 4); F["rc8.dCL_ls10"] = ("lit:", "-0.0308", "x", 4); F["rc8.dCm_ls10"] = ("lit:", "0.0195", "x", 4)
     F["rc8.cost_p50"] = ("lit:", "305", "x", 0); F["rc8.cost_p80"] = ("lit:", "340", "x", 0)
     for _c in ("a", "b"):
         for _r in ("none", "mid", "full"):

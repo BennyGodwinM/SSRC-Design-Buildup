@@ -1,4 +1,4 @@
-id,name,kg_rc8,kg_rc6_G2E,delta_kg,x_m
+id,name,kg_rc8_G2H,kg_rc6_G2E,delta_kg,x_m
 P01,"JetCat P1000-PRO turbojet incl. ECU, pumps, solenoids, filter, starter",5.0,5.4,-0.4,1.712
 P04,Engine-side relief valve and short fuel lines (filter counted in F03),0.038,0.038,0.0,1.542
 P05,Engine wiring (external),0.076,0.076,0.0,1.542
@@ -106,8 +106,9 @@ AM01,"Amateur-build allowance (DFM review, +0.3 kg net of structure levers)",0.3
 H01,"Hot-section increment over bill (pipe 0.3+0.2, blanket 0.09, midpoint)",0.0,0.1064,-0.1064,2.6
 P08,"Reheat module: liner, flameholder, spray bar, two-position nozzle, relight/controller",2.96,2.96,0.0,2.23
 Y95,Booked deltas A1+A2+S2+links (WEIGHT_TRACKER),0.232,0.232,0.0,1.2
-S40,Rev G.2 rc1 structure net delta vs G.0 (BUILD_STRUCTURE 10.8),0.13,0.13,0.0,1.0
+S40,Rev G.2 structure net delta (BUILD_STRUCTURE 10.7),-0.03,-0.03,0.0,1.0
 S41,Fuller aft body for ABM-1 (placeholder),0.015,0.05,-0.035,2.3
+S40#2,Rev G.2 rc1 structure net delta vs G.0 (BUILD_STRUCTURE 10.8),0.13,0.13,0.0,1.0
 S42,Gear correction vs G7 1.95 kg (1.94 kg booked),-0.01,-0.01,0.0,1.7
 Y97,Avionics firm set delta vs G.0 set (G2_AVIONICS_FIRM),-0.001,0.079,-0.08,0.4
 S43,"Up-fin root plug, 17 % scatter (BUILD_STRUCTURE 10.9)",0.12,0.12,0.0,1.0

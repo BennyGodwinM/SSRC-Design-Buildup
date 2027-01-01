@@ -5,7 +5,7 @@ US customary first where it matters, SI in parentheses; CAD tables in mm. Stacke
 | # | Ask | Result |
 |---|---|---|
 | 1 | PR 152 interference fixes | **Applied as geometry; the three pairs are gone from the list.** Blanket PRP-111 has a relief pocket under the doubler MG-114 (doubler grown 0.3 mm). Wing root rib WNG-131/231 is **notched** around the stowed wheel grown 1.0 mm (not moved to y 0.1426; the root rib is the fuselage attach rib, so structure must approve the remaining cap). Well doubler GER-117 clipped to y >= 0.0685 m; its mass falls 0.028 to 0.02485 kg each (-0.0063 kg pair, more than PR 152's 0.001 because the whole strip x 2.03-2.14 is removed). Inboard rim around the 56 mm cut-out is now 18.5 mm, not the 24 mm 6-ply rim: **structure to confirm.** Interference pairs 244 to 238. |
-| 2 | Lanyard, crank, stop, Ti fork | Drawn (sec 3), **with a finding: the 5 mm stroke lanyard does not work as specified.** Ti stub now has its integral fork not modelled still (lug and pedestal interface stay as PR 150). |
+| 2 | Lanyard, crank, stop, Ti fork | Drawn (sec 3), **with a finding: the 5 mm stroke lanyard does not work as specified.** The integral fork on the Ti stub is still not modelled (lug and pedestal interface stay as PR 150). |
 | 3 | Anchor pad | **Offset achieved: 0 mm along the 100 mm length (A at the centre), but A sits at the 42 mm edge across the width.** Reason below (sec 2). 120 x 42 does not fit. |
 | 4 | Drawings | Rerun, 191 sheets, no failures; GER-101S/T sheets now build (material key fix from PR 156). |
 | 5 | Part set and bill | Rebuilt. Gear group **1.617 kg** (was 1.597). **CAD-measured working bill 23.294 kg (51.35 lb)** (sec 4). |

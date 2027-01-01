@@ -1,0 +1,42 @@
+{
+ "Cd model x1.52 (PR 149/D3 1.9 N m at 150 kt)": {
+  "W_ext_140kt_J": 2.29,
+  "W_ret_J_no_aero": 1.02,
+  "Vmax_kt_7p4V_derated": 92.0,
+  "Vmax_kt_8p4V_derated": 96.0,
+  "Vmax_kt_7p4V_stall_lossless": 108.0
+ },
+ "raw Cd model x1.0": {
+  "W_ext_140kt_J": 1.46,
+  "W_ret_J_no_aero": 1.02,
+  "Vmax_kt_7p4V_derated": 113.0,
+  "Vmax_kt_8p4V_derated": 119.0,
+  "Vmax_kt_7p4V_stall_lossless": 133.0
+ },
+ "work_available_J": {
+  "derated_7p4V": 1.18,
+  "stall_lossless_7p4V": 1.63,
+  "derated_8p4V": 1.29
+ },
+ "candidate": {
+  "x": [
+   8.68995515887485,
+   5.935055375428167,
+   74.79435268204949,
+   0.6680936983390496,
+   8.246883058674507,
+   34.9104775717457,
+   1.0
+  ],
+  "R_min": 0.37,
+  "R_at_psi0": 0.66,
+  "R_mean_leg": 0.79,
+  "crank_range_deg": 101.4,
+  "cable_deg": 13.5,
+  "oop_sin": 0.42,
+  "worst_margin_ratio_140kt": 0.27,
+  "Vmax_kt_kaero1p52": 54.0,
+  "Vmax_kt_kaero1p0": 66.0,
+  "shell_clear_mm": 1.81
+ }
+}

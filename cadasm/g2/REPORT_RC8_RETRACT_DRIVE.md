@@ -45,3 +45,15 @@ Published: X10 Pro case **30 x 10 x 33.5 mm**, 25 g, 120 deg, 10.5 / 11.5 kgf cm
 2. No toggle-optimised design (clearance-first search); the energy bound makes that moot until sec 5 is decided.
 3. Three items from the structure thread (PR 149 sec 14) were not started: doubler notch distances (12 mm rule), stub fork lug merge >= 6 mm (s 0-16, 1.5 mm fillet, else web back +0.0022 kg pair), and the missing wing lower skin strip y 0.071-0.12 m (bill +0.02 kg pair).
 4. The load model (CdA, 0.30 kg leg, x1.52) is ASSUMED; a wind-tunnel or bench torque curve of the built leg is the fix (bench item: pull the leg through the stroke in a fan at 60-100 kt with a force gauge).
+
+## 8. Added-energy options, published data only (coordinator request 10:40Z)
+Need 2.9 J at 140 kt (x1.52 load) over the leg stroke, derated 0.72 (0.8 x 0.9).
+| Option | Data | Energy over leg stroke | Fits the 40 x 36 x 12 mm housing / 45 mm fairing | Mass pair vs X10 Pro | Verdict |
+|---|---|---|---|---|---|
+| One X10 Pro, Bowden on the same shaft (PR 161 base) | 1.03 N m, 120 deg | 1.18 J | yes | 0 | limit 92-113 kt |
+| One X10 Pro + dedicated Bowden servo (KST X12-508: 23 x 12 x 27.5 mm, 20 g, 0.51 N m at 7.4 V, +-50 deg, [spec](https://cdn.shopify.com/s/files/1/0759/8009/files/KST_X12-508_20210614.pdf)) | frees 29 deg | 1.55 J, 140 kt x1.52 needs 2.9 J: limit about 103 kt | second small bay needed | +0.040 | **not enough alone** |
+| Two X10 Pro on one arm, Bowden shared on one | 2 x 1.03 N m | 1.18 + 1.55 = 2.7 J: about 137 kt | second 30 x 10 x 33.5 bay not found in the 45 mm fairing | +0.050 + arm/gear | marginal at 140 kt; CAD to find the bay |
+| Two X10 Pro + X12-508 for the Bowden | | 3.1 J: 140 kt with 1.25 | two extra bays | +0.090 | enough, heavy |
+| One larger servo: KST X20-7.4-M-830 (40 x 20 x 40 mm, 80 g, 3.8 N m stall / 0.9 N m rated, +-100 deg, [spec](https://cdn.shopify.com/s/files/1/0570/1766/3541/files/X20-7.4-M-830.pdf)) | | more than 5 J | **no**: 20 mm thick vs a 12 mm housing, needs a blister (CFD change) | +0.110 | rejected |
+| KST X15-755X (35.5 x 15 x 32.5 mm, 9.0 kgf cm at 7.4 V) and X12-508 (0.51 N m) | lower torque than the X10 Pro | | | | rejected |
+**No single COTS servo within the 12 mm housing delivers more than the X10 Pro (1.03-1.13 N m);** the 10-12 mm class tops out there, and the next class (15 mm and above) is thicker than the housing. The only in-fairing route to 2.9 J is **two X10 Pro on the arm**, which depends on a second bay the current CAD does not have (fairing 45 mm wide at the cover). That bay search, the solids, and the pin/arm loads for the two-servo arm are **not done** (context used up); the solids and clearance checks in sec 7 still stand open. If no bay exists, the fallbacks left are the air-charged spring (ground cycling then needs outside help) or a gear-down speed limit, both of which the coordinator excluded; that would then be a decision for Benny (fairing blister for an X20-class servo).

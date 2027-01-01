@@ -33,6 +33,20 @@ def all_parts(c, timing=None):
                 if p.pid.startswith("WNG-%s11" % h) or p.pid.startswith("WNG-%s41" % h) or (p.pid.startswith("WNG-%s3" % h) and p.pid[-1] in "12"):
                     tgt = well if not p.pid.startswith("WNG-%s3" % h) else well.translate((0, 0, 0.030))   # ribs: notch full height
                     p.shape = p.shape.cut(tgt)
+    if c.isG2 and os.environ.get("G3_RC8") == "1" and os.environ.get("G3_FIXES", "1") == "1":   # PR 152 sec 5 interference fixes, applied as geometry (this thread, 2027-01-01)
+        def _grow(sh, g, axes=((1, 0, 0), (0, 1, 0), (0, 0, 1))):
+            r = sh
+            for a in axes:
+                for sgn in (-1, 1): r = r.union(sh.translate((a[0]*g*sgn, a[1]*g*sgn, a[2]*g*sgn)))
+            return r
+        byid = {p.pid: p for p in parts}
+        for sd in ("R", "L"):
+            dbl = byid["GER-114"+sd]; wh = byid["GER-104"+sd]; wd = byid["GER-117"+sd]; h = "1" if sd == "R" else "2"
+            byid["PRP-111"].shape = byid["PRP-111"].shape.cut(_grow(dbl.shape, 0.0003))                      # 1) blanket relief pocket under the 100 x 80 doubler, 0.3 mm gap
+            rib = byid["WNG-%s31" % h]; rib.shape = rib.shape.cut(_grow(wh.shape, 0.001, ((1, 0, 0), (0, 0, 1))))   # 2) notch the wing root rib around the stowed wheel + 1.0 mm (leaves a 2 mm class cap; structure to approve)
+            v0 = wd.volume(); y0 = 0.0685   # 3) clip the well doubler at the hot liner: keep |y| >= 0.0685 m
+            clip = cq.Workplane("XY").box(0.4, y0-0.0, 0.1).translate((2.085, (y0*0.5)*(1 if sd == "R" else -1), -0.02))
+            wd.shape = wd.shape.cut(clip); wd.mass_kg = wd.mass_kg*wd.volume()/v0
     if c.isG2 and getattr(c, "chute_cut", None) is not None:
         for p in parts:
             if p.pid.startswith("FUS-1"): p.shape = p.shape.cut(c.chute_cut)

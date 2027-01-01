@@ -9,7 +9,10 @@ def ring(ro, ri, s0, s1, le):
     V = lambda a: cq.Vector(*[float(t) for t in a]); L = s1-s0; o = cq.Solid.makeCylinder(ro, L, V(S.P+s0*le), V(le)); return o.cut(cq.Solid.makeCylinder(ri, L, V(S.P+s0*le), V(le)))
 def main():
     le = (S.We-S.P)/np.linalg.norm(S.We-S.P); d = os.path.join(S.OUT, "mech")
-    stub = ring(8.0, 6.5, 10.0, 80.0, le).fuse(ring(6.4, 5.3, 80.0, 105.0, le)).clean(); tube = ring(8.0, 6.5, 80.0, 275.0, le)
+    # v4 (structure PR 149 sec 11): stub 160 mm (s 10-170) + external Ti sleeve 17.6 OD x 14.8 ID s 170-195 (25 mm); 7075 tube end turned down to 14.6 OD (0.8 mm wall) over s 170-195, full 16 x 1.5 from s 195.
+    # Joint at s 195, not 150: a 17.6 mm sleeve at s 125-150 leaves only 0.5-1.0 mm to the shell (33.9 mm3 inside the 1 mm zone); from s 170 it is clear (0.0 mm3 at 1.0 mm). Sleeve ends 14 mm before the collar clamp (N at s 209).
+    SL0, SL1 = float(os.environ.get("STUB_SL0", 170.0)), float(os.environ.get("STUB_SL1", 195.0))
+    stub = ring(8.0, 6.5, 10.0, SL0, le).fuse(ring(8.8, 7.4, SL0, SL1, le)).clean(); tube = ring(8.0, 6.5, SL1, 275.0, le).fuse(ring(7.3, 6.5, SL0, SL1, le)).clean()
     cq.exporters.export(cq.Workplane("XY").add(stub), os.path.join(d, "MG-101S.step")); cq.exporters.export(cq.Workplane("XY").add(tube), os.path.join(d, "MG-101T.step"))
     old = cq.importers.importStep(os.path.join(d, "MG-101.step")).val().Volume()
     r = dict(stub_mm3=stub.Volume(), tube_mm3=tube.Volume(), old_tube_mm3=old, stub_kg=stub.Volume()*4.43e-6, tube_kg=tube.Volume()*2.81e-6, old_kg=old*2.81e-6)

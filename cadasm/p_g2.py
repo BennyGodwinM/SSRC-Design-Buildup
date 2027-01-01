@@ -25,7 +25,7 @@ def main_gear_rc8(c):
         pn = r["pn"]
         if pn in ("MG-108", "MG-109") or (pn == "MG-106" and os.environ.get("G3_BRACE3") == "1"): continue           # replaced by the shell doors below (cut from the shell)
         if pn == "MG-101" and os.environ.get("G3_STUB") == "1":
-            for nm, dn, mat, suf in (("MG-101S", 4.43e-6, "TI64", "Ti-6Al-4V root stub 70 mm, 16 OD x 13 bore, integral fork, 25 mm spigot lap (annealed bar; stub.json)"), ("MG-101T", 2.81e-6, "AL7075", "7075-T6 tube 16 x 1.5 from s 80 mm, bonded lap over the stub spigot")):
+            for nm, dn, mat, suf in (("MG-101S", 4.43e-6, "TI64", "Ti-6Al-4V root stub 160 mm s 10-170, 16 OD x 13 bore, integral fork, plus external sleeve 17.6 OD s 170-195 (annealed bar; stub.json)"), ("MG-101T", 2.81e-6, "AL7075", "7075-T6 tube 16 x 1.5 from s 195 mm, end turned down to 14.6 OD over s 170-195 bonded inside the sleeve")):
                 for sd in ("R", "L"):
                     sh = stow(_imp(os.path.join(G3, "mech", nm+".step")), "MG-101", sd); kg = sh.Volume()*dn; sh = cq.Workplane("XY").add(sh.scale(1.0/MM))
                     out.append(Part("GER-%s%s" % (nm[3:], sd), "rc8 gear %s %s (%s)" % (nm, suf, sd), "GER", sh, mat, mass_kg=kg, status="DEFINED", source="side-load PR 155 sec 7 via cadasm/g2/rc8/lock/stub_rc8.py", layup="hot-rated film adhesive lap, 0.1 mm bond line", tol="see sheet", bom="G-d3"))
@@ -36,16 +36,16 @@ def main_gear_rc8(c):
             out.append(Part("GER-%s%s" % (pn[3:], "" if pn == "MG-115" else sd), "rc8 gear %s %s%s" % (pn, r["description"][:70], "" if pn == "MG-115" else " (%s)" % sd), "GER", sh, "VENDOR" if cots else "AL7075",
                             mass_kg=m, status="ENVELOPE" if cots else "DEFINED", source="cadasm/g2 rc8 geard3_parts (structure PR #124 sec 1,7,8; REV_G2_RC8_GEAR.md); stowed pose with hub fold; sizes ASSUMED unless a part sheet says otherwise", layup=r["process_or_COTS_note"][:120], tol="see sheet", bom="G-d3"))
     if os.environ.get("G3_BRACE3") == "1":
-        BD = os.path.join(G3, "brace3"); dens = {"BRC-101": 2.81e-6, "BRC-102": 2.81e-6, "BRC-301": 2.81e-6, "BRC-302": 4.43e-6, "BRC-303": 4.43e-6, "BRC-304": 7.8e-6, "BRC-401": 7.8e-6, "BRC-501": 1.55e-6}
+        BD = os.path.join(G3, "brace3"); dens = {"BRC-101": 2.81e-6, "BRC-102": 2.81e-6, "BRC-301": 2.81e-6, "BRC-302": 4.43e-6, "BRC-303": 4.43e-6, "BRC-304": 7.8e-6, "BRC-401": 7.8e-6, "BRC-403": 2.81e-6, "BRC-404": 4.43e-6, "BRC-405": 4.43e-6, "BRC-501": 1.55e-6}
         names = {"BRC-101": "Brace link 1, 8 x 1 7075-T6 tube", "BRC-102": "Brace link 2, 8 x 1 7075-T6 tube", "BRC-201": "RBC SM4 rod end 14 deg (COTS)", "BRC-301": "Elbow fork on link 2", "BRC-302": "Anchor clevis (Ti, bonded to pad)", "BRC-303": "Collar clevis (Ti, clamped on the leg tube)",
-                 "BRC-304": "4 mm 17-4PH clevis pin", "BRC-401": "Bistable leaf spring (ASSUMED)", "BRC-501": "Brace anchor pad 100 x 42 mm 8-ply CFRP (equal area to structure's 70 x 60, fits inside the fairing)"}
+                 "BRC-304": "4 mm 17-4PH clevis pin", "BRC-401": "Bistable leaf spring (ASSUMED)", "BRC-403": "Unlock crank horn r12 on the retract servo + 2 mm pin (ASSUMED position, housing envelope only)", "BRC-404": "Elbow over-centre stop block (Ti, 4 x 3 x 2 mm)", "BRC-405": "Lanyard eyelet tab on link 1 at the elbow (Ti)", "BRC-501": "Brace anchor pad 100 x 42 mm 8-ply CFRP, A 0 mm off-centre along its length, at the 42 mm edge across it (fairing is 45 mm wide there)"}
         for fn in sorted(os.listdir(BD)):
-            if not fn.startswith("BRC-") or (not fn.endswith("_stowed_R.step") and not fn.startswith("BRC-501")): continue
+            if not fn.startswith("BRC-") or (not fn.endswith("_stowed_R.step") and not fn.startswith(("BRC-501", "BRC-403"))): continue
             pid = fn.split("_")[0]; key = pid[:7]; 
             for sd in ("R", "L"):
                 sh = _imp(os.path.join(BD, fn)); sh = sh.mirror("XZ") if sd == "L" else sh; vol = sh.Volume()
                 kg = 0.009 if key == "BRC-201" else vol*dens[key]; sh = cq.Workplane("XY").add(sh.scale(1.0/MM))
-                p = Part("GER-B%s%s" % (pid[4:], sd), names[key]+" %s (%s)" % (pid[7:], sd), "GER", sh, "VENDOR" if key == "BRC-201" else ("TI64" if key in ("BRC-302", "BRC-303") else "AL7075"), mass_kg=kg, status="ENVELOPE" if key == "BRC-201" else "DEFINED", source="cadasm/g2/rc8/lock/brace3_export.py (PR 154 down-lock: clevis + RBC SM4 at three joints, stowed pose)", layup="see REPORT_RC8_BRACE3.md", tol="see sheet", bom="G-d3"); out.append(p)
+                p = Part("GER-B%s%s" % (pid[4:], sd), names[key]+" %s (%s)" % (pid[7:], sd), "GER", sh, "VENDOR" if key == "BRC-201" else ("TI64" if key in ("BRC-302", "BRC-303", "BRC-404", "BRC-405") else "AL7075"), mass_kg=kg, status="ENVELOPE" if key == "BRC-201" else "DEFINED", source="cadasm/g2/rc8/lock/brace3_export.py (PR 154 down-lock: clevis + RBC SM4 at three joints, stowed pose)", layup="see REPORT_RC8_BRACE3.md", tol="see sheet", bom="G-d3"); out.append(p)
     def mesh_solid(fn):
         s = cq.importers.importStep(fn).val(); return cq.Workplane("XY").add(s.scale(1.0/MM))
     for sd in ("R", "L"):

@@ -78,3 +78,6 @@ New env: GEAR_LSFIN=1 (final CFD increments), LS_KCL/LS_KCM scale, APPR_BIAS="ca
 
 ## Dead-stick pattern (thread "Design dead-stick landing pattern", branch claude/project-thread-0pyajd, on the landing-recovery branch 7ugj80)
 ds phases in mission.py (`ds_lat`, `dubins_len`, P keys ds_*), harness rc8_deadstick.py, env WINDMILL_K scales windmill drag. Result: 24/24 land from the dash, 10/24 inside limits, touchdown scatter +-1.3 km. See docs/revG/REV_G2_RC8_DEADSTICK.md. Next: energy controller precision, moderate turbulence.
+
+## Dead-stick successor (2027-01-01, thread "Tighten dead-stick touchdown scatter")
+Result: 12/24 in limits (was 10/24), target 20/24 not met; scatter width 1.6 km (was 2.7 km); see docs/revG/REV_G2_RC8_DEADSTICK.md sec. 7. Defaults are in rc8_deadstick.py DSAP; run as before. Next levers: dead-stick a_lim 13-14 deg sweep, sink criterion vs gear stroke, re-aim 550 m, reconstruct the side-case start states (not recorded), turbulence flare.

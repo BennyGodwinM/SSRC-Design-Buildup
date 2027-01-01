@@ -27,9 +27,13 @@ Code: `structlight/proofs_rc8.py` -> `structlight/out/proofs_rc8.json` (reads th
 |---|---|---|---|
 | 79 N m (strut-credited) | -0.13 / +0.15 / +0.44 | +0.73 / +1.31 / +1.89 | +0.73 / +1.60 / +2.46 |
 | 127 N m (FE basis) | -0.46 / -0.28 / -0.10 | +0.08 / +0.44 / +0.80 | +0.08 / +0.62 / +1.15 |
-Ear spacing is not in any sheet I could find (ASSUMED 20-50 mm; the pedestal is 50 mm wide). **Recommendation: R5 bosses and at least 40 mm between ear centres** (MS +1.15 at 127 N m; bearing 265 MPa against Ti bearing allowables above 1,400 MPa; 4 mm steel pin shear 253 MPa, MS above +1). The R5 ear tops at 12 mm over the skin with the 7 mm axis, below the tube top (15 mm) and the drive housing (about 14 mm), so the fairing roof is not affected (CAD to confirm at the 0.13 mm shell clearance noted in PR #124). Mass +0.003 kg pair. Add to the lug pull proof: **apply the couple, not 1.0 kN**: coupon C, section 3.
+Ear spacing is not in any sheet I could find (ASSUMED 20-50 mm; the pedestal is 50 mm wide). **Recommendation: R5 bosses (revised 1.3a: 23 mm spacing, 5 mm ears, 6 mm pin)** (MS +1.15 at 127 N m; bearing 265 MPa against Ti bearing allowables above 1,400 MPa; 4 mm steel pin shear 253 MPa, MS above +1). The R5 ear tops at 12 mm over the skin with the 7 mm axis, below the tube top (15 mm) and the drive housing (about 14 mm), so the fairing roof is not affected (CAD to confirm at the 0.13 mm shell clearance noted in PR #124). Mass +0.003 kg pair. Add to the lug pull proof: **apply the couple, not 1.0 kN**: coupon C, section 3.
 
 **1.4 Build-ready proof (first leg, before first flight).** Fixture: leg, oleo, strut, latch and pedestal on a steel 193 mm (7.6 in) diameter tube stub with the pedestal at the flight angle (the wing-root coupons of section 3 carry the shell); wheel replaced by the axle stub; loads through a load cell and a cable at the contact point (0.025 m below the axle) using the components (x, y, z) in body axes. Steps: 25, 50, 67 % (limit) of ultimate, hold 10 s each, dial indicators at the axle (lateral and fore-aft), strain gauges on the tube at the node (0.21 m from the pivot) and at the pivot, and on the strut. Vector cases: V+S out (0, 257, 578) N, V+D (289, 0, 578) N, each to 100 %. **Pass:** no visible yield, permanent set at the axle after limit below 0.25 mm (0.01 in), latch holds, no unlock; at 100 % no failure for 3 s; tube stress from gauges within +-15 % of the numbers above. **Fail consequences:** tube gauge stress above 400 MPa at limit -> 18 x 1.5 tube (+0.014 kg pair, 1 mm deeper, the gear thread's +3 N question); strut buckling -> 10 x 1 strut (+0.008 kg pair, ASSUMED); lug or pin fail -> section 1.3 fixes.
+
+### 1.3a Revision (02:50Z): lug that fits in 23 mm ear spacing (CAD fit: R5 at 40 mm does not fit, limit about 23 mm)
+**The 40 mm / 4 mm pin recommendation above is withdrawn as the design: it also ignored pin bending.** A 4 mm pin with hub lugs beside the ears sees F x a, a = (ear t + hub t)/2: at 127 N m and w 40 mm the pin is at 1,516 MPa (MS -0.14), at w 23 mm 2,636 MPa. Code `structlight/lug_couple_rc8.py` (ff 1.15; ears Ti-6Al-4V Ftu 950, Kt 2.5; pin 17-4PH H1025 Ftu 1,070 MPa, bending form factor 1.4, both ASSUMED published values; hub lugs 3 mm).
+**Design that passes at w = 23 mm, inside the R5 envelope:** ears **R5, 5 mm thick** (was 3), pin **6 mm** 17-4PH H1025 (was 4 mm), hub lugs 3 mm adjacent to the ears, ear outer faces +-14 mm (ear thickness adds width, not height, so the gap of +1.15 mm at 23 mm is unchanged). At the FE-basis couple 127 N m (F 5.52 kN): ear net section 690 MPa, **MS +0.20**; bearing 184 MPa; pin bending 1,042 MPa, **MS +0.25**; pin shear 195 MPa, MS +1.85. At the strut-credited 79 N m: MS +0.92 / +1.01. Options: R5.5 ears give net MS +0.50 if CAD has 0.5 mm (R5.5 top is 0.5 mm higher); a 7 mm pin needs R6. Minimum spacing for the old 3 mm ears and 4 mm pin: does not pass at any w below 50 mm at 127 N m; 5 mm ears with a 6 mm pin pass (MS above +0.2) down to **about 20 mm**, so 23 mm has slack. Mass against the booked R3/3 mm/4 mm pin: ears +0.0014 kg, pin +0.0035 kg, hub lugs about +0.001 per leg: **+0.012 kg pair** (replaces the +0.003 figure above). Proof: coupon C pulls 1.5 x 5.52 kN through the fork; the pin is the first thing to instrument.
 
 ## 2. Gear joint stiffness
 Requirement 32 N/mm at the axle (gear thread; target above 40 for margin). Model results (`leg_stiff_rc8.py` with the 16 x 1.5 tube and 10 mm rod): cantilever 9.0 N/mm, **rigid strut 51.6, strut node 3 kN/mm 49.3, 1.5 kN/mm 47.1, 0.5 kN/mm 40.1**. Only **240 N/mm of strut-node stiffness** is needed for 32 N/mm and 500 N/mm for 40 N/mm. Contributors:
@@ -64,13 +68,13 @@ Without radiation credit the same petals reach 1,320-1,900 K. **Reading:** the m
 ## 7. Mass and risk summary against the 23.179 kg bill
 | Change | Trigger | kg (pair / airframe) |
 |---|---|---|
-| R5 lug bosses, 40 mm ear spacing | section 1.3 (recommended now) | +0.003 |
+| R5 ears 5 mm, 6 mm pin, 23 mm spacing | section 1.3a (recommended now) | +0.012 |
 | 18 x 1.5 tube | leg proof fails | +0.014 |
 | 18-ply well doubler | coupon A fails, or servo holds above 5.9 N m | +0.039 |
 | 120 x 100 saddle + 3-ply ring | coupon B or stiffness test fails | +0.050 |
 | MR1 inner film back | leak coupon fails | +0.113 |
 | Petals | test fails | 0 (burn time, not mass) |
-Recommended booking now: **+0.003 kg** (R5 bosses), bill 23.182 kg; contingency of the others is not booked. Worst case 23.384 kg. Rebooking is the owner's job; I changed no bill file.
+Recommended booking now: **+0.012 kg** (R5 5 mm ears, 6 mm pin, section 1.3a), bill 23.191 kg; contingency of the others is not booked. Worst case 23.384 kg. Rebooking is the owner's job; I changed no bill file.
 
 ## 8. What I did not do
 - The pedestal FE (PR #117/#124 deck) would not run: CalculiX 2.21 in this container rejects the shell mesh. The pedestal stiffness (section 2) is therefore a test item, not a number.

@@ -22,7 +22,7 @@ INL-108,"MR1 duct omega ring 5 at x=1.274 m (2-ply hat 8 mm flanges, 3 mm high, 
 PRP-101,JetCat P550-PRO-GH turbojet (envelope; mass per vendor),COTS,"JetCat P1000-PRO (F.2) / P550-PRO-GH (G.0), JetCat data sheet",bought engine; vendor mount holes,,VENDOR,5.4,ENVELOPE
 PRP-102,"Engine mount hat ring 1 at strap station x=1.582 m (Ti-6Al-4V 0.8 mm, depth 3.1 mm)",CUSTOM,,machined from 1 mm min Ti-6Al-4V plate by a job shop (DFM: not formable in-house),COTS Ti flange/ring blank (laser-cut plate) then lathe-finish: halves job-shop work,TI64,0.0508,DERIVED
 PRP-103,"Engine mount hat ring 2 at strap station x=1.672 m (Ti-6Al-4V 0.8 mm, depth 1.0 mm)",CUSTOM,,machined from 1 mm min Ti-6Al-4V plate by a job shop (DFM: not formable in-house),COTS Ti flange/ring blank (laser-cut plate) then lathe-finish: halves job-shop work,TI64,0.0489,DERIVED
-PRP-111,Casing blanket 4 mm + Ti foil 0.1 mm,COTS,"aerogel/ceramic blanket 4 mm, PN not in repo sources","cut and wrap, Ti foil 0.1 mm over",,BLANKET,0.1797,DERIVED
+PRP-111,Casing blanket 4 mm + Ti foil 0.1 mm,COTS,"aerogel/ceramic blanket 4 mm, PN not in repo sources","cut and wrap, Ti foil 0.1 mm over",,BLANKET,0.177,DERIVED
 PRP-121,Firewall / heat shield (Ti + ceramic),CUSTOM,,waterjet Ti 2 mm ring + ceramic felt,,TI64,0.0019,ENVELOPE
 FUL-101,Fuel bladder compartment 1 (0.20 mm TPU film),COTS,"made-to-order PU-coated nylon bladder, vendor not in sources",buy or commission (DFM F: impulse sealing an 8 mm annulus is unproven),,TPU,0.0796,DERIVED
 FUL-102,Fuel bladder compartment 2 (0.20 mm TPU film),COTS,"made-to-order PU-coated nylon bladder, vendor not in sources",buy or commission (DFM F: impulse sealing an 8 mm annulus is unproven),,TPU,0.0796,DERIVED
@@ -36,7 +36,7 @@ FUL-114,Compartment bulkhead / frame 4 (CFRP 0.4 mm),STOCK,,waterjet CFRP/foam s
 WNG-111,"Wing panel R skins, torsion box (upper+lower)",CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0471,DEFINED
 WNG-121,Wing R front (30 %c) spar web,CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0021,DEFINED
 WNG-122,Wing R rear / panel-nose (62 %c) spar web,CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0028,DEFINED
-WNG-131,Wing R rib 1 (y=0.120 m),CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0064,DEFINED
+WNG-131,Wing R rib 1 (y=0.120 m),CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0047,DEFINED
 WNG-132,Wing R rib 2 (y=0.132 m),CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0019,DEFINED
 WNG-133,Wing R rib 3 (y=0.202 m),CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0008,DEFINED
 WNG-134,Wing R rib 4 (y=0.214 m),CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0006,DEFINED
@@ -60,7 +60,7 @@ WNG-196,"Hinge 1 lug plate R 2 (8 ply CFRP, 25 x 12 x 1.0 mm, bonded to the hing
 WNG-211,"Wing panel L skins, torsion box (upper+lower)",CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0471,DEFINED
 WNG-221,Wing L front (30 %c) spar web,CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0021,DEFINED
 WNG-222,Wing L rear / panel-nose (62 %c) spar web,CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0028,DEFINED
-WNG-231,Wing L rib 1 (y=0.120 m),CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0064,DEFINED
+WNG-231,Wing L rib 1 (y=0.120 m),CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0047,DEFINED
 WNG-232,Wing L rib 2 (y=0.132 m),CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0019,DEFINED
 WNG-233,Wing L rib 3 (y=0.202 m),CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0008,DEFINED
 WNG-234,Wing L rib 4 (y=0.214 m),CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0006,DEFINED
@@ -110,22 +110,54 @@ GER-114L,"rc8 gear MG-114 pivot bond doubler (x 1.74 ring, 58 N.m + 578 N) (L)",
 GER-115,"rc8 gear MG-115 external belt band 360 deg, x 1.74, 1.2 x 25 mm (7075 or Ti; one per a",CUSTOM,,"7075 or Ti strip 0.8 x 20 mm rolled, spliced with a bonded lap and two rivets; flush in a 0.8 mm skin joggle",,AL7075,0.0844,DEFINED
 GER-116R,"rc8 gear MG-116 oleo guide bushings x2, PTFE-lined bronze, spacing >= 0.12 m (R)",COTS,PTFE-lined bronze flanged bushing 12 x 14 x 10 (family ASSUMED),bought; pressed in,,VENDOR,0.006,ENVELOPE
 GER-116L,"rc8 gear MG-116 oleo guide bushings x2, PTFE-lined bronze, spacing >= 0.12 m (L)",COTS,PTFE-lined bronze flanged bushing 12 x 14 x 10 (family ASSUMED),bought; pressed in,,VENDOR,0.006,ENVELOPE
-GER-117R,"rc8 gear MG-117 well lower-skin doubler 12-ply UD-heavy x 2.03-2.14, y 0.06-0.18, INSI (R)",CUSTOM,,"steel block (113) / CFRP laminate bonded to the skin (114, 117)",,AL7075,0.028,DEFINED
-GER-117L,"rc8 gear MG-117 well lower-skin doubler 12-ply UD-heavy x 2.03-2.14, y 0.06-0.18, INSI (L)",CUSTOM,,"steel block (113) / CFRP laminate bonded to the skin (114, 117)",,AL7075,0.028,DEFINED
+GER-117R,"rc8 gear MG-117 well lower-skin doubler 12-ply UD-heavy x 2.03-2.14, y 0.06-0.18, INSI (R)",CUSTOM,,"steel block (113) / CFRP laminate bonded to the skin (114, 117)",,AL7075,0.0249,DEFINED
+GER-117L,"rc8 gear MG-117 well lower-skin doubler 12-ply UD-heavy x 2.03-2.14, y 0.06-0.18, INSI (L)",CUSTOM,,"steel block (113) / CFRP laminate bonded to the skin (114, 117)",,AL7075,0.0249,DEFINED
 GER-110R,"rc8 gear MG-110 Ti saddle (bonded, bolts secondary) (R)",CUSTOM,,"Ti-6Al-4V 1.0 mm sheet formed to the skin radius, job-shop waterjet then hand-formed",,AL7075,0.0377,DEFINED
 GER-110L,"rc8 gear MG-110 Ti saddle (bonded, bolts secondary) (L)",CUSTOM,,"Ti-6Al-4V 1.0 mm sheet formed to the skin radius, job-shop waterjet then hand-formed",,AL7075,0.0377,DEFINED
-GER-101R,"rc8 gear MG-101 oleo outer tube 16x1.5 7075-T6 round, bore 13, 0.265 m (rc8, structure (R)",CUSTOM,,"rc8: 7075-T6 drawn tube 16 x 1.5 (bore 13, stock) and 10 mm Ti-6Al-4V rod, turned in a workshop; gland insert carries the rod seal; see D-RC8-GEAR-01",COTS 7075 tube stock; no COTS oleo found for 25 kg,AL7075,0.051,DEFINED
-GER-101L,"rc8 gear MG-101 oleo outer tube 16x1.5 7075-T6 round, bore 13, 0.265 m (rc8, structure (L)",CUSTOM,,"rc8: 7075-T6 drawn tube 16 x 1.5 (bore 13, stock) and 10 mm Ti-6Al-4V rod, turned in a workshop; gland insert carries the rod seal; see D-RC8-GEAR-01",COTS 7075 tube stock; no COTS oleo found for 25 kg,AL7075,0.051,DEFINED
+GER-101SR,"rc8 gear MG-101S Ti-6Al-4V root stub 160 mm s 10-170, 16 OD x 13 bore, integral fork, plus external sleeve 17.6 OD s 170-195 (annealed bar; stub.json) (R)",CUSTOM,,"rc8: 7075-T6 drawn tube 16 x 1.5 (bore 13, stock) and 10 mm Ti-6Al-4V rod, turned in a workshop; gland insert carries the rod seal; see D-RC8-GEAR-01",COTS 7075 tube stock; no COTS oleo found for 25 kg,TI64,0.0563,DEFINED
+GER-101SL,"rc8 gear MG-101S Ti-6Al-4V root stub 160 mm s 10-170, 16 OD x 13 bore, integral fork, plus external sleeve 17.6 OD s 170-195 (annealed bar; stub.json) (L)",CUSTOM,,"rc8: 7075-T6 drawn tube 16 x 1.5 (bore 13, stock) and 10 mm Ti-6Al-4V rod, turned in a workshop; gland insert carries the rod seal; see D-RC8-GEAR-01",COTS 7075 tube stock; no COTS oleo found for 25 kg,TI64,0.0563,DEFINED
+GER-101TR,"rc8 gear MG-101T 7075-T6 tube 16 x 1.5 from s 195 mm, end turned down to 14.6 OD over s 170-195 bonded inside the sleeve (R)",CUSTOM,,"rc8: 7075-T6 drawn tube 16 x 1.5 (bore 13, stock) and 10 mm Ti-6Al-4V rod, turned in a workshop; gland insert carries the rod seal; see D-RC8-GEAR-01",COTS 7075 tube stock; no COTS oleo found for 25 kg,AL7075,0.0178,DEFINED
+GER-101TL,"rc8 gear MG-101T 7075-T6 tube 16 x 1.5 from s 195 mm, end turned down to 14.6 OD over s 170-195 bonded inside the sleeve (L)",CUSTOM,,"rc8: 7075-T6 drawn tube 16 x 1.5 (bore 13, stock) and 10 mm Ti-6Al-4V rod, turned in a workshop; gland insert carries the rod seal; see D-RC8-GEAR-01",COTS 7075 tube stock; no COTS oleo found for 25 kg,AL7075,0.0178,DEFINED
 GER-102R,rc8 gear MG-102 oleo rod 10 mm solid Ti-6Al-4V (rc8) (R),CUSTOM,,"rc8: 7075-T6 drawn tube 16 x 1.5 (bore 13, stock) and 10 mm Ti-6Al-4V rod, turned in a workshop; gland insert carries the rod seal; see D-RC8-GEAR-01",COTS 7075 tube stock; no COTS oleo found for 25 kg,AL7075,0.026,DEFINED
 GER-102L,rc8 gear MG-102 oleo rod 10 mm solid Ti-6Al-4V (rc8) (L),CUSTOM,,"rc8: 7075-T6 drawn tube 16 x 1.5 (bore 13, stock) and 10 mm Ti-6Al-4V rod, turned in a workshop; gland insert carries the rod seal; see D-RC8-GEAR-01",COTS 7075 tube stock; no COTS oleo found for 25 kg,AL7075,0.026,DEFINED
 GER-111R,"rc8 gear MG-111 oleo internals: gland insert (tube end), piston band on the rod top, s (R)",CUSTOM,"COTS O-rings, PTFE band and Schrader-type valve (PN not in sources)",turned parts + COTS seals,,AL7075,0.055,DEFINED
 GER-111L,"rc8 gear MG-111 oleo internals: gland insert (tube end), piston band on the rod top, s (L)",CUSTOM,"COTS O-rings, PTFE band and Schrader-type valve (PN not in sources)",turned parts + COTS seals,,AL7075,0.055,DEFINED
-GER-106R,"rc8 gear MG-106 down-lock strut 8x1 + 7075 clevis (carries 830 N lateral, 1.2 kN axial (R)",CUSTOM,,"lathe/mill in a workshop: 7075-T6 tube 18 x 1.5 (stock), Ti-6Al-4V tube 12 x 1.5 (stock), 7075 knuckle block and down-lock strut; see sheet D-G2-GEAR-02",COTS tube stock; no COTS oleo found for 25 kg,AL7075,0.04,DEFINED
-GER-106L,"rc8 gear MG-106 down-lock strut 8x1 + 7075 clevis (carries 830 N lateral, 1.2 kN axial (L)",CUSTOM,,"lathe/mill in a workshop: 7075-T6 tube 18 x 1.5 (stock), Ti-6Al-4V tube 12 x 1.5 (stock), 7075 knuckle block and down-lock strut; see sheet D-G2-GEAR-02",COTS tube stock; no COTS oleo found for 25 kg,AL7075,0.04,DEFINED
-GER-118R,rc8 gear MG-118 pivot pin 4 mm A286/steel through the lug ears and the tube hub (rc8) (R),COTS,"4 mm hardened pin, ISO 2338 class (no SKU in sources)",bought; double shear,,VENDOR,0.002,ENVELOPE
-GER-118L,rc8 gear MG-118 pivot pin 4 mm A286/steel through the lug ears and the tube hub (rc8) (L),COTS,"4 mm hardened pin, ISO 2338 class (no SKU in sources)",bought; double shear,,VENDOR,0.002,ENVELOPE
-GER-119R,rc8 gear MG-119 pedestal U-channel walls 2 x 1 mm Ti-6Al-4V with lug bosses R3.0 x 3 m (R),CUSTOM,,"Ti-6Al-4V 1 mm sheet, two U-channel walls waterjet and formed, lug bosses R3 x 3 mm; bonded to the saddle MG-110",,AL7075,0.0042,DEFINED
-GER-119L,rc8 gear MG-119 pedestal U-channel walls 2 x 1 mm Ti-6Al-4V with lug bosses R3.0 x 3 m (L),CUSTOM,,"Ti-6Al-4V 1 mm sheet, two U-channel walls waterjet and formed, lug bosses R3 x 3 mm; bonded to the saddle MG-110",,AL7075,0.0042,DEFINED
+GER-118R,rc8 gear MG-118 pivot pin 6 mm 17-4PH H1025 through the 5 mm ears (23 mm centres) and  (R),COTS,"4 mm hardened pin, ISO 2338 class (no SKU in sources)",bought; double shear,,VENDOR,0.002,ENVELOPE
+GER-118L,rc8 gear MG-118 pivot pin 6 mm 17-4PH H1025 through the 5 mm ears (23 mm centres) and  (L),COTS,"4 mm hardened pin, ISO 2338 class (no SKU in sources)",bought; double shear,,VENDOR,0.002,ENVELOPE
+GER-119R,rc8 gear MG-119 pedestal U-channel walls 2 x 1 mm Ti-6Al-4V with lug ears R5 x 5 mm at (R),CUSTOM,,"Ti-6Al-4V 1 mm sheet, two U-channel walls waterjet and formed, lug bosses R3 x 3 mm; bonded to the saddle MG-110",,AL7075,0.0062,DEFINED
+GER-119L,rc8 gear MG-119 pedestal U-channel walls 2 x 1 mm Ti-6Al-4V with lug ears R5 x 5 mm at (L),CUSTOM,,"Ti-6Al-4V 1 mm sheet, two U-channel walls waterjet and formed, lug bosses R3 x 3 mm; bonded to the saddle MG-110",,AL7075,0.0062,DEFINED
+GER-B101R,"Brace link 1, 8 x 1 7075-T6 tube  (R)",CUSTOM,,unclassified,,AL7075,0.0091,DEFINED
+GER-B101L,"Brace link 1, 8 x 1 7075-T6 tube  (L)",CUSTOM,,unclassified,,AL7075,0.0091,DEFINED
+GER-B102R,"Brace link 2, 8 x 1 7075-T6 tube  (R)",CUSTOM,,unclassified,,AL7075,0.0034,DEFINED
+GER-B102L,"Brace link 2, 8 x 1 7075-T6 tube  (L)",CUSTOM,,unclassified,,AL7075,0.0034,DEFINED
+GER-B201AR,RBC SM4 rod end 14 deg (COTS) A (R),CUSTOM,,unclassified,,VENDOR,0.009,ENVELOPE
+GER-B201AL,RBC SM4 rod end 14 deg (COTS) A (L),CUSTOM,,unclassified,,VENDOR,0.009,ENVELOPE
+GER-B201ER,RBC SM4 rod end 14 deg (COTS) E (R),CUSTOM,,unclassified,,VENDOR,0.009,ENVELOPE
+GER-B201EL,RBC SM4 rod end 14 deg (COTS) E (L),CUSTOM,,unclassified,,VENDOR,0.009,ENVELOPE
+GER-B201NR,RBC SM4 rod end 14 deg (COTS) N (R),CUSTOM,,unclassified,,VENDOR,0.009,ENVELOPE
+GER-B201NL,RBC SM4 rod end 14 deg (COTS) N (L),CUSTOM,,unclassified,,VENDOR,0.009,ENVELOPE
+GER-B301R,Elbow fork on link 2  (R),CUSTOM,,unclassified,,AL7075,0.0017,DEFINED
+GER-B301L,Elbow fork on link 2  (L),CUSTOM,,unclassified,,AL7075,0.0017,DEFINED
+GER-B302R,"Anchor clevis (Ti, bonded to pad)  (R)",CUSTOM,,unclassified,,TI64,0.0043,DEFINED
+GER-B302L,"Anchor clevis (Ti, bonded to pad)  (L)",CUSTOM,,unclassified,,TI64,0.0043,DEFINED
+GER-B303R,"Collar clevis (Ti, clamped on the leg tube)  (R)",CUSTOM,,unclassified,,TI64,0.0034,DEFINED
+GER-B303L,"Collar clevis (Ti, clamped on the leg tube)  (L)",CUSTOM,,unclassified,,TI64,0.0034,DEFINED
+GER-B304AR,4 mm 17-4PH clevis pin A (R),CUSTOM,,unclassified,,AL7075,0.0014,DEFINED
+GER-B304AL,4 mm 17-4PH clevis pin A (L),CUSTOM,,unclassified,,AL7075,0.0014,DEFINED
+GER-B304ER,4 mm 17-4PH clevis pin E (R),CUSTOM,,unclassified,,AL7075,0.0014,DEFINED
+GER-B304EL,4 mm 17-4PH clevis pin E (L),CUSTOM,,unclassified,,AL7075,0.0014,DEFINED
+GER-B304NR,4 mm 17-4PH clevis pin N (R),CUSTOM,,unclassified,,AL7075,0.0014,DEFINED
+GER-B304NL,4 mm 17-4PH clevis pin N (L),CUSTOM,,unclassified,,AL7075,0.0014,DEFINED
+GER-B401R,Bistable leaf spring (ASSUMED)  (R),CUSTOM,,unclassified,,AL7075,0.0001,DEFINED
+GER-B401L,Bistable leaf spring (ASSUMED)  (L),CUSTOM,,unclassified,,AL7075,0.0001,DEFINED
+GER-B403R,"Unlock crank horn r12 on the retract servo + 2 mm pin (ASSUMED position, housing envelope only)  (R)",CUSTOM,,unclassified,,AL7075,0.0019,DEFINED
+GER-B403L,"Unlock crank horn r12 on the retract servo + 2 mm pin (ASSUMED position, housing envelope only)  (L)",CUSTOM,,unclassified,,AL7075,0.0019,DEFINED
+GER-B404R,"Elbow over-centre stop block (Ti, 4 x 3 x 2 mm)  (R)",CUSTOM,,unclassified,,TI64,0.0001,DEFINED
+GER-B404L,"Elbow over-centre stop block (Ti, 4 x 3 x 2 mm)  (L)",CUSTOM,,unclassified,,TI64,0.0001,DEFINED
+GER-B405R,Lanyard eyelet tab on link 1 at the elbow (Ti)  (R),CUSTOM,,unclassified,,TI64,0.0001,DEFINED
+GER-B405L,Lanyard eyelet tab on link 1 at the elbow (Ti)  (L),CUSTOM,,unclassified,,TI64,0.0001,DEFINED
+GER-B501R,"Brace anchor pad 100 x 42 mm 8-ply CFRP, A 0 mm off-centre along its length, at the 42 mm edge across it (fairing is 45 mm wide there)  (R)",CUSTOM,,unclassified,,AL7075,0.0065,DEFINED
+GER-B501L,"Brace anchor pad 100 x 42 mm 8-ply CFRP, A 0 mm off-centre along its length, at the 42 mm edge across it (fairing is 45 mm wide there)  (L)",CUSTOM,,unclassified,,AL7075,0.0065,DEFINED
 GER-511,"Gear fairing sandwich shell 1.4 mm (1 ply + 1 mm Rohacell 71 + 1 ply), exposed d3h6 OML, 8 mm bonded edge flange (flange mass included) (R)",CUSTOM,,"CFRP 1 ply + 1.0 mm Rohacell 71 + 1 ply sandwich 1.4 mm (0.51 kg/m2) in a printed mould, bonded edge flange; ribs 2-ply 0.5 mm; doors hinged, same sandwich; see D-RC8-SHELL-01",,CFRP,0.0391,DEFINED
 GER-531,"Wheel door 66 x 66 mm cut from the shell (sandwich 1.4 mm, hinged on the aft edge; replaces MG-108) (R)",CUSTOM,,"CFRP 1 ply + 1.0 mm Rohacell 71 + 1 ply sandwich 1.4 mm (0.51 kg/m2) in a printed mould, bonded edge flange; ribs 2-ply 0.5 mm; doors hinged, same sandwich; see D-RC8-SHELL-01",,CFRP,0.0026,DEFINED
 GER-541,Leg slot door cut from the shell along the swept 20 mm tube path (sandwich 1.4 mm; replaces MG-109) (R),CUSTOM,,"CFRP 1 ply + 1.0 mm Rohacell 71 + 1 ply sandwich 1.4 mm (0.51 kg/m2) in a printed mould, bonded edge flange; ribs 2-ply 0.5 mm; doors hinged, same sandwich; see D-RC8-SHELL-01",,CFRP,0.0029,DEFINED

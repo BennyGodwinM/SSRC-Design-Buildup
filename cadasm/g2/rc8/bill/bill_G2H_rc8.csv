@@ -1,0 +1,125 @@
+id,name,kg_rc8,kg_rc6_G2E,delta_kg,x_m
+P01,"JetCat P1000-PRO turbojet incl. ECU, pumps, solenoids, filter, starter",5.0,5.4,-0.4,1.712
+P04,Engine-side relief valve and short fuel lines (filter counted in F03),0.038,0.038,0.0,1.542
+P05,Engine wiring (external),0.076,0.076,0.0,1.542
+P06,Firewall / heat shield (Ti-foil + ceramic),0.228,0.228,0.0,1.9
+P07,"Nozzle shell (hollow Ti, MR2)",0.0,0.0,0.0,1.9
+F01,"Bladder bags, 4 compartments (0.20 mm TPU)",0.4813,0.5058,-0.0246,1.085
+F02,"Collector/hopper 0.25 L (PA12, vane, level pins)",0.06,0.06,0.0,1.156
+F03,"Feed line, filter, shutoff, fittings",0.1,0.1,0.0,1.285
+F04,"Vent, relief, ground fill and drain fittings",0.04,0.04,0.0,1.085
+F05,Fuel-level sensor + wiring,0.03,0.03,0.0,1.085
+F06,Compartment bulkheads/lids (CFRP 0.4 mm),0.08,0.08,0.0,1.085
+S01,Fuselage skin slice 1 (sandwich CFRP; Ti aft tube spread over slices),0.0373,0.0373,0.0,0.04
+S02,Fuselage skin slice 2 (sandwich CFRP; Ti aft tube spread over slices),0.0533,0.0533,0.0,0.232
+S03,Fuselage skin slice 3 (sandwich CFRP; Ti aft tube spread over slices),0.0595,0.0595,0.0,0.423
+S04,Fuselage skin slice 4 (sandwich CFRP; Ti aft tube spread over slices),0.0634,0.0634,0.0,0.615
+S05,Fuselage skin slice 5 (sandwich CFRP; Ti aft tube spread over slices),0.0712,0.0712,0.0,0.806
+S06,Fuselage skin slice 6 (sandwich CFRP; Ti aft tube spread over slices),0.079,0.079,0.0,0.998
+S07,Fuselage skin slice 7 (sandwich CFRP; Ti aft tube spread over slices),0.0868,0.0868,0.0,1.189
+S08,Fuselage skin slice 8 (sandwich CFRP; Ti aft tube spread over slices),0.0907,0.0907,0.0,1.381
+S09,Fuselage skin slice 9 (sandwich CFRP; Ti aft tube spread over slices),0.0989,0.0989,0.0,1.572
+S10,Fuselage skin slice 10 (sandwich CFRP; Ti aft tube spread over slices),0.0914,0.0914,0.0,1.764
+S11,Fuselage skin slice 11 (sandwich CFRP; Ti aft tube spread over slices),0.0736,0.0736,0.0,1.955
+S12,Fuselage skin slice 12 (sandwich CFRP; Ti aft tube spread over slices),0.0648,0.0648,0.0,2.147
+S13,Fuselage skin slice 13 (sandwich CFRP; Ti aft tube spread over slices),0.0561,0.0561,0.0,2.338
+S14,Fuselage skin slice 14 (sandwich CFRP; Ti aft tube spread over slices),0.0474,0.0474,0.0,2.53
+S15,Ring frame 1 (0.10 L),0.0164,0.0164,0.0,0.257
+S16,Ring frame 2 (0.25 L),0.0164,0.0164,0.0,0.642
+S17,Ring frame 3 (0.45 L),0.0164,0.0164,0.0,1.156
+S18,Ring frame 4 (0.62 L),0.0164,0.0164,0.0,1.593
+S19,Ring frame 5 (0.78 L),0.0164,0.0164,0.0,2.005
+S20,Ring frame 6 (0.90 L),0.0164,0.0164,0.0,2.313
+T01,Longerons,0.0927,0.0927,0.0,1.156
+T02,Engine mount rings x2 (Ti),0.1064,0.1064,0.0,1.684
+T03,Mount tabs / flexures,0.0456,0.0456,0.0,1.684
+T04,Hatches x3 incl. fasteners,0.125,0.125,0.0,1.156
+T05,Circumferential joints (24 of 96 flange bolts deleted per joints PR #41),0.095,0.095,0.0,1.413
+T06,Canard shaft bulkhead (Al 7075),0.06,0.06,0.0,0.704
+T08,Inlet lip ring (Al 7075),0.04,0.04,0.0,0.03
+T09,Ti radiation foil + purge hardware (wraps casing),0.0684,0.0684,0.0,1.684
+T10,Duct stiffening rings (duct stays 0.3 mm),0.0313,0.0313,0.0,0.642
+S21,"Inlet duct liner (integrated shell, MR1)",0.101,0.101,0.0,0.642
+S22,"Wing panels: skins, spar caps, webs, ribs, foam, 2 pivoting elevon panels per side (6-ply skin + root-to-fin 0-deg patch, CFRP over Rohacell 71)",0.3962,0.3962,0.0,2.101
+S23,Wing root bolts,0.0644,0.0644,0.0,1.964
+S24,"Wing root doublers, tip-fin fitting and patch (variant-b fins: 8 extra 0-deg plies, wing total 1.249 kg per PR #43)",0.189,0.189,0.0,1.964
+S33,Wing root frames (in fuselage),0.1968,0.1968,0.0,1.964
+S30,"Elevon pivot bearings, hinges, pins, horns and linkage (4 bearings per wing, 2 horns)",0.1127,0.1127,0.0,2.253
+S25,"Canard (all-moving, CFRP/foam) incl. shaft",0.2384,0.2384,0.0,0.729
+S35,"Tip fin up L (CFRP shell, caps, webs, rudder on up fins)",0.1678,0.1678,0.0,2.298
+S36,"Tip fin up R (CFRP shell, caps, webs, rudder on up fins)",0.1678,0.1678,0.0,2.298
+S37,"Tip fin down L (CFRP shell, caps, webs, rudder on up fins)",0.0611,0.0611,0.0,2.298
+S38,"Tip fin down R (CFRP shell, caps, webs, rudder on up fins)",0.0611,0.0611,0.0,2.298
+G01L,Main legs (carbon tube + lugs) L,0.0255,0.0255,0.0,1.67
+G01R,Main legs (carbon tube + lugs) R,0.0255,0.0255,0.0,1.67
+G02L,Main shock units / dampers L,0.0813,0.0813,0.0,1.67
+G02R,Main shock units / dampers R,0.0813,0.0813,0.0,1.67
+G03L,"Main wheels + tires, 3.9 in L",0.1138,0.1138,0.0,1.67
+G03R,"Main wheels + tires, 3.9 in R",0.1138,0.1138,0.0,1.67
+G04L,Main brakes (disc + caliper) L,0.0813,0.0813,0.0,1.67
+G04R,Main brakes (disc + caliper) R,0.0813,0.0813,0.0,1.67
+G05L,Main retract actuators L,0.113,0.113,0.0,1.67
+G05R,Main retract actuators R,0.113,0.113,0.0,1.67
+G06L,Main bay fairings and doors L,0.0681,0.0681,0.0,1.67
+G06R,Main bay fairings and doors R,0.0681,0.0681,0.0,1.67
+G07,Nose leg + wheel + steering servo,0.2879,0.2879,0.0,0.3
+G08,Nose retract actuator,0.113,0.113,0.0,0.3
+G09,Nose bay fairing and doors,0.0681,0.0681,0.0,0.3
+G10,Gear mount ring / bulkhead + lugs,0.2275,0.2275,0.0,1.67
+G11,"Gear wiring, sequence valve, battery share",0.0696,0.0696,0.0,1.285
+S32,"Fasteners, paint, sealant, potting",0.25,0.25,0.0,1.413
+Y01a,"Elevon servo inboard L, Volz DA 26 (28 V)",0.1107,0.1107,0.0,2.257
+Y01b,"Elevon servo outboard L, Volz DA 15-N-12",0.03,0.03,0.0,2.257
+Y02a,"Elevon servo inboard R, Volz DA 26",0.1107,0.1107,0.0,2.257
+Y02b,"Elevon servo outboard R, Volz DA 15-N-12",0.03,0.03,0.0,2.257
+Y04,"Canard actuator, Volz DA 26-30-5024",0.1107,0.1107,0.0,0.704
+Y05,"Horns, pushrods, hinges, canard shaft bearings",0.04,0.04,0.0,2.253
+Y10,Flight computer CubePilot Cube Orange+ + carrier,0.08,0.08,0.0,0.1
+Y12,GNSS Holybro H-RTK F9P Helical x2,0.015,0.015,0.0,0.2
+Y13,Air-data nodes x2 (STM32 + 2x MS5803),0.024,0.024,0.0,0.06
+Y14,Pitot-static probes x2 (stainless),0.05,0.05,0.0,0.03
+Y15,"ExpressLRS receivers x3 (2x 900 MHz, 1x 2.4 GHz)",0.013,0.013,0.0,0.5
+Y16,Antennas x3,0.024,0.024,0.0,2.55
+Y17,Flight-termination board,0.025,0.025,0.0,0.6
+Y18,DC-DC converters x2 (28 V to 5.3 V),0.004,0.004,0.0,0.45
+Y19,Power distribution board,0.035,0.035,0.0,0.45
+Y06,"Avionics packs x2, 7S1P Molicel P28A (0.351 kg each)",0.504,0.504,0.0,0.45
+Y23,Canard shaft angle sensor,0.005,0.005,0.0,0.704
+Y24,Independent CAN gyros,0.006,0.006,0.0,0.1
+Y07L,Elevon lead mass balance L (balanced-elevon option),0.044,0.044,0.0,2.233
+Y07R,Elevon lead mass balance R (balanced-elevon option),0.044,0.044,0.0,2.233
+J01,Belly hatch local face-ply patch (2-ply faces),0.0192,0.0192,0.0,1.156
+J02,Side hatch local face-ply patches x2 (3-ply faces),0.107,0.107,0.0,1.285
+J03,Hatch hoop bands (2.5 mm CFRP),0.0075,0.0075,0.0,1.234
+J04,Aft-tube lap collar (Ti 0.4 mm x 20 mm),0.0189,0.0189,0.0,2.295
+J05,BMI 4-ply lap doubler (70 mm),0.0167,0.0167,0.0,2.295
+J06,48 x M3 Ti bolts at the hot joint,0.0528,0.0528,0.0,2.295
+J07,Wing aft root stand-offs x4 (Ti post + polyimide break),0.0446,0.0446,0.0,2.405
+Y91,"Blow-in doors x4 (inlet, spring flaps, 2.2 in2 total)",0.04,0.04,0.0,0.086
+T91,"Tailpipe sleeve (10 mm blanket sleeve, option A) for 0.5 m tailpipe",0.0,0.0814,-0.0814,2.32
+Y20,Recovery parachute (brake/recovery) pack,0.1375,0.1375,0.0,2.486
+Y21,Parachute deployment hardware,0.0825,0.0825,0.0,2.366
+Y92,Wiring harness (avionics PR #78: 0.361 kg excludes engine power and gear wiring; ~0.015 overlap),0.34,0.34,0.0,1.2
+Y94,Avionics pod cut-out rim caps/end frames,0.0,0.12,-0.12,0.65
+Y90,Avionics pack upsized for engine ECU,0.2,0.2,0.0,0.45
+AM01,"Amateur-build allowance (DFM review, +0.3 kg net of structure levers)",0.3,0.3,0.0,1.2
+H01,"Hot-section increment over bill (pipe 0.3+0.2, blanket 0.09, midpoint)",0.0,0.1064,-0.1064,2.6
+P08,"Reheat module: liner, flameholder, spray bar, two-position nozzle, relight/controller",2.96,2.96,0.0,2.23
+Y95,Booked deltas A1+A2+S2+links (WEIGHT_TRACKER),0.232,0.232,0.0,1.2
+S40,Rev G.2 rc1 structure net delta vs G.0 (BUILD_STRUCTURE 10.8),0.13,0.13,0.0,1.0
+S41,Fuller aft body for ABM-1 (placeholder),0.015,0.05,-0.035,2.3
+S42,Gear correction vs G7 1.95 kg (1.94 kg booked),-0.01,-0.01,0.0,1.7
+Y97,Avionics firm set delta vs G.0 set (G2_AVIONICS_FIRM),-0.001,0.079,-0.08,0.4
+S43,"Up-fin root plug, 17 % scatter (BUILD_STRUCTURE 10.9)",0.12,0.12,0.0,1.0
+S44,"Layout B' fuselage +0.07 m (skin, frames, duct liner)",0.065,0.065,0.0,2.3
+S45,Nose reserve sump and pickup (B'),0.02,0.02,0.0,0.3
+S46,"Gear: nose leg +60 mm, main leg 0.35 m (gear thread 15:21Z)",0.02,0.02,0.0,1.0
+Y96,Avionics layout L increment,0.066,0.066,0.0,0.4
+S47,"Gear d2 vs rc5 gear+chute 1.96 kg, planning half of -0.28 kg (GEAR_D2)",-0.14,-0.14,0.0,1.75
+S48,"d2 wheel-well local doubler + root rib, midpoint of 0.04-0.11 kg (BUILD_STRUCTURE 10.15)",0.049,0.075,-0.026,1.9
+S49,"Up-fin patch: remove 24-ply (+0.104) and 40-ply plug (+0.12), rc6 aft-only 16-ply (BUILD_STRUCTURE 10.14)",-0.224,-0.224,0.0,2.25
+S50,Elevon servo foil heat shield (BUILD_STRUCTURE 10.14),0.01,0.01,0.0,2.2
+S52,Gear pivot saddle/pedestal/band/lug plates over booked (PR #117),0.16,0,0.16,1.74
+S53,"Gear d3h enclosing fairing and 16 mm round leg tubes and d3h6 sandwich shell +0.027 and Ti rod stack +0.029 over booked vs d3 (REV_G2_RC8_GEAR, CAD part set PR 138)",0.025,0,0.025,1.9
+U01,"Fuel (usable + 3 % unusable), bladder centred",4.9,5.15,-0.25,1.085
+C01,"Contingency (3 % of dry, legacy; positioned at dry CG)",0.5324,0.553,-0.0207,1.487

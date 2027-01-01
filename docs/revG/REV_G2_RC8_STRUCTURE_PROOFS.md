@@ -81,3 +81,17 @@ Recommended booking now: **+0.012 kg** (R5 5 mm ears, 6 mm pin, section 1.3a), b
 - LC5 and the well FE were not re-run (`wellfe.py` is not in the repository); the servo result is linear scaling of the reported FI.
 - Ear spacing, strut line of action and the retract-axis direction on d3h6 are ASSUMED (d3 kinematics).
 - Petal model is a lumped wall, not a nozzle thermal model; w is R3's factor, unverified.
+
+## 9. Flush band groove and saddle apron (CAD PR 151, added 03:50Z; `structlight/flush_check_rc8.py`)
+Geometry from `REPORT_RC8_FLUSH.md`: 1.48 mm sandwich (0.24 ply + 1.0 mm Rohacell 71 + 0.24 ply, ASSUMED layup), groove 0.8 mm deep and 41.5 mm wide (33.5 mm floor, 11 degree walls) removing the outer ply and 0.56 mm of core, 0.68 mm left (0.44 mm core + inner ply); band 7075 29.9 mm2 (was 30.0); saddle outer zones as 0.8 mm Ti apron. The FE skin in PR 117/124 is a single 0.375 mm [45/-45/0] shell, not this sandwich, so the margins below are hand checks on top of those results.
+| Check | Result | Verdict |
+|---|---|---|
+| Axial net section of the inner ply (bending 34 MPa on the FE skin, N 12.8 N/mm, 0.24 ply, E 45 GPa ASSUMED) | 1,181 microstrain against the 4,180 criterion: **MS +2.5** | passes |
+| Hoop: band replaces the removed outer ply | band EA 2.1 MN against 0.45 MN of the removed ply (4.8 x) | passes |
+| Where the FE skin peaks (FI 0.55 / 0.68 at x 1.792, doubler edge) | groove spans x 1.719-1.761: 31 mm away, **unchanged** | passes |
+| Doubler at the groove edge (DBL peak FI 0.41 / 0.47 at x 1.7655, 4.5 mm from the edge), if the outer ply is taken from the 9-ply laminate (x 1.27) | FI 0.52 / 0.60: **MS +0.92 / +0.68** | passes |
+| Wrinkling of the inner ply on the 0.44 mm core (0.5 knock-down) | 230 MPa against 53 MPa: MS +3.3 | passes |
+| Band ring section: I falls from 3.6 to 1.8 mm4 (wider, thinner) | band attracts less ovalisation moment; the shell carries slightly more (not re-run, FE not available) | watch |
+| **Band on the 0.44 mm Rohacell floor, at the FE peak band stress** (337 MPa x 29.9 mm2 = 10.1 kN; radial pressure T/(R b) = 3.0 MPa vs Rohacell 71 compression about 1.7 MPa; band wrinkling 269 MPa) | crush MS **-0.44**, wrinkling MS **-0.20** at the peak node | **not proven** |
+| Band hoop capacity (Ftu 520 MPa) | 15.5 kN against 10.1 kN peak: MS +0.54 | passes |
+The last rows are a bound (peak node value applied all round); the old 25 mm band on the outer ply at the same tension gave 4.5 MPa, so the old design had the same exposure unchecked, and the groove is not worse. **Verdict: skin net section, buckling, bond and hoop path are acceptable; the groove is acceptable if the floor under the band is not bare 0.44 mm foam.** Recommendation: **solid floor under the band, a 0.44 mm syntactic film or CFRP ply in place of the core (9.2 cm3): +0.006 kg (syntactic, 0.7 g/cc, ASSUMED) or +0.014 kg (CFRP)**, carried as a contingency until coupon B (section 3) includes the grooved band on foam: **pass** = no crush, wrinkle or debond at 1.5 x ultimate with the band gauged; a pass on foam removes the +0.006 kg. Apron: Ti 0.8 mm outer zones see the plate's 0.07 MPa average bearing (578 N over 8,000 mm2); the singular edge stays a coupon B item; the edge now sits where the skin is 0.24 mm thinner, so the coupon must include one apron edge. Mass: CAD's +0.0017 kg stands; with the recommended floor +0.006 kg more. Suggested bill: 23.191 (section 7) + 0.002 + 0.006 = **23.199 kg** (51.15 lb), if the floor is adopted.

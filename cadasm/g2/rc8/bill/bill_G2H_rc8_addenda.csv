@@ -1,0 +1,6 @@
+id,item,kg,status,source
+A1,Lug R5 ears 5 mm / 23 mm spacing / 6 mm pin (pair),0.012,booked by structure (PR 149 sec 1.3a),PR 149
+A2,Flush band groove 0.8 mm and saddle apron (net),0.002,CAD quantified (REPORT_RC8_FLUSH.md),PR 151
+A3,Band groove floor: solid 0.44 mm syntactic film in place of bare Rohacell; outer ply at groove edge from the doubler laminate,0.006,adopted by coordinator 03:38Z after structure PR 149 sec 9,relay
+B1,Folding brace MG-106 (2 links 8x1 0.0153 kg + 2 gimbal/spherical ends + elbow hinge/stop + unlock link) vs 0.040 booked,0.007,ESTIMATE not booked (ends 0.012 and hinge/stop/unlock 0.008 assumed),this report
+B2,Brace anchor pad: saddle extension to x 1.85 m with a lug (40 x 40 mm Ti 1 mm + bond),0.012,ESTIMATE not booked (structure to size; 970 N at the pad),this report

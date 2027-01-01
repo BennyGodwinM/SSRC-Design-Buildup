@@ -1,0 +1,34 @@
+{
+ "anchor link1 (body frame)": {
+  "max_swing_from_first_deg": 128.4,
+  "bare_ball_half_cone_deg": 64.2,
+  "hinge_plus_ball_out_of_plane_deg": 3.0,
+  "hinge_axis": [
+   -0.052,
+   0.869,
+   0.492
+  ]
+ },
+ "collar link2 (leg frame)": {
+  "max_swing_from_first_deg": 133.0,
+  "bare_ball_half_cone_deg": 66.5,
+  "hinge_plus_ball_out_of_plane_deg": 2.4,
+  "hinge_axis": [
+   0.476,
+   0.877,
+   0.064
+  ]
+ },
+ "elbow link2 dir in link1 frame": {
+  "hinge_plus_ball_out_of_plane_deg": 10.2,
+  "bolt_axis_in_link1_frame": [
+   0.167,
+   -0.85,
+   0.499
+  ],
+  "fold_angle_range_deg": [
+   177.8,
+   24.1
+  ]
+ }
+}

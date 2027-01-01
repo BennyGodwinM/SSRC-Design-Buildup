@@ -27,3 +27,16 @@ def doubler(c, sg, ts=0.00075, t=0.0016, x0=2.03, x1=2.14, y0=0.0740, y1=0.175, 
     w = w.intersect(cq.Workplane("XY").polyline(poly).close().extrude(0.05).translate((0, 0, -0.03)))
     if sg < 0: w = w.mirror("XZ")
     return w
+
+
+def padup(c, sg, r1=0.0400, az0=135.0, az1=240.0, t=0.00075, ts=0.00075+0.0016):
+    """Local 6-ply pad-up (0.75 mm) on the inner face of the doubler over the front sector of the well rim (structure PR 149 sec 14.1: GER-102/103/107 notches come within 12 mm of the well edge, 0.0 / 0.0 / 9.8 mm; CAD report REPORT_RC8_STRUCTURE_FIXES.md).
+    Annular sector r 28-40 mm, azimuth az0-az1 deg (0 = +x, 90 = +y, so 180 deg = forward of the well), on top of the doubler; the caller cuts it around the hardware, ribs and flanges."""
+    base = doubler(c, 1, ts=ts, t=t)
+    ring = cq.Workplane("XY").circle(r1).circle(0.028).extrude(0.05).translate((2.085, 0.115, -0.03))
+    ang = np.radians(np.linspace(az0, az1, 15)); R0 = 0.06
+    poly = [(2.085, 0.115)]+[(2.085+R0*np.cos(a), 0.115+R0*np.sin(a)) for a in ang]
+    wedge = cq.Workplane("XY").polyline(poly).close().extrude(0.05).translate((0, 0, -0.03))
+    w = base.intersect(ring).intersect(wedge)
+    if sg < 0: w = w.mirror("XZ")
+    return w

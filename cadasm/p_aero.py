@@ -1,4 +1,5 @@
 """Wing (torsion box, foam, ribs, spars, pivoting elevon panels), canard, tip fins. Geometry from Ctx (master surfaces + wingstruct layups)."""
+import os
 import numpy as np, cadquery as cq
 from .geo import Part, section_pts, loft_y, web_plate, mirror_y, MATS
 
@@ -37,6 +38,12 @@ def wing(c):
         core = cq.Workplane("XY").add(cs)
         A(Part("WNG-%d11" % h, "Wing panel %s skins, torsion box (upper+lower)" % side, "WNG", tf(skin), "CFRP", status="DEFINED", source="wingstruct thread rework (wingstruct/params_ws.json layups; box 0-62 % chord), driven by the Rev E.6 master wing",
                layup=lay_s, tol="OML +/-0.25 mm, TE thickness >= 0.4 mm, twist +/-0.2 deg", bom="S22"))
+        if getattr(c, "isG2", False) and os.environ.get("G3_RC8") == "1" and os.environ.get("G3_STRIP", "1") == "1":
+            # rc8 CAD (structure PR 149 sec 14.3): the lower skin between the body flank (y 0.071) and the root rib (y_b 0.12) was never modelled; the well (y 0.087-0.143) and its 12-ply doubler stand on it. Lower half only (z < 0), box xi 0-0.62, same 3-ply skin.
+            y_in = float(os.environ.get("G3_STRIP_Y0", 0.071)); sk_s, _c = skcore(y_in, yb, 0.0, xr, ts)
+            sk_s = sk_s.intersect(cq.Workplane("XY").box(4.0, 1.0, 0.2).translate((1.0, 0.5, -0.1)))
+            A(Part("WNG-%d12" % h, "Wing %s lower skin root strip y %.3f-%.3f m (under the gear well)" % (side, y_in, yb), "WNG", tf(sk_s), "CFRP", status="DEFINED", source="structure PR 149 sec 14.3: continuous lower skin under the well doubler; CAD gap of PR 160 sec 2",
+                   layup=lay_s+" (lower face only)", tol="OML +/-0.25 mm", bom="S22"))
         for i, (wb, tw, pl) in enumerate(zip(webs, (twf, twr), (ws["web"], ws["web_rear"]))):
             A(Part("WNG-%d2%d" % (h, i+1), "Wing %s %s spar web" % (side, "front (30 %c)" if i == 0 else "rear / panel-nose (62 %c)"), "WNG", tf(wb), "CFRP", status="DEFINED", source="wingstruct thread spar at xi=%.2f" % (xf if i == 0 else xr),
                    layup="web %d plies %s x %.3f mm = %.2f mm" % (len(pl), pl, TP*1e3, tw*1e3), tol="+/-0.3 mm location, 5 mm bond flanges", bom="S22"))

@@ -24,6 +24,15 @@ def _safe_cut(a, b, tol=2e-5, name=""):
         except Exception: pass
     print("WARNING: cut of %s not usable, part kept uncut" % name); return a
 
+def _cut_any(a, b, name=""):
+    """like _safe_cut but accepts a result that keeps any positive volume (the pad-up can lose more than half of itself to the hardware)"""
+    for kw in (dict(tol=2e-5), dict(tol=1e-4), {}):
+        try:
+            r = a.cut(b, **kw)
+            if r.vals() and r.val().isValid() and 0 < r.val().Volume() <= a.val().Volume()*1.0000001: return r
+        except Exception: pass
+    print("WARNING: cut of %s not usable, part kept uncut" % name); return a
+
 def all_parts(c, timing=None):
     import time
     parts = []
@@ -42,7 +51,7 @@ def all_parts(c, timing=None):
         for sg, h in ((1, "1"), (-1, "2")):
             well = cq.Workplane("XY").circle(0.028).extrude((0.035 if os.environ.get("G3_FIXES", "1") == "1" else 0.038) if os.environ.get("G3_RC8") == "1" else 0.030).translate((2.085, sg*0.115, -0.030))   # round 56 mm: a 56 x 56 square corner clips the 30 % spar web (0.15 cm3), the round hole clears it by 2.3 mm
             for p in parts:
-                if p.pid.startswith("WNG-%s11" % h) or p.pid.startswith("WNG-%s41" % h) or (p.pid.startswith("WNG-%s3" % h) and p.pid[-1] in "12"):
+                if p.pid.startswith("WNG-%s11" % h) or p.pid.startswith("WNG-%s12" % h) or p.pid.startswith("WNG-%s41" % h) or (p.pid.startswith("WNG-%s3" % h) and p.pid[-1] in "12"):
                     tgt = well if not p.pid.startswith("WNG-%s3" % h) else well.translate((0, 0, 0.030))   # ribs: notch full height
                     p.shape = p.shape.cut(tgt)
     if c.isG2 and os.environ.get("G3_RC8") == "1" and os.environ.get("G3_FIXES", "1") == "1":   # PR 152 sec 5 interference fixes, applied as geometry (this thread, 2027-01-01)
@@ -51,7 +60,7 @@ def all_parts(c, timing=None):
             for a in axes:
                 for sgn in (-1, 1): r = r.union(sh.translate((a[0]*g*sgn, a[1]*g*sgn, a[2]*g*sgn)))
             return r
-        byid = {p.pid: p for p in parts}
+        byid = {p.pid: p for p in parts}; newpads = []
         for sd in ("R", "L"):
             dbl = byid["GER-114"+sd]; wh = byid["GER-104"+sd]; wd = byid["GER-117"+sd]; h = "1" if sd == "R" else "2"
             byid["PRP-111"].shape = byid["PRP-111"].shape.cut(_grow(dbl.shape, 0.0003))                      # 1) blanket relief pocket under the 100 x 80 doubler, 0.3 mm gap
@@ -62,9 +71,19 @@ def all_parts(c, timing=None):
             for hw in ("GER-103", "GER-102", "GER-107"): wd.shape = _safe_cut(wd.shape, _grow(byid[hw+sd].shape, 0.0003), name=wd.pid+" vs "+hw)      # hardware keeps its place, the doubler is notched (structure to check the notches)      # mass stays at the booked 0.028 kg (incl. the 6-ply rim)
             cutter = _db.doubler(c, 1 if sd == "R" else -1, ts=0.00075-0.0006, t=0.0016+0.0006)      # 0.6 mm deeper than the doubler so no face of the cutter lies within tolerance of the skin-facing faces of the foam/rib
             rib.shape = _safe_cut(rib.shape, cutter, name=rib.pid)
+            if os.environ.get("G3_RIBWELL", "1") == "1":   # structure PR 149 sec 14.1: the rib lower return flange must land wholly on the 6-ply rim, so the root rib is cut by the well cylinder (r 28.5 mm) over its full height, not only above z 0 (the lower half used to run to the wheel envelope, inside the hole)
+                rib.shape = _safe_cut(rib.shape, cq.Workplane("XY").circle(0.0285).extrude(0.10).translate((2.085, (1 if sd == "R" else -1)*0.115, -0.05)), name=rib.pid+" well")
+            if os.environ.get("G3_PADUP", "1") == "1":   # local 6-ply pad-up over the front sector of the well rim (notches within 12 mm of the well edge), cut around hardware, ribs, foam
+                pu = _db.padup(c, 1 if sd == "R" else -1)
+                for hw in ("GER-103", "GER-102", "GER-104", "GER-105"):   # GER-107 does not touch the pad (0.0 mm3; its 0.3 mm grown copy made the boolean fail)
+                    if hw+sd in byid: pu = _cut_any(pu, _grow(byid[hw+sd].shape, 0.0003), name="pad vs "+hw)
+                for q in (rib, byid["WNG-%s32" % h], byid["WNG-%s21" % h]): pu = _cut_any(pu, q.shape, name="pad vs "+q.pid)
+                newpads.append(Part("GER-117P"+sd, "Well doubler local pad-up %s (6 plies, 0.75 mm, front sector r 28-40 mm, az 135-240 deg)" % sd, "GER", pu, "CFRP_QI", mass_kg=0.0009*1.0, status="DEFINED", source="structure PR 149 sec 14.1: pad-up where the GER-102/103/107 notches come within 12 mm of the well edge (+0.0003 kg per notch, 3 notches); cadasm/g2/rc8/doubler.padup", layup="6 plies QI 0.125 mm, same hot film as the doubler", tol="+/-0.2 mm", bom="S22"))
+                byid["WNG-%s41" % h].shape = _safe_cut(byid["WNG-%s41" % h].shape, pu, name="foam vs pad")
             for wp in ("WNG-%s21" % h, "WNG-%s32" % h): byid[wp].shape = _safe_cut(byid[wp].shape, cutter, name=wp)      # front spar web and rib 2 also stand on the doubler          # rib stands on the doubler (its lower return flange lands on the doubler rim)
             for pid in (("WNG-%s41" % h,) if os.environ.get("G3_FOAMCUT", "1") == "1" else ()):
                 print("foam", pid, byid[pid].shape.val().isValid(), round(byid[pid].shape.val().Volume()*1e6, 2), flush=True); byid[pid].shape = _safe_cut(byid[pid].shape, cutter, name=pid)
+    parts += newpads if 'newpads' in dir() else []
     if c.isG2 and os.environ.get("G3_RC8") == "1" and os.environ.get("G3_FIXES", "1") == "1":   # rc8 close-out (this thread): root-rib return flanges, pad insert cut from the fuselage core
         from .g2.rc8 import ribflange
         byid = {p.pid: p for p in parts}; new = []
@@ -79,6 +98,9 @@ def all_parts(c, timing=None):
                         if q.pid.endswith(sd): p.shape = p.shape.cut(q.shape)
             for q in new:
                 if q.pid.endswith(sd): q.shape = q.shape.cut(byid["GER-103"+sd].shape)      # flange keeps off the wheel knuckle block (0.06 cm3 overlap in the first build)
+                if q.pid.endswith(sd):
+                    for pu in parts:
+                        if pu.pid == "GER-117P"+sd: pu.shape = _cut_any(pu.shape, q.shape, name="pad vs flange")      # the pad-up stops at the rib flanges
         parts += new
         ins = os.path.join(G3_DIR_BRACE, "BRC-502_insert_R.step")
         if os.path.exists(ins):

@@ -1,0 +1,300 @@
+{
+ "stroke_deg": 113.16477500628153,
+ "rows": [
+  {
+   "faired": false,
+   "V_kt": 118,
+   "alpha_deg": 12.0,
+   "best": {
+    "peak_aero_Nm": 2.22,
+    "peak_demand_Nm": 2.15,
+    "W_J": 2.9,
+    "W_margin125_J": 3.62
+   },
+   "lo": {
+    "peak_aero_Nm": 1.41,
+    "peak_demand_Nm": 1.27,
+    "W_J": 1.56,
+    "W_margin125_J": 1.95
+   },
+   "hi": {
+    "peak_aero_Nm": 3.07,
+    "peak_demand_Nm": 3.15,
+    "W_J": 4.41,
+    "W_margin125_J": 5.51
+   }
+  },
+  {
+   "faired": false,
+   "V_kt": 126,
+   "alpha_deg": 11.0,
+   "best": {
+    "peak_aero_Nm": 2.51,
+    "peak_demand_Nm": 2.45,
+    "W_J": 3.29,
+    "W_margin125_J": 4.11
+   },
+   "lo": {
+    "peak_aero_Nm": 1.59,
+    "peak_demand_Nm": 1.45,
+    "W_J": 1.79,
+    "W_margin125_J": 2.24
+   },
+   "hi": {
+    "peak_aero_Nm": 3.48,
+    "peak_demand_Nm": 3.56,
+    "W_J": 4.95,
+    "W_margin125_J": 6.19
+   }
+  },
+  {
+   "faired": false,
+   "V_kt": 140,
+   "alpha_deg": 9.0,
+   "best": {
+    "peak_aero_Nm": 3.05,
+    "peak_demand_Nm": 2.99,
+    "W_J": 3.99,
+    "W_margin125_J": 4.98
+   },
+   "lo": {
+    "peak_aero_Nm": 1.93,
+    "peak_demand_Nm": 1.8,
+    "W_J": 2.21,
+    "W_margin125_J": 2.77
+   },
+   "hi": {
+    "peak_aero_Nm": 4.23,
+    "peak_demand_Nm": 4.32,
+    "W_J": 5.93,
+    "W_margin125_J": 7.41
+   }
+  },
+  {
+   "faired": true,
+   "V_kt": 118,
+   "alpha_deg": 12.0,
+   "best": {
+    "peak_aero_Nm": 1.39,
+    "peak_demand_Nm": 1.3,
+    "W_J": 1.83,
+    "W_margin125_J": 2.28
+   },
+   "lo": {
+    "peak_aero_Nm": 0.84,
+    "peak_demand_Nm": 0.68,
+    "W_J": 0.85,
+    "W_margin125_J": 1.06
+   },
+   "hi": {
+    "peak_aero_Nm": 2.18,
+    "peak_demand_Nm": 2.25,
+    "W_J": 3.25,
+    "W_margin125_J": 4.06
+   }
+  },
+  {
+   "faired": true,
+   "V_kt": 126,
+   "alpha_deg": 11.0,
+   "best": {
+    "peak_aero_Nm": 1.57,
+    "peak_demand_Nm": 1.48,
+    "W_J": 2.07,
+    "W_margin125_J": 2.59
+   },
+   "lo": {
+    "peak_aero_Nm": 0.94,
+    "peak_demand_Nm": 0.78,
+    "W_J": 0.99,
+    "W_margin125_J": 1.23
+   },
+   "hi": {
+    "peak_aero_Nm": 2.46,
+    "peak_demand_Nm": 2.53,
+    "W_J": 3.64,
+    "W_margin125_J": 4.55
+   }
+  },
+  {
+   "faired": true,
+   "V_kt": 140,
+   "alpha_deg": 9.0,
+   "best": {
+    "peak_aero_Nm": 1.9,
+    "peak_demand_Nm": 1.81,
+    "W_J": 2.52,
+    "W_margin125_J": 3.15
+   },
+   "lo": {
+    "peak_aero_Nm": 1.13,
+    "peak_demand_Nm": 0.98,
+    "W_J": 1.24,
+    "W_margin125_J": 1.55
+   },
+   "hi": {
+    "peak_aero_Nm": 2.98,
+    "peak_demand_Nm": 3.06,
+    "W_J": 4.35,
+    "W_margin125_J": 5.44
+   }
+  }
+ ],
+ "vlim_kt": {
+  "one_X10Pro_1.18J": {
+   "unfaired_lo": 92.0,
+   "unfaired_best": 68.0,
+   "unfaired_hi": 0.0,
+   "faired_lo": 118.0,
+   "faired_best": 86.0,
+   "faired_hi": 0.0
+  },
+  "two_X10Pro_2.7J": {
+   "unfaired_lo": 132.0,
+   "unfaired_best": 102.0,
+   "unfaired_hi": 80.0,
+   "faired_lo": 170.0,
+   "faired_best": 128.0,
+   "faired_hi": 94.0
+  },
+  "two_X10Pro+X12_3.1J": {
+   "unfaired_lo": 142.0,
+   "unfaired_best": 108.0,
+   "unfaired_hi": 86.0,
+   "faired_lo": 170.0,
+   "faired_best": 138.0,
+   "faired_hi": 102.0
+  },
+  "servo_lossless_stall_1.63J": {
+   "unfaired_lo": 106.0,
+   "unfaired_best": 80.0,
+   "unfaired_hi": 60.0,
+   "faired_lo": 138.0,
+   "faired_best": 100.0,
+   "faired_hi": 70.0
+  }
+ },
+ "sens_140kt_unfaired_W_J": {
+  "alpha 0 deg": 3.45,
+  "alpha 9 (base)": 3.99,
+  "alpha 12": 4.16,
+  "sideslip 5 deg": 3.96,
+  "kv 0.9": 3.2,
+  "kv 1.1": 4.86,
+  "friction 0.1": 3.79,
+  "friction 0.3": 4.18,
+  "n=0.7 (gravity helps less)": 4.16,
+  "n=1.3": 3.82,
+  "wheel Cd low": 3.67,
+  "wheel Cd high": 4.45,
+  "leg Cd_n 0.8": 3.61,
+  "leg Cd_n 1.2": 4.36,
+  "faired leg (base)": 2.52
+ },
+ "unfaired_140kt_profile": {
+  "deg": [
+   0.0,
+   7.6,
+   15.3,
+   22.9,
+   30.5,
+   38.1,
+   45.8,
+   53.4,
+   61.0,
+   68.7,
+   76.3,
+   83.9,
+   91.5,
+   99.2,
+   106.8
+  ],
+  "M_aero": [
+   2.44,
+   2.66,
+   2.85,
+   2.98,
+   3.04,
+   3.03,
+   2.94,
+   2.76,
+   2.51,
+   2.19,
+   1.82,
+   1.43,
+   1.04,
+   0.68,
+   0.36
+  ],
+  "demand": [
+   2.59,
+   2.76,
+   2.89,
+   2.97,
+   2.99,
+   2.94,
+   2.81,
+   2.6,
+   2.32,
+   1.98,
+   1.6,
+   1.21,
+   0.82,
+   0.47,
+   0.2
+  ]
+ },
+ "faired_140kt_profile": {
+  "deg": [
+   0.0,
+   7.6,
+   15.3,
+   22.9,
+   30.5,
+   38.1,
+   45.8,
+   53.4,
+   61.0,
+   68.7,
+   76.3,
+   83.9,
+   91.5,
+   99.2,
+   106.8
+  ],
+  "M_aero": [
+   1.46,
+   1.59,
+   1.7,
+   1.8,
+   1.87,
+   1.9,
+   1.88,
+   1.81,
+   1.69,
+   1.51,
+   1.3,
+   1.06,
+   0.8,
+   0.54,
+   0.31
+  ],
+  "demand": [
+   1.61,
+   1.69,
+   1.75,
+   1.79,
+   1.81,
+   1.8,
+   1.75,
+   1.64,
+   1.5,
+   1.3,
+   1.08,
+   0.83,
+   0.58,
+   0.34,
+   0.2
+  ]
+ }
+}

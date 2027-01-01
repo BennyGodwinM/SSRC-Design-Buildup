@@ -1,0 +1,13 @@
+{
+ "psi": 30.0,
+ "T0": 9.5,
+ "slope": 0.09,
+ "tail_cm3": 6.172411032971404,
+ "stow_hit_shell_mm3": 0.0,
+ "stow_hit_fixed_mm3": 0.0,
+ "stow_hit_bodywing_outside_well_mm3": 0.0,
+ "stow_outside_inner_mm3": 0.0,
+ "slot_extra_mm2": 92.69708259237488,
+ "slot_extra_grow1_mm2": 167.0247348814946,
+ "shell_kg_side": 8.518261478956225e-05
+}

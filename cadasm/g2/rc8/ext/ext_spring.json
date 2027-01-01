@@ -1,0 +1,122 @@
+{
+ "unfaired_lo_126": {
+  "faired": false,
+  "band": "lo",
+  "V_ext": 126,
+  "W_ext_J": 1.91,
+  "E_s_needed_J": 1.21,
+  "E_s_max_ret130": 2.63,
+  "E_s_max_ret150": 3.38,
+  "E_s_max_ret180": 4.5
+ },
+ "unfaired_lo_140": {
+  "faired": false,
+  "band": "lo",
+  "V_ext": 140,
+  "W_ext_J": 2.37,
+  "E_s_needed_J": 1.78,
+  "E_s_max_ret130": 2.63,
+  "E_s_max_ret150": 3.38,
+  "E_s_max_ret180": 4.5
+ },
+ "unfaired_best_126": {
+  "faired": false,
+  "band": "best",
+  "V_ext": 126,
+  "W_ext_J": 3.29,
+  "E_s_needed_J": 2.93,
+  "E_s_max_ret130": 3.62,
+  "E_s_max_ret150": 4.77,
+  "E_s_max_ret180": 6.49
+ },
+ "unfaired_best_140": {
+  "faired": false,
+  "band": "best",
+  "V_ext": 140,
+  "W_ext_J": 3.99,
+  "E_s_needed_J": 3.8,
+  "E_s_max_ret130": 3.62,
+  "E_s_max_ret150": 4.77,
+  "E_s_max_ret180": 6.49
+ },
+ "unfaired_hi_126": {
+  "faired": false,
+  "band": "hi",
+  "V_ext": 126,
+  "W_ext_J": 4.95,
+  "E_s_needed_J": 5.01,
+  "E_s_max_ret130": 4.9,
+  "E_s_max_ret150": 6.5,
+  "E_s_max_ret180": 8.89
+ },
+ "unfaired_hi_140": {
+  "faired": false,
+  "band": "hi",
+  "V_ext": 140,
+  "W_ext_J": 5.93,
+  "E_s_needed_J": 6.23,
+  "E_s_max_ret130": 4.9,
+  "E_s_max_ret150": 6.5,
+  "E_s_max_ret180": 8.89
+ },
+ "faired_lo_126": {
+  "faired": true,
+  "band": "lo",
+  "V_ext": 126,
+  "W_ext_J": 1.06,
+  "E_s_needed_J": 0.15,
+  "E_s_max_ret130": 1.76,
+  "E_s_max_ret150": 2.23,
+  "E_s_max_ret180": 2.91
+ },
+ "faired_lo_140": {
+  "faired": true,
+  "band": "lo",
+  "V_ext": 140,
+  "W_ext_J": 1.33,
+  "E_s_needed_J": 0.49,
+  "E_s_max_ret130": 1.76,
+  "E_s_max_ret150": 2.23,
+  "E_s_max_ret180": 2.91
+ },
+ "faired_best_126": {
+  "faired": true,
+  "band": "best",
+  "V_ext": 126,
+  "W_ext_J": 2.07,
+  "E_s_needed_J": 1.41,
+  "E_s_max_ret130": 2.4,
+  "E_s_max_ret150": 3.15,
+  "E_s_max_ret180": 4.24
+ },
+ "faired_best_140": {
+  "faired": true,
+  "band": "best",
+  "V_ext": 140,
+  "W_ext_J": 2.52,
+  "E_s_needed_J": 1.97,
+  "E_s_max_ret130": 2.4,
+  "E_s_max_ret150": 3.15,
+  "E_s_max_ret180": 4.24
+ },
+ "faired_hi_126": {
+  "faired": true,
+  "band": "hi",
+  "V_ext": 126,
+  "W_ext_J": 3.64,
+  "E_s_needed_J": 3.37,
+  "E_s_max_ret130": 3.59,
+  "E_s_max_ret150": 4.76,
+  "E_s_max_ret180": 6.49
+ },
+ "faired_hi_140": {
+  "faired": true,
+  "band": "hi",
+  "V_ext": 140,
+  "W_ext_J": 4.35,
+  "E_s_needed_J": 4.26,
+  "E_s_max_ret130": 3.59,
+  "E_s_max_ret150": 4.76,
+  "E_s_max_ret180": 6.49
+ }
+}

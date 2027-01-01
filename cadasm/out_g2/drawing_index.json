@@ -569,198 +569,246 @@
  },
  {
   "no": "D-324",
-  "title": "GER-B403R Unlock crank horn r12 on the retract servo + 2 mm pin (ASSUMED position, housing envelope only)  (R)"
+  "title": "GER-B402R Unlock Bowden sleeve 2.5 OD (PTFE-lined) + 1.0 mm cable + 25 mm take-up spring, servo horn to elbow tab  (R)"
  },
  {
   "no": "D-325",
-  "title": "GER-B403L Unlock crank horn r12 on the retract servo + 2 mm pin (ASSUMED position, housing envelope only)  (L)"
+  "title": "GER-B402L Unlock Bowden sleeve 2.5 OD (PTFE-lined) + 1.0 mm cable + 25 mm take-up spring, servo horn to elbow tab  (L)"
  },
  {
   "no": "D-326",
-  "title": "GER-B404R Elbow over-centre stop block (Ti, 4 x 3 x 2 mm)  (R)"
+  "title": "GER-B403R Unlock horn r8 on the retract servo + 2 mm pin (ASSUMED position, housing envelope only)  (R)"
  },
  {
   "no": "D-327",
-  "title": "GER-B404L Elbow over-centre stop block (Ti, 4 x 3 x 2 mm)  (L)"
+  "title": "GER-B403L Unlock horn r8 on the retract servo + 2 mm pin (ASSUMED position, housing envelope only)  (L)"
  },
  {
   "no": "D-328",
-  "title": "GER-B405R Lanyard eyelet tab on link 1 at the elbow (Ti)  (R)"
+  "title": "GER-B404R Elbow over-centre stop block (Ti, 4 x 3 x 2 mm)  (R)"
  },
  {
   "no": "D-329",
-  "title": "GER-B405L Lanyard eyelet tab on link 1 at the elbow (Ti)  (L)"
+  "title": "GER-B404L Elbow over-centre stop block (Ti, 4 x 3 x 2 mm)  (L)"
  },
  {
   "no": "D-330",
-  "title": "GER-B501R Brace anchor pad 100 x 42 mm 8-ply CFRP, A 0 mm off-centre along its length, at the 42 mm edge across it (fairing is 45 mm wide there)  (R)"
+  "title": "GER-B405R Unlock tab on link 2 at the elbow, 8 x 3 x 1.5 Ti, hole at r 10 from the elbow pin  (R)"
  },
  {
   "no": "D-331",
-  "title": "GER-B501L Brace anchor pad 100 x 42 mm 8-ply CFRP, A 0 mm off-centre along its length, at the 42 mm edge across it (fairing is 45 mm wide there)  (L)"
+  "title": "GER-B405L Unlock tab on link 2 at the elbow, 8 x 3 x 1.5 Ti, hole at r 10 from the elbow pin  (L)"
  },
  {
   "no": "D-332",
-  "title": "GER-511 Gear fairing sandwich shell 1.4 mm (1 ply + 1 mm Rohacell 71 + 1 ply), exposed d3h6 OML, 8 mm bonded edge flange (flange mass included) (R)"
+  "title": "GER-B406R Sleeve clamps x3 (body B0, link 1, end fitting at the elbow)  (R)"
  },
  {
   "no": "D-333",
-  "title": "GER-531 Wheel door 66 x 66 mm cut from the shell (sandwich 1.4 mm, hinged on the aft edge; replaces MG-108) (R)"
+  "title": "GER-B406L Sleeve clamps x3 (body B0, link 1, end fitting at the elbow)  (L)"
  },
  {
   "no": "D-334",
-  "title": "GER-541 Leg slot door cut from the shell along the swept 20 mm tube path (sandwich 1.4 mm; replaces MG-109) (R)"
+  "title": "GER-B407R Elbow detent torsion spring 0.8 mm wire, 6 OD, 0.25 N m within 6 deg of straight  (R)"
  },
  {
   "no": "D-335",
-  "title": "GER-521R Fairing rib at x 1.50 m, 0.5 mm CFRP plate (2 plies), cut around the stowed hardware (R)"
+  "title": "GER-B407L Elbow detent torsion spring 0.8 mm wire, 6 OD, 0.25 N m within 6 deg of straight  (L)"
  },
  {
   "no": "D-336",
-  "title": "GER-522R Fairing rib at x 1.70 m, 0.5 mm CFRP plate (2 plies), cut around the stowed hardware (R)"
+  "title": "GER-B501R Brace anchor pad 100 x 42 mm 8-ply CFRP, A 0 mm off-centre along its length, at the 42 mm edge across it (fairing is 45 mm wide there)  (R)"
  },
  {
   "no": "D-337",
-  "title": "GER-523R Fairing rib at x 1.90 m, 0.5 mm CFRP plate (2 plies), cut around the stowed hardware (R)"
+  "title": "GER-B501L Brace anchor pad 100 x 42 mm 8-ply CFRP, A 0 mm off-centre along its length, at the 42 mm edge across it (fairing is 45 mm wide there)  (L)"
  },
  {
   "no": "D-338",
-  "title": "GER-524R Fairing rib at x 2.10 m, 0.5 mm CFRP plate (2 plies), cut around the stowed hardware (R)"
+  "title": "GER-B502R Brace anchor pad potted solid insert 100 x 42, 1.0 deep, 8 mm feather (replaces Rohacell under the pad)  (R)"
  },
  {
   "no": "D-339",
-  "title": "GER-525R Fairing rib at x 2.24 m, 0.5 mm CFRP plate (2 plies), cut around the stowed hardware (R)"
+  "title": "GER-B502L Brace anchor pad potted solid insert 100 x 42, 1.0 deep, 8 mm feather (replaces Rohacell under the pad)  (L)"
  },
  {
   "no": "D-340",
-  "title": "GER-512 Gear fairing sandwich shell 1.4 mm (1 ply + 1 mm Rohacell 71 + 1 ply), exposed d3h6 OML, 8 mm bonded edge flange (flange mass included) (L)"
+  "title": "GER-B503R Brace anchor pad extra 2 plies on the open 10 mm side  (R)"
  },
  {
   "no": "D-341",
-  "title": "GER-532 Wheel door 66 x 66 mm cut from the shell (sandwich 1.4 mm, hinged on the aft edge; replaces MG-108) (L)"
+  "title": "GER-B503L Brace anchor pad extra 2 plies on the open 10 mm side  (L)"
  },
  {
   "no": "D-342",
-  "title": "GER-542 Leg slot door cut from the shell along the swept 20 mm tube path (sandwich 1.4 mm; replaces MG-109) (L)"
+  "title": "GER-511 Gear fairing sandwich shell 1.4 mm (1 ply + 1 mm Rohacell 71 + 1 ply), exposed d3h6 OML, 8 mm bonded edge flange (flange mass included) (R)"
  },
  {
   "no": "D-343",
-  "title": "GER-521L Fairing rib at x 1.50 m, 0.5 mm CFRP plate (2 plies), cut around the stowed hardware (L)"
+  "title": "GER-531 Wheel door 66 x 66 mm cut from the shell (sandwich 1.4 mm, hinged on the aft edge; replaces MG-108) (R)"
  },
  {
   "no": "D-344",
-  "title": "GER-522L Fairing rib at x 1.70 m, 0.5 mm CFRP plate (2 plies), cut around the stowed hardware (L)"
+  "title": "GER-541 Leg slot door cut from the shell along the swept 20 mm tube path (sandwich 1.4 mm; replaces MG-109) (R)"
  },
  {
   "no": "D-345",
-  "title": "GER-523L Fairing rib at x 1.90 m, 0.5 mm CFRP plate (2 plies), cut around the stowed hardware (L)"
+  "title": "GER-521R Fairing rib at x 1.50 m, 0.5 mm CFRP plate (2 plies), cut around the stowed hardware (R)"
  },
  {
   "no": "D-346",
-  "title": "GER-524L Fairing rib at x 2.10 m, 0.5 mm CFRP plate (2 plies), cut around the stowed hardware (L)"
+  "title": "GER-522R Fairing rib at x 1.70 m, 0.5 mm CFRP plate (2 plies), cut around the stowed hardware (R)"
  },
  {
   "no": "D-347",
-  "title": "GER-525L Fairing rib at x 2.24 m, 0.5 mm CFRP plate (2 plies), cut around the stowed hardware (L)"
+  "title": "GER-523R Fairing rib at x 1.90 m, 0.5 mm CFRP plate (2 plies), cut around the stowed hardware (R)"
  },
  {
   "no": "D-348",
-  "title": "GER-301 Nose strut (CFRP tube 10 mm OD, pivot x 0.45 m)"
+  "title": "GER-524R Fairing rib at x 2.10 m, 0.5 mm CFRP plate (2 plies), cut around the stowed hardware (R)"
  },
  {
   "no": "D-349",
-  "title": "GER-302 Nose wheel (50 x 25 mm)"
+  "title": "GER-525R Fairing rib at x 2.24 m, 0.5 mm CFRP plate (2 plies), cut around the stowed hardware (R)"
  },
  {
   "no": "D-350",
-  "title": "GER-403 Nose retract unit (JP Hobby ER-150, envelope)"
+  "title": "GER-512 Gear fairing sandwich shell 1.4 mm (1 ply + 1 mm Rohacell 71 + 1 ply), exposed d3h6 OML, 8 mm bonded edge flange (flange mass included) (L)"
  },
  {
   "no": "D-351",
-  "title": "GER-504 Nose gear belly door (CFRP 1.5 mm, 320 x 56 mm, leg-driven)"
+  "title": "GER-532 Wheel door 66 x 66 mm cut from the shell (sandwich 1.4 mm, hinged on the aft edge; replaces MG-108) (L)"
  },
  {
   "no": "D-352",
-  "title": "GER-701 Drag-chute flat pack 70 x 18 x 220 mm (dorsal, option A)"
+  "title": "GER-542 Leg slot door cut from the shell along the swept 20 mm tube path (sandwich 1.4 mm; replaces MG-109) (L)"
  },
  {
   "no": "D-353",
-  "title": "GER-703 Chute hatch door / blister fairing (CFRP 0.6 mm, 9.8 mm proud, 5:1 ramps, hinged at its forward edge x 1.03 m)"
+  "title": "GER-521L Fairing rib at x 1.50 m, 0.5 mm CFRP plate (2 plies), cut around the stowed hardware (L)"
  },
  {
   "no": "D-354",
-  "title": "FUS-404 Chute hatch rim frame 232 x 82 mm, 1.0 mm CFRP box wall, bonded inside the shell"
+  "title": "GER-522L Fairing rib at x 1.70 m, 0.5 mm CFRP plate (2 plies), cut around the stowed hardware (L)"
  },
  {
   "no": "D-355",
-  "title": "GER-704 Chute door hinge pin 3 x 18 mm (A2 steel, COTS dowel), forward edge"
+  "title": "GER-523L Fairing rib at x 1.90 m, 0.5 mm CFRP plate (2 plies), cut around the stowed hardware (L)"
  },
  {
   "no": "D-356",
-  "title": "GER-705 Chute door hinge pin 3 x 18 mm (A2 steel, COTS dowel), forward edge"
+  "title": "GER-524L Fairing rib at x 2.10 m, 0.5 mm CFRP plate (2 plies), cut around the stowed hardware (L)"
  },
  {
   "no": "D-357",
-  "title": "GER-702 Chute tail hardpoint (Ti lug, 3.0 kN)"
+  "title": "GER-525L Fairing rib at x 2.24 m, 0.5 mm CFRP plate (2 plies), cut around the stowed hardware (L)"
  },
  {
   "no": "D-358",
-  "title": "WNG-301 Wing root frame 1 at x=1.867 m (CFRP, 3 mm)"
+  "title": "GER-301 Nose strut (CFRP tube 10 mm OD, pivot x 0.45 m)"
  },
  {
   "no": "D-359",
-  "title": "WNG-302 Wing root frame 2 at x=2.073 m (CFRP, 3 mm)"
+  "title": "GER-302 Nose wheel (50 x 25 mm)"
  },
  {
   "no": "D-360",
-  "title": "INL-201 Blow-in door 1 at 45 deg (spring flap)"
+  "title": "GER-403 Nose retract unit (JP Hobby ER-150, envelope)"
  },
  {
   "no": "D-361",
-  "title": "INL-202 Blow-in door 2 at 135 deg (spring flap)"
+  "title": "GER-504 Nose gear belly door (CFRP 1.5 mm, 320 x 56 mm, leg-driven)"
  },
  {
   "no": "D-362",
-  "title": "INL-203 Blow-in door 3 at 225 deg (spring flap)"
+  "title": "GER-701 Drag-chute flat pack 70 x 18 x 220 mm (dorsal, option A)"
  },
  {
   "no": "D-363",
-  "title": "INL-204 Blow-in door 4 at 315 deg (spring flap)"
+  "title": "GER-703 Chute hatch door / blister fairing (CFRP 0.6 mm, 9.8 mm proud, 5:1 ramps, hinged at its forward edge x 1.03 m)"
  },
  {
   "no": "D-364",
-  "title": "RHT-101 ABM-1 diffuser (IN625 0.5 mm, 72.5 to 127 mm over 200 mm)"
+  "title": "FUS-404 Chute hatch rim frame 232 x 82 mm, 1.0 mm CFRP box wall, bonded inside the shell"
  },
  {
   "no": "D-365",
-  "title": "RHT-102 ABM-1 burner liner (IN625 0.5 mm, ID 127 mm, 400 mm)"
+  "title": "GER-704 Chute door hinge pin 3 x 18 mm (A2 steel, COTS dowel), forward edge"
  },
  {
   "no": "D-366",
-  "title": "RHT-131 ABM-1 dash nozzle petal ring (8 petals, IN625 0.5 mm, dry throat 72.5 mm; wet 91.5 mm)"
+  "title": "GER-705 Chute door hinge pin 3 x 18 mm (A2 steel, COTS dowel), forward edge"
  },
  {
   "no": "D-367",
-  "title": "RHT-132 Nozzle latch servo (9 g class, envelope)"
+  "title": "GER-702 Chute tail hardpoint (Ti lug, 3.0 kN)"
  },
  {
   "no": "D-368",
-  "title": "RHT-111 ABM-1 V-gutter ring (310 SS 1.0 mm sheet, width 18, depth 14, centreline dia 67.2)"
+  "title": "WNG-301 Wing root frame 1 at x=1.867 m (CFRP, 3 mm)"
  },
  {
   "no": "D-369",
-  "title": "RHT-112 ABM-1 gutter support struts x3 (310 SS 4 mm wide)"
+  "title": "WNG-302 Wing root frame 2 at x=2.073 m (CFRP, 3 mm)"
  },
  {
   "no": "D-370",
-  "title": "RHT-121 ABM-1 spray bars x6 (316 SS tube 3.2 x 0.5 mm, 5 x 0.20 mm orifices each)"
+  "title": "INL-201 Blow-in door 1 at 45 deg (spring flap)"
  },
  {
   "no": "D-371",
-  "title": "RHT-141 ABM-1 blanket 6 mm (12 mm planned) around the burner"
+  "title": "INL-202 Blow-in door 2 at 135 deg (spring flap)"
  },
  {
   "no": "D-372",
+  "title": "INL-203 Blow-in door 3 at 225 deg (spring flap)"
+ },
+ {
+  "no": "D-373",
+  "title": "INL-204 Blow-in door 4 at 315 deg (spring flap)"
+ },
+ {
+  "no": "D-374",
+  "title": "RHT-101 ABM-1 diffuser (IN625 0.5 mm, 72.5 to 127 mm over 200 mm)"
+ },
+ {
+  "no": "D-375",
+  "title": "RHT-102 ABM-1 burner liner (IN625 0.5 mm, ID 127 mm, 400 mm)"
+ },
+ {
+  "no": "D-376",
+  "title": "RHT-131 ABM-1 dash nozzle petal ring (8 petals, IN625 0.5 mm, dry throat 72.5 mm; wet 91.5 mm)"
+ },
+ {
+  "no": "D-377",
+  "title": "RHT-132 Nozzle latch servo (9 g class, envelope)"
+ },
+ {
+  "no": "D-378",
+  "title": "RHT-111 ABM-1 V-gutter ring (310 SS 1.0 mm sheet, width 18, depth 14, centreline dia 67.2)"
+ },
+ {
+  "no": "D-379",
+  "title": "RHT-112 ABM-1 gutter support struts x3 (310 SS 4 mm wide)"
+ },
+ {
+  "no": "D-380",
+  "title": "RHT-121 ABM-1 spray bars x6 (316 SS tube 3.2 x 0.5 mm, 5 x 0.20 mm orifices each)"
+ },
+ {
+  "no": "D-381",
+  "title": "RHT-141 ABM-1 blanket 6 mm (12 mm planned) around the burner"
+ },
+ {
+  "no": "D-382",
   "title": "RHT-142 V-band clamps x2 (COTS stainless exhaust class, envelope)"
+ },
+ {
+  "no": "D-383",
+  "title": "WNG-13FR Root rib forward piece return flanges (C, 6 plies 0.75 mm, 8 mm wide, one per half) R"
+ },
+ {
+  "no": "D-384",
+  "title": "WNG-13AR Root rib aft piece return flanges (C, 6 plies 0.75 mm, 8 mm wide, one per half) R"
  }
 ]

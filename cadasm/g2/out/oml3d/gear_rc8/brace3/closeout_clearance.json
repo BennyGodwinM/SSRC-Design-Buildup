@@ -1,0 +1,43 @@
+{
+ "MG-101S (fork + stub + sleeve)": {
+  "min_clear_mm": 1.05,
+  "n_pts": 18445,
+  "pts_under_0_mm": 0,
+  "pts_under_1_mm": 0
+ },
+ "BRC-402": {
+  "min_clear_mm": -0.35,
+  "n_pts": 2085,
+  "pts_under_0_mm": 5,
+  "pts_under_1_mm": 36,
+  "worst_at": [
+   1711.7,
+   97.8,
+   -43.8
+  ]
+ },
+ "BRC-405": {
+  "min_clear_mm": 5.16,
+  "n_pts": 264,
+  "pts_under_0_mm": 0,
+  "pts_under_1_mm": 0
+ },
+ "BRC-406": {
+  "min_clear_mm": 2.61,
+  "n_pts": 323,
+  "pts_under_0_mm": 0,
+  "pts_under_1_mm": 0
+ },
+ "BRC-407": {
+  "min_clear_mm": 14.98,
+  "n_pts": 300,
+  "pts_under_0_mm": 0,
+  "pts_under_1_mm": 0
+ },
+ "BRC-304E": {
+  "min_clear_mm": 3.8,
+  "n_pts": 300,
+  "pts_under_0_mm": 0,
+  "pts_under_1_mm": 0
+ }
+}

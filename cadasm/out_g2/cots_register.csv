@@ -2,8 +2,8 @@ part,name,sourcing,vendor_pn,process,cots_alternative_to_evaluate,material,mass_
 FUS-101,Fuselage shell Z1 x 0.00-0.35 m,CUSTOM,,"2-piece female mold, prepreg faces (VBO) on thermoformed Rohacell, vacuum bag + oven cure; faces need 120-150 g/m2 cloth (DFM A)",none: tapered OML; stock CFRP tube cannot be used,CFRP_QI,0.058,DEFINED
 FUS-102,Fuselage shell Z2 x 0.35-1.00 m,CUSTOM,,"2-piece female mold, prepreg faces (VBO) on thermoformed Rohacell, vacuum bag + oven cure; faces need 120-150 g/m2 cloth (DFM A)",none: tapered OML; stock CFRP tube cannot be used,CFRP_QI,0.161,DEFINED
 FUS-103,Fuselage shell Z3 x 1.00-1.23 m,CUSTOM,,"2-piece female mold, prepreg faces (VBO) on thermoformed Rohacell, vacuum bag + oven cure; faces need 120-150 g/m2 cloth (DFM A)",none: tapered OML; stock CFRP tube cannot be used,CFRP_QI,0.0637,DEFINED
-FUS-104,Fuselage shell Z4 x 1.23-1.85 m,CUSTOM,,"2-piece female mold, prepreg faces (VBO) on thermoformed Rohacell, vacuum bag + oven cure; faces need 120-150 g/m2 cloth (DFM A)",none: tapered OML; stock CFRP tube cannot be used,CFRP_QI,0.1684,DEFINED
-FUS-105,Fuselage shell Z5 x 1.85-2.00 m,CUSTOM,,rolled and welded: buy laser-welded blank from job shop (DFM C); lap seam + rivets/CD spot welds if built in-house (+0.11 kg),COTS Ti/Inconel seamless tube is not tapered; check a straight COTS tube with a conical adapter,TI64,0.0993,DEFINED
+FUS-104,Fuselage shell Z4 x 1.23-1.85 m,CUSTOM,,"2-piece female mold, prepreg faces (VBO) on thermoformed Rohacell, vacuum bag + oven cure; faces need 120-150 g/m2 cloth (DFM A)",none: tapered OML; stock CFRP tube cannot be used,CFRP_QI,0.168,DEFINED
+FUS-105,Fuselage shell Z5 x 1.85-2.00 m,CUSTOM,,rolled and welded: buy laser-welded blank from job shop (DFM C); lap seam + rivets/CD spot welds if built in-house (+0.11 kg),COTS Ti/Inconel seamless tube is not tapered; check a straight COTS tube with a conical adapter,TI64,0.0959,DEFINED
 FUS-106,Fuselage shell Z6 x 2.00-2.45 m,CUSTOM,,rolled and welded: buy laser-welded blank from job shop (DFM C); lap seam + rivets/CD spot welds if built in-house (+0.11 kg),COTS Ti/Inconel seamless tube is not tapered; check a straight COTS tube with a conical adapter,TI64,0.2853,DEFINED
 FUS-107,Fuselage shell Z6b x 2.45-2.57 m,CUSTOM,,unclassified,,IN625,0.1052,DEFINED
 FUS-202,Hatch panel +y (280 x 70 mm),STOCK,,hatch panel: waterjet CFRP plate + local doublers; stock = COTS CFRP plate,,CFRP_QI,0.0461,ENVELOPE
@@ -33,7 +33,7 @@ FUL-111,Compartment bulkhead / frame 1 (CFRP 0.4 mm),STOCK,,waterjet CFRP/foam s
 FUL-112,Compartment bulkhead / frame 2 (CFRP 0.4 mm),STOCK,,waterjet CFRP/foam sandwich plate,,CFRP,0.0094,DERIVED
 FUL-113,Compartment bulkhead / frame 3 (CFRP 0.4 mm),STOCK,,waterjet CFRP/foam sandwich plate,,CFRP,0.0096,DERIVED
 FUL-114,Compartment bulkhead / frame 4 (CFRP 0.4 mm),STOCK,,waterjet CFRP/foam sandwich plate,,CFRP,0.0051,DERIVED
-WNG-111,"Wing panel R skins, torsion box (upper+lower)",CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0471,DEFINED
+WNG-111,"Wing panel R skins, torsion box (upper+lower)",CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0483,DEFINED
 WNG-121,Wing R front (30 %c) spar web,CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0021,DEFINED
 WNG-122,Wing R rear / panel-nose (62 %c) spar web,CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0028,DEFINED
 WNG-131,Wing R rib 1 (y=0.120 m),CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0047,DEFINED
@@ -44,7 +44,7 @@ WNG-135,Wing R rib 5 (y=0.228 m),CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sh
 WNG-136,Wing R rib 6 (y=0.240 m),CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0003,DEFINED
 WNG-137,Wing R rib 7 (y=0.262 m),CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0001,DEFINED
 WNG-138,Wing R rib 8 (y=0.283 m),CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0,DEFINED
-WNG-141,"Wing R foam core, torsion box + LE",CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,ROHACELL71,0.0085,DEFINED
+WNG-141,"Wing R foam core, torsion box + LE",CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,ROHACELL71,0.0086,DEFINED
 WNG-151,Wing R tip trailing-edge cap,CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0004,DERIVED
 WNG-152,Wing R tip cap foam,CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,ROHACELL71,0.0,DERIVED
 WNG-170,Pivoting elevon panel R inboard skins (38 % chord),CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0233,DEFINED
@@ -57,7 +57,7 @@ WNG-192,Panel pivot pin R 3 (steel d2 x 12 mm),COTS,ISO 2338 dowel pin 2 m6 x 12
 WNG-193,Panel pivot pin R 4 (steel d2 x 12 mm),COTS,ISO 2338 dowel pin 2 m6 x 12 (any supplier),"bought, press fit",,STEEL,0.0003,DEFINED
 WNG-195,"Hinge 1 lug plate R 1 (8 ply CFRP, 25 x 12 x 1.0 mm, bonded to the hinge rib)",COTS,ISO 2338 dowel pin 2 m6 x 12 (any supplier),"bought, press fit",,CFRP_QI,0.0005,DEFINED
 WNG-196,"Hinge 1 lug plate R 2 (8 ply CFRP, 25 x 12 x 1.0 mm, bonded to the hinge rib)",COTS,ISO 2338 dowel pin 2 m6 x 12 (any supplier),"bought, press fit",,CFRP_QI,0.0005,DEFINED
-WNG-211,"Wing panel L skins, torsion box (upper+lower)",CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0471,DEFINED
+WNG-211,"Wing panel L skins, torsion box (upper+lower)",CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0483,DEFINED
 WNG-221,Wing L front (30 %c) spar web,CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0021,DEFINED
 WNG-222,Wing L rear / panel-nose (62 %c) spar web,CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0028,DEFINED
 WNG-231,Wing L rib 1 (y=0.120 m),CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0047,DEFINED
@@ -68,7 +68,7 @@ WNG-235,Wing L rib 5 (y=0.228 m),CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sh
 WNG-236,Wing L rib 6 (y=0.240 m),CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0003,DEFINED
 WNG-237,Wing L rib 7 (y=0.262 m),CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0001,DEFINED
 WNG-238,Wing L rib 8 (y=0.283 m),CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0,DEFINED
-WNG-241,"Wing L foam core, torsion box + LE",CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,ROHACELL71,0.0085,DEFINED
+WNG-241,"Wing L foam core, torsion box + LE",CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,ROHACELL71,0.0086,DEFINED
 WNG-251,Wing L tip trailing-edge cap,CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0004,DERIVED
 WNG-252,Wing L tip cap foam,CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,ROHACELL71,0.0,DERIVED
 WNG-270,Pivoting elevon panel L inboard skins (38 % chord),CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP,0.0233,DEFINED
@@ -114,8 +114,8 @@ GER-117R,"rc8 gear MG-117 well lower-skin doubler 12-ply UD-heavy x 2.03-2.14, y
 GER-117L,"rc8 gear MG-117 well lower-skin doubler 12-ply UD-heavy x 2.03-2.14, y 0.06-0.18, INSI (L)",CUSTOM,,"steel block (113) / CFRP laminate bonded to the skin (114, 117)",,AL7075,0.0249,DEFINED
 GER-110R,"rc8 gear MG-110 Ti saddle (bonded, bolts secondary) (R)",CUSTOM,,"Ti-6Al-4V 1.0 mm sheet formed to the skin radius, job-shop waterjet then hand-formed",,AL7075,0.0377,DEFINED
 GER-110L,"rc8 gear MG-110 Ti saddle (bonded, bolts secondary) (L)",CUSTOM,,"Ti-6Al-4V 1.0 mm sheet formed to the skin radius, job-shop waterjet then hand-formed",,AL7075,0.0377,DEFINED
-GER-101SR,"rc8 gear MG-101S Ti-6Al-4V root stub 160 mm s 10-170, 16 OD x 13 bore, integral fork, plus external sleeve 17.6 OD s 170-195 (annealed bar; stub.json) (R)",CUSTOM,,"rc8: 7075-T6 drawn tube 16 x 1.5 (bore 13, stock) and 10 mm Ti-6Al-4V rod, turned in a workshop; gland insert carries the rod seal; see D-RC8-GEAR-01",COTS 7075 tube stock; no COTS oleo found for 25 kg,TI64,0.0563,DEFINED
-GER-101SL,"rc8 gear MG-101S Ti-6Al-4V root stub 160 mm s 10-170, 16 OD x 13 bore, integral fork, plus external sleeve 17.6 OD s 170-195 (annealed bar; stub.json) (L)",CUSTOM,,"rc8: 7075-T6 drawn tube 16 x 1.5 (bore 13, stock) and 10 mm Ti-6Al-4V rod, turned in a workshop; gland insert carries the rod seal; see D-RC8-GEAR-01",COTS 7075 tube stock; no COTS oleo found for 25 kg,TI64,0.0563,DEFINED
+GER-101SR,"rc8 gear MG-101S Ti-6Al-4V root stub 160 mm s 10-170, 16 OD x 13 bore, integral fork, plus external sleeve 17.6 OD s 170-195 (annealed bar; stub.json) (R)",CUSTOM,,"rc8: 7075-T6 drawn tube 16 x 1.5 (bore 13, stock) and 10 mm Ti-6Al-4V rod, turned in a workshop; gland insert carries the rod seal; see D-RC8-GEAR-01",COTS 7075 tube stock; no COTS oleo found for 25 kg,TI64,0.061,DEFINED
+GER-101SL,"rc8 gear MG-101S Ti-6Al-4V root stub 160 mm s 10-170, 16 OD x 13 bore, integral fork, plus external sleeve 17.6 OD s 170-195 (annealed bar; stub.json) (L)",CUSTOM,,"rc8: 7075-T6 drawn tube 16 x 1.5 (bore 13, stock) and 10 mm Ti-6Al-4V rod, turned in a workshop; gland insert carries the rod seal; see D-RC8-GEAR-01",COTS 7075 tube stock; no COTS oleo found for 25 kg,TI64,0.061,DEFINED
 GER-101TR,"rc8 gear MG-101T 7075-T6 tube 16 x 1.5 from s 195 mm, end turned down to 14.6 OD over s 170-195 bonded inside the sleeve (R)",CUSTOM,,"rc8: 7075-T6 drawn tube 16 x 1.5 (bore 13, stock) and 10 mm Ti-6Al-4V rod, turned in a workshop; gland insert carries the rod seal; see D-RC8-GEAR-01",COTS 7075 tube stock; no COTS oleo found for 25 kg,AL7075,0.0178,DEFINED
 GER-101TL,"rc8 gear MG-101T 7075-T6 tube 16 x 1.5 from s 195 mm, end turned down to 14.6 OD over s 170-195 bonded inside the sleeve (L)",CUSTOM,,"rc8: 7075-T6 drawn tube 16 x 1.5 (bore 13, stock) and 10 mm Ti-6Al-4V rod, turned in a workshop; gland insert carries the rod seal; see D-RC8-GEAR-01",COTS 7075 tube stock; no COTS oleo found for 25 kg,AL7075,0.0178,DEFINED
 GER-102R,rc8 gear MG-102 oleo rod 10 mm solid Ti-6Al-4V (rc8) (R),CUSTOM,,"rc8: 7075-T6 drawn tube 16 x 1.5 (bore 13, stock) and 10 mm Ti-6Al-4V rod, turned in a workshop; gland insert carries the rod seal; see D-RC8-GEAR-01",COTS 7075 tube stock; no COTS oleo found for 25 kg,AL7075,0.026,DEFINED
@@ -144,20 +144,30 @@ GER-B303R,"Collar clevis (Ti, clamped on the leg tube)  (R)",CUSTOM,,unclassifie
 GER-B303L,"Collar clevis (Ti, clamped on the leg tube)  (L)",CUSTOM,,unclassified,,TI64,0.0034,DEFINED
 GER-B304AR,4 mm 17-4PH clevis pin A (R),CUSTOM,,unclassified,,AL7075,0.0014,DEFINED
 GER-B304AL,4 mm 17-4PH clevis pin A (L),CUSTOM,,unclassified,,AL7075,0.0014,DEFINED
-GER-B304ER,4 mm 17-4PH clevis pin E (R),CUSTOM,,unclassified,,AL7075,0.0014,DEFINED
-GER-B304EL,4 mm 17-4PH clevis pin E (L),CUSTOM,,unclassified,,AL7075,0.0014,DEFINED
+GER-B304ER,4 mm 17-4PH clevis pin E (R),CUSTOM,,unclassified,,AL7075,0.002,DEFINED
+GER-B304EL,4 mm 17-4PH clevis pin E (L),CUSTOM,,unclassified,,AL7075,0.002,DEFINED
 GER-B304NR,4 mm 17-4PH clevis pin N (R),CUSTOM,,unclassified,,AL7075,0.0014,DEFINED
 GER-B304NL,4 mm 17-4PH clevis pin N (L),CUSTOM,,unclassified,,AL7075,0.0014,DEFINED
 GER-B401R,Bistable leaf spring (ASSUMED)  (R),CUSTOM,,unclassified,,AL7075,0.0001,DEFINED
 GER-B401L,Bistable leaf spring (ASSUMED)  (L),CUSTOM,,unclassified,,AL7075,0.0001,DEFINED
-GER-B403R,"Unlock crank horn r12 on the retract servo + 2 mm pin (ASSUMED position, housing envelope only)  (R)",CUSTOM,,unclassified,,AL7075,0.0019,DEFINED
-GER-B403L,"Unlock crank horn r12 on the retract servo + 2 mm pin (ASSUMED position, housing envelope only)  (L)",CUSTOM,,unclassified,,AL7075,0.0019,DEFINED
+GER-B402R,"Unlock Bowden sleeve 2.5 OD (PTFE-lined) + 1.0 mm cable + 25 mm take-up spring, servo horn to elbow tab  (R)",CUSTOM,,unclassified,,VENDOR,0.0016,DEFINED
+GER-B402L,"Unlock Bowden sleeve 2.5 OD (PTFE-lined) + 1.0 mm cable + 25 mm take-up spring, servo horn to elbow tab  (L)",CUSTOM,,unclassified,,VENDOR,0.0016,DEFINED
+GER-B403R,"Unlock horn r8 on the retract servo + 2 mm pin (ASSUMED position, housing envelope only)  (R)",CUSTOM,,unclassified,,AL7075,0.0009,DEFINED
+GER-B403L,"Unlock horn r8 on the retract servo + 2 mm pin (ASSUMED position, housing envelope only)  (L)",CUSTOM,,unclassified,,AL7075,0.0009,DEFINED
 GER-B404R,"Elbow over-centre stop block (Ti, 4 x 3 x 2 mm)  (R)",CUSTOM,,unclassified,,TI64,0.0001,DEFINED
 GER-B404L,"Elbow over-centre stop block (Ti, 4 x 3 x 2 mm)  (L)",CUSTOM,,unclassified,,TI64,0.0001,DEFINED
-GER-B405R,Lanyard eyelet tab on link 1 at the elbow (Ti)  (R),CUSTOM,,unclassified,,TI64,0.0001,DEFINED
-GER-B405L,Lanyard eyelet tab on link 1 at the elbow (Ti)  (L),CUSTOM,,unclassified,,TI64,0.0001,DEFINED
+GER-B405R,"Unlock tab on link 2 at the elbow, 8 x 3 x 1.5 Ti, hole at r 10 from the elbow pin  (R)",CUSTOM,,unclassified,,TI64,0.0002,DEFINED
+GER-B405L,"Unlock tab on link 2 at the elbow, 8 x 3 x 1.5 Ti, hole at r 10 from the elbow pin  (L)",CUSTOM,,unclassified,,TI64,0.0002,DEFINED
+GER-B406R,"Sleeve clamps x3 (body B0, link 1, end fitting at the elbow)  (R)",CUSTOM,,unclassified,,AL7075,0.0005,DEFINED
+GER-B406L,"Sleeve clamps x3 (body B0, link 1, end fitting at the elbow)  (L)",CUSTOM,,unclassified,,AL7075,0.0005,DEFINED
+GER-B407R,"Elbow detent torsion spring 0.8 mm wire, 6 OD, 0.25 N m within 6 deg of straight  (R)",CUSTOM,,unclassified,,STEEL,0.0008,DEFINED
+GER-B407L,"Elbow detent torsion spring 0.8 mm wire, 6 OD, 0.25 N m within 6 deg of straight  (L)",CUSTOM,,unclassified,,STEEL,0.0008,DEFINED
 GER-B501R,"Brace anchor pad 100 x 42 mm 8-ply CFRP, A 0 mm off-centre along its length, at the 42 mm edge across it (fairing is 45 mm wide there)  (R)",CUSTOM,,unclassified,,AL7075,0.0065,DEFINED
 GER-B501L,"Brace anchor pad 100 x 42 mm 8-ply CFRP, A 0 mm off-centre along its length, at the 42 mm edge across it (fairing is 45 mm wide there)  (L)",CUSTOM,,unclassified,,AL7075,0.0065,DEFINED
+GER-B502R,"Brace anchor pad potted solid insert 100 x 42, 1.0 deep, 8 mm feather (replaces Rohacell under the pad)  (R)",CUSTOM,,unclassified,,CFRP,0.0022,DEFINED
+GER-B502L,"Brace anchor pad potted solid insert 100 x 42, 1.0 deep, 8 mm feather (replaces Rohacell under the pad)  (L)",CUSTOM,,unclassified,,CFRP,0.0022,DEFINED
+GER-B503R,Brace anchor pad extra 2 plies on the open 10 mm side  (R),CUSTOM,,unclassified,,CFRP_QI,0.0004,DEFINED
+GER-B503L,Brace anchor pad extra 2 plies on the open 10 mm side  (L),CUSTOM,,unclassified,,CFRP_QI,0.0004,DEFINED
 GER-511,"Gear fairing sandwich shell 1.4 mm (1 ply + 1 mm Rohacell 71 + 1 ply), exposed d3h6 OML, 8 mm bonded edge flange (flange mass included) (R)",CUSTOM,,"CFRP 1 ply + 1.0 mm Rohacell 71 + 1 ply sandwich 1.4 mm (0.51 kg/m2) in a printed mould, bonded edge flange; ribs 2-ply 0.5 mm; doors hinged, same sandwich; see D-RC8-SHELL-01",,CFRP,0.0391,DEFINED
 GER-531,"Wheel door 66 x 66 mm cut from the shell (sandwich 1.4 mm, hinged on the aft edge; replaces MG-108) (R)",CUSTOM,,"CFRP 1 ply + 1.0 mm Rohacell 71 + 1 ply sandwich 1.4 mm (0.51 kg/m2) in a printed mould, bonded edge flange; ribs 2-ply 0.5 mm; doors hinged, same sandwich; see D-RC8-SHELL-01",,CFRP,0.0026,DEFINED
 GER-541,Leg slot door cut from the shell along the swept 20 mm tube path (sandwich 1.4 mm; replaces MG-109) (R),CUSTOM,,"CFRP 1 ply + 1.0 mm Rohacell 71 + 1 ply sandwich 1.4 mm (0.51 kg/m2) in a printed mould, bonded edge flange; ribs 2-ply 0.5 mm; doors hinged, same sandwich; see D-RC8-SHELL-01",,CFRP,0.0029,DEFINED
@@ -233,3 +243,7 @@ RHT-112,ABM-1 gutter support struts x3 (310 SS 4 mm wide),CUSTOM,,"310 SS strip 
 RHT-121,"ABM-1 spray bars x6 (316 SS tube 3.2 x 0.5 mm, 5 x 0.20 mm orifices each)",STOCK,SS tube 4 mm OD (any hydraulic-tube supplier),"bent and brazed or TIG-welded, 12 holes laser- or EDM-drilled (outsource holes)",,STEEL,0.14,DEFINED
 RHT-141,ABM-1 blanket 6 mm (12 mm planned) around the burner,COTS,"aerogel/ceramic blanket 4 mm, PN not in repo sources",cut and wrap,,BLANKET,0.192,DEFINED
 RHT-142,"V-band clamps x2 (COTS stainless exhaust class, envelope)",COTS,"aerogel/ceramic blanket 4 mm, PN not in repo sources",cut and wrap,,STEEL,0.12,ENVELOPE
+WNG-13FR,"Root rib forward piece return flanges (C, 6 plies 0.75 mm, 8 mm wide, one per half) R",CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP_QI,0.0003,DEFINED
+WNG-13AR,"Root rib aft piece return flanges (C, 6 plies 0.75 mm, 8 mm wide, one per half) R",CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP_QI,0.0003,DEFINED
+WNG-23FL,"Root rib forward piece return flanges (C, 6 plies 0.75 mm, 8 mm wide, one per half) L",CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP_QI,0.0003,DEFINED
+WNG-23AL,"Root rib aft piece return flanges (C, 6 plies 0.75 mm, 8 mm wide, one per half) L",CUSTOM,,"hot-wire/CNC Rohacell 71 foam (COTS sheet), prepreg skins, vacuum bag + oven; 2-part tooling-board mold",none,CFRP_QI,0.0003,DEFINED

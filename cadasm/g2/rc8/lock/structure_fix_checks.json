@@ -1,0 +1,181 @@
+{
+ "R": {
+  "GER-102": {
+   "notch_vol_mm3": 227.8,
+   "min_dist_to_well_edge_mm": -0.0,
+   "max_r_mm": 48.6
+  },
+  "GER-103": {
+   "notch_vol_mm3": 301.57,
+   "min_dist_to_well_edge_mm": -0.0,
+   "max_r_mm": 38.4
+  },
+  "GER-107": {
+   "notch_vol_mm3": 194.88,
+   "min_dist_to_well_edge_mm": 9.82,
+   "max_r_mm": 49.8
+  },
+  "coverage_of_ring_by_cut_doubler": {
+   "29.0": {
+    "fraction_covered": 0.819,
+    "gaps_deg": [
+     150.0,
+     152.0,
+     154.0,
+     157.0,
+     160.0,
+     162.0,
+     164.0,
+     167.0,
+     170.0,
+     172.0,
+     174.0,
+     177.0,
+     180.0,
+     182.0,
+     184.0,
+     187.0,
+     190.0,
+     192.0,
+     194.0,
+     197.0,
+     200.0,
+     202.0,
+     204.0,
+     207.0,
+     210.0,
+     212.0
+    ]
+   },
+   "34.0": {
+    "fraction_covered": 0.918,
+    "gaps_deg": [
+     178.0,
+     180.0,
+     183.0,
+     186.0,
+     188.0,
+     190.0,
+     193.0,
+     196.0,
+     198.0,
+     200.0,
+     203.0,
+     206.0
+    ]
+   },
+   "39.0": {
+    "fraction_covered": 0.968,
+    "gaps_deg": [
+     179.0,
+     182.0,
+     184.0,
+     186.0,
+     189.0
+    ]
+   },
+   "40.0": {
+    "fraction_covered": 0.956,
+    "gaps_deg": [
+     175.0,
+     178.0,
+     180.0,
+     182.0,
+     185.0,
+     188.0,
+     190.0
+    ]
+   }
+  },
+  "pad_vol_mm3": 368.1,
+  "doubler_mass_kg": 0.028,
+  "flange_F": {
+   "lower_tab_plan_r_min_mm": 31.71,
+   "lower_tab_plan_r_max_mm": 38.58,
+   "x_range_mm": [
+    2049.25,
+    2055.22
+   ],
+   "y_range_mm": [
+    121.5,
+    129.5
+   ],
+   "z_bottom_mm": -5.947,
+   "width_along_x_mm": null
+  },
+  "flange_A": {
+   "lower_tab_plan_r_min_mm": 28.5,
+   "lower_tab_plan_r_max_mm": 38.58,
+   "x_range_mm": [
+    2112.75,
+    2120.75
+   ],
+   "y_range_mm": [
+    121.5,
+    129.5
+   ],
+   "z_bottom_mm": -7.102,
+   "width_along_x_mm": null
+  }
+ },
+ "L": {
+  "GER-102": {
+   "notch_vol_mm3": 227.8,
+   "min_dist_to_well_edge_mm": -0.0,
+   "max_r_mm": 48.6
+  },
+  "GER-103": {
+   "notch_vol_mm3": 301.57,
+   "min_dist_to_well_edge_mm": -0.0,
+   "max_r_mm": 38.4
+  },
+  "GER-107": {
+   "notch_vol_mm3": 194.88,
+   "min_dist_to_well_edge_mm": 9.82,
+   "max_r_mm": 49.8
+  },
+  "coverage_of_ring_by_cut_doubler": {},
+  "pad_vol_mm3": 368.1,
+  "doubler_mass_kg": 0.028,
+  "flange_F": {
+   "lower_tab_plan_r_min_mm": 31.71,
+   "lower_tab_plan_r_max_mm": 38.58,
+   "x_range_mm": [
+    2049.25,
+    2055.22
+   ],
+   "y_range_mm": [
+    -129.5,
+    -121.5
+   ],
+   "z_bottom_mm": -5.947,
+   "width_along_x_mm": null
+  },
+  "flange_A": {
+   "lower_tab_plan_r_min_mm": 28.5,
+   "lower_tab_plan_r_max_mm": 38.58,
+   "x_range_mm": [
+    2112.75,
+    2120.75
+   ],
+   "y_range_mm": [
+    -129.5,
+    -121.5
+   ],
+   "z_bottom_mm": -7.102,
+   "width_along_x_mm": null
+  }
+ },
+ "strip": {
+  "vol_cm3": 8.671,
+  "mass_kg": 0.013440393701852951,
+  "bbox": [
+   1819.7,
+   2166.3,
+   71.0,
+   120.0,
+   -9.9,
+   -0.1
+  ]
+ }
+}

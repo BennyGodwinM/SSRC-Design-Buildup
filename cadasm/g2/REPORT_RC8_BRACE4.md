@@ -34,3 +34,9 @@ PR 156 bill 23.278 already carried +0.008 kg for lanyard/crank/stop as "not in C
 1. Structure: peel check with A at the pad's 42 mm edge; approve the rib cap and the 18.5 mm doubler rim; lap shear at the new sleeve (s 170-195).
 2. Mechanism/coordinator: choose the lanyard take-up (sec 3). Servo output shaft position is ASSUMED.
 3. Smooth shell STEP not done; inherited avionics/blanket interferences not mine.
+
+## 7. Addendum after structure's answers (PR 149 sec 12, coordinator 06:46Z)
+1. **Rib cap: there is none.** Measured on the rebuilt STEP: WNG-131 has no material for x 2.060-2.110 m at any z (slices every 10 mm); the rib is cut **full height** by the existing 56 mm round well (x 2.057-2.113), and the wheel-plus-1 mm notch (x 2.059-2.111) lies inside it, so the notch stays within the well plus 1 mm (margin 2 mm each end). PR 152's "2 mm cap" was for a notch alone; with the well cut, the rib is two pieces at y 0.120 (fuselage attach rib, 14 mm tall). Structure's 6 mm cap condition cannot be met without removing the well cut; the 6-ply flanges on the two notch edges are not drawn. Structure must check the severed root rib.
+2. **Pad, cheap option (rotate clevis so the pin sits at the pad centre) fails.** The limit is the fairing width across the pad (about 45 mm, A 3.7 mm from the edge, 2.7 mm with the 1.0 mm rule): a pad centred on A needs 21 mm on each side. Offsetting along the long axis, or turning the pad, does not change the pin's distance to the fairing edge, so a pad centred on A is at most about 5 mm wide. The insert route stays: potted syntactic or CFRP insert in place of Rohacell, 8 mm feather under the pad flange, 2 extra plies on the open side, +0.0055 kg pair. **Not modelled** (no context for a rebuild).
+3. Stub joint s 170-195 and the 18.5 mm doubler rim approved by structure.
+4. Bill with the insert: 23.294 + 0.0055 = **23.2995 kg (51.37 lb)**, matches structure's 23.300.

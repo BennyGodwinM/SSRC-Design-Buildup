@@ -55,3 +55,6 @@ See `cadasm/g2/REPORT_RC8_BRACE3.md`. Rebuild: `export SSRC_REV=G2E SSRC_SKIN=ca
 
 ## rc8 stub sleeve, fixes, lanyard (2027-01-01, thread "Finish gear lanyard and interference fixes")
 See `cadasm/g2/REPORT_RC8_BRACE4.md` (sec 7: rib has no cap, pad insert not modelled, bill 23.2995 kg). Rebuild adds `python3 -m cadasm.g2.rc8.lock.lanyard` after brace3_export (stub_rc8 now v4: stub s 10-170 + sleeve 170-195). Fixes are in `cadasm/assemble.py` (G3_FIXES=1 default). CAD bill 23.294 kg. Open: lanyard take-up (175 mm cord length change), pad peel with A at the 42 mm edge, smooth STEP.
+
+## rc8 close-out 2 (2027-01-01, thread "Complete gear CAD for build")
+See `cadasm/g2/REPORT_RC8_CLOSEOUT2.md`. Rebuild (about 23 min, after the PR 158 recipe): `python3 -m cadasm.g2.rc8.lock.stub_rc8` (now with the integral fork), `python3 -m cadasm.g2.rc8.lock.unlock_rc8` (design in lock/unlock_design.json; `unlock_rc8 search` regenerates it, needs /tmp/brace_grid.npz), `python3 -m cadasm.g2.rc8.lock.pad_rc8`, then `python3 -m cadasm.build`; checks: `python3 -m cadasm.g2.rc8.lock.closeout_checks`. CAD bill 23.315 kg. Open: well doubler GER-117 is 9-11 mm below the wing lower skin, drive link (25 deg lost motion), servo shaft position, smooth STEP.

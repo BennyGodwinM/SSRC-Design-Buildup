@@ -3,6 +3,8 @@ import os, json
 import cadquery as cq
 from . import p_fuselage, p_aero, p_sys
 from .ctx import ROOT
+from .geo import Part
+G3_DIR_BRACE = os.path.join(ROOT, 'cadasm', 'g2', 'out', 'oml3d', os.environ.get('G3_DIR', 'gear_rc8'), 'brace3')
 
 OUT = os.path.join(ROOT, "cadasm", "out_g2" if os.environ.get("SSRC_REV", "").startswith("G2") else "out")
 COLORS = dict(FUS=(0.82, 0.84, 0.88), INL=(0.45, 0.55, 0.75), PRP=(0.85, 0.35, 0.2), WNG=(0.31, 0.55, 1.0), CAN=(0.17, 0.77, 0.66), FIN=(0.61, 0.53, 0.96), GER=(0.35, 0.35, 0.38), FUL=(0.96, 0.65, 0.14), AVN=(0.94, 0.4, 0.3))
@@ -28,7 +30,7 @@ def all_parts(c, timing=None):
     if c.isG2:   # wing-root wheel well (gear_d3): 56 mm round hole in the lower skin, pocket in the foam, notch in the ribs at y 0.12 and 0.132 (G2_RIB_MODE=notch) -- or ribs moved (see REPORT_RIB_WELL.md)
         import cadquery as cq
         for sg, h in ((1, "1"), (-1, "2")):
-            well = cq.Workplane("XY").circle(0.028).extrude(0.038 if os.environ.get("G3_RC8") == "1" else 0.030).translate((2.085, sg*0.115, -0.030))   # round 56 mm: a 56 x 56 square corner clips the 30 % spar web (0.15 cm3), the round hole clears it by 2.3 mm
+            well = cq.Workplane("XY").circle(0.028).extrude((0.035 if os.environ.get("G3_FIXES", "1") == "1" else 0.038) if os.environ.get("G3_RC8") == "1" else 0.030).translate((2.085, sg*0.115, -0.030))   # round 56 mm: a 56 x 56 square corner clips the 30 % spar web (0.15 cm3), the round hole clears it by 2.3 mm
             for p in parts:
                 if p.pid.startswith("WNG-%s11" % h) or p.pid.startswith("WNG-%s41" % h) or (p.pid.startswith("WNG-%s3" % h) and p.pid[-1] in "12"):
                     tgt = well if not p.pid.startswith("WNG-%s3" % h) else well.translate((0, 0, 0.030))   # ribs: notch full height
@@ -47,6 +49,29 @@ def all_parts(c, timing=None):
             v0 = wd.volume(); y0 = 0.0685   # 3) clip the well doubler at the hot liner: keep |y| >= 0.0685 m
             clip = cq.Workplane("XY").box(0.4, y0-0.0, 0.1).translate((2.085, (y0*0.5)*(1 if sd == "R" else -1), -0.02))
             wd.shape = wd.shape.cut(clip); wd.mass_kg = wd.mass_kg*wd.volume()/v0
+    if c.isG2 and os.environ.get("G3_RC8") == "1" and os.environ.get("G3_FIXES", "1") == "1":   # rc8 close-out (this thread): root-rib return flanges, pad insert cut from the fuselage core
+        from .g2.rc8 import ribflange
+        byid = {p.pid: p for p in parts}; new = []
+        for sd in ("R", "L"):
+            h = "1" if sd == "R" else "2"; fl = ribflange.flanges(byid["WNG-%s31" % h].shape, 1 if sd == "R" else -1, h)
+            for pid, nm, sh, kg, info in fl:
+                new.append(Part(pid, nm, "WNG", sh, "CFRP_QI", mass_kg=kg, status="DEFINED", source="structure PR 149 sec 13: 6-ply C/L return flange, 8 mm wide, 0.75 mm, bonded to both skins and onto the well doubler rim; cadasm/g2/rc8/ribflange.py "+info,
+                                layup="6 plies x 0.125 mm folded from the rib web laminate, film adhesive to both skins", tol="+/-0.2 mm", bom="S22"))
+            for p in parts:
+                if p.pid.startswith("WNG-%s41" % h):
+                    for q in new:
+                        if q.pid.endswith(sd): p.shape = p.shape.cut(q.shape)
+            for q in new:
+                if q.pid.endswith(sd): q.shape = q.shape.cut(byid["GER-103"+sd].shape)      # flange keeps off the wheel knuckle block (0.06 cm3 overlap in the first build)
+        parts += new
+        ins = os.path.join(G3_DIR_BRACE, "BRC-502_insert_R.step")
+        if os.path.exists(ins):
+            for sd in ("R", "L"):
+                sh = cq.importers.importStep(ins).val(); sh = sh.mirror("XZ") if sd == "L" else sh; sh = cq.Workplane("XY").add(sh.scale(1.0/1000.0))
+                for p in parts:
+                    if p.pid.startswith("FUS-") and p.shape.val().BoundingBox().xmax > 1.7:
+                        try: p.shape = p.shape.cut(sh)
+                        except Exception: pass
     if c.isG2 and getattr(c, "chute_cut", None) is not None:
         for p in parts:
             if p.pid.startswith("FUS-1"): p.shape = p.shape.cut(c.chute_cut)

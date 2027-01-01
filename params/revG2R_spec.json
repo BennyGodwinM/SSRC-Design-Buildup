@@ -1,0 +1,44 @@
+{
+ "length_m": 2.57,
+ "sS": 0.8,
+ "REVE": {
+  "wing_x_le_m": 1.6745,
+  "canard": {
+   "area": 0.068,
+   "ar": 1.8,
+   "taper": 0.4,
+   "x_le": 0.554,
+   "tc": 0.04
+  },
+  "wing": {
+   "area": 0.2,
+   "aspect_ratio": 1.6,
+   "taper": 0.1
+  },
+  "fin_area": 0.11,
+  "fuel_kg": 5.0,
+  "fuel_bulge_m": 0.0,
+  "engine_tail_gap_m": 0.72
+ },
+ "note": "Rev G.2 rc1 (09:55Z): G.2 provisional + length 2.57 m (engine at master station, tail gap 0.72 m), G12 shell growth 8.1 mm equiv + 2 mm solid tank wall + blisters, G13 layout L avionics. Placeholders in docs/revG/REV_G2_RC1.md.",
+ "levers_exclude": [
+  "X1"
+ ],
+ "main_x_m": 1.67,
+ "levers_add": [
+  "N1",
+  "N2",
+  "N3",
+  "G2",
+  "G3",
+  "G4",
+  "G5",
+  "G6",
+  "G7",
+  "G8",
+  "G9",
+  "G12",
+  "G13"
+ ],
+ "engine_model": "P550RG"
+}

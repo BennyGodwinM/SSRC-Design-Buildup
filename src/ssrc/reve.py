@@ -25,6 +25,7 @@ def build(base=None, write=True):
     if REV[0] in "FG": base = copy.deepcopy(base); base["fuselage"]["length"] = _F["length_m"]
     s = spec_C(); L = Layout(base, s); P = L.P
     if REV[0] in "FG" and _F.get("engine_model"): P["engine"]["model"] = _F["engine_model"]   # Rev G: P550 + reheat module (tail gap holds the 0.65 m reheat liner)
+    if REV[0] in "FG" and _F.get("cfd_inc_scale"): P["cfd_inc_scale"] = _F["cfd_inc_scale"]   # Rev G.2 transonic increment calibration (aero.py)
     P["engine"]["tail_gap"] = REVE["engine_tail_gap_m"]; P["engine"]["aft_taper_frac"] = REVE["aft_taper_frac"]   # Rev E.3: engine 0.2 m further forward, taper starts 45 % along the engine (casing clash; axisymmetric CFD analysis/aft_study.json w4_tg50_fr45: 248 N vs 259 N for tg 0.3 / 20 %, 544 N for a cylindrical casing at tg 0.3)
     fb = REVE["fuel_bulge_m"]   # shell radius growth (fuselage.shell_bump_dr_m, applied in design.py after the duct max) over x 0.3 m to the 0.15 m stop for fuel volume (fuel thread PR #25: +2.25 mm gives 5.13 L net, +6 N drag)
     P["fuselage"]["shell_bump_dr_m"] = fb
@@ -50,7 +51,7 @@ def build(base=None, write=True):
         for f in P.get("tipfins", {}).get("fins", []): f["x_le_root_m"] += REVE["wing_x_le_m"]-1.9372   # overlay positions are for the E.5 wing LE 1.9372 m
     if REV[0] in "FG":
         from .massprops.revf import LEV as _LEV
-        P["revF"] = dict(sL=_F["length_m"]/2.8, sS=_F.get("sS", 0.8), fuel_kg=REVE["fuel_kg"], main_x_m=_F.get("main_x_m"), levers=([l[0] for l in _LEV if l[0] not in _F.get("levers_exclude", []) and not l[0].startswith("N")]+_F.get("levers_add", [])) if (_F.get("levers_exclude") or _F.get("levers_add")) else None)
+        P["revF"] = dict(sL=_F.get("mass_length_m", _F["length_m"])/2.8, sS=_F.get("sS", 0.8), fuel_kg=REVE["fuel_kg"], main_x_m=_F.get("main_x_m"), levers=([l[0] for l in _LEV if l[0] not in _F.get("levers_exclude", []) and not l[0].startswith("N")]+_F.get("levers_add", [])) if (_F.get("levers_exclude") or _F.get("levers_add")) else None)
     if write: json.dump(P, open(PARAMS_E, "w"), indent=1)
     return P
 

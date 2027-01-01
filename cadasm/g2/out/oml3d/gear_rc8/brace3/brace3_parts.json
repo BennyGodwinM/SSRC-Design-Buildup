@@ -1,0 +1,182 @@
+[
+ {
+  "pose": "extended",
+  "part": "BRC-201A",
+  "vol_mm3": 1735.3439310535523
+ },
+ {
+  "pose": "extended",
+  "part": "BRC-201E",
+  "vol_mm3": 1733.8638197382188
+ },
+ {
+  "pose": "extended",
+  "part": "BRC-201N",
+  "vol_mm3": 1735.3418448076045
+ },
+ {
+  "pose": "extended",
+  "part": "BRC-101",
+  "vol_mm3": 3229.196502965562
+ },
+ {
+  "pose": "extended",
+  "part": "BRC-102",
+  "vol_mm3": 1205.6970503492398
+ },
+ {
+  "pose": "extended",
+  "part": "BRC-301",
+  "vol_mm3": 594.8466357916205
+ },
+ {
+  "pose": "extended",
+  "part": "BRC-304E",
+  "vol_mm3": 175.92918860102864
+ },
+ {
+  "pose": "extended",
+  "part": "BRC-304A",
+  "vol_mm3": 175.92918860102856
+ },
+ {
+  "pose": "extended",
+  "part": "BRC-304N",
+  "vol_mm3": 175.92918860102867
+ },
+ {
+  "pose": "extended",
+  "part": "BRC-302",
+  "vol_mm3": 970.3288954435499
+ },
+ {
+  "pose": "extended",
+  "part": "BRC-303",
+  "vol_mm3": 762.3682783975987
+ },
+ {
+  "pose": "extended",
+  "part": "BRC-401",
+  "vol_mm3": 12.00000000000017
+ },
+ {
+  "pose": "mid",
+  "part": "BRC-201A",
+  "vol_mm3": 1735.2125153472437
+ },
+ {
+  "pose": "mid",
+  "part": "BRC-201E",
+  "vol_mm3": 1733.8619117201579
+ },
+ {
+  "pose": "mid",
+  "part": "BRC-201N",
+  "vol_mm3": 1735.309961808281
+ },
+ {
+  "pose": "mid",
+  "part": "BRC-101",
+  "vol_mm3": 3229.1965029655626
+ },
+ {
+  "pose": "mid",
+  "part": "BRC-102",
+  "vol_mm3": 1205.6970503492557
+ },
+ {
+  "pose": "mid",
+  "part": "BRC-301",
+  "vol_mm3": 593.9903630176647
+ },
+ {
+  "pose": "mid",
+  "part": "BRC-304E",
+  "vol_mm3": 175.92918860102824
+ },
+ {
+  "pose": "mid",
+  "part": "BRC-304A",
+  "vol_mm3": 175.92918860102856
+ },
+ {
+  "pose": "mid",
+  "part": "BRC-304N",
+  "vol_mm3": 175.92918860102762
+ },
+ {
+  "pose": "mid",
+  "part": "BRC-302",
+  "vol_mm3": 970.3288954435499
+ },
+ {
+  "pose": "mid",
+  "part": "BRC-303",
+  "vol_mm3": 762.3682784828113
+ },
+ {
+  "pose": "mid",
+  "part": "BRC-401",
+  "vol_mm3": 12.000000000000169
+ },
+ {
+  "pose": "stowed",
+  "part": "BRC-201A",
+  "vol_mm3": 1735.34179133188
+ },
+ {
+  "pose": "stowed",
+  "part": "BRC-201E",
+  "vol_mm3": 1733.863419552267
+ },
+ {
+  "pose": "stowed",
+  "part": "BRC-201N",
+  "vol_mm3": 1735.2958043302453
+ },
+ {
+  "pose": "stowed",
+  "part": "BRC-101",
+  "vol_mm3": 3229.196502965548
+ },
+ {
+  "pose": "stowed",
+  "part": "BRC-102",
+  "vol_mm3": 1205.697050349266
+ },
+ {
+  "pose": "stowed",
+  "part": "BRC-301",
+  "vol_mm3": 594.8466933800569
+ },
+ {
+  "pose": "stowed",
+  "part": "BRC-304E",
+  "vol_mm3": 175.92918860102841
+ },
+ {
+  "pose": "stowed",
+  "part": "BRC-304A",
+  "vol_mm3": 175.92918860102856
+ },
+ {
+  "pose": "stowed",
+  "part": "BRC-304N",
+  "vol_mm3": 175.9291886010286
+ },
+ {
+  "pose": "stowed",
+  "part": "BRC-302",
+  "vol_mm3": 970.3288954435499
+ },
+ {
+  "pose": "stowed",
+  "part": "BRC-303",
+  "vol_mm3": 762.3682783657367
+ },
+ {
+  "pose": "stowed",
+  "part": "BRC-401",
+  "vol_mm3": 11.999999999999957
+ }
+]

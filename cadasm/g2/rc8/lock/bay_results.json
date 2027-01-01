@@ -1,0 +1,40 @@
+{
+ "aft_bay_unique_centres": 530,
+ "aft_bay_x_y_z_range": [
+  [
+   1896.5,
+   80.5,
+   -33.5
+  ],
+  [
+   1989.5,
+   91.5,
+   -22.5
+  ]
+ ],
+ "blister_2mm": {
+  "feasible": 6,
+  "shaft_perp_to_link": 2,
+  "nearest_mm": 76.83576782009769
+ },
+ "blister_4mm": {
+  "feasible": 1563,
+  "shaft_perp_to_link": 288,
+  "nearest_mm": 76.72250117721168
+ },
+ "blister_6mm": {
+  "feasible": 6434,
+  "shaft_perp_to_link": 1160,
+  "nearest_mm": 76.72250117721168
+ },
+ "blister_8mm": {
+  "feasible": 17058,
+  "shaft_perp_to_link": 3040,
+  "nearest_mm": 76.72250117721168
+ },
+ "bounds": {
+  "S1_PR161_plus_S2_free": 0.72,
+  "two_identical_free_servos": 0.84,
+  "margin_needed": 1.25
+ }
+}

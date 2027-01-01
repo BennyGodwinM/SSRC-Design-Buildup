@@ -741,20 +741,20 @@
    "name": "Wing R front (30 %c) spar web",
    "group": "WNG",
    "material": "CFRP",
-   "mass_kg": 0.002068228285442913,
-   "volume_m3": 1.3343408293180084e-06,
+   "mass_kg": 0.0018905716446845904,
+   "volume_m3": 1.2197236417319938e-06,
    "status": "DEFINED",
    "source": "wingstruct thread spar at xi=0.30",
    "layup": "web 6 plies [45, -45, 0, 0, -45, 45] x 0.125 mm = 0.75 mm",
    "tol": "+/-0.3 mm location, 5 mm bond flanges",
    "bom": "S22",
    "bbox": [
-    2.038950765039127,
-    0.11969255894185438,
-    -0.0059258126581218165,
-    2.272541363014922,
-    0.2831501535327647,
-    0.0059258126581218165
+    2.038950665039127,
+    0.11969245894185437,
+    -0.005925912658121817,
+    2.272541463014922,
+    0.2831502535327647,
+    0.005925912658121817
    ]
   },
   {
@@ -783,20 +783,20 @@
    "name": "Wing R rib 1 (y=0.120 m)",
    "group": "WNG",
    "material": "CFRP",
-   "mass_kg": 0.004718336202356074,
-   "volume_m3": 3.0440878724877896e-06,
+   "mass_kg": 0.004382847247377878,
+   "volume_m3": 2.8276433854050825e-06,
    "status": "DEFINED",
    "source": "wingstruct thread rib stations (root rib 3 mm)",
    "layup": "root rib 3.0 mm laminate; others [45, -45, 0, 0, 0, 0, -45, 45] = 1.00 mm",
    "tol": "+/-0.3 mm",
    "bom": "S22",
    "bbox": [
-    2.0391654857781494,
-    0.11849999999998806,
-    -0.007197095055097036,
-    2.166323822123327,
-    0.12150000000000002,
-    0.007197095055097036
+    2.0391653857781495,
+    0.1184998999999959,
+    -0.007185782425148246,
+    2.166323922123327,
+    0.12150010000000391,
+    0.007197195055097036
    ]
   },
   {
@@ -804,20 +804,20 @@
    "name": "Wing R rib 2 (y=0.132 m)",
    "group": "WNG",
    "material": "CFRP",
-   "mass_kg": 0.001938795409858725,
-   "volume_m3": 1.2508357482959516e-06,
+   "mass_kg": 0.0018422114951058787,
+   "volume_m3": 1.1885235452295992e-06,
    "status": "DEFINED",
    "source": "wingstruct thread rib stations (root rib 3 mm)",
    "layup": "root rib 3.0 mm laminate; others [45, -45, 0, 0, 0, 0, -45, 45] = 1.00 mm",
    "tol": "+/-0.3 mm",
    "bom": "S22",
    "bbox": [
-    2.056347303959968,
-    0.13149999999997825,
-    -0.006706204554828074,
-    2.1756510948505996,
-    0.13250000000002446,
-    0.006706204554828074
+    2.056347203959968,
+    0.13149989999999998,
+    -0.006687022316410128,
+    2.1756511948505994,
+    0.13250010000001558,
+    0.006706304554828074
    ]
   },
   {
@@ -951,8 +951,8 @@
    "name": "Wing R foam core, torsion box + LE",
    "group": "WNG",
    "material": "ROHACELL71",
-   "mass_kg": 0.008605487505507752,
-   "volume_m3": 0.00011473983340677003,
+   "mass_kg": 0.008159202838942831,
+   "volume_m3": 0.00010878937118590442,
    "status": "DEFINED",
    "source": "wingstruct thread: Rohacell 71 IG-F (75 kg/m3)",
    "layup": "Rohacell 71, hot-wire cut, bonded",
@@ -961,7 +961,7 @@
    "bbox": [
     1.9199544454545456,
     0.11999989999999999,
-    -0.007178283161616664,
+    -0.007038764738127768,
     2.2920604273299485,
     0.28284281247461923,
     0.007180566657267282
@@ -1245,20 +1245,20 @@
    "name": "Wing L front (30 %c) spar web",
    "group": "WNG",
    "material": "CFRP",
-   "mass_kg": 0.002068228285442913,
-   "volume_m3": 1.3343408293180084e-06,
+   "mass_kg": 0.0018905716446845902,
+   "volume_m3": 1.2197236417319936e-06,
    "status": "DEFINED",
    "source": "wingstruct thread spar at xi=0.30",
    "layup": "web 6 plies [45, -45, 0, 0, -45, 45] x 0.125 mm = 0.75 mm",
    "tol": "+/-0.3 mm location, 5 mm bond flanges",
    "bom": "S22",
    "bbox": [
-    2.038950765039127,
-    -0.2831501535327647,
-    -0.0059258126581218165,
-    2.272541363014922,
-    -0.11969255894185438,
-    0.0059258126581218165
+    2.038950665039127,
+    -0.2831502535327647,
+    -0.005925912658121817,
+    2.272541463014922,
+    -0.11969245894185437,
+    0.005925912658121817
    ]
   },
   {
@@ -1287,20 +1287,20 @@
    "name": "Wing L rib 1 (y=0.120 m)",
    "group": "WNG",
    "material": "CFRP",
-   "mass_kg": 0.004718336202356241,
-   "volume_m3": 3.0440878724878976e-06,
+   "mass_kg": 0.00438284724737801,
+   "volume_m3": 2.827643385405168e-06,
    "status": "DEFINED",
    "source": "wingstruct thread rib stations (root rib 3 mm)",
    "layup": "root rib 3.0 mm laminate; others [45, -45, 0, 0, 0, 0, -45, 45] = 1.00 mm",
    "tol": "+/-0.3 mm",
    "bom": "S22",
    "bbox": [
-    2.0391654857781494,
-    -0.12150000000000004,
-    -0.007197095055097036,
-    2.166323822123327,
-    -0.11849999999998806,
-    0.007197095055097036
+    2.0391653857781495,
+    -0.1215001000000039,
+    -0.007185782425148246,
+    2.166323922123327,
+    -0.1184998999999959,
+    0.007197195055097036
    ]
   },
   {
@@ -1308,20 +1308,20 @@
    "name": "Wing L rib 2 (y=0.132 m)",
    "group": "WNG",
    "material": "CFRP",
-   "mass_kg": 0.0019387954098587109,
-   "volume_m3": 1.2508357482959425e-06,
+   "mass_kg": 0.0018422114951058652,
+   "volume_m3": 1.1885235452295905e-06,
    "status": "DEFINED",
    "source": "wingstruct thread rib stations (root rib 3 mm)",
    "layup": "root rib 3.0 mm laminate; others [45, -45, 0, 0, 0, 0, -45, 45] = 1.00 mm",
    "tol": "+/-0.3 mm",
    "bom": "S22",
    "bbox": [
-    2.056347303959968,
-    -0.13250000000002446,
-    -0.006706204554828074,
-    2.1756510948505996,
-    -0.13149999999997825,
-    0.006706204554828074
+    2.056347203959968,
+    -0.13250010000001558,
+    -0.006687022316410128,
+    2.1756511948505994,
+    -0.13149989999999998,
+    0.006706304554828074
    ]
   },
   {
@@ -1455,8 +1455,8 @@
    "name": "Wing L foam core, torsion box + LE",
    "group": "WNG",
    "material": "ROHACELL71",
-   "mass_kg": 0.008605487496914447,
-   "volume_m3": 0.00011473983329219264,
+   "mass_kg": 0.008159202197281468,
+   "volume_m3": 0.00010878936263041958,
    "status": "DEFINED",
    "source": "wingstruct thread: Rohacell 71 IG-F (75 kg/m3)",
    "layup": "Rohacell 71, hot-wire cut, bonded",
@@ -1465,7 +1465,7 @@
    "bbox": [
     1.9199544454545456,
     -0.28284281247461923,
-    -0.007178283161616664,
+    -0.007038764738127766,
     2.2920604273299485,
     -0.11999989999999999,
     0.007180566657267282
@@ -2337,20 +2337,20 @@
    "name": "rc8 gear MG-117 well lower-skin doubler 12-ply UD-heavy x 2.03-2.14, y 0.06-0.18, INSI (R)",
    "group": "GER",
    "material": "AL7075",
-   "mass_kg": 0.02485000000000001,
-   "volume_m3": 1.8744000000000002e-05,
+   "mass_kg": 0.028,
+   "volume_m3": 1.1571041589811957e-05,
    "status": "DEFINED",
    "source": "cadasm/g2 rc8 geard3_parts (structure PR #124 sec 1,7,8; REV_G2_RC8_GEAR.md); stowed pose with hub fold; sizes ASSUMED unless a part sheet says otherwise",
    "layup": "structure 10.17: +0.056 kg both sides incl. the 6-ply rim; 12 plies UD-heavy 150 g/m2 about 1.7 mm on the INSIDE of the ",
    "tol": "see sheet",
    "bom": "G-d3",
    "bbox": [
-    2.0300000000000002,
-    0.0685,
-    -0.018692230454160005,
-    2.14,
-    0.17500000000000002,
-    -0.01709223045416
+    2.0299999,
+    0.0739999,
+    -0.009079306981211163,
+    2.1400001000000004,
+    0.17500010000000002,
+    0.0009650394331687662
    ]
   },
   {
@@ -2358,20 +2358,20 @@
    "name": "rc8 gear MG-117 well lower-skin doubler 12-ply UD-heavy x 2.03-2.14, y 0.06-0.18, INSI (L)",
    "group": "GER",
    "material": "AL7075",
-   "mass_kg": 0.02485000000000001,
-   "volume_m3": 1.8744000000000002e-05,
+   "mass_kg": 0.028,
+   "volume_m3": 1.1571041591294599e-05,
    "status": "DEFINED",
    "source": "cadasm/g2 rc8 geard3_parts (structure PR #124 sec 1,7,8; REV_G2_RC8_GEAR.md); stowed pose with hub fold; sizes ASSUMED unless a part sheet says otherwise",
    "layup": "structure 10.17: +0.056 kg both sides incl. the 6-ply rim; 12 plies UD-heavy 150 g/m2 about 1.7 mm on the INSIDE of the ",
    "tol": "see sheet",
    "bom": "G-d3",
    "bbox": [
-    2.0300000000000002,
-    -0.17500000000000002,
-    -0.018692230454160005,
-    2.14,
-    -0.0685,
-    -0.01709223045416
+    2.0299999,
+    -0.17500010000000002,
+    -0.009079306981211163,
+    2.1400001000000004,
+    -0.0739999,
+    0.0025481555793820045
    ]
   },
   {
@@ -2421,8 +2421,8 @@
    "name": "rc8 gear MG-101S Ti-6Al-4V root stub 160 mm s 10-170, 16 OD x 13 bore, integral fork, plus external sleeve 17.6 OD s 170-195 (annealed bar; stub.json) (R)",
    "group": "GER",
    "material": "TI64",
-   "mass_kg": 0.061046028082798194,
-   "volume_m3": 1.3780141779432233e-05,
+   "mass_kg": 0.059901044889736056,
+   "volume_m3": 1.3521680562035815e-05,
    "status": "DEFINED",
    "source": "side-load PR 155 sec 7 via cadasm/g2/rc8/lock/stub_rc8.py",
    "layup": "hot-rated film adhesive lap, 0.1 mm bond line",
@@ -2442,8 +2442,8 @@
    "name": "rc8 gear MG-101S Ti-6Al-4V root stub 160 mm s 10-170, 16 OD x 13 bore, integral fork, plus external sleeve 17.6 OD s 170-195 (annealed bar; stub.json) (L)",
    "group": "GER",
    "material": "TI64",
-   "mass_kg": 0.061046028082798194,
-   "volume_m3": 1.3780141779432233e-05,
+   "mass_kg": 0.059901044889736056,
+   "volume_m3": 1.3521680562035815e-05,
    "status": "DEFINED",
    "source": "side-load PR 155 sec 7 via cadasm/g2/rc8/lock/stub_rc8.py",
    "layup": "hot-rated film adhesive lap, 0.1 mm bond line",
@@ -3178,19 +3178,19 @@
    "group": "GER",
    "material": "VENDOR",
    "mass_kg": 0.0016,
-   "volume_m3": 1.6177704477728477e-06,
+   "volume_m3": 1.5012028530046337e-06,
    "status": "DEFINED",
    "source": "cadasm/g2/rc8/lock/brace3_export.py (PR 154 down-lock: clevis + RBC SM4 at three joints, stowed pose)",
    "layup": "see REPORT_RC8_BRACE3.md",
    "tol": "see sheet",
    "bom": "G-d3",
    "bbox": [
-    1.7078595827721204,
-    0.06532480706938254,
-    -0.05490594060142016,
-    2.0150874077635312,
-    0.09812157256803415,
-    -0.0268656425105615
+    1.7074120520123317,
+    0.06883335748314195,
+    -0.06181385951392044,
+    2.0151073837708577,
+    0.08482613341576101,
+    -0.029262544439289998
    ]
   },
   {
@@ -3199,19 +3199,19 @@
    "group": "GER",
    "material": "VENDOR",
    "mass_kg": 0.0016,
-   "volume_m3": 1.6177704477728477e-06,
+   "volume_m3": 1.5012028530046337e-06,
    "status": "DEFINED",
    "source": "cadasm/g2/rc8/lock/brace3_export.py (PR 154 down-lock: clevis + RBC SM4 at three joints, stowed pose)",
    "layup": "see REPORT_RC8_BRACE3.md",
    "tol": "see sheet",
    "bom": "G-d3",
    "bbox": [
-    1.7078595827721204,
-    -0.09812157256803415,
-    -0.05490594060142016,
-    2.0150874077635312,
-    -0.06532480706938254,
-    -0.0268656425105615
+    1.7074120520123317,
+    -0.08482613341576101,
+    -0.06181385951392044,
+    2.0151073837708577,
+    -0.06883335748314195,
+    -0.029262544439289998
    ]
   },
   {
@@ -3219,20 +3219,20 @@
    "name": "Unlock horn r8 on the retract servo + 2 mm pin (ASSUMED position, housing envelope only)  (R)",
    "group": "GER",
    "material": "AL7075",
-   "mass_kg": 0.0008763423228235953,
-   "volume_m3": 3.118655953107771e-07,
+   "mass_kg": 0.00027551046442082983,
+   "volume_m3": 9.804642861929523e-08,
    "status": "DEFINED",
    "source": "cadasm/g2/rc8/lock/brace3_export.py (PR 154 down-lock: clevis + RBC SM4 at three joints, stowed pose)",
    "layup": "see REPORT_RC8_BRACE3.md",
    "tol": "see sheet",
    "bom": "G-d3",
    "bbox": [
-    1.692,
-    0.09282536299119497,
-    -0.04988952354761579,
-    1.70895739598,
-    0.10060602967442203,
-    -0.0346273888564442
+    1.7055,
+    0.07902404095310248,
+    -0.061756947175787884,
+    1.7174938812259999,
+    0.08603904896326955,
+    -0.05639829391916243
    ]
   },
   {
@@ -3240,20 +3240,20 @@
    "name": "Unlock horn r8 on the retract servo + 2 mm pin (ASSUMED position, housing envelope only)  (L)",
    "group": "GER",
    "material": "AL7075",
-   "mass_kg": 0.0008763423228235957,
-   "volume_m3": 3.118655953107771e-07,
+   "mass_kg": 0.0002755104644208299,
+   "volume_m3": 9.804642861929524e-08,
    "status": "DEFINED",
    "source": "cadasm/g2/rc8/lock/brace3_export.py (PR 154 down-lock: clevis + RBC SM4 at three joints, stowed pose)",
    "layup": "see REPORT_RC8_BRACE3.md",
    "tol": "see sheet",
    "bom": "G-d3",
    "bbox": [
-    1.692,
-    -0.10060602967442203,
-    -0.04988952354761579,
-    1.70895739598,
-    -0.09282536299119497,
-    -0.0346273888564442
+    1.7055,
+    -0.08603904896326955,
+    -0.061756947175787884,
+    1.7174938812259999,
+    -0.07902404095310248,
+    -0.05639829391916243
    ]
   },
   {
@@ -3346,19 +3346,19 @@
    "group": "GER",
    "material": "AL7075",
    "mass_kg": 0.0005,
-   "volume_m3": 1.6328427816889493e-07,
+   "volume_m3": 1.6328427816297054e-07,
    "status": "DEFINED",
    "source": "cadasm/g2/rc8/lock/brace3_export.py (PR 154 down-lock: clevis + RBC SM4 at three joints, stowed pose)",
    "layup": "see REPORT_RC8_BRACE3.md",
    "tol": "see sheet",
    "bom": "G-d3",
    "bbox": [
-    1.819228651438695,
-    0.06991429365866289,
-    -0.05044014414602159,
-    2.0069465704896365,
-    0.08405582949726086,
-    -0.025780969337379927
+    1.809565951065644,
+    0.07080413172399909,
+    -0.05092672730003646,
+    2.0071632928746364,
+    0.08617706407729288,
+    -0.027706300546229926
    ]
   },
   {
@@ -3367,19 +3367,19 @@
    "group": "GER",
    "material": "AL7075",
    "mass_kg": 0.0005,
-   "volume_m3": 1.6328427816889493e-07,
+   "volume_m3": 1.6328427816297054e-07,
    "status": "DEFINED",
    "source": "cadasm/g2/rc8/lock/brace3_export.py (PR 154 down-lock: clevis + RBC SM4 at three joints, stowed pose)",
    "layup": "see REPORT_RC8_BRACE3.md",
    "tol": "see sheet",
    "bom": "G-d3",
    "bbox": [
-    1.819228651438695,
-    -0.08405582949726086,
-    -0.05044014414602159,
-    2.0069465704896365,
-    -0.06991429365866289,
-    -0.025780969337379927
+    1.809565951065644,
+    -0.08617706407729288,
+    -0.05092672730003646,
+    2.0071632928746364,
+    -0.07080413172399909,
+    -0.027706300546229926
    ]
   },
   {
@@ -5130,8 +5130,8 @@
    "name": "Root rib forward piece return flanges (C, 6 plies 0.75 mm, 8 mm wide, one per half) R",
    "group": "WNG",
    "material": "CFRP_QI",
-   "mass_kg": 0.0002552912329695714,
-   "volume_m3": 8.691912779676789e-08,
+   "mass_kg": 0.00025529216296957166,
+   "volume_m3": 8.691970437134976e-08,
    "status": "DEFINED",
    "source": "structure PR 149 sec 13: 6-ply C/L return flange, 8 mm wide, 0.75 mm, bonded to both skins and onto the well doubler rim; cadasm/g2/rc8/ribflange.py upper half end x 2.0578 z 0.0000..0.0064; lower half end x 2.0599 z -0.0065..0.0000",
    "layup": "6 plies x 0.125 mm folded from the rib web laminate, film adhesive to both skins",
@@ -5139,10 +5139,10 @@
    "bom": "S22",
    "bbox": [
     2.0497649123372073,
-    0.12149999999999406,
-    -0.006501031883980962,
-    2.059933502452043,
-    0.12950000000000003,
+    0.12150009999997342,
+    -0.0065011318839997695,
+    2.05993360245206,
+    0.12950010000000003,
     0.006449638327800459
    ]
   },
@@ -5151,19 +5151,19 @@
    "name": "Root rib aft piece return flanges (C, 6 plies 0.75 mm, 8 mm wide, one per half) R",
    "group": "WNG",
    "material": "CFRP_QI",
-   "mass_kg": 0.00026871596802481037,
-   "volume_m3": 1.7336514066116797e-07,
+   "mass_kg": 0.00026861076056628586,
+   "volume_m3": 1.7329726488147476e-07,
    "status": "DEFINED",
    "source": "structure PR 149 sec 13: 6-ply C/L return flange, 8 mm wide, 0.75 mm, bonded to both skins and onto the well doubler rim; cadasm/g2/rc8/ribflange.py upper half end x 2.1122 z 0.0000..0.0072; lower half end x 2.1101 z -0.0072..0.0000",
    "layup": "6 plies x 0.125 mm folded from the rib web laminate, film adhesive to both skins",
    "tol": "+/-0.2 mm",
    "bom": "S22",
    "bbox": [
-    2.1100747085130793,
-    0.12150000000000001,
-    -0.007197095055097037,
+    2.1100746085130795,
+    0.12150010000000391,
+    -0.007185782425148246,
     2.1202350876627927,
-    0.12950000000000003,
+    0.12950010000000392,
     0.007197095055097037
    ]
   },
@@ -5172,8 +5172,8 @@
    "name": "Root rib forward piece return flanges (C, 6 plies 0.75 mm, 8 mm wide, one per half) L",
    "group": "WNG",
    "material": "CFRP_QI",
-   "mass_kg": 0.00025529123296957125,
-   "volume_m3": 8.691912779660999e-08,
+   "mass_kg": 0.00025529216296957166,
+   "volume_m3": 8.691970437117689e-08,
    "status": "DEFINED",
    "source": "structure PR 149 sec 13: 6-ply C/L return flange, 8 mm wide, 0.75 mm, bonded to both skins and onto the well doubler rim; cadasm/g2/rc8/ribflange.py upper half end x 2.0578 z 0.0000..0.0064; lower half end x 2.0599 z -0.0065..0.0000",
    "layup": "6 plies x 0.125 mm folded from the rib web laminate, film adhesive to both skins",
@@ -5181,10 +5181,10 @@
    "bom": "S22",
    "bbox": [
     2.0497649123372073,
-    -0.12950000000000003,
-    -0.006501031883988859,
-    2.0599335024520498,
-    -0.12149999999999406,
+    -0.12950010000000003,
+    -0.006501131884001088,
+    2.0599336024520607,
+    -0.12150009999997342,
     0.006449638327800459
    ]
   },
@@ -5193,19 +5193,19 @@
    "name": "Root rib aft piece return flanges (C, 6 plies 0.75 mm, 8 mm wide, one per half) L",
    "group": "WNG",
    "material": "CFRP_QI",
-   "mass_kg": 0.00026871596802481004,
-   "volume_m3": 1.7336514066116776e-07,
+   "mass_kg": 0.0002686107605662858,
+   "volume_m3": 1.732972648814747e-07,
    "status": "DEFINED",
    "source": "structure PR 149 sec 13: 6-ply C/L return flange, 8 mm wide, 0.75 mm, bonded to both skins and onto the well doubler rim; cadasm/g2/rc8/ribflange.py upper half end x 2.1122 z 0.0000..0.0072; lower half end x 2.1101 z -0.0072..0.0000",
    "layup": "6 plies x 0.125 mm folded from the rib web laminate, film adhesive to both skins",
    "tol": "+/-0.2 mm",
    "bom": "S22",
    "bbox": [
-    2.1100747085130793,
-    -0.12950000000000003,
-    -0.007197095055097037,
+    2.1100746085130795,
+    -0.1295001000000039,
+    -0.007185782425148246,
     2.1202350876627927,
-    -0.12150000000000001,
+    -0.12150010000000389,
     0.007197095055097037
    ]
   }
@@ -5277,10 +5277,10 @@
    },
    {
     "group": "Wing panels, elevons, hinge pins, ribs, spars",
-    "cad_kg": 0.21268686092476133,
+    "cad_kg": 0.21057462338266764,
     "bom_kg": 0.5088578260659894,
-    "delta_kg": -0.2961709651412281,
-    "cad_x": 2.177181580593228,
+    "delta_kg": -0.29828320268332176,
+    "cad_x": 2.178030784464792,
     "bom_x": 2.134752153522687,
     "n": 52
    },
@@ -5313,10 +5313,10 @@
    },
    {
     "group": "Landing gear (legs, wheels, ring, bays)",
-    "cad_kg": 1.6368942221867304,
+    "cad_kg": 1.6397025920838006,
     "bom_kg": 1.1608207102071006,
-    "delta_kg": 0.47607351197962977,
-    "cad_x": 1.5969869073823684,
+    "delta_kg": 0.4788818818767,
+    "cad_x": 1.5988853421031297,
     "bom_x": 1.249866666666667,
     "n": 100
    },
@@ -5330,7 +5330,7 @@
     "n": 34
    }
   ],
-  "cad_modelled_kg": 12.608797512949318,
+  "cad_modelled_kg": 12.609493645304294,
   "bom_modelled_kg": 14.958030749985827,
   "unmodelled": [
    [
@@ -5565,8 +5565,8 @@
    ]
   ],
   "unmodelled_kg": 3.476314341134577,
-  "cad_plus_unmod_kg": 16.085111854083895,
-  "cad_plus_unmod_x": 1.5108051146453494,
+  "cad_plus_unmod_kg": 16.085807986438873,
+  "cad_plus_unmod_x": 1.510937291660244,
   "bom_dry_kg": 18.434345091120406,
   "bom_dry_x": 1.5979548550250695,
   "bom_total_kg": 24.137375443854015
@@ -5650,12 +5650,7 @@
   [
    "FUS-104",
    "GER-B406R",
-   5.593418085786116e-09
-  ],
-  [
-   "FUS-104",
-   "GER-B406L",
-   6.13495509826843e-09
+   2.8185436002209623e-09
   ],
   [
    "FUS-104",
@@ -5671,6 +5666,16 @@
    "FUS-105",
    "GER-B302L",
    8.13249263662489e-07
+  ],
+  [
+   "FUS-106",
+   "GER-117R",
+   1.8219374575526422e-08
+  ],
+  [
+   "FUS-106",
+   "GER-117L",
+   1.8219471302607233e-08
   ],
   [
    "FUS-106",
@@ -5815,22 +5820,22 @@
   [
    "WNG-111",
    "WNG-13FR",
-   6.73015284829876e-08
+   6.731466075124308e-08
   ],
   [
    "WNG-111",
    "WNG-13AR",
-   2.8868735930406093e-08
+   2.5646230278703662e-08
   ],
   [
    "WNG-121",
    "WNG-131",
-   1.9020206850346597e-08
+   1.6402355899113788e-08
   ],
   [
    "WNG-121",
    "WNG-132",
-   7.413838683030326e-09
+   6.250020181183947e-09
   ],
   [
    "WNG-121",
@@ -5910,17 +5915,12 @@
   [
    "WNG-131",
    "GER-103R",
-   1.006097176530231e-07
-  ],
-  [
-   "WNG-131",
-   "GER-107R",
-   4.879531738947917e-09
+   8.214838792752632e-08
   ],
   [
    "WNG-132",
    "GER-104R",
-   2.2561066807730508e-07
+   2.2561066807730757e-07
   ],
   [
    "WNG-135",
@@ -5935,7 +5935,7 @@
   [
    "WNG-141",
    "GER-103R",
-   2.3215298353758105e-07
+   1.8310964383030323e-07
   ],
   [
    "WNG-141",
@@ -5945,7 +5945,7 @@
   [
    "WNG-141",
    "AVN-BAYOR",
-   2.674055764689725e-06
+   2.1686565940892438e-06
   ],
   [
    "WNG-141",
@@ -5965,7 +5965,7 @@
   [
    "WNG-141",
    "AVN-HSHR",
-   4.938597901245946e-07
+   4.931883331512785e-07
   ],
   [
    "WNG-170",
@@ -6055,22 +6055,22 @@
   [
    "WNG-211",
    "WNG-23FL",
-   6.715866543252771e-08
+   6.717164653966661e-08
   ],
   [
    "WNG-211",
    "WNG-23AL",
-   2.80569890870244e-08
+   2.7600736114300236e-08
   ],
   [
    "WNG-221",
    "WNG-231",
-   2.3237872230006303e-08
+   1.963896249494709e-08
   ],
   [
    "WNG-221",
    "WNG-232",
-   7.413838683030327e-09
+   6.2500201811839484e-09
   ],
   [
    "WNG-221",
@@ -6145,17 +6145,12 @@
   [
    "WNG-231",
    "GER-103L",
-   1.0060971765301984e-07
-  ],
-  [
-   "WNG-231",
-   "GER-107L",
-   4.8795317389479176e-09
+   8.214838792752314e-08
   ],
   [
    "WNG-232",
    "GER-104L",
-   2.2561066807729065e-07
+   2.2561066807730045e-07
   ],
   [
    "WNG-234",
@@ -6190,7 +6185,7 @@
   [
    "WNG-241",
    "GER-103L",
-   2.3285606606551374e-07
+   1.8366657120876377e-07
   ],
   [
    "WNG-241",
@@ -6200,7 +6195,7 @@
   [
    "WNG-241",
    "AVN-BAYOL",
-   2.6740557646897194e-06
+   2.1686565936856487e-06
   ],
   [
    "WNG-241",
@@ -6220,7 +6215,7 @@
   [
    "WNG-241",
    "AVN-HSHL",
-   4.938597901245945e-07
+   4.93188333150633e-07
   ],
   [
    "WNG-270",
@@ -6299,11 +6294,6 @@
   ],
   [
    "GER-103R",
-   "GER-117R",
-   5.44936053512134e-07
-  ],
-  [
-   "GER-103R",
    "GER-102R",
    7.743608387161399e-07
   ],
@@ -6311,11 +6301,6 @@
    "GER-103L",
    "GER-104L",
    2.056369277114991e-06
-  ],
-  [
-   "GER-103L",
-   "GER-117L",
-   5.44936053512134e-07
   ],
   [
    "GER-103L",
@@ -6394,8 +6379,18 @@
   ],
   [
    "GER-107R",
+   "GER-117R",
+   -1.0
+  ],
+  [
+   "GER-107R",
    "GER-102R",
    6.934143917284581e-07
+  ],
+  [
+   "GER-107L",
+   "GER-117L",
+   -1.0
   ],
   [
    "GER-107L",
@@ -6420,7 +6415,12 @@
   [
    "GER-115",
    "GER-101SR",
-   3.523929655043817e-08
+   4.30764374738188e-08
+  ],
+  [
+   "GER-115",
+   "GER-101SL",
+   4.307630199144779e-08
   ],
   [
    "GER-115",
@@ -6459,18 +6459,18 @@
   ],
   [
    "GER-117R",
-   "WNG-302",
-   7.739383742383658e-08
+   "WNG-13FR",
+   2.4626125619100976e-09
   ],
   [
    "GER-117L",
-   "WNG-302",
-   7.739383742383654e-08
+   "WNG-23FL",
+   2.4626125619108574e-09
   ],
   [
    "GER-110R",
    "GER-101SR",
-   1.1125766117254436e-07
+   1.1083507803490275e-07
   ],
   [
    "GER-110R",
@@ -6580,7 +6580,7 @@
   [
    "GER-B101R",
    "GER-B406R",
-   5.2196750254885444e-09
+   5.068125903742318e-09
   ],
   [
    "GER-B101L",
@@ -6600,7 +6600,7 @@
   [
    "GER-B101L",
    "GER-B406L",
-   5.219675025492653e-09
+   5.0681259037602554e-09
   ],
   [
    "GER-B102R",
@@ -6616,11 +6616,6 @@
    "GER-B102R",
    "GER-B401R",
    2.739018167675542e-09
-  ],
-  [
-   "GER-B102R",
-   "GER-B406R",
-   2.752329313076682e-09
   ],
   [
    "GER-B102L",
@@ -6640,7 +6635,7 @@
   [
    "GER-B102L",
    "GER-B406L",
-   2.6120137485206937e-09
+   3.9891367989331165e-08
   ],
   [
    "GER-B201AR",
@@ -6659,6 +6654,11 @@
   ],
   [
    "GER-B201ER",
+   "GER-B402R",
+   5.373801843015143e-09
+  ],
+  [
+   "GER-B201ER",
    "GER-B404R",
    2.399999999999992e-08
   ],
@@ -6671,6 +6671,11 @@
    "GER-B201EL",
    "GER-B301L",
    7.914081724701934e-08
+  ],
+  [
+   "GER-B201EL",
+   "GER-B402L",
+   5.373801844804036e-09
   ],
   [
    "GER-B201EL",
@@ -6700,7 +6705,7 @@
   [
    "GER-B302R",
    "GER-B402R",
-   2.4718080471893496e-08
+   1.195278635287689e-08
   ],
   [
    "GER-B302L",
@@ -6710,7 +6715,7 @@
   [
    "GER-B302L",
    "GER-B402L",
-   2.4718080471886848e-08
+   1.1952786352876886e-08
   ],
   [
    "GER-B303R",
@@ -6723,24 +6728,9 @@
    1.1329938851797773e-07
   ],
   [
-   "GER-B402R",
-   "GER-B405R",
-   3.6000000008906245e-08
-  ],
-  [
-   "GER-B402L",
-   "GER-B405L",
-   3.600000000890625e-08
-  ],
-  [
-   "GER-B406R",
-   "GER-B501R",
-   5.4295237224381195e-09
-  ],
-  [
    "GER-B406L",
    "GER-B501L",
-   5.429523722438224e-09
+   4.68731659512119e-09
   ],
   [
    "GER-301",
@@ -6848,15 +6838,15 @@
    1.6626902270409875e-06
   ]
  ],
- "pairs_tested": 1227,
+ "pairs_tested": 1243,
  "timing": {
   "fuselage": 0.9,
-  "wing": 6.7,
+  "wing": 7.0,
   "canard": 0.7,
   "fins": 0.5,
-  "gear": 17.9,
+  "gear": 20.2,
   "wing root frames": 0.0,
-  "avionics": 0.9
+  "avionics": 1.0
  },
  "g0": {
   "fit": {

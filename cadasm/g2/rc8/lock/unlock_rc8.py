@@ -14,8 +14,18 @@ def setup():
     dz = B.design(np.array(json.load(open("cadasm/g2/rc8/lock/brace3_design.json"))["x"])); ax = C.fit_axes(dz)
     hs = cq.importers.importStep(os.path.join(S.OUT, "mech", "MG-105.step")).val(); vs, tr = hs.tessellate(0.05, 0.2)
     hm = trimesh.Trimesh(np.array([[v.x, v.y, v.z] for v in vs]), np.array(tr)); ctr = hm.centroid
-    w, vec = np.linalg.eigh(np.cov((hm.vertices-ctr).T)); nax = vec[:, 0]
-    F0 = C.frames(dz, 0.0, ax); sg = np.sign(nax@(F0["E"]-ctr)); nax = nax*sg
+    w, vec = np.linalg.eigh(np.cov((hm.vertices-ctr).T))
+    F0 = C.frames(dz, 0.0, ax)
+    if os.environ.get("UNLOCK_SHAFT", "1") == "1":
+        # shaft from the KST X10 drawing (KST X10 Technical Specification 2017/2, dimension sheet): case 30 x 10 x 35.5 mm (shaft emerges from the 30 x 10 end face, protrudes 3.3 mm, centred across the 10 mm width,
+        # 6.0 mm in from one short end). MG-105 housing 40 x 36 x 12: servo lies with its 10 mm across the 12 mm housing thickness, 35.5 along the 36 mm axis (shaft axis), 30 along the 40 mm axis, centred in the housing.
+        # The shaft end face is the housing y end nearer the elbow; the shaft sits 6 mm from the servo end nearer A, so 15-6 = 9 mm off the housing centre along the 40 mm axis.
+        nax = vec[:, 1]; xax = vec[:, 2]
+        nax = nax*np.sign(nax@(F0["E"]-ctr))*(-1 if os.environ.get("UNLOCK_END") == "far" else 1); xax = xax*np.sign(xax@(F0["A"]-ctr))
+        face = ctr+nax*(0.5*np.ptp(hm.vertices@nax))+xax*9.0+nax*float(os.environ.get('HORN_OFF', '1.8'))       # horn plane 3.0 mm beyond the housing face (shaft tip 3.3 mm above the case top; the 1.5 mm horn sits on the spline about 1.8 mm above the case)
+        return dz, ax, ctr, nax, face
+    nax = vec[:, 0]
+    sg = np.sign(nax@(F0["E"]-ctr)); nax = nax*sg
     face = ctr+nax*0.5*np.ptp(hm.vertices@nax)
     return dz, ax, ctr, nax, face
 def fold_sign(dz, ax):
@@ -117,14 +127,26 @@ def sweep(pts, r):
         if np.linalg.norm(pts[i]-pts[keep[-1]]) >= 3.0: keep.append(i)
     if keep[-1] != len(pts)-1: keep.append(len(pts)-1)
     q = pts[keep]; path = cq.Wire.assembleEdges([cq.Edge.makeSpline([V(t) for t in q])]); t0 = unit(q[1]-q[0])
-    return cq.Solid.sweep(cq.Wire.makeCircle(r, V(q[0]), V(t0)), [], path)
+    try:
+        return cq.Solid.sweep(cq.Wire.makeCircle(r, V(q[0]), V(t0)), [], path)
+    except Exception:
+        try: return cq.Solid.sweep(cq.Wire.makeCircle(r, V(q[0]), V(t0)), [], path, isFrenet=True)
+        except Exception:      # fallback: chain of cylinders and spheres along the polyline (robust for tight bends)
+            sh = None
+            for i in range(len(q)-1):
+                d = q[i+1]-q[i]; L = float(np.linalg.norm(d))
+                seg = cq.Solid.makeCylinder(r, L, V(q[i]), V(d/L)); seg = seg.fuse(cq.Solid.makeSphere(r, V(q[i+1]), angleDegrees1=-90, angleDegrees2=90))
+                sh = seg if sh is None else sh.fuse(seg)
+            return sh.clean()
 def ring(c, n, ro, ri, w): n = unit(n); return cq.Solid.makeCylinder(ro, w, V(np.asarray(c)-n*w/2), V(n)).cut(cq.Solid.makeCylinder(ri, w, V(np.asarray(c)-n*w/2), V(n)))
 def build():
     dz, ax, ctr, nax, face = setup(); g = B.grid(); D = json.load(open("cadasm/g2/rc8/lock/unlock_design.json")); sgn, psis = fold_sign(dz, ax)
     F0 = C.frames(dz, 0.0, ax); dirA = F0["A"]-face; dirA = unit(dirA-(dirA@nax)*nax); sv = face+dirA*10.0
     cp, n, ex, ey = tangent_frame(dz); B0 = body_point(g, cp, n, ex, ey, np.radians(180), r=D["rb"]); body, L = route(g, sv, B0); res = dict(design=D, fold_psi_deg=psis, rows=[])
-    hornc = face+nax*0.75; pin = face+dirA*8.0+nax*1.5
-    horn = cq.Solid.makeCylinder(8.0, 1.5, V(face), V(nax)); hpin = cq.Solid.makeCylinder(1.0, 4.0, V(face+dirA*8.0+nax*1.5-nax*1.5), V(nax))
+    HR = float(os.environ.get("HORN_R", "8.0")); hornc = face+nax*0.75; pin = face+dirA*HR+nax*1.5
+    # horn as an arm (hub r 3.5 + bar 4 mm wide + boss r 2.5 at the pin), not a full disc: the disc r 8 poked out of the shell next to the housing
+    side = unit(np.cross(nax, dirA)); bar = cq.Solid.makeBox(HR, 4.0, 1.5).moved(cq.Location(cq.Plane(origin=V(face-side*2.0), xDir=V(dirA), normal=V(nax))))
+    horn = fuse(cq.Solid.makeCylinder(3.5, 1.5, V(face), V(nax)), cq.Solid.makeCylinder(2.5, 1.5, V(face+dirA*HR), V(nax)), bar); hpin = cq.Solid.makeCylinder(1.0, 4.0, V(face+dirA*HR+nax*1.5-nax*1.5), V(nax))
     spring_len = min(10.0, float(np.linalg.norm(pin-P_first))-2.0) if False else 10.0
     for nm, f in (("extended", 0.0), ("mid", 0.5), ("stowed", 1.0)):
         P = pose_parts(dz, ax, f, face, nax, dirA, np.radians(D["phi"]), B0, D["k1"], D["k2"], body=body, sT=D["sT"]); F = P["F"]; E = F["E"]; x1, x2, aE = F["x1"], F["x2"], F["aE"]; u = P["u"]

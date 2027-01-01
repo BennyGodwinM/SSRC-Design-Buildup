@@ -1,41 +1,64 @@
 {
  "MG-101S (fork + stub + sleeve)": {
   "min_clear_mm": 1.05,
-  "n_pts": 18445,
+  "n_pts": 18270,
   "pts_under_0_mm": 0,
   "pts_under_1_mm": 0
  },
  "BRC-402": {
-  "min_clear_mm": -0.35,
-  "n_pts": 2085,
-  "pts_under_0_mm": 5,
-  "pts_under_1_mm": 36,
-  "worst_at": [
-   1711.7,
-   97.8,
-   -43.8
-  ]
+  "min_clear_mm": 1.16,
+  "n_pts": 2541,
+  "pts_under_0_mm": 0,
+  "pts_under_1_mm": 0
  },
  "BRC-405": {
-  "min_clear_mm": 5.16,
+  "min_clear_mm": 5.29,
   "n_pts": 264,
   "pts_under_0_mm": 0,
   "pts_under_1_mm": 0
  },
  "BRC-406": {
-  "min_clear_mm": 2.61,
-  "n_pts": 323,
+  "min_clear_mm": 3.47,
+  "n_pts": 328,
   "pts_under_0_mm": 0,
   "pts_under_1_mm": 0
  },
  "BRC-407": {
-  "min_clear_mm": 14.98,
+  "min_clear_mm": 14.96,
   "n_pts": 300,
   "pts_under_0_mm": 0,
   "pts_under_1_mm": 0
  },
  "BRC-304E": {
-  "min_clear_mm": 3.8,
+  "min_clear_mm": 3.71,
+  "n_pts": 300,
+  "pts_under_0_mm": 0,
+  "pts_under_1_mm": 0
+ },
+ "BRC-601": {
+  "min_clear_mm": -3.14,
+  "n_pts": 1423,
+  "pts_under_0_mm": 199,
+  "pts_under_1_mm": 267,
+  "worst_at": [
+   1837.0,
+   110.3,
+   -29.7
+  ]
+ },
+ "BRC-602": {
+  "min_clear_mm": -7.04,
+  "n_pts": 1093,
+  "pts_under_0_mm": 609,
+  "pts_under_1_mm": 725,
+  "worst_at": [
+   1795.3,
+   107.7,
+   -39.5
+  ]
+ },
+ "BRC-403 (horn + pin)": {
+  "min_clear_mm": 1.67,
   "n_pts": 300,
   "pts_under_0_mm": 0,
   "pts_under_1_mm": 0

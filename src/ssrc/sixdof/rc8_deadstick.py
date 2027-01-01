@@ -8,7 +8,7 @@ from .revg import make
 from .revg_scen import BEST
 from .scenarios import save, draw_unc
 
-DSAP = dict(ds=1.0, shutdown=1.0, V_app=90.0, V_fin=90.0, a_lim_deg=12.0, flare_k=0.20, flare_kg=2.0, y_gain=0.012, ds_V=80.0, ds_h_fl=100.0, ds_nzmax=2.2, ds_margin=1.3, ds_weave=0.0)
+DSAP = dict(ds=1.0, shutdown=1.0, V_app=90.0, V_fin=90.0, a_lim_deg=12.0, flare_k=0.20, flare_kg=2.0, y_gain=0.02, ds_V=80.0, ds_h_fl=100.0, ds_nzmax=2.2, ds_weave=1.0, ds_wxr=2800.0, ds_wh=300.0, ds_yl=250.0, ds_sched=1.0, ds_Lg=3.6, ds_Lgt=3.1, ds_gub=0.0, ds_est=1.0, ds_margin=1.3, ds_Wf=300.0, ds_thf=0.5)  # rc8 successor: gear-as-airbrake, in-flight L/D estimate, measured glide ratios (3.6 straight, 3.1 turn, gear up), wide S-turn weave
 def job(a):
     i, seed, sc = a; rng = np.random.default_rng(seed); unc = draw_unc(rng); turb = str(rng.choice(["none", "light"])) if sc.get("turb", "lt") == "lt" else sc["turb"]
     wind = (float(rng.uniform(0, sc.get("wmax", 10.0))), float(rng.uniform(0, 360)))

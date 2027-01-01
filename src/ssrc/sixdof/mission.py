@@ -35,7 +35,7 @@ def dubins_len(x0, y0, t0, x1, y1, t1, R, full=False):
 def wrap(a): return (a+math.pi) % (2*math.pi)-math.pi
 DEFAULT = dict(h_dash=4000.0, M_dash=1.2, dash_time=6.0, M_dash_min=1.02, V_R=25.0, theta_rot_deg=11.0, rot_rate_dps=8.0, V_climb=100.0, M_climb=0.80, x_td=1800.0, V_app=72.0, gs_deg=4.5,
                iaf_dist=2500.0, h_fl=14.0, tau_flare=1.2, phi_max_dash=15.0, phi_max_turn=60.0, phi_max_final=35.0, t_brake=2.0, speed_cap_M=0.62, V_fin=75.0, thr_roll=1.0, shutdown=0.0, reheat=0.0, V_glide=85.0, flare_k=0.50, flare_kg=2.0, track_ctl=1.0, y_gain=0.005, hdg_lim=0.50,
-               pattern=0.0, cN=0.0, cE=0.0, R_c=4000.0, psi_d=math.pi, R_d=3500.0, gamma_desc=0.25, xt_gate=400.0, dN_gate=0.0, bank_orbit=55.0, M_orbit=0.65, gate_dV=12.0, V_desc_hi=0.60, line_off=0.0, M_rh=0.75, q_cap=26000.0, M_cut=9.0, h_decrab=4.0, a_lim_deg=12.0, accel_dh=0.0, h_gear=20.0, thr_gear=1.0, thr_k=1.0, ga_force=0.0, ga_h=0.0, ga_sink=7.5, ga_y=35.0, ga_max=2, ds=0.0, ds_D=2200.0, ds_Lg=4.1, ds_Lgt=3.2, ds_weave=1.0, ds_Wf=220.0, ds_thf=0.5, ds_aimoff=0.0, ds_margin=1.0, ds_V=80.0, ds_gam=-0.27, ds_Lf=1500.0, ds_h_hold=2400.0, ds_aim=0.6, ds_th_max=0.8, ds_dist_hk=12000.0, ds_W=450.0, ds_kv=0.04, ds_Rh=1200.0, ds_hold_dx=1000.0, ds_h_gear=250.0, ds_h_fl=60.0, ds_nzmax=1.8, ds_bank_lo=25.0, ds_bank_hi=30.0, sched=0.0, M_c0=0.25, M_c6=0.75)
+               pattern=0.0, cN=0.0, cE=0.0, R_c=4000.0, psi_d=math.pi, R_d=3500.0, gamma_desc=0.25, xt_gate=400.0, dN_gate=0.0, bank_orbit=55.0, M_orbit=0.65, gate_dV=12.0, V_desc_hi=0.60, line_off=0.0, M_rh=0.75, q_cap=26000.0, M_cut=9.0, h_decrab=4.0, a_lim_deg=12.0, accel_dh=0.0, h_gear=20.0, thr_gear=1.0, thr_k=1.0, ga_force=0.0, ga_h=0.0, ga_sink=7.5, ga_y=35.0, ga_max=2, ds=0.0, ds_D=2200.0, ds_Lg=4.1, ds_Lgt=3.2, ds_weave=1.0, ds_Wf=220.0, ds_thf=0.5, ds_aimoff=0.0, ds_margin=1.0, ds_V=80.0, ds_gam=-0.27, ds_Lf=1500.0, ds_h_hold=2400.0, ds_aim=0.6, ds_th_max=0.8, ds_dist_hk=12000.0, ds_W=450.0, ds_kv=0.04, ds_Rh=1200.0, ds_hold_dx=1000.0, ds_h_gear=250.0, ds_h_fl=60.0, ds_nzmax=1.8, ds_bank_lo=25.0, ds_bank_hi=30.0, ds_sched=0.0, ds_yl=600.0, ds_wxr=300.0, ds_wh=120.0, ds_flc=0.25, ds_est=0.0, ds_tau=40.0, ds_Lgd=2.75, ds_Lgtd=2.4, ds_gdb=1.05, ds_gub=0.95, ds_h_retr=600.0, sched=0.0, M_c0=0.25, M_c6=0.75)
 
 class Autopilot:
     def __init__(self, sas=None, **kw):
@@ -61,9 +61,28 @@ class Autopilot:
         if not hasattr(self, "ds_mode") or self.ds_mode in ("direct", "icpt", "cl"): self.ds_mode = "loiter"
         xr = x-P["x_td"]; Rh = P["ds_Rh"]; cx, cy = P["x_td"]+P["ds_hold_dx"]+D, -Rh; yw = cy-Rh           # loiter circle (clockwise) west of the centreline; west point (heading North) at y = yw
         xg = P["x_td"]+P["ds_Lf"]; hfl = P["ds_h_fl"]; mg = P["ds_margin"]/P["ds_Lg"]
+        sch = P["ds_sched"] > 0; gdn = getattr(self, "ds_gd", False)
+        LgU, LgtU, LgD, LgtD = P["ds_Lg"], P["ds_Lgt"], P["ds_Lgd"], P["ds_Lgtd"]; Lg_c, Lgt_c = (LgD, LgtD) if (sch and gdn) else (LgU, LgtU)
+        if P["ds_est"] > 0:      # in-flight L/D estimate from the energy decay rate (total energy g h + V^2/2, lift = n W), filtered; scales every assumed glide ratio (drag uncertainty of the airframe, windmill drag, gear state)
+            E = g*h+0.5*V*V; st = getattr(self, "ds_e", None)
+            if st is None: self.ds_e = st = dict(t=t, E=E, k=1.0, Nn=0.0, Dd=0.0, n=0)
+            elif t-st["t"] >= 2.0:
+                dt_ = t-st["t"]; ph_ = nav["phi"]; nzb = 1.0/max(math.cos(ph_), 0.5); nomL = Lgt_c if abs(ph_) > 0.25 else Lg_c; dec = math.exp(-dt_/P["ds_tau"])
+                if abs(V-P["ds_V"]) < 0.10*P["ds_V"] and h > 300.0:      # ratio of sums: predicted energy loss at the assumed L/D over the actual loss, exponentially forgotten
+                    st["Nn"] = st["Nn"]*dec+nzb*g*V*dt_/nomL; st["Dd"] = st["Dd"]*dec+(-(E-st["E"])); st["n"] += 1
+                    if st["n"] > 8 and st["Dd"] > 1000.0: st["k"] = min(max(st["Nn"]/st["Dd"], 0.6), 1.4)
+                    if st["n"] % 10 == 0: self.events.append((t, "est k %.3f" % st["k"]))
+                st["t"] = t; st["E"] = E
+            ke = st["k"]; LgU *= ke; LgtU *= ke; LgD *= ke; LgtD *= ke; Lg_c *= ke; Lgt_c *= ke; self.ds_k = ke
         wN = nav["vN"]-V*math.cos(psi); wE = nav["vE"]-V*math.sin(psi); self.ds_wind = (wN, wE); rf = min(max((V-wN)/V, 0.6), 1.4)      # wind estimate (ground velocity minus air velocity): ground-speed ratio on the southbound final leg
-        def need_det(Lp_, det_): return hfl+P["ds_margin"]*P["ds_Lf"]/(P["ds_Lg"]*rf)+P["ds_margin"]*(Rt*(det_[4]+det_[5]+det_[6])/P["ds_Lgt"]+det_[7]/P["ds_Lg"])
-        def need_line(xx): Lq, dq = dubins_len(yw, xx, math.pi/2.0, 0.0, xg, -math.pi/2.0, Rt, True); return need_det(Lq, dq)       # altitude needed from the downwind line at north coordinate xx
+        def need_det(Lp_, det_, Lg_=None, Lgt_=None): Lg_ = Lg_ or Lg_c; Lgt_ = Lgt_ or Lgt_c; return hfl+P["ds_margin"]*P["ds_Lf"]/(Lg_*rf)+P["ds_margin"]*(Rt*(det_[4]+det_[5]+det_[6])/Lgt_+det_[7]/Lg_)
+        def need_line(xx, Lg_=None, Lgt_=None): Lq, dq = dubins_len(yw, xx, math.pi/2.0, 0.0, xg, -math.pi/2.0, Rt, True); return need_det(Lq, dq, Lg_, Lgt_)       # altitude needed from the downwind line at north coordinate xx
+        if sch and self.ds_mode in P.get("ds_gmodes", ("commit", "final")):      # gear as airbrake: extend when there is surplus even with the drag, retract (above 600 m) when short
+            if self.ds_mode == "dw": nd = need_line(x, LgD, LgtD)
+            elif self.ds_mode == "commit": nd = need_det(0.0, dubins_len(y, x, math.pi/2.0-psi, 0.0, xg, -math.pi/2.0, Rt, True)[1], LgD, LgtD)
+            else: nd = hfl+P["ds_margin"]*(max(x-P["x_td"], 0.0))/(LgD*rf)
+            if (not gdn) and h > nd*P["ds_gdb"]: self.ds_gd = True; self.events.append((t, "gear down (airbrake) h %.0f need %.0f" % (h, nd)))
+            elif gdn and h < nd*P["ds_gub"] and h > P["ds_h_retr"]: self.ds_gd = False; self.events.append((t, "gear up h %.0f need %.0f" % (h, nd)))
         if self.ds_mode == "loiter":
             nw = need_line(x)
             if h < nw and dist < P["ds_dist_hk"]-5000.0 and abs(y-yw) > 0.0 and h < P["ds_h_hold"]: self.ds_mode = "commit"; self.events.append((t, "ds commit from loiter h %.0f need %.0f x %.0f y %.0f" % (h, nw, x, y)))
@@ -74,14 +93,14 @@ class Autopilot:
             else: return -max(min(0.0012*(y-yw), 1.0), -1.0), bank
         if self.ds_mode == "commit":
             Lp, det = dubins_len(y, x, math.pi/2.0-psi, 0.0, xg, -math.pi/2.0, Rt, True); kd, sd, gd, hd, a1, am, a3, st = det
-            if abs(y) < 220.0 and abs(wrap(math.pi-psi)) < math.radians(25.0) and xr < 6000.0: self.ds_mode = "final"; self.events.append((t, "ds final h %.0f xr %.0f" % (h, xr)))
+            if abs(y) < 220.0 and abs(wrap(math.pi-psi)) < math.radians(25.0) and xr < 6000.0: self.ds_mode = "final"; self.events.append((t, "ds final h %.0f xr %.0f k %.2f" % (h, xr, getattr(self, "ds_k", 1.0))))
             elif a1 > 0.08: return psi-sd*0.8, bank
             elif kd == "CCC" and am > 0.08: return psi+sd*0.8, bank
             elif kd == "CSC" and st > 40.0: return math.pi/2.0-hd, bank
             else: return psi-gd*0.8, bank
-        base = math.pi+max(min(math.atan2(y, max(600.0, 0.5*xr)), 0.55), -0.55)
-        if P["ds_weave"] > 0 and xr > 300.0 and h > P["ds_h_fl"]+120.0:      # S-turn weave on the final leg to burn surplus altitude (energy trim)
-            f = P["ds_Lg"]*rf*(h-P["ds_h_fl"])/max(xr+P["ds_aimoff"], 200.0)
+        base = math.pi+max(min(math.atan2(y, max(P["ds_yl"], 0.5*xr)), 0.55), -0.55)
+        if P["ds_weave"] > 0 and xr > P["ds_wxr"] and h > P["ds_h_fl"]+P["ds_wh"]:      # S-turn weave on the final leg to burn surplus altitude (energy trim)
+            f = Lg_c*rf*(h-P["ds_h_fl"])/max(xr+P["ds_aimoff"], 200.0)
             if f > 1.12:
                 if not hasattr(self, "ds_sgn2"): self.ds_sgn2 = 1.0
                 if y > P["ds_Wf"]: self.ds_sgn2 = -1.0
@@ -189,11 +208,13 @@ class Autopilot:
             if P["pattern"] <= 0: self.set("descent", t) if ph == "return" and h < 3000.0 else None
         elif ph == "ds":
             thr = 0.0; Vt = P["ds_V"]*(1.0+0.02*abs(phi_c)/0.4); gamma_c = max(min(P["ds_gam"]+P["ds_kv"]*(V-Vt), 0.40), -0.60)
-            if h < P["ds_h_gear"]: o["gear"] = 1.0
+            if h < P["ds_h_gear"] or getattr(self, "ds_gd", False): o["gear"] = 1.0
+            elif P["ds_sched"] > 0: o["gear"] = 0.0
             if self.ds_mode == "final": self.set("dsfinal", t, nav)
         elif ph == "dsfinal":
             thr = 0.0; Vt = P["V_app"]; gamma_c = max(min(P["ds_gam"]+P["ds_kv"]*(V-Vt), 0.10), -0.60)
-            if h < P["ds_h_gear"]: o["gear"] = 1.0
+            if h < P["ds_h_gear"] or getattr(self, "ds_gd", False): o["gear"] = 1.0
+            elif P["ds_sched"] > 0: o["gear"] = 0.0
             if h < P["ds_h_fl"]: self.set("flare", t, nav)
         elif ph == "final":
             Vt = P["V_app"]+ (0.0); d_td = x-P["x_td"]; h_gs = math.tan(P["gs_deg"]*DEG)*d_td; e_h = h_gs-h
@@ -208,7 +229,7 @@ class Autopilot:
             thr = 1.0; o["gear"] = 1.0; gamma_c = max(min(0.02*(V-(P["V_app"]+4.0)), 0.15), -0.05)
             if h > 230.0 or t-self.t_phase > 90.0: self.ithr = 0.0; self.set("return", t, nav)
         elif ph == "flare":
-            Vt = P["V_app"]; hd_c = -(P["flare_k"]*h+0.25); gamma_c = max(min(hd_c/V, 0.0), -(0.40 if P["ds"] > 0 else 0.12)); thr = 0.0 if (h < float(os.environ.get("HCUT", "3.0")) or P["ds"] > 0) else min(max(P["thr_k"]*(0.25+0.05*(Vt-V)), 0.0), 1.0); o["gear"] = 1.0
+            Vt = P["V_app"]; hd_c = -(P["flare_k"]*h+P["ds_flc"]); gamma_c = max(min(hd_c/V, 0.0), -(0.40 if P["ds"] > 0 else 0.12)); thr = 0.0 if (h < float(os.environ.get("HCUT", "3.0")) or P["ds"] > 0) else min(max(P["thr_k"]*(0.25+0.05*(Vt-V)), 0.0), 1.0); o["gear"] = 1.0
             if wow: self.set("rollout", t, nav); self.td_marks = dict(t=t, V=V, sink=-nav["vD"], theta=math.degrees(nav["theta"]), phi=math.degrees(nav["phi"]), x=x, y=y, psi=math.degrees(psi))
         elif ph == "rollout":
             thr = 0.0; o["gear"] = 1.0

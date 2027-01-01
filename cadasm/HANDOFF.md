@@ -43,3 +43,6 @@ Sheets: D-000 index, D-001 GA, D-002 three-view, D-003 inboard, D-004/5 station 
 - Wall rule: master OML = max(knots, duct radius + 8 mm wall) (interface.py OML_RULES), so the 8 mm gap is a design allowance, not free space. Agreed net wall 2 mm (0.5 skin, 0.25 bladder, 1.25 clearance) plus 1.6 mm bump x 0.3-1.4 m.
 - checks.py interference is serial in-process with a SIGALRM per pair (INTF_TIMEOUT s): the forked pool deadlocked here. About 13 min.
 - Open: G.2 packaging (avionics layout L: dorsal 21700 cell spine, boards inside x 0.20-0.50 m, buried elevon servos, 127 mm afterburner in fuller tail) is for the successor thread "Model Rev G.2 packaging in CAD". Interferences left in G.0: chute canister vs ABM-1 blanket 47 cm3, Z6 shell vs blanket 19 cm3, wing root frame 2 vs blanket 4 cm3.
+
+## rc8 flush / strut / bill (2027-01-01, thread "Fair gear saddle and band flush")
+See `cadasm/g2/REPORT_RC8_FLUSH.md`. Band now 0.8 mm joggle 41.5 mm wide (flush), saddle outside-fairing zones replaced by a 0.8 mm apron; strut hits the slot (widen it); CAD bill = project bill 23.178 kg after importing rc8 params and revf.py from claude/project-thread-tqs8wt. Open: folding brace kinematics, D-006 rebuild on G2H, interferences re-solve, smooth STEP.

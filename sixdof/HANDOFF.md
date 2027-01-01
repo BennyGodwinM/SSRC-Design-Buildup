@@ -75,3 +75,6 @@ Low-speed d3h6 (15:15Z): GEAR_LSAL=1 (alpha-dependent dCL/dCm, interim CFD) with
 
 ## Landing recovery (thread "Recover landing with gear fairing", branch claude/project-thread-7ugj80)
 New env: GEAR_LSFIN=1 (final CFD increments), LS_KCL/LS_KCM scale, APPR_BIAS="canard_deg,elevon_deg" (final+flare only). Result: elevon reflex 5-8 deg TED gives 41/48 vs 28/48 as is vs 35/48 no fairing; limiter 13/14 and canard bias do nothing. See docs/revG/REV_G2_RC8_LANDING_RECOVERY.md.
+
+## Dead-stick pattern (thread "Design dead-stick landing pattern", branch claude/project-thread-0pyajd, on the landing-recovery branch 7ugj80)
+ds phases in mission.py (`ds_lat`, `dubins_len`, P keys ds_*), harness rc8_deadstick.py, env WINDMILL_K scales windmill drag. Result: 24/24 land from the dash, 10/24 inside limits, touchdown scatter +-1.3 km. See docs/revG/REV_G2_RC8_DEADSTICK.md. Next: energy controller precision, moderate turbulence.

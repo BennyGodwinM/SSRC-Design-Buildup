@@ -26,7 +26,7 @@ class DeckEngine:
     def step(self, cmd, dt, M, h, Vt, rho):
         cmd = min(max(cmd, 0.0), 1.0); tau = self.tu if cmd > self.n else self.td; self.n += dt*(cmd-self.n)/tau
         p = (min(max(M, 0.0), 1.2), min(max(h, 0.0), 10000.0))
-        if self.out: self.F = -float(self.Dw(p)); self.mdot = 0.0; return self.F, self.mdot
+        if self.out: self.F = -float(os.environ.get("WINDMILL_K", "1.0"))*float(self.Dw(p)); self.mdot = 0.0; return self.F, self.mdot
         Fi = float(self.Fi(p)); mi = float(self.mfi(p)); rh = self.reheat and self.n > 0.95 and M > 0.7 and self.rh_time < self.rh_limit
         Fm, mm = (float(self.Frh(p)), float(self.mfrh(p))) if rh else (float(self.Fmax(p)), float(self.mfmax(p)))
         if self.re == "full": Fm *= float(self.refac(p))

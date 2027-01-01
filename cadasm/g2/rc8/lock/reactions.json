@@ -1,0 +1,42 @@
+{
+ "V+D (289,0,578)": {
+  "M_k_Nm": 97.3,
+  "brace_force_N": 1463.0,
+  "brace_sense": "compression",
+  "pin_reaction_N": 919.0,
+  "anchor_normal_N": -1029.0,
+  "anchor_tangent_N": 1039.0
+ },
+ "V+side out (0,257,578)": {
+  "M_k_Nm": 64.5,
+  "brace_force_N": 970.0,
+  "brace_sense": "compression",
+  "pin_reaction_N": 842.0,
+  "anchor_normal_N": -682.0,
+  "anchor_tangent_N": 689.0
+ },
+ "V+side in (0,-257,578)": {
+  "M_k_Nm": -35.2,
+  "brace_force_N": 529.0,
+  "brace_sense": "tension",
+  "pin_reaction_N": 1114.0,
+  "anchor_normal_N": 372.0,
+  "anchor_tangent_N": 376.0
+ },
+ "spin-up (-289,0,578)": {
+  "M_k_Nm": -68.0,
+  "brace_force_N": 1022.0,
+  "brace_sense": "tension",
+  "pin_reaction_N": 1419.0,
+  "anchor_normal_N": 719.0,
+  "anchor_tangent_N": 726.0
+ },
+ "V+side+drag (289,257,578)": {
+  "M_k_Nm": 147.2,
+  "brace_force_N": 2212.0,
+  "brace_sense": "compression",
+  "pin_reaction_N": 1799.0,
+  "anchor_normal_N": -1556.0,
+  "anchor_tangent_N": 1572.0
+ }
+}

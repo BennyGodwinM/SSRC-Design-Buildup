@@ -1,0 +1,86 @@
+{
+ "rocker": {
+  "Rk_m": 0.195,
+  "mean_angle_from_vertical_deg": 50,
+  "swing_deg": 30,
+  "vertical_travel_m": 0.149,
+  "trail_aft_of_hinge_m": 0.149,
+  "hinge_z_m": -0.2,
+  "rigid_arm_m": 0.232,
+  "arm_splay_from_vertical_deg": 64.6,
+  "pivot_x_m": 1.521
+ },
+ "stow": {
+  "wheel_centre_x_m": 1.308,
+  "plateau_start_x_m": 1.258,
+  "vs_A_plateau_start": 1.5,
+  "extension_forward_m": 0.242,
+  "stagger_by_rocker_fold_mm": "56 mm possible: left rocker folds forward over the arm, right folds aft (rocker hinge exists)"
+ },
+ "energy": {
+  "sink_m_s": 2.7,
+  "kinetic_J_per_main": 31.1,
+  "limit_load_N_per_main": 385,
+  "wheel_travel_m": 0.149,
+  "work_available_J_at_385N_eff0p8": 46.0,
+  "margin": 1.48
+ },
+ "shock": {
+  "shock_arm_0.06": {
+   "force_at_limit_N": 959,
+   "stroke_m": 0.06,
+   "bore_mm_at_1MPa": 34.9,
+   "bore_mm_at_2MPa": 24.7,
+   "coil_rate_kN_m": 16.0
+  },
+  "shock_arm_0.09": {
+   "force_at_limit_N": 639,
+   "stroke_m": 0.09,
+   "bore_mm_at_1MPa": 28.5,
+   "bore_mm_at_2MPa": 20.2,
+   "coil_rate_kN_m": 7.1
+  }
+ },
+ "retract_Nm": {
+  "120": 2.66,
+  "150": 4.15,
+  "185": 6.32
+ },
+ "ratio_needed": {
+  "120": 6.5,
+  "150": 10.1,
+  "185": 15.3
+ },
+ "mass_pair_kg": {
+  "B_leg": {
+   "arm_tube": 0.12,
+   "rocker_plates": 0.06,
+   "coilover_or_airoil_shock": 0.08,
+   "hinge_bearings": 0.02
+  },
+  "B_leg_total": 0.28,
+  "d3_leg_total": 0.288,
+  "other": {
+   "fold_hinge": 0.03,
+   "hardpoint": 0.05,
+   "swing_servos": 0.04,
+   "blanket": 0.02,
+   "doors": 0.005,
+   "skin_delta_d3": -0.034,
+   "skew_unit": -0.04,
+   "knuckle": -0.05,
+   "longer_fairing_skin_doors": 0.036
+  },
+  "hardware_net_vs_d3": 0.049,
+  "with_S52_S48_credit": -0.16,
+  "A_for_comparison": {
+   "hardware": 0.201,
+   "with_credit": -0.008
+  }
+ },
+ "drag": {
+  "extra_wetted_m2": 0.04,
+  "friction_N": 2.8,
+  "note": "frontal area unchanged; +3 N ASSUMED on top of belly c"
+ }
+}

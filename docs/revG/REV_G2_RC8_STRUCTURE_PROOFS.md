@@ -95,3 +95,51 @@ Geometry from `REPORT_RC8_FLUSH.md`: 1.48 mm sandwich (0.24 ply + 1.0 mm Rohacel
 | **Band on the 0.44 mm Rohacell floor, at the FE peak band stress** (337 MPa x 29.9 mm2 = 10.1 kN; radial pressure T/(R b) = 3.0 MPa vs Rohacell 71 compression about 1.7 MPa; band wrinkling 269 MPa) | crush MS **-0.44**, wrinkling MS **-0.20** at the peak node | **not proven** |
 | Band hoop capacity (Ftu 520 MPa) | 15.5 kN against 10.1 kN peak: MS +0.54 | passes |
 The last rows are a bound (peak node value applied all round); the old 25 mm band on the outer ply at the same tension gave 4.5 MPa, so the old design had the same exposure unchecked, and the groove is not worse. **Verdict: skin net section, buckling, bond and hoop path are acceptable; the groove is acceptable if the floor under the band is not bare 0.44 mm foam.** Recommendation: **solid floor under the band, a 0.44 mm syntactic film or CFRP ply in place of the core (9.2 cm3): +0.006 kg (syntactic, 0.7 g/cc, ASSUMED) or +0.014 kg (CFRP)**, carried as a contingency until coupon B (section 3) includes the grooved band on foam: **pass** = no crush, wrinkle or debond at 1.5 x ultimate with the band gauged; a pass on foam removes the +0.006 kg. Apron: Ti 0.8 mm outer zones see the plate's 0.07 MPa average bearing (578 N over 8,000 mm2); the singular edge stays a coupon B item; the edge now sits where the skin is 0.24 mm thinner, so the coupon must include one apron edge. Mass: CAD's +0.0017 kg stands; with the recommended floor +0.006 kg more. Suggested bill: 23.191 (section 7) + 0.002 + 0.006 = **23.199 kg** (51.15 lb), if the floor is adopted.
+
+## 10. Folding brace loads (PR 154): anchor pad, tube, collar, lug (added 05:10Z; `structlight/brace_pad_rc8.py` -> `out/brace_pad_rc8.json`)
+Loads from PR 154 `reactions.json` reproduced (brace 1,462 / 955 / 1,046 N, pin reaction 919 / 830 / 1,440 N) by a leg free body with the brace at collar N (s 208 mm, 9.8 mm off the tube axis), pivot P, skew axis k, tyre contact 25 mm under the axle; ultimate loads, fitting factor 1.15 on fittings and bonds. Bracket V+S+D (289, 257, 578) shown, not a required case.
+
+### 10.1 New finding: the moment perpendicular to the retract axis is 98-213 N m, not 74-79, and it is not relieved by the brace
+The brace (like the old strut) reacts only the moment about the skew axis k. Everything else goes through the two-ear pivot as a couple and into the tube root as bending. Verification: vertical load alone gives 93 N m about the pivot (the gear review's own uncredited figure); only 14 N m of it is about k. The gear review's "strut credit" (PR 124 section 7.1: roll plane pinned at the pivot) assumed the hinge axis lies in the roll plane, but k = (0.43, -0.55, -0.72) does not. With the brace at the collar:
+
+| Case | Brace | Pin reaction | Moment perpendicular to k at the pivot (= tube root bending = lug couple) | Tube 16 x 1.5 root MS (7075, Ftu 520, ff 1.15) |
+|---|---|---|---|---|
+| V+D | 1,462 N comp | 919 N | 107 N m | -0.02 |
+| V+S out | 955 N comp | 830 N | **208 N m** | **-0.50** |
+| Spin-up | 1,046 N tens | 1,440 N | 98 N m | +0.06 |
+| V+S in | 539 N tens | 1,123 N | 4 N m | +4.7 |
+| (V+S+D) | 2,209 N comp | 1,796 N | 213 N m | -0.51 |
+A single fixed brace direction cannot remove it: the best compromise direction over all cases (search, collar fixed, brace force capped at 2.6 kN) still leaves 156 N m. Tube bending versus distance s from the pivot for V+S out: 208 (0), 168 (60), 142 (100), 122 (130), 103 (160), 77 (200 mm), against 103 N m allowed for the 16 x 1.5 tube, so the tube is overstressed over the top **about 160 mm** of its 265 mm unless the root is stronger than the drawn 16 x 1.5 (the 24 mm hub at the fork helps only over its own length, s about 0-30 mm ASSUMED). The pedestal FE of PR 117/124 used (Mx 77, My 127 N m), 148 N m resultant: the real 208 N m is 1.4 times higher, so skin FI 0.55 / 0.68 (3 / 2 mm) would go to about 0.8 / 0.95 and the band yield margin from +0.35 to about 0 if linear (**not re-run: the FE deck does not run here**). **Caveat:** this rests on the d3 kinematics (pivot, axle, k) and on the fork reacting all non-k moment; the mechanism thread should confirm with its own free body before the tube is redesigned. If my reading is wrong, the table collapses to the old one; if right it is the largest open structural item.
+**Fix options (tube root), per airframe:** (a) **tapered 7075 tube**, OD 19 mm at the pivot to 16 mm by s 150 mm (Z needed 471 mm3 at s 0, 367 at 60, 298 at 100, 250 at 130): +0.033 kg pair, the roof over the leg at the pivot rises 1.5 mm (CFD/CAD: about 1.5 N, 0.08 kg equivalent); (b) Ti-6Al-4V 16 x 1.5 (187 N m allowed): +0.058 kg pair, no fairing change, tube stock availability unverified (B338 tube is Ti-3Al-2.5V only, too weak); (c) steel 17-4 16 x 1.5: +0.19 kg pair, rejected. **Recommend (a)** and a CFD look at the 1.5 mm.
+
+### 10.2 Pivot lug with the brace reactions and the larger couple (ear spacing 23 mm)
+Worst ear = R/2 + M/w (collinear, ff 1.15; Ti-6Al-4V ears Ftu 950, Kt 2.5; 17-4PH H1025 pin, form factor 1.4; hub lugs 3 mm):
+| Case (R, couple) | R5, 5 mm ears, 6 mm pin (PR 149 1.3a) | R5.5, 6 mm ears, 6 mm pin | R6, 6 mm ears, 7 mm pin |
+|---|---|---|---|
+| V+D (919 N, 107 N m) | net +0.29 / pin +0.41 | +0.93 / +0.25 | +0.93 / +0.99 |
+| Spin-up (1,440 N, 98 N m) | +0.33 / +0.50 | +1.00 / +0.33 | +1.00 / +1.12 |
+| **V+S out (830 N, 208 N m)** | **-0.30 / -0.26** | +0.05 / -0.34 | **+0.05 / +0.05** |
+The 1.3a design passes the three non-side cases but **fails V+S out at 23 mm**. Only R6 ears 6 mm thick with a 7 mm pin passes at 23 mm (MS +0.05, thin), and R6 is 1 mm taller than R5 (CAD gap +1.15 mm becomes about +0.15 mm, under the 1.0 mm rule). Without a height change the spacing that passes with R5 / 6 mm ears / 6 mm pin is **34 mm (pin bending governs)**, which does not fit the d3h6 envelope. So **the lug cannot be closed at 23 mm unless the perpendicular moment is cut**; if the tube fix in 10.1 is taken the same couple remains, so this needs the fairing/owner decision or a different hinge (two ears 34 mm apart under a wider local bulge). Not a mass driver: R6 / 6 mm ears / 7 mm pin is +0.003 kg pair over 1.3a.
+
+### 10.3 Collar
+Brace axial on the tube 1.36 kN (V+D) to 2.05 kN (bracket), lateral 0.54 to 0.81 kN. Collar bond or clamp on a 16 mm tube, 15 mm long: shear 2.1 / 1.5 / 3.1 MPa against 12 MPa hot allowable (ASSUMED): **MS +4.8 / +7.1 / +2.8**. Tube bending at the collar (s 208 mm) 46 / 69 / 79 N m: MS +1.25 / +0.48 / +0.29. Passes; add a 2.5 mm cross pin (brace force can slide it along the tube) as a fail-safe. Mass in the PR 154 figure.
+
+### 10.4 Anchor pad (x 1.847 m, body frame; loads 1,039 N into skin + 1,039 N tangential V+D; 719 N out + 726 N tangential spin-up; bracket 1,556 / 1,572 N; x 1.15; clevis pin 10 mm over the skin ASSUMED)
+Pad as a rigid plate bonded to the 1.4-1.48 mm sandwich (Rohacell 71: about 1.7 MPa flatwise/crush and 1.3 MPa shear, published-range values, ASSUMED); peak edge pressure includes the T x h couple and a 1.5 edge factor:
+| Pad | V+D peak | Spin-up peel | Bracket peak | Core MS (worst) | Mass |
+|---|---|---|---|---|---|
+| 40 x 40 (CAD) | 1.86 MPa comp | 1.30 MPa tens | 2.81 MPa comp | **-0.39 / -0.13 / -0.60: fails** | 3.0 g |
+| 60 x 50 | 0.79 / 0.55 | | 1.20 | +0.43 / +1.05 / -0.05 | |
+| **70 x 60** | 0.53 comp | 0.37 tens | 0.79 | **+1.16 / +2.09 / +0.43** | 7.8 g |
+| 80 x 60 | 0.43 | 0.30 | 0.66 | +1.62 / +2.74 / +0.73 | 8.9 g |
+**Recommended pad: 70 x 60 mm, 8-ply CFRP ([45/-45/0/90]s, about 1.0 mm), bonded with hot film adhesive (0.3 kg/m2), edges feathered 15 mm, the Ti clevis bonded on top (20 x 20 mm lap, shear 2.6 MPa at V+D).** Bond shear at the pad is 0.3-0.6 MPa, far below the 12 MPa allowable; the limits are the core (crush, peel) and the 0.24 mm face ply under the edge (about 540 microstrain, MS +6). Pad mass 7.8 g + feather and film about 3 g = **0.011 kg per leg against the CAD 0.012 for the 40 x 40**: mass neutral (-0.002 kg pair). Under the d3h6 fairing at x 1.847 the depth is 17-20 mm: pad 1.0 + clevis 10 mm + pin fits if the pad stays out of the flush groove (CAD to confirm; heat: pad sits over the casing blanket zone, hot adhesive as the saddle). Through-bolts are not recommended (tank wall, potting); if coupon D fails add four potted M3 inserts (+0.002 kg pair).
+
+### 10.5 Updated coupons and tests
+- **Coupon B (saddle corner, section 3):** pedestal load set replaced by the brace-case reactions: pin resultant up to **1.8 kN** (1,796 N bracket; 1,440 N spin-up; 919 N V+D) and a moment **perpendicular to the axis of 213 N m** (the FE basis was 148), all x 1.5; pass criterion unchanged (below 4,180 microstrain at ultimate). If the tube and lug are not redesigned first, run B at 127 and 213 N m.
+- **Coupon C:** couple 1.5 x (208.5 N m / w) plus 1.5 x 830 N resultant through the fork; pin instrumented; pass = no yield at ultimate, ear ovalisation below 0.1 mm.
+- **New coupon D: anchor pad.** 200 x 200 mm sandwich panel of the fuselage layup with the 70 x 60 pad and clevis; load in the clevis at the three cases (V+D 1,039 N into / 1,039 N tangential, spin-up 719 N out / 726 N, bracket) x 1.5, 10 mm lever, strain gauges on the face ply 5 mm outside the pad edge; hot run at 302 F (150 C) for the spin-up peel case. **Pass:** no debond, core crush below 0.3 mm, face strain below 4,180 microstrain. **Fail:** 80 x 60 pad (+0.002 kg pair), then potted inserts.
+- **Leg proof (section 1.4):** instrument the tube root (s 20 mm and 100 mm) and the collar: expected 200 N m at s 0 (V+S out) falling to 142 at s 100; pass = within +-15 %, no yield. This one test also settles the free-body question of 10.1 before anyone buys Ti tube.
+- **Brace/pin:** SM4 ends and 4 mm pins as PR 154 (MS +0.76 on pin bending at V+D); add pin bending gauge.
+
+### 10.6 Mass against the working bill 23.269 kg
+Tube root taper +0.033, lug R6 / 6 mm / 7 mm +0.003, anchor pad -0.002: **+0.034 kg pair, bill 23.303 kg (51.37 lb)** if 10.1 is confirmed. If the fairing roof rise (1.5 mm) and R6 height cannot be accepted, the fix moves to the owner (wider bulge).

@@ -1,0 +1,13 @@
+pose,f,part,x_mm,y_mm,z_mm
+extended,0.00,A_anchor,1845.83,81.02,-44.91
+extended,0.00,E_elbow,1748.02,151.32,-167.45
+extended,0.00,N_collar,1706.82,181.10,-223.27
+extended,0.00,hinge_axis_unit,-0.5560,-0.8305,-0.0327
+mid,0.50,A_anchor,1845.83,81.02,-44.91
+mid,0.50,E_elbow,1924.14,161.74,-174.82
+mid,0.50,N_collar,1874.37,209.38,-143.96
+mid,0.50,hinge_axis_unit,0.7045,0.3287,0.6290
+stowed,1.00,A_anchor,1845.83,81.02,-44.91
+stowed,1.00,E_elbow,2017.29,75.46,-35.15
+stowed,1.00,N_collar,1947.67,95.69,-14.10
+stowed,1.00,hinge_axis_unit,-0.0594,-0.8106,0.5825

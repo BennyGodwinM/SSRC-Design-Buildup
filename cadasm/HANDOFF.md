@@ -46,3 +46,6 @@ Sheets: D-000 index, D-001 GA, D-002 three-view, D-003 inboard, D-004/5 station 
 
 ## rc8 flush / strut / bill (2027-01-01, thread "Fair gear saddle and band flush")
 See `cadasm/g2/REPORT_RC8_FLUSH.md`. Band now 0.8 mm joggle 41.5 mm wide (flush), saddle outside-fairing zones replaced by a 0.8 mm apron; strut hits the slot (widen it); CAD bill = project bill 23.178 kg after importing rc8 params and revf.py from claude/project-thread-tqs8wt. Open: folding brace kinematics, D-006 rebuild on G2H, interferences re-solve, smooth STEP.
+
+## rc8 brace and interferences (2027-01-01, thread "Resolve gear brace and interferences")
+See `cadasm/g2/REPORT_RC8_BRACE.md`. The old rigid strut had zero lock moment arm; replaced by a folding brace (anchor x 1845.8 y 81.0 z -44.9, links 171.8/75.5 mm, arm 66.5 mm, 970 N, stowed clearance about 1.0 mm), but it needs 130 deg ball joints at both ends (blocking); planar revolute-only version is 3-8 mm short; fallback is a sector lock at the pivot. Slot +24.5 cm2 per side. Interferences: blanket relief 1.1 mm, rib y >= 0.1426 (or notch), doubler clip y >= 0.0685; 213 pairs classified, 9 undecided. Open: D-006 rebuild on G2H with brace/slot/fixes, smooth STEP, joint design.

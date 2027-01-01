@@ -1,0 +1,262 @@
+{
+ "cases": {
+  "V+D": {
+   "brace_N": 1461.6466650970413,
+   "sense": "comp",
+   "pin_R_N": 918.5585281059201,
+   "lug_couple_Nm": 107.42541079647883,
+   "tube_Mmax_Nm": 105.04389763357318,
+   "at_s_mm": 5.0,
+   "tube_M_at_collar_Nm": 45.55747461033019,
+   "brace_axial_on_tube_N": 1359.0125386047428,
+   "brace_lateral_on_tube_N": 538.0482260024609
+  },
+  "V+S out": {
+   "brace_N": 954.9681763501751,
+   "sense": "comp",
+   "pin_R_N": 830.3712052805813,
+   "lug_couple_Nm": 208.46784285745755,
+   "tube_Mmax_Nm": 205.10597969653745,
+   "at_s_mm": 5.0,
+   "tube_M_at_collar_Nm": 73.15189352234303,
+   "brace_axial_on_tube_N": 887.9120765771589,
+   "brace_lateral_on_tube_N": 351.5342972030136
+  },
+  "V+S in": {
+   "brace_N": 538.9114302470905,
+   "sense": "tension",
+   "pin_R_N": 1122.6825338924432,
+   "lug_couple_Nm": 4.3825035379795825,
+   "tube_Mmax_Nm": 18.019043221959905,
+   "at_s_mm": 210.0,
+   "tube_M_at_collar_Nm": 18.019043221959905,
+   "brace_axial_on_tube_N": 501.0700659687728,
+   "brace_lateral_on_tube_N": 198.37922935885805
+  },
+  "spin-up": {
+   "brace_N": 1045.5899189939569,
+   "sense": "tension",
+   "pin_R_N": 1440.3871498391136,
+   "lug_couple_Nm": 97.6757939367955,
+   "tube_Mmax_Nm": 96.67352305136684,
+   "at_s_mm": 5.0,
+   "tube_M_at_collar_Nm": 69.22188572959887,
+   "brace_axial_on_tube_N": 972.1705279963568,
+   "brace_lateral_on_tube_N": 384.8931581583054
+  },
+  "V+S+D": {
+   "brace_N": 2208.5864683956743,
+   "sense": "comp",
+   "pin_R_N": 1795.8354209005322,
+   "lug_couple_Nm": 213.48748034684624,
+   "tube_Mmax_Nm": 209.31781779163796,
+   "at_s_mm": 5.0,
+   "tube_M_at_collar_Nm": 79.30647219439382,
+   "brace_axial_on_tube_N": 2053.5036098777086,
+   "brace_lateral_on_tube_N": 813.0049892833968
+  },
+  "V": {
+   "brace_N": 208.0283730515424,
+   "sense": "comp",
+   "pin_R_N": 446.7234941476766,
+   "lug_couple_Nm": 102.39554839413653,
+   "tube_Mmax_Nm": 100.83029910888288,
+   "at_s_mm": 5.0,
+   "tube_M_at_collar_Nm": 36.96665310509581,
+   "brace_axial_on_tube_N": 193.42100530419316,
+   "brace_lateral_on_tube_N": 76.57753392207776
+  }
+ },
+ "lugs": {
+  "V+D": {
+   "R5_te5_d6_w23": {
+    "w": 23,
+    "ear_F_N": 5130,
+    "net_MPa": 641,
+    "MS_net": 0.29,
+    "bearing_MPa": 171,
+    "pin_bend_MPa": 924,
+    "MS_pin": 0.41
+   },
+   "R5.5_te6_d6_w23": {
+    "w": 23,
+    "ear_F_N": 5130,
+    "net_MPa": 427,
+    "MS_net": 0.93,
+    "bearing_MPa": 142,
+    "pin_bend_MPa": 1040,
+    "MS_pin": 0.25
+   },
+   "R6_te6_d7_w23": {
+    "w": 23,
+    "ear_F_N": 5130,
+    "net_MPa": 427,
+    "MS_net": 0.93,
+    "bearing_MPa": 122,
+    "pin_bend_MPa": 655,
+    "MS_pin": 0.99
+   }
+  },
+  "V+S out": {
+   "R5_te5_d6_w23": {
+    "w": 23,
+    "ear_F_N": 9479,
+    "net_MPa": 1185,
+    "MS_net": -0.3,
+    "bearing_MPa": 316,
+    "pin_bend_MPa": 1749,
+    "MS_pin": -0.26
+   },
+   "R5.5_te6_d6_w23": {
+    "w": 23,
+    "ear_F_N": 9479,
+    "net_MPa": 790,
+    "MS_net": 0.05,
+    "bearing_MPa": 263,
+    "pin_bend_MPa": 1967,
+    "MS_pin": -0.34
+   },
+   "R6_te6_d7_w23": {
+    "w": 23,
+    "ear_F_N": 9479,
+    "net_MPa": 790,
+    "MS_net": 0.05,
+    "bearing_MPa": 226,
+    "pin_bend_MPa": 1239,
+    "MS_pin": 0.05
+   }
+  },
+  "spin-up": {
+   "R5_te5_d6_w23": {
+    "w": 23,
+    "ear_F_N": 4967,
+    "net_MPa": 621,
+    "MS_net": 0.33,
+    "bearing_MPa": 166,
+    "pin_bend_MPa": 869,
+    "MS_pin": 0.5
+   },
+   "R5.5_te6_d6_w23": {
+    "w": 23,
+    "ear_F_N": 4967,
+    "net_MPa": 414,
+    "MS_net": 1.0,
+    "bearing_MPa": 138,
+    "pin_bend_MPa": 978,
+    "MS_pin": 0.33
+   },
+   "R6_te6_d7_w23": {
+    "w": 23,
+    "ear_F_N": 4967,
+    "net_MPa": 414,
+    "MS_net": 1.0,
+    "bearing_MPa": 118,
+    "pin_bend_MPa": 616,
+    "MS_pin": 1.12
+   }
+  },
+  "V+S+D": {
+   "R5_te5_d6_w23": {
+    "w": 23,
+    "ear_F_N": 10180,
+    "net_MPa": 1272,
+    "MS_net": -0.35,
+    "bearing_MPa": 339,
+    "pin_bend_MPa": 1836,
+    "MS_pin": -0.29
+   },
+   "R5.5_te6_d6_w23": {
+    "w": 23,
+    "ear_F_N": 10180,
+    "net_MPa": 848,
+    "MS_net": -0.03,
+    "bearing_MPa": 283,
+    "pin_bend_MPa": 2065,
+    "MS_pin": -0.37
+   },
+   "R6_te6_d7_w23": {
+    "w": 23,
+    "ear_F_N": 10180,
+    "net_MPa": 848,
+    "MS_net": -0.03,
+    "bearing_MPa": 242,
+    "pin_bend_MPa": 1300,
+    "MS_pin": 0.0
+   }
+  }
+ },
+ "pads": {
+  "40x40_V+D": {
+   "max_tension_MPa": 0.38,
+   "max_compress_MPa": 1.86,
+   "shear_MPa": 0.75,
+   "MS_core_peak1p5": -0.39
+  },
+  "40x40_spin-up": {
+   "max_tension_MPa": 1.3,
+   "max_compress_MPa": 0.27,
+   "shear_MPa": 0.52,
+   "MS_core_peak1p5": -0.13
+  },
+  "40x40_V+S+D": {
+   "max_tension_MPa": 0.58,
+   "max_compress_MPa": 2.81,
+   "shear_MPa": 1.13,
+   "MS_core_peak1p5": -0.6
+  },
+  "60x50_V+D": {
+   "max_tension_MPa": 0.0,
+   "max_compress_MPa": 0.79,
+   "shear_MPa": 0.4,
+   "MS_core_peak1p5": 0.43
+  },
+  "60x50_spin-up": {
+   "max_tension_MPa": 0.55,
+   "max_compress_MPa": 0.0,
+   "shear_MPa": 0.28,
+   "MS_core_peak1p5": 1.05
+  },
+  "60x50_V+S+D": {
+   "max_tension_MPa": 0.01,
+   "max_compress_MPa": 1.2,
+   "shear_MPa": 0.6,
+   "MS_core_peak1p5": -0.05
+  },
+  "70x60_V+D": {
+   "max_tension_MPa": 0,
+   "max_compress_MPa": 0.53,
+   "shear_MPa": 0.28,
+   "MS_core_peak1p5": 1.16
+  },
+  "70x60_spin-up": {
+   "max_tension_MPa": 0.37,
+   "max_compress_MPa": 0,
+   "shear_MPa": 0.2,
+   "MS_core_peak1p5": 2.09
+  },
+  "70x60_V+S+D": {
+   "max_tension_MPa": 0,
+   "max_compress_MPa": 0.79,
+   "shear_MPa": 0.43,
+   "MS_core_peak1p5": 0.43
+  },
+  "80x60_V+D": {
+   "max_tension_MPa": 0,
+   "max_compress_MPa": 0.43,
+   "shear_MPa": 0.25,
+   "MS_core_peak1p5": 1.62
+  },
+  "80x60_spin-up": {
+   "max_tension_MPa": 0.3,
+   "max_compress_MPa": 0,
+   "shear_MPa": 0.17,
+   "MS_core_peak1p5": 2.74
+  },
+  "80x60_V+S+D": {
+   "max_tension_MPa": 0,
+   "max_compress_MPa": 0.66,
+   "shear_MPa": 0.38,
+   "MS_core_peak1p5": 0.73
+  }
+ }
+}

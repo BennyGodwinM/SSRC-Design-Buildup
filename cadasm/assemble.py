@@ -14,6 +14,16 @@ def bom_rows():
     from ssrc.massprops import bom as B
     return B.build(load_E())
 
+def _safe_cut(a, b, tol=2e-5, name=""):
+    """cut with a fuzzy tolerance and validate the result (spline solids gave invalid shapes with the plain cut); keeps the input and warns if the cut is not usable"""
+    v0 = a.val().Volume()
+    for kw in (dict(tol=tol), dict(tol=1e-4), {}):
+        try:
+            r = a.cut(b, **kw)
+            if r.vals() and r.val().isValid() and 0.5*v0 < r.val().Volume() <= v0*1.0000001: return r
+        except Exception: pass
+    print("WARNING: cut of %s not usable, part kept uncut" % name); return a
+
 def all_parts(c, timing=None):
     import time
     parts = []
@@ -46,9 +56,15 @@ def all_parts(c, timing=None):
             dbl = byid["GER-114"+sd]; wh = byid["GER-104"+sd]; wd = byid["GER-117"+sd]; h = "1" if sd == "R" else "2"
             byid["PRP-111"].shape = byid["PRP-111"].shape.cut(_grow(dbl.shape, 0.0003))                      # 1) blanket relief pocket under the 100 x 80 doubler, 0.3 mm gap
             rib = byid["WNG-%s31" % h]; rib.shape = rib.shape.cut(_grow(wh.shape, 0.001, ((1, 0, 0), (0, 0, 1))))   # 2) notch the wing root rib around the stowed wheel + 1.0 mm (leaves a 2 mm class cap; structure to approve)
-            v0 = wd.volume(); y0 = 0.0685   # 3) clip the well doubler at the hot liner: keep |y| >= 0.0685 m
-            clip = cq.Workplane("XY").box(0.4, y0-0.0, 0.1).translate((2.085, (y0*0.5)*(1 if sd == "R" else -1), -0.02))
-            wd.shape = wd.shape.cut(clip); wd.mass_kg = wd.mass_kg*wd.volume()/v0
+            # 3) well doubler GER-117 re-seated on the wing lower skin inner face (cadasm/g2/rc8/doubler.py; the old flat plate sat 9-11 mm below the skin), then the hardware, rib and foam are cut around it
+            from .g2.rc8 import doubler as _db
+            wd.shape = _db.doubler(c, 1 if sd == "R" else -1)
+            for hw in ("GER-103", "GER-102", "GER-107"): wd.shape = _safe_cut(wd.shape, _grow(byid[hw+sd].shape, 0.0003), name=wd.pid+" vs "+hw)      # hardware keeps its place, the doubler is notched (structure to check the notches)      # mass stays at the booked 0.028 kg (incl. the 6-ply rim)
+            cutter = _db.doubler(c, 1 if sd == "R" else -1, ts=0.00075-0.0006, t=0.0016+0.0006)      # 0.6 mm deeper than the doubler so no face of the cutter lies within tolerance of the skin-facing faces of the foam/rib
+            rib.shape = _safe_cut(rib.shape, cutter, name=rib.pid)
+            for wp in ("WNG-%s21" % h, "WNG-%s32" % h): byid[wp].shape = _safe_cut(byid[wp].shape, cutter, name=wp)      # front spar web and rib 2 also stand on the doubler          # rib stands on the doubler (its lower return flange lands on the doubler rim)
+            for pid in (("WNG-%s41" % h,) if os.environ.get("G3_FOAMCUT", "1") == "1" else ()):
+                print("foam", pid, byid[pid].shape.val().isValid(), round(byid[pid].shape.val().Volume()*1e6, 2), flush=True); byid[pid].shape = _safe_cut(byid[pid].shape, cutter, name=pid)
     if c.isG2 and os.environ.get("G3_RC8") == "1" and os.environ.get("G3_FIXES", "1") == "1":   # rc8 close-out (this thread): root-rib return flanges, pad insert cut from the fuselage core
         from .g2.rc8 import ribflange
         byid = {p.pid: p for p in parts}; new = []
@@ -71,6 +87,12 @@ def all_parts(c, timing=None):
                 for p in parts:
                     if p.pid.startswith("FUS-") and p.shape.val().BoundingBox().xmax > 1.7:
                         try: p.shape = p.shape.cut(sh)
+                        except Exception: pass
+        for q in parts:      # the anchor clevis base is bonded into the pad zone: the body shell parts are cut around it (0.81 cm3 overlap of PR 159, this thread)
+            if q.pid.startswith("GER-B302"):
+                for p in parts:
+                    if p.pid.startswith("FUS-") and p.shape.val().BoundingBox().xmax > 1.7:
+                        try: p.shape = p.shape.cut(q.shape)
                         except Exception: pass
     if c.isG2 and getattr(c, "chute_cut", None) is not None:
         for p in parts:

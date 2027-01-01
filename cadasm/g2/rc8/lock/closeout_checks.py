@@ -13,6 +13,9 @@ def main():
     R = S.run("R", with_ribs=False); It = from_man(R["I"]); body, wing = from_man(R["body"]), from_man(R["wing"]); OB = os.path.join(S.OUT, "brace3"); out = {}
     items = {"MG-101S (fork + stub + sleeve)": stow(cq.importers.importStep(os.path.join(S.OUT, "mech", "MG-101S.step")).val(), "MG-101", "R")}
     for code in ("BRC-402", "BRC-405", "BRC-406", "BRC-407", "BRC-304E"): items[code] = cq.importers.importStep(os.path.join(OB, code+"_stowed_R.step")).val()
+    for code in ("BRC-601", "BRC-602"):
+        if os.path.exists(os.path.join(OB, code.replace("BRC-", "DRV-")+"_stowed_R.step")): items[code] = cq.importers.importStep(os.path.join(OB, code.replace("BRC-", "DRV-")+"_stowed_R.step")).val()
+    items["BRC-403 (horn + pin)"] = cq.importers.importStep(os.path.join(OB, "BRC-403_R.step")).val()
     for k, sh in items.items():
         m = mesh(sh); pts, _ = trimesh.sample.sample_surface_even(m, max(300, int(m.area/1.0))); keep = ~(body.contains(pts) | wing.contains(pts))
         sd = signed_distance(It, pts[keep]); out[k] = dict(min_clear_mm=round(float(sd.min()), 2), n_pts=int(keep.sum()), pts_under_0_mm=int((sd < 0).sum()), pts_under_1_mm=int((sd < 1.0).sum()))

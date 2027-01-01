@@ -1,0 +1,65 @@
+{
+ "pickup_radius_mm": 96.9,
+ "slot_for_25deg_mm": 42.0,
+ "equiv_slot_for_25deg_by_arm_radius_mm": {
+  "15": 6.5,
+  "25": 10.8,
+  "40": 17.3,
+  "60": 26.0,
+  "95": 41.1
+ },
+ "pin_to_shaft_mm_f0_to_f1": [
+  82.2,
+  99.5,
+  115.7,
+  127.9,
+  134.6
+ ],
+ "crank_radius_for_direct_link_mm": 46.7,
+ "pin_collar_sweep": [
+  {
+   "f": 0,
+   "fixed_min": 69.97,
+   "shell_min": null
+  },
+  {
+   "f": 0.25,
+   "fixed_min": 83.53,
+   "shell_min": null
+  },
+  {
+   "f": 0.5,
+   "fixed_min": 77.13,
+   "shell_min": null
+  },
+  {
+   "f": 0.75,
+   "fixed_min": 45.0,
+   "shell_min": null
+  },
+  {
+   "f": 1,
+   "fixed_min": 4.12,
+   "shell_min": -19.24
+  }
+ ],
+ "link": {
+  "f0_rest": {
+   "length_mm": 74.3,
+   "fixed_min": 5.39,
+   "outside_shell_pts": 0,
+   "n": 2700,
+   "shell_min_if_inside": 2.83
+  },
+  "f1_pushed": {
+   "length_mm": 47.3,
+   "fixed_min": 18.03,
+   "outside_shell_pts": 702,
+   "n": 1728,
+   "shell_min_if_inside": -5.66
+  }
+ },
+ "BRC-601_vol_mm3": 1608.4,
+ "BRC-602_vol_mm3": 661.7,
+ "mass_kg_pair": 0.0144
+}

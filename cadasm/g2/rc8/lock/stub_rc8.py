@@ -10,7 +10,8 @@ def ring(ro, ri, s0, s1, le):
 def fork(le):
     """two 3 mm hub lugs (faces at 6-9 mm from the mid plane, next to the 5 mm pedestal ears at 9-14) with R5 lug eyes around the 6 mm pin, running to s 12 into a 2 mm end web (r 8.0, inside the 16 OD: r 9.6 poked 0.47 mm through the shell inner surface) that closes the tube bore at s 10-12; pin bore 6.0 + 0.05 (MG-118 is 6 mm)."""
     V = lambda a: cq.Vector(*[float(t) for t in a]); a = S.kk/np.linalg.norm(S.kk); w = np.cross(a, le); w /= np.linalg.norm(w)
-    web = cq.Solid.makeCylinder(8.0, 2.0, V(S.P+10.0*le), V(le)); parts = [web]
+    WEB = os.environ.get("STUB_WEB", "0") == "1"      # end web dropped in the CAD-close-out 3 thread (lugs keep their s 10-12 overlap with the ring end); STUB_WEB=1 restores PR 159's 2 mm web
+    web = cq.Solid.makeCylinder(8.0, 2.0, V(S.P+10.0*le), V(le)); parts = [web] if WEB else []
     for sg in (-1, 1):
         c0 = S.P+a*sg*7.5-a*1.5                                             # lug slab 3 mm thick along a
         eye = cq.Solid.makeCylinder(5.0, 3.0, V(c0), V(a))

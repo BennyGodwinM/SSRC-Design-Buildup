@@ -40,6 +40,16 @@ Requirements:
 - Validation needed in six-DOF (not done): (1) rerun the 8 draws with the new pattern at the same failure time (2 s into the dash), then 24 draws; pass criterion 20/24 or better landing within 12 m of the centerline, sink < 2 m/s; (2) sweep failure time (at dash, climb, return, 1.5 and 4 km from the field), (3) windmill drag +-30 %, (4) wind to 10 m/s and light/moderate turbulence, (5) pattern entry choice (high key vs low key) and field elevation, (6) the stall margin along the whole path: alpha and V at every point must stay under alpha 10 deg, V above 68 m/s, (7) re-run with the belly stations only if the gear file changes. Then HIL on the real FC with the pattern code and a flight-test dead-stick on a surrogate (shut the engine on a subsonic flight).
 - Bench tests: engine-out injection at the controller (RPM sensor unplug) with the FC; timing of detection; failure while the nozzle is moving.
 
+## R6 Dead-stick pattern as simulated (thread "Design dead-stick landing pattern"; supersedes the assumed values in R3.3-R3.4 where they differ)
+Source: docs/revG/REV_G2_RC8_DEADSTICK.md. Result: 24/24 land from the dash (was 0/8) but only 10/24 inside limits; touchdown scatter P10/P50/P90 1,330 m short / 160 m short / 1,340 m long. Not a closed requirement.
+- R6.1 Glide 80 m/s (156 kt), pitch-to-speed with feed-forward flight-path angle -15.5 deg; planning glide ratios: **4.1 straight, 3.2 in a 30 deg bank** (measured, sink 19 and 25 m/s).
+- R6.2 High key at 2,400 m (7,900 ft): clockwise 30 deg bank spiral west of the centerline until altitude meets the energy gate; downwind north on y = -2.4 km; base turn when altitude <= 100 m + 1.3 x (arcs/3.2 + straight/4.1 + final-leg/(4.1 x ground-speed ratio)), with the Dubins path (turn radius from actual speed and 30 deg bank) to the final-leg start 1.5 km from the aim point; short of energy: turn at once.
+- R6.3 Wind estimate = ground velocity minus air velocity, used only for the final-leg ground-speed ratio.
+- R6.4 Final 90 m/s (175 kt), gear down below 820 ft (250 m), flare from 330 ft (100 m) with sink command 0.20 x height + 0.8 ft/s, nz cap 2.2, R5 reflex on, chute at touchdown.
+- R6.5 Requires >= 8,000 ft (2.4 km) open hard surface along the centerline; below 2,000 ft (600 m) heading away from the field: land straight ahead (1/8 survived the turn-back).
+- R6.6 Servo/hinge: reflex 5-8 deg and the 12.4 deg traced peak use <= 35 % of rated elevon peak torque up to 175 kt (PR #21 linear model; separated flow not modelled).
+- Not met: 20/24 inside 12 m and 2 m/s. Moderate turbulence 1/8 inside limits; windmill x1.3 lost 1 of 8.
+
 ## R4 Canard jam: detect and reconfigure (replaces rc7 F1)
 Source: six-DOF rc6/rc7 sec. 5: elevon-only pitch works, linear gain margin 0.3-2.7x at 60 ms lag, **22/24 landings with the canard jammed at 5 s, provided nz feedback is cut to 30 %** (elevon lift reverses). Detection logic required.
 - R4.1 Detection (unchanged from rc7 F1): |command - encoder| > 2 deg for > 50 ms on one panel while the other tracks; detection <= 100 ms. Add a hold: jam also if the encoder is unchanged within 0.5 deg for 150 ms while the command changes by more than 3 deg (stall, ASSUMED).

@@ -28,7 +28,7 @@ class Engine:
         self.t_tab += dt
         if self.t_tab >= self.dt_tab:
             self.t_tab = 0.0
-            if self.out: self.F = -0.0025*0.5*rho*Vt*Vt*1.1; self.mdot = 0.0                       # flameout: windmill / inlet-pressure drag area 0.0025 m2 (ASSUMED)
+            if self.out: self.F = -float(os.environ.get('WINDMILL_K', '1.0'))*0.0025*0.5*rho*Vt*Vt*1.1; self.mdot = 0.0                       # flameout: windmill / inlet-pressure drag area 0.0025 m2 (ASSUMED)
             else:
                 f = max(self.n, 0.05)
                 F, mf = self.prop(self.tb, max(M, 0.0), max(h, 0.0), f, Vt, 1.0) if self.n > 0.06 else self.prop(self.tb, max(M, 0.0), max(h, 0.0), -1.0, Vt, 1.0)

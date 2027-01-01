@@ -1,0 +1,14 @@
+{
+ "saddle": {
+  "total_vol_mm3": 8648.360752159128,
+  "outside_fairing_mm3": 2615.431656254765,
+  "frontal_area_mm2_one_side": 252.943815661376,
+  "max_proud_mm": 1.5419748039440606
+ },
+ "band": {
+  "total_vol_mm3": 16952.620198417997,
+  "outside_fairing_mm3": 13091.208855649984,
+  "frontal_area_mm2_one_side": 618.2704247963648,
+  "max_proud_mm": 1.8096117705720867
+ }
+}

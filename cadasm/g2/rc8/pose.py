@@ -23,4 +23,6 @@ def stow(sh, pn, side="R"):
         sh = sh.moved(cq.Location(cq.Vector(*(-P)))).rotate(cq.Vector(0, 0, 0), cq.Vector(*k["kk"]), float(np.degrees(k["Th"]))).moved(cq.Location(cq.Vector(*P)))
         if pn in KNUCKLE:
             Ws = k["Ws"]*1000; sh = sh.rotate(cq.Vector(*Ws), cq.Vector(*(Ws+k["h"])), float(np.degrees(k["fold"])))
+            _ws = os.environ.get('G3_WHEEL_SHIFT', '0,-0.2,-0.2')
+            if _ws: sh = sh.moved(cq.Location(cq.Vector(*[float(v) for v in _ws.split(',')])))
     return sh.mirror("XZ") if side == "L" else sh

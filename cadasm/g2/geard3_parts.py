@@ -58,8 +58,9 @@ if SO_ > 0:
         if pn == "MG-109": parts[key] = (src, skin_patch(P[0]+0.012, P[1], 0.040, 0.025, 0.0, 0.0016), m, note)
         if pn == "MG-105":
             nn = np.array([0, P[1], P[2]]); nn /= np.linalg.norm(nn); tt = np.array([0, -nn[2], nn[1]]); xh = P[0]-0.04
-            cen = np.array([xh, 0, 0])+nn*(_c.r_oml(xh)+0.0067+0.0017)
-            parts[key] = (src, box(cen, (0.040, 0.036, 0.012), u=(1, 0, 0), v=tt), m, note+"; housing set tangent on the CAD skin, outside it (about 14 mm blister inside the 17.7 mm cover, 1.7 mm allowance for skin curvature)")
+            _hh = float(os.environ.get('G3_HOUSE_H', 11.5))/1000.0
+            cen = np.array([xh, 0, 0])+nn*(_c.r_oml(xh)+0.0067+0.0017-(0.012-_hh)/2)
+            parts[key] = (src, box(cen, (0.040, 0.036, _hh), u=(1, 0, 0), v=tt), m, note+"; housing set tangent on the CAD skin, outside it (about 14 mm blister inside the 17.7 mm cover, 1.7 mm allowance for skin curvature)")
 
 
 RC8 = os.environ.get("G3_RC8") == "1"
@@ -70,26 +71,28 @@ if RC8:
     kv = kk.copy(); u2 = Rn-(Rn@kv)*kv; u2 /= np.linalg.norm(u2); u1 = np.cross(kv, u2)       # wall plane axes: u1 along-ish x, u2 outward-ish
     def hollow(p0, p1, ro, ri): return cyl(p0, p1, ro).cut(cyl(p0, p1, ri))
     s0, s1 = 0.010, 0.275
+    _ey = np.array([0.0, 1.0, 0.0]) - down[1]*down; _ey /= np.linalg.norm(_ey); SOFF = float(os.environ.get('G3_STRUT_OFF', 0.0125)); HDZ = float(os.environ.get('G3_HOUSE_DROP', 0.9)); PCLIP = float(os.environ.get('G3_PED_CLIP', 50)); EART = float(os.environ.get('G3_EAR_T', 5.0)); PINR = float(os.environ.get('G3_PIN_R', 3.0)); LUGR = float(os.environ.get('G3_LUG_R', 5.0)); LUGSP = float(os.environ.get('G3_LUG_SP', 23.0))
+    _th = np.radians(float(os.environ.get('G3_STRUT_THETA', -38))); _ez = np.cross(down, _ey); SOV = SOFF*(np.cos(_th)*_ey+np.sin(_th)*_ez) if os.environ.get('G3_STRUT_PERP', '1') == '1' else np.array([0.0, SOFF, 0.0])
     parts["MG-101 oleo outer tube 16x1.5 7075-T6 round, bore 13, 0.265 m (rc8, structure PR #124 sec 7.4)"] = ("CUSTOM", hollow(P+s0*down, P+s1*down, 0.008, 0.0065), 0.051, "7075-T6 drawn tube 16 x 1.5, bore 13 mm, L 0.265 m; two guide bushings spaced >= 0.12 m (MG-116); proof 100 N.m both planes + 830 N lateral at the axle (leg + strut)")
     parts["MG-102 oleo rod 10 mm solid Ti-6Al-4V (rc8)"] = ("CUSTOM", cyl(P+0.17*down, P+(Lleg-0.02)*down, 0.005), 0.026, "10 mm solid Ti-6Al-4V rod, rod seal + PTFE-bronze bushing in the gland insert; rod length 0.158 m is the CAD stack (booked 0.026 kg = 0.075 m of solid rod: see report mass table)")
     gl = hollow(P+(s1-0.020)*down, P+s1*down, 0.0065, 0.005); pis = hollow(P+0.17*down, P+0.185*down, 0.0065, 0.005)
     parts["MG-111 oleo internals: gland insert (tube end), piston band on the rod top, seals, gas valve, torque link (rc8 annuli around the 10 mm rod)"] = ("CUSTOM+COTS seals", gl.fuse(pis), 0.055, "O-rings/PTFE seals COTS; gland insert 20 mm at the tube end carries rod seal + 1.2 mm PTFE-bronze bushing + wiper; piston band 15 mm; 0.055 each side per gear thread (envelope = the two annuli)")
-    parts["MG-106 down-lock strut 8x1 + 7075 clevis (carries 830 N lateral, 1.2 kN axial, structure sec 7.1)"] = ("CUSTOM", hollow(P+np.array([0.0, 0.0125, 0.0]), P+0.209*down+np.array([0.0, 0.0125, 0.0]), 0.004, 0.003), 0.040, "8 x 1 7075 tube to the strut node at s 0.209 m (0.4 L from the axle); offset 12.5 mm OUTBOARD of the leg axis (20 mm put the stowed strut 0.9 cm3 outside the d3h6 shell; 12.5 mm = tube r 8 + strut r 4 + 0.5 mm gap); line of action and body anchor ASSUMED (gear thread owns the strut kinematics); hard stop MG-113 and latch MG-107 hold 0.83 kN")
-    _hk = [k for k in parts if k.startswith("MG-105")][0]; _src, _sh, _m, _nt = parts[_hk]; parts[_hk] = (_src, _sh.translate(cq.Vector(*(-0.5*Rn))), _m, _nt+"; rc8: housing 0.5 mm lower (bottom 1.9 mm over the skin) so the top clears the d3h6 shell")
+    parts["MG-106 down-lock strut 8x1 + 7075 clevis (carries 830 N lateral, 1.2 kN axial, structure sec 7.1)"] = ("CUSTOM", hollow(P+SOV, P+0.209*down+SOV, 0.004, 0.003), 0.040, "8 x 1 7075 tube to the strut node at s 0.209 m (0.4 L from the axle); offset 12.5 mm OUTBOARD of the leg axis (20 mm put the stowed strut 0.9 cm3 outside the d3h6 shell; 12.5 mm = tube r 8 + strut r 4 + 0.5 mm gap); line of action and body anchor ASSUMED (gear thread owns the strut kinematics); hard stop MG-113 and latch MG-107 hold 0.83 kN")
+    _hk = [k for k in parts if k.startswith("MG-105")][0]; _src, _sh, _m, _nt = parts[_hk]; parts[_hk] = (_src, _sh.translate(cq.Vector(*(-HDZ*Rn))), _m, _nt+"; rc8: housing 0.5 mm lower (bottom 1.9 mm over the skin) so the top clears the d3h6 shell")
     # pedestal MG-110: two Ti side walls (1 mm) normal to the skew axis, lug ears (half disc R5 about the pin, top 13 mm over the skin), walls 50 mm long; saddle patch below. Footprint 50 x 50 x 8 mm per structure PR #124 sec 1 (hat shape ASSUMED: U-channel so the 16 mm tube lies between the walls)
     xs_ = np.linspace(P[0]-0.025, P[0]+0.025, 11)       # wall band = revolved skin ring (skin to the pin level, SO tall) cut by a 1 mm slab normal to the skew axis; follows the skin exactly
     _ring = cq.Workplane("XY").polyline([(float(x)*mm, (_c.r_oml(float(x)))*mm) for x in xs_]+[(float(x)*mm, (_c.r_oml(float(x))+SO_)*mm) for x in xs_[::-1]]).close().revolve(360, (0, 0, 0), (1, 0, 0)).val()
     def wall(off):
         pl = cq.Plane(origin=cq.Vector(*((P+(off-0.0005)*kv)*mm)), xDir=cq.Vector(*u1), normal=cq.Vector(*kv))
-        slab = cq.Workplane(pl).rect(120.0, 120.0).extrude(1.0).val()
+        slab = cq.Workplane(pl).rect(120.0 if PCLIP == 0 else 50.0, 120.0 if PCLIP == 0 else PCLIP).extrude(1.0).val()
         w = _ring.intersect(slab)
-        boss = cq.Solid.makeCylinder(3.0, 3.0, cq.Vector(*((P+(off-0.0015)*kv)*mm)), cq.Vector(*kv))     # 3 mm lug boss R 3.0 about the 4 mm pin (structure sec 8 option 1: radius 3.0 gives lug MS +2.3)
+        boss = cq.Solid.makeCylinder(LUGR, EART, cq.Vector(*((P+(off-EART/2000.0)*kv)*mm)), cq.Vector(*kv))     # 3 mm lug boss R 3.0 about the 4 mm pin (structure sec 8 option 1: radius 3.0 gives lug MS +2.3)
         return w.fuse(boss)
-    ped = wall(0.0085).fuse(wall(-0.0085)); ped_kg = round(ped.Volume()*1e-9*4430, 4)
+    ped = wall(LUGSP/2000.0).fuse(wall(-LUGSP/2000.0)); ped_kg = round(ped.Volume()*1e-9*4430, 4)
     _k3 = [k for k in parts if k.startswith("MG-103")][0]; _s3, _b3, _m3, _n3 = parts[_k3]
     parts[_k3] = (_s3, _b3.cut(cyl(We-0.0105*axle, We+0.0105*axle, 0.026)), _m3, _n3+"; rc8: slotted around the 50 x 20 wheel (r 26 x 21 mm slot) so the block is a fork, not a solid box overlapping the disc (8.4 cm3 in the first rc8 build)")
-    parts["MG-118 pivot pin 4 mm A286/steel through the lug ears and the tube hub (rc8)"] = ("COTS", cyl(P-0.012*kv, P+0.012*kv, 0.002), 0.002, "4 mm hardened pin, double shear MS +48 (structure sec 8), ISO 2338 class")
-    parts["MG-119 pedestal U-channel walls 2 x 1 mm Ti-6Al-4V with lug bosses R3.0 x 3 mm (rc8, footprint 50 x 50, pivot axis 7 mm over the skin = d3h6 fairing basis)"] = ("CUSTOM", ped, ped_kg, "formed/machined Ti-6Al-4V; 50 x 50 x 8 mm footprint is structure PR #124 sec 1 (skin FI 0.55); walls 17 mm apart (16 mm tube + 0.5 mm each side); ears R 3.0 (structure sec 8 option 1: the skew axis tilts one lug 1.9 mm higher radially, R 5 ears hit the d3h6 shell); wall shape ASSUMED; bonded base flanges on the saddle MG-110; solid volume x 4430")
+    parts["MG-118 pivot pin 6 mm 17-4PH H1025 through the 5 mm ears (23 mm centres) and the tube hub lugs (rc8.1, structure PR 149 sec 1.3a)"] = ("COTS", cyl(P-(LUGSP/2000.0+EART/2000.0+0.0005)*kv, P+(LUGSP/2000.0+EART/2000.0+0.0005)*kv, PINR/1000.0), 0.002, "4 mm hardened pin, double shear MS +48 (structure sec 8), ISO 2338 class")
+    parts["MG-119 pedestal U-channel walls 2 x 1 mm Ti-6Al-4V with lug ears R5 x 5 mm at 23 mm centres (rc8.1, footprint 50 x 50, pivot axis 7 mm over the skin = d3h6 fairing basis)"] = ("CUSTOM", ped, ped_kg, "formed/machined Ti-6Al-4V; 50 x 50 x 8 mm footprint is structure PR #124 sec 1 (skin FI 0.55); walls 17 mm apart (16 mm tube + 0.5 mm each side); ears R 3.0 (structure sec 8 option 1: the skew axis tilts one lug 1.9 mm higher radially, R 5 ears hit the d3h6 shell); wall shape ASSUMED; bonded base flanges on the saddle MG-110; solid volume x 4430")
 
 def pose(shape, stowed, moving=True):
     if not stowed or not moving: return shape

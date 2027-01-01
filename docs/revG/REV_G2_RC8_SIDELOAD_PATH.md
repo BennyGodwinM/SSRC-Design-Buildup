@@ -55,8 +55,36 @@ Section options (7075-T6, bore 13 mm, root allowable = Ftu x Z / 1.15; MS at 113
 5. **Second side stay.** Indeterminate with the brace, doubles the fold mechanism, likely +0.05 kg and a second anchor pad; not needed if 1 and 2 hold.
 6. **Operating limit.** Keep crosswind at or below 5 m/s, no drift landings, inspection after any hard or side-loaded landing. Zero mass; supports item 1, does not replace it.
 
-## 5. Recommendation and mass
+## 5. Recommendation and mass (superseded by section 7: stroke-paired design moment 124 N m, annealed Ti stub 70 mm, R5 lug kept, bill 23.288 kg)
 Do 1, 2 and the R6 / 7 mm pin lug (or lug at 23 mm if the stroke-aware case lands at or below 124 N m). Keep the 19 mm taper as the fallback and only if the leg proof (PR 149 1.4, gauges at s 20 and 100 mm) shows root moment above about 170 N m. Mass against the 23.269 kg working bill: +0.036 (Ti stub) + 0.003 (lug) - 0.002 (anchor pad, PR 149) = **+0.037, bill 23.306 kg (51.38 lb)**; PR 149's taper route is 23.303. P(<=25 kg) moves by well under 1 point. No fairing change, no owner decision unless the fallback is used.
 
 ## 6. Caveats
 d3 kinematics (pivot, axle, k) as in PR 149; brace treated as a pinned two-force member (rod-end friction ignored); no flexibility, so the split between ears, tube and brace is statically determinate but the real leg is softer; the rod inside the tube (10 mm Ti, overlap 0.115 m at full extension, full length when compressed) is not credited at the root (rod overlaps only s >= 0.15 m extended; a compressed-stroke credit would help and is unquantified); stroke at peak load is ASSUMED; Ti STA stock, price and threaded joint not designed. Lug margins are PR 149's, not mine. FAR 23.485 is a manned-aircraft reference used as a benchmark, not a requirement here.
+
+## 7. Closure (coordinator request): stroke paired with load, final design moment, lug and rod check
+Sources for the pairing: `gear_f/gear_sink27_G2.json` (PR 81 gear priced for 2.7 m/s sink: limit per main 385 N at the full stroke 0.151 m, so F = 385 N at 151 mm; preload 155 N from PR 124 sec 7.1 rod-area note, ASSUMED limit force at zero stroke), six-DOF landing sets (REPORT_RC8_SIXDOF.md, REV_G2_RC8_LANDING_RECOVERY.md: sink P50/P90 0.7 to 1.1 m/s, 4 of 24 draws above 2.13 m/s). Gear spring model: linear from 155 N at 0 to 385 N limit at 151 mm (energy check: 11.6 kg at 2.7 m/s gives 155 mm, matches the source 151 mm; at P90 sink 1.08 m/s: stroke 37 mm, V limit 211 N). The six-DOF logs no side velocity, side load or per-wheel vertical history, so the side load is the friction bound 0.44 V applied at the V of that stroke (ASSUMED simultaneous with peak V at every stroke: conservative). Script: `sideload_stroke_paired_rc8.py`.
+
+Paired ultimate loads (V from the spring, drag 0.5 V, side 0.44 V) and the perpendicular moment (N m):
+
+| Stroke (mm) | 0 | 30 | 50 | 75 | 100 | 125 | 151 |
+|---|---|---|---|---|---|---|---|
+| V ultimate (N) | 232 | 301 | 347 | 404 | 461 | 518 | 578 |
+| V + side out | 85 | 101 | 109 | 117 | 122 | 124 | **123** |
+| V + forward drag | 46 | 54 | 58 | 62 | 64 | 65 | 64 |
+| V + aft drag (spin-up) | 38 | 45 | 48 | 51 | 53 | 54 | 53 |
+FAR 23.485 outboard (static stroke about 30 mm): 76 to 89 N m, below the side row. **Final design moment: 124 N m ultimate (side out at 125 to 151 mm), pivot force 560 to 590 N.** The 212 N m earlier is the unphysical pairing of full 578 N vertical with the extended leg. Along the leg at full stroke (s from the pivot): 123 (0), 111 (20 mm), 99 (40), 87 (60), 76 (80), 64 (100), 35 (150), 7 (200 mm). If someone insists on the extended bound, the section 4 table stands (212).
+
+**Tube and stub at 124 N m** (fitting factor 1.15, allowable = Ftu x Z / 1.15, Z 227 mm3 for 16 x 1.5 with 13 mm bore):
+| Root section | Allowed | MS at 124 | MS at the 212 bound |
+|---|---|---|---|
+| 7075-T6 16 x 1.5 (Ftu 520) | 103 | **-0.17** (passes from s 35 mm outward) | -0.52 |
+| 7075-T6 17 x 2 OD (Z 317) | 144 | +0.16 | -0.32 |
+| Ti-6Al-4V annealed bar AMS 4928 (Ftu 895, [SAE AMS 4928](https://saemobilus.sae.org/content/AMS4928/)) | 177 | **+0.43** | -0.17 |
+| Ti-6Al-4V STA (Ftu 1030, heat-treat service) | 203 | +0.64 | -0.04 |
+**Annealed Ti is enough; STA is not needed.** Stock note: seamless 6Al-4V tube is sold commercially ([TW Metals](https://www.twmetals.com/products/tubing/titanium/6al-4v.html)) but I found no AMS tube spec for it (AMS 4935 is extrusions; AMS 4943 is the 3Al-2.5V tube, too weak). So make the stub as a **machined root stub from AMS 4928 annealed bar**, 16 OD x 13 bore, fork hub integral, 70 mm long (moment at its end 82 N m, tube MS +0.26 there), joined to the 7075 tube by a 25 mm lap with hot adhesive and two cross pins (the joint, not designed; add to the leg proof coupon list). Mass: Ti 21.7 g vs Al 13.4 g per leg = **+0.017 kg pair, joint and pins +0.004**. The 17 mm aluminium root (+0.010 kg pair, roof +0.5 mm over the top 60 mm, only a CFD-shape change) is the no-Ti fallback; the 19 mm taper is no longer needed.
+
+**Lug (my own check, collinear model of PR 149 10.2: ear load = (R/2 + M/w) x 1.15, w 23 mm, net section Kt 2.5 on Ti ears Ftu 950, 17-4PH H1025 pin Ftu 1070 with bending form factor 1.4, load offset 4 mm (ear 5 + hub lug 3, half sum)).** This reproduces PR 149 at 212 N m: R5 / 5 mm / 6 mm pin net -0.31, pin -0.28 (theirs -0.30 / -0.26); R6 / 6 / 7 pin +0.03 / +0.01 (theirs +0.05 / +0.05). At the paired design case (M 123, R 593 N) the **existing R5 ears, 5 mm thick, 6 mm pin at 23 mm pass: net +0.17, pin +0.23, bearing 216 MPa MS +5.6**. Other paired cases: V+D and spin-up +1.2 to +2.6 net. So **no R6 lug and no 1 mm height rise; R5 stays** (mass +0.000). Script `sideload_lug_rc8.py`. Caveats: arrangement (pedestal ears outside, hub lugs inside) is my reading of PR 149; pin bending at 0.23 is thin: hold the 17-4 pin at H1025 with an H900 option (+5 % Ftu) and add it to coupon C at 1.5 x 123 N m.
+
+**Rod credit at the root: none.** With the rod as a separate beam guided by the gland bushing (s 0.265 m) and the piston band (at s_p = 0.265 - 0.115 - stroke, i.e. 0.150 m extended, 0.0 at full stroke), the bushing and piston forces on the tube sum to the same moment as the tube alone at any section above the piston (I derived it: tube moment = P x distance to load for s < s_p). Below the piston the tube moment falls linearly to zero at the bushing, so the rod only relieves the lower tube, where the moment is already small. It adds high local contact forces (piston force = P L / a, side case about 1 to 2 kN, 13 mm band) for the gear thread.
+
+**Final numbers for the coordinator:** design moment 124 N m ultimate (212 N m bound not used); tube 16 x 1.5 alone MS -0.17 over s 0 to 35 mm; annealed Ti-6Al-4V stub 70 mm MS +0.43 (STA +0.64); lug R5 / 5 mm / 6 mm pin at 23 mm MS +0.17 net, +0.23 pin; mass +0.021 kg pair (stub +0.017, joint +0.004), anchor pad -0.002 (PR 149) gives +0.019, **working bill 23.288 kg (51.34 lb)**; no fairing change. Open: adhesive and pin lap joint coupon, Ti stub machining (13 mm bore, 70 mm deep), hot adhesive, piston-band contact load, simultaneity of peak V and friction side load (ASSUMED, conservative), spring curve shape (linear ASSUMED).

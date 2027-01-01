@@ -1,0 +1,88 @@
+{
+ "round_18x1.5": {
+  "I": 2667.9484736759196,
+  "A": 77.75441817634739,
+  "bore_mm": 15
+ },
+ "oval_22x14x1.5_thin_ring": {
+  "I_bend_in_depth_14": 1723.7519198218342,
+  "I_bend_in_width_22": 3653.3410020554875,
+  "A": 78.90107474701529
+ },
+ "oval_22x14_bore_check": {
+  "inside_minor_mm": 11.0,
+  "rod_mm": 12,
+  "bore_needed_mm": 13.0,
+  "verdict": "minor inside 11 mm < 12 mm rod: the oleo cannot be built in this oval"
+ },
+ "oval_22x15_bore13_machined": {
+  "I_bend_in_depth": 2242.7535429666254,
+  "I_bend_in_width": 6438.252357065368,
+  "A": 126.44910430698914,
+  "wall_min_mm": 1.0,
+  "mass_g_per_m": 355.3219831026395,
+  "round_g_per_m": 218.48991507553615,
+  "max_sigma_MPa_conservative_sum_of_axes": 376.86346780013344,
+  "round_sigma_MPa_SRSS100": 337.33784924263296,
+  "ratio_vs_round": 1.1171692374462,
+  "MS_7075T6_Ftu540_x1.0": 0.4328796663474548,
+  "MS_round_same_basis": 0.6007690842055518
+ },
+ "oval_24x15_bore13_machined": {
+  "I_bend_in_depth": 2574.0933931499244,
+  "I_bend_in_width": 8776.77538858127,
+  "A": 150.01104920891262,
+  "wall_min_mm": 1.0,
+  "mass_g_per_m": 421.5310482770445,
+  "round_g_per_m": 218.48991507553615,
+  "max_sigma_MPa_conservative_sum_of_axes": 323.25403373489615,
+  "round_sigma_MPa_SRSS100": 337.33784924263296,
+  "ratio_vs_round": 0.958250117680667,
+  "MS_7075T6_Ftu540_x1.0": 0.67051279688859,
+  "MS_round_same_basis": 0.6007690842055518
+ },
+ "local_buckling_thin_oval": {
+  "t1.5": {
+   "R_mm": 16.81,
+   "sigma_cr_MPa": 1900.6543723973828,
+   "ratio_to_500yield": 3.8013087447947655
+  },
+  "t1.0": {
+   "R_mm": 16.96153846153846,
+   "sigma_cr_MPa": 1255.7823129251701,
+   "ratio_to_500yield": 2.5115646258503403
+  },
+  "t0.7": {
+   "R_mm": 17.056015037593987,
+   "sigma_cr_MPa": 874.1784037558683,
+   "ratio_to_500yield": 1.7483568075117366
+  }
+ },
+ "fairing": {
+  "solid_0.7mm_CFRP": {
+   "D_Nm": 1.5705128205128205,
+   "flutter_panel_length_limit_m": 0.16496626133721728,
+   "mass_kg_per_m2": 1.085,
+   "mass_pair_kg": 0.19096
+  },
+  "solid_0.35mm_CFRP": {
+   "D_Nm": 0.19631410256410256,
+   "flutter_panel_length_limit_m": 0.08248313066860864,
+   "mass_kg_per_m2": 0.5425,
+   "mass_pair_kg": 0.09548
+  },
+  "sandwich_1ply+1mm_Rohacell71+1ply": {
+   "D_Nm": 3.955078125000001,
+   "flutter_panel_length_limit_m": 0.2244396893230576,
+   "mass_kg_per_m2": 0.513,
+   "mass_pair_kg": 0.090288
+  },
+  "sandwich_strength": {
+   "face_MPa": 26.999999999999996,
+   "core_shear_MPa": 0.44999999999999996,
+   "wrinkling_allow_MPa": 130.07232169142347,
+   "deflection_mm": 0.04049999999999998
+  },
+  "pressure_ult_kPa": 22.5
+ }
+}

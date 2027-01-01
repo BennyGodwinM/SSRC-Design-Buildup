@@ -1,0 +1,41 @@
+{
+ "mass_kg": {
+  "saddle_120x140": 0.095,
+  "saddle_100x80_check": 0.045,
+  "hat_box_60x90x1_h8_plus_2_pivot_2_brace_lugs": 0.04,
+  "doubler_6ply_taper_plus_3ply_ring": 0.024,
+  "band_1p2x25_360deg": 0.085,
+  "adhesive_fasteners": 0.01,
+  "total": 0.253
+ },
+ "hat_hand_MPa": {
+  "axial": 1.952702702702701,
+  "bend_roll": 15.554412445807724,
+  "bend_pitch": 14.906543373460002,
+  "shear": 3.222856738292218,
+  "sum": 35.63651526026265
+ },
+ "hat_MS_Ti_Ftu950": 25.658049841908092,
+ "lug_bearing_MPa": {
+  "load_N": 2400,
+  "pin_mm": 6,
+  "t_mm": 3,
+  "double_shear": 66.66666666666666,
+  "MS_Ti": 20.375000000000004
+ },
+ "shell": {
+  "bending_Nm": 404.59999999999997,
+  "sigma_MPa": 33.6618751463594,
+  "shear_MPa": 9.406089683754143,
+  "wrinkling_allow_MPa": 106.14811455712197,
+  "note": "E_f 50 GPa, Rohacell 71 E_c 70 MPa G_c 30 MPa ASSUMED, 0.45 knock-down"
+ },
+ "net": {
+  "credit_S52_S48": -0.20900000000000002,
+  "hardpoint_FE": 0.2534561902608696,
+  "inherited_MG110_114_115_if_not_yet_removed": -0.063,
+  "structure_only_net": -0.018543809739130446,
+  "gear_thread_assumption": -0.15900000000000003,
+  "overstatement_of_credit": 0.14045619026086958
+ }
+}
